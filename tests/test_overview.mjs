@@ -868,7 +868,7 @@ test('official GitHub plugin releases are one shared dated product event, never 
 test('historical observed product capabilities do not claim release dates or enter recent feeds',async()=>{
  const {run,node}=setup({query:'?view=topics&topic=product-libtv',now:'2026-11-28T23:59:59+08:00'});await run('loadData()');
  const config=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
- const items=config.reviewedObservations.filter(e=>e.claimType==='corroborated-product-observation');
+ const items=config.reviewedObservations.filter(e=>e.brand==='LibTV'&&e.claimType==='corroborated-product-observation');
  assert.equal(items.length,2);assert.ok(items.every(e=>e.releaseDate===null));
  const source=config.sources.find(s=>s.id==='libtv-entry');
  run('state.appUpdates='+JSON.stringify({sources:[source],events:[],reviewedObservations:items.concat([{...items[0],id:'bad-date',title:'False launch',releaseDate:'2026-08-11'},{...items[0],id:'bad-method',title:'Unknown evidence',observationMethod:'unreviewed'},{...items[0],id:'bad-launch',title:'False release',updateType:'product-release'}])})+';render()');
@@ -1204,4 +1204,14 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  run("setView('feeds',{briefingTab:'competitors'})");await run('ensureViewData()');assert.match(node('content').innerHTML,/data-briefing="cases">海外爆款/);
  run("setView('feeds',{briefingTab:'cases'})");await run('ensureViewData()');assert.match(node('content').innerHTML,/海外爆款与复刻线索/);assert.ok(node('content').innerHTML.includes('https://www.revid.ai/search'));
  const make=(title,url,day)=>({title,selected:true,publishedAt:day+'T08:00:00Z',links:{original:url}});const items=[make('AI 爆款动画复刻','https://x.com/a/status/123','2026-11-24'),make('AI 爆款动画复刻','https://x.com/a/status/124','2026-11-20'),make('AI 爆款动画复刻','https://www.douyin.com/video/123','2026-11-28')];const rows=JSON.parse(run('JSON.stringify(creativeDemandRows('+JSON.stringify([{name:'AIPick',items}])+',Date.now()))'));assert.equal(rows.length,2);assert.equal(rows[0].platform,'X');assert.ok(rows.every(r=>r.views===undefined));
+});
+
+test('current product capability evidence stays separate from dates and recent news',async()=>{
+ const {run,node}=setup({query:'?view=topics&topic=product-renoise',now:'2026-11-29T12:00:00+08:00'});await run('loadAllForTests()');
+ const config=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
+ run('state.appUpdates='+JSON.stringify({sources:config.sources,events:[],reviewedObservations:config.reviewedObservations})+';render()');
+ assert.match(node('content').innerHTML,/当前功能图谱/);assert.match(node('content').innerHTML,/Renoise 插件 1.0.0/);assert.equal(run("productChronicleTopics(state.appUpdates,[]).find(t=>t.id==='product-renoise').milestones.length"),0);
+ assert.ok(run("productChronicleTopics(state.appUpdates,[]).find(t=>t.id==='product-oiioii').milestones.some(r=>r.date==='2026-06-16'&&r.historicalObservation)"));
+ for(const brand of ['小云雀','Pippit','即梦','Dreamina','ShotLab','Updream'])assert.ok(run('productChronicleCurrentMarkup(state.appUpdates,'+JSON.stringify(brand)+').includes("证据原文")'));
+ assert.ok(!run("competitorBriefRows(state.appUpdates,[],{},Date.now()).some(r=>r.title.includes('Renoise 插件 1.0.0'))"));
 });
