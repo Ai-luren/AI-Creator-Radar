@@ -211,7 +211,7 @@ function creatorCoverageMarkup(mode,term){
 // Vendor-first reading projection: no new data store or inferred publication.
 var competitorSites={Higgsfield:'https://higgsfield.ai/',LibTV:'https://www.liblib.tv/',TapNow:'https://tapnow.ai/',OiiOii:'https://www.oiioii.ai/zh/',Flova:'https://www.flova.ai/',ShotLab:'https://aigc.xinpianchang.com/',Updream:'https://www.updream.cn/',Renoise:'https://renoise.tv/'};
 function productDatedEvent(e){return !!e&&['first-party-product-changelog','first-party-plugin-release','first-party-developer-change'].includes(e.claimType)}
-function productEventProof(e){return e.claimType==='first-party-developer-change'?'官方开发生态合并':e.claimType==='first-party-plugin-release'?'官方插件发布提交':'官方日志'}
+function productEventProof(e){return e.claimType==='first-party-developer-change'?'官方开发生态合并':e.claimType==='first-party-plugin-release'?(e.publisherLabel==='官方 GitHub Release'?'官方 GitHub Release':'官方插件发布提交'):'官方日志'}
 function competitorEventType(title){
  var v=String(title||'');
  if(/融资|投资轮|募资|funding|raises?|series [a-f]\b/i.test(v))return '融资 / 公司动态';
@@ -1070,11 +1070,11 @@ function productChronicleTopics(app,models){
   var url=creatorOriginalUrl(e.sourceUrl),official=creatorOriginalUrl(source.url);
   if(!url||!official||new URL(url).hostname!==new URL(official).hostname)return;
   if(e.claimType==='first-party-developer-change'&&(source.type!=='github-feature-merge'||!url.startsWith(official.replace(/\/$/,'')+'/pull/')||!/\/pull\/[1-9][0-9]*$/.test(url)||e.updateType!=='product-feature'))return;
-  if(e.claimType==='first-party-plugin-release'&&(source.type!=='github-plugin-release'||!url.startsWith(official.replace(/\/$/,'')+'/commit/')||!/\/commit\/[a-f0-9]{40}$/.test(url)))return;
+  if(e.claimType==='first-party-plugin-release'){var root=official.replace(/\/$/,'');var commit=source.type==='github-plugin-release'&&url.startsWith(root+'/commit/')&&/\/commit\/[a-f0-9]{40}$/.test(url);var tag=source.id==='renoise-plugin-releases'&&source.type==='github-tag-release'&&url===root+'/releases/tag/renoise--v'+e.productVersion&&/^\d+\.\d+\.\d+$/.test(e.productVersion||'');if(!commit&&!tag)return;}
   var eventDay=productChronicleDate(e),key=[brand,eventDay,String(e.featureName).normalize('NFKC').trim().toLowerCase(),e.updateType].join('|');
   if(seen.has(key))return;seen.add(key);
   var kinds={'model-integration':'模型接入','product-release':'产品发布','product-feature':'新功能','product-improvement':'能力改进','product-update':'功能更新'};
-  var row={date:eventDay,title:productReadingTitle(e.featureName),kind:kinds[e.updateType],url:url,summary:[e.productVersion?'版本 '+e.productVersion:'',e.productArea||'',(e.claimType==='first-party-developer-change'?'官方 Skills 功能合并日期；不代表网页功能上线或模型接入。':e.claimType==='first-party-plugin-release'?'GitHub 官方插件版本发布提交；不代表网页功能上线日。':e.datePrecision==='month'?'官方日志仅标注月份；不推断具体日期。':'官方日志日期；不代表当前仍可用。')].filter(Boolean).join(' · '),verificationStatus:'已核实：'+productEventProof(e),productCategory:productChronicleCategory(e),modelMentions:productChronicleModelRefs(e,models),sourceEventId:e.id||key};
+  var row={date:eventDay,title:productReadingTitle(e.featureName),kind:kinds[e.updateType],url:url,summary:[e.productVersion?'版本 '+e.productVersion:'',e.productArea||'',(e.claimType==='first-party-developer-change'?'官方 Skills 功能合并日期；不代表网页功能上线或模型接入。':e.claimType==='first-party-plugin-release'?'GitHub 官方插件版本发布记录；不代表网页功能上线日。':e.datePrecision==='month'?'官方日志仅标注月份；不推断具体日期。':'官方日志日期；不代表当前仍可用。')].filter(Boolean).join(' · '),verificationStatus:'已核实：'+productEventProof(e),productCategory:productChronicleCategory(e),modelMentions:productChronicleModelRefs(e,models),sourceEventId:e.id||key};
   if(!nodes.has(brand))nodes.set(brand,[]);nodes.get(brand).push(row);
  });
  // Reviewed media milestones use the existing persisted observation lane; they

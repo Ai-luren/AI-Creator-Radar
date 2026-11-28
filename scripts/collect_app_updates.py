@@ -43,7 +43,9 @@ LIBTV_PLUGIN_REPO="https://github.com/liblib-ai/marketplace"
 LIBTV_PLUGIN_API="https://api.github.com/repos/liblib-ai/marketplace/commits?sha=main&per_page=30"
 HIGGS_SKILLS_REPO="https://github.com/higgsfield-ai/skills"
 HIGGS_SKILLS_API="https://api.github.com/repos/higgsfield-ai/skills/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=30"
-GITHUB_PRODUCT_APIS={"libtv-codex-plugin":(LIBTV_PLUGIN_REPO,LIBTV_PLUGIN_API),"higgsfield-skills-features":(HIGGS_SKILLS_REPO,HIGGS_SKILLS_API)}
+RENOISE_PLUGIN_REPO="https://github.com/renoise-ai/renoise-plugins-official"
+RENOISE_PLUGIN_API="https://api.github.com/repos/renoise-ai/renoise-plugins-official/releases?per_page=30"
+GITHUB_PRODUCT_APIS={"renoise-plugin-releases":(RENOISE_PLUGIN_REPO,RENOISE_PLUGIN_API),"libtv-codex-plugin":(LIBTV_PLUGIN_REPO,LIBTV_PLUGIN_API),"higgsfield-skills-features":(HIGGS_SKILLS_REPO,HIGGS_SKILLS_API)}
 ALLOWED={"https://jimeng.jianying.com/ai-tool/home",HIGGS_CHANGELOG,*DATED_CHANGELOGS.values(),*PRODUCT_SURFACES.values()}
 VOID={"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
 
@@ -970,6 +972,43 @@ def parse_libtv_plugin_releases(payload,source):
     return rows
 
 
+
+def parse_renoise_plugin_releases(payload,source):
+    """Published stable release tags, with explicitly user-facing feature notes."""
+    if source.get("id")!="renoise-plugin-releases" or source.get("url")!=RENOISE_PLUGIN_REPO or not isinstance(payload,list):
+        raise ValueError("Unexpected Renoise release source")
+    rows={}
+    for item in payload[:30]:
+        if not isinstance(item,dict) or item.get("draft") is not False or item.get("prerelease") is not False:
+            continue
+        tag=item.get("tag_name","")
+        match=re.fullmatch(r"renoise--v(\d+\.\d+\.\d+)",tag) if isinstance(tag,str) else None
+        stamp=parse_stamp(item.get("published_at"))
+        if not match or not stamp or item.get("html_url")!=RENOISE_PLUGIN_REPO+"/releases/tag/"+tag:
+            continue
+        version=match.group(1)
+        features=[]
+        for line in str(item.get("body") or "").splitlines():
+            m=re.match(r"^\s*[-*]\s+feat(?:\([\w-]+\))?:\s*(.+)",line,re.I)
+            if not m:
+                continue
+            detail=re.split(r"\s+by\s+@|\s+by\s+https?://|\s+in\s+https?://",m.group(1),maxsplit=1)[0]
+            detail=re.sub(r"\s*\("+re.escape(version)+r"\)\s*$","",detail).strip()
+            if 0<len(detail)<=160 and not re.search(r"pricing|discount|coupon|giveaway|subscription|credits",detail,re.I):
+                features.append(detail)
+        if not features:
+            continue
+        key=hashlib.sha256(("renoise-plugin-releases|"+version).encode()).hexdigest()
+        rows[key]={"featureName":"Renoise Agent 插件 "+version+" · "+"；".join(dict.fromkeys(features[:3])),
+                   "publisherCalendarDay":stamp.date().isoformat(),"publisherReleaseAt":stamp.isoformat(),
+                   "productVersion":version,"productArea":"Agent / Skills / 模型路由",
+                   "publisherLabel":"官方 GitHub Release","updateType":"product-release",
+                   "category":"app","claimType":"first-party-plugin-release","sourceUrl":item["html_url"]}
+    if not rows:
+        raise ValueError("No explicit stable Renoise feature releases")
+    return rows
+
+
 def parse_higgs_skills_features(payload,source):
     """Only merged, explicitly user-facing Skills features; not website launches."""
     if source.get("id")!="higgsfield-skills-features" or source.get("url")!=HIGGS_SKILLS_REPO or not isinstance(payload,list):
@@ -1097,10 +1136,10 @@ def app_probe_retry_at(exc, now, count):
 def fetch(source):
     is_feed=source.get("type")=="product-discovery-feed"
     is_store=source.get("type")=="apple-store-version"
-    is_plugin=source.get("type") in {"github-plugin-release","github-feature-merge"}
+    is_plugin=source.get("type") in {"github-plugin-release","github-feature-merge","github-tag-release"}
     if is_plugin:
         approved=GITHUB_PRODUCT_APIS.get(source.get("id"))
-        expected={"libtv-codex-plugin":"github-plugin-release","higgsfield-skills-features":"github-feature-merge"}
+        expected={"renoise-plugin-releases":"github-tag-release","libtv-codex-plugin":"github-plugin-release","higgsfield-skills-features":"github-feature-merge"}
         if not approved or source.get("url")!=approved[0] or source.get("type")!=expected.get(source.get("id")):
             raise ValueError("Unapproved GitHub product repository")
         url=approved[1]
@@ -1137,7 +1176,7 @@ def fetch(source):
     if is_feed:
         return parse_product_discovery_feed(data,source,datetime.now(timezone.utc))
     if is_plugin:
-        return (parse_higgs_skills_features if source['id']=='higgsfield-skills-features' else parse_libtv_plugin_releases)(json.loads(data),source)
+        return {'renoise-plugin-releases':parse_renoise_plugin_releases,'higgsfield-skills-features':parse_higgs_skills_features,'libtv-codex-plugin':parse_libtv_plugin_releases}[source['id']](json.loads(data),source)
     if source.get("type")=="higgs-changelog":
         return parse_higgs_changelog(data.decode("utf-8"),source)
     if source.get("type")=="dated-changelog":
