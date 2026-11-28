@@ -1060,7 +1060,14 @@ function productChronicleModelRefs(e,models){
  (models||[]).forEach(function(f){(f.versions||[]).forEach(function(v){if(v.name&&competitorModelPattern(v.name).test(e.featureName))refs.push({modelFamilyId:f.id,modelVersionId:v.id,matchedName:v.name})})});
  return refs.length===1?refs:[];
 }
-function reviewedProductHistoryClaim(e){return !!e&&['corroborated-product-milestone','corroborated-product-observation'].includes(e.claimType)}
+function reviewedProductHistoryClaim(e){return !!e&&['corroborated-product-milestone','corroborated-product-observation','first-party-documented-capability'].includes(e.claimType)}
+function productChronicleCurrentMarkup(app,brand){
+ app=app||{};var rows=[],seen=new Set(),sources=(app.sources||[]).filter(function(s){return (s.vendor==='字节跳动'&&/^jimeng/.test(s.id)?'即梦':s.vendor)===brand});
+ function add(title,url,day,note,proof){url=creatorOriginalUrl(url);if(!title||!url||!chronicleDay(day))return;var key=innovationModelKey(title);if(seen.has(key))return;seen.add(key);rows.push({title:title,url:url,day:day,note:note,proof:proof})}
+ (app.reviewedObservations||[]).filter(function(e){return e.brand===brand&&e.claimType==='first-party-documented-capability'&&e.releaseDate===null&&sources.some(function(s){return s.id===e.sourceId})}).forEach(function(e){add(e.title,e.sourceUrl,e.observedOn,e.note,e.observationMethod)});
+ sources.filter(function(s){return s.type==='product-surface'}).forEach(function(s){Object.values(s.entries||{}).filter(function(e){return e.claimType==='first-party-product-surface'&&e.visibleInLatestRead===true&&e.surfaceStage!=='coming-soon'&&e.productArea!=='官方模型目录'&&e.productArea!=='公开导航入口'}).forEach(function(e){add(e.featureName,e.featureUrl||s.url,chinaDay(e.lastObservedAt),'公开入口可见，不代表已登录实测。','自动官网观察')})});
+ return '<section class="overview-panel"><div class="section-head"><div><h2>当前功能图谱</h2><p>独立于有日期的发展史；官网说明或入口可见，不代表实际开放或首发日期。</p></div><span class="head-meta">'+rows.length+' 条能力证据</span></div><div class="briefing-list">'+(rows.map(function(r){return '<article class="overview-row"><div class="overview-row-main"><div class="overview-row-meta">'+esc(r.proof+' · 核对 '+r.day)+'</div><h3>'+esc(r.title)+'</h3><p>'+esc(r.note||'')+'</p></div>'+creatorLink(r.url,'证据原文')+'</article>'}).join('')||empty('当前尚无经过核对的功能说明；不是没有功能。'))+'</div></section>';
+}
 function productChronicleTopics(app,models){
  app=app||{};var sources=app.sources||[],nodes=new Map(),seen=new Set();
  (app.events||[]).forEach(function(e){
