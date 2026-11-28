@@ -285,7 +285,7 @@ test('resource summaries and favorites do not change source data',async()=>{
 
 test('verified service stages remain outside release event counts',async()=>{
  const {run,node}=setup();await run('loadAllForTests()');assert.ok(run('Array.isArray(state.modelReleaseData.verifiedStages)'));assert.ok(run("state.modelReleaseData.verifiedStages.every(x=>!state.modelReleases.some(y=>y.id===x.id))"));
- run("setView('today',{releaseCategory:'music'})");assert.match(node('content').innerHTML,/已核实模型上线阶段|当前时间范围没有已核实/);
+ run("setView('today',{releaseCategory:'music'})");assert.match(node('content').innerHTML,/已核实服务阶段|没有符合当前筛选的已核实模型动态/);
 });
 
 test('Scribe variants form one reviewed batch with two preserved versions',()=>{
@@ -401,7 +401,7 @@ test('expired snapshot is a legitimate empty release window, not a broken page',
  const {run,node}=setup({now:snapshotTime+60*86400000});await run('loadAllForTests()');
  run("setView('today',{releaseMode:'confirmed',releaseWindow:'30',releaseCategory:'all'})");
  assert.doesNotMatch(node('content').innerHTML,/class="release-main"/);
- assert.match(node('content').innerHTML,/最近 30 天没有符合当前筛选的已核实发布事件/);
+ assert.match(node('content').innerHTML,/最近 30 天没有符合当前筛选的已核实模型动态/);
  run("setView('overview')");
  assert.equal(run('overviewSummary(new Date()).confirmed.length'),0);
  assert.match(node('content').innerHTML,/同步延迟/);
@@ -1197,4 +1197,11 @@ test('legacy 3-day announcement URLs converge on seven-day model dynamics',async
  assert.doesNotMatch(node('content').innerHTML,/data-release-mode="announcements"|<option value="3"/);
  assert.equal(run("currentChronicleTopics().some(t=>t.id==='product-gemini')"),false);assert.equal(run("currentChronicleTopics().some(t=>t.id==='google')"),true);
  run("setView('overview')");assert.match(node('content').innerHTML,/今日研究入口|竞品功能与工作流/);
+});
+
+test('overseas creative reading is visible from overview and competitor tabs, with seven-day original-post evidence',async()=>{
+ const {run,node}=setup({now:'2026-11-29T12:00:00+08:00'});await run('loadAllForTests()');assert.match(node('content').innerHTML,/data-briefing-target="cases"/);
+ run("setView('feeds',{briefingTab:'competitors'})");await run('ensureViewData()');assert.match(node('content').innerHTML,/data-briefing="cases">海外爆款/);
+ run("setView('feeds',{briefingTab:'cases'})");await run('ensureViewData()');assert.match(node('content').innerHTML,/海外爆款与复刻线索/);assert.ok(node('content').innerHTML.includes('https://www.revid.ai/search'));
+ const make=(title,url,day)=>({title,selected:true,publishedAt:day+'T08:00:00Z',links:{original:url}});const items=[make('AI 爆款动画复刻','https://x.com/a/status/123','2026-11-24'),make('AI 爆款动画复刻','https://x.com/a/status/124','2026-11-20'),make('AI 爆款动画复刻','https://www.douyin.com/video/123','2026-11-28')];const rows=JSON.parse(run('JSON.stringify(creativeDemandRows('+JSON.stringify([{name:'AIPick',items}])+',Date.now()))'));assert.equal(rows.length,2);assert.equal(rows[0].platform,'X');assert.ok(rows.every(r=>r.views===undefined));
 });
