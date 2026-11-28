@@ -837,7 +837,7 @@ test('older official product history is retained beyond the recent-news window',
 test('reviewed LibTV product milestones are explicit media evidence, not official or recent launch observations',async()=>{
  const {run,node}=setup({query:'?view=topics&topic=product-libtv',now:'2026-11-28T23:59:59+08:00'});await run('loadData()');
  const config=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
- const items=config.reviewedObservations.filter(e=>e.claimType==='corroborated-product-milestone');
+ const items=config.reviewedObservations.filter(e=>e.claimType==='corroborated-product-milestone'&&e.brand==='LibTV');
  assert.equal(items.length,4);
  const source=config.sources.find(s=>s.id==='libtv-entry');
  run('state.appUpdates='+JSON.stringify({sources:[source],events:[],reviewedObservations:items.concat([{...items[0],id:'bad',title:'Unproven launch',verificationUrl:items[0].sourceUrl},{...items[0],id:'promo',title:'Promo trailer',featureName:'Promo trailer'}])})+';render()');
@@ -1205,3 +1205,15 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  run("setView('feeds',{briefingTab:'cases'})");await run('ensureViewData()');assert.match(node('content').innerHTML,/海外爆款与复刻线索/);assert.ok(node('content').innerHTML.includes('https://www.revid.ai/search'));
  const make=(title,url,day)=>({title,selected:true,publishedAt:day+'T08:00:00Z',links:{original:url}});const items=[make('AI 爆款动画复刻','https://x.com/a/status/123','2026-11-24'),make('AI 爆款动画复刻','https://x.com/a/status/124','2026-11-20'),make('AI 爆款动画复刻','https://www.douyin.com/video/123','2026-11-28')];const rows=JSON.parse(run('JSON.stringify(creativeDemandRows('+JSON.stringify([{name:'AIPick',items}])+',Date.now()))'));assert.equal(rows.length,2);assert.equal(rows[0].platform,'X');assert.ok(rows.every(r=>r.views===undefined));
 });
+
+ test('recent Jimeng milestone uses scoped first-party source mapping without claiming official log',()=>{
+ const {run}=setup({now:'2026-11-29T12:00:00+08:00'});
+ const config=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
+ const item=config.reviewedObservations.find(e=>e.id==='jimeng-short-drama-studio-20261026-reviewed');
+ const source=config.sources.find(s=>s.id===item.sourceId);
+ const app={sources:[source],events:[],reviewedObservations:[item]};
+ const count=a=>run('productChronicleTopics('+JSON.stringify(a)+',[]).find(t=>t.id==="product-jimeng").milestones.length');
+ assert.equal(count(app),1);
+ assert.equal(count({...app,sources:[{...source,id:"unrelated",vendor:"字节跳动"}]}),0);
+ assert.equal(count({...app,reviewedObservations:[{...item,verificationUrl:item.sourceUrl}]}),0);
+ });
