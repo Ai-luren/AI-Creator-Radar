@@ -605,8 +605,6 @@ APPLE_LOOKUP="https://itunes.apple.com/lookup?id=6503676563&country=cn&entity=so
 # Fixed app identities and store regions; never accept arbitrary lookup URLs.
 APPLE_STORES={
     "jimeng-ios-cn":(6503676563,"cn","即梦"),
-    "xiaoyunque-ios-cn":(6746231056,"cn","小云雀"),
-    "pippit-ios-sg":(6756709583,"sg","Pippit"),
     "dreamina-ios-sg":(6749606485,"sg","Dreamina"),
     "gemini-ios-us":(6477489729,"us","Google Gemini"),
 }
@@ -627,7 +625,7 @@ AIPICK_QUERIES={
     ("Higgsfield",None),("Flova",None),("TapNow",None),("LibTV",None),
     ("OiiOii",None),("Lovart",None),("Updream",None),("ShotLab",None),("Renoise",None),("Liblib",None),
     ("MiniMax",None),("Midjourney",None),("ElevenLabs",None),("Dreamina",None),
-    ("小云雀",None),("Pippit",None),("Gemini","ai-products")
+    ("Gemini","ai-products")
 }
 
 
@@ -666,7 +664,7 @@ def release_calendar_age(day, now):
     except (TypeError,ValueError):
         return None
 
-MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","小云雀","Pippit","即梦","Dreamina","Gemini")
+MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini")
 MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|SeedAudio|MAGI|Kling|可灵|Vidu|Wan|HappyHorse|Veo|Gemini|GPT[- ]Image|Nano Banana|Hailuo|海螺|PixVerse|MiniMax|Niji|Midjourney|Suno|ElevenLabs|Scribe|Eleven|HY[- ]?3D)(?:[ -]|\d|$)",re.I)
 def valid_watch_term(term):
     return isinstance(term,str) and len(term)<=80 and bool(MODEL_WATCH_NAME.match(term)) and bool(re.fullmatch(r"[\w .+\-]+",term)) and bool(re.search(r"\d",term))
@@ -1025,7 +1023,7 @@ PRODUCT_DISCOVERY_FEEDS={
     "aiguanchao-featured":"https://aiguanchao.com/feed/featured.xml",
     "kreatorflow-creator-news":"https://kreatorflow.ai/news/rss.xml",
 }
-DISCOVERY_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","小云雀","Pippit","Gemini")
+DISCOVERY_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini")
 def parse_product_discovery_feed(raw,source,now):
     """Public RSS titles and source pointers only; report date is not launch."""
     if PRODUCT_DISCOVERY_FEEDS.get(source.get("id"))!=source.get("url"):
