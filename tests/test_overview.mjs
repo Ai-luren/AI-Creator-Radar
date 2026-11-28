@@ -729,8 +729,8 @@ test('dated official comparison article is evidence of promotion, not first mode
 
 test('priority platform tracking includes official product responses without treating them as competitors',async()=>{
  const {run,node}=setup({query:'?view=feeds&briefing=competitors',now:'2026-11-28T12:00:00+08:00'});await run('loadData()');
- run("state.appUpdates={sources:[{id:'pippit-product',vendor:'Pippit',role:'first-party'}],events:[{sourceId:'pippit-product',claimType:'first-party-product-changelog',featureName:'MAGI-2',updateType:'model-integration',publisherCalendarDay:'2026-11-25',sourceUrl:'https://www.pippit.ai/updates'}]};state.modelReleases=[{modelName:'MAGI-2',vendor:'Sand.ai',publishedAt:'2026-11-24',modelFamilyId:'magi',modelVersionId:'v2',verifiedAt:'2026-11-26',evidenceType:'official-release',url:'https://sand.ai/blog/magi-2/'}];state.aihot.items=[];state.aipick={items:[]};render()");
- const out=node('content').innerHTML;assert.match(out,/一手产品动态/);assert.match(out,/Pippit/);assert.match(out,/小云雀/);assert.match(out,/Gemini/);
+ run("state.appUpdates={sources:[{id:'dreamina-ios-sg',vendor:'Dreamina',role:'first-party'}],events:[{sourceId:'dreamina-ios-sg',claimType:'first-party-product-changelog',featureName:'MAGI-2',updateType:'model-integration',publisherCalendarDay:'2026-11-25',sourceUrl:'https://dreamina.capcut.com/updates'}]};state.modelReleases=[{modelName:'MAGI-2',vendor:'Sand.ai',publishedAt:'2026-11-24',modelFamilyId:'magi',modelVersionId:'v2',verifiedAt:'2026-11-26',evidenceType:'official-release',url:'https://sand.ai/blog/magi-2/'}];state.aihot.items=[];state.aipick={items:[]};render()");
+ const out=node('content').innerHTML;assert.match(out,/一手产品动态/);assert.match(out,/Dreamina/);assert.doesNotMatch(out,/<h2>(?:Pippit|小云雀)<\/h2>/);assert.match(out,/Gemini/);
  assert.equal((out.match(/class="competitor-brand-section overview-panel"/g)||[]).length,8);
  assert.ok(out.indexOf('<h2>LibTV</h2>')<out.indexOf('<h2>Flova</h2>'));
  assert.match(out,/1 家有相关证据/);assert.match(out,/重点平台尚无相关证据/);
@@ -1205,3 +1205,12 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  run("setView('feeds',{briefingTab:'cases'})");await run('ensureViewData()');assert.match(node('content').innerHTML,/海外爆款与复刻线索/);assert.ok(node('content').innerHTML.includes('https://www.revid.ai/search'));
  const make=(title,url,day)=>({title,selected:true,publishedAt:day+'T08:00:00Z',links:{original:url}});const items=[make('AI 爆款动画复刻','https://x.com/a/status/123','2026-11-24'),make('AI 爆款动画复刻','https://x.com/a/status/124','2026-11-20'),make('AI 爆款动画复刻','https://www.douyin.com/video/123','2026-11-28')];const rows=JSON.parse(run('JSON.stringify(creativeDemandRows('+JSON.stringify([{name:'AIPick',items}])+',Date.now()))'));assert.equal(rows.length,2);assert.equal(rows[0].platform,'X');assert.ok(rows.every(r=>r.views===undefined));
 });
+
+ test('retired first-party brands are excluded from active tracking and chronicle cards',()=>{
+ const {run}=setup();
+ const config=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
+ assert.ok(!config.sources.some(s=>['小云雀','Pippit'].includes(s.vendor)));
+ assert.ok(!config.targetedDiscovery.queries.some(q=>['小云雀','Pippit'].includes(q.term)));
+ assert.equal(run("trackingBrands.includes('小云雀')||trackingBrands.includes('Pippit')"),false);
+ assert.equal(run("productChronicleTopics({},[]).some(t=>['product-xiaoyunque','product-pippit'].includes(t.id))"),false);
+ });
