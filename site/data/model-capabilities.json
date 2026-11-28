@@ -1,0 +1,204 @@
+{
+  "schema": "model-capabilities/v1",
+  "policy": "仅记录明确服务端点的官方文档规格，未核实字段省略；不同模式上限不保证同时可用。",
+  "items": [
+    {
+      "familyId": "seedance",
+      "versionId": "seedance-2-5",
+      "endpoint": "doubao-seedance-2-5-260628",
+      "scope": "火山方舟 API",
+      "verifiedOn": "2026-11-29",
+      "sources": [
+        "https://docs.volcengine.com/docs/ark/model-list?lang=zh&redirect=1",
+        "https://console.volcengine.com/ark/region:cn-beijing/docs/seedance-2-5"
+      ],
+      "specs": {
+        "resolution": "4K · 10bit",
+        "fps": 24,
+        "duration": "4–30秒",
+        "images": 30,
+        "videos": 10,
+        "audioRefs": 10,
+        "nativeAudio": "支持",
+        "keyframes": "首尾帧",
+        "editing": "编辑 / 延长"
+      },
+      "limits": "不同生成模式、分辨率和参考条件不可默认同时取上限；直接真人参考有使用限制。"
+    },
+    {
+      "familyId": "seedance",
+      "versionId": "seedance-2-0",
+      "endpoint": "doubao-seedance-2-0-260128",
+      "scope": "火山方舟 API",
+      "verifiedOn": "2026-11-29",
+      "sources": [
+        "https://docs.volcengine.com/docs/ark/model-list?lang=zh&redirect=1",
+        "https://console.volcengine.com/ark/region:cn-beijing/docs/seedance-2-5"
+      ],
+      "specs": {
+        "resolution": "4K · 10bit",
+        "fps": 24,
+        "duration": "4–15秒",
+        "images": 9,
+        "videos": 3,
+        "audioRefs": 3,
+        "nativeAudio": "支持",
+        "keyframes": "首尾帧",
+        "editing": "编辑 / 延长"
+      },
+      "limits": "规格为方舟标准版；不适用于 Fast / Mini。"
+    },
+    {
+      "familyId": "wan",
+      "versionId": "wan-3-0",
+      "endpoint": "wan3.0-video",
+      "scope": "阿里云百炼 API",
+      "verifiedOn": "2026-11-29",
+      "sources": [
+        "https://help.aliyun.com/en/model-studio/video-generate-edit-model"
+      ],
+      "specs": {
+        "resolution": "1080p",
+        "fps": 30,
+        "duration": "2–30秒",
+        "nativeAudio": "支持",
+        "keyframes": "首尾帧",
+        "editing": null
+      },
+      "limits": "全模态参考支持图片、视频、音频；单类素材数量未在此来源明确列出。"
+    },
+    {
+      "familyId": "wan",
+      "versionId": "wan-2-7-t2v",
+      "endpoint": "wan2.7-t2v",
+      "scope": "阿里云百炼 API",
+      "verifiedOn": "2026-11-29",
+      "sources": [
+        "https://help.aliyun.com/en/model-studio/video-generate-edit-model"
+      ],
+      "specs": {
+        "resolution": "1080p",
+        "fps": 30,
+        "duration": "2–15秒",
+        "nativeAudio": "支持",
+        "keyframes": null,
+        "editing": null
+      },
+      "limits": "文生视频接口；支持多镜头和音画同步。"
+    },
+    {
+      "familyId": "wan",
+      "versionId": "wan-2-7-i2v",
+      "endpoint": "wan2.7-i2v",
+      "scope": "阿里云百炼 API",
+      "verifiedOn": "2026-11-29",
+      "sources": [
+        "https://help.aliyun.com/en/model-studio/video-generate-edit-model"
+      ],
+      "specs": {
+        "resolution": "1080p",
+        "fps": 30,
+        "duration": "2–15秒",
+        "nativeAudio": "音频驱动",
+        "keyframes": "首尾帧",
+        "editing": "延续"
+      },
+      "limits": "图生视频接口；不把同系列编辑接口规格混入。"
+    },
+    {
+      "familyId": "wan",
+      "versionId": "wan-2-7-r2v",
+      "endpoint": "wan2.7-r2v-2026-06-12",
+      "scope": "阿里云百炼 API",
+      "verifiedOn": "2026-11-29",
+      "sources": [
+        "https://help.aliyun.com/en/model-studio/video-generate-edit-model"
+      ],
+      "specs": {
+        "resolution": "1080p",
+        "fps": 30,
+        "duration": "2–10秒",
+        "nativeAudio": null,
+        "keyframes": null,
+        "editing": null
+      },
+      "limits": "具体参考视频接口；多角色、ImageN/VideoN 引用。"
+    },
+    {
+      "familyId": "happyhorse",
+      "versionId": "happyhorse-1-0",
+      "endpoint": "happyhorse-1.0-r2v",
+      "scope": "阿里云百炼 API · 参考生视频",
+      "verifiedOn": "2026-11-29",
+      "sources": [
+        "https://help.aliyun.com/en/model-studio/video-generate-edit-model"
+      ],
+      "specs": {
+        "resolution": "1080p",
+        "fps": 24,
+        "duration": "3–15秒",
+        "nativeAudio": "支持",
+        "keyframes": null,
+        "editing": null
+      },
+      "limits": "仅参考生视频接口；编辑为独立端点。"
+    },
+    {
+      "familyId": "grok-imagine-video",
+      "versionId": "grok-imagine-video-1-5",
+      "endpoint": "grok-imagine-video-1.5",
+      "scope": "Grok API",
+      "verifiedOn": "2026-11-29",
+      "sources": [
+        "https://docs.x.ai/developers/model-capabilities/video/overview"
+      ],
+      "specs": {
+        "resolution": "1080p · 原生",
+        "duration": "1–15秒",
+        "images": 14,
+        "audioRefs": 3,
+        "nativeAudio": "支持 · 口型同步",
+        "keyframes": "首尾帧 + 4个中间帧",
+        "editing": "该接口不支持编辑/延长"
+      },
+      "limits": "参考生视频最高720p；1080p适用于文生/图生视频。3个声音参考为预设声音，自定义声音另有授权条件。"
+    },
+    {
+      "familyId": "grok-imagine-video",
+      "versionId": "grok-imagine-video-1-5-lite",
+      "endpoint": "grok-imagine-video-1.5-lite",
+      "scope": "Grok API",
+      "verifiedOn": "2026-11-29",
+      "sources": [
+        "https://docs.x.ai/developers/model-capabilities/video/overview"
+      ],
+      "specs": {
+        "resolution": "1080p · 超分",
+        "duration": "1–15秒",
+        "images": 0,
+        "audioRefs": 0,
+        "nativeAudio": "支持 · 口型同步",
+        "editing": "该接口不支持编辑/延长"
+      },
+      "limits": "1080p由720p超分；仅文生/图生视频，不支持多参考与中间帧。"
+    },
+    {
+      "familyId": "grok-imagine-video",
+      "versionId": "grok-imagine-video",
+      "endpoint": "grok-imagine-video",
+      "scope": "Grok API",
+      "verifiedOn": "2026-11-29",
+      "sources": [
+        "https://docs.x.ai/developers/model-capabilities/video/overview"
+      ],
+      "specs": {
+        "resolution": "720p",
+        "duration": "1–15秒",
+        "images": 7,
+        "nativeAudio": "支持",
+        "editing": "编辑 / 延长"
+      },
+      "limits": "参考生成最长10秒，编辑源片最长8.7秒，延长2–10秒。"
+    }
+  ]
+}
