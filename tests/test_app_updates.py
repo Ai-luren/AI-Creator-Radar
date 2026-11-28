@@ -51,6 +51,22 @@ class AppUpdatesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_store(payload,spec)
 
+    def test_renoise_releases_require_stable_tag_published_date_and_feature(self):
+        from scripts.collect_app_updates import parse_renoise_plugin_releases, RENOISE_PLUGIN_REPO
+        source={"id":"renoise-plugin-releases","url":RENOISE_PLUGIN_REPO}
+        tag="renoise--v1.33.3"
+        valid={"tag_name":tag,"html_url":RENOISE_PLUGIN_REPO+"/releases/tag/"+tag,"draft":False,"prerelease":False,"published_at":"2026-11-25T14:39:00Z","body":"* feat(model-routing): route MAGI-2 (1.33.3) by @author in https://github.com/example/pull/98"}
+        row=next(iter(parse_renoise_plugin_releases([valid,valid],source).values()))
+        self.assertEqual(row["publisherCalendarDay"],"2026-11-25")
+        self.assertEqual(row["productVersion"],"1.33.3")
+        self.assertIn("MAGI-2",row["featureName"])
+        self.assertNotIn("@author",row["featureName"])
+        self.assertEqual(row["claimType"],"first-party-plugin-release")
+        self.assertEqual(row["updateType"],"product-release")
+        for patch in ({"draft":True},{"prerelease":True},{"published_at":None},{"html_url":"https://github.com/other/repo/releases/tag/"+tag},{"body":"* fix: typo"},{"tag_name":"v1.33.3"}):
+            with self.assertRaises(ValueError):
+                parse_renoise_plugin_releases([{**valid,**patch}],source)
+
     def test_first_party_store_allowlist_matches_config_and_rejects_wrong_region_or_identity(self):
         import json
         from pathlib import Path
