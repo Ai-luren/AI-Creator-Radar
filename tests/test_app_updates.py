@@ -58,7 +58,9 @@ class AppUpdatesTests(unittest.TestCase):
         config=json.loads((Path(__file__).resolve().parents[1]/"config/app-update-sources.json").read_text(encoding="utf-8"))
         stores=[s for s in config["sources"] if s.get("type")=="apple-store-version"]
         self.assertEqual({s["id"] for s in stores},set(APPLE_STORES))
-        self.assertEqual(len(stores),5)
+        self.assertEqual({s['id'] for s in stores},{'jimeng-ios-cn','dreamina-ios-sg','gemini-ios-us'})
+        self.assertNotIn('xiaoyunque-ios-cn',APPLE_STORES)
+        self.assertNotIn('pippit-ios-sg',APPLE_STORES)
         for spec in stores:
             self.assertEqual(approved_store_url(spec),spec["lookupUrl"])
             for changed in ({"trackId":1},{"lookupUrl":"https://example.org/lookup"},{"url":"https://apps.apple.com/us/app/id1"},{"expectedName":"other"}):
