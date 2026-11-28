@@ -1121,3 +1121,21 @@ function overviewResearchEntry(row,action,releaseCount){return '<section class="
 function unifiedReleaseBody(releases,stages,promos,releaseRow,promoMatches,companyHtml,stageHtml,audioEmpty){ var unifiedRows=releases.map(function(x){return {day:x.publishedAt,html:releaseRow(x,promos.filter(function(post){return x.versions.some(function(v){return promoMatches(post,v)})}))}}).concat(stages.map(function(x){return {day:x.stageDate,html:releaseRow(Object.assign({},x,{publishedAt:x.stageDate,access:x.stage==='preview'?'官方公开预览 · 非首发日期':'官方模型服务上线 · 非首发日期'}),[])}})).sort(function(a,b){return String(b.day).localeCompare(String(a.day))});
  return state.releaseSort==='date'?(unifiedRows.length?'<section class="release-company"><div class="release-company-head"><h2>模型动态 · 时间倒序</h2><span>'+unifiedRows.length+' 条事件</span></div><div class="release-grid">'+unifiedRows.map(function(x){return x.html}).join('')+'</div></section>':empty(audioEmpty)):(companyHtml+stageHtml||empty(audioEmpty));
 }
+
+var videoSpecFields=[['resolution','最高输出'],['fps','输出帧率'],['duration','时长'],['images','参考图'],['videos','参考视频'],['audioRefs','参考音频/声音'],['nativeAudio','音频能力'],['keyframes','关键帧'],['editing','编辑能力']];
+function capabilityRows(families){
+ var ids=new Map((families||[]).filter(function(f){return f.category==='video'}).map(function(f){return [f.id,f]})),seen=new Set();
+ return (state.capabilities||[]).flatMap(function(c){var f=ids.get(c.familyId),v=f&&(f.versions||[]).find(function(v){return v.id===c.versionId}),key=c.familyId+'|'+c.versionId+'|'+c.endpoint;if(!v||!c.endpoint||!c.scope||!c.verifiedOn||!(c.sources||[]).some(creatorOriginalUrl)||!c.specs||seen.has(key))return [];seen.add(key);return [{record:c,family:f,version:v}]});
+}
+function capabilityValue(c,k){var value=c.specs[k];return value==null?'待核实':value===0?'不支持':String(value)+(k==='fps'?' fps':typeof value==='number'&&['images','videos','audioRefs'].includes(k)?' 个':'')}
+function capabilityEvidence(c){return '<small>'+esc(c.scope+' · 核对 '+c.verifiedOn)+'</small><p>'+esc(c.limits||'')+'</p><div class="model-detail-links">'+(c.sources||[]).map(function(u,i){return creatorLink(u,'官方文档 '+(i+1))}).join('')+'</div>'}
+function versionCapabilityMarkup(f,v){
+ if(f.category!=='video')return '';
+ var rows=capabilityRows([f]).filter(function(r){return r.version.id===v.id});
+ return rows.length?rows.map(function(r){var c=r.record;return '<div class="model-detail-note"><strong>官方接口能力 · '+esc(c.endpoint)+'</strong><dl class="model-detail-facts">'+videoSpecFields.map(function(k){return '<div><dt>'+esc(k[1])+'</dt><dd>'+esc(capabilityValue(c,k[0]))+'</dd></div>'}).join('')+'</dl>'+capabilityEvidence(c)+'</div>'}).join(''):'<p class="model-detail-note">暂无版本级官方规格核验；未知不等于不支持。</p>';
+}
+function videoCapabilityComparison(families){
+ if(state.modelCategory!=='video')return '';
+ var rows=capabilityRows(families),total=(families||[]).reduce(function(n,f){return n+(f.versions||[]).length},0),covered=new Set(rows.map(function(r){return r.family.id+'|'+r.version.id})).size;
+ return '<section class="overview-panel"><div class="section-head"><div><h2>视频模型能力对比</h2><p>按具体型号及官方服务端点比较，不等同于聚合平台实际开放能力。</p></div><span class="head-meta">'+covered+' / '+total+' 个筛选版本已有规格</span></div>'+(rows.length?'<div class="model-table-wrap" role="region" aria-label="视频能力对比，可横向滚动" tabindex="0"><table class="model-table capability-table"><thead><tr><th scope="col">型号 / 服务</th>'+videoSpecFields.map(function(k){return '<th scope="col">'+esc(k[1])+'</th>'}).join('')+'<th scope="col">使用限制 / 证据</th></tr></thead><tbody>'+rows.map(function(r){var c=r.record;return '<tr><td><button type="button" class="model-row-open" data-model-open="'+esc(r.family.id)+'" data-model-version="'+esc(r.version.id)+'">'+esc(r.version.name)+'</button><small class="model-row-note">'+esc(c.scope)+'</small></td>'+videoSpecFields.map(function(k){return '<td>'+esc(capabilityValue(c,k[0]))+'</td>'}).join('')+'<td>'+capabilityEvidence(c)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="overview-empty">当前筛选下暂无版本级核实规格。</p>')+'<p class="page-desc">未知项不写作不支持；不同模式的最大分辨率、时长及素材数量可能不能同时达到。其余版本保留在下方目录，逐步补证。</p></section>';
+}
