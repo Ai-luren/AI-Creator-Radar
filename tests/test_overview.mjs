@@ -117,8 +117,8 @@ test('direct version links survive reload, unknown version degrades to family',a
  const b=setup({query:'?view=models&model=seedance&version=unknown'});await b.run('loadAllForTests()');assert.equal(b.run('state.selectedVersionId'),null);assert.match(b.node('content').innerHTML,/具体型号不存在/);b.run('render()');assert.match(b.node('content').innerHTML,/具体型号不存在/);b.run("setView('overview')");assert.doesNotMatch(b.node('content').innerHTML,/具体型号不存在/);
 });
 test('page filters and deep links survive browser back',async()=>{
- const {run}=setup();await run('loadAllForTests()');run("setView('today',{releaseMode:'announcements'});state.releaseCategory='video';state.query='Seed';render();window.scrollY=380;setView('feeds',{briefingTab:'selected'});window.history.back()");
- assert.equal(run('state.view'),'today');assert.equal(run('state.releaseMode'),'announcements');assert.equal(run('state.releaseCategory'),'video');assert.equal(run('state.query'),'Seed');assert.equal(run('window.scrollY'),380);
+ const {run}=setup();await run('loadAllForTests()');run("setView('today',{releaseMode:'confirmed'});state.releaseCategory='video';state.query='Seed';render();window.scrollY=380;setView('feeds',{briefingTab:'selected'});window.history.back()");
+ assert.equal(run('state.view'),'today');assert.equal(run('state.releaseMode'),'confirmed');assert.equal(run('state.releaseCategory'),'video');assert.equal(run('state.query'),'Seed');assert.equal(run('window.scrollY'),380);
 });
 
 test('rankings search indexes visible source rows and keeps task identity',async()=>{
@@ -135,7 +135,7 @@ test('grouped release list, recent known date and readable briefing preserve sou
  const {run,node}=setup();await run('loadAllForTests()');run("setView('today',{releaseWindow:'30'})");
  const hasReleases=run("(state.modelReleases||[]).some(x=>releaseCategoryOrder(x.category)<99&&withinDays(x.publishedAt,30,new Date()))");
  if(hasReleases){assert.match(node('content').innerHTML,/class="release-main"/);assert.match(node('content').innerHTML,/class="release-actions"/);assert.match(node('content').innerHTML,/data-model-version=/)}
- else{assert.doesNotMatch(node('content').innerHTML,/class="release-main"/);assert.match(node('content').innerHTML,/最近 30 天没有符合当前筛选的已核实发布事件/)}
+ else{assert.doesNotMatch(node('content').innerHTML,/class="release-main"/);assert.match(node('content').innerHTML,/最近 30 天没有符合当前筛选的已核实模型动态/)}
  run("setView('models')");assert.match(node('content').innerHTML,/最近发布日期/);assert.match(node('content').innerHTML,/table-scroll-hint/);
  run("setView('feeds')");assert.doesNotMatch(node('content').innerHTML,/class="briefing-intro"/);assert.match(node('content').innerHTML,/briefing-original-links/);
 });
@@ -285,7 +285,7 @@ test('resource summaries and favorites do not change source data',async()=>{
 
 test('verified service stages remain outside release event counts',async()=>{
  const {run,node}=setup();await run('loadAllForTests()');assert.ok(run('Array.isArray(state.modelReleaseData.verifiedStages)'));assert.ok(run("state.modelReleaseData.verifiedStages.every(x=>!state.modelReleases.some(y=>y.id===x.id))"));
- run("setView('today',{releaseCategory:'music'})");assert.match(node('content').innerHTML,/已核实模型上线阶段|当前时间范围没有已核实/);
+ run("setView('today',{releaseCategory:'music'})");assert.match(node('content').innerHTML,/已核实服务阶段|没有符合当前筛选的已核实模型动态/);
 });
 
 test('Scribe variants form one reviewed batch with two preserved versions',()=>{
@@ -327,9 +327,9 @@ test('program page renders both pre-collection and post-collection link snapshot
 
 test('official announcement route renders verified stages without raw discovery',async()=>{
  const {run,node,requested}=setup({query:'?view=today&status=announcements'});await run('loadData()');
- assert.ok(!requested.includes('model-updates.json'));assert.match(node('content').innerHTML,/已核实公告/);
+ assert.ok(!requested.includes('model-updates.json'));assert.match(node('content').innerHTML,/模型动态/);assert.equal(run('state.releaseMode'),'confirmed');
  run("state.modelReleaseData.pending.push({official:true,title:'Raw official candidate',vendor:'Example',category:'video',url:'https://example.com/news',publishedAt:new Date().toISOString().slice(0,10)});state.modelReleaseData.verifiedStages.push({id:'test-stage',stage:'api-availability',stageDate:new Date().toISOString().slice(0,10),modelName:'Verified service stage',vendor:'Example',category:'video',url:'https://example.com/stage',verifiedAt:new Date().toISOString().slice(0,10)});render()");
- assert.match(node('content').innerHTML,/Verified service stage/);assert.doesNotMatch(node('content').innerHTML,/Raw official candidate|class="release-company"/);
+ assert.match(node('content').innerHTML,/Verified service stage/);assert.doesNotMatch(node('content').innerHTML,/Raw official candidate/);
 });
 
 test('ranked MAGI-2 has the same model family and version IDs as its release',async()=>{
@@ -369,7 +369,7 @@ test('latest briefing date is shared across sources and fixed before search or c
  assert.equal(run('latestBriefingDay()'),'2026-11-26');const events=JSON.parse(run('JSON.stringify(combinedNews(latestBriefingDay()))'));assert.equal(events.length,2);assert.ok(events.every(e=>e.day==='2026-11-26'&&e.rows.every(r=>r.day==='2026-11-26')));assert.equal(run('latestDigest(state.aihotDaily,latestBriefingDay()).items.length'),0);assert.equal(run('latestSelectedNews(latestBriefingDay()).length'),1);run("state.query='昨日旧报道'");assert.equal(run('latestBriefingDay()'),'2026-11-26');assert.equal(run('combinedNews(latestBriefingDay()).filter(newsMatches).length'),0);
 });
 
-test('V3.5 separates formal releases from service stages',async()=>{const {run,node}=setup();await run('loadAllForTests()');assert.doesNotMatch(node('content').innerHTML,/overview-stage-count|overview-count-track/);run("setView('today',{releaseMode:'confirmed',releaseCategory:'all'})");assert.doesNotMatch(node('content').innerHTML,/\+\s*\d+\s*上线|已核实模型上线阶段|data-release-mode="all"/);run("setView('today',{releaseMode:'announcements',releaseCategory:'all',releaseWindow:'30'})");assert.match(node('content').innerHTML,/官方公告/);if(run("(state.modelReleaseData.verifiedStages||[]).some(x=>withinDays(x.stageDate,30,new Date()))"))assert.match(node('content').innerHTML,/已核实模型上线阶段/);});
+test('model dynamics merges reading while keeping service stages out of formal counts',async()=>{const {run,node}=setup();await run('loadAllForTests()');assert.doesNotMatch(node('content').innerHTML,/overview-stage-count|overview-count-track/);run("setView('today',{releaseMode:'confirmed',releaseCategory:'all',releaseWindow:'30'})");assert.match(node('content').innerHTML,/模型动态/);assert.doesNotMatch(node('content').innerHTML,/data-release-mode="announcements"/);if(run("(state.modelReleaseData.verifiedStages||[]).some(x=>withinDays(x.stageDate,30,new Date()))"))assert.match(node('content').innerHTML,/服务上线|公开预览/);});
 
 test('V3.5 model library defaults to strict latest dated family order and unknowns last',async()=>{
  const {run,node}=setup({query:'?view=models&category=video'});await run('loadAllForTests()');
@@ -393,7 +393,7 @@ test('V3.6 audio leaves are mutually exclusive and overview only counts formal r
  run("setView('overview')");assert.equal((node('content').innerHTML.match(/class="overview-category(?: zero)?"/g)||[]).length,4);
  for(const mode of ['confirmed','pending','announcements'])for(const c of ['all','video','image','llm','audio','music','speech','audio-other']){
   run("setView('today',{releaseMode:"+JSON.stringify(mode)+",releaseCategory:"+JSON.stringify(c)+"})");assert.doesNotMatch(node('content').innerHTML,/\+\s*\d+\s*上线/);
-  if(mode==='confirmed')assert.doesNotMatch(node('content').innerHTML,/已核实模型上线阶段/);
+  assert.doesNotMatch(node('content').innerHTML,/data-release-mode="announcements"/);
  }
 });
 
@@ -401,7 +401,7 @@ test('expired snapshot is a legitimate empty release window, not a broken page',
  const {run,node}=setup({now:snapshotTime+60*86400000});await run('loadAllForTests()');
  run("setView('today',{releaseMode:'confirmed',releaseWindow:'30',releaseCategory:'all'})");
  assert.doesNotMatch(node('content').innerHTML,/class="release-main"/);
- assert.match(node('content').innerHTML,/最近 30 天没有符合当前筛选的已核实发布事件/);
+ assert.match(node('content').innerHTML,/最近 30 天没有符合当前筛选的已核实模型动态/);
  run("setView('overview')");
  assert.equal(run('overviewSummary(new Date()).confirmed.length'),0);
  assert.match(node('content').innerHTML,/同步延迟/);
@@ -549,7 +549,7 @@ test('platform coverage displays measured originals, hot mentions and unexecuted
 
 
 test('recent release view defaults to seven days in reverse publication order',async()=>{
- const {run}=setup({query:'?view=today'});await run('loadAllForTests()');assert.equal(run('state.releaseWindow'),'3');assert.equal(run('state.releaseSort'),'date');
+ const {run}=setup({query:'?view=today'});await run('loadAllForTests()');assert.equal(run('state.releaseWindow'),'7');assert.equal(run('state.releaseSort'),'date');
 });
 
  test('product updates use publisher dates instead of fresh observation clocks and preserve provider links',async()=>{const {run,node}=setup({query:'?view=today&status=apps&days=7',now:'2026-11-28T12:00:00+08:00'});await run('loadAllForTests()');run(`state.appUpdates={events:[{featureName:'Old imported feature',publisherCalendarDay:'2026-11-01',claimType:'first-party-product-changelog',observedAt:'2026-11-28T00:00:00Z',sourceUrl:'https://example.com/old'},{featureName:'Newer publisher feature',publisherCalendarDay:'2026-11-27',claimType:'first-party-product-changelog',observedAt:'2026-11-27T00:00:00Z',sourceUrl:'https://example.com/new'},{featureName:'Earlier publisher feature',publisherCalendarDay:'2026-11-24',claimType:'first-party-product-changelog',observedAt:'2026-11-28T01:00:00Z',sourceUrl:'https://example.com/earlier'},{modelName:'Undated visible model',observedAt:'2026-11-28T00:00:00Z',sourceUrl:'https://example.com/model'}],targetedDiscovery:{queries:[{label:'Higgsfield',term:'Higgsfield',provider:'AIHOT'},{label:'Higgsfield',term:'Higgsfield',provider:'AIPick'}]}};render()`);let out=node('content').innerHTML;assert.doesNotMatch(out,/Old imported feature/);assert.ok(out.indexOf('Newer publisher feature')<out.indexOf('Earlier publisher feature'));assert.match(out,/日期待确认的近期自动观察/);assert.match(out,/观察时间 · 非发布日期/);assert.match(out,/https:\/\/aihot\.news\/api\/v1\/items[^"]*q=Higgsfield[^"]*"[^>]*>Higgsfield · AIHOT/);assert.match(out,/https:\/\/aipick\.news\/api\/v1\/items[^"]*q=Higgsfield[^"]*"[^>]*>Higgsfield · AIPick/);run("state.releaseWindow='30';render()");assert.match(node('content').innerHTML,/Old imported feature/);});
@@ -1189,4 +1189,19 @@ test('competitor card freshness is source coverage, not event or availability co
  const html=run('competitorSourceReadMarkup('+JSON.stringify(app)+',"Higgsfield",Date.now())');assert.match(html,/近12小时有效读源 1\/3/);assert.match(html,/1 个最近读取失败/);assert.match(html,/不代表完整更新覆盖/);
  assert.match(run('competitorSourceReadMarkup('+JSON.stringify(app)+',"Renoise",Date.now())'),/仅有导航入口/);
  assert.match(run('competitorSourceReadMarkup('+JSON.stringify(app)+',"ShotLab",Date.now())'),/尚无官方自动读源/);
+});
+
+test('legacy 3-day announcement URLs converge on seven-day model dynamics',async()=>{
+ const {run,node}=setup({query:'?view=today&days=3&status=announcements',now:'2026-11-29T12:00:00+08:00'});await run('loadAllForTests()');
+ assert.equal(run('state.releaseWindow'),'7');assert.equal(run('state.releaseMode'),'confirmed');assert.match(node('content').innerHTML,/模型动态/);
+ assert.doesNotMatch(node('content').innerHTML,/data-release-mode="announcements"|<option value="3"/);
+ assert.equal(run("currentChronicleTopics().some(t=>t.id==='product-gemini')"),false);assert.equal(run("currentChronicleTopics().some(t=>t.id==='google')"),true);
+ run("setView('overview')");assert.match(node('content').innerHTML,/今日研究入口|竞品功能与工作流/);
+});
+
+test('overseas creative reading is visible from overview and competitor tabs, with seven-day original-post evidence',async()=>{
+ const {run,node}=setup({now:'2026-11-29T12:00:00+08:00'});await run('loadAllForTests()');assert.match(node('content').innerHTML,/data-briefing-target="cases"/);
+ run("setView('feeds',{briefingTab:'competitors'})");await run('ensureViewData()');assert.match(node('content').innerHTML,/data-briefing="cases">海外爆款/);
+ run("setView('feeds',{briefingTab:'cases'})");await run('ensureViewData()');assert.match(node('content').innerHTML,/海外爆款与复刻线索/);assert.ok(node('content').innerHTML.includes('https://www.revid.ai/search'));
+ const make=(title,url,day)=>({title,selected:true,publishedAt:day+'T08:00:00Z',links:{original:url}});const items=[make('AI 爆款动画复刻','https://x.com/a/status/123','2026-11-24'),make('AI 爆款动画复刻','https://x.com/a/status/124','2026-11-20'),make('AI 爆款动画复刻','https://www.douyin.com/video/123','2026-11-28')];const rows=JSON.parse(run('JSON.stringify(creativeDemandRows('+JSON.stringify([{name:'AIPick',items}])+',Date.now()))'));assert.equal(rows.length,2);assert.equal(rows[0].platform,'X');assert.ok(rows.every(r=>r.views===undefined));
 });
