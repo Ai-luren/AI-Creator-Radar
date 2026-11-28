@@ -80,7 +80,7 @@ try{
    if(view==='models'&&viewport.width>=1200){const fit=await page.locator('.model-table').evaluate(el=>({width:el.scrollWidth,container:el.parentElement.clientWidth}));assert.ok(fit.width<=fit.container+2,'model table horizontal overflow '+JSON.stringify(fit));}
    if(view==='platforms'){const fav=page.locator('.platform-favorite').first();if(await fav.count()){const checkCenter=async()=>{const delta=await fav.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.querySelector('svg').getBoundingClientRect();return {x:Math.abs(a.x+a.width/2-b.x-b.width/2),y:Math.abs(a.y+a.height/2-b.y-b.height/2)}});assert.ok(delta.x<=1&&delta.y<=1,'favorite star not centered '+JSON.stringify(delta));};await checkCenter();await fav.click();await checkCenter();await fav.click();}}
    if(viewport.width>=1440&&['practice','platforms'].includes(view)){const grid=page.locator(view==='practice'?'.practice-grid':'.platform-grid').first();if(await grid.count())assert.equal(await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),4);}
-   if(view==='today'){const expected=await page.evaluate(()=>releaseEvents((state.modelReleases||[]).filter(x=>releaseCategoryOrder(x.category)<99&&withinDays(x.publishedAt,Number(state.releaseWindow),new Date()))).length);if(expected)assert.ok(await page.locator('.release-main').count()>0);else{assert.equal(await page.locator('.release-main').count(),0);assert.match(await page.locator('#content').textContent(),/最近 3 天没有符合当前筛选的已核实发布事件/);}}
+   if(view==='today'){const expected=await page.evaluate(()=>releaseEvents((state.modelReleases||[]).filter(x=>releaseCategoryOrder(x.category)<99&&withinDays(x.publishedAt,Number(state.releaseWindow),new Date()))).length+(state.modelReleaseData.verifiedStages||[]).filter(x=>withinDays(x.stageDate,Number(state.releaseWindow),new Date())).length);if(expected)assert.ok(await page.locator('.release-main').count()>0);else{assert.equal(await page.locator('.release-main').count(),0);assert.match(await page.locator('#content').textContent(),/最近 7 天没有符合当前筛选的已核实模型动态/);}}
    if(view==='overview'){assert.equal(loaded.size,5);assert.ok(!loaded.has('models.json'));assert.ok(!loaded.has('unified-rankings.json'))}if(view==='rankings')assert.deepEqual([...loaded],['unified-rankings.json']);page.off('request',capture);
    console.log('DATA '+label+' '+view+' '+loaded.size+' requests');
   });
@@ -128,24 +128,23 @@ try{
   });
   if(viewport.width!==360)await check('release controls',async()=>{
    await page.goto(base+'?view=today',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
-   if(viewport.width<761){assert.equal(await page.locator('[data-release-category-select]').isVisible(),true);await page.locator('[data-release-category-select]').selectOption('video');assert.equal(await page.evaluate(()=>state.releaseCategory),'video');await page.locator('[data-release-category-select]').selectOption('all')}assert.deepEqual(await page.locator('[data-release-mode]').evaluateAll(els=>els.map(el=>el.dataset.releaseMode)),['confirmed','announcements','apps']);await page.locator('[data-release-window]').selectOption('7');assert.equal(await page.evaluate(()=>state.releaseWindow),'7');
+   if(viewport.width<761){assert.equal(await page.locator('[data-release-category-select]').isVisible(),true);await page.locator('[data-release-category-select]').selectOption('video');assert.equal(await page.evaluate(()=>state.releaseCategory),'video');await page.locator('[data-release-category-select]').selectOption('all')}assert.deepEqual(await page.locator('[data-release-mode]').evaluateAll(els=>els.map(el=>el.dataset.releaseMode)),['confirmed','apps']);await page.locator('[data-release-window]').selectOption('7');assert.equal(await page.evaluate(()=>state.releaseWindow),'7');
    await page.locator('[data-release-sort-select]').selectOption('date');assert.equal(await page.evaluate(()=>state.releaseSort),'date');
    await page.screenshot({path:path.join(out,label+'-release-controls.png')});
    await page.goto(base+'?view=today&status=pending',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    assert.equal(await page.evaluate(()=>state.releaseMode),'confirmed');
    assert.equal(await page.locator('[data-release-mode="pending"],.release-review-label').count(),0);
    assert.ok(await page.evaluate(()=>Array.isArray(state.modelReleaseData.pending)),'internal queue retained even when empty');
-   await page.locator('[data-release-mode="announcements"]').click();await page.waitForFunction(()=>state.dataReady);
-   assert.equal(await page.locator('.release-review-label').count(),0);
-   assert.ok(await page.evaluate(()=>Array.from(document.querySelectorAll('.release-card h3')).every(el=>state.modelReleaseData.verifiedStages.some(s=>s.modelName===el.textContent))),'announcements only validated stages');
+   await page.goto(base+'?view=today&status=announcements&days=3',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
+   assert.equal(await page.evaluate(()=>state.releaseMode),'confirmed');
+   assert.equal(await page.evaluate(()=>state.releaseWindow),'7');
+   assert.equal(await page.locator('.release-review-label,[data-release-mode="announcements"]').count(),0);
    assert.equal(await page.evaluate(()=>Object.keys(dataRequests).includes('announcements')),false);
    await page.locator('[data-release-mode="apps"]').click();await page.waitForFunction(()=>state.dataReady&&state.appUpdates);
    assert.equal(await page.locator('[data-release-mode="apps"]').getAttribute('aria-pressed'),'true');
    assert.ok(new URL(page.url()).searchParams.get('status')==='apps');
    assert.equal(await page.locator('[data-release-window]').isVisible(),true);
-   assert.equal(await page.locator('[data-release-window]').inputValue(),'3');
-   await page.locator('[data-release-window]').selectOption('3');
-   assert.equal(await page.evaluate(()=>state.releaseWindow),'3');
+   assert.equal(await page.locator('[data-release-window]').inputValue(),'7');
    await page.locator('[data-release-window]').selectOption('30');
    assert.equal(await page.evaluate(()=>state.releaseWindow),'30');
    await page.locator('[data-release-window]').selectOption('7');
