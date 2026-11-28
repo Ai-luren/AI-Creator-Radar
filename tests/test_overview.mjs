@@ -1205,3 +1205,12 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  run("setView('feeds',{briefingTab:'cases'})");await run('ensureViewData()');assert.match(node('content').innerHTML,/海外爆款与复刻线索/);assert.ok(node('content').innerHTML.includes('https://www.revid.ai/search'));
  const make=(title,url,day)=>({title,selected:true,publishedAt:day+'T08:00:00Z',links:{original:url}});const items=[make('AI 爆款动画复刻','https://x.com/a/status/123','2026-11-24'),make('AI 爆款动画复刻','https://x.com/a/status/124','2026-11-20'),make('AI 爆款动画复刻','https://www.douyin.com/video/123','2026-11-28')];const rows=JSON.parse(run('JSON.stringify(creativeDemandRows('+JSON.stringify([{name:'AIPick',items}])+',Date.now()))'));assert.equal(rows.length,2);assert.equal(rows[0].platform,'X');assert.ok(rows.every(r=>r.views===undefined));
 });
+
+test('video capability comparison resolves exact canonical IDs and retains mode-specific evidence',async()=>{
+ const {run,node,requested}=setup({query:'?view=models&category=video'});await run('loadAllForTests()');
+ assert.ok(requested.includes('model-capabilities.json'));assert.match(node('content').innerHTML,/视频模型能力对比/);
+ const rows=JSON.parse(run('JSON.stringify(capabilityRows(libraryModels()).map(r=>({id:r.version.id,record:r.record})))'));assert.equal(rows.length,10);
+ assert.equal(rows.find(r=>r.id==='seedance-2-5').record.specs.resolution,'4K · 10bit');assert.equal(rows.find(r=>r.id==='seedance-2-5').record.specs.images,30);assert.match(rows.find(r=>r.id==='grok-imagine-video-1-5').record.limits,/720p/);
+ run("openModelDetails('seedance','seedance-2-5')");await run('ensureViewData()');assert.match(node('content').innerHTML,/官方接口能力/);assert.match(node('content').innerHTML,/doubao-seedance-2-5-260628/);
+ assert.equal(run("capabilityValue({specs:{}},'fps')"),'待核实');assert.equal(run("capabilityValue({specs:{images:0}},'images')"),'不支持');
+});
