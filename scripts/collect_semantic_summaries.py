@@ -116,6 +116,134 @@ def enrich(doc,queue,now,model,provider):
     return True
 
 
+def useful_chinese(value):
+    text=str(value or "").strip()
+    return len(re.findall(r"[\u3400-\u9fff]",text))>=8 and not re.search(
+        r"^(?:官方(?:更新|日志|模型目录|版本文档|产品页面)|已核实|两条不同官方|请查看官方|暂无可靠)|具体(?:发布阶段|能力|开放范围)待",text)
+
+
+def reviewed_keys(js_path):
+    """Count exact reviewed entries, without executing or modifying the frontend."""
+    try:
+        text=js_path.read_text(encoding="utf-8").split("var reviewedProductSummaries=",1)[1]
+        rows=json.JSONDecoder().raw_decode(text)[0]
+        return {(r[0],r[1],r[2],r[4]) for r in rows if len(r)==5 and useful_chinese(r[3])}
+    except (OSError,ValueError,IndexError,TypeError):
+        return set()
+
+
+def product_key(event):
+    return (event.get("sourceId"),event.get("publisherCalendarDay"),event.get("featureName"),event.get("sourceUrl"))
+
+
+def model_candidate(row,updates):
+    """Only verified releases with exact evidence; do not manufacture capabilities."""
+    if row.get("evidenceType") not in {"official-release","official-model-card"} or not row.get("verifiedAt"):
+        return None
+    title=row.get("modelName")
+    url=row.get("url")
+    day=str(row.get("publishedAt") or "")[:10]
+    if not all(isinstance(x,str) and x for x in (row.get("id"),title,url,row.get("modelFamilyId"),row.get("modelVersionId"),day)):
+        return None
+    if useful_chinese(row.get("summary")):
+        return None
+    body=str(row.get("summary") or "").strip()
+    # Prefer a substantive exact official update. Do not use a different date,
+    # sibling family, or marketing text from a shared product directory.
+    matches={str(u.get("summary") or "").strip() for u in updates
+             if u.get("official") is True and u.get("modelId")==row["modelFamilyId"] and u.get("url")==url
+             and str(u.get("publishedAt") or "")[:10]==day and u.get("updateType") in {"release","model-release","model-card"}
+             and title.casefold() in str(u.get("title") or "").casefold()}
+    matches={x for x in matches if 60<=len(x)<=2200}
+    if len(matches)==1:
+        body=next(iter(matches))
+    # Canonical English release description is already tied to the release.
+    # Chinese verification boilerplate cannot support a capability paraphrase.
+    if not 60<=len(body)<=2200 or (re.search(r"[\u3400-\u9fff]",body) and not useful_chinese(body)):
+        return None
+    if body==title or re.search(r"^(?:official model directory|official release title|release date verified|官方模型目录|两条不同官方)",body,re.I):
+        return None
+    identity=[row["id"],row["modelFamilyId"],row["modelVersionId"],title,url,day,body]
+    fingerprint=hashlib.sha256(json.dumps(identity,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+    return {"id":"model:"+row["id"],"day":day,"title":title,"sourceUrl":url,"body":body,
+            "hash":hashlib.sha256(body.encode()).hexdigest(),"fingerprint":fingerprint}
+
+
+def cached_model_reading(row,updates,cache):
+    candidate=model_candidate(row,updates)
+    entry=cache.get(row.get("id"),{})
+    if candidate and isinstance(entry,dict) and entry.get("fingerprint")==candidate["fingerprint"] and useful_chinese(entry.get("summary")):
+        return entry["summary"]
+    return ""
+
+
+def enrich_combined(doc,queue,releases,updates,now,model,provider,reviewed=()):
+    """Share the same daily cap, evidence checks and one provider request."""
+    cache=doc.get("semanticModelSummaries",{})
+    if not isinstance(cache,dict):
+        cache={}
+    recent=(now.astimezone(timezone(timedelta(hours=8))).date()-timedelta(days=6)).isoformat()
+    rows=[r for r in releases if str(r.get("publishedAt") or "")[:10]>=recent]
+    candidates={}
+    for r in rows:
+        c=model_candidate(r,updates)
+        if c and not cached_model_reading(r,updates,cache):
+            candidates[c["id"]]=c
+    # Exclude already-reviewed product entries before consuming the quota.
+    allowed={e["id"] for e in doc.get("events",[]) if product_key(e) not in reviewed}
+    queue=[r for r in queue if isinstance(r,dict) and r.get("id") in allowed]
+    synthetic=[{"id":c["id"],"claimType":"first-party-product-changelog","featureName":c["title"],
+                "sourceUrl":c["sourceUrl"],"publisherCalendarDay":c["day"],"semanticEvidenceHash":c["hash"]}
+               for c in candidates.values()]
+    combined={"events":doc.get("events",[])+synthetic,"semanticSummaryStatus":doc.get("semanticSummaryStatus",{})}
+    changed=enrich(combined,queue+list(candidates.values()),now,model,provider)
+    if changed:
+        doc["semanticSummaryStatus"]=combined["semanticSummaryStatus"]
+        for e in synthetic:
+            if e.get("semanticSummaryZh"):
+                c=candidates[e["id"]]
+                cache[e["id"][6:]]={"fingerprint":c["fingerprint"],"summary":e["semanticSummaryZh"],"model":model}
+        doc["semanticModelSummaries"]=cache
+    return changed
+
+
+def coverage_report(doc,releases,updates,now,reviewed=()):
+    """Coverage proxy, not a semantic accuracy test or a recall metric."""
+    today=now.astimezone(timezone(timedelta(hours=8))).date()
+    start=(today-timedelta(days=6)).isoformat()
+    end=today.isoformat()
+    product={"total":0,"reviewed":0,"offline":0,"semantic":0,"pendingWithEvidenceHash":0,"missingEvidenceOrFallback":0}
+    for e in doc.get("events",[]):
+        if e.get("claimType") not in CLAIMS or not start<=str(e.get("publisherCalendarDay") or "")<=end:
+            continue
+        product["total"]+=1
+        if product_key(e) in reviewed:
+            product["reviewed"]+=1
+        elif useful_chinese(e.get("summaryZh")):
+            product["offline"]+=1
+        elif useful_chinese(e.get("semanticSummaryZh")):
+            product["semantic"]+=1
+        elif e.get("semanticEvidenceHash"):
+            product["pendingWithEvidenceHash"]+=1
+        else:
+            product["missingEvidenceOrFallback"]+=1
+    model={"total":0,"canonicalChinese":0,"semantic":0,"pendingWithEvidence":0,"missingEvidenceOrFallback":0}
+    cache=doc.get("semanticModelSummaries") or {}
+    for r in releases:
+        if not start<=str(r.get("publishedAt") or "")[:10]<=end:
+            continue
+        model["total"]+=1
+        if useful_chinese(r.get("summary")):
+            model["canonicalChinese"]+=1
+        elif cached_model_reading(r,updates,cache):
+            model["semantic"]+=1
+        elif model_candidate(r,updates):
+            model["pendingWithEvidence"]+=1
+        else:
+            model["missingEvidenceOrFallback"]+=1
+    return {"windowStart":start,"windowEnd":end,"product":product,"model":model}
+
+
 def atomic_write(path,doc):
     with tempfile.NamedTemporaryFile(mode="w",encoding="utf-8",dir=path.parent,delete=False) as f:
         temp=Path(f.name)
@@ -131,29 +259,37 @@ def atomic_write(path,doc):
 
 def main():
     raw=os.environ.get("RADAR_SUMMARY_QUEUE")
-    if not raw:
-        return 0
-    path=Path(raw)
+    path=Path(raw) if raw else None
     try:
-        if not path.is_file():
-            return 0
-        if os.environ.get("RADAR_SUMMARY_ENABLED")!="true" or not os.environ.get("RADAR_SUMMARY_API_KEY") or not os.environ.get("RADAR_SUMMARY_MODEL"):
-            print("Semantic summary provider disabled or unconfigured")
-            return 0
-        queue=json.loads(path.read_text(encoding="utf-8"))
+        queue=json.loads(path.read_text(encoding="utf-8")) if path and path.is_file() else []
         target=ROOT/"site/data/app-updates.json"
         doc=json.loads(target.read_text(encoding="utf-8"))
-        model=os.environ["RADAR_SUMMARY_MODEL"]
-        if enrich(doc,queue,datetime.now(timezone.utc),model,lambda rows:request_summaries(rows,model,os.environ["RADAR_SUMMARY_API_KEY"])):
-            atomic_write(target,doc)
-            print("Semantic summary status:",doc["semanticSummaryStatus"])
+        releases=json.loads((ROOT/"site/data/model-releases-30d.json").read_text(encoding="utf-8")).get("items",[])
+        updates=json.loads((ROOT/"site/data/model-updates.json").read_text(encoding="utf-8")).get("items",[])
+        reviewed=reviewed_keys(ROOT/"site/creator-intel.js")
+        now=datetime.now(timezone.utc)
+        enabled=os.environ.get("RADAR_SUMMARY_ENABLED")=="true" and bool(os.environ.get("RADAR_SUMMARY_API_KEY")) and bool(os.environ.get("RADAR_SUMMARY_MODEL"))
+        if enabled:
+            model=os.environ["RADAR_SUMMARY_MODEL"]
+            if enrich_combined(doc,queue,releases,updates,now,model,lambda rows:request_summaries(rows,model,os.environ["RADAR_SUMMARY_API_KEY"]),reviewed):
+                atomic_write(target,doc)
+                print("Semantic summary status:",doc["semanticSummaryStatus"])
+        else:
+            print("Semantic summary provider disabled or unconfigured")
+        report=coverage_report(doc,releases,updates,now,reviewed)
+        report["providerEnabled"]=enabled
+        print("Reading summary coverage (not accuracy):",json.dumps(report,ensure_ascii=False))
+        if os.environ.get("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as out:
+                out.write("\n### Reading summary coverage (not semantic accuracy)\n\n"+json.dumps(report,ensure_ascii=False)+"\n")
     except (OSError,ValueError,KeyError,TypeError,AttributeError):
         print("Optional semantic summary unavailable; snapshot retained")
     finally:
-        try:
-            path.unlink(missing_ok=True)
-        except OSError:
-            pass
+        if path:
+            try:
+                path.unlink(missing_ok=True)
+            except OSError:
+                pass
     return 0
 
 
