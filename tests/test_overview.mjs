@@ -837,7 +837,7 @@ test('older official product history is retained beyond the recent-news window',
 test('reviewed LibTV product milestones are explicit media evidence, not official or recent launch observations',async()=>{
  const {run,node}=setup({query:'?view=topics&topic=product-libtv',now:'2026-11-28T23:59:59+08:00'});await run('loadData()');
  const config=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
- const items=config.reviewedObservations.filter(e=>e.claimType==='corroborated-product-milestone');
+ const items=config.reviewedObservations.filter(e=>e.claimType==='corroborated-product-milestone'&&e.brand==='LibTV');
  assert.equal(items.length,4);
  const source=config.sources.find(s=>s.id==='libtv-entry');
  run('state.appUpdates='+JSON.stringify({sources:[source],events:[],reviewedObservations:items.concat([{...items[0],id:'bad',title:'Unproven launch',verificationUrl:items[0].sourceUrl},{...items[0],id:'promo',title:'Promo trailer',featureName:'Promo trailer'}])})+';render()');
@@ -1213,4 +1213,18 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  assert.ok(!config.targetedDiscovery.queries.some(q=>['小云雀','Pippit'].includes(q.term)));
  assert.equal(run("trackingBrands.includes('小云雀')||trackingBrands.includes('Pippit')"),false);
  assert.equal(run("productChronicleTopics({},[]).some(t=>['product-xiaoyunque','product-pippit'].includes(t.id))"),false);
+ });
+
+ test('reviewed Jimeng launch accepts the specific legacy source alias without broadening other brands',()=>{
+ const {run}=setup({now:'2026-11-29T15:00:00+08:00'});
+ const config=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
+ const item=config.reviewedObservations.find(e=>e.id==='jimeng-short-drama-studio-20261026-reviewed');
+ const source=config.sources.find(s=>s.id==='jimeng');
+ assert.equal(item.releaseDate,'2026-10-26');
+ assert.equal(source.type,'visible-model-labels');
+ const app={sources:[source],events:[],reviewedObservations:[item,{...item,id:'invalid',title:'Invalid duplicate evidence',verificationUrl:item.sourceUrl},{...item,id:'wrong-brand',brand:'Dreamina'}]};
+ const rows=JSON.parse(run("JSON.stringify(productChronicleTopics("+JSON.stringify(app)+",[]).find(t=>t.id==='product-jimeng').milestones)"));
+ assert.equal(rows.length,1);assert.equal(rows[0].date,'2026-10-26');assert.match(rows[0].verificationStatus,/媒体交叉报道/);
+ assert.equal(run('competitorBriefRows('+JSON.stringify(app)+',[],{},Date.now()).length'),0);
+ assert.equal(run("productChronicleTopics("+JSON.stringify(app)+",[]).find(t=>t.id==='product-dreamina').milestones.length"),0);
  });
