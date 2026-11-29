@@ -1076,6 +1076,58 @@ class ProductCalendarLatencyTests(unittest.TestCase):
 
 
 
+class ProductQueryLaneTests(unittest.TestCase):
+    def test_explicit_destination_and_product_change_are_recognized(self):
+        from scripts.collect_app_updates import product_query_lane
+        for headline,brand,expected in (
+            ("MAGI-2 模型接入 Higgsfield","Higgsfield","modelIntegration"),
+            ("Seedance 2.5 now available on LibTV","LibTV","modelIntegration"),
+            ("Higgsfield 新功能","Higgsfield","productFeature"),
+            ("刚刚，OiiOii 推出 Motion 代码动画编辑器","OiiOii","productFeature"),
+            ("Flova 新增视频对白翻译功能","Flova","productFeature"),
+            ("Higgsfield 接入 Seedream 5.5","Higgsfield","modelIntegration"),
+            ("实测 Higgsfield 新功能","Higgsfield",None),
+            ("Higgsfield AI短片作品上线","Higgsfield",None),
+            ("Higgsfield 黑五优惠活动上线","Higgsfield",None),
+            ("FakeHiggsfield 新增功能","Higgsfield",None),
+            ("LibTV 新增功能，Higgsfield 被提及","Higgsfield",None),
+            ("MAGI-2 模型接入 LibTV，Higgsfield 尚未接入","Higgsfield",None),
+            ("Higgsfield 融资公告发布","Higgsfield",None)):
+            with self.subTest(headline=headline):
+                self.assertEqual(product_query_lane(headline,brand),expected)
+
+    def test_targeted_and_shared_samples_use_same_lanes(self):
+        import io
+        import json
+        from unittest.mock import patch
+        from scripts.collect_app_updates import fetch_target,readable_competitor_lanes
+        now=datetime(2026,11,29,12,tzinfo=timezone.utc)
+        items=[{"title":title,"selected":True,"publishedAt":now.isoformat(),"links":{"original":"https://example.org/"+str(i)}} for i,title in enumerate(("MAGI-2 模型接入 Higgsfield","刚刚，Higgsfield 推出新功能","Higgsfield AI短片作品上线","实测 Higgsfield 新功能","FakeHiggsfield 新功能"))]
+        class Response(io.BytesIO):
+            headers={"ETag":"new"}
+        with patch("scripts.collect_app_updates.urllib.request.build_opener") as opener:
+            opener.return_value.open.return_value=Response(json.dumps({"items":items}).encode())
+            counts,_=fetch_target({"term":"Higgsfield","provider":"AIPick"},"")
+        self.assertEqual(counts["selectedProductFeatures"],1)
+        self.assertEqual(counts["selectedModelIntegrations"],1)
+        self.assertEqual(counts["selectedCreatorSignals"],1)
+        self.assertEqual(readable_competitor_lanes({"AIPick":{"fetchedAt":now.isoformat(),"items":items}},"Higgsfield",now),{"selectedProductFeatures","selectedModelIntegrations"})
+
+    def test_old_counter_etag_is_not_reused(self):
+        from scripts.collect_app_updates import collect_targeted
+        now=datetime(2026,11,29,12,tzinfo=timezone.utc)
+        spec={"id":"h","term":"Higgsfield","provider":"AIPick","intervalMinutes":720}
+        cfg={"queries":[spec],"intervalMinutes":720,"globalIntervalMinutes":25}
+        prior={"queries":[{**spec,"etag":"old","counts":{"items":30},"status":"observed","lastAttemptAt":(now-timedelta(hours=12)).isoformat()}]}
+        def fetch(row,etag):
+            self.assertEqual(etag,"")
+            return {"items":30,"selectedProductFeatures":2},"new"
+        result=collect_targeted(cfg,prior,now,fetch)
+        self.assertEqual(result["queries"][0]["queryLaneVersion"],2)
+        self.assertEqual(result["queries"][0]["etag"],"new")
+        self.assertEqual(result["queries"][0]["counts"]["selectedProductFeatures"],2)
+
+
 class TargetCompressionTests(unittest.TestCase):
     def test_both_providers_request_gzip_and_decode_plain_or_compressed_json(self):
         import gzip

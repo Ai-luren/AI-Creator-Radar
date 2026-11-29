@@ -837,6 +837,37 @@ def creator_launch_signal(title,term):
                 and re.search(r"新功能|新增|发布|上线|上新|接入|升级|首发|功能|模型|工作流|工作室|画布|feature|model|launch|workflow|studio|canvas",title,re.I))
 
 
+def product_query_lane(title,term):
+    """Conservative headline signal, not official release verification.
+
+    Share one classifier across the targeted and readable selected samples.
+    Accept the brand as subject or as explicit destination of a named model.
+    Never infer product features from arbitrary mentions or creative outputs.
+    """
+    if not isinstance(title,str) or not isinstance(term,str) or not term.strip():
+        return None
+    title=title.strip()
+    brand=r"(?<![A-Za-z0-9])"+re.escape(term)+r"(?![A-Za-z0-9])"
+    if re.search(r"测评|实测|评测|教程|提示词|案例|体验|折扣|优惠|黑五|促销|抽奖|discount|coupon|black friday|review|tutorial|giveaway|hands[- ]on",title,re.I):
+        return None
+    # Exclude content premieres, jobs, corporate deals, and tool comparisons.
+    if re.search(r"短片|短剧|动画片|影片|作品|电影|预告片|招聘|融资|收购|对比|vs\.?\b|comparison|funding|acquisition",title,re.I) and not re.search(r"新功能|新增|功能上线|模型接入|feature update|now supports",title,re.I):
+        return None
+    named_model=r"模型|MAGI[- ]?\d|Seedance|Seedream|Kling|GPT[- ]?\d|Gemini|Vidu|Wan\s*\d"
+    integration=r"上线|接入|上架|支持|登陆|登录|integrat|now live|available|now supports"
+    model=bool(re.search(named_model,title,re.I))
+    if model and (re.search(r"^"+brand+r".{0,48}(?:"+integration+r")",title,re.I)
+                  or re.search(r"(?:"+named_model+r").{0,64}(?:接入|上线|上架|登陆|登录|available on|now on|comes to|integrated into)\s*"+brand,title,re.I)):
+        return "modelIntegration"
+    if re.search(r"^"+brand,title,re.I) and re.search(r"新功能|新增|更新|推出|发布|上线|升级|功能|工作流|画布|编辑|feature|launch|introduc|release|update|workflow",title,re.I):
+        return "productFeature"
+    # Editorial prefixes are common, but require an explicit product change
+    # immediately after the exact brand rather than a free-floating mention.
+    if re.search(brand+r"\s*(?:正式|全新|现已|刚刚|宣布)?\s*(?:新增|推出|发布|上线|更新|升级|现已支持|introduces?\b|launches?\b|adds?\b|now supports\b)",title,re.I) and re.search(r"功能|工作流|画布|编辑器|工具|feature|workflow|canvas|editor|tool",title,re.I):
+        return "productFeature"
+    return None
+
+
 def fetch_target(spec,etag):
     term,category=spec["term"],spec.get("category")
     if (term,category) not in AIPICK_QUERIES and not (spec.get("modelWatch") is True and category is None and valid_watch_term(term)):
@@ -902,15 +933,10 @@ def fetch_target(spec,etag):
                     if key not in selected_originals:
                         selected_originals.add(key)
                         selected_updates["creatorSignal"]+=1
-                if not re.match(r"^"+re.escape(term)+r"(?![A-Za-z0-9])",title.strip(),re.I):
+                if links.get("story"):
                     continue
-                if re.search(r"测评|实测|教程|提示词|折扣|优惠|黑五|discount|coupon|black friday|review|tutorial",title,re.I):
-                    continue
-                if re.search(r"上线|接入|上架|支持|integrat|now live|available",title,re.I) and re.search(r"模型|MAGI[- ]?\d|Seedance|Seedream|Kling|GPT[- ]?\d|Gemini|Vidu|Wan\s*\d",title,re.I):
-                    lane="modelIntegration"
-                elif re.search(r"新功能|新增|更新|推出|发布|上线|升级|功能|工作流|画布|编辑|feature|launch|introduc|release|update|workflow",title,re.I):
-                    lane="productFeature"
-                else:
+                lane=product_query_lane(title,term)
+                if lane is None:
                     continue
                 key=(lane,u.hostname.lower(),u.path,u.query)
                 if key not in selected_originals:
@@ -979,6 +1005,9 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snap
         if prior.get("term")!=spec["term"] or prior.get("category")!=spec.get("category") or prior.get("provider","AIPick")!=spec.get("provider","AIPick"):
             prior={}
         row={**prior,**spec,"queuedAt":prior.get("queuedAt") or stamp}
+        if row.get("queryLaneVersion")!=2:
+            row.pop("etag",None)
+        # Old counts remain historical diagnostics, not newly evaluated evidence.
         counts=row.get("counts")
         if isinstance(counts,dict) and isinstance(counts.get("modelWatchBrandMentions"),dict):
             row["counts"]={**counts,"modelWatchBrandMentions":{k:v for k,v in counts["modelWatchBrandMentions"].items() if k not in RETIRED_PRODUCT_BRANDS}}
@@ -1047,8 +1076,8 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snap
         provider_state=provider_services.setdefault(row.get("provider","AIPick"),{})
         try:
             result,etag=fetcher(row,row.get("etag",""))
-            if result is None and "counts" not in row:
-                raise ValueError("304 without prior counts")
+            if result is None and ("counts" not in row or not row.get("etag") or row.get("queryLaneVersion")!=2):
+                raise ValueError("304 without matching prior classifier counts")
         except (OSError,ValueError,TypeError) as exc:
             failures=int(provider_state.get("consecutiveFailures",0))+1
             code,retry_at=targeted_failure_policy(exc,failures,now)
@@ -1064,6 +1093,7 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snap
             if result is not None:
                 row["counts"]=result
                 row["countsObservedAt"]=stamp
+                row["queryLaneVersion"]=2
             row.pop("errorCode",None)
             provider_state.pop("errorCode",None)
             service.pop("errorCode",None)
@@ -1378,7 +1408,6 @@ def readable_competitor_lanes(snapshots,term,now):
     found=set()
     if not term:
         return found
-    brand=re.escape(term)
     for payload in (snapshots or {}).values():
         if not isinstance(payload,dict):
             continue
@@ -1402,14 +1431,9 @@ def readable_competitor_lanes(snapshots,term,now):
             except ValueError:
                 continue
             title=str(item.get("title") or "").strip()
-            if not (re.match(r"^"+brand+r"(?![A-Za-z0-9])",title,re.I) or re.search(r"(?:接入|上线|上架|登陆|登录)\s*"+brand+r"(?![A-Za-z0-9])",title,re.I)):
-                continue
-            if re.search(r"测评|实测|教程|提示词|折扣|优惠|黑五|discount|coupon|black friday|review|tutorial",title,re.I):
-                continue
-            if re.search(r"上线|接入|上架|支持|integrat|now live|available",title,re.I) and re.search(r"模型|MAGI[- ]?\d|Seedance|Seedream|Kling|GPT[- ]?\d|Gemini|Vidu|Wan\s*\d",title,re.I):
-                found.add("selectedModelIntegrations")
-            elif re.search(r"新功能|新增|更新|推出|发布|上线|升级|功能|工作流|画布|编辑|feature|launch|introduc|release|update|workflow",title,re.I):
-                found.add("selectedProductFeatures")
+            lane=product_query_lane(title,term)
+            if lane:
+                found.add({"productFeature":"selectedProductFeatures","modelIntegration":"selectedModelIntegrations"}[lane])
     return found
 
 
