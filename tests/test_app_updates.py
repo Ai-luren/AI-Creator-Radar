@@ -36,6 +36,14 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertEqual(result["summary"]["reviewedObservations"],1)
 
 
+    def test_retired_source_events_do_not_reappear_from_stale_snapshot(self):
+        first=self.run_collect()
+        old_event=first["events"][0]
+        retired=[{**old_event,"id":"retired-"+source,"sourceId":source} for source in ("xiaoyunque-ios-cn","pippit-ios-sg")]
+        stale={**first,"events":first["events"]+retired}
+        result=self.run_collect(stale,1)
+        self.assertEqual(result["events"],first["events"])
+
     def test_store_observation_is_not_model_release(self):
         from scripts.collect_app_updates import parse_store
         spec={"trackId":6503676563,"expectedName":"即梦"}
@@ -51,6 +59,22 @@ class AppUpdatesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_store(payload,spec)
 
+    def test_renoise_releases_require_stable_tag_published_date_and_feature(self):
+        from scripts.collect_app_updates import parse_renoise_plugin_releases, RENOISE_PLUGIN_REPO
+        source={"id":"renoise-plugin-releases","url":RENOISE_PLUGIN_REPO}
+        tag="renoise--v1.33.3"
+        valid={"tag_name":tag,"html_url":RENOISE_PLUGIN_REPO+"/releases/tag/"+tag,"draft":False,"prerelease":False,"published_at":"2026-11-25T14:39:00Z","body":"* feat(model-routing): route MAGI-2 (1.33.3) by @author in https://github.com/example/pull/98"}
+        row=next(iter(parse_renoise_plugin_releases([valid,valid],source).values()))
+        self.assertEqual(row["publisherCalendarDay"],"2026-11-25")
+        self.assertEqual(row["productVersion"],"1.33.3")
+        self.assertIn("MAGI-2",row["featureName"])
+        self.assertNotIn("@author",row["featureName"])
+        self.assertEqual(row["claimType"],"first-party-plugin-release")
+        self.assertEqual(row["updateType"],"product-release")
+        for patch in ({"draft":True},{"prerelease":True},{"published_at":None},{"html_url":"https://github.com/other/repo/releases/tag/"+tag},{"body":"* fix: typo"},{"tag_name":"v1.33.3"}):
+            with self.assertRaises(ValueError):
+                parse_renoise_plugin_releases([{**valid,**patch}],source)
+
     def test_first_party_store_allowlist_matches_config_and_rejects_wrong_region_or_identity(self):
         import json
         from pathlib import Path
@@ -58,7 +82,9 @@ class AppUpdatesTests(unittest.TestCase):
         config=json.loads((Path(__file__).resolve().parents[1]/"config/app-update-sources.json").read_text(encoding="utf-8"))
         stores=[s for s in config["sources"] if s.get("type")=="apple-store-version"]
         self.assertEqual({s["id"] for s in stores},set(APPLE_STORES))
-        self.assertEqual(len(stores),5)
+        self.assertEqual({s['id'] for s in stores},{'jimeng-ios-cn','dreamina-ios-sg','gemini-ios-us'})
+        self.assertNotIn('xiaoyunque-ios-cn',APPLE_STORES)
+        self.assertNotIn('pippit-ios-sg',APPLE_STORES)
         for spec in stores:
             self.assertEqual(approved_store_url(spec),spec["lookupUrl"])
             for changed in ({"trackId":1},{"lookupUrl":"https://example.org/lookup"},{"url":"https://apps.apple.com/us/app/id1"},{"expectedName":"other"}):
@@ -70,6 +96,16 @@ class AppUpdatesTests(unittest.TestCase):
             self.assertEqual(row["claimType"],"first-party-store-version")
             self.assertNotIn("releaseNotes",row)
             self.assertNotIn("modelName",row)
+
+    def test_creator_launch_signal_retains_nonleading_reviews_without_promotions(self):
+        from scripts.collect_app_updates import creator_launch_signal
+        self.assertTrue(creator_launch_signal("实测 LibTV 新功能", "LibTV"))
+        self.assertTrue(creator_launch_signal("即梦短剧工作室用 DreamScript 与 DreamShot 制作仙侠 AI 短片","即梦"))
+        self.assertTrue(creator_launch_signal("即梦短剧工作室上线，实测剧本模型 DreamScript 与分镜模型 DreamShot","即梦"))
+        self.assertFalse(creator_launch_signal("LibTV 新功能发布","LibTV"))
+        self.assertFalse(creator_launch_signal("实测 LibTV 折扣优惠功能","LibTV"))
+        self.assertFalse(creator_launch_signal("实测 FakeLibTV 新功能","LibTV"))
+        self.assertFalse(creator_launch_signal("实测 LibTV 视频","LibTV"))
 
     def test_targeted_query_keeps_counts_not_articles_and_respects_cooldown(self):
         from scripts.collect_app_updates import collect_targeted
@@ -293,8 +329,37 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertEqual(early["platformCoverage"]["platforms"][0]["originalCount"],0)
         self.assertEqual(final["platformCoverage"]["platforms"][0]["originalCount"],1)
         self.assertEqual(final["platformCoverage"]["sources"][1]["fetchedAt"],later.isoformat())
-        self.assertEqual({k:v for k,v in final.items() if k!="platformCoverage"},
-                         {k:v for k,v in previous.items() if k!="platformCoverage"})
+        derived={"platformCoverage","propagationSources","competitorGapDiagnostics"}
+        self.assertEqual({k:v for k,v in final.items() if k not in derived},
+                         {k:v for k,v in previous.items() if k not in derived})
+
+    def test_p1_final_snapshot_learning_and_diagnostics(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts.collect_app_updates import refresh_platform_coverage
+        cfg={"monitoredPlatforms":[{"id":"x","label":"X","role":"social","domains":["x.com"]}]}
+        now=self.now
+        previous={"schema":"app-updates/v1","checkedAt":now.isoformat(),"sources":[],"events":[],"targetedDiscovery":{"queries":[]}}
+        def item(title,handle,number):
+            return {"title":title,"selected":True,"publishedAt":now.isoformat(),"links":{"original":f"https://x.com/{handle}/status/{number}"}}
+        items=[item("Higgsfield 新功能 Magic 上线","a",1),item("Higgsfield 新功能 Magic 上线","b",2),item("LibTV 新功能 CanvasPro 上线","a",3)]
+        with TemporaryDirectory() as tmp:
+            directory=Path(tmp)
+            (directory/"aipick-data.json").write_text(json.dumps({"fetchedAt":now.isoformat(),"items":items}),encoding="utf-8")
+            result=refresh_platform_coverage(cfg,previous,directory,now)
+            repeat=refresh_platform_coverage(cfg,result,directory,now)
+        self.assertEqual(result,repeat)
+        by={r["label"]:r for r in result["propagationSources"]["candidates"]}
+        self.assertEqual(by["@a"]["distinctEvents"],2)
+        self.assertEqual(by["@a"]["exclusiveObservedEvents"],1)
+        self.assertEqual(by["@a"]["sharedObservedEvents"],1)
+        self.assertEqual(by["@b"]["exclusiveObservedEvents"],0)
+        self.assertEqual(by["@a"]["recentSevenDayEvents"],2)
+        rows={r["brand"]:r for r in result["competitorGapDiagnostics"]["brands"]}
+        self.assertIn("official-source-missing",rows["Updream"]["gaps"])
+        self.assertIn("aggregate-query-missing",rows["ShotLab"]["gaps"])
+        self.assertEqual(result["checkedAt"],previous["checkedAt"])
 
     def test_public_product_surfaces_are_scoped_and_not_release_facts(self):
         from scripts.collect_app_updates import parse_product_surface
@@ -325,6 +390,7 @@ class AppUpdatesTests(unittest.TestCase):
         records=parse_product_surface(page,spec)
         self.assertEqual({r["featureName"] for r in records.values()},{"Seedance 2.0 模型即将下架","旧插件已下架"})
         self.assertTrue(all(r["productArea"]=="首页官方通知" and r["claimType"]=="first-party-product-surface" and "publisherCalendarDay" not in r for r in records.values()))
+        self.assertTrue(all(r.get("surfaceStage")=="lifecycle-notice" for r in records.values()))
         first=collect({"sources":[spec]}, {},self.now,lambda _:records)
         self.assertTrue(all(e["releaseDate"] is None for e in first["events"]))
 
@@ -396,6 +462,55 @@ class AppUpdatesTests(unittest.TestCase):
         result=model_watch_counts(rows,"Seedance 3.5")
         self.assertEqual(result["Higgsfield"],1)
         self.assertEqual(result["LibTV"],0)
+
+    def test_propagation_source_learning_distinct_events_and_unverified_labels(self):
+        from scripts.collect_app_updates import propagation_source_learning
+        cfg={"monitoredPlatforms":[{"id":"x","domains":["x.com"]},{"id":"douyin","domains":["douyin.com"]},{"id":"wechat-article","domains":["mp.weixin.qq.com"]},{"id":"youtube","domains":["youtube.com"]}]}
+        def item(title,url,label):
+            return {"title":title,"selected":True,"publishedAt":self.now.isoformat(),"links":{"original":url},"source":{"name":label}}
+        items=[item("实测 Higgsfield 新功能 Magic","https://x.com/artist/status/123","X · Artist"),
+               item("Higgsfield 新功能 Magic 上线","https://x.com/ARTIST/status/456","X · Artist"),
+               item("实测 LibTV 新功能 Magic","https://x.com/artist/status/789","X · Artist"),
+               item("实测 LibTV 新功能 Magic","https://www.douyin.com/video/123","抖音 · 热点搜「Magic」"),
+               item("实测 LibTV 新功能 Magic","https://mp.weixin.qq.com/s?__biz=abc&mid=1","公众号 · 媒体A"),
+               item("实测 LibTV 新功能 Magic","https://www.youtube.com/watch?v=12345678901","Creator A"),
+               item("LibTV 新功能 Magic 优惠体验","https://x.com/promo/status/123","X · Promo")]
+        snapshots={"AIPick":{"fetchedAt":self.now.isoformat(),"items":items}}
+        first=propagation_source_learning(cfg,{},snapshots,[],self.now)
+        self.assertEqual(len(first["observations"]),4)
+        by={r["label"]:r for r in first["candidates"]}
+        self.assertEqual(by["@artist"]["distinctEvents"],2)
+        self.assertEqual(by["@artist"]["brands"],["Higgsfield","LibTV"])
+        self.assertEqual(by["媒体A"]["identity"],"publisher-id-in-post-url")
+        self.assertEqual(by["Creator A"]["identity"],"upstream-attributed-label")
+        self.assertNotIn("profileUrl",by["Creator A"])
+        self.assertEqual(propagation_source_learning(cfg,first,snapshots,[],self.now),first)
+        self.assertEqual(propagation_source_learning(cfg,first,{},[],self.now+timedelta(days=30))["observations"],[])
+
+    def test_named_propagation_gap_reuses_official_probe_and_respects_existing_cooldown(self):
+        from scripts.collect_app_updates import propagation_official_gap
+        spec={"id":"hf","name":"Higgsfield","vendor":"Higgsfield","type":"higgs-changelog","url":"https://higgsfield.ai/creator-hub/changelog","links":[],"minIntervalMinutes":360,"aggregateQueryIds":["a","b"]}
+        def item(title,url):
+            return {"title":title,"selected":True,"publishedAt":self.now.isoformat(),"links":{"original":url}}
+        first=item("实测 Higgsfield 新功能 Magic","https://example.org/one")
+        second=item("Higgsfield 新功能 Magic 上线","https://mp.weixin.qq.com/s/exampletwo")
+        duplicate=item("实测 Higgsfield 新功能 Magic","https://example.org/one?utm_source=duplicate")
+        snapshots={"AIPick":{"fetchedAt":self.now.isoformat(),"items":[first,duplicate,second,item("Higgsfield 新功能 Magic 折扣体验","https://example.org/promo")]}}
+        self.assertEqual(propagation_official_gap(spec,{},snapshots,self.now),["Magic"])
+        single={"AIPick":{**snapshots["AIPick"],"items":[first,duplicate]}}
+        self.assertEqual(propagation_official_gap(spec,{},single,self.now),[])
+        prior={"schema":"app-updates/v1","sources":[{**spec,"lastSuccessAt":self.now.isoformat()}],"events":[]}
+        self.assertEqual(propagation_official_gap(spec,prior,snapshots,self.now),[])
+        prior={"schema":"app-updates/v1","sources":[{**spec,"nextAttemptAt":(self.now+timedelta(hours=1)).isoformat()}],"events":[]}
+        cfg={"sources":[spec],"targetedDiscovery":{"intervalMinutes":720,"globalIntervalMinutes":25,"queries":[{"id":"a","term":"Higgsfield","provider":"AIHOT"},{"id":"b","term":"Higgsfield","provider":"AIPick"}]}}
+        got=collect(cfg,prior,self.now,lambda _:self.fail("honor cooldown"),lambda *_:({"items":0},"e"),snapshots=snapshots)
+        self.assertEqual(got["sources"][0]["propagationGap"],["Magic"])
+        self.assertTrue(got["sources"][0]["deferred"])
+        calls=[]
+        got=collect(cfg,{},self.now,lambda source:(calls.append(source["id"]) or {}),lambda *_:({"items":0},"e"),snapshots=snapshots)
+        self.assertEqual(calls,["hf"])
+        self.assertEqual(got["sources"][0]["propagationGap"],["Magic"])
+        self.assertEqual(got["events"],[])
 
     def test_model_watch_gap_enables_existing_official_probe_but_respects_cooldown(self):
         from scripts.collect_app_updates import model_watch_official_gap
@@ -617,6 +732,25 @@ class CoreMultichannelTests(unittest.TestCase):
         self.assertEqual(plugin_request("higgsfield-skills-features").full_url,HIGGS_SKILLS_API)
         with self.assertRaises(ValueError):
             plugin_request("arbitrary")
+    def test_flova_model_catalog_observations_are_not_launches(self):
+        from scripts.collect_app_updates import parse_product_surface,PRODUCT_SURFACES
+        spec={"id":"flova-model-directory","url":PRODUCT_SURFACES["flova-model-directory"]}
+        page=("<h1>Supported Models</h1><p>Models can be directly selected. Last checked on this page: 2026-11-26</p>"
+              "<table><tr><th>Model</th><th>Best for</th><th>Main Specification</th><th>Subscription</th></tr>"
+              "<tr><td>MiniMax H3 Image</td><td>Image</td><td>2K</td><td>No</td></tr>"
+              "<tr><td>Seedance 2.5 Flash</td><td>Video</td><td>480p / 720p · 4–30 sec · Native audio · Omni Reference (Image/Video/Audio, up to 20) · Only new Projects</td><td>Required</td></tr>"
+              "<tr hidden><td>Fake Model 9</td><td>Video</td><td>4K</td><td>No</td></tr></table>")
+        rows=parse_product_surface(page,spec)
+        self.assertEqual({r["featureName"] for r in rows.values()},{"MiniMax H3 Image","Seedance 2.5 Flash"})
+        spec_row=next(r for r in rows.values() if r["featureName"]=="Seedance 2.5 Flash")
+        self.assertEqual(spec_row["platformSpecs"],{"resolutions":["480p","720p"],"durationSeconds":"4-30","omniReferenceMax":20,"nativeAudio":True,"projectRestrictions":["new-projects"]})
+        from scripts.collect_app_updates import flova_platform_specs
+        self.assertEqual(flova_platform_specs("Text up to 2000 characters"),{})
+        self.assertEqual(flova_platform_specs("720p · 4 / 6 / 8 sec · Omni Reference (up to 10 images + 1 video clip)") ,{"resolutions":["720p"],"durationSeconds":"4/6/8","imageReferenceMax":10})
+        self.assertTrue(all(r["surfaceStage"]=="catalog-listed" and "publisherCalendarDay" not in r for r in rows.values()))
+        with self.assertRaises(ValueError):
+            parse_product_surface("<h1>Supported Models</h1>",spec)
+
     def test_bounded_official_agent_surfaces(self):
         from scripts.collect_app_updates import parse_product_surface,PRODUCT_SURFACES
         cases=[
@@ -696,6 +830,29 @@ class AlternativeProductSourcesTests(unittest.TestCase):
         self.assertEqual(rows[0]["claimType"],"external-product-report")
         self.assertNotIn("publisherCalendarDay",rows[0])
         self.assertEqual(parse_product_discovery_feed(b"<rss><channel/></rss>",source,now),{})
+    def test_previously_omitted_competitors_are_discovered_without_new_queries(self):
+        from scripts.collect_app_updates import parse_product_discovery_feed,model_watch_counts,MODEL_WATCH_BRANDS,DISCOVERY_BRANDS,propagation_source_learning
+        now=datetime(2026,11,28,12,tzinfo=timezone.utc)
+        brands=("Renoise","Updream","ShotLab")
+        self.assertEqual(DISCOVERY_BRANDS,MODEL_WATCH_BRANDS)
+        self.assertTrue(all(b in MODEL_WATCH_BRANDS for b in brands))
+        self.assertFalse({"小云雀","Pippit"} & set(MODEL_WATCH_BRANDS))
+        source={"id":"aiguanchao-featured","url":"https://aiguanchao.com/feed/featured.xml"}
+        titles=[b+" launches new workflow" for b in brands]+["Updreamer launches new workflow","ShotLab pricing update","Pippit launches new workflow"]
+        body=("<rss><channel>"+"".join(f"<item><title>{title}</title><pubDate>Fri, 27 Nov 2026 10:00:00 GMT</pubDate><link>https://example.org/{i}</link></item>" for i,title in enumerate(titles))+"</channel></rss>").encode()
+        rows=list(parse_product_discovery_feed(body,source,now).values())
+        self.assertEqual({r["reportedBrand"] for r in rows},set(brands))
+        self.assertTrue(all(r["claimType"]=="external-product-report" and "publisherCalendarDay" not in r for r in rows))
+        signals=[{"selected":True,"title":b+" 接入 Seedance 3.5","links":{"original":f"https://example.org/{i}"}} for i,b in enumerate(brands)]
+        signals+= [{"selected":True,"title":"Updreamer Seedance 3.5","links":{"original":"https://example.org/no"}},{"selected":True,"title":"ShotLab Seedance 3.50","links":{"original":"https://example.org/no2"}},{"selected":True,"title":"Renoise Seedance 3.5 coupon","links":{"original":"https://example.org/no3"}}]
+        counts=model_watch_counts(signals+signals,"Seedance 3.5")
+        self.assertEqual({b:counts[b] for b in brands},{b:1 for b in brands})
+        cfg={"monitoredPlatforms":[{"id":"x","domains":["x.com"]}]}
+        items=[{"selected":True,"title":b+" 新功能 Magic 上线","publishedAt":now.isoformat(),"links":{"original":f"https://x.com/artist/status/{100+i}"},"source":{"name":"X · Artist"}} for i,b in enumerate(brands)]
+        result=propagation_source_learning(cfg,{},{"AIPick":{"fetchedAt":now.isoformat(),"items":items}},[],now)
+        self.assertEqual({r["brand"] for r in result["observations"]},set(brands))
+        self.assertEqual(result["candidates"][0]["distinctEvents"],3)
+
     def test_repeated_failures_pause_only_the_unavailable_source(self):
         from scripts.collect_app_updates import collect,app_probe_retry_at
         from urllib.error import HTTPError
