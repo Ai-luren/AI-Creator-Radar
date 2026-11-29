@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {createRequire} from 'node:module';
+import {checkPayloadBudget,OVERVIEW_FILES as overviewFiles} from './check_payload_budget.mjs';
+checkPayloadBudget();
 const require=createRequire(path.join(process.env.RADAR_BROWSER_DEPS||process.cwd(),'package.json'));
 const engine=process.env.RADAR_BROWSER_ENGINE||'chromium';
 const browserType=require('playwright')[engine];
@@ -11,12 +13,6 @@ const out=process.env.RADAR_SCREENSHOTS||'/tmp/radar-screenshots';
 fs.mkdirSync(out,{recursive:true});
 const digest=JSON.parse(fs.readFileSync('site/data/model-releases-30d.json','utf8'));
 let browser=await browserType.launch({headless:true});
-const overviewFiles=['model-releases-30d.json','model-monitor-status.json','aihot-items.json','aihot-daily.json','juya-daily.json'];
-const overviewBytes=overviewFiles.reduce((n,f)=>n+fs.statSync(path.join('site/data',f)).size,0);
-const htmlBytes=fs.statSync('site/index.html').size;
-console.log('BUDGET '+engine+' HTML '+htmlBytes+' bytes; overview JSON '+overviewBytes+' bytes');
-assert.ok(htmlBytes<=320*1024,'HTML exceeds 320 KiB; review payload growth');
-assert.ok(overviewBytes<=256*1024,'overview snapshots exceed 256 KiB; review data growth');
 const failures=[];
 try{
  for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:360,height:800}]){

@@ -48,6 +48,8 @@ def run(*args):
 
 
 def static_checks():
+    run('node', 'tests/check_payload_budget.mjs')
+    run('node', '--check', 'site/creator-intel.js')
     for directory in ('scripts', 'tests'):
         for path in sorted((ROOT / directory).rglob('*.py')):
             ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
