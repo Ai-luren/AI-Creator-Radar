@@ -256,6 +256,7 @@ function productDatedEvent(e){return !!e&&['first-party-product-changelog','firs
 function productEventProof(e){return e.claimType==='first-party-developer-change'?'官方开发生态合并':e.claimType==='first-party-plugin-release'?(e.publisherLabel==='官方 GitHub Release'?'官方 GitHub Release':'官方插件发布提交'):'官方日志'}
 function competitorEventType(title){
  var v=String(title||'');
+ if(/已下架|正式下架|即将下架|计划下架|停止服务|停止支持|不再提供|\b(?:will be retired|has been retired|is discontinued|will be discontinued|end of support)\b/i.test(v)&&!/是否|会不会|可能|风险|如果|传闻|\?|？/.test(v))return '下架 / 停服通知';
  if(/融资|投资轮|募资|funding|raises?|series [a-f]\b/i.test(v))return '融资 / 公司动态';
  if(/宣传片|官方演示|宣传|预告|showcase|trailer|demo/i.test(v))return '宣发 / 演示';
  if(/实测|测评|评测|教程|案例|使用心得|上手|\breview\b|\btutorial\b|\bhands[- ]on\b/i.test(v))return '实测 / 创作案例';
@@ -353,7 +354,7 @@ function competitorBriefRows(app,reports,social,now){
   var brand=s.vendor==='字节跳动'&&/^jimeng/.test(s.id)?'即梦':s.vendor;
   if(!trackingBrands.includes(brand))return;
   Object.values(s.entries||{}).forEach(function(e){
-   if(!e.visibleInLatestRead||!e.lastObservedAt||e.surfaceStage==='coming-soon')return;
+   if(!e.visibleInLatestRead||!e.lastObservedAt||['coming-soon','lifecycle-notice'].includes(e.surfaceStage))return;
    var label=e.modelName||e.featureName||'';
    if(e.claimType!=='first-party-visible-label'&&!(e.claimType==='first-party-product-surface'&&(e.surfaceStage==='catalog-listed'||/独家首发|模型上新|模型接入|模型上线/i.test(label))))return;
    watches.forEach(function(q){

@@ -1274,3 +1274,13 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  assert.equal(run('creatorStoryCandidate('+JSON.stringify(result)+',"Higgsfield",Date.now())'),other);
  assert.equal(run('creatorStoryCandidate('+JSON.stringify(result)+',"Updream",Date.now())'),null);
  });
+
+ test('explicit lifecycle notice never becomes confirmed model integration',()=>{
+ const {run}=setup({now:'2026-11-29T17:00:00+08:00'});
+ assert.equal(run("competitorEventType('LibTV Seedance 2.0 模型即将下架')"),'下架 / 停服通知');
+ assert.equal(run("competitorEventType('LibTV 模型下架风险实测')"),'实测 / 创作案例');
+ assert.equal(run("competitorEventType('LibTV 接入 MAGI-2')"),'模型接入');
+ const app={sources:[{id:'libtv-home',vendor:'LibTV',entries:{a:{featureName:'MAGI-2 模型即将下架',surfaceStage:'lifecycle-notice',claimType:'first-party-product-surface',lastObservedAt:'2026-11-29T08:00:00Z',visibleInLatestRead:true}}}],targetedDiscovery:{queries:[{modelWatch:true,term:'MAGI-2',publisherCalendarDay:'2026-11-24'}]},events:[{sourceId:'libtv-home',claimType:'first-party-product-surface',kind:'new-product-surface',surfaceStage:'lifecycle-notice',featureName:'MAGI-2 模型即将下架',observedAt:'2026-11-29T08:00:00Z',sourceUrl:'https://www.liblib.tv/'}]};
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows('+JSON.stringify(app)+',[],{},Date.now()))'));
+ assert.equal(rows.length,1);assert.equal(rows[0].kind,'下架 / 停服通知');assert.notEqual(run('competitorResponseStatus('+JSON.stringify(rows)+').level'),'confirmed');
+ });
