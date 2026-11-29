@@ -1419,3 +1419,15 @@ test('earliest adoption evidence excludes pre-launch claims, promotion, own prod
  assert.match(run('integrationEvidenceMarkup('+expr+')'),/不代表行业实际首发/);
  assert.equal(run('earliestIntegrationEvidence('+JSON.stringify(rows.slice(0,3))+',"2026-11-24",Date.now())'),null);
 });
+
+
+test('daily research focus displays bounded dated official summaries without new requests',async()=>{
+ const {run,node,requested}=setup({now:'2026-11-29T12:00:00+08:00'});
+ await run('loadData()');
+ run('state.modelReleaseData.researchFocus='+JSON.stringify({asOf:'2026-11-29',competitorUpdates:[{brand:'LibTV',title:'Reference Layout',day:'2026-11-28',sourceUrl:'https://example.org/official',basis:'在创作画布中保存和复用相机布局。'}]})+';render()');
+ assert.match(node('content').innerHTML,/在创作画布中保存和复用相机布局/);
+ assert.match(node('content').innerHTML,/https:\/\/example.org\/official/);
+ assert.equal(requested.length,5);
+ run("state.modelReleaseData.researchFocus.asOf='2026-11-01';render()");
+ assert.doesNotMatch(node('content').innerHTML,/在创作画布中保存和复用相机布局/);
+});

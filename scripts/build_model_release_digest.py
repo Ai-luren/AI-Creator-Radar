@@ -11,12 +11,12 @@ try:
     from scripts.collect_models import non_release_title
     from scripts.collect_resolve_model_leads import candidate_rows, reconcile_candidate_dates, title_agrees
     from scripts.collect_release_recall import url_key
-    from scripts.collect_semantic_summaries import cached_model_reading
+    from scripts.collect_semantic_summaries import cached_model_reading, analysis_candidates, reviewed_descriptions
 except ModuleNotFoundError:
     from collect_models import non_release_title
     from collect_resolve_model_leads import candidate_rows, reconcile_candidate_dates, title_agrees
     from collect_release_recall import url_key
-    from collect_semantic_summaries import cached_model_reading
+    from collect_semantic_summaries import cached_model_reading, analysis_candidates, reviewed_descriptions
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "site/data/models.json"
@@ -167,6 +167,25 @@ def collect_verified_stages(families: list, today: date, model_only=()) -> list:
     return sorted(rows, key=lambda x: (x["stageDate"], x["id"]), reverse=True)
 
 
+def daily_research_focus(app,today,reviewed):
+    """Compact reading projection, not a new event store or AI recommendation."""
+    now=datetime.combine(today,datetime.min.time(),tzinfo=timezone.utc)
+    rows=analysis_candidates(app,now,reviewed)
+    ordered=sorted((r for r in rows.values() if r["sourceUrl"].startswith("https://")),key=lambda r:(r["day"],r["id"]),reverse=True)
+    chosen=[]
+    brands=set()
+    for row in ordered:
+        if row["brand"] in brands:
+            continue
+        chosen.append(row)
+        brands.add(row["brand"])
+        if len(chosen)==4:
+            break
+    if len(chosen)<4:
+        chosen.extend([r for r in ordered if r not in chosen][:4-len(chosen)])
+    return {"asOf":today.isoformat(),"competitorUpdates":chosen}
+
+
 def build(today: date) -> dict:
     families = json.loads(MODELS.read_text(encoding="utf-8"))
     start = today - timedelta(days=29)
@@ -208,7 +227,8 @@ def build(today: date) -> dict:
     resolution = json.loads(RESOLUTION.read_text(encoding="utf-8")) if RESOLUTION.exists() else {}
     # Reading annotation is derived independently; canonical release facts remain intact.
     app_path=MODELS.parent / "app-updates.json"
-    reading_cache=json.loads(app_path.read_text(encoding="utf-8")).get("semanticModelSummaries",{}) if app_path.exists() else {}
+    app=json.loads(app_path.read_text(encoding="utf-8")) if app_path.exists() else {}
+    reading_cache=app.get("semanticModelSummaries",{})
     for row in items:
         reading=cached_model_reading(row,updates,reading_cache)
         if reading:
@@ -230,6 +250,7 @@ def build(today: date) -> dict:
         "categories": list(CATEGORIES),
         "items": items,
         "verifiedStages": stages,
+        "researchFocus":daily_research_focus(app,today,reviewed_descriptions(ROOT/"site/creator-intel.js")),
         "pending": collect_pending(families, updates + recovered, items, today, stages),
     }
 
