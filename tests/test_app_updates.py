@@ -1014,6 +1014,40 @@ class OfficialFreshnessFallbackTests(unittest.TestCase):
 
 
 
+class CoreSurfaceOutageFallbackTests(unittest.TestCase):
+    def test_existing_core_surfaces_follow_due_interval_during_provider_failure(self):
+        from scripts.collect_app_updates import collect, official_freshness_fallback
+        now=datetime(2026,11,29,16,30,tzinfo=timezone.utc)
+        queries=[{"id":"a","term":"Higgsfield","provider":"AIHOT"},{"id":"b","term":"Higgsfield","provider":"AIPick"}]
+        target={"queries":queries,"providerServices":{"AIHOT":{"error":"HTTPError","consecutiveFailures":5,"nextAttemptAt":(now+timedelta(hours=15)).isoformat()}}}
+        spec={"id":"higgsfield-home","name":"Higgsfield","vendor":"Higgsfield","type":"product-surface","url":"https://higgsfield.ai/","links":[],"minIntervalMinutes":360,"aggregateQueryIds":["a","b"]}
+        source={**spec,"status":"observed","entries":{},"lastSuccessAt":(now-timedelta(hours=8)).isoformat(),"nextAttemptAt":(now-timedelta(hours=2)).isoformat(),"surfaceParserVersion":2}
+        for sid in ("higgsfield-home","libtv-home","oiioii-model-directory","flova-model-directory"):
+            self.assertTrue(official_freshness_fallback({**spec,"id":sid},source,target,now))
+        self.assertFalse(official_freshness_fallback({**spec,"id":"flova-agent-docs"},source,target,now))
+        self.assertFalse(official_freshness_fallback(spec,source,{**target,"providerServices":{}},now))
+        cfg={"sources":[spec],"targetedDiscovery":{"intervalMinutes":720,"globalIntervalMinutes":25,"queries":queries}}
+        old={"schema":"app-updates/v1","sources":[source],"events":[],"targetedDiscovery":target}
+        calls=[]
+        def fetch(row):
+            calls.append(row["id"])
+            return {"feature":{"featureName":"Feature","claimType":"first-party-product-surface","productArea":"公开功能入口","updateType":"surface-observation","featureUrl":spec["url"]}}
+        def target_fetch(row,etag):
+            self.assertNotEqual(row["provider"],"AIHOT")
+            return {"items":0,"selectedProductFeatures":0,"selectedModelIntegrations":0},"tag"
+        result=collect(cfg,old,now,fetch,target_fetch)
+        self.assertEqual(calls,["higgsfield-home"])
+        self.assertEqual(result["sources"][0]["status"],"observed")
+        self.assertEqual(result["events"][0]["kind"],"new-product-surface")
+        self.assertNotIn("publisherCalendarDay",result["events"][0])
+        calls.clear()
+        collect(cfg,result,now+timedelta(minutes=30),fetch,target_fetch)
+        self.assertEqual(calls,[])
+        old["sources"][0].update(status="probe-unavailable",consecutiveFailures=2,checkedAt=now.isoformat(),nextAttemptAt=(now+timedelta(days=7)).isoformat())
+        collect(cfg,old,now,fetch,target_fetch)
+        self.assertEqual(calls,[])
+
+
 class ProductCalendarLatencyTests(unittest.TestCase):
     def test_observed_new_and_baseline_records_are_separate_and_not_sla(self):
         from scripts.audit_p1_readiness import product_calendar_latency

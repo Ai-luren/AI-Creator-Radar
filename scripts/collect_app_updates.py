@@ -1785,9 +1785,12 @@ def official_freshness_fallback(spec,old,targeted,now):
     if last:
         if last<=now-timedelta(hours=24):
             return True
-        # Dated logs have independent release value during an upstream outage.
+        # Dated logs and a bounded set of high-yield public product/model
+        # surfaces have independent discovery value during an upstream outage.
         # Their existing nextAttemptAt and source circuit are enforced by collect().
-        if spec.get("type") in {"higgs-changelog","dated-changelog"}:
+        core_surface=(spec.get("type")=="product-surface" and spec.get("id") in {
+            "higgsfield-home","libtv-home","oiioii-model-directory","flova-model-directory"})
+        if spec.get("type") in {"higgs-changelog","dated-changelog"} or core_surface:
             return any(
                 q.get("id") in spec["aggregateQueryIds"]
                 and targeted.get("providerServices",{}).get(q.get("provider","AIPick"),{}).get("error")
