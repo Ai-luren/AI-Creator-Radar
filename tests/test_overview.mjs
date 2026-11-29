@@ -1311,3 +1311,19 @@ test('current product capability evidence stays separate from dates and recent n
  const lifecycle={sources:[{id:'libtv-home',vendor:'LibTV',role:'competitor',type:'product-surface',url:'https://www.liblib.tv/',entries:{a:{featureName:'MAGI-2 模型即将下架',surfaceStage:'lifecycle-notice',claimType:'first-party-product-surface',lastObservedAt:'2026-11-29T01:00:00Z',visibleInLatestRead:true}}}]};
  assert.doesNotMatch(run('productChronicleCurrentMarkup('+JSON.stringify(lifecycle)+',"LibTV")'),/MAGI-2/);
 });
+
+test('video capability comparison resolves exact canonical IDs and retains mode-specific evidence',async()=>{
+ const {run,node,requested}=setup({query:'?view=models&category=video'});await run('loadAllForTests()');
+ assert.ok(requested.includes('model-capabilities.json'));assert.match(node('content').innerHTML,/视频模型能力对比/);
+ const rows=JSON.parse(run('JSON.stringify(capabilityRows(libraryModels()).map(r=>({id:r.version.id,record:r.record})))'));assert.equal(rows.length,10);assert.equal(rows.find(r=>r.id==='grok-imagine-video-1-5-lite').record.specs.images,'不支持多参考；支持图生视频');
+ assert.equal(rows.find(r=>r.id==='seedance-2-5').record.specs.resolution,'4K · 10bit');assert.equal(rows.find(r=>r.id==='seedance-2-5').record.specs.images,30);assert.match(rows.find(r=>r.id==='grok-imagine-video-1-5').record.limits,/720p/);
+ run("openModelDetails('seedance','seedance-2-5')");await run('ensureViewData()');assert.match(node('content').innerHTML,/官方接口能力/);assert.match(node('content').innerHTML,/doubao-seedance-2-5-260628/);
+ assert.equal(run("capabilityValue({specs:{}},'fps')"),'待核实');assert.equal(run("capabilityValue({specs:{images:0}},'images')"),'不支持');
+});
+test('missing capability snapshot is not reported as unsupported; overview stays lightweight',async()=>{
+ const {run,requested,node}=setup();await run('loadData()');assert.ok(!requested.includes('model-capabilities.json'));
+ run("state.modelCategory='video';state.dataErrors['model-capabilities.json']='HTTP 503'");
+ assert.match(run('videoCapabilityComparison([])'),/暂未读取成功/);
+ assert.match(run("versionCapabilityMarkup({category:'video',id:'seedance'},{id:'seedance-2-5'})"),/暂未读取成功/);
+});
+
