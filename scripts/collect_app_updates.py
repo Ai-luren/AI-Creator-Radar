@@ -8,6 +8,7 @@ from html.parser import HTMLParser
 import hashlib
 import gzip
 import io
+import zlib
 import json
 import os
 import xml.etree.ElementTree as ET
@@ -862,8 +863,11 @@ def fetch_target(spec,etag):
             encoding=response.headers.get("Content-Encoding","").strip().lower()
             if encoding=="gzip":
                 # Bound decompressed size as well as the wire body.
-                with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
-                    raw=stream.read(MAX_BYTES+1)
+                try:
+                    with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
+                        raw=stream.read(MAX_BYTES+1)
+                except (OSError, EOFError, zlib.error) as exc:
+                    raise ValueError("Invalid targeted query gzip response") from exc
                 if len(raw)>MAX_BYTES:
                     raise ValueError("Targeted query decompressed response too large")
             elif encoding not in ("","identity"):
