@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-11-29T06:03:09+00:00",
-      "lastSuccessAt": "2026-11-29T06:03:09+00:00",
+      "lastAttemptAt": "2026-11-29T06:48:07+00:00",
+      "lastSuccessAt": "2026-11-29T06:48:07+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
     "aihot-daily": {
-      "lastAttemptAt": "2026-11-29T06:03:09+00:00",
+      "lastAttemptAt": "2026-11-29T06:48:07+00:00",
       "lastSuccessAt": "2026-11-28T11:01:27+00:00",
       "status": "degraded",
-      "consecutiveFailures": 9,
+      "consecutiveFailures": 10,
       "failureRunIds": [
         "46205663100",
         "46208074873",
@@ -21,7 +21,8 @@
         "46221930019",
         "46225246012",
         "46228495695",
-        "46231692623"
+        "46231692623",
+        "46235058978"
       ]
     },
     "juya-daily": {
@@ -31,8 +32,8 @@
       "consecutiveFailures": 0
     },
     "models-batch": {
-      "lastAttemptAt": "2026-11-29T06:03:09+00:00",
-      "lastSuccessAt": "2026-11-29T06:03:09+00:00",
+      "lastAttemptAt": "2026-11-29T06:48:07+00:00",
+      "lastSuccessAt": "2026-11-29T06:48:07+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -55,8 +56,8 @@
       "consecutiveFailures": 0
     },
     "aipick-selected": {
-      "lastAttemptAt": "2026-11-29T06:03:09+00:00",
-      "lastSuccessAt": "2026-11-29T06:03:09+00:00",
+      "lastAttemptAt": "2026-11-29T06:48:07+00:00",
+      "lastSuccessAt": "2026-11-29T06:48:07+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     }
@@ -78,7 +79,8 @@
         "46221930019",
         "46225246012",
         "46228495695",
-        "46231692623"
+        "46231692623",
+        "46235058978"
       ],
       "failedAttempts": [
         {
@@ -125,10 +127,15 @@
           "runId": "46231692623",
           "runAttempt": "1",
           "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "46235058978",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
         }
       ],
       "closedAt": null,
-      "lastFailedAt": "2026-11-29T06:03:09+00:00"
+      "lastFailedAt": "2026-11-29T06:48:07+00:00"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
