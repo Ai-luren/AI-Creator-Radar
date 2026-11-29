@@ -222,7 +222,7 @@ function competitorEventType(title){
  return '相关报道';
 }
 function competitorEvidenceRank(row){
- return ['官方日志','官方插件发布提交','官方开发生态合并'].includes(row.proof)?0:row.proof==='官方社媒原帖'?1:row.proof==='官方文档所述日期'||row.proof==='官方文章'?2:/官网/.test(row.proof)?3:4;
+ return ['官方日志','官方插件发布提交','官方 GitHub Release','官方开发生态合并'].includes(row.proof)?0:row.proof==='官方社媒原帖'?1:row.proof==='官方文档所述日期'||row.proof==='官方文章'?2:/官网/.test(row.proof)?3:4;
 }
 function competitorResponseStatus(rows){
  var official=rows.filter(function(r){return r.kind==='模型接入'&&r.proof==='官方日志'}).sort(function(a,b){return a.day.localeCompare(b.day)})[0];
@@ -286,6 +286,10 @@ function competitorBriefRows(app,reports,social,now){
   });
  });
  (app.reviewedObservations||[]).forEach(function(e){
+  if(e.claimType==='reviewed-official-model-withdrawal'){
+   if(reviewedOfficialWithdrawal(e,sources))add(e.brand,e.title,e.effectiveDate,'模型下架',e.sourceUrl,'官方文档所述日期',{modelName:e.modelName,note:e.note});
+   return;
+  }
   if(reviewedProductHistoryClaim(e))return;
   var s=sources.find(function(x){return x.id===e.sourceId}),brand=e.brand||(s&&s.vendor==='字节跳动'&&/^jimeng/.test(s.id)?'即梦':s&&s.vendor);
   if(!brand)return;
@@ -1061,6 +1065,11 @@ function productChronicleModelRefs(e,models){
  return refs.length===1?refs:[];
 }
 function reviewedProductHistoryClaim(e){return !!e&&['corroborated-product-milestone','corroborated-product-observation'].includes(e.claimType)}
+function reviewedOfficialWithdrawal(e,sources){
+ if(!e||e.claimType!=='reviewed-official-model-withdrawal'||e.updateType!=='model-withdrawal'||e.releaseDate!==null||e.observationMethod!=='官方页面明确停用日期'||!chronicleDay(e.effectiveDate)||!chronicleDay(e.observedOn)||e.observedOn<e.effectiveDate||!e.id||!e.title||!e.note||!e.modelName)return false;
+ var s=(sources||[]).find(function(x){return x.id===e.sourceId&&x.vendor===e.brand&&x.role==='first-party'}),url=creatorOriginalUrl(e.sourceUrl),official=s&&creatorOriginalUrl(s.url);
+ return !!(s&&trackingBrands.includes(e.brand)&&url&&official&&new URL(url).hostname===new URL(official).hostname);
+}
 function productChronicleTopics(app,models){
  app=app||{};var sources=app.sources||[],nodes=new Map(),seen=new Set();
  (app.events||[]).forEach(function(e){
@@ -1080,10 +1089,18 @@ function productChronicleTopics(app,models){
  // Reviewed media milestones use the existing persisted observation lane; they
  // never count as official changelog, integration, or recent observation.
  (app.reviewedObservations||[]).forEach(function(e){
+  if(e.claimType==='reviewed-official-model-withdrawal'){
+   if(!reviewedOfficialWithdrawal(e,sources))return;
+   var withdrawalKey=[e.brand,e.effectiveDate,e.modelName,'model-withdrawal'].join('|');
+   if(seen.has(withdrawalKey))return;seen.add(withdrawalKey);
+   var withdrawalRows=nodes.get(e.brand)||[];
+   withdrawalRows.push({date:e.effectiveDate,title:e.title,kind:'模型下架',url:e.sourceUrl,summary:e.note,verificationStatus:'已核实：官方停用日期',verificationDate:e.observedOn,productCategory:'integration',sourceEventId:e.id});
+   nodes.set(e.brand,withdrawalRows);return;
+  }
   if(!reviewedProductHistoryClaim(e))return;
   var observed=e.claimType==='corroborated-product-observation',historyDay=observed?e.historicalEvidenceDate:e.releaseDate;
   if((observed?(e.releaseDate!==null||e.observationMethod!=='媒体交叉实测 · 历史可见日期'||e.updateType==='product-release'):e.observationMethod!=='媒体交叉报道 · 原始官方发布页未取得')||!chronicleDay(historyDay)||!chronicleDay(e.observedOn)||e.observedOn<historyDay||!e.id||!e.title||!e.featureName||!e.note||!['product-release','product-feature','product-improvement','product-update'].includes(e.updateType))return;
-  var source=sources.find(function(s){return s.id===e.sourceId&&s.vendor===e.brand&&s.role==='competitor'}),url=creatorOriginalUrl(e.sourceUrl),proof=creatorOriginalUrl(e.verificationUrl);
+  var source=sources.find(function(s){return s.id===e.sourceId&&((s.vendor===e.brand&&['competitor','first-party'].includes(s.role))||(e.brand==='即梦'&&s.vendor==='字节跳动'&&/^jimeng(?:-|$)/.test(s.id)))}),url=creatorOriginalUrl(e.sourceUrl),proof=creatorOriginalUrl(e.verificationUrl);
   if(!source||!productChronicleIds[e.brand]||!url||!proof||new URL(url).hostname.replace(/^www\.|^m\./,'')===new URL(proof).hostname.replace(/^www\.|^m\./,''))return;
   if(!productChronicleEligible(Object.assign({},e,{claimType:'first-party-product-changelog',publisherCalendarDay:historyDay})))return;
   var rows=nodes.get(e.brand)||[],key=[e.brand,historyDay,String(e.featureName).normalize('NFKC').trim().toLowerCase(),e.updateType].join('|');
