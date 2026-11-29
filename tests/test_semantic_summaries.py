@@ -140,3 +140,30 @@ class ProductDesignAnalysisTests(unittest.TestCase):
         self.assertTrue(enrich_product_analysis(self.doc,self.now,{},lambda rows:[self.result]))
         self.assertEqual(self.doc["productDesignAnalysis"]["p"]["version"],2)
         self.assertFalse(enrich_product_analysis(self.doc,self.now,{},lambda _:self.fail("duplicate corrective request")))
+
+
+class SemanticHotDigestTests(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime(2026,11,29,12,tzinfo=timezone.utc)
+        self.item={"id":"a","title":"Orbit 2 视频模型正式发布","summary":"厂商公告介绍参考图生成视频功能。","publishedAt":"2026-11-29T02:00:00Z","selected":True,"links":{"original":"https://example.org/a"}}
+        self.snapshots={"AIHOT":{"items":[self.item]},"AIPick":{"items":[{**self.item,"id":"b","links":{"original":"https://example.org/b"}}]}}
+        self.result={"title":"Orbit 2 视频模型发布报道","summary":"两条聚合报道均关注该视频模型的参考图生成能力。","members":["AIHOT:a","AIPick:b"]}
+
+    def test_group_preserves_sources_and_invalidates_changed_input(self):
+        from scripts.collect_semantic_summaries import enrich_hot_digest
+        doc={}
+        self.assertTrue(enrich_hot_digest(doc,self.snapshots,self.now,lambda rows:[self.result]))
+        self.assertEqual(len(doc["semanticHotDigest"]["groups"]),1)
+        self.assertFalse(enrich_hot_digest(doc,self.snapshots,self.now,lambda _:self.fail("daily cap")))
+        self.item["title"]="Orbit 2 视频模型内测预告"
+        self.assertTrue(enrich_hot_digest(doc,self.snapshots,self.now,lambda _:self.fail("daily cap")))
+        self.assertEqual(doc["semanticHotDigest"]["groups"],[])
+
+    def test_reject_unknown_members_numbers_and_mixed_stages(self):
+        from scripts.collect_semantic_summaries import hot_inputs,valid_hot_group
+        rows={x["id"]:x for x in hot_inputs(self.snapshots,self.now)}
+        self.assertTrue(valid_hot_group(self.result,rows))
+        self.assertFalse(valid_hot_group({**self.result,"members":["unknown"]},rows))
+        self.assertFalse(valid_hot_group({**self.result,"summary":"该模型支持高达999秒的原生视频输出。"},rows))
+        rows["AIHOT:a"]["title"]="Orbit 2 视频模型内测预告"
+        self.assertFalse(valid_hot_group(self.result,rows))
