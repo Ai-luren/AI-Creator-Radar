@@ -96,6 +96,43 @@ def valid_output(item,row):
     return True
 
 
+MAX_PENDING_EVIDENCE=24
+MAX_PERSISTED_BODY=600
+
+
+def pending_evidence(doc,incoming,now,reviewed=()):
+    """Retain only complete short public official capability notes, not page bodies."""
+    today=now.astimezone(timezone(timedelta(hours=8))).date()
+    oldest=(today-timedelta(days=6)).isoformat()
+    events={e.get("id"):e for e in doc.get("events",[]) if isinstance(e,dict)}
+    old=doc.get("semanticPendingEvidence",[])
+    rows={}
+    for r in (old if isinstance(old,list) else [])+(incoming if isinstance(incoming,list) else []):
+        if not isinstance(r,dict) or not all(isinstance(r.get(k),str) for k in ("id","day","title","sourceUrl","hash","body")):
+            continue
+        e=events.get(r["id"],{})
+        if (not oldest<=r["day"]<=today.isoformat() or e.get("claimType") not in CLAIMS or
+            e.get("summaryZh") or e.get("semanticSummaryZh") or product_key(e) in reviewed or
+            not r["sourceUrl"].startswith("https://") or e.get("sourceUrl")!=r["sourceUrl"] or
+            e.get("featureName")!=r["title"] or e.get("publisherCalendarDay")!=r["day"] or
+            not 12<=len(r["body"])<=MAX_PERSISTED_BODY or
+            e.get("semanticEvidenceHash")!=r["hash"] or hashlib.sha256(r["body"].encode()).hexdigest()!=r["hash"]):
+            continue
+        rows[r["id"]]={k:r[k] for k in ("id","day","title","sourceUrl","hash","body")}
+    return sorted(rows.values(),key=lambda r:(r["day"],r["id"]),reverse=True)[:MAX_PENDING_EVIDENCE]
+
+
+def sync_pending_evidence(doc,incoming,now,reviewed=()):
+    rows=pending_evidence(doc,incoming,now,reviewed)
+    if rows==doc.get("semanticPendingEvidence",[]):
+        return False
+    if rows:
+        doc["semanticPendingEvidence"]=rows
+    else:
+        doc.pop("semanticPendingEvidence",None)
+    return True
+
+
 def enrich(doc,queue,now,model,provider):
     """A single request per China calendar day, exact event and evidence binding.
     Invalid items do not overwrite any existing summary. Provider failure is not a collector failure.
@@ -531,12 +568,17 @@ def main():
         updates=json.loads((ROOT/"site/data/model-updates.json").read_text(encoding="utf-8")).get("items",[])
         reviewed=reviewed_keys(ROOT/"site/creator-intel.js")
         now=datetime.now(timezone.utc)
+        if sync_pending_evidence(doc,queue,now,reviewed):
+            atomic_write(target,doc)
+        queue=doc.get("semanticPendingEvidence",[])+queue
         enabled=os.environ.get("RADAR_SUMMARY_ENABLED")=="true" and bool(os.environ.get("RADAR_SUMMARY_API_KEY")) and bool(os.environ.get("RADAR_SUMMARY_MODEL"))
         if enabled:
             model=os.environ["RADAR_SUMMARY_MODEL"]
             if enrich_combined(doc,queue,releases,updates,now,model,lambda rows:request_summaries(rows,model,os.environ["RADAR_SUMMARY_API_KEY"]),reviewed):
                 atomic_write(target,doc)
                 print("Semantic summary status:",doc["semanticSummaryStatus"])
+            if sync_pending_evidence(doc,[],now,reviewed):
+                atomic_write(target,doc)
             if enrich_product_analysis(doc,now,reviewed_descriptions(ROOT/"site/creator-intel.js"),lambda rows:request_product_analysis(rows,model,os.environ["RADAR_SUMMARY_API_KEY"])):
                 atomic_write(target,doc)
                 print("Product design analysis status:",doc.get("productAnalysisStatus",{}))
@@ -554,6 +596,7 @@ def main():
             print("Semantic summary provider disabled or unconfigured")
         report=coverage_report(doc,releases,updates,now,reviewed)
         report["providerEnabled"]=enabled
+        report["pendingEvidenceCount"]=len(doc.get("semanticPendingEvidence",[]))
         print("Reading summary coverage (not accuracy):",json.dumps(report,ensure_ascii=False))
         if os.environ.get("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"],"a",encoding="utf-8") as out:

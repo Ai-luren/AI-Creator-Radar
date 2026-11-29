@@ -209,3 +209,36 @@ class DailyResearchFocusTests(unittest.TestCase):
         self.assertEqual(len(result["competitorUpdates"]),4)
         self.assertEqual({x["brand"] for x in result["competitorUpdates"]},{"Higgsfield","LibTV"})
         self.assertTrue(all(x["id"] not in {"bad","old"} for x in result["competitorUpdates"]))
+
+
+class DurableEvidenceTests(unittest.TestCase):
+    def test_retained_after_cooldown_and_provider_failure_then_removed_on_success(self):
+        from scripts.collect_semantic_summaries import sync_pending_evidence
+        fixture=SemanticSummaryTests()
+        fixture.setUp()
+        doc=fixture.doc
+        self.assertEqual(len(doc["semanticPendingEvidence"]),1)
+        def fail(_):
+            raise OSError("unavailable")
+        self.assertTrue(enrich(doc,doc["semanticPendingEvidence"],fixture.now,"gemini-test",fail))
+        # Source is not due to be reread; the queue is no longer runner-local.
+        later=collect({"sources":[fixture.spec]},doc,fixture.now+timedelta(minutes=10),lambda _:self.fail("cooldown"))
+        self.assertEqual(later["semanticPendingEvidence"],doc["semanticPendingEvidence"])
+        tomorrow=fixture.now+timedelta(days=1)
+        self.assertTrue(enrich(later,later["semanticPendingEvidence"],tomorrow,"gemini-test",fixture.answer))
+        self.assertTrue(sync_pending_evidence(later,[],tomorrow))
+        self.assertNotIn("semanticPendingEvidence",later)
+
+    def test_hash_changes_expiry_and_long_body_do_not_persist(self):
+        from scripts.collect_semantic_summaries import pending_evidence
+        fixture=SemanticSummaryTests()
+        fixture.setUp()
+        doc=copy.deepcopy(fixture.doc)
+        self.assertEqual(pending_evidence(doc,[],fixture.now+timedelta(days=7)),[])
+        doc["events"][0]["semanticEvidenceHash"]="changed"
+        self.assertEqual(pending_evidence(doc,[],fixture.now),[])
+        doc=copy.deepcopy(fixture.doc)
+        row={**fixture.queue[0],"body":"x"*601}
+        row["hash"]=hashlib.sha256(row["body"].encode()).hexdigest()
+        doc["events"][0]["semanticEvidenceHash"]=row["hash"]
+        self.assertEqual(pending_evidence(doc,[row],fixture.now),[])
