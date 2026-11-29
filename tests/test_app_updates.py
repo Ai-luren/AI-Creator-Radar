@@ -796,6 +796,22 @@ class CoreMultichannelTests(unittest.TestCase):
                     parse_product_surface("<h1>Login</h1>",spec)
 
 
+    def test_oiioii_creative_modes_require_bounded_visible_navigation(self):
+        from scripts.collect_app_updates import parse_product_surface,PRODUCT_SURFACES
+        spec={"id":"oiioii-agent-home","url":PRODUCT_SURFACES["oiioii-agent-home"]}
+        base="<h1>OiiOii</h1><nav>Oii Studio</nav><p>Oii Plugin is live!</p>"
+        modes=("Social Media","Short Drama","MV","E-commerce","Advertising","Games","Motion")
+        menu="".join("<button>"+m+"</button>" for m in modes)
+        rows=parse_product_surface(base+menu,spec)
+        self.assertEqual({r["featureName"] for r in rows.values()},{"Oii Plugin",*("OiiOii "+m for m in modes)})
+        motion=next(r for r in rows.values() if r["featureName"]=="OiiOii Motion")
+        self.assertEqual(motion["surfaceStage"],"catalog-listed")
+        self.assertNotIn("publisherCalendarDay",motion)
+        self.assertNotIn("publisherCalendarMonth",motion)
+        for page in (base+"<p>Motion</p>",base+"<div hidden>"+menu+"</div>",base+"<script>"+menu+"</script>"):
+            self.assertEqual({r["featureName"] for r in parse_product_surface(page,spec).values()},{"Oii Plugin"})
+
+
 class ProductChangelogRecallTests(unittest.TestCase):
     def test_model_integrations_and_existing_capability_improvements_are_distinct(self):
         from scripts.collect_app_updates import parse_higgs_changelog,parse_dated_changelog

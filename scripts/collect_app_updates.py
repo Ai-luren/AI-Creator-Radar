@@ -310,6 +310,11 @@ def parse_product_surface(page,source):
         for pattern,name in ((r"\bOii CLI is live!", "Oii CLI"),(r"\bOii Plugin is live!", "Oii Plugin"),(r"\bDownload Desktop\b","OiiOii 桌面端")):
             if re.search(pattern,text,re.I):
                 add(name,"公开开发生态",source["url"])
+        # Bounded creative-mode navigation, not arbitrary project titles containing Motion.
+        # The entire ordered menu is visible on the public homepage.
+        if re.search(r"\bSocial Media Short Drama MV E-commerce Advertising Games Motion\b",text):
+            for mode in ("Social Media","Short Drama","MV","E-commerce","Advertising","Games","Motion"):
+                add("OiiOii "+mode,"公开功能入口",source["url"],"catalog-listed")
     elif source["id"]=="flova-model-directory":
         if "Supported Models" not in text or "directly selected" not in text or "Last checked on this page:" not in text:
             raise ValueError("Flova supported-model documentation not readable")
@@ -1868,9 +1873,10 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                             "status":"probe-unavailable","error":f"{type(exc).__name__}: {str(exc)[:160]}","deferred":False,
                             "consecutiveFailures":count,"nextAttemptAt":app_probe_retry_at(exc,now,count)})
             continue
-        surface_migration=(spec.get("type")=="product-surface" and old.get("surfaceParserVersion")!=PRODUCT_SURFACE_PARSER_VERSION)
+        surface_version=PRODUCT_SURFACE_PARSER_VERSION+(1 if spec["id"]=="oiioii-agent-home" else 0)
+        surface_migration=(spec.get("type")=="product-surface" and old.get("surfaceParserVersion")!=surface_version)
         if spec.get("type")=="product-surface":
-            row["surfaceParserVersion"]=PRODUCT_SURFACE_PARSER_VERSION
+            row["surfaceParserVersion"]=surface_version
         # Absence from home marketing/navigation is NOT a withdrawal or
         # delisting; preserve historical observations, track only current view.
         merged={k:{**v,"visibleInLatestRead":False} for k,v in entries.items()}
