@@ -906,3 +906,29 @@ class AlternativeProductSourcesTests(unittest.TestCase):
         self.assertTrue(all(r["surfaceStage"]=="catalog-listed" for r in rows.values()))
         result=collect({"sources":[spec]}, {}, datetime(2026,11,29,12,tzinfo=timezone.utc), lambda _:rows)
         self.assertTrue(all(e["releaseDate"] is None and e["kind"]=="baseline-product-surface" for e in result["events"]))
+
+
+class ShotlabReleaseTests(unittest.TestCase):
+    def test_official_stable_cli_release_is_not_a_model_or_feature_launch(self):
+        from scripts.collect_app_updates import parse_shotlab_cli_releases, SHOTLAB_CLI_REPO
+        source={"id":"shotlab-cli-releases","url":SHOTLAB_CLI_REPO}
+        valid={"tag_name":"v1.0.15","html_url":SHOTLAB_CLI_REPO+"/releases/tag/v1.0.15","draft":False,"prerelease":False,"published_at":"2026-11-11T10:28:53Z","body":"Shotlab CLI + Skill v1.0.15"}
+        result=parse_shotlab_cli_releases([valid,valid],source)
+        self.assertEqual(len(result),1)
+        row=next(iter(result.values()))
+        self.assertEqual(row["publisherCalendarDay"],"2026-11-11")
+        self.assertEqual(row["claimType"],"first-party-plugin-release")
+        self.assertEqual(row["summaryMethod"],"official-version-only")
+        self.assertIn("未说明",row["summaryZh"])
+        for patch in ({"draft":True},{"prerelease":True},{"published_at":None},{"tag_name":"installer-v1.6.1"},{"html_url":"https://example.org/release"},{"body":"generic release"}):
+            with self.assertRaises(ValueError):
+                parse_shotlab_cli_releases([{**valid,**patch}],source)
+        with self.assertRaises(ValueError):
+            parse_shotlab_cli_releases([valid],{**source,"url":"https://example.org/"})
+
+    def test_version_only_release_cannot_trigger_product_hypothesis(self):
+        from scripts.collect_semantic_summaries import analysis_candidates
+        now=datetime(2026,11,29,tzinfo=timezone.utc)
+        row={"id":"s1","sourceId":"shotlab-cli-releases","publisherCalendarDay":"2026-11-29","claimType":"first-party-plugin-release","updateType":"product-release","featureName":"Shotlab CLI / Skill 1.0.15","sourceUrl":"https://github.com/shotlab/shotlab-cli/releases/tag/v1.0.15","summaryZh":"Shotlab CLI 与 Skill 正式发行；日志未说明具体功能变化。","summaryMethod":"official-version-only"}
+        doc={"sources":[{"id":"shotlab-cli-releases","vendor":"ShotLab"}],"events":[row]}
+        self.assertEqual(analysis_candidates(doc,now,{}),{})
