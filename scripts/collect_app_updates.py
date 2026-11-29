@@ -1007,6 +1007,7 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snap
         row={**prior,**spec,"queuedAt":prior.get("queuedAt") or stamp}
         if row.get("queryLaneVersion")!=2:
             row.pop("etag",None)
+        # Old counts remain historical diagnostics, not newly evaluated evidence.
         counts=row.get("counts")
         if isinstance(counts,dict) and isinstance(counts.get("modelWatchBrandMentions"),dict):
             row["counts"]={**counts,"modelWatchBrandMentions":{k:v for k,v in counts["modelWatchBrandMentions"].items() if k not in RETIRED_PRODUCT_BRANDS}}
@@ -1075,8 +1076,8 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snap
         provider_state=provider_services.setdefault(row.get("provider","AIPick"),{})
         try:
             result,etag=fetcher(row,row.get("etag",""))
-            if result is None and "counts" not in row:
-                raise ValueError("304 without prior counts")
+            if result is None and ("counts" not in row or not row.get("etag") or row.get("queryLaneVersion")!=2):
+                raise ValueError("304 without matching prior classifier counts")
         except (OSError,ValueError,TypeError) as exc:
             failures=int(provider_state.get("consecutiveFailures",0))+1
             code,retry_at=targeted_failure_policy(exc,failures,now)
