@@ -11,10 +11,12 @@ try:
     from scripts.collect_models import non_release_title
     from scripts.collect_resolve_model_leads import candidate_rows, reconcile_candidate_dates, title_agrees
     from scripts.collect_release_recall import url_key
+    from scripts.collect_semantic_summaries import cached_model_reading
 except ModuleNotFoundError:
     from collect_models import non_release_title
     from collect_resolve_model_leads import candidate_rows, reconcile_candidate_dates, title_agrees
     from collect_release_recall import url_key
+    from collect_semantic_summaries import cached_model_reading
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "site/data/models.json"
@@ -204,6 +206,13 @@ def build(today: date) -> dict:
     items.sort(key=lambda item: (item["publishedAt"], item["vendor"], item["modelName"]), reverse=True)
     updates = json.loads(UPDATES.read_text(encoding="utf-8")).get("items", []) if UPDATES.exists() else []
     resolution = json.loads(RESOLUTION.read_text(encoding="utf-8")) if RESOLUTION.exists() else {}
+    # Reading annotation is derived independently; canonical release facts remain intact.
+    app_path=MODELS.parent / "app-updates.json"
+    reading_cache=json.loads(app_path.read_text(encoding="utf-8")).get("semanticModelSummaries",{}) if app_path.exists() else {}
+    for row in items:
+        reading=cached_model_reading(row,updates,reading_cache)
+        if reading:
+            row["readingSummaryZh"]=reading
     updates, _ = reconcile_candidate_dates(updates, resolution)
     recovered = [p for p in candidate_rows(resolution) if not any(
         u.get("official") is True and u.get("modelId") == p["modelId"]

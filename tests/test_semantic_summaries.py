@@ -49,3 +49,46 @@ class SemanticSummaryTests(unittest.TestCase):
         self.assertTrue(enrich(self.doc,self.queue,self.now,"gemini-test",unavailable))
         self.assertEqual(self.doc["semanticSummaryStatus"]["status"],"provider-unavailable")
         self.assertFalse(enrich(self.doc,self.queue,self.now,"gemini-test",lambda _:self.fail("retry loop")))
+
+
+class SharedModelSemanticTests(unittest.TestCase):
+    def setUp(self):
+        from scripts.collect_semantic_summaries import model_candidate
+        self.now=datetime(2026,11,29,tzinfo=timezone.utc)
+        self.row={"id":"release-x","modelName":"Orbit 2","publishedAt":"2026-11-29","modelFamilyId":"orbit","modelVersionId":"orbit-2","url":"https://example.org/orbit-2","evidenceType":"official-release","verifiedAt":"2026-11-29","summary":"Generate images from multiple reference inputs and edit selected regions without changing the remaining composition."}
+        self.candidate=model_candidate(self.row,[])
+
+    def test_model_shares_request_cap_and_preserves_canonical_facts(self):
+        from scripts.collect_semantic_summaries import enrich_combined,cached_model_reading
+        doc={"events":[]}
+        original=copy.deepcopy(self.row)
+        def provider(rows):
+            self.assertEqual(len(rows),1)
+            return [{"id":"model:release-x","summary":"支持多张参考图生成与局部图像编辑，并保持其余构图不变。","evidence":"edit selected regions without changing the remaining composition"}]
+        self.assertTrue(enrich_combined(doc,[],[self.row],[],self.now,"gemini-test",provider))
+        self.assertEqual(self.row,original)
+        self.assertEqual(doc["events"],[])
+        self.assertIn("局部图像编辑",cached_model_reading(self.row,[],doc["semanticModelSummaries"]))
+        self.assertEqual(cached_model_reading({**self.row,"summary":"A completely changed source description with different supported inputs."},[],doc["semanticModelSummaries"]),"")
+        self.assertFalse(enrich_combined(doc,[],[self.row],[],self.now,"gemini-test",lambda _:self.fail("quota")))
+
+    def test_generic_model_needs_exact_official_source_and_chinese_existing_is_skipped(self):
+        from scripts.collect_semantic_summaries import model_candidate
+        row={**self.row,"summary":"两条不同官方站点的明确发布标题及结构化发布日期一致；未自动推断许可或可用性。"}
+        u={"official":True,"modelId":"orbit","url":row["url"],"publishedAt":"2026-11-29","updateType":"model-release","title":"Introducing Orbit 2","summary":self.row["summary"]}
+        self.assertIsNone(model_candidate(row,[]))
+        self.assertIsNone(model_candidate(row,[{**u,"modelId":"wrong"}]))
+        self.assertIsNone(model_candidate(row,[{**u,"publishedAt":"2026-11-28"}]))
+        self.assertIsNone(model_candidate(row,[{**u,"title":"Introducing Orbit 3"}]))
+        self.assertIsNotNone(model_candidate(row,[u]))
+        self.assertIsNone(model_candidate({**row,"summary":"支持多张参考图生成以及局部图像编辑。"},[u]))
+
+    def test_coverage_denominator_and_reviewed_rows_do_not_consume_quota(self):
+        from scripts.collect_semantic_summaries import coverage_report,enrich_combined,product_key
+        e={"id":"p","sourceId":"official","publisherCalendarDay":"2026-11-29","featureName":"Room","sourceUrl":"https://example.org","claimType":"first-party-product-changelog"}
+        doc={"events":[e]}
+        review={product_key(e)}
+        report=coverage_report(doc,[self.row],[],self.now,review)
+        self.assertEqual(report["product"]["reviewed"],1)
+        self.assertEqual(report["model"]["pendingWithEvidence"],1)
+        self.assertFalse(enrich_combined(doc,[],[],[],self.now,"gemini-test",lambda _:self.fail("no work"),review))

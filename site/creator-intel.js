@@ -419,7 +419,7 @@ function meaningfulReadingSummary(value){
  return s;
 }
 function modelReadingSummary(item,models){
- var direct=meaningfulReadingSummary(item.summary);if(direct)return direct;
+ var direct=meaningfulReadingSummary(item.readingSummaryZh)||meaningfulReadingSummary(item.summary);if(direct)return direct;
  var refs=item.modelMentions||[];
  if(item.modelFamilyId&&item.modelVersionId)refs=[{modelFamilyId:item.modelFamilyId,modelVersionId:item.modelVersionId}];
  if(refs.length===1){var f=(models||[]).find(function(x){return x.id===refs[0].modelFamilyId}),v=f&&(f.versions||[]).find(function(x){return x.id===refs[0].modelVersionId});if(v){var canonical=meaningfulReadingSummary((v.releaseEvidence||{}).summary)||meaningfulReadingSummary(v.note);if(canonical)return canonical;}}
