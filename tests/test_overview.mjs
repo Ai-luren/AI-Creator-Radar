@@ -1228,3 +1228,23 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  assert.equal(run('competitorBriefRows('+JSON.stringify(app)+',[],{},Date.now()).length'),0);
  assert.equal(run("productChronicleTopics("+JSON.stringify(app)+",[]).find(t=>t.id==='product-dreamina').milestones.length"),0);
  });
+
+ test('official X account links recover unbranded product leads without confirming availability',()=>{
+ const {run}=setup({now:'2026-11-29T15:00:00+08:00'});
+ const social={brands:[{name:'LibTV',accounts:[{status:'verified',platform:'X',url:'https://x.com/LibTV_ai'}]},{name:'OiiOii',accounts:[{status:'review',platform:'X',url:'https://x.com/fake'}]},{name:'即梦 AI',accounts:[{status:'verified',platform:'X',url:'https://x.com/dreamina_ai'}]}]};
+ const post=(title,url,publishedAt='2026-11-28T08:00:00Z')=>({providers:['AIPick'],item:{title,links:{original:url},publishedAt}});
+ const reports=[post('Introducing our new canvas','https://twitter.com/LIBTV_AI/status/123?s=20'),post('New model beta preview','https://x.com/LibTV_ai/status/124'),post('New model coupon','https://x.com/LibTV_ai/status/125'),post('Introducing our new canvas','https://x.com/LibTV_ai_fake/status/126'),post('Introducing our new canvas','https://x.com/fake/status/127'),post('Introducing our new canvas','https://x.com/dreamina_ai/status/128'),post('Introducing our new canvas','https://x.com/LibTV_ai'),post('Introducing our new canvas','https://x.com.evil.example/LibTV_ai/status/129'),post('Introducing our new canvas','https://x.com/LibTV_ai/status/130',null),post('A cute cat made with our model','https://x.com/LibTV_ai/status/131')];
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows({},'+JSON.stringify(reports)+','+JSON.stringify(social)+',Date.now()))'));
+ assert.equal(rows.length,2);assert.ok(rows.every(r=>r.brand==='LibTV'&&r.proof==='官方账号原帖线索 · 聚合摘要'));assert.ok(rows.some(r=>r.url==='https://x.com/libtv_ai/status/123'));assert.ok(rows.some(r=>r.kind==='预告 / 内测'));
+ assert.equal(run('competitorResponseStatus('+JSON.stringify(rows)+').level'),'reported');
+ });
+
+ test('existing daily snapshots join competitor discovery with issue dates and original URLs only',()=>{
+ const {run}=setup({now:'2026-11-29T15:00:00+08:00'});
+ const digest={title:'AI 早报 2026-11-29',source:'橘鸦',fetchedAt:'2026-11-29T02:00:00Z',items:[{title:'Updream 发布新功能',url:'https://example.org/updream'},{title:'LibTV 新功能',links:[{label:'原文',url:'https://example.org/libtv'}]},{title:'ShotLab 新功能',url:'https://daily.juya.uk/issues/2026-11-29/#1'}]};
+ const items=JSON.parse(run('JSON.stringify(competitorDigestItems('+JSON.stringify(digest)+',Date.now()))'));
+ assert.equal(items.length,2);assert.ok(items.every(x=>x.digestReportedOn==='2026-11-29'&&!x.publishedAt));
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows({},creatorRows([{name:"橘鸦早报",items:'+JSON.stringify(items)+'}],Date.now()),{},Date.now()))'));
+ assert.equal(rows.length,2);assert.ok(rows.every(r=>r.proof==='日报刊期 · 非原帖发布日期'));
+ assert.equal(run('competitorDigestItems('+JSON.stringify({...digest,title:'AI 早报 2026-11-01'})+',Date.now()).length'),0);
+ });
