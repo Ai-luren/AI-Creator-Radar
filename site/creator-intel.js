@@ -65,7 +65,7 @@ function creatorHotGroups(batches,now,releases){
  return Array.from(groups.values()).sort(function(a,b){var providers=function(g){return new Set(g.records.map(function(r){return r.provider})).size};var best=function(g){return Math.min.apply(null,g.records.map(function(r){return r.rank||999}))};return providers(b)-providers(a)||best(a)-best(b)||b.latest-a.latest});
 }
 function semanticHotDigestMarkup(app,snapshots,now){
- var digest=app.semanticHotDigest||{},groups=digest.groups||[],current=new Map();
+ var digest=app.semanticHotDigest||{},groups=digest.version===2?digest.groups||[]:[],current=new Map();
  snapshots.forEach(function(batch){(batch.items||[]).forEach(function(x){
   if(!x||!x.id)return;var l=x.links||{},story=!!(x.latestAt&&l.story),timestamp=story?x.latestAt:x.publishedAt;
   if(!story&&x.selected!==true)return;
