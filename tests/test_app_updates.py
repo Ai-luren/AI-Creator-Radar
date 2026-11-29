@@ -1076,6 +1076,47 @@ class ProductCalendarLatencyTests(unittest.TestCase):
 
 
 
+class TargetCompressionTests(unittest.TestCase):
+    def test_aihot_requests_gzip_and_decodes_json_without_changing_aipick(self):
+        import gzip
+        import io
+        import json
+        from unittest.mock import patch
+        from scripts.collect_app_updates import fetch_target
+        payload={"items":[],"page":{"hasMore":False,"nextCursor":None}}
+        class Response(io.BytesIO):
+            def __init__(self,body,headers):
+                super().__init__(body)
+                self.headers=headers
+        for provider in ("AIHOT","AIPick"):
+            with self.subTest(provider=provider):
+                body=json.dumps(payload).encode()
+                headers={"ETag":"new"}
+                if provider=="AIHOT":
+                    body=gzip.compress(body)
+                    headers["Content-Encoding"]="gzip"
+                with patch("scripts.collect_app_updates.urllib.request.build_opener") as opener:
+                    opener.return_value.open.return_value=Response(body,headers)
+                    counts,etag=fetch_target({"term":"Higgsfield","provider":provider},"old")
+                    req=opener.return_value.open.call_args.args[0]
+                    self.assertEqual(req.get_header("Accept-encoding"),"gzip" if provider=="AIHOT" else None)
+                    self.assertEqual(req.get_header("If-none-match"),"old")
+                    self.assertEqual(counts["items"],0)
+                    self.assertEqual(etag,"new")
+
+    def test_gzip_corruption_and_decompressed_size_are_rejected(self):
+        import gzip
+        import io
+        from unittest.mock import patch
+        from scripts.collect_app_updates import fetch_target
+        class Response(io.BytesIO):
+            headers={"Content-Encoding":"gzip"}
+        for body in (b"invalid gzip",gzip.compress(b"x"*4096)):
+            with patch("scripts.collect_app_updates.MAX_BYTES",1024), patch("scripts.collect_app_updates.urllib.request.build_opener") as opener:
+                opener.return_value.open.return_value=Response(body)
+                with self.assertRaises(ValueError):
+                    fetch_target({"term":"Higgsfield","provider":"AIHOT"},"")
+
 class TargetProviderFailurePolicyTests(unittest.TestCase):
     def test_repeated_forbidden_opens_circuit_but_rate_limit_respects_reset(self):
         from scripts.collect_app_updates import targeted_failure_policy
@@ -1087,6 +1128,10 @@ class TargetProviderFailurePolicyTests(unittest.TestCase):
         self.assertEqual(targeted_failure_policy(limited,2,now),("rate-limited",(now+timedelta(hours=10,minutes=1)).isoformat()))
         transient=HTTPError("https://example.org/",503,"error",{},None)
         self.assertEqual(targeted_failure_policy(transient,2,now),("server-error",(now+timedelta(hours=6)).isoformat()))
+        for status,code in ((400,"bad-request"),(406,"compression-required"),(566,"edge-protection"),(567,"edge-protection")):
+            err=HTTPError("https://example.org/",status,"error",{},None)
+            self.assertEqual(targeted_failure_policy(err,2,now)[0],code)
+
 
     def test_provider_circuit_does_not_block_other_provider_or_erase_counts(self):
         from scripts.collect_app_updates import collect_targeted
@@ -1100,6 +1145,8 @@ class TargetProviderFailurePolicyTests(unittest.TestCase):
             return {"items":2},"tag"
         first=collect_targeted(cfg,prev,now,fetch)
         self.assertEqual(first["providerServices"]["AIHOT"]["errorCode"],"forbidden")
+        self.assertEqual(first["providerServices"]["AIHOT"]["httpStatus"],403)
+        self.assertEqual(first["queries"][0]["httpStatus"],403)
         self.assertEqual(first["queries"][0]["counts"],{"items":3})
         self.assertEqual(first["providerServices"]["AIPick"]["consecutiveFailures"],0)
         calls=[]
