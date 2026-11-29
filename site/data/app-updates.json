@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-29T09:21:34+00:00",
+  "checkedAt": "2026-11-29T09:36:00+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4992,7 +4992,7 @@
       "lastSuccessAt": "2026-11-29T09:21:34+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-29T21:21:34.958751+00:00"
     },
@@ -5021,7 +5021,7 @@
       "lastSuccessAt": "2026-11-29T09:21:34+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-29T21:21:34.958751+00:00"
     },
@@ -6992,7 +6992,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-29T09:21:34+00:00",
+    "checkedAt": "2026-11-29T09:36:00+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8228,7 +8228,7 @@
         "nextAttemptAt": "2026-11-29T09:46:34.958751+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
       "primaryCalendarDays": 3,
@@ -8446,7 +8446,7 @@
     "windowDays": 30,
     "observations": [],
     "candidates": [],
-    "policy": "Named relevant events only; upstream-attributed labels are not verified authors. Repeated coverage is not cooperation. No automatic subscriptions."
+    "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
     {
@@ -15903,14 +15903,14 @@
   ],
   "summary": {
     "configuredSources": 23,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 19,
     "listedModels": 0,
     "reviewedObservations": 13
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "platformCoverage": {
-    "checkedAt": "2026-11-29T09:21:39+00:00",
+    "checkedAt": "2026-11-29T09:36:03+00:00",
     "window": "7d",
     "sources": [
       {
@@ -16097,5 +16097,151 @@
       }
     ],
     "policy": "Distinct recent selected original-link pointers in available snapshots, not direct platform access, verified update facts or exhaustive coverage. Hot source-name mentions are separate; zero is no sample observation, not an outage."
+  },
+  "competitorGapDiagnostics": {
+    "day": "2026-11-29",
+    "brands": [
+      {
+        "brand": "Higgsfield",
+        "readableOfficialSources": 3,
+        "freshOfficialReads": 3,
+        "configuredQueries": 2,
+        "freshAggregateProviders": [
+          "AIPick"
+        ],
+        "gaps": [
+          "aggregate-query-incomplete",
+          "no-relevant-aggregate-sample"
+        ]
+      },
+      {
+        "brand": "LibTV",
+        "readableOfficialSources": 2,
+        "freshOfficialReads": 2,
+        "configuredQueries": 2,
+        "freshAggregateProviders": [
+          "AIPick"
+        ],
+        "gaps": [
+          "aggregate-query-incomplete"
+        ]
+      },
+      {
+        "brand": "TapNow",
+        "readableOfficialSources": 2,
+        "freshOfficialReads": 2,
+        "configuredQueries": 2,
+        "freshAggregateProviders": [
+          "AIPick"
+        ],
+        "gaps": [
+          "aggregate-query-incomplete",
+          "no-relevant-aggregate-sample"
+        ]
+      },
+      {
+        "brand": "OiiOii",
+        "readableOfficialSources": 3,
+        "freshOfficialReads": 2,
+        "configuredQueries": 2,
+        "freshAggregateProviders": [
+          "AIHOT",
+          "AIPick"
+        ],
+        "gaps": [
+          "no-relevant-aggregate-sample"
+        ]
+      },
+      {
+        "brand": "Flova",
+        "readableOfficialSources": 3,
+        "freshOfficialReads": 3,
+        "configuredQueries": 2,
+        "freshAggregateProviders": [
+          "AIHOT",
+          "AIPick"
+        ],
+        "gaps": [
+          "no-relevant-aggregate-sample"
+        ]
+      },
+      {
+        "brand": "即梦",
+        "readableOfficialSources": 2,
+        "freshOfficialReads": 1,
+        "configuredQueries": 2,
+        "freshAggregateProviders": [
+          "AIHOT",
+          "AIPick"
+        ],
+        "gaps": []
+      },
+      {
+        "brand": "Dreamina",
+        "readableOfficialSources": 1,
+        "freshOfficialReads": 1,
+        "configuredQueries": 2,
+        "freshAggregateProviders": [
+          "AIHOT",
+          "AIPick"
+        ],
+        "gaps": [
+          "no-relevant-aggregate-sample"
+        ]
+      },
+      {
+        "brand": "Gemini",
+        "readableOfficialSources": 1,
+        "freshOfficialReads": 1,
+        "configuredQueries": 2,
+        "freshAggregateProviders": [
+          "AIHOT",
+          "AIPick"
+        ],
+        "gaps": []
+      },
+      {
+        "brand": "Renoise",
+        "readableOfficialSources": 1,
+        "freshOfficialReads": 1,
+        "configuredQueries": 2,
+        "freshAggregateProviders": [
+          "AIHOT",
+          "AIPick"
+        ],
+        "gaps": [
+          "no-relevant-aggregate-sample"
+        ]
+      },
+      {
+        "brand": "Updream",
+        "readableOfficialSources": 0,
+        "freshOfficialReads": 0,
+        "configuredQueries": 2,
+        "freshAggregateProviders": [
+          "AIHOT",
+          "AIPick"
+        ],
+        "gaps": [
+          "official-source-missing",
+          "no-relevant-aggregate-sample"
+        ]
+      },
+      {
+        "brand": "ShotLab",
+        "readableOfficialSources": 0,
+        "freshOfficialReads": 0,
+        "configuredQueries": 2,
+        "freshAggregateProviders": [
+          "AIHOT",
+          "AIPick"
+        ],
+        "gaps": [
+          "official-source-missing",
+          "no-relevant-aggregate-sample"
+        ]
+      }
+    ],
+    "policy": "Source/query health sample only; not independent event recall, not evidence that no update exists."
   }
 }
