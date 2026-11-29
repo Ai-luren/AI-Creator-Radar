@@ -277,3 +277,27 @@ AIPick 实际快照发现公众号 HTTP 原链和含代表帖的热点合集；�
 
 
 生产数据持久化前与 Pages 发布前执行同一页面载荷门禁；产品动态、竞品动态与发展史共享已核对中文释义，模型发布沿用规范模型证据。尚缺可靠中文资料时明确说明，不编造功能，不改变证据等级。
+
+### 创作平台中文摘要补证（2026-11-29）
+
+新增 18 条 Renoise 插件版本摘要、1 条 LibTV 插件摘要及 1 条 Higgsfield MAGI-2 接入摘要；绑定现有事件的信源、日期、完整标题和原始 URL，不改变已采集日期或核验等级。Renoise 的摘要来源为官方提交说明（非网页端实测）：
+- [1.33.3](https://github.com/renoise-ai/renoise-plugins-official/commit/f6f84b504fc05fdb08fc0c821efc820ee80dae1d)
+- [1.33.2](https://github.com/renoise-ai/renoise-plugins-official/commit/86a6476a86831809c06a27fa7df995ff0543cb5d)
+- [1.33.1](https://github.com/renoise-ai/renoise-plugins-official/commit/e0f7741951d04a17a7c517a3a7123319e2d613e2)
+- [1.33.0](https://github.com/renoise-ai/renoise-plugins-official/commit/75ad546ae9b4475db362cd09ebafc358c7a36f80)
+- [1.32.0](https://github.com/renoise-ai/renoise-plugins-official/commit/0f42d8062661dbdacb381dfdf2f1c90eaf086500)
+- [1.31.1](https://github.com/renoise-ai/renoise-plugins-official/commit/fca63e0e9a39c6b8b8fcfddf5edd7f47010b0709)
+- [1.31.0](https://github.com/renoise-ai/renoise-plugins-official/commit/9b6f4799a2f59c2f8b563ae740e96e9d05cafd8c)
+- [1.30.0](https://github.com/renoise-ai/renoise-plugins-official/commit/20a2f2b436a8ff8aae9e58853d317b026de424a2)
+- [1.29.0](https://github.com/renoise-ai/renoise-plugins-official/commit/7f13736f79de3621ce439de943ecfe1c844b7a32)
+- [1.28.0](https://github.com/renoise-ai/renoise-plugins-official/commit/0cdafdcbc005cd86e8048f114212ef3ccf4e8a9e)
+- [1.27.0](https://github.com/renoise-ai/renoise-plugins-official/commit/42fbbd864996b5e318ef6cb7637e590bc14bb04d)
+- [1.26.0](https://github.com/renoise-ai/renoise-plugins-official/commit/5fd486eab2f3bd7a2fc115ad08d87bc803d110a8)
+- [1.25.0](https://github.com/renoise-ai/renoise-plugins-official/commit/f431047c887cd8ec1e259b91e1117ca95a8f933b)
+- [1.24.0](https://github.com/renoise-ai/renoise-plugins-official/commit/0541118399414394422f3d47b5981a62f8c08a6b)
+- [1.23.0](https://github.com/renoise-ai/renoise-plugins-official/commit/c3d34b4584695f1c24417222610ad7720098419d)
+- [1.22.0](https://github.com/renoise-ai/renoise-plugins-official/commit/e74dece8e73f6b7c6312e15e136520cfa5d48e3a)
+- [1.21.0](https://github.com/renoise-ai/renoise-plugins-official/commit/7489d142d23b49f2a058e6a9f24902bf10959494)
+- [1.20.0](https://github.com/renoise-ai/renoise-plugins-official/commit/a22b3b27f50d816737277e161ae1bf0430e78f9d)
+- [LibTV 1.1.0](https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9)
+- [Higgsfield 更新日志](https://higgsfield.ai/creator-hub/changelog) 与已有 [MAGI-2 官方模型公告](https://sand.ai/blog/magi-2/)；原生模型规格不等于平台开放参数。

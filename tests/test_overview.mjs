@@ -1366,3 +1366,14 @@ test('product and model summaries show meaningful Chinese text before expanding 
  assert.match(run("topicMilestoneMarkup(currentChronicleTopics().find(t=>t.id==='product-higgsfield'))"),/reading-summary[^>]*>在原视频选定片段/);
  assert.match(run("competitorBriefRows(state.appUpdates,[],{},Date.now()).find(r=>r.title==='Editing Room').note"),/局部编辑/);
 });
+
+test('reviewed plugin updates and MAGI integration preserve exact source and date, with honest missing-model fallback',()=>{
+ const {run}=setup();
+ const recent=[["renoise-plugin-releases","2026-11-24","Renoise Agent 插件 1.33.1 · Midjourney defaults to 2K and returns four images per task","Midjourney 路由默认采用 2K 输出，每次生成任务返回四张图供选择。","https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.1"],["renoise-plugin-releases","2026-11-24","Renoise Agent 插件 1.33.0 · route exact style matching to MJ style reference","精准风格匹配改用 Midjourney 风格参考参数，系列作品可复用同一参考图，而不是仅用文字描述风格。","https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.0"],["renoise-plugin-releases","2026-11-25","Renoise Agent 插件 1.33.2 · check a user's image before using it as a reference","使用参考图前检查画质；保留人物、产品等身份信息并先修正瑕疵，纯风格参考可改用文字描述。","https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.2"],["renoise-plugin-releases","2026-11-23","Renoise Agent 插件 1.32.0 · route Suno V6 Replace Section","支持通过 Suno V6 重写歌曲指定时间段；返回重新生成的片段而非完整歌曲，提交前需明确这一点。","https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.32.0"],["renoise-plugin-releases","2026-11-25","Renoise Agent 插件 1.33.3 · route MAGI-2 and check a named model before calling it unavailable","新增 MAGI-2 的视频任务路由与提示词指引；用户指定未列在指南中的模型时，Agent 先查询模型或估算接口，再判断是否可用。","https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.3"],["libtv-codex-plugin","2026-11-27","LibTV Codex 插件 1.1.0 · 新增 libtv-use 顶层通用创作与模型路由技能","新增 libtv-use 通用创作入口，统一生图、生视频、音频、多模型评测、画布及资产管理，并按意图分流到导演提案、白模运镜和配乐广告 Skill。","https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9"],["higgsfield-changelog","2026-11-24","MAGI-2","Higgsfield 日志确认接入 MAGI-2。该模型原生支持音视频联合生成，官方模型规格最高 1080p、30 秒；平台实际参数与开放范围以其入口为准。","https://higgsfield.ai/creator-hub/changelog"]];
+ for(const [sourceId,publisherCalendarDay,featureName,expected,sourceUrl] of recent){
+  const e={sourceId,publisherCalendarDay,featureName,sourceUrl,claimType:sourceId==='higgsfield-changelog'?'first-party-product-changelog':'first-party-plugin-release',updateType:sourceId==='higgsfield-changelog'?'model-integration':'product-release'};
+  assert.equal(run('productReadingSummary('+JSON.stringify(e)+',[])'),expected);
+  assert.notEqual(run('productReadingSummary('+JSON.stringify({...e,sourceUrl:'https://example.org/unrelated'})+',[])'),expected);
+ }
+ assert.match(run("modelReadingSummary({modelFamilyId:'x',modelVersionId:'v'},[{id:'x',versions:[{id:'v',note:'English only'}]}])"),/暂无可靠中文能力概述/);
+});
