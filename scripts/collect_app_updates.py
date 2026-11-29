@@ -668,7 +668,7 @@ def release_calendar_age(day, now):
 
 RETIRED_PRODUCT_SOURCE_IDS=frozenset({"xiaoyunque-manual","xiaoyunque-ios-cn","pippit-product","pippit-ios-sg"})
 RETIRED_PRODUCT_BRANDS=frozenset({"小云雀","Pippit"})
-MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini")
+MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini","Renoise","Updream","ShotLab")
 MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|SeedAudio|MAGI|Kling|可灵|Vidu|Wan|HappyHorse|Veo|Gemini|GPT[- ]Image|Nano Banana|Hailuo|海螺|PixVerse|MiniMax|Niji|Midjourney|Suno|ElevenLabs|Scribe|Eleven|HY[- ]?3D)(?:[ -]|\d|$)",re.I)
 def valid_watch_term(term):
     return isinstance(term,str) and len(term)<=80 and bool(MODEL_WATCH_NAME.match(term)) and bool(re.fullmatch(r"[\w .+\-]+",term)) and bool(re.search(r"\d",term))
@@ -1068,7 +1068,7 @@ PRODUCT_DISCOVERY_FEEDS={
     "aiguanchao-featured":"https://aiguanchao.com/feed/featured.xml",
     "kreatorflow-creator-news":"https://kreatorflow.ai/news/rss.xml",
 }
-DISCOVERY_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini")
+DISCOVERY_BRANDS=MODEL_WATCH_BRANDS
 def parse_product_discovery_feed(raw,source,now):
     """Public RSS titles and source pointers only; report date is not launch."""
     if PRODUCT_DISCOVERY_FEEDS.get(source.get("id"))!=source.get("url"):

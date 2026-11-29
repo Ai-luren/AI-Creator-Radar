@@ -790,6 +790,29 @@ class AlternativeProductSourcesTests(unittest.TestCase):
         self.assertEqual(rows[0]["claimType"],"external-product-report")
         self.assertNotIn("publisherCalendarDay",rows[0])
         self.assertEqual(parse_product_discovery_feed(b"<rss><channel/></rss>",source,now),{})
+    def test_previously_omitted_competitors_are_discovered_without_new_queries(self):
+        from scripts.collect_app_updates import parse_product_discovery_feed,model_watch_counts,MODEL_WATCH_BRANDS,DISCOVERY_BRANDS,propagation_source_learning
+        now=datetime(2026,11,28,12,tzinfo=timezone.utc)
+        brands=("Renoise","Updream","ShotLab")
+        self.assertEqual(DISCOVERY_BRANDS,MODEL_WATCH_BRANDS)
+        self.assertTrue(all(b in MODEL_WATCH_BRANDS for b in brands))
+        self.assertFalse({"小云雀","Pippit"} & set(MODEL_WATCH_BRANDS))
+        source={"id":"aiguanchao-featured","url":"https://aiguanchao.com/feed/featured.xml"}
+        titles=[b+" launches new workflow" for b in brands]+["Updreamer launches new workflow","ShotLab pricing update","Pippit launches new workflow"]
+        body=("<rss><channel>"+"".join(f"<item><title>{title}</title><pubDate>Fri, 27 Nov 2026 10:00:00 GMT</pubDate><link>https://example.org/{i}</link></item>" for i,title in enumerate(titles))+"</channel></rss>").encode()
+        rows=list(parse_product_discovery_feed(body,source,now).values())
+        self.assertEqual({r["reportedBrand"] for r in rows},set(brands))
+        self.assertTrue(all(r["claimType"]=="external-product-report" and "publisherCalendarDay" not in r for r in rows))
+        signals=[{"selected":True,"title":b+" 接入 Seedance 3.5","links":{"original":f"https://example.org/{i}"}} for i,b in enumerate(brands)]
+        signals+= [{"selected":True,"title":"Updreamer Seedance 3.5","links":{"original":"https://example.org/no"}},{"selected":True,"title":"ShotLab Seedance 3.50","links":{"original":"https://example.org/no2"}},{"selected":True,"title":"Renoise Seedance 3.5 coupon","links":{"original":"https://example.org/no3"}}]
+        counts=model_watch_counts(signals+signals,"Seedance 3.5")
+        self.assertEqual({b:counts[b] for b in brands},{b:1 for b in brands})
+        cfg={"monitoredPlatforms":[{"id":"x","domains":["x.com"]}]}
+        items=[{"selected":True,"title":b+" 新功能 Magic 上线","publishedAt":now.isoformat(),"links":{"original":f"https://x.com/artist/status/{100+i}"},"source":{"name":"X · Artist"}} for i,b in enumerate(brands)]
+        result=propagation_source_learning(cfg,{},{"AIPick":{"fetchedAt":now.isoformat(),"items":items}},[],now)
+        self.assertEqual({r["brand"] for r in result["observations"]},set(brands))
+        self.assertEqual(result["candidates"][0]["distinctEvents"],3)
+
     def test_repeated_failures_pause_only_the_unavailable_source(self):
         from scripts.collect_app_updates import collect,app_probe_retry_at
         from urllib.error import HTTPError
