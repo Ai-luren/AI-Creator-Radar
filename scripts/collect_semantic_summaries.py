@@ -299,6 +299,8 @@ def analysis_candidates(doc,now,reviewed):
             continue
         if not all(isinstance(e.get(k),str) and e[k] for k in ("id","featureName","sourceUrl")):
             continue
+        if e.get("summaryMethod")=="official-version-only":
+            continue
         description=reviewed.get(product_key(e)) or e.get("summaryZh") or e.get("semanticSummaryZh")
         if not useful_chinese(description) or len(description)>500:
             continue

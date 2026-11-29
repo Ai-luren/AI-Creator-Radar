@@ -42,3 +42,7 @@ Story 上游 latest、digest、storyline、related 仅按需展示，综述明�
 
 
 辅助跨平台索引采用同样的单源两次失败七天冷却；从真实上次失败时间计算，兼容历史失败快照，URL 变更不继承旧地址的冷却。尊重更长 Retry-After（秒数或 HTTP 日期），其他信源继续运行。日报传输对 403/429 或带 Retry-After 的 HTTP 响应不立即重试，瞬时故障最多额外一次；不隐藏失败或修改历史时间。
+
+### ShotLab 官方开发生态
+
+新片场开放平台（https://www.xinpianchang.com/open-platform?from=navigator）明确引用 `shotlab/shotlab-cli` 的安装说明。采集器复用固定 GitHub Releases API 与原有退避机制，每 12 小时至多一次。仅稳定且明确为 CLI + Skill 的发布记录；安装器、预览、普通提交、错误仓库和缺失日期一律排除。版本号正文若没有具体功能变化，直接标注未知，不触发产品价值推理；不推断网页或模型上线。Updream 公开首页仍依赖 JavaScript，未增加无法证实的自动源。
