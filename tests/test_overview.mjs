@@ -1352,3 +1352,17 @@ test('previously empty platform profiles show dated evidence and documented capa
  assert.match(run("productIndexedEvidenceMarkup(currentChronicleTopics().find(t=>t.id==='product-shotlab'))"),/原页待复核/);
  assert.equal(run("publishedChronicleNode({title:'Mixed status',date:'2026-11-28',url:'https://example.com/a',verificationStatus:'已核实 · 原页待复核'})"),false);
 });
+
+test('product and model summaries show meaningful Chinese text before expanding without promoting evidence',async()=>{
+ const {run}=setup({query:'?view=topics&topic=product-higgsfield',now:'2026-11-29T20:00:00+08:00'});await run('loadAllForTests()');
+ const event={sourceId:'higgsfield-changelog',sourceUrl:'https://higgsfield.ai/creator-hub/changelog',publisherCalendarDay:'2026-11-20',claimType:'first-party-product-changelog',featureName:'Editing Room',updateType:'product-release'};
+ assert.match(run('productReadingSummary('+JSON.stringify(event)+',[])'),/指定片段|选定片段/);
+ assert.match(run('productReadingSummary('+JSON.stringify({...event,sourceUrl:'https://example.org/other'})+',[])'),/暂无可靠/);
+ assert.match(run('productReadingSummary('+JSON.stringify({...event,featureName:'Mystery Studio'})+',[])'),/暂无可靠/);
+ assert.match(run("modelReadingSummary({summary:'支持原生音视频生成。'},[])"),/原生音视频/);
+ assert.match(run("modelReadingSummary({summary:'Official update'},[])"),/暂无可靠/);
+ const app={sources:[{id:event.sourceId,url:event.sourceUrl,vendor:'Higgsfield',role:'competitor'}],events:[event]};
+ run('state.appUpdates='+JSON.stringify(app));
+ assert.match(run("topicMilestoneMarkup(currentChronicleTopics().find(t=>t.id==='product-higgsfield'))"),/reading-summary[^>]*>在原视频选定片段/);
+ assert.match(run("competitorBriefRows(state.appUpdates,[],{},Date.now()).find(r=>r.title==='Editing Room').note"),/局部编辑/);
+});
