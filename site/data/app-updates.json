@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-29T23:18:04+00:00",
+  "checkedAt": "2026-11-29T23:48:32+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4720,7 +4720,7 @@
       "lastSuccessAt": "2026-11-29T23:18:04+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-30T05:18:04.015445+00:00",
       "surfaceParserVersion": 2,
@@ -5377,7 +5377,7 @@
       "lastSuccessAt": "2026-11-29T23:18:04+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-30T05:18:04.015445+00:00",
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
@@ -6428,7 +6428,7 @@
       "lastSuccessAt": "2026-11-29T23:18:04+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-30T05:18:04.015445+00:00",
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
@@ -7259,7 +7259,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-29T23:18:04+00:00",
+    "checkedAt": "2026-11-29T23:48:32+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7293,23 +7293,28 @@
         "id": "jimeng-seedaudio",
         "label": "SeedAudio",
         "term": "SeedAudio",
-        "lastAttemptAt": "2026-11-29T11:32:57+00:00",
+        "lastAttemptAt": "2026-11-29T23:48:32+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
           "otherOriginalLinks": 0,
           "missingOriginalLinks": 0,
           "exactTitleMatches": 0,
-          "hasNextCursor": false
+          "hasNextCursor": false,
+          "selectedProductFeatures": 0,
+          "selectedModelIntegrations": 0,
+          "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-11-27T07:02:45+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-11-29T11:32:57+00:00",
+        "countsObservedAt": "2026-11-29T23:48:32+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-11-29T23:48:32+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-29T23:32:57.781618+00:00",
+        "nextAttemptAt": "2026-11-30T11:48:32.587839+00:00",
         "priority": 4,
         "intervalMinutes": 720,
-        "queuedAt": "2026-11-28T06:49:40+00:00"
+        "queuedAt": "2026-11-28T06:49:40+00:00",
+        "queryLaneVersion": 2,
+        "etag": "W/\"v1-items-f7711022748fb2d8\""
       },
       {
         "id": "kling-products",
@@ -8463,8 +8468,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-11-29T23:18:04+00:00",
-      "nextAttemptAt": "2026-11-29T23:43:04.015445+00:00"
+      "lastSuccessAt": "2026-11-29T23:48:32+00:00",
+      "nextAttemptAt": "2026-11-30T00:13:32.587839+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -8477,8 +8482,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-29T23:18:04+00:00",
-        "nextAttemptAt": "2026-11-29T23:43:04.015445+00:00"
+        "lastSuccessAt": "2026-11-29T23:48:32+00:00",
+        "nextAttemptAt": "2026-11-30T00:13:32.587839+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -17009,14 +17014,14 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 3,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "platformCoverage": {
-    "checkedAt": "2026-11-29T23:18:12+00:00",
+    "checkedAt": "2026-11-29T23:48:36+00:00",
     "window": "7d",
     "sources": [
       {
@@ -17029,7 +17034,7 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-29T23:17:33+00:00",
+        "fetchedAt": "2026-11-29T23:47:41+00:00",
         "selectedItems": 30,
         "hotTopics": 4,
         "errors": [],
