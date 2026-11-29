@@ -80,6 +80,9 @@ def render_acceptance(report):
     feed=a["priorityDiscoveryLatency"].get("retainedFeedDiagnostic",{})
     prospective=a["priorityDiscoveryLatency"].get("prospectiveFeedDiagnostic",{})
     incident=a["automaticRepairRate"].get("observedBatchIncidentDiagnostic",{})
+    product=a["priorityDiscoveryLatency"].get("productCalendarDiagnostic",{})
+    new=product.get("newRecords",{})
+    baseline=product.get("baselineOrBackfill",{})
     return "\n".join([
         "### Acceptance (pre-publication, not a deployment certificate)",
         f"Audit checked: {a['auditCheckedAt']}",
@@ -89,6 +92,7 @@ def render_acceptance(report):
         f"- Independent factual accuracy: {a['independentFactAccuracy']['status']}",
         f"- Priority discovery latency: {a['priorityDiscoveryLatency']['status']}; retained feed article diagnostic: {feed.get('observedArticles', 'not measured')} observations (not SLA)",
         f"- Prospective precise feed cohort: {prospective.get('observedArticles', 'not measured')} observations; within two hours: {prospective.get('withinTwoHours', 'not measured')} (observed only, not independent SLA)",
+        f"- Dated competitor records: new {new.get('observedRecords', 'not measured')}, same/next calendar day {new.get('sameOrNextCalendarDay', 'not measured')}; baseline/backfill {baseline.get('observedRecords', 'not measured')} (calendar-day observed records only, not recall or SLA)",
         f"- Automatic repair rate: {a['automaticRepairRate']['status']}; observed batch incidents: {incident.get('observedIncidents', 'not measured')} (not recoverable-incident denominator)",
         f"- Structural integrity: {a['structuralIntegrity']['status']}; negative controls: {a['negativeControls']['status']}",
         f"- Blocking gates: {names(a['blockingGates'])}",
