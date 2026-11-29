@@ -1388,3 +1388,17 @@ test('November reviewed feature descriptions are bound to the exact original eve
   assert.notEqual(run('productReadingSummary('+JSON.stringify({...e,sourceUrl:'https://example.org/wrong'})+',[])'),actual,featureName);
  }
 });
+
+test('literal capability facts and historical Chinese search terms preserve original evidence',async()=>{
+ const {run}=setup();
+ const base={sourceId:'higgsfield-changelog',sourceUrl:'https://higgsfield.ai/creator-hub/changelog',publisherCalendarDay:'2026-08-06',claimType:'first-party-product-changelog',updateType:'product-improvement'};
+ const read=e=>run('productReadingSummary('+JSON.stringify(e)+',[])');
+ assert.match(read({...base,featureName:'Example Model 3.1 now supports 4K'}),/4K 分辨率/);
+ assert.match(read({...base,featureName:'Spanish language support'}),/西班牙语/);
+ assert.match(read({...base,featureName:'TXT upload limit increased to 50MB'}),/50 MB/);
+ assert.match(read({...base,featureName:'Mystery Studio'}),/暂无可靠/);
+ assert.match(read({...base,featureName:'Example Model 3.1 now supports 4K',claimType:'external-product-report'}),/暂无可靠/);
+ await run('loadAllForTests()');
+ run('buildGlobalIndex()');
+ assert.ok(run("globalIndex.some(x=>x.type==='topic'&&x.title==='Adobe After Effects plugin in Supercomputer and Higgsfield MCP'&&x.plain.includes('关键帧'))"));
+});
