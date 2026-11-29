@@ -92,3 +92,39 @@ class SharedModelSemanticTests(unittest.TestCase):
         self.assertEqual(report["product"]["reviewed"],1)
         self.assertEqual(report["model"]["pendingWithEvidence"],1)
         self.assertFalse(enrich_combined(doc,[],[],[],self.now,"gemini-test",lambda _:self.fail("no work"),review))
+
+
+class ProductDesignAnalysisTests(unittest.TestCase):
+    def setUp(self):
+        self.now=datetime(2026,11,29,tzinfo=timezone.utc)
+        self.e={"id":"p","sourceId":"higgs","publisherCalendarDay":"2026-11-29","featureName":"Orbit Room","sourceUrl":"https://example.org/room","claimType":"first-party-product-changelog","updateType":"product-feature","summaryZh":"可在空间画布上布置参考图，并在不同场景复用相机布局。"}
+        self.doc={"events":[self.e],"sources":[{"id":"higgs","vendor":"Higgsfield"}]}
+        self.result={"id":"p","pain":"多镜头创作时可能需要反复调整空间中的机位。","idea":"可探索把场景布局保存为可复用的项目模板。","test":"用相同素材比较手动调整与模板复用的操作步骤。"}
+
+    def test_daily_cap_cache_invalidation_and_fact_separation(self):
+        from scripts.collect_semantic_summaries import enrich_product_analysis
+        original=copy.deepcopy(self.e)
+        self.assertTrue(enrich_product_analysis(self.doc,self.now,{},lambda rows:[self.result]))
+        self.assertEqual(self.e,original)
+        self.assertEqual(self.doc["productDesignAnalysis"]["p"]["analysis"],self.result)
+        self.assertFalse(enrich_product_analysis(self.doc,self.now,{},lambda _:self.fail("duplicate request")))
+        self.e["summaryZh"]="支持对视频指定片段的光照和色彩进行局部调整。"
+        self.assertTrue(enrich_product_analysis(self.doc,self.now,{},lambda _:self.fail("daily cap")))
+        self.assertEqual(self.doc["productDesignAnalysis"],{})
+
+    def test_reject_false_fact_and_external_leads(self):
+        from scripts.collect_semantic_summaries import enrich_product_analysis
+        self.assertTrue(enrich_product_analysis(self.doc,self.now,{},lambda rows:[{**self.result,"idea":"Renoise 已上线此功能并保证所有用户能够使用。"}]))
+        self.assertEqual(self.doc["productDesignAnalysis"],{})
+        self.e["claimType"]="external-product-report"
+        self.doc.pop("productAnalysisStatus")
+        self.assertFalse(enrich_product_analysis(self.doc,self.now,{},lambda _:self.fail("unverified lead")))
+
+    def test_reviewed_basis_has_priority_and_failure_is_nonblocking(self):
+        from scripts.collect_semantic_summaries import enrich_product_analysis,product_key
+        reviewed={product_key(self.e):"支持多镜头共享相机布局，减少重复设置。"}
+        def provider(rows):
+            self.assertEqual(rows[0]["basis"],reviewed[product_key(self.e)])
+            raise OSError("quota")
+        self.assertTrue(enrich_product_analysis(self.doc,self.now,reviewed,provider))
+        self.assertEqual(self.doc["productAnalysisStatus"]["status"],"provider-unavailable")
