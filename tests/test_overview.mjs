@@ -1481,3 +1481,20 @@ test('competitor research handoff uses verified recent capability and distinguis
  assert.equal(task({...e,sourceUrl:'javascript:alert(1)'},basis),null);
  assert.equal(task(e,'新的产品版本已发行'),null);
 });
+
+
+test('creative case research handoff is specific but does not invent viewed footage or metrics',()=>{
+ const {run}=setup({now:'2026-11-30T02:00:00+08:00'});
+ const r={title:'AI 动画短片复刻',url:'https://x.com/creator/status/12345',platform:'X',day:'2026-11-29',time:Date.parse('2026-11-29T08:00:00Z'),reportedTrend:true};
+ function brief(row){return run('creativeCaseResearchHandoff('+JSON.stringify(row)+',Date.now())')}
+ const out=brief(r);
+ assert.match(out,/播放量未核实/);assert.match(out,/仅依据标题，先看片/);assert.match(out,/镜头叙事与连续性/);assert.match(out,/原创或授权素材/);assert.match(out,/不假定 Renoise 已具备/);assert.match(out,/https:\/\/x.com\/creator\/status\/12345/);
+ assert.match(brief({...r,title:'AI 视觉特效转场'}),/视觉变化与转场/);
+ assert.match(brief({...r,title:'圣诞品牌广告',reportedTrend:false}),/不是爆款认证/);
+ assert.equal(brief({...r,url:'javascript:alert(1)'}),'');
+ assert.equal(brief({...r,platform:'Instagram'}),'');
+ assert.equal(brief({...r,time:Date.parse('2026-11-20T08:00:00Z'),day:'2026-11-20'}),'');
+ assert.equal(brief({...r,title:'AI 视频会员套餐优惠券'}),'');
+ const batches=[{name:'AIPick',items:[{title:'AI 爆款动画复刻',selected:true,publishedAt:'2026-11-29T08:00:00Z',links:{original:r.url}}]}];
+ const html=run('creativeDemandMarkup('+JSON.stringify(batches)+',Date.now())');assert.match(html,/复制研发任务单/);assert.match(html,/先看片/);
+});
