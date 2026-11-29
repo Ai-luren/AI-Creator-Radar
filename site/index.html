@@ -1527,7 +1527,7 @@ function feedsPage(){
 function publishedChronicleNode(x){
  if(!x||x.externalUnreviewed||!x.title||!/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(x.date||'')||safeUrl(x.url)==='#')return false;
  if(x.autoCollected===true)return x.verificationMethod==='automatic-dual-official'&&!!x.automaticReleaseEventId&&Array.isArray(x.corroboratingSources)&&x.corroboratingSources.length>=2;
- return /^(已确认|已核实)/.test(String(x.verificationStatus||''));
+ return /^(已确认|已核实)/.test(String(x.verificationStatus||''))&&!/待复核|待核验/.test(String(x.verificationStatus||''));
 }
 function publishedChronicleRows(topic){
  var seen=new Set();

@@ -1332,13 +1332,23 @@ test('previously empty platform profiles show dated evidence and documented capa
  const cfg=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
  const app={sources:cfg.sources,events:[],reviewedObservations:cfg.reviewedObservations};
  run('state.appUpdates='+JSON.stringify(app)+';render()');
- for(const [brand,id,n,c] of [['ShotLab','product-shotlab',1,2],['Updream','product-updream',3,2],['Dreamina','product-dreamina',1,2]]){
+ for(const [brand,id,n,c,pending] of [['ShotLab','product-shotlab',0,2,1],['Updream','product-updream',1,2,2],['Dreamina','product-dreamina',1,2,0]]){
   assert.equal(run('productChronicleTopics(state.appUpdates,[]).find(t=>t.id==='+JSON.stringify(id)+').milestones.length'),n);
   assert.equal(run('productChronicleCurrentRows(state.appUpdates,'+JSON.stringify(brand)+').length'),c);
-  assert.match(run('topicCard(currentChronicleTopics().find(t=>t.id==='+JSON.stringify(id)+'))'),/历史 [1-9] 条 · 能力 [1-9] 条/);
+  assert.equal(run('productChronicleTopics(state.appUpdates,[]).find(t=>t.id==='+JSON.stringify(id)+').indexedEvidence.length'),pending);
+  assert.match(run('topicCard(currentChronicleTopics().find(t=>t.id==='+JSON.stringify(id)+'))'),/(历史|索引) [1-9] 条 · 能力 [1-9] 条/);
  }
  const good=cfg.reviewedObservations.find(x=>x.id==='shotlab-h3-20260805');
  const bad={...app,reviewedObservations:[{...good,sourceUrl:'https://www.bilibili.com/video/unrelated/'},{...good,releaseDate:'2026-08-05'}]};
- assert.equal(run('productChronicleTopics('+JSON.stringify(bad)+',[]).find(t=>t.id==="product-shotlab").milestones.length'),0);
+ assert.equal(run('productChronicleTopics('+JSON.stringify(bad)+',[]).find(t=>t.id==="product-shotlab").indexedEvidence.length'),0);
  assert.ok(run('competitorBriefRows(state.appUpdates,[],{},Date.now()).every(r=>r.title!=="MiniMax H3 接入公告")'));
+ // The reviewed configuration is persisted on main only after collection;
+ // exercise it before deployment, not only with the old committed snapshot.
+ run('buildGlobalIndex()');
+ assert.equal(run("globalIndex.some(x=>['release','topic','social'].includes(x.type)&&/待复核|待核验/.test(x.meta))"),false);
+ assert.equal(run("globalIndex.some(x=>x.type==='topic'&&x.title==='MiniMax H3 接入公告')"),false);
+ assert.ok(run("globalIndex.some(x=>x.type==='topic'&&x.title==='ShotLab')"));
+ assert.ok(run("globalIndex.some(x=>x.type==='topic'&&x.title==='Seedance 2.5 与 Seedream 5.0 Pro 创作能力更新')"));
+ assert.match(run("productIndexedEvidenceMarkup(currentChronicleTopics().find(t=>t.id==='product-shotlab'))"),/原页待复核/);
+ assert.equal(run("publishedChronicleNode({title:'Mixed status',date:'2026-11-28',url:'https://example.com/a',verificationStatus:'已核实 · 原页待复核'})"),false);
 });
