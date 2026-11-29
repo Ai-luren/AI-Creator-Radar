@@ -1445,6 +1445,24 @@ test('daily research focus displays bounded dated official summaries without new
 });
 
 
+test('compact daily research prioritizes one experiment, folds other evidence and retains all routes',async()=>{
+ const {run,node,requested}=setup({now:'2026-11-29T12:00:00+08:00'});
+ await run('loadData()');
+ const focus={asOf:'2026-11-29',competitorUpdates:[
+  {brand:'LibTV',title:'Agent routing',day:'2026-11-27',sourceUrl:'https://example.org/routing',basis:'统一生图、生视频及音频，支持按意图分流和模型路由。'},
+  {brand:'Higgsfield',title:'Image output',day:'2026-11-26',sourceUrl:'https://example.org/image',basis:'图像新增4K分辨率选项。'},
+  {brand:'Flova',title:'Dialogue translation',day:'2026-11-25',sourceUrl:'https://example.org/audio',basis:'对白翻译并生成可编辑副本。'}
+ ]};
+ run('state.modelReleaseData.researchFocus='+JSON.stringify(focus)+';render()');
+ const content=node('content').innerHTML, section=content.slice(content.indexOf('今日研究入口'),content.indexOf('近 7 天 · 新模型发布'));
+ assert.ok(section.indexOf('验证多模态 Agent 意图路由')<section.indexOf('Agent routing'));
+ assert.match(section,/<details class="source-health"><summary>其余近期官方记录 · 2 条<\/summary>/);
+ assert.match(section,/图像新增4K分辨率选项/);assert.match(section,/对白翻译并生成可编辑副本/);
+ for(const view of ['competitors','innovation','cases'])assert.ok(section.includes('data-briefing-target="'+view+'"'));
+ assert.match(section,/data-release-window-target="7"/);assert.match(section,/规则匹配 · 待验证/);
+ assert.equal(requested.length,5);
+});
+
 test('daily research experiment is anchored to a recent explicit capability and adds no fetch',async()=>{
  const {run,node,requested}=setup({now:'2026-11-29T12:00:00+08:00'});
  await run('loadData()');
