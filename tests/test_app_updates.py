@@ -867,3 +867,13 @@ class AlternativeProductSourcesTests(unittest.TestCase):
         self.assertEqual(calls,["aiguanchao-featured"])
         self.assertEqual(result["sources"][0]["skipReason"],"source-circuit-open")
         self.assertEqual(result["sources"][1]["status"],"observed")
+
+    def test_renoise_feature_directory_preserves_public_function_not_launch(self):
+        from scripts.collect_app_updates import parse_product_surface
+        spec={"id":"renoise-features","name":"Renoise","vendor":"Renoise","role":"competitor","type":"product-surface","url":"https://renoise.ai/features","minIntervalMinutes":720,"links":[]}
+        page='<h1>Renoise Features</h1><h2>Core Features</h2><h2>Video Tools</h2><a href="/features/renoise-agent">Agent</a><a href="/features/ai-video-editor">Editor</a><a href="https://evil.example/features/ai-product-video">Fake</a><a href="/features/gta-filter">GTA</a>'
+        rows=parse_product_surface(page,spec)
+        self.assertEqual({r["featureName"] for r in rows.values()},{"Renoise Agent","AI Video Editor"})
+        self.assertTrue(all(r["surfaceStage"]=="catalog-listed" for r in rows.values()))
+        result=collect({"sources":[spec]}, {}, datetime(2026,11,29,12,tzinfo=timezone.utc), lambda _:rows)
+        self.assertTrue(all(e["releaseDate"] is None and e["kind"]=="baseline-product-surface" for e in result["events"]))

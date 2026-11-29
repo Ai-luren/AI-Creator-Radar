@@ -868,7 +868,7 @@ test('official GitHub plugin releases are one shared dated product event, never 
 test('historical observed product capabilities do not claim release dates or enter recent feeds',async()=>{
  const {run,node}=setup({query:'?view=topics&topic=product-libtv',now:'2026-11-28T23:59:59+08:00'});await run('loadData()');
  const config=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
- const items=config.reviewedObservations.filter(e=>e.claimType==='corroborated-product-observation');
+ const items=config.reviewedObservations.filter(e=>e.brand==='LibTV'&&e.claimType==='corroborated-product-observation');
  assert.equal(items.length,2);assert.ok(items.every(e=>e.releaseDate===null));
  const source=config.sources.find(s=>s.id==='libtv-entry');
  run('state.appUpdates='+JSON.stringify({sources:[source],events:[],reviewedObservations:items.concat([{...items[0],id:'bad-date',title:'False launch',releaseDate:'2026-08-11'},{...items[0],id:'bad-method',title:'Unknown evidence',observationMethod:'unreviewed'},{...items[0],id:'bad-launch',title:'False release',updateType:'product-release'}])})+';render()');
@@ -1295,4 +1295,19 @@ test('creative signals prioritize overseas, 72-hour freshness, then reported vir
  assert.deepEqual(data.map(r=>r.url.split('/').pop()),['103','102','101','104']);
  const html=run('creativeDemandMarkup('+JSON.stringify(batches)+',Date.now())');
  assert.match(html,/72小时内/);assert.match(html,/7天补充/);
+});
+
+test('current product capability evidence stays separate from dates and recent news',async()=>{
+ const {run,node}=setup({query:'?view=topics&topic=product-renoise',now:'2026-11-29T12:00:00+08:00'});await run('loadAllForTests()');
+ const config=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
+ const good=config.reviewedObservations.find(e=>e.id==='rn-current-agent');
+ const bad=[{...good,id:'bad-index',title:'Unverified index',observationMethod:'官方页面搜索索引'},{...good,id:'bad-domain',title:'Bad domain',sourceUrl:'https://example.com/agent'}];
+ run('state.appUpdates='+JSON.stringify({sources:config.sources,events:[],reviewedObservations:config.reviewedObservations.concat(bad)})+';render()');
+ assert.match(node('content').innerHTML,/当前功能图谱/);assert.match(node('content').innerHTML,/Renoise Agent/);assert.doesNotMatch(node('content').innerHTML,/Unverified index|Bad domain/);
+ assert.equal(run("productChronicleTopics(state.appUpdates,[]).find(t=>t.id==='product-renoise').milestones.length"),0);
+ assert.ok(run("productChronicleTopics(state.appUpdates,[]).find(t=>t.id==='product-oiioii').milestones.some(r=>r.date==='2026-06-16'&&r.historicalObservation)"));
+ assert.ok(!run("competitorBriefRows(state.appUpdates,[],{},Date.now()).some(r=>r.title.includes('Renoise 插件 1.0.0'))"));
+ assert.ok(config.sources.every(s=>!['Pippit','小云雀'].includes(s.vendor)));
+ const lifecycle={sources:[{id:'libtv-home',vendor:'LibTV',role:'competitor',type:'product-surface',url:'https://www.liblib.tv/',entries:{a:{featureName:'MAGI-2 模型即将下架',surfaceStage:'lifecycle-notice',claimType:'first-party-product-surface',lastObservedAt:'2026-11-29T01:00:00Z',visibleInLatestRead:true}}}]};
+ assert.doesNotMatch(run('productChronicleCurrentMarkup('+JSON.stringify(lifecycle)+',"LibTV")'),/MAGI-2/);
 });

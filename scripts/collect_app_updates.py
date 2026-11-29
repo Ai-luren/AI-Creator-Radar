@@ -37,7 +37,8 @@ PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https
                   "tapnow-agent-docs":"https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
                   "flova-agent-docs":"https://www.flova.ai/en/agent-mcp/",
                   "flova-model-directory":"https://www.flova.ai/en/docs/features/generation/models/",
-                  "oiioii-agent-home":"https://www.oiioii.ai/"}
+                  "oiioii-agent-home":"https://www.oiioii.ai/",
+                  "renoise-features":"https://renoise.ai/features"}
 PRODUCT_SURFACE_PARSER_VERSION=2
 LIBTV_PLUGIN_REPO="https://github.com/liblib-ai/marketplace"
 LIBTV_PLUGIN_API="https://api.github.com/repos/liblib-ai/marketplace/commits?sha=main&per_page=30"
@@ -279,6 +280,26 @@ def parse_product_surface(page,source):
             add("Flova 官方 Agent 插件 / MCP / Skills","公开开发生态",source["url"])
         if "Flova CLI" in text and "cli.flova.ai" in text:
             add("Flova CLI","公开开发生态",source["url"])
+    elif source["id"]=="renoise-features":
+        if "Renoise Features" not in text or "Core Features" not in text or "Video Tools" not in text:
+            raise ValueError("Renoise feature directory not readable")
+        # Bounded exact first-party functional entrypoints, not SEO/trending
+        # pages or marketing templates; visibility is not launch evidence.
+        known={"/features/renoise-agent":"Renoise Agent",
+               "/features/ai-video-editor":"AI Video Editor",
+               "/features/ai-product-video":"AI Product Video",
+               "/features/ai-video":"AI Video Generation",
+               "/features/ai-storyboard-generator":"AI Storyboard Generator",
+               "/features/ai-image-upscaler":"AI Image Upscaler",
+               "/features/ai-voice-generator":"AI Voice Generator",
+               "/features/ai-song-generator":"AI Song Generator"}
+        for link in parser.links:
+            target=urlsplit(urljoin(source["url"],link["href"]))
+            path=target.path.rstrip("/")
+            if target.scheme=="https" and target.hostname=="renoise.ai" and path in known:
+                add(known[path],"公开功能入口","https://renoise.ai"+path,"catalog-listed")
+        if len(rows)<2:
+            raise ValueError("Renoise feature directory links missing")
     elif source["id"]=="oiioii-agent-home":
         if "OiiOii" not in text or "Oii Studio" not in text:
             raise ValueError("OiiOii public product homepage not readable")
