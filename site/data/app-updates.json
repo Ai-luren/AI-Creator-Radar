@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-29T08:02:44+00:00",
+  "checkedAt": "2026-11-29T08:12:01+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -5516,7 +5516,7 @@
       "lastSuccessAt": "2026-11-29T08:02:44+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-29T20:02:44.774138+00:00"
     },
@@ -5579,7 +5579,7 @@
       "lastSuccessAt": "2026-11-29T08:02:44+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-30T08:02:44.774138+00:00"
     },
@@ -6514,7 +6514,7 @@
       "lastSuccessAt": "2026-11-29T08:02:44+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-30T08:02:44.774138+00:00"
     },
@@ -7010,7 +7010,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-29T08:02:44+00:00",
+    "checkedAt": "2026-11-29T08:12:01+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8042,7 +8042,7 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-11-28T19:54:48+00:00",
+        "lastAttemptAt": "2026-11-29T08:12:01+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -8056,9 +8056,9 @@
         "countsObservedAt": "2026-11-28T07:52:16+00:00",
         "status": "unchanged",
         "etag": "W/\"v1-items-f021611110b0512a\"",
-        "lastSuccessAt": "2026-11-28T19:54:48+00:00",
+        "lastSuccessAt": "2026-11-29T08:12:01+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-29T07:54:48.328100+00:00"
+        "nextAttemptAt": "2026-11-29T20:12:01.759892+00:00"
       },
       {
         "id": "model-watch-1bd7d344ac446786bc23-aihot",
@@ -8226,10 +8226,10 @@
       }
     ],
     "service": {
-      "consecutiveFailures": 4,
-      "error": "HTTPError",
-      "lastSuccessAt": "2026-11-29T07:44:37+00:00",
-      "nextAttemptAt": "2026-11-29T16:02:44.774138+00:00"
+      "consecutiveFailures": 0,
+      "error": null,
+      "lastSuccessAt": "2026-11-29T08:12:01+00:00",
+      "nextAttemptAt": "2026-11-29T08:37:01.759892+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -8241,8 +8241,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-29T07:44:37+00:00",
-        "nextAttemptAt": "2026-11-29T08:09:37.384477+00:00"
+        "lastSuccessAt": "2026-11-29T08:12:01+00:00",
+        "nextAttemptAt": "2026-11-29T08:37:01.759892+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -8440,6 +8440,23 @@
       "verificationUrl": "https://aiwebcool.com/zh/posts/libtv-workbuddy-video-factory-sop",
       "observationMethod": "媒体交叉实测 · 历史可见日期",
       "note": "11月1日实操文章确认可在 WorkBuddy 中授权并调用 LibTV；另一篇10月27日实操指南回述10月26日官方公众号公告。原始公众号正文尚未读取，因此采用11月1日的已证实历史可见日期，不断言首次接入日。"
+    },
+    {
+      "id": "jimeng-short-drama-studio-20261026-reviewed",
+      "sourceId": "jimeng",
+      "brand": "即梦",
+      "claimType": "corroborated-product-milestone",
+      "title": "即梦短剧工作室上线：剧本、资产、分镜与后期一体化",
+      "featureName": "即梦短剧工作室上线",
+      "kind": "新功能",
+      "updateType": "product-feature",
+      "productArea": "Agent / 剧本 / 分镜 / 剪辑",
+      "releaseDate": "2026-10-26",
+      "observedOn": "2026-11-29",
+      "sourceUrl": "https://www.ithome.com/1/017/943.htm",
+      "verificationUrl": "https://www.yicai.com/brief/103409212.html",
+      "observationMethod": "媒体交叉报道 · 原始官方发布页未取得",
+      "note": "两家媒体于10月26日报道短剧工作室上线；提供 DreamScript、Anycook、DreamShot，统一剧本、资产、分镜和视频制作流程。不推断子功能的首次开放日期。"
     }
   ],
   "propagationSources": {
@@ -15903,14 +15920,14 @@
   ],
   "summary": {
     "configuredSources": 23,
-    "successfulThisRun": 3,
+    "successfulThisRun": 0,
     "baselineSources": 19,
     "listedModels": 0,
-    "reviewedObservations": 12
+    "reviewedObservations": 13
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "platformCoverage": {
-    "checkedAt": "2026-11-29T08:02:52+00:00",
+    "checkedAt": "2026-11-29T08:12:05+00:00",
     "window": "7d",
     "sources": [
       {
@@ -15923,7 +15940,7 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-29T07:44:20+00:00",
+        "fetchedAt": "2026-11-29T08:11:29+00:00",
         "selectedItems": 30,
         "hotTopics": 8,
         "errors": [],
