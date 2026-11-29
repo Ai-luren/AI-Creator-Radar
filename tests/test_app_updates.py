@@ -963,3 +963,35 @@ class OfficialFreshnessFallbackTests(unittest.TestCase):
         target["providerServices"]["AIHOT"]={"error":"HTTPError"}
         self.assertTrue(official_freshness_fallback(spec,{},target,now))
         self.assertFalse(official_freshness_fallback(spec,{"lastSuccessAt":(now-timedelta(hours=12)).isoformat()},target,now))
+
+
+class TargetProviderFailurePolicyTests(unittest.TestCase):
+    def test_repeated_forbidden_opens_circuit_but_rate_limit_respects_reset(self):
+        from scripts.collect_app_updates import targeted_failure_policy
+        from urllib.error import HTTPError
+        now=datetime(2026,11,29,12,tzinfo=timezone.utc)
+        denied=HTTPError("https://example.org/private",403,"secret",{},None)
+        self.assertEqual(targeted_failure_policy(denied,2,now),("forbidden",(now+timedelta(days=7)).isoformat()))
+        limited=HTTPError("https://example.org/",403,"limit",{"X-RateLimit-Remaining":"0","X-RateLimit-Reset":str(int((now+timedelta(hours=10)).timestamp()))},None)
+        self.assertEqual(targeted_failure_policy(limited,2,now),("rate-limited",(now+timedelta(hours=10,minutes=1)).isoformat()))
+        transient=HTTPError("https://example.org/",503,"error",{},None)
+        self.assertEqual(targeted_failure_policy(transient,2,now),("server-error",(now+timedelta(hours=6)).isoformat()))
+
+    def test_provider_circuit_does_not_block_other_provider_or_erase_counts(self):
+        from scripts.collect_app_updates import collect_targeted
+        from urllib.error import HTTPError
+        now=datetime(2026,11,29,12,tzinfo=timezone.utc)
+        cfg={"maxProvidersPerRun":2,"intervalMinutes":360,"globalIntervalMinutes":25,"queries":[{"id":"a","term":"Higgsfield","provider":"AIHOT"},{"id":"b","term":"Higgsfield","provider":"AIPick"}]}
+        prev={"providerServices":{"AIHOT":{"consecutiveFailures":1}},"queries":[{**cfg["queries"][0],"counts":{"items":3}}]}
+        def fetch(spec,etag):
+            if spec["provider"]=="AIHOT":
+                raise HTTPError("https://example.org/",403,"denied",{},None)
+            return {"items":2},"tag"
+        first=collect_targeted(cfg,prev,now,fetch)
+        self.assertEqual(first["providerServices"]["AIHOT"]["errorCode"],"forbidden")
+        self.assertEqual(first["queries"][0]["counts"],{"items":3})
+        self.assertEqual(first["providerServices"]["AIPick"]["consecutiveFailures"],0)
+        calls=[]
+        second=collect_targeted(cfg,first,now+timedelta(hours=6),lambda spec,etag:(calls.append(spec["provider"]) or {"items":4},"tag"))
+        self.assertEqual(calls,["AIPick"])
+        self.assertEqual(second["providerServices"]["AIHOT"]["nextAttemptAt"],(now+timedelta(days=7)).isoformat())

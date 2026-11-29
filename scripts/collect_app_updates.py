@@ -909,6 +909,41 @@ def fetch_target(spec,etag):
         raise
 
 
+def targeted_failure_policy(exc,failures,now):
+    """Provider-local backoff, retaining only sanitized diagnostic codes."""
+    delay=min(1440,60*2**min(failures-1,4))
+    code="network-or-io" if isinstance(exc,OSError) else "invalid-response"
+    if isinstance(exc,urllib.error.HTTPError):
+        headers=exc.headers or {}
+        limited=exc.code==429 or (exc.code==403 and headers.get("X-RateLimit-Remaining")=="0")
+        code=("rate-limited" if limited else "forbidden" if exc.code==403 else
+              "authentication-required" if exc.code==401 else "endpoint-not-found" if exc.code==404 else
+              "server-error" if 500<=exc.code<=599 else "http-other")
+        if exc.code in (403,429,503):
+            delay=max(delay,360)
+        if code in {"forbidden","authentication-required","endpoint-not-found"} and failures>=2:
+            delay=max(delay,7*1440)
+        retry=headers.get("Retry-After","")
+        if str(retry).isdigit():
+            delay=max(delay,(int(retry)+59)//60)
+        elif retry:
+            try:
+                retry_time=parsedate_to_datetime(retry)
+                if retry_time.tzinfo is not None:
+                    delay=max(delay,int((retry_time-now).total_seconds()//60)+1)
+            except (ValueError,TypeError,OverflowError):
+                pass
+        reset=headers.get("X-RateLimit-Reset","")
+        if limited and str(reset).isdigit():
+            try:
+                delay=max(delay,int((datetime.fromtimestamp(int(reset),timezone.utc)-now).total_seconds()//60)+1)
+            except (ValueError,OverflowError,OSError):
+                pass
+    elif isinstance(exc,TimeoutError) or isinstance(getattr(exc,"reason",None),TimeoutError):
+        code="timeout"
+    return code,(now+timedelta(minutes=delay)).isoformat()
+
+
 def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None):
     if not config:
         return {}
@@ -973,21 +1008,17 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None):
                 raise ValueError("304 without prior counts")
         except (OSError,ValueError,TypeError) as exc:
             failures=int(provider_state.get("consecutiveFailures",0))+1
-            delay=min(1440,60*2**min(failures-1,4))
-            if isinstance(exc,urllib.error.HTTPError):
-                if exc.code in (403,429,503):
-                    delay=max(delay,360)
-                retry=exc.headers.get("Retry-After","") if exc.headers else ""
-                if str(retry).isdigit():
-                    delay=max(delay,(int(retry)+59)//60)
-            retry_at=(now+timedelta(minutes=delay)).isoformat()
-            row.update(status="unavailable",error=type(exc).__name__,nextAttemptAt=retry_at)
-            provider_state.update(consecutiveFailures=failures,error=type(exc).__name__,nextAttemptAt=retry_at)
-            service.update(consecutiveFailures=failures,error=type(exc).__name__,nextAttemptAt=retry_at)
+            code,retry_at=targeted_failure_policy(exc,failures,now)
+            row.update(status="unavailable",error=type(exc).__name__,errorCode=code,nextAttemptAt=retry_at)
+            provider_state.update(consecutiveFailures=failures,error=type(exc).__name__,errorCode=code,nextAttemptAt=retry_at)
+            service.update(consecutiveFailures=failures,error=type(exc).__name__,errorCode=code,nextAttemptAt=retry_at)
         else:
             if result is not None:
                 row["counts"]=result
                 row["countsObservedAt"]=stamp
+            row.pop("errorCode",None)
+            provider_state.pop("errorCode",None)
+            service.pop("errorCode",None)
             row.update(status="unchanged" if result is None else "observed",etag=etag,lastSuccessAt=stamp,error=None,
                        nextAttemptAt=(now+timedelta(minutes=max(360,int(row.get("intervalMinutes",config["intervalMinutes"]))))).isoformat())
             provider_state.update(consecutiveFailures=0,error=None,lastSuccessAt=stamp,
