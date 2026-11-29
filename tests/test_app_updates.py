@@ -329,8 +329,37 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertEqual(early["platformCoverage"]["platforms"][0]["originalCount"],0)
         self.assertEqual(final["platformCoverage"]["platforms"][0]["originalCount"],1)
         self.assertEqual(final["platformCoverage"]["sources"][1]["fetchedAt"],later.isoformat())
-        self.assertEqual({k:v for k,v in final.items() if k!="platformCoverage"},
-                         {k:v for k,v in previous.items() if k!="platformCoverage"})
+        derived={"platformCoverage","propagationSources","competitorGapDiagnostics"}
+        self.assertEqual({k:v for k,v in final.items() if k not in derived},
+                         {k:v for k,v in previous.items() if k not in derived})
+
+    def test_p1_final_snapshot_learning_and_diagnostics(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from scripts.collect_app_updates import refresh_platform_coverage
+        cfg={"monitoredPlatforms":[{"id":"x","label":"X","role":"social","domains":["x.com"]}]}
+        now=self.now
+        previous={"schema":"app-updates/v1","checkedAt":now.isoformat(),"sources":[],"events":[],"targetedDiscovery":{"queries":[]}}
+        def item(title,handle,number):
+            return {"title":title,"selected":True,"publishedAt":now.isoformat(),"links":{"original":f"https://x.com/{handle}/status/{number}"}}
+        items=[item("Higgsfield 新功能 Magic 上线","a",1),item("Higgsfield 新功能 Magic 上线","b",2),item("LibTV 新功能 CanvasPro 上线","a",3)]
+        with TemporaryDirectory() as tmp:
+            directory=Path(tmp)
+            (directory/"aipick-data.json").write_text(json.dumps({"fetchedAt":now.isoformat(),"items":items}),encoding="utf-8")
+            result=refresh_platform_coverage(cfg,previous,directory,now)
+            repeat=refresh_platform_coverage(cfg,result,directory,now)
+        self.assertEqual(result,repeat)
+        by={r["label"]:r for r in result["propagationSources"]["candidates"]}
+        self.assertEqual(by["@a"]["distinctEvents"],2)
+        self.assertEqual(by["@a"]["exclusiveObservedEvents"],1)
+        self.assertEqual(by["@a"]["sharedObservedEvents"],1)
+        self.assertEqual(by["@b"]["exclusiveObservedEvents"],0)
+        self.assertEqual(by["@a"]["recentSevenDayEvents"],2)
+        rows={r["brand"]:r for r in result["competitorGapDiagnostics"]["brands"]}
+        self.assertIn("official-source-missing",rows["Updream"]["gaps"])
+        self.assertIn("aggregate-query-missing",rows["ShotLab"]["gaps"])
+        self.assertEqual(result["checkedAt"],previous["checkedAt"])
 
     def test_public_product_surfaces_are_scoped_and_not_release_facts(self):
         from scripts.collect_app_updates import parse_product_surface
