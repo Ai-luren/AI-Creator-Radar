@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-29T11:35:08+00:00",
+  "checkedAt": "2026-11-29T12:17:06+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -46,17 +46,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-27T04:20:20+00:00",
-          "lastObservedAt": "2026-11-29T06:03:05+00:00",
+          "lastObservedAt": "2026-11-29T12:17:06+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-11-29T06:03:05+00:00",
-      "lastSuccessAt": "2026-11-29T06:03:05+00:00",
+      "checkedAt": "2026-11-29T12:17:06+00:00",
+      "lastSuccessAt": "2026-11-29T12:17:06+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-29T12:03:05.691290+00:00"
+      "nextAttemptAt": "2026-11-29T18:17:06.361789+00:00"
     },
     {
       "id": "higgsfield-changelog",
@@ -7233,7 +7233,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-29T11:35:08+00:00",
+    "checkedAt": "2026-11-29T12:17:06+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7766,7 +7766,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-11-28T10:58:55+00:00",
+        "lastAttemptAt": "2026-11-29T12:17:06+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -7779,11 +7779,11 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-11-28T10:58:55+00:00",
-        "status": "observed",
+        "status": "unchanged",
         "etag": "W/\"v1-items-30dfb72670f637ff\"",
-        "lastSuccessAt": "2026-11-28T10:58:55+00:00",
+        "lastSuccessAt": "2026-11-29T12:17:06+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-29T10:58:55.965256+00:00"
+        "nextAttemptAt": "2026-11-30T12:17:06.361789+00:00"
       },
       {
         "id": "renoise-aihot",
@@ -8452,8 +8452,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-11-29T11:32:57+00:00",
-      "nextAttemptAt": "2026-11-29T11:57:57.781618+00:00"
+      "lastSuccessAt": "2026-11-29T12:17:06+00:00",
+      "nextAttemptAt": "2026-11-29T12:42:06.361789+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -8465,11 +8465,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-29T11:32:57+00:00",
-        "nextAttemptAt": "2026-11-29T11:57:57.781618+00:00"
+        "lastSuccessAt": "2026-11-29T12:17:06+00:00",
+        "nextAttemptAt": "2026-11-29T12:42:06.361789+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
       "primaryCalendarDays": 3,
@@ -16512,14 +16512,14 @@
   ],
   "summary": {
     "configuredSources": 33,
-    "successfulThisRun": 0,
+    "successfulThisRun": 1,
     "baselineSources": 20,
     "listedModels": 0,
     "reviewedObservations": 29
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "platformCoverage": {
-    "checkedAt": "2026-11-29T11:36:56+00:00",
+    "checkedAt": "2026-11-29T12:17:10+00:00",
     "window": "7d",
     "sources": [
       {
@@ -16532,9 +16532,9 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-29T11:32:42+00:00",
+        "fetchedAt": "2026-11-29T12:16:48+00:00",
         "selectedItems": 30,
-        "hotTopics": 10,
+        "hotTopics": 8,
         "errors": [],
         "stale": false
       }
@@ -16548,7 +16548,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 4,
+        "hotSourceMentionCount": 2,
         "status": "original-observed"
       },
       {
@@ -16842,11 +16842,11 @@
         "freshOfficialReads": 0,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT"
+          "AIHOT",
+          "AIPick"
         ],
         "gaps": [
           "official-source-missing",
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       }
