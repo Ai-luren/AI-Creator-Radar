@@ -837,7 +837,7 @@ test('older official product history is retained beyond the recent-news window',
 test('reviewed LibTV product milestones are explicit media evidence, not official or recent launch observations',async()=>{
  const {run,node}=setup({query:'?view=topics&topic=product-libtv',now:'2026-11-28T23:59:59+08:00'});await run('loadData()');
  const config=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
- const items=config.reviewedObservations.filter(e=>e.claimType==='corroborated-product-milestone');
+ const items=config.reviewedObservations.filter(e=>e.claimType==='corroborated-product-milestone'&&e.brand==='LibTV');
  assert.equal(items.length,4);
  const source=config.sources.find(s=>s.id==='libtv-entry');
  run('state.appUpdates='+JSON.stringify({sources:[source],events:[],reviewedObservations:items.concat([{...items[0],id:'bad',title:'Unproven launch',verificationUrl:items[0].sourceUrl},{...items[0],id:'promo',title:'Promo trailer',featureName:'Promo trailer'}])})+';render()');
@@ -1213,4 +1213,19 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  assert.ok(!config.targetedDiscovery.queries.some(q=>['小云雀','Pippit'].includes(q.term)));
  assert.equal(run("trackingBrands.includes('小云雀')||trackingBrands.includes('Pippit')"),false);
  assert.equal(run("productChronicleTopics({},[]).some(t=>['product-xiaoyunque','product-pippit'].includes(t.id))"),false);
+ });
+
+ test('reviewed Dreamina model withdrawal is not a release or adoption and Jimeng media milestone is scoped',()=>{
+ const {run}=setup({now:'2026-11-29T15:00:00+08:00'});
+ const config=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
+ const rows=config.reviewedObservations.filter(e=>e.claimType==='reviewed-official-model-withdrawal'||e.id==='jimeng-short-drama-studio-20261026-reviewed');
+ assert.equal(rows.length,3);
+ const app={sources:config.sources,events:[],reviewedObservations:rows};
+ const histories=JSON.parse(run('JSON.stringify(productChronicleTopics('+JSON.stringify(app)+',[]))'));
+ assert.equal(histories.find(t=>t.id==='product-jimeng').milestones.length,1);
+ assert.equal(histories.find(t=>t.id==='product-dreamina').milestones.filter(r=>r.kind==='模型下架').length,2);
+ const brief=JSON.parse(run('JSON.stringify(competitorBriefRows('+JSON.stringify(app)+',[],{},Date.now()))'));
+ assert.equal(brief.length,2);assert.ok(brief.every(r=>r.kind==='模型下架'));
+ const invalid={...app,reviewedObservations:[{...rows.find(e=>e.claimType==='reviewed-official-model-withdrawal'),sourceUrl:'https://other.example/notice'}]};
+ assert.equal(run('competitorBriefRows('+JSON.stringify(invalid)+',[],{},Date.now()).length'),0);
  });
