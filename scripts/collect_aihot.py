@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "site" / "data" / "aihot-items.json"
-API_URL = "https://aihot.news/api/v1/items?mode=selected&window=24h&limit=20"
+API_URL = "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30"
 ACTOR = "0b482b0d-92b0-493c-8b24-5cac9f005987"
 
 
@@ -50,7 +50,8 @@ def collect(dry_run: bool = False) -> tuple[int, bool]:
         "Accept-Encoding": "gzip",
         "User-Agent": f"aihot-api/2.0.0 aihot-actor/{ACTOR}",
     }
-    if previous.get("etag"):
+    # A conditional token is valid only for the same representation.
+    if previous.get("requestUrl") == API_URL and isinstance(previous.get("items"), list) and previous.get("etag"):
         headers["If-None-Match"] = previous["etag"]
     request = urllib.request.Request(API_URL, headers=headers)
 
@@ -66,7 +67,8 @@ def collect(dry_run: bool = False) -> tuple[int, bool]:
                 "source": "AIHOT",
                 "sourceUrl": "https://aihot.news",
                 "attribution": {"name": "AIHOT", "url": "https://aihot.news"},
-                "window": "24h",
+                "window": "7d",
+                "requestUrl": API_URL,
                 "fetchedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                 "etag": response.headers.get("ETag", ""),
                 "schemaVersion": data.get("schemaVersion"),
@@ -76,8 +78,8 @@ def collect(dry_run: bool = False) -> tuple[int, bool]:
     except urllib.error.HTTPError as error:
         if error.code != 304:
             raise
-        if not isinstance(previous.get("items"), list):
-            raise RuntimeError("AIHOT returned 304 but no existing snapshot is available") from error
+        if "If-None-Match" not in headers or not isinstance(previous.get("items"), list):
+            raise RuntimeError("AIHOT returned 304 without a matching existing snapshot") from error
         payload = {**previous, "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds")}
         if not dry_run:
             atomic_write(payload)

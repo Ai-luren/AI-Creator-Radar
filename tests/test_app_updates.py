@@ -1077,7 +1077,7 @@ class ProductCalendarLatencyTests(unittest.TestCase):
 
 
 class TargetCompressionTests(unittest.TestCase):
-    def test_aihot_requests_gzip_and_decodes_json_without_changing_aipick(self):
+    def test_both_providers_request_gzip_and_decode_plain_or_compressed_json(self):
         import gzip
         import io
         import json
@@ -1088,18 +1088,18 @@ class TargetCompressionTests(unittest.TestCase):
             def __init__(self,body,headers):
                 super().__init__(body)
                 self.headers=headers
-        for provider in ("AIHOT","AIPick"):
-            with self.subTest(provider=provider):
+        for provider,compressed in (("AIHOT",True),("AIPick",True),("AIHOT",False),("AIPick",False)):
+            with self.subTest(provider=provider,compressed=compressed):
                 body=json.dumps(payload).encode()
                 headers={"ETag":"new"}
-                if provider=="AIHOT":
+                if compressed:
                     body=gzip.compress(body)
                     headers["Content-Encoding"]="gzip"
                 with patch("scripts.collect_app_updates.urllib.request.build_opener") as opener:
                     opener.return_value.open.return_value=Response(body,headers)
                     counts,etag=fetch_target({"term":"Higgsfield","provider":provider},"old")
                     req=opener.return_value.open.call_args.args[0]
-                    self.assertEqual(req.get_header("Accept-encoding"),"gzip" if provider=="AIHOT" else None)
+                    self.assertEqual(req.get_header("Accept-encoding"),"gzip")
                     self.assertEqual(req.get_header("If-none-match"),"old")
                     self.assertEqual(counts["items"],0)
                     self.assertEqual(etag,"new")
@@ -1116,6 +1116,48 @@ class TargetCompressionTests(unittest.TestCase):
                 opener.return_value.open.return_value=Response(body)
                 with self.assertRaises(ValueError):
                     fetch_target({"term":"Higgsfield","provider":"AIHOT"},"")
+
+class SharedSelectedSnapshotTests(unittest.TestCase):
+    def test_aihot_window_change_does_not_reuse_old_etag(self):
+        import io
+        import json
+        from unittest.mock import patch
+        from scripts import collect_aihot
+        class Response(io.BytesIO):
+            headers={"ETag":"new"}
+        old={"window":"24h","etag":"old","items":[]}
+        with patch.object(collect_aihot,"read_existing",return_value=old), patch.object(collect_aihot,"atomic_write") as write, patch.object(collect_aihot.urllib.request,"urlopen",return_value=Response(json.dumps({"items":[]}).encode())) as request:
+            self.assertEqual(collect_aihot.collect(),(0,False))
+            req=request.call_args.args[0]
+            self.assertIn("window=7d",req.full_url)
+            self.assertIsNone(req.get_header("If-none-match"))
+            self.assertEqual(write.call_args.args[0]["requestUrl"],collect_aihot.API_URL)
+            self.assertEqual(write.call_args.args[0]["window"],"7d")
+
+    def test_positive_shared_sample_defers_once_without_faking_query_success(self):
+        from scripts.collect_app_updates import collect_targeted
+        now=datetime(2026,11,29,12,tzinfo=timezone.utc)
+        spec={"id":"h","term":"Higgsfield","provider":"AIHOT","intervalMinutes":720}
+        cfg={"queries":[spec],"intervalMinutes":720,"globalIntervalMinutes":25}
+        old_stamp=(now-timedelta(hours=12)).isoformat()
+        prior={"queries":[{**spec,"status":"observed","lastAttemptAt":old_stamp,"lastSuccessAt":old_stamp,"counts":{"items":1},"nextAttemptAt":now.isoformat()}]}
+        items=[{"title":"Higgsfield 新功能","selected":True,"publishedAt":now.isoformat(),"links":{"original":"https://higgsfield.ai/blog/feature"}},{"title":"MAGI-2 模型接入 Higgsfield","selected":True,"publishedAt":now.isoformat(),"links":{"original":"https://higgsfield.ai/blog/model"}}]
+        snapshots={"AIHOT":{"window":"7d","fetchedAt":now.isoformat(),"items":items}}
+        first=collect_targeted(cfg,prior,now,lambda *_:self.fail("shared positive sample should defer once"),snapshots=snapshots)
+        self.assertEqual(first["attemptedThisRun"],0)
+        self.assertEqual(first["sharedSamplesReusedThisRun"],1)
+        self.assertEqual(first["queries"][0]["lastSuccessAt"],old_stamp)
+        self.assertEqual(first["queries"][0]["counts"],{"items":1})
+        second=collect_targeted(cfg,first,now+timedelta(minutes=25),lambda *_:({"items":2},"new"),snapshots=snapshots)
+        self.assertEqual(second["attemptedThisRun"],1)
+        self.assertEqual(second["queries"][0]["counts"],{"items":2})
+        for invalid in ({"AIHOT":{**snapshots["AIHOT"],"items":items[:1]}},{"AIHOT":{**snapshots["AIHOT"],"errors":["partial failure"]}},{"AIPick":snapshots["AIHOT"]}):
+            result=collect_targeted(cfg,prior,now,lambda *_:({"items":2},"new"),snapshots=invalid)
+            self.assertEqual(result["attemptedThisRun"],1)
+        failed={**prior,"providerServices":{"AIHOT":{"error":"HTTPError"}}}
+        result=collect_targeted(cfg,failed,now,lambda *_:({"items":2},"new"),snapshots=snapshots)
+        self.assertEqual(result["attemptedThisRun"],1)
+
 
 class TargetProviderFailurePolicyTests(unittest.TestCase):
     def test_repeated_forbidden_opens_circuit_but_rate_limit_respects_reset(self):
