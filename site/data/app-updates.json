@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-29T16:08:52+00:00",
+  "checkedAt": "2026-11-29T16:32:44+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -7271,7 +7271,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-29T16:08:52+00:00",
+    "checkedAt": "2026-11-29T16:32:44+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -17013,7 +17013,7 @@
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "platformCoverage": {
-    "checkedAt": "2026-11-29T16:08:55+00:00",
+    "checkedAt": "2026-11-29T16:32:48+00:00",
     "window": "7d",
     "sources": [
       {
@@ -17026,7 +17026,7 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-29T16:02:47+00:00",
+        "fetchedAt": "2026-11-29T16:32:36+00:00",
         "selectedItems": 30,
         "hotTopics": 6,
         "errors": [],
@@ -17123,7 +17123,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 4,
+        "originalCount": 3,
         "providers": [
           "AIPick"
         ],
@@ -17154,7 +17154,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 2,
+        "originalCount": 3,
         "providers": [
           "AIPick"
         ],
@@ -17273,10 +17273,11 @@
         "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
-        "gaps": []
+        "gaps": [
+          "aggregate-query-incomplete"
+        ]
       },
       {
         "brand": "Dreamina",
