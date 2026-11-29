@@ -128,3 +128,15 @@ class ProductDesignAnalysisTests(unittest.TestCase):
             raise OSError("quota")
         self.assertTrue(enrich_product_analysis(self.doc,self.now,reviewed,provider))
         self.assertEqual(self.doc["productAnalysisStatus"]["status"],"provider-unavailable")
+
+
+    def test_wrong_product_identity_invalidates_legacy_cache_and_allows_one_corrective_request(self):
+        from scripts.collect_semantic_summaries import enrich_product_analysis,analysis_candidates,valid_analysis
+        row=analysis_candidates(self.doc,self.now,{})["p"]
+        bad={**self.result,"idea":"将生成的参考图通过音频采样器转换为可演奏采样乐器。"}
+        self.assertFalse(valid_analysis(bad))
+        self.doc["productDesignAnalysis"]={"p":{"input":row,"analysis":bad}}
+        self.doc["productAnalysisStatus"]={"attemptDay":"2026-11-29","accepted":1}
+        self.assertTrue(enrich_product_analysis(self.doc,self.now,{},lambda rows:[self.result]))
+        self.assertEqual(self.doc["productDesignAnalysis"]["p"]["version"],2)
+        self.assertFalse(enrich_product_analysis(self.doc,self.now,{},lambda _:self.fail("duplicate corrective request")))
