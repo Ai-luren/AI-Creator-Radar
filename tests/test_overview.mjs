@@ -1238,3 +1238,13 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  assert.equal(rows.length,2);assert.ok(rows.every(r=>r.brand==='LibTV'&&r.proof==='官方账号原帖线索 · 聚合摘要'));assert.ok(rows.some(r=>r.url==='https://x.com/libtv_ai/status/123'));assert.ok(rows.some(r=>r.kind==='预告 / 内测'));
  assert.equal(run('competitorResponseStatus('+JSON.stringify(rows)+').level'),'reported');
  });
+
+ test('existing daily snapshots join competitor discovery with issue dates and original URLs only',()=>{
+ const {run}=setup({now:'2026-11-29T15:00:00+08:00'});
+ const digest={title:'AI 早报 2026-11-29',source:'橘鸦',fetchedAt:'2026-11-29T02:00:00Z',items:[{title:'Updream 发布新功能',url:'https://example.org/updream'},{title:'LibTV 新功能',links:[{label:'原文',url:'https://example.org/libtv'}]},{title:'ShotLab 新功能',url:'https://daily.juya.uk/issues/2026-11-29/#1'}]};
+ const items=JSON.parse(run('JSON.stringify(competitorDigestItems('+JSON.stringify(digest)+',Date.now()))'));
+ assert.equal(items.length,2);assert.ok(items.every(x=>x.digestReportedOn==='2026-11-29'&&!x.publishedAt));
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows({},creatorRows([{name:"橘鸦早报",items:'+JSON.stringify(items)+'}],Date.now()),{},Date.now()))'));
+ assert.equal(rows.length,2);assert.ok(rows.every(r=>r.proof==='日报刊期 · 非原帖发布日期'));
+ assert.equal(run('competitorDigestItems('+JSON.stringify({...digest,title:'AI 早报 2026-11-01'})+',Date.now()).length'),0);
+ });
