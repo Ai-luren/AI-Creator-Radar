@@ -1431,3 +1431,19 @@ test('daily research focus displays bounded dated official summaries without new
  run("state.modelReleaseData.researchFocus.asOf='2026-11-01';render()");
  assert.doesNotMatch(node('content').innerHTML,/在创作画布中保存和复用相机布局/);
 });
+
+
+test('daily research experiment is anchored to a recent explicit capability and adds no fetch',async()=>{
+ const {run,node,requested}=setup({now:'2026-11-29T12:00:00+08:00'});
+ await run('loadData()');
+ const focus={asOf:'2026-11-29',competitorUpdates:[{brand:'LibTV',title:'Agent routing',day:'2026-11-27',sourceUrl:'https://example.org/official',basis:'统一生图、生视频及音频，支持按意图分流和模型路由。'}]};
+ run('state.modelReleaseData.researchFocus='+JSON.stringify(focus)+';render()');
+ assert.match(node('content').innerHTML,/验证多模态 Agent 意图路由/);
+ assert.match(node('content').innerHTML,/待验证的统一意图路由原型/);
+ assert.match(node('content').innerHTML,/记录任务路由正确性/);
+ assert.equal(requested.length,5);
+ run("state.modelReleaseData.researchFocus.asOf='2026-11-01';render()");
+ assert.doesNotMatch(node('content').innerHTML,/验证多模态 Agent 意图路由/);
+ assert.equal(run("dailyResearchExperiment([{basis:'新的产品版本已发行',sourceUrl:'https://example.org/official'}])"),null);
+ assert.equal(run("dailyResearchExperiment([{basis:'统一生图与模型路由',sourceUrl:'https://example.org/official'}]).title"),'验证多模态 Agent 意图路由');
+});
