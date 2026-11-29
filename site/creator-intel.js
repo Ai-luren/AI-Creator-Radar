@@ -335,7 +335,7 @@ function competitorOfficialXLead(item,social){
 }
 function productDesignHypothesis(app,e,brand,description,now){
  var entry=(app.productDesignAnalysis||{})[e.id],i=entry&&entry.input,x=entry&&entry.analysis;
- if(!entry||entry.version!==2||!i||!x||i.id!==e.id||i.brand!==brand||i.day!==e.publisherCalendarDay||i.title!==e.featureName||i.sourceUrl!==e.sourceUrl||i.basis!==description||!withinDays(i.day,7,new Date(now)))return null;
+ if(!entry||entry.version!==3||!i||!x||i.id!==e.id||i.brand!==brand||i.day!==e.publisherCalendarDay||i.title!==e.featureName||i.sourceUrl!==e.sourceUrl||i.basis!==description||!withinDays(i.day,7,new Date(now)))return null;
  return ['pain','idea','test'].every(function(k){return typeof x[k]==='string'&&x[k].length>0&&x[k].length<=100})?x:null;
 }
 function competitorBriefRows(app,reports,social,now){

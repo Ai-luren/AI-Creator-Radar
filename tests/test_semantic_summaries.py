@@ -138,7 +138,7 @@ class ProductDesignAnalysisTests(unittest.TestCase):
         self.doc["productDesignAnalysis"]={"p":{"input":row,"analysis":bad}}
         self.doc["productAnalysisStatus"]={"attemptDay":"2026-11-29","accepted":1}
         self.assertTrue(enrich_product_analysis(self.doc,self.now,{},lambda rows:[self.result]))
-        self.assertEqual(self.doc["productDesignAnalysis"]["p"]["version"],2)
+        self.assertEqual(self.doc["productDesignAnalysis"]["p"]["version"],3)
         self.assertFalse(enrich_product_analysis(self.doc,self.now,{},lambda _:self.fail("duplicate corrective request")))
 
 
@@ -242,3 +242,28 @@ class DurableEvidenceTests(unittest.TestCase):
         row["hash"]=hashlib.sha256(row["body"].encode()).hexdigest()
         doc["events"][0]["semanticEvidenceHash"]=row["hash"]
         self.assertEqual(pending_evidence(doc,[row],fixture.now),[])
+
+
+class ProductCapabilityGroundingTests(unittest.TestCase):
+    def test_resolution_is_not_upscaling_and_routing_needs_measurable_routing(self):
+        from scripts.collect_semantic_summaries import analysis_rejection
+        row={"basis":"图像分辨率选项扩展至4K。"}
+        common={"id":"p","pain":"创作者可能需要更高分辨率的图像输出。","idea":"构建图像超分与细节增强工具，自动修复纹理。","test":"对比原始图像与增强图像，记录盲评效果。"}
+        self.assertEqual(analysis_rejection(common,row),"resolution-substitution")
+        good={**common,"idea":"探索提供明确的4K图像输出选项与交付预览。","test":"固定输入，对比两种分辨率的图像细节及耗时。"}
+        self.assertEqual(analysis_rejection(good,row),"")
+        route={"basis":"统一生图、生视频、音频，并按意图分流到不同模型路由。"}
+        item={**common,"idea":"探索统一意图路由与模型选择的确认机制。","test":"记录两种方案的模型路由正确性和人工确认次数。"}
+        self.assertEqual(analysis_rejection(item,route),"")
+        self.assertEqual(analysis_rejection({**item,"test":"比较连续分镜之间的视觉风格一致性。"},route),"routing-test-missing")
+
+    def test_translation_and_migration_do_not_retry_same_day(self):
+        from scripts.collect_semantic_summaries import analysis_rejection,enrich_product_analysis
+        row={"basis":"翻译视频对白，保留画面并生成可编辑副本。"}
+        item={"id":"p","pain":"多语言视频制作可能需要反复调整对白时序。","idea":"探索翻译后的对白副本与可编辑时间轴。","test":"对比人工和候选流程的翻译准确性与对白时序。"}
+        self.assertEqual(analysis_rejection(item,row),"")
+        self.assertEqual(analysis_rejection({**item,"idea":"探索自动音频伸缩与节奏标记能力。"},row),"translation-workflow-missing")
+        fixture=ProductDesignAnalysisTests()
+        fixture.setUp()
+        fixture.doc["productAnalysisStatus"]={"version":2,"attemptDay":"2026-11-29","accepted":0}
+        self.assertFalse(enrich_product_analysis(fixture.doc,fixture.now,{},lambda _:self.fail("no extra migration call")))
