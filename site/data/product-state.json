@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-11-29T03:48:10+00:00",
+  "checkedAt": "2026-11-29T04:33:03+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2064,12 +2064,12 @@
           "missingChecks": 0
         }
       },
-      "checkedAt": "2026-11-29T03:02:56+00:00",
-      "lastSuccessAt": "2026-11-29T03:02:56+00:00",
+      "checkedAt": "2026-11-29T04:33:03+00:00",
+      "lastSuccessAt": "2026-11-29T04:33:03+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-29T04:02:56.518243+00:00",
+      "nextAttemptAt": "2026-11-29T05:33:03.889999+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -3207,16 +3207,6 @@
             "productId": "minimax/minimax-m3:batch",
             "name": "MiniMax: MiniMax M3 (batch)",
             "providerRecordCreatedAt": "2026-05-31T16:36:14+00:00"
-          },
-          "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 0
-        },
-        "moonshotai|moonshotai/kimi-k2": {
-          "product": {
-            "providerId": "moonshotai",
-            "productId": "moonshotai/kimi-k2",
-            "name": "MoonshotAI: Kimi K2 0711",
-            "providerRecordCreatedAt": "2025-07-11T19:47:32+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
@@ -5141,6 +5131,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "moonshotai|moonshotai/kimi-k2": {
+          "product": {
+            "providerId": "moonshotai",
+            "productId": "moonshotai/kimi-k2",
+            "name": "MoonshotAI: Kimi K2 0711",
+            "providerRecordCreatedAt": "2025-07-11T19:47:32+00:00"
+          },
+          "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 1
+        },
         "qwen|qwen/qwen3-235b-a22b-thinking-2507": {
           "product": {
             "providerId": "qwen",
@@ -5152,12 +5152,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-11-29T03:02:56+00:00",
-      "lastSuccessAt": "2026-11-29T03:02:56+00:00",
+      "checkedAt": "2026-11-29T04:33:03+00:00",
+      "lastSuccessAt": "2026-11-29T04:33:03+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-29T04:02:56.518243+00:00",
+      "nextAttemptAt": "2026-11-29T05:33:03.889999+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5500,12 +5500,12 @@
           "missingChecks": 0
         }
       },
-      "checkedAt": "2026-11-29T03:02:56+00:00",
-      "lastSuccessAt": "2026-11-29T03:02:56+00:00",
+      "checkedAt": "2026-11-29T04:33:03+00:00",
+      "lastSuccessAt": "2026-11-29T04:33:03+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-29T04:02:56.518243+00:00",
+      "nextAttemptAt": "2026-11-29T05:33:03.889999+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
@@ -6007,10 +6007,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
+    "successfulThisRun": 3,
     "newEvents": 0,
     "retainedEvents": 20,
-    "listedEntries": 544
+    "listedEntries": 543
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
