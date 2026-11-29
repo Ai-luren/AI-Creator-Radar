@@ -501,7 +501,7 @@ test('competitor first-party views separate dated providers and expose stale sou
  run("creatorBrand='Flova';render()");assert.match(node('content').innerHTML,/Audio separation/);assert.doesNotMatch(node('content').innerHTML,/TapNow · 官方功能与模型接入/);
 });
 
-test('personal reader uses selected direct requests and independent cooldown without local server',async()=>{
+test('personal reader uses targeted all-mode direct requests and independent cooldown without local server',async()=>{
  const {run,node,ctx}=setup({query:'?view=feeds&briefing=competitors',now:'2026-11-28T00:00:00+08:00'});await run('loadData()');
  assert.match(node('content').innerHTML,/个人阅读 · 双源最新精选/);
  const calls=[];ctx.mockRequest=async(url,options)=>{
@@ -510,7 +510,7 @@ test('personal reader uses selected direct requests and independent cooldown wit
   return {ok:true,status:200,headers:{get:()=> 'etag'},text:async()=>JSON.stringify({items:[{title:'Higgsfield 新功能',links:{original:'https://higgsfield.ai/blog/demo'},publishedAt:'2026-11-27T08:00:00Z'}]})};
  };
  const result=JSON.parse(await run("readCreatorSources('competitors','Higgsfield',mockRequest).then(JSON.stringify)"));
- assert.equal(calls.length,2);assert.ok(calls.every(x=>x.url.includes('mode=selected')&&x.url.includes('q=Higgsfield')&&x.options.credentials==='omit'));
+ assert.equal(calls.length,2);assert.ok(calls.every(x=>x.url.includes('mode=all')&&x.url.includes('q=Higgsfield')&&x.options.credentials==='omit'));
  assert.equal(result.sources.AIHOT.data.items.length,1);assert.match(result.sources.AIPick.error,/429/);
  await run("readCreatorSources('competitors','Higgsfield',mockRequest)");assert.equal(calls.length,2);
 });
@@ -718,7 +718,7 @@ test('private competitor reading supplements saved evidence instead of erasing i
  const {run,node}=setup({query:'?view=feeds&briefing=competitors',now:'2026-11-28T12:00:00+08:00'});await run('loadData()');
  run("state.aihot.items=[{title:'TapNow 画布更新',publishedAt:'2026-11-27T01:00:00Z',links:{original:'https://example.org/saved'}}];state.aipick={items:[]};creatorBrand='TapNow';creatorPrivate['competitors|TapNow']={sources:{AIHOT:{data:{items:[]}},AIPick:{data:{items:[{title:'TapNow 官方演示',publishedAt:'2026-11-28T01:00:00Z',links:{original:'https://example.org/new'}}]}}}};render()");
  const out=node('content').innerHTML;
- assert.match(out,/TapNow 画布更新/);assert.match(out,/TapNow 官方演示/);assert.match(out,/补充读取 TapNow 最新精选/);
+ assert.match(out,/TapNow 画布更新/);assert.match(out,/TapNow 官方演示/);assert.match(out,/补充读取 TapNow 近7天全部动态/);
 });
 test('dated official comparison article is evidence of promotion, not first model adoption',()=>{
  const {run}=setup({now:'2026-11-28T12:00:00+08:00'});
@@ -1247,4 +1247,15 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  const rows=JSON.parse(run('JSON.stringify(competitorBriefRows({},creatorRows([{name:"橘鸦早报",items:'+JSON.stringify(items)+'}],Date.now()),{},Date.now()))'));
  assert.equal(rows.length,2);assert.ok(rows.every(r=>r.proof==='日报刊期 · 非原帖发布日期'));
  assert.equal(run('competitorDigestItems('+JSON.stringify({...digest,title:'AI 早报 2026-11-01'})+',Date.now()).length'),0);
+ });
+
+ test('P0 targeted all-mode recalls substantive non-selected product updates only',()=>{
+ const {run}=setup({now:'2026-11-29T16:30:00+08:00'});
+ const make=(title,id,day='2026-11-28T06:00:00Z')=>({item:{title,publishedAt:day,selected:false,links:{original:'https://example.org/'+id}},providers:['AIPick']});
+ const reports=[make('Updream 新功能：表演迁移',1),make('ShotLab 接入 MAGI-2 模型',2),make('Updream 模型优惠活动',3),make('Updream 创作案例：视频制作',4),make('Updream 新功能教程',5),make('Updreamer 新功能上线',6),make('Renoise 发布新功能',7,null)];
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows({},'+JSON.stringify(reports)+',{},Date.now()))'));
+ assert.equal(rows.length,2);assert.ok(rows.every(r=>r.proof==='相关报道 · 非官方确认'));
+ assert.equal(new URL(run("creatorApiUrl('AIPick','competitors','Updream')")).searchParams.get('mode'),'all');
+ assert.equal(new URL(run("creatorApiUrl('AIPick','competitors','')")).searchParams.get('mode'),'selected');
+ assert.equal(new URL(run("creatorApiUrl('AIPick','vendors','')")).searchParams.get('mode'),'selected');
  });
