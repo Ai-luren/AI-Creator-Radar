@@ -1464,3 +1464,20 @@ test('daily research experiment is anchored to a recent explicit capability and 
  assert.equal(run("dailyResearchExperiment([{basis:'新的产品版本已发行',sourceUrl:'https://example.org/official'}])"),null);
  assert.equal(run("dailyResearchExperiment([{basis:'统一生图与模型路由',sourceUrl:'https://example.org/official'}]).title"),'验证多模态 Agent 意图路由');
 });
+
+
+test('competitor research handoff uses verified recent capability and distinguishes AI from rule fallback',()=>{
+ const {run}=setup({now:'2026-11-30T02:00:00+08:00'});
+ const e={id:'research-test',claimType:'first-party-product-changelog',updateType:'product-improvement',publisherCalendarDay:'2026-11-26',featureName:'4K image generation',sourceUrl:'https://higgsfield.ai/creator-hub/changelog'};
+ const basis='图像新增4K分辨率选项。';
+ function task(event,description,analysis=null){return JSON.parse(run('JSON.stringify(competitorResearchTask('+JSON.stringify(event)+',"Higgsfield",'+JSON.stringify(description)+','+JSON.stringify(analysis)+',Date.now()))'))}
+ const rule=task(e,basis);
+ assert.equal(rule.method,'规则匹配 · 非 AI 分析');assert.match(rule.text,/较低分辨率和 4K/);assert.match(rule.text,/待实测/);assert.ok(rule.text.includes(e.sourceUrl));
+ const ai=task(e,basis,{pain:'高分辨率交付可能需要额外返工',idea:'提供图像4K分辨率选项',test:'固定素材比较不同分辨率的细节与返工'});
+ assert.equal(ai.method,'AI 产品启发');assert.match(ai.text,/Renoise 构想/);assert.match(ai.text,/实际测量值/);
+ assert.equal(task({...e,publisherCalendarDay:'2026-11-20'},basis),null);
+ assert.equal(task({...e,claimType:'external-product-report'},basis),null);
+ assert.equal(task({...e,summaryMethod:'official-version-only'},basis),null);
+ assert.equal(task({...e,sourceUrl:'javascript:alert(1)'},basis),null);
+ assert.equal(task(e,'新的产品版本已发行'),null);
+});
