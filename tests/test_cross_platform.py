@@ -86,3 +86,20 @@ class CrossPlatformTests(unittest.TestCase):
                 second = collect(config, first, self.now + timedelta(days=2), fetch)
                 self.assertTrue(second["sources"][0]["deferred"])
                 self.assertEqual(opener.return_value.open.call_count, 1)
+    def test_existing_403_loop_migrates_without_new_request_or_fake_timestamp(self):
+        from datetime import timedelta
+        old_time=self.now-timedelta(hours=8)
+        prior={"id":"test","url":self.source["url"],"error":"HTTP 403","consecutiveFailures":7,"checkedAt":old_time.isoformat(),"lastSuccessAt":None,"nextAttemptAt":(self.now-timedelta(minutes=1)).isoformat()}
+        config={"sources":[self.source],"officialArticleHosts":self.allowed}
+        def unexpected(*args):
+            self.fail("failed source must not be retried during cooldown")
+        result=collect(config,{"sources":[prior]},self.now,unexpected)
+        row=result["sources"][0]
+        self.assertEqual(row["checkedAt"],prior["checkedAt"])
+        self.assertEqual(row["nextAttemptAt"],(old_time+timedelta(days=7)).isoformat())
+        self.assertEqual(row["skipReason"],"source-circuit-open")
+        self.assertIsNone(row["lastSuccessAt"])
+        replacement=dict(self.source,url="https://example.org/replacement")
+        fresh=collect({"sources":[replacement],"officialArticleHosts":self.allowed},result,self.now,lambda s,a:(s,[],None))
+        self.assertEqual(fresh["sources"][0]["consecutiveFailures"],0)
+        self.assertFalse(fresh["sources"][0]["deferred"])

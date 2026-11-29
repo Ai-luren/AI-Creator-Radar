@@ -281,17 +281,26 @@ def collect(config, previous, now, fetcher=fetch):
     stamp = now.isoformat(timespec="seconds")
     cutoff = (now - timedelta(days=45)).date().isoformat()
     today = now.date().isoformat()
+    def cooldown(prior):
+        stamps=[]
+        for value in [prior.get('nextAttemptAt')]:
+            try:
+                ts=datetime.fromisoformat(value.replace('Z','+00:00'))
+                if ts.tzinfo is not None: stamps.append(ts)
+            except (AttributeError,ValueError,TypeError):
+                pass
+        if prior.get('error') and prior.get('consecutiveFailures',0)>=2:
+            try:
+                ts=datetime.fromisoformat(prior.get('checkedAt','').replace('Z','+00:00'))
+                if ts.tzinfo is not None: stamps.append(ts+timedelta(days=7))
+            except (AttributeError,ValueError,TypeError):
+                pass
+        return max(stamps,default=None)
     def due(source):
         prior = old_status.get(source["id"], {})
-        if prior.get("url") == source["url"] and prior.get("nextAttemptAt") and prior["nextAttemptAt"] > stamp:
+        until=cooldown(prior) if prior.get("url")==source["url"] else None
+        if until is not None and now<until:
             return False
-        if prior.get("url") == source["url"] and prior.get("consecutiveFailures",0)>=2 and prior.get("checkedAt"):
-            try:
-                failed_at=datetime.fromisoformat(prior["checkedAt"].replace("Z","+00:00"))
-                if now<failed_at+timedelta(days=7):
-                    return False
-            except (ValueError,TypeError):
-                pass
         if prior.get("url") == source["url"] and source.get("minIntervalMinutes") and prior.get("lastSuccessAt"):
             try:
                 elapsed = now - datetime.fromisoformat(prior["lastSuccessAt"].replace("Z", "+00:00"))
@@ -305,12 +314,11 @@ def collect(config, previous, now, fetcher=fetch):
         if not due(source):
             prior=old_status[source["id"]]
             row={**prior,"deferred":True}
-            if prior.get("consecutiveFailures",0)>=2 and prior.get("checkedAt"):
-                try:
-                    until=datetime.fromisoformat(prior["checkedAt"].replace("Z","+00:00"))+timedelta(days=7)
-                    row["nextAttemptAt"]=max(prior.get("nextAttemptAt") or "",until.isoformat(timespec="seconds"))
-                except (ValueError,TypeError):
-                    pass
+            until=cooldown(prior)
+            if until is not None:
+                row["nextAttemptAt"]=until.astimezone(timezone.utc).isoformat(timespec="seconds")
+            if prior.get("error") and prior.get("consecutiveFailures",0)>=2 and until is not None and now<until:
+                row["skipReason"]="source-circuit-open"
             statuses.append(row)
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
         results = list(pool.map(lambda s: fetcher(s, config["officialArticleHosts"]), active))
@@ -351,7 +359,7 @@ def collect(config, previous, now, fetcher=fetch):
         statuses.append({"id": source["id"], "name": source["name"], "url": source["url"],
                          "error": error, "itemCount": accepted, "checkedAt": stamp,
                          "deferred": False, "consecutiveFailures": failures,
-                         "lastSuccessAt": prior.get("lastSuccessAt") if error else stamp,
+                         "lastSuccessAt": (prior.get("lastSuccessAt") if prior.get("url")==source["url"] else None) if error else stamp,
                          "nextAttemptAt": next_attempt.astimezone(timezone.utc).isoformat(timespec="seconds") if next_attempt else None})
     items = [r for r in old.values() if cutoff <= str(r.get("reportedAt") or r.get("firstSeenAt") or "")[:10] <= today]
     items.sort(key=lambda r: (r.get("reportedAt") or r["firstSeenAt"], r["id"]), reverse=True)

@@ -90,10 +90,7 @@ def request(url: str, accept: str = "text/html,application/xml") -> bytes:
             break
         except (urllib.error.URLError, TimeoutError) as error:
             last_error = error
-            # Access denials and rate limits are not transient retry work.
-            if isinstance(error, urllib.error.HTTPError) and error.code not in (500,502,503,504):
-                raise
-            if isinstance(error, urllib.error.HTTPError) and error.headers and error.headers.get("Retry-After"):
+            if isinstance(error, urllib.error.HTTPError) and (error.code not in (500,502,503,504) or (error.headers or {}).get('Retry-After')):
                 raise
             if attempt == 1:
                 raise

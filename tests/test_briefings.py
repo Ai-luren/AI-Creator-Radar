@@ -60,6 +60,7 @@ class BriefingCollectorTests(unittest.TestCase):
                     write_snapshot(path, {"title": title, "items": []})
                 self.assertEqual(json.loads(path.read_text()), current)
 
+
     def test_denied_or_rate_limited_request_is_not_immediately_retried(self):
         from urllib.error import HTTPError
         from scripts.collect_briefings import request
@@ -76,7 +77,6 @@ class BriefingCollectorTests(unittest.TestCase):
             with self.assertRaises(URLError):
                 request("https://example.org/feed")
             self.assertEqual(fetch.call_count,2)
-
 
 if __name__ == "__main__":
     unittest.main()

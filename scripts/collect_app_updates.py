@@ -36,13 +36,17 @@ PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https
                   "oiioii-model-directory":"https://www.oiioii.ai/zh/explore/models",
                   "tapnow-agent-docs":"https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
                   "flova-agent-docs":"https://www.flova.ai/en/agent-mcp/",
-                  "oiioii-agent-home":"https://www.oiioii.ai/"}
+                  "flova-model-directory":"https://www.flova.ai/en/docs/features/generation/models/",
+                  "oiioii-agent-home":"https://www.oiioii.ai/",
+                  "renoise-features":"https://renoise.ai/features"}
 PRODUCT_SURFACE_PARSER_VERSION=2
 LIBTV_PLUGIN_REPO="https://github.com/liblib-ai/marketplace"
 LIBTV_PLUGIN_API="https://api.github.com/repos/liblib-ai/marketplace/commits?sha=main&per_page=30"
 HIGGS_SKILLS_REPO="https://github.com/higgsfield-ai/skills"
 HIGGS_SKILLS_API="https://api.github.com/repos/higgsfield-ai/skills/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=30"
-GITHUB_PRODUCT_APIS={"libtv-codex-plugin":(LIBTV_PLUGIN_REPO,LIBTV_PLUGIN_API),"higgsfield-skills-features":(HIGGS_SKILLS_REPO,HIGGS_SKILLS_API)}
+RENOISE_PLUGIN_REPO="https://github.com/renoise-ai/renoise-plugins-official"
+RENOISE_PLUGIN_API="https://api.github.com/repos/renoise-ai/renoise-plugins-official/releases?per_page=30"
+GITHUB_PRODUCT_APIS={"renoise-plugin-releases":(RENOISE_PLUGIN_REPO,RENOISE_PLUGIN_API),"libtv-codex-plugin":(LIBTV_PLUGIN_REPO,LIBTV_PLUGIN_API),"higgsfield-skills-features":(HIGGS_SKILLS_REPO,HIGGS_SKILLS_API)}
 ALLOWED={"https://jimeng.jianying.com/ai-tool/home",HIGGS_CHANGELOG,*DATED_CHANGELOGS.values(),*PRODUCT_SURFACES.values()}
 VOID={"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
 
@@ -121,6 +125,69 @@ class ProductLinks(VisibleText):
         super().handle_endtag(tag)
 
 
+class ModelTableRows(VisibleText):
+    """Read visible model-table rows only; ignore navigation and hidden markup."""
+    def __init__(self):
+        super().__init__()
+        self.rows=[]
+        self.row=None
+        self.cell=None
+    def handle_starttag(self,tag,attrs):
+        super().handle_starttag(tag,attrs)
+        if any(hidden for _,hidden in self.stack):
+            return
+        if tag=="tr" and any(t=="table" for t,_ in self.stack):
+            self.row=[]
+        elif tag in {"td","th"} and self.row is not None:
+            self.cell=[]
+    def handle_data(self,data):
+        super().handle_data(data)
+        if self.cell is not None and not any(hidden for _,hidden in self.stack):
+            self.cell.append(data)
+    def handle_endtag(self,tag):
+        if tag in {"td","th"} and self.cell is not None and self.row is not None:
+            self.row.append(" ".join(" ".join(self.cell).split()))
+            self.cell=None
+        elif tag=="tr" and self.row is not None:
+            self.rows.append(self.row)
+            self.row=None
+            self.cell=None
+        super().handle_endtag(tag)
+
+
+def flova_platform_specs(value):
+    """Extract bounded numeric claims from the publisher's specification cell.
+
+    These are platform-listed output choices, not native model capabilities.
+    No membership/pricing text, verbatim description, or inferred limits.
+    """
+    result={}
+    resolutions=list(dict.fromkeys(re.findall(r"\b(?:[0-9]{3,4}p|1(?:\.5)?K|2K|4K)\b",value)))
+    if resolutions:
+        result["resolutions"]=resolutions[:8]
+    duration=re.search(r"(?<![\d.])(\d{1,3}(?:\s*(?:[–-]|/)\s*\d{1,3})*)\s*sec\b",value,re.I)
+    if duration:
+        result["durationSeconds"]=re.sub(r"\s+","",duration[1]).replace("–","-")
+    omni=re.search(r"Omni Reference\s*\(([^)]{1,120})\)",value,re.I)
+    if omni:
+        limit=re.search(r"\bup to\s+(\d{1,3})\s*$|\b\d{1,3}\s*[–-]\s*(\d{1,3})\s*$",omni[1],re.I)
+        if limit:
+            result["omniReferenceMax"]=int(limit[1] or limit[2])
+    images=re.search(r"\bup to\s+(\d{1,3})\s+(?:Reference\s+images?|images?)\b",value,re.I)
+    if images:
+        result["imageReferenceMax"]=int(images[1])
+    references=re.search(r"\bup to\s+(\d{1,3})\s+references\b",value,re.I)
+    if references:
+        result["referenceMax"]=int(references[1])
+    if re.search(r"(?:^|·)\s*Native audio\s*(?:·|$)",value,re.I):
+        result["nativeAudio"]=True
+    # Scope can qualify a mode rather than the entire model.
+    restrictions=[label for phrase,label in (("Only new Projects","new-projects"),("Only old Projects","old-projects")) if phrase.casefold() in value.casefold()]
+    if restrictions:
+        result["projectRestrictions"]=restrictions
+    return result
+
+
 def parse_product_surface(page,source):
     """Observe named public product surfaces, not the authenticated editor or changelog."""
     if PRODUCT_SURFACES.get(source["id"])!=source["url"]:
@@ -186,6 +253,11 @@ def parse_product_surface(page,source):
                     continue
                 if re.search(r"教程|课程|视频课|电影节|展评|比赛|挑战赛|活动|直播|获奖|作品精选|用户案例|tutorial|course|contest|festival|webinar",label,re.I):
                     continue
+                # Explicit lifecycle notices are observations, not inferred withdrawals.
+                if re.search(r"已下架|正式下架|即将下架|计划下架|停止服务|停止支持|不再提供|\b(?:will be retired|has been retired|is discontinued|will be discontinued|end of support)\b",label,re.I):
+                    if not re.search(r"是否|会不会|可能|风险|如果|传闻|\?|？",label,re.I):
+                        add(label,"首页官方通知",source["url"],stage="lifecycle-notice")
+                    continue
                 if (re.search(r"新增|上新|上线|接入|升级|更新|优化|支持|已开放|正式开放|全新|功能发布|独家首发|\bnew\b|(?<=[\u4e00-\u9fff])New$|\b(?:launch(?:ed)?|introducing|now supports|now available)\b",label,re.I)):
                     # Mixed promo and product headlines are retained only if the
                     # explicit feature/model clause can be separated cleanly.
@@ -208,12 +280,58 @@ def parse_product_surface(page,source):
             add("Flova 官方 Agent 插件 / MCP / Skills","公开开发生态",source["url"])
         if "Flova CLI" in text and "cli.flova.ai" in text:
             add("Flova CLI","公开开发生态",source["url"])
+    elif source["id"]=="renoise-features":
+        if "Renoise Features" not in text or "Core Features" not in text or "Video Tools" not in text:
+            raise ValueError("Renoise feature directory not readable")
+        # Bounded exact first-party functional entrypoints, not SEO/trending
+        # pages or marketing templates; visibility is not launch evidence.
+        known={"/features/renoise-agent":"Renoise Agent",
+               "/features/ai-video-editor":"AI Video Editor",
+               "/features/ai-product-video":"AI Product Video",
+               "/features/ai-video":"AI Video Generation",
+               "/features/ai-storyboard-generator":"AI Storyboard Generator",
+               "/features/ai-image-upscaler":"AI Image Upscaler",
+               "/features/ai-voice-generator":"AI Voice Generator",
+               "/features/ai-song-generator":"AI Song Generator"}
+        for link in parser.links:
+            target=urlsplit(urljoin(source["url"],link["href"]))
+            path=target.path.rstrip("/")
+            if target.scheme=="https" and target.hostname=="renoise.ai" and path in known:
+                add(known[path],"公开功能入口","https://renoise.ai"+path,"catalog-listed")
+        if len(rows)<2:
+            raise ValueError("Renoise feature directory links missing")
     elif source["id"]=="oiioii-agent-home":
         if "OiiOii" not in text or "Oii Studio" not in text:
             raise ValueError("OiiOii public product homepage not readable")
         for pattern,name in ((r"\bOii CLI is live!", "Oii CLI"),(r"\bOii Plugin is live!", "Oii Plugin"),(r"\bDownload Desktop\b","OiiOii 桌面端")):
             if re.search(pattern,text,re.I):
                 add(name,"公开开发生态",source["url"])
+    elif source["id"]=="flova-model-directory":
+        if "Supported Models" not in text or "directly selected" not in text or "Last checked on this page:" not in text:
+            raise ValueError("Flova supported-model documentation not readable")
+        table=ModelTableRows()
+        table.feed(page)
+        table.close()
+        header=["Model","Best for","Main Specification","Subscription"]
+        if header not in table.rows:
+            raise ValueError("Flova model table headers missing")
+        for cells in table.rows:
+            if len(cells)!=4 or cells==header:
+                continue
+            name=cells[0]
+            if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 .+_-]{1,79}",name):
+                continue
+            if re.search(r"coming soon|discontinued|deprecated|offline|hidden model",name+" "+cells[1],re.I):
+                continue
+            identity="model-directory|"+re.sub(r"[\s_-]+","",name.casefold())
+            add(name,"官方模型目录",source["url"],"catalog-listed",identity=identity)
+            key=hashlib.sha256(identity.encode()).hexdigest()
+            if key in rows:
+                specs=flova_platform_specs(cells[2])
+                if specs:
+                    rows[key]["platformSpecs"]=specs
+        if len(rows)<2 or len(rows)>60:
+            raise ValueError("Unexpected Flova model directory size")
     elif source["id"]=="oiioii-model-directory":
         # Public model directory only; this is a catalogue listing, not
         # proof of authenticated generation or a dated integration.
@@ -285,7 +403,7 @@ def parse_product_surface(page,source):
             add(name,"公开产品入口",url,stage,identity="product-route|"+url)
     if not rows:
         raise ValueError("No explicit named public product capabilities")
-    return dict(list(rows.items())[:40])
+    return dict(list(rows.items())[:60 if source["id"]=="flova-model-directory" else 40])
 
 
 class ChangelogText(VisibleText):
@@ -512,13 +630,30 @@ def parse_dated_changelog(page,source):
 
 
 APPLE_LOOKUP="https://itunes.apple.com/lookup?id=6503676563&country=cn&entity=software"
+# Fixed app identities and store regions; never accept arbitrary lookup URLs.
+APPLE_STORES={
+    "jimeng-ios-cn":(6503676563,"cn","即梦"),
+    "dreamina-ios-sg":(6749606485,"sg","Dreamina"),
+    "gemini-ios-us":(6477489729,"us","Google Gemini"),
+}
+
+def approved_store_url(source):
+    identity=APPLE_STORES.get(source.get("id"))
+    if not identity:
+        raise ValueError("Unapproved store lookup")
+    track,country,name=identity
+    url="https://itunes.apple.com/lookup?"+urlencode({"id":track,"country":country,"entity":"software"})
+    if source.get("trackId")!=track or source.get("expectedName")!=name or source.get("lookupUrl")!=url or source.get("url")!=f"https://apps.apple.com/{country}/app/id{track}":
+        raise ValueError("Unapproved store lookup")
+    return url
+
 AIPICK_QUERIES={
     ("即梦","ai-products"),("SeedAudio",None),("可灵","ai-products"),
     ("海螺","ai-products"),("Vidu","ai-products"),("PixVerse","ai-products"),("Sand.ai","ai-models"),
     ("Higgsfield",None),("Flova",None),("TapNow",None),("LibTV",None),
     ("OiiOii",None),("Lovart",None),("Updream",None),("ShotLab",None),("Renoise",None),("Liblib",None),
     ("MiniMax",None),("Midjourney",None),("ElevenLabs",None),("Dreamina",None),
-    ("小云雀",None),("Pippit",None),("Gemini","ai-products")
+    ("Gemini","ai-products")
 }
 
 
@@ -557,7 +692,9 @@ def release_calendar_age(day, now):
     except (TypeError,ValueError):
         return None
 
-MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","小云雀","Pippit","即梦","Dreamina","Gemini")
+RETIRED_PRODUCT_SOURCE_IDS=frozenset({"xiaoyunque-manual","xiaoyunque-ios-cn","pippit-product","pippit-ios-sg"})
+RETIRED_PRODUCT_BRANDS=frozenset({"小云雀","Pippit"})
+MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini","Renoise","Updream","ShotLab")
 MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|SeedAudio|MAGI|Kling|可灵|Vidu|Wan|HappyHorse|Veo|Gemini|GPT[- ]Image|Nano Banana|Hailuo|海螺|PixVerse|MiniMax|Niji|Midjourney|Suno|ElevenLabs|Scribe|Eleven|HY[- ]?3D)(?:[ -]|\d|$)",re.I)
 def valid_watch_term(term):
     return isinstance(term,str) and len(term)<=80 and bool(MODEL_WATCH_NAME.match(term)) and bool(re.fullmatch(r"[\w .+\-]+",term)) and bool(re.search(r"\d",term))
@@ -638,6 +775,17 @@ def model_watch_counts(rows,term):
                 by_brand[brand]+=1
     return by_brand
 
+def creator_launch_signal(title,term):
+    """Creator coverage is a discovery lead, not an adoption or sponsorship claim."""
+    if not isinstance(title,str) or not isinstance(term,str) or not term.strip():
+        return False
+    if re.search(r"折扣|优惠|黑五|促销|赠送|抽奖|discount|coupon|black friday|giveaway",title,re.I):
+        return False
+    return bool(re.search(r"(?<![A-Za-z0-9])"+re.escape(term)+r"(?![A-Za-z0-9])",title,re.I)
+                and re.search(r"实测|测评|评测|体验|上手|教程|演示|制作|案例|review|tutorial|demo|hands[- ]on|workflow",title,re.I)
+                and re.search(r"新功能|新增|发布|上线|上新|接入|升级|首发|功能|模型|工作流|工作室|画布|feature|model|launch|workflow|studio|canvas",title,re.I))
+
+
 def fetch_target(spec,etag):
     term,category=spec["term"],spec.get("category")
     if (term,category) not in AIPICK_QUERIES and not (spec.get("modelWatch") is True and category is None and valid_watch_term(term)):
@@ -685,6 +833,11 @@ def fetch_target(spec,etag):
                     continue
                 if u.scheme!="https" and not (u.scheme=="http" and host=="mp.weixin.qq.com" and u.port is None and re.match(r"^/s(?:/|$)",u.path)):
                     continue
+                if not links.get("story") and creator_launch_signal(title,term):
+                    key=("creatorSignal",u.hostname.lower(),u.path,u.query)
+                    if key not in selected_originals:
+                        selected_originals.add(key)
+                        selected_updates["creatorSignal"]+=1
                 if not re.match(r"^"+re.escape(term)+r"(?![A-Za-z0-9])",title.strip(),re.I):
                     continue
                 if re.search(r"测评|实测|教程|提示词|折扣|优惠|黑五|discount|coupon|black friday|review|tutorial",title,re.I):
@@ -705,6 +858,7 @@ def fetch_target(spec,etag):
                     "otherOriginalLinks":domains["other"],"missingOriginalLinks":domains["missing"],
                     "exactTitleMatches":exact,"hasNextCursor":bool(payload.get("nextCursor") or (payload.get("page") or {}).get("nextCursor")),
                     "selectedProductFeatures":selected_updates["productFeature"],"selectedModelIntegrations":selected_updates["modelIntegration"],
+                    "selectedCreatorSignals":selected_updates["creatorSignal"],
                     **({"modelWatchBrandMentions":model_watch_counts(rows,term)} if spec.get("modelWatch") else {})},response.headers.get("ETag","")
     except urllib.error.HTTPError as exc:
         if exc.code==304 and etag:
@@ -722,7 +876,11 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None):
         prior=old.get(spec["id"],{})
         if prior.get("term")!=spec["term"] or prior.get("category")!=spec.get("category") or prior.get("provider","AIPick")!=spec.get("provider","AIPick"):
             prior={}
-        rows.append({**prior,**spec,"queuedAt":prior.get("queuedAt") or stamp})
+        row={**prior,**spec,"queuedAt":prior.get("queuedAt") or stamp}
+        counts=row.get("counts")
+        if isinstance(counts,dict) and isinstance(counts.get("modelWatchBrandMentions"),dict):
+            row["counts"]={**counts,"modelWatchBrandMentions":{k:v for k,v in counts["modelWatchBrandMentions"].items() if k not in RETIRED_PRODUCT_BRANDS}}
+        rows.append(row)
     service=dict(previous.get("service",{}))
     provider_services={k:dict(v) for k,v in previous.get("providerServices",{}).items()}
     if not provider_services and service.get("error"):
@@ -742,10 +900,14 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None):
         # escape. Four-to-seven-day watches are follow-up, not launch alerts.
         if row.get("modelWatch"):
             primary=row.get("watchWindow")=="primary-3d"
-            tier=(-10 if not last else 5) if primary else (10 if not last else 15)
+            tier=(-30 if not last else 5) if primary else (10 if not last else 15)
         else:
             tier=-20 if overdue else int(row.get("priority",50))
-        return (tier,bool(last),row.get("nextAttemptAt") or "",row.get("lastAttemptAt") or "",row["id"])
+        # The first query of a new model must outrank overdue routine work.
+        # Within the urgent tier, query the newest published model first,
+        # rather than letting its hashed identifier determine launch order.
+        launch_age=release_calendar_age(row.get("publisherCalendarDay"),now) if tier==-30 else None
+        return (tier,launch_age if launch_age is not None else 0,bool(last),row.get("nextAttemptAt") or "",row.get("lastAttemptAt") or "",row["id"])
     due.sort(key=priority_key)
     attempted=0
     budget=min(2,max(1,int(config.get("maxProvidersPerRun",1))))
@@ -840,6 +1002,43 @@ def parse_libtv_plugin_releases(payload,source):
     return rows
 
 
+
+def parse_renoise_plugin_releases(payload,source):
+    """Published stable release tags, with explicitly user-facing feature notes."""
+    if source.get("id")!="renoise-plugin-releases" or source.get("url")!=RENOISE_PLUGIN_REPO or not isinstance(payload,list):
+        raise ValueError("Unexpected Renoise release source")
+    rows={}
+    for item in payload[:30]:
+        if not isinstance(item,dict) or item.get("draft") is not False or item.get("prerelease") is not False:
+            continue
+        tag=item.get("tag_name","")
+        match=re.fullmatch(r"renoise--v(\d+\.\d+\.\d+)",tag) if isinstance(tag,str) else None
+        stamp=parse_stamp(item.get("published_at"))
+        if not match or not stamp or item.get("html_url")!=RENOISE_PLUGIN_REPO+"/releases/tag/"+tag:
+            continue
+        version=match.group(1)
+        features=[]
+        for line in str(item.get("body") or "").splitlines():
+            m=re.match(r"^\s*[-*]\s+feat(?:\([\w-]+\))?:\s*(.+)",line,re.I)
+            if not m:
+                continue
+            detail=re.split(r"\s+by\s+@|\s+by\s+https?://|\s+in\s+https?://",m.group(1),maxsplit=1)[0]
+            detail=re.sub(r"\s*\("+re.escape(version)+r"\)\s*$","",detail).strip()
+            if 0<len(detail)<=160 and not re.search(r"pricing|discount|coupon|giveaway|subscription|credits",detail,re.I):
+                features.append(detail)
+        if not features:
+            continue
+        key=hashlib.sha256(("renoise-plugin-releases|"+version).encode()).hexdigest()
+        rows[key]={"featureName":"Renoise Agent 插件 "+version+" · "+"；".join(dict.fromkeys(features[:3])),
+                   "publisherCalendarDay":stamp.date().isoformat(),"publisherReleaseAt":stamp.isoformat(),
+                   "productVersion":version,"productArea":"Agent / Skills / 模型路由",
+                   "publisherLabel":"官方 GitHub Release","updateType":"product-release",
+                   "category":"app","claimType":"first-party-plugin-release","sourceUrl":item["html_url"]}
+    if not rows:
+        raise ValueError("No explicit stable Renoise feature releases")
+    return rows
+
+
 def parse_higgs_skills_features(payload,source):
     """Only merged, explicitly user-facing Skills features; not website launches."""
     if source.get("id")!="higgsfield-skills-features" or source.get("url")!=HIGGS_SKILLS_REPO or not isinstance(payload,list):
@@ -895,7 +1094,7 @@ PRODUCT_DISCOVERY_FEEDS={
     "aiguanchao-featured":"https://aiguanchao.com/feed/featured.xml",
     "kreatorflow-creator-news":"https://kreatorflow.ai/news/rss.xml",
 }
-DISCOVERY_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","小云雀","Pippit","Gemini")
+DISCOVERY_BRANDS=MODEL_WATCH_BRANDS
 def parse_product_discovery_feed(raw,source,now):
     """Public RSS titles and source pointers only; report date is not launch."""
     if PRODUCT_DISCOVERY_FEEDS.get(source.get("id"))!=source.get("url"):
@@ -967,10 +1166,10 @@ def app_probe_retry_at(exc, now, count):
 def fetch(source):
     is_feed=source.get("type")=="product-discovery-feed"
     is_store=source.get("type")=="apple-store-version"
-    is_plugin=source.get("type") in {"github-plugin-release","github-feature-merge"}
+    is_plugin=source.get("type") in {"github-plugin-release","github-feature-merge","github-tag-release"}
     if is_plugin:
         approved=GITHUB_PRODUCT_APIS.get(source.get("id"))
-        expected={"libtv-codex-plugin":"github-plugin-release","higgsfield-skills-features":"github-feature-merge"}
+        expected={"renoise-plugin-releases":"github-tag-release","libtv-codex-plugin":"github-plugin-release","higgsfield-skills-features":"github-feature-merge"}
         if not approved or source.get("url")!=approved[0] or source.get("type")!=expected.get(source.get("id")):
             raise ValueError("Unapproved GitHub product repository")
         url=approved[1]
@@ -979,9 +1178,7 @@ def fetch(source):
             raise ValueError("Unapproved discovery feed")
         url=source["url"]
     elif is_store:
-        if source.get("lookupUrl")!=APPLE_LOOKUP or source.get("trackId")!=6503676563:
-            raise ValueError("Unapproved store lookup")
-        url=APPLE_LOOKUP
+        url=approved_store_url(source)
     else:
         if source["url"] not in ALLOWED:
             raise ValueError("Unapproved app surface")
@@ -1009,7 +1206,7 @@ def fetch(source):
     if is_feed:
         return parse_product_discovery_feed(data,source,datetime.now(timezone.utc))
     if is_plugin:
-        return (parse_higgs_skills_features if source['id']=='higgsfield-skills-features' else parse_libtv_plugin_releases)(json.loads(data),source)
+        return {'renoise-plugin-releases':parse_renoise_plugin_releases,'higgsfield-skills-features':parse_higgs_skills_features,'libtv-codex-plugin':parse_libtv_plugin_releases}[source['id']](json.loads(data),source)
     if source.get("type")=="higgs-changelog":
         return parse_higgs_changelog(data.decode("utf-8"),source)
     if source.get("type")=="dated-changelog":
@@ -1265,13 +1462,215 @@ def model_watch_official_gap(spec,targeted,previous,now):
     return sorted(set(gaps))
 
 
+def propagation_feature_name(title,brand):
+    """Named feature only; ambiguous or generic titles cannot trigger a probe."""
+    if not isinstance(title,str) or not isinstance(brand,str) or not brand:
+        return None
+    if re.search(r"折扣|优惠|黑五|促销|赠送|抽奖|discount|coupon|black friday|giveaway|pricing",title,re.I):
+        return None
+    match=re.search(r"(?<![A-Za-z0-9])"+re.escape(brand)+r"(?![A-Za-z0-9])",title,re.I)
+    if not match or not (creator_launch_signal(title,brand) or re.search(r"发布|推出|上线|上新|新增|接入|首发|更新|升级|launch|release|introduc|now available",title,re.I)):
+        return None
+    tail=title[match.end():].strip()
+    name=(re.match(r"([\u4e00-\u9fff]{2,8}(?:工作室|导演台|造型室|编辑器|工具箱))",tail)
+          or re.search(r'(?:新功能|功能|feature)\s*[「『“"]?([A-Za-z][A-Za-z0-9-]{2,35})(?=[」』”"\s，,。:：]|$)',title,re.I)
+          or re.search(r'[「『“"]([^」』”"\n]{3,35})[」』”"]\s*(?:功能|工作流|工具)',title))
+    if not name or re.fullmatch(r"new|the|and|with|for|model|feature|workflow|studio|canvas|video|image|audio",name[1],re.I):
+        return None
+    return name[1]
+
+
+def propagation_official_gap(spec,previous,snapshots,now):
+    """Existing fresh snapshots can authorize an existing official probe once.
+    No new endpoint, query, author identity, sponsorship or release inference.
+    A successful source read newer than the signal satisfies this probe trigger;
+    source cooldown and circuit breaker are still enforced by collect().
+    """
+    brand=spec.get("vendor")
+    if not spec.get("aggregateQueryIds") or not brand or spec.get("type") not in {"higgs-changelog","dated-changelog","product-surface"}:
+        return []
+    groups={}
+    for payload in (snapshots or {}).values():
+        if not isinstance(payload,dict):
+            continue
+        stamp=parse_stamp(payload.get("fetchedAt"))
+        if not stamp or not now-timedelta(hours=12)<=stamp<=now:
+            continue
+        for story,items in ((False,payload.get("items",[])),(True,payload.get("hotTopics",[]))):
+            for item in items if isinstance(items,list) else []:
+                if not isinstance(item,dict) or not story and item.get("selected") is not True:
+                    continue
+                date=parse_stamp(item.get("latestAt") if story else item.get("publishedAt"))
+                if not date or not now-timedelta(days=3)<=date<=now:
+                    continue
+                name=propagation_feature_name(item.get("title"),brand)
+                if not name:
+                    continue
+                links=item.get("links") or {}
+                if not isinstance(links,dict) or not story and links.get("story"):
+                    continue
+                url=links.get("story" if story else "original")
+                if not isinstance(url,str):
+                    continue
+                try:
+                    u=urlsplit(url)
+                    host=u.hostname
+                    if not host or u.username or u.password or u.port not in (None,443) or not (u.scheme=="https" or u.scheme=="http" and host=="mp.weixin.qq.com" and re.match(r"^/s(?:/|$)",u.path)):
+                        continue
+                except ValueError:
+                    continue
+                group=groups.setdefault(name.casefold(),{"name":name,"originals":set(),"story":False,"latest":date})
+                if story:
+                    labels=item.get("sourceNames")
+                    if host not in {"aihot.news","aipick.news"} or not re.fullmatch(r"/story/[A-Za-z0-9-]{1,128}",u.path) or not isinstance(labels,list) or len({x.strip() for x in labels if isinstance(x,str) and x.strip()})<2:
+                        continue
+                    group["story"]=True
+                else:
+                    # Drop tracking query parameters; preserve identifiers on
+                    # query-addressed WeChat and YouTube permalinks.
+                    q=parse_qs(u.query)
+                    identity=tuple((k,tuple(q[k])) for k in ("__biz","mid","idx","sn","v") if k in q)
+                    group["originals"].add((host.lower(),u.path.rstrip("/"),identity))
+                group["latest"]=max(group["latest"],date)
+    last=parse_stamp(next((s.get("lastSuccessAt") for s in previous.get("sources",[]) if s.get("id")==spec["id"]),None))
+    source_ids={s["id"] for s in previous.get("sources",[]) if s.get("vendor")==brand}|{spec["id"]}
+    evidence=[e.get("featureName","") for e in previous.get("events",[]) if e.get("sourceId") in source_ids and e.get("claimType") in {"first-party-product-changelog","first-party-plugin-release","first-party-developer-change"}]
+    result=[]
+    for g in groups.values():
+        if not (g["story"] or len(g["originals"])>=2) or last and last>=g["latest"]:
+            continue
+        name=g["name"]
+        pattern=re.compile((r"(?<![A-Za-z0-9])" if re.match(r"[A-Za-z0-9]",name) else "")+re.escape(name)+(r"(?![A-Za-z0-9])" if re.search(r"[A-Za-z0-9]$",name) else ""),re.I)
+        if not any(isinstance(e,str) and pattern.search(e) for e in evidence):
+            result.append(name)
+    return sorted(result)[:3]
+
+
+def propagation_source_identity(item,platforms):
+    """Public post account identifiers or upstream-attributed labels, never guessed authors."""
+    links=item.get("links") or {}
+    if not isinstance(links,dict) or links.get("story"):
+        return None
+    url=links.get("original")
+    platform=platform_key(url,platforms)
+    if platform not in {"x","tiktok","wechat-article","youtube","douyin","xiaohongshu","bilibili"}:
+        return None
+    u=urlsplit(url)
+    label=str((item.get("source") or {}).get("name") or "").strip()[:100] if isinstance(item.get("source"),dict) else ""
+    if platform=="x":
+        m=re.fullmatch(r"/([A-Za-z0-9_]{1,15})/status/[0-9]+/?",u.path)
+        if m:
+            handle=m[1].lower()
+            return {"id":"x:"+handle,"platform":platform,"label":"@"+handle,"identity":"account-in-post-url","profileUrl":"https://x.com/"+handle}
+    if platform=="tiktok":
+        m=re.fullmatch(r"/@([A-Za-z0-9_.]{1,50})/(?:video|photo)/[0-9]+/?",u.path)
+        if m:
+            handle=m[1].lower()
+            return {"id":"tiktok:"+handle,"platform":platform,"label":"@"+handle,"identity":"account-in-post-url","profileUrl":"https://www.tiktok.com/@"+handle}
+    # Names from upstream are not resolved author IDs. Topic/search labels
+    # must never become an account, regardless of the number of posts.
+    name=re.sub(r"^(?:微信公众号|公众号|YouTube|B站|哔哩哔哩|抖音|小红书|X|TikTok)\s*[·:：]\s*","",label,flags=re.I).strip()
+    if not name or re.search(r"热点|话题|搜索|搜[「『“\"]|^#|trending|search|topic",name,re.I) or name.casefold() in {"youtube","bilibili","douyin","抖音","小红书","公众号","微信公众号","x","tiktok","未知","unknown"}:
+        return None
+    if platform=="wechat-article":
+        biz=parse_qs(u.query).get("__biz",[""])[0]
+        if biz:
+            return {"id":"wechat:"+hashlib.sha256(biz.encode()).hexdigest()[:24],"platform":platform,"label":name,"identity":"publisher-id-in-post-url"}
+    # No synthetic homepage URL and no cross-platform identity merging.
+    return {"id":"label:"+hashlib.sha256((platform+"|"+name.casefold()).encode()).hexdigest()[:24],"platform":platform,"label":name,"identity":"upstream-attributed-label"}
+
+
+def propagation_source_learning(config,previous,snapshots,releases,now):
+    """Bounded 30-calendar-day metadata ledger from already saved original posts.
+    Distinct named product/model events, not repost volume or commercial relationships.
+    No new article copies, raw URLs, fetches or subscription changes.
+    """
+    today=china_calendar_day(now)
+    oldest=(today-timedelta(days=29)).isoformat()
+    latest=today.isoformat()
+    ledger={}
+    for row in (previous or {}).get("observations",[]):
+        if not isinstance(row,dict) or not isinstance(row.get("source"),dict) or not isinstance(row.get("day"),str):
+            continue
+        if row.get("brand") not in RETIRED_PRODUCT_BRANDS and oldest<=row["day"]<=latest and isinstance(row.get("eventKey"),str) and row["source"].get("id"):
+            ledger[(row["source"]["id"],row["eventKey"])]=row
+    brands=MODEL_WATCH_BRANDS
+    models=[]
+    for model in releases or []:
+        if not isinstance(model,dict) or model.get("category") not in {"video","image","audio","music","tts","speech","audio-other"}:
+            continue
+        name=model.get("modelName")
+        if not (valid_watch_term(name) and model.get("vendor") and model.get("modelFamilyId") and model.get("modelVersionId") and model.get("verifiedAt") and model.get("evidenceType") in {"official-release","official-model-card"} and model.get("verificationStatus")!="pending"):
+            continue
+        models.append((model,model_watch_pattern(name)))
+    for payload in (snapshots or {}).values():
+        if not isinstance(payload,dict):
+            continue
+        stamp=parse_stamp(payload.get("fetchedAt"))
+        if not stamp or not now-timedelta(hours=12)<=stamp<=now:
+            continue
+        for item in payload.get("items",[]):
+            if not isinstance(item,dict) or item.get("selected") is not True:
+                continue
+            published=parse_stamp(item.get("publishedAt"))
+            title=item.get("title")
+            if not published or not now-timedelta(days=7)<=published<=now or not isinstance(title,str) or re.search(r"折扣|优惠|黑五|促销|赠送|抽奖|discount|coupon|black friday|giveaway|pricing",title,re.I):
+                continue
+            source=propagation_source_identity(item,config.get("monitoredPlatforms",[]))
+            if not source:
+                continue
+            features=[(brand,propagation_feature_name(title,brand)) for brand in brands]
+            features=[(brand,name) for brand,name in features if name]
+            hits=[m for m,p in models if p.search(title)]
+            if len(features)==1:
+                brand,name=features[0]
+                identity="feature|"+brand.casefold()+"|"+name.casefold()
+            elif not features and len(hits)==1 and re.search(r"发布|推出|上线|上新|接入|实测|测评|评测|体验|上手|教程|演示|制作|案例|发布|review|tutorial|demo|hands[- ]on|workflow|launch|release|introduc",title,re.I):
+                model=hits[0]
+                brand=model["vendor"]
+                identity="model|"+model["modelFamilyId"]+"|"+model["modelVersionId"]
+            else:
+                continue
+            key=hashlib.sha256(identity.encode()).hexdigest()[:32]
+            day=china_calendar_day(published).isoformat()
+            record={"source":source,"eventKey":key,"brand":brand,"day":day}
+            old=ledger.get((source["id"],key))
+            if not old or day>old["day"]:
+                ledger[(source["id"],key)]=record
+    observations=sorted(ledger.values(),key=lambda x:(x["day"],x["source"]["id"],x["eventKey"]),reverse=True)[:300]
+    candidates={}
+    for row in observations:
+        source=row["source"]
+        c=candidates.setdefault(source["id"],{**source,"distinctEvents":0,"brands":set(),"lastPublishedDay":row["day"]})
+        c["distinctEvents"]+=1
+        c["brands"].add(row["brand"])
+    # Score independent observed event contribution, not number of reposts.
+    event_sources={}
+    source_events={}
+    for row in observations:
+        sid=row["source"]["id"]
+        event_sources.setdefault(row["eventKey"],set()).add(sid)
+        source_events.setdefault(sid,set()).add(row["eventKey"])
+    rows=[]
+    for c in candidates.values():
+        keys=source_events[c["id"]]
+        exclusive=sum(len(event_sources[k])==1 for k in keys)
+        recent=sum(row["source"]["id"]==c["id"] and row["day"]>=(today-timedelta(days=6)).isoformat() for row in observations)
+        rows.append({**c,"brands":sorted(c["brands"]),"exclusiveObservedEvents":exclusive,
+                     "sharedObservedEvents":len(keys)-exclusive,"recentSevenDayEvents":recent})
+    # Observed recent and exclusive yield is useful for discovery, but never
+    # a reliability/author-verification score. Preserve bounded ledger and ties.
+    rows.sort(key=lambda x:(x["recentSevenDayEvents"],x["exclusiveObservedEvents"],x["distinctEvents"],x["lastPublishedDay"],x["id"]),reverse=True)
+    return {"windowDays":30,"observations":observations,"candidates":rows[:60],"policy":"Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."}
+
+
 def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releases=None,snapshots=None):
     if previous and previous.get("schema")!="app-updates/v1":
         raise ValueError("Unexpected app updates schema")
     stamp=now.isoformat(timespec="seconds")
     prior={s["id"]:s for s in previous.get("sources",[])}
     events={e["id"]:correct_model_improvement(e) if e.get("sourceId")=="higgsfield-changelog" else e
-            for e in previous.get("events",[]) if e.get("claimType")!="external-product-report" or (parse_stamp(e.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7)}
+            for e in previous.get("events",[]) if e.get("sourceId") not in RETIRED_PRODUCT_SOURCE_IDS and (e.get("claimType")!="external-product-report" or (parse_stamp(e.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7))}
     targeted=collect_targeted(config.get("targetedDiscovery"),previous.get("targetedDiscovery",{}),now,target_fetcher,releases)
     sources=[]
     for spec in config["sources"]:
@@ -1295,9 +1694,14 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
             row["modelWatchGap"]=model_gaps
         else:
             row.pop("modelWatchGap",None)
+        propagation_gaps=propagation_official_gap(spec,previous,snapshots,now)
+        if propagation_gaps:
+            row["propagationGap"]=propagation_gaps
+        else:
+            row.pop("propagationGap",None)
         if coverage is not None:
             row["aggregateCoverage"]=coverage
-            if coverage["status"]!="aggregate-gap" and not model_gaps:
+            if coverage["status"]!="aggregate-gap" and not model_gaps and not propagation_gaps:
                 sources.append({**row,"entries":entries,"status":old.get("status","awaiting-aggregate"),"deferred":True,"skipReason":coverage["status"]})
                 continue
         row.pop("skipReason",None)
@@ -1366,12 +1770,34 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                         "nextAttemptAt":(now+timedelta(minutes=spec["minIntervalMinutes"])).isoformat()})
     return {"schema":"app-updates/v1","checkedAt":stamp,"sources":sources,"targetedDiscovery":targeted,
             "reviewedObservations":config.get("reviewedObservations",[]),
+            "propagationSources":propagation_source_learning(config,previous.get("propagationSources",{}),snapshots,releases,now),
             "events":sorted(events.values(),key=lambda e:(e["observedAt"],e["id"]),reverse=True),
             "summary":{"configuredSources":len(config["sources"]),"successfulThisRun":sum(not s.get("deferred") and s["status"]=="observed" for s in sources),
                        "baselineSources":sum(bool(s.get("lastSuccessAt")) for s in sources),
                        "listedModels":sum(sum(v.get("visibleInLatestRead",False) and v.get("claimType")=="first-party-visible-label" for v in s["entries"].values()) for s in sources),
                        "reviewedObservations":len(config.get("reviewedObservations",[]))},
             "policy":"App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only."}
+
+def competitor_gap_diagnostics(config,result,now):
+    """Per-brand source and query gaps, never infer no product updates."""
+    today=china_calendar_day(now).isoformat()
+    queries=result.get("targetedDiscovery",{}).get("queries",[])
+    rows=[]
+    for brand in MODEL_WATCH_BRANDS:
+        sources=[s for s in result.get("sources",[]) if s.get("vendor")==brand or brand=="即梦" and s.get("vendor")=="字节跳动" and str(s.get("id","")).startswith("jimeng")]
+        readable=[s for s in sources if s.get("type")!="navigation-only" and s.get("role")!="discovery"]
+        successful=[s for s in readable if (stamp:=parse_stamp(s.get("lastSuccessAt"))) and now-timedelta(days=1)<=stamp<=now and s.get("status")=="observed"]
+        qrows=[q for q in queries if not q.get("modelWatch") and q.get("term")==brand]
+        fresh=[q for q in qrows if q.get("status") in {"observed","unchanged"} and (stamp:=parse_stamp(q.get("lastSuccessAt"))) and now-timedelta(days=1)<=stamp<=now]
+        gaps=[]
+        if not readable:gaps.append("official-source-missing")
+        elif not successful:gaps.append("official-read-stale-or-unavailable")
+        if not qrows:gaps.append("aggregate-query-missing")
+        elif {q.get("provider","AIPick") for q in fresh}!={"AIHOT","AIPick"}:gaps.append("aggregate-query-incomplete")
+        if fresh and not any((q.get("counts") or {}).get(k,0)>0 for q in fresh for k in ("selectedProductFeatures","selectedModelIntegrations","selectedCreatorSignals")):gaps.append("no-relevant-aggregate-sample")
+        rows.append({"brand":brand,"readableOfficialSources":len(readable),"freshOfficialReads":len(successful),"configuredQueries":len(qrows),"freshAggregateProviders":sorted({q.get("provider","AIPick") for q in fresh}),"gaps":gaps})
+    return {"day":today,"brands":rows,"policy":"Source/query health sample only; not independent event recall, not evidence that no update exists."}
+
 
 def refresh_platform_coverage(config, result, data_dir, now):
     """Rebuild derived coverage from the final on-disk snapshots, without network IO."""
@@ -1383,7 +1809,14 @@ def refresh_platform_coverage(config, result, data_dir, now):
             snapshots[provider]=json.loads((data_dir/filename).read_text(encoding="utf-8"))
         except (OSError,ValueError):
             pass
-    return {**result,"platformCoverage":snapshot_platform_coverage(config.get("monitoredPlatforms",[]),snapshots,now)}
+    # Recompute learning from the final upstream snapshots, including coverage-only runs.
+    try:
+        releases=json.loads((data_dir/"model-releases-30d.json").read_text(encoding="utf-8")).get("items",[])
+    except (OSError,ValueError,TypeError,AttributeError):
+        releases=[]
+    return {**result,"platformCoverage":snapshot_platform_coverage(config.get("monitoredPlatforms",[]),snapshots,now),
+            "propagationSources":propagation_source_learning(config,result.get("propagationSources",{}),snapshots,releases,now),
+            "competitorGapDiagnostics":competitor_gap_diagnostics(config,result,now)}
 
 
 def main():
