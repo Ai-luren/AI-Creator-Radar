@@ -1,0 +1,44 @@
+name: One-time P0 actual product analysis review
+on:
+  push:
+    branches: [diagnostics/p0-product-analysis-20261129]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Review three real public official inputs without writing production
+        env:
+          RADAR_SUMMARY_API_KEY: ${{ secrets.RADAR_SUMMARY_API_KEY }}
+          RADAR_SUMMARY_MODEL: ${{ vars.RADAR_SUMMARY_MODEL }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from scripts.collect_semantic_summaries import analysis_candidates, reviewed_descriptions, request_product_analysis, valid_analysis, provider_error_code
+          app=json.loads(Path("site/data/app-updates.json").read_text())
+          candidates=analysis_candidates(app,datetime.now(timezone.utc),reviewed_descriptions(Path("site/creator-intel.js")))
+          targets=["LibTV Codex 插件 1.1.0", "Seedream 5.5 now supports 4K", "Video and timeline audio translation"]
+          rows=[next((r for r in candidates.values() if r["title"].startswith(t)),None) for t in targets]
+          rows=[r for r in rows if r]
+          print("Selected official records:",len(rows))
+          if not rows or not os.getenv("RADAR_SUMMARY_API_KEY") or not os.getenv("RADAR_SUMMARY_MODEL"):
+              print("CHECK: NO_INPUT_OR_CONFIGURATION")
+          else:
+              try:
+                  result=request_product_analysis(rows,os.environ["RADAR_SUMMARY_MODEL"],os.environ["RADAR_SUMMARY_API_KEY"])
+                  for row in rows:
+                      matches=[x for x in result if isinstance(x,dict) and x.get("id")==row["id"]] if isinstance(result,list) else []
+                      accepted=len(matches)==1 and valid_analysis(matches[0])
+                      print("REVIEW:",json.dumps({"title":row["title"],"basis":row["basis"],"accepted":accepted,"analysis":matches[0] if accepted else None},ensure_ascii=False))
+                  print("CHECK: COMPLETED")
+              except Exception as exc:
+                  print("CHECK: "+provider_error_code(exc))
+          PY
