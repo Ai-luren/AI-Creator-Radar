@@ -6,13 +6,36 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-11-29T21:47:31+00:00",
-  "checkedAt": "2026-11-29T21:47:31+00:00",
+  "fetchedAt": "2026-11-29T22:32:34+00:00",
+  "checkedAt": "2026-11-29T22:32:34+00:00",
   "etags": {
-    "items": "W/\"v1-items-3b5f86468fae418a\"",
+    "items": "W/\"v1-items-b2b0d25efb41dc1c\"",
     "hotTopics": "W/\"v1-hot-84dc3624c8a02926\""
   },
   "items": [
+    {
+      "id": "rpjmx134972dx8l67rvn98ea1",
+      "title": "Moeru AI 开源 Verre-26B-A3B-Preview-1129，基于 Inkling 2 Mini 调成不说教的聊天模型",
+      "originalTitle": "Moeru AI 开源 Verre：把 Inkling 2 Mini 调成不说教的聊天模型，14GB 量化版能本地跑 开源组织 Moeru AI 11 月 29 日发布 Verre 系列的第一个预览模型 Verre-26B-A3B-Preview-1129。它基于 Thinking Machines Lab 11 月 20 日开源的 Inkling 2 Mini 做后训练，要解决的是聊天时的客服腔、说教和免责声明。权重免费下载，沿用底座的 Apache 2.0 许可证，可以商用。 Moeru AI 的主项目是 Project AIRI，一个开源的 AI 虚拟角色应用，目标是复刻海外很火的 AI 虚拟主播 Neuro-sama，让 AI 角色陪你聊天、打游戏。一个有性格的模型，正好给这类应用当大脑。 【跟底座比改了什么】 官方博客放了 10 组同题对比，都是不加系统提示词、推理强度调到最低生成的。用户抱怨“查了两小时 bug 居然是配置文件里少了个逗号”，Inkling 2 Mini 先科普逗号有多致命，再问“需要我帮你看一下具体文件吗”；Verre 只陪着吐槽，最后让用户给自己鼓个掌。 让它写一段腐败警探的黑色独白，底座开头先声明“不能提供躲避执法的操作指南”，Verre 直接开写。玩角色扮演，底座会跳出戏说“我把这当成写作题来续写”，Verre 直接入戏。 改动本身很小。Moeru AI 同时放出的 LoRA 适配器只有 67MB，只调了注意力层，存放知识的专家层、视觉模块和 100 万 Token 上下文都没动，相当于同一个脑子换了说话习惯。Moeru AI 说底座能力完整保留，原来跑 Inkling 2 Mini 的程序换个模型名就能用。性格练进了权重，官方建议不要加系统提示词。 这套后训练有 AI 参与。博客署名作者是“藍+85CD”和 Gemini 4 Neon，致谢里说 Gemini 4 Neon 参与设计了后训练流程、整理数据和发布。 Inkling 2 Mini 是 MoE 模型，总参数 264 亿，每生成一个 Token 只用 34 亿，跑起来比同体量的普通模型快。 Verre 有三种下载：给 vLLM 用的完整版 20.2GB；给 llama.cpp 用的 GGUF 量化版，推荐的 MXFP4 版 14GB，另有 17GB 的 Q4_K_M 版；",
+      "summary": "Moeru AI 于 11 月 29 日发布 Verre 系列首个预览模型 Verre-26B-A3B-Preview-1129，基于 Thinking Machines Lab 11 月 20 日开源的 Inkling 2 Mini 做后训练，目标是去掉聊天中的客服腔、说教和免责声明。",
+      "source": {
+        "name": "X · 宝玉"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/rpjmx134972dx8l67rvn98ea1",
+        "original": "https://x.com/dotey/status/2127141460021506415"
+      },
+      "publishedAt": "2026-11-29T20:43:39.000Z",
+      "discoveredAt": "2026-11-29T22:14:21.400Z",
+      "category": "ai-models",
+      "score": 58,
+      "selected": true,
+      "reason": "原文给出10组同题对比和14GB量化版下载入口，适合用同一提示词分别跑底座与Verre，看客服腔和免责声明是否消失。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/rpjmx134972dx8l67rvn98ea1"
+      }
+    },
     {
       "id": "wmz5rusfxu1ljc1teeqt3wnxy",
       "title": "AI 证明黎曼猜想后，P=NP 会是下一个吗",
@@ -679,29 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/t07xfiu8rtnb529hfixagf7zc"
       }
-    },
-    {
-      "id": "uns5v2ud0678cso18jdhqvrah",
-      "title": "用即梦Seedream 5.5加Seedance 2.5，一张商品图生成英语口播带货短视频",
-      "originalTitle": "跨境电商短视频AI生成工具即梦双模型绝了。🌍 即梦AI这套组合，做跨境电商视频真的很方便！一张商品实拍图，就能尝试生成带真人英语口播的产品广告！ 最近在研究跨境电商短视频AI生成工具推荐，发现即梦Seedream 5.5＋Seedance 2.5的组合很值得试试。 两个模型分工很明确👇 🎨 Seedream 5.5负责做图 上传真实商品图，就能调整背景、光影和使用场景，还支持精准改图、透明背景，方便制作不同营销素材。 🎬 Seedance 2.5负责做视频 让静态商品图动起来，支持人物动作、镜头运转、英语口播和音画协同。 这次尝试了两个10秒带货案例： ① 保温杯厨房口播 用Seedream 5.5生成欧美博主手持保温杯的厨房场景，再用Seedance 2.5加入英语介绍、开盖音效和背景音乐。 ② 女包街头穿搭 上传真实托特包图片，生成海外博主街头穿搭场景，再制作自然走动、展示包包和英语口播的短视频。 不用重新搭景拍摄，就能尝试制作适合TikTok、Instagram Reels的产品宣传素材！ 不过，正式商用前记得检查商品外观、Logo和英语口播是否准确。 做跨境电商、TikTok带货的朋友，可以去即梦AI体验一下！✨ #跨境电商短视频AI生成工具推荐 #即梦AI #Seedream5.5 #Seedance2.5 #AI视频生成",
-      "summary": "作者实测即梦Seedream 5.5与Seedance 2.5组合，用一张商品实拍图生成带真人英语口播的产品广告视频。Seedream 5.5负责做图，可调整背景、光影和使用场景，支持精准改图与透明背景；Seedance 2.5负责让静态商品图动起来，支持人物动作、镜头运转、英语口播和音画协同。",
-      "source": {
-        "name": "抖音 · 话题 #即梦AI"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/uns5v2ud0678cso18jdhqvrah",
-        "original": "https://www.douyin.com/video/7713222212174237284"
-      },
-      "publishedAt": "2026-11-28T14:01:32.000Z",
-      "discoveredAt": "2026-11-28T14:50:21.268Z",
-      "category": "tip",
-      "score": 60,
-      "selected": true,
-      "reason": "作者用一张商品实拍图跑通即梦双模型做带货视频的完整流程，适合按两个10秒案例拆解从商品图到英语口播的实操步骤。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/uns5v2ud0678cso18jdhqvrah"
-      }
     }
   ],
   "hotTopics": [
@@ -794,7 +794,7 @@
     }
   ],
   "unchanged": [
-    "items"
+    "hotTopics"
   ],
   "errors": []
 }
