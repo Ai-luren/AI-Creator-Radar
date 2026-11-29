@@ -17,6 +17,30 @@ class BriefingCollectorTests(unittest.TestCase):
         self.assertEqual(result["items"][1]["category"], "产品发布")
         self.assertEqual(result["items"][1]["url"], "https://example.com/source")
 
+    def test_aihot_complete_single_story_edition_is_valid(self):
+        # Minimal structural fixture from the published 2026-11-29 edition:
+        # declared one major story, lead with original link, end marker.
+        page = """<main><article><h1>AI 日报 2026 年 11 月 29 日</h1>
+        <header><span>1</span><span>件大事</span><span>1个来源</span></header>
+        <section class="grid"><h2>头条标题</h2><p>头条摘要</p>
+        <a href="https://example.com/original">原文</a></section>
+        <footer>（本期完）</footer></article></main>"""
+        result = compact_aihot(page, "https://aihot.news/daily", "2026-11-29T10:00:00Z")
+        self.assertEqual(len(result["items"]), 1)
+        self.assertEqual(result["items"][0]["title"], "头条标题")
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "daily.json"
+            write_snapshot(path, {"title": "AI 日报 2026 年 11 月 28 日", "items": []})
+            write_snapshot(path, result)
+            self.assertEqual(json.loads(path.read_text()), result)
+        for incomplete in (page.replace("1</span><span>件大事", "3</span><span>件大事"),
+                           page.replace("（本期完）", ""),
+                           page.replace("原文</a>", "其他</a>"),
+                           page.replace("2026 年 11 月 29 日", "日期不明"),
+                           page.replace("1</span><span>件大事", "当日要闻")):
+            with self.assertRaises(ValueError):
+                compact_aihot(incomplete, "https://aihot.news/daily", "now")
+
     def test_juya_extracts_multiple_items_and_category_groups(self):
         page = """<main><h1>AI 早报 2026-11-22</h1><h2>开发生态</h2>
         <section class='news-item'><h3>第一条 #1</h3><p>第一条摘要</p><p>更多内容</p><p>相关链接：</p><ul><li><a href='https://example.com/1'>https://example.com/1</a></li></ul></section>

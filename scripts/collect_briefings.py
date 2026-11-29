@@ -148,9 +148,21 @@ def compact_aihot(body: bytes | str, source_url: str, fetched_at: str) -> dict:
                 "url": next((link["url"] for link in links if link["label"] in {"原文", "查看原文"}), ""),
                 "links": links[:8],
             })
-    if len(items) < 2:
-        raise ValueError(f"AIHOT daily parse returned too few digest items ({len(items)})")
     title = next((h.text() for h in report.find_all("h1") if h.text()), "AIHOT 日报")
+    # A genuinely small edition is not a network failure. On 2026-11-29
+    # the publisher declared one major story and marked the edition complete.
+    # Do not accept a partial parse merely because it returned one lead.
+    if len(items) < 2:
+        declared = re.search(r"(?<!\d)(\d+)\s*件\s*大事", report.text())
+        has_end = bool(re.search(r"[（(]\s*本期完\s*[）)]", main.text()))
+        has_original = len(items) == 1 and any(
+            link.get("label") in {"原文", "查看原文"} and
+            link.get("url", "").startswith(("https://", "http://"))
+            for link in items[0].get("links", [])
+        )
+        if not (len(items) == 1 and declared and declared.group(1) == "1"
+                and has_end and has_original and edition_day({"title": title})):
+            raise ValueError(f"AIHOT daily parse returned too few digest items ({len(items)})")
     return {"source": "AIHOT 日报", "sourceUrl": source_url, "title": title[:300], "fetchedAt": fetched_at, "items": items}
 
 
