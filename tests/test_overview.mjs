@@ -1441,9 +1441,14 @@ test('daily research experiment is anchored to a recent explicit capability and 
  assert.match(node('content').innerHTML,/验证多模态 Agent 意图路由/);
  assert.match(node('content').innerHTML,/待验证的统一意图路由原型/);
  assert.match(node('content').innerHTML,/记录任务路由正确性/);
+ assert.match(node('content').innerHTML,/展开并复制今日实验任务单/);
+ assert.match(node('content').innerHTML,/data-copy-research-brief/);
+ assert.match(node('content').innerHTML,/原文：https:\/\/example.org\/official/);
+ assert.match(node('content').innerHTML,/未实测不填写提升数值/);
  assert.equal(requested.length,5);
  run("state.modelReleaseData.researchFocus.asOf='2026-11-01';render()");
  assert.doesNotMatch(node('content').innerHTML,/验证多模态 Agent 意图路由/);
+ assert.doesNotMatch(node('content').innerHTML,/展开并复制今日实验任务单/);
  assert.equal(run("dailyResearchExperiment([{basis:'新的产品版本已发行',sourceUrl:'https://example.org/official'}])"),null);
  assert.equal(run("dailyResearchExperiment([{basis:'统一生图与模型路由',sourceUrl:'https://example.org/official'}]).title"),'验证多模态 Agent 意图路由');
 });
