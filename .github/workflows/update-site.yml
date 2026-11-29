@@ -187,7 +187,7 @@ jobs:
       - name: Optional semantic summaries of recent official product updates
         if: steps.plan.outputs.collect == 'true'
         continue-on-error: true
-        timeout-minutes: 1
+        timeout-minutes: 2
         env:
           RADAR_SUMMARY_QUEUE: ${{ runner.temp }}/radar-summary-evidence.json
           RADAR_SUMMARY_ENABLED: ${{ vars.RADAR_SUMMARY_ENABLED }}
