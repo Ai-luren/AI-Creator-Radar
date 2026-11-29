@@ -6,6 +6,8 @@ from datetime import datetime, timedelta, timezone
 from urllib.robotparser import RobotFileParser
 from html.parser import HTMLParser
 import hashlib
+import gzip
+import io
 import json
 import os
 import xml.etree.ElementTree as ET
@@ -848,13 +850,24 @@ def fetch_target(spec,etag):
     hosts={"AIHOT":"https://aihot.news","AIPick":"https://aipick.news"}
     if provider not in hosts:
         raise ValueError("Unapproved aggregate provider")
-    if provider=="AIHOT": headers["User-Agent"]="aihot-api/2.0.0 "+USER_AGENT
+    if provider=="AIHOT":
+        headers["User-Agent"]="aihot-api/2.0.0 "+USER_AGENT
+        headers["Accept-Encoding"]="gzip"
     request=urllib.request.Request(hosts[provider]+"/api/v1/items?"+urlencode(params),headers=headers)
     try:
         with urllib.request.build_opener(SameHostRedirect()).open(request,timeout=15) as response:
             raw=response.read(MAX_BYTES+1)
             if len(raw)>MAX_BYTES:
                 raise ValueError("Targeted query response too large")
+            encoding=response.headers.get("Content-Encoding","").strip().lower()
+            if encoding=="gzip":
+                # Bound decompressed size as well as the wire body.
+                with gzip.GzipFile(fileobj=io.BytesIO(raw)) as stream:
+                    raw=stream.read(MAX_BYTES+1)
+                if len(raw)>MAX_BYTES:
+                    raise ValueError("Targeted query decompressed response too large")
+            elif encoding not in ("","identity"):
+                raise ValueError("Unsupported targeted query content encoding")
             payload=json.loads(raw)
             if not isinstance(payload,dict) or not isinstance(payload.get("items"),list) or len(payload["items"])>30:
                 raise ValueError("Unexpected targeted query schema")
@@ -923,6 +936,9 @@ def targeted_failure_policy(exc,failures,now):
         limited=exc.code==429 or (exc.code==403 and headers.get("X-RateLimit-Remaining")=="0")
         code=("rate-limited" if limited else "forbidden" if exc.code==403 else
               "authentication-required" if exc.code==401 else "endpoint-not-found" if exc.code==404 else
+              "compression-required" if exc.code==406 else
+              "edge-protection" if exc.code in (566,567) else
+              "bad-request" if exc.code==400 else
               "server-error" if 500<=exc.code<=599 else "http-other")
         if exc.code in (403,429,503):
             delay=max(delay,360)
@@ -1017,6 +1033,11 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None):
             row.update(status="unavailable",error=type(exc).__name__,errorCode=code,nextAttemptAt=retry_at)
             provider_state.update(consecutiveFailures=failures,error=type(exc).__name__,errorCode=code,nextAttemptAt=retry_at)
             service.update(consecutiveFailures=failures,error=type(exc).__name__,errorCode=code,nextAttemptAt=retry_at)
+            for state in (row,provider_state,service):
+                if isinstance(exc,urllib.error.HTTPError):
+                    state["httpStatus"]=exc.code
+                else:
+                    state.pop("httpStatus",None)
         else:
             if result is not None:
                 row["counts"]=result
@@ -1024,6 +1045,8 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None):
             row.pop("errorCode",None)
             provider_state.pop("errorCode",None)
             service.pop("errorCode",None)
+            for state in (row,provider_state,service):
+                state.pop("httpStatus",None)
             row.update(status="unchanged" if result is None else "observed",etag=etag,lastSuccessAt=stamp,error=None,
                        nextAttemptAt=(now+timedelta(minutes=max(360,int(row.get("intervalMinutes",config["intervalMinutes"]))))).isoformat())
             provider_state.update(consecutiveFailures=0,error=None,lastSuccessAt=stamp,
