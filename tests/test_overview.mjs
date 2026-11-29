@@ -1228,3 +1228,13 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  assert.equal(run('competitorBriefRows('+JSON.stringify(app)+',[],{},Date.now()).length'),0);
  assert.equal(run("productChronicleTopics("+JSON.stringify(app)+",[]).find(t=>t.id==='product-dreamina').milestones.length"),0);
  });
+
+ test('official X account links recover unbranded product leads without confirming availability',()=>{
+ const {run}=setup({now:'2026-11-29T15:00:00+08:00'});
+ const social={brands:[{name:'LibTV',accounts:[{status:'verified',platform:'X',url:'https://x.com/LibTV_ai'}]},{name:'OiiOii',accounts:[{status:'review',platform:'X',url:'https://x.com/fake'}]},{name:'即梦 AI',accounts:[{status:'verified',platform:'X',url:'https://x.com/dreamina_ai'}]}]};
+ const post=(title,url,publishedAt='2026-11-28T08:00:00Z')=>({providers:['AIPick'],item:{title,links:{original:url},publishedAt}});
+ const reports=[post('Introducing our new canvas','https://twitter.com/LIBTV_AI/status/123?s=20'),post('New model beta preview','https://x.com/LibTV_ai/status/124'),post('New model coupon','https://x.com/LibTV_ai/status/125'),post('Introducing our new canvas','https://x.com/LibTV_ai_fake/status/126'),post('Introducing our new canvas','https://x.com/fake/status/127'),post('Introducing our new canvas','https://x.com/dreamina_ai/status/128'),post('Introducing our new canvas','https://x.com/LibTV_ai'),post('Introducing our new canvas','https://x.com.evil.example/LibTV_ai/status/129'),post('Introducing our new canvas','https://x.com/LibTV_ai/status/130',null),post('A cute cat made with our model','https://x.com/LibTV_ai/status/131')];
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows({},'+JSON.stringify(reports)+','+JSON.stringify(social)+',Date.now()))'));
+ assert.equal(rows.length,2);assert.ok(rows.every(r=>r.brand==='LibTV'&&r.proof==='官方账号原帖线索 · 聚合摘要'));assert.ok(rows.some(r=>r.url==='https://x.com/libtv_ai/status/123'));assert.ok(rows.some(r=>r.kind==='预告 / 内测'));
+ assert.equal(run('competitorResponseStatus('+JSON.stringify(rows)+').level'),'reported');
+ });
