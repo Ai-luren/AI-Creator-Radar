@@ -51,3 +51,32 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(scopes(['README.md', 'archive/scripts/collect_models.py']), {'models': False, 'opportunities': False})
         self.assertEqual(scopes(['scripts/collect_model_intake.py', 'config/creator-opportunity-sources.json']), {'models': True, 'opportunities': True})
         self.assertEqual(scopes(['scripts/build_model_release_digest.py']), {'models': True, 'opportunities': False})
+
+    def test_payload_budget_counts_utf8_bytes_and_rejects_both_overruns(self):
+        import subprocess
+        from scripts.preflight import ROOT
+        fixture = Path(self.temp.name)
+        site = fixture / 'site'
+        data = site / 'data'
+        data.mkdir(parents=True)
+        files = ['model-releases-30d.json','model-monitor-status.json','aihot-items.json','aihot-daily.json','juya-daily.json']
+        for name in files:
+            (data / name).write_bytes(b'{}')
+        page = site / 'index.html'
+        page.write_bytes(b'x' * (320 * 1024 - 3) + '中'.encode('utf-8'))
+        def check():
+            return subprocess.run(['node', '--input-type=module', '-e',
+                "import {checkPayloadBudget} from './tests/check_payload_budget.mjs'; checkPayloadBudget(process.argv[1]);",
+                str(fixture)], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(check().returncode, 0)
+        page.write_bytes(page.read_bytes() + b'x')
+        result = check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('HTML exceeds 320 KiB', result.stderr)
+        page.write_bytes(b'<html></html>')
+        (data / files[0]).write_bytes(b'x' * (256 * 1024 - 8))
+        self.assertEqual(check().returncode, 0)
+        (data / files[0]).write_bytes(b'x' * (256 * 1024 - 7))
+        result = check()
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('overview snapshots exceed 256 KiB', result.stderr)
