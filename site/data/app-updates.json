@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-29T19:33:41+00:00",
+  "checkedAt": "2026-11-29T20:17:47+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -3646,15 +3646,8 @@
       "type": "dated-changelog",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 1,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "entries": {
         "7749cf504651c0af364fca62be798bc0ce4450444bdf2de93789b5a7a1bf9cae": {
@@ -4340,7 +4333,8 @@
       "lastSuccessAt": "2026-11-29T16:03:04+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-29T22:03:04.543835+00:00"
+      "nextAttemptAt": "2026-11-29T22:03:04.543835+00:00",
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
     },
     {
       "id": "libtv-entry",
@@ -4760,7 +4754,7 @@
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
           "lastObservedAt": "2026-11-29T13:47:55+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         },
         "13ea8ebc3b224dd4000a07708807680a9da63d2d1432fa531467a48558ab61b1": {
           "featureName": "LibTV Agent BETA",
@@ -4771,7 +4765,7 @@
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
           "lastObservedAt": "2026-11-29T13:47:55+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         },
         "b14d56d305fc877efde1064d238045159ce79d6c6a9e6ab60cf119f7bd55f393": {
           "featureName": "LibTV 3D-BOX",
@@ -4782,7 +4776,7 @@
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
           "lastObservedAt": "2026-11-29T13:47:55+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         },
         "d996bbf72a15007ccb7e2b5bd8eba9c0c8cfc28c76eaf5483193b5626df140a6": {
           "featureName": "视频生成",
@@ -4792,7 +4786,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
-          "lastObservedAt": "2026-11-29T13:47:55+00:00",
+          "lastObservedAt": "2026-11-29T20:17:47+00:00",
           "visibleInLatestRead": true
         },
         "c4891467d3e0e9be7f1d5ef1e1f68c3d429f77aec101a538092ea815e270bbbf": {
@@ -4803,7 +4797,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
-          "lastObservedAt": "2026-11-29T13:47:55+00:00",
+          "lastObservedAt": "2026-11-29T20:17:47+00:00",
           "visibleInLatestRead": true
         },
         "046aa769fabbf83f01dd18c3a3eb538509f7770c35ced28e0d1663cef0553402": {
@@ -4814,7 +4808,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
-          "lastObservedAt": "2026-11-29T13:47:55+00:00",
+          "lastObservedAt": "2026-11-29T20:17:47+00:00",
           "visibleInLatestRead": true
         },
         "bdd20649da574e5c978f77c8643a15a1ff3f4ae7722e1df0ea4dabc4e3d90dc6": {
@@ -4825,7 +4819,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
-          "lastObservedAt": "2026-11-29T13:47:55+00:00",
+          "lastObservedAt": "2026-11-29T20:17:47+00:00",
           "visibleInLatestRead": true
         },
         "54f49477fe7fb54660b078281a2d26db0fc1414faaafcb8198aa9f8752ed41e3": {
@@ -4836,7 +4830,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
-          "lastObservedAt": "2026-11-29T13:47:55+00:00",
+          "lastObservedAt": "2026-11-29T20:17:47+00:00",
           "visibleInLatestRead": true
         },
         "589138efa97cfe8747f0264832d754ee73b5b5cc7e8491ecc0be11a7220eb542": {
@@ -4848,7 +4842,7 @@
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
           "lastObservedAt": "2026-11-29T13:47:55+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         },
         "37c0b04e02148d8c6809dbec301a0d63cfdc96b97f44aeb9a6e514a55d5a0cf6": {
           "featureName": "资产",
@@ -4859,7 +4853,7 @@
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
           "lastObservedAt": "2026-11-29T13:47:55+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         },
         "bb6256667b3a8dec3674d311738454a7f928ef85ae73bf0712b81c9ea4d8a3c2": {
           "featureName": "插件",
@@ -4870,7 +4864,7 @@
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
           "lastObservedAt": "2026-11-29T13:47:55+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         },
         "e8e36834de5b2f14bdbcdcc01611f699c0727037abdd8b4aaf6d6be26aed870e": {
           "featureName": "独家首发",
@@ -4902,7 +4896,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T12:18:14+00:00",
-          "lastObservedAt": "2026-11-29T13:47:55+00:00",
+          "lastObservedAt": "2026-11-29T20:17:47+00:00",
           "visibleInLatestRead": true
         },
         "dd59b56aab2ef7d5979ebf08743caef712d1232cfaa2c3de8de45d2c756762d5": {
@@ -4913,17 +4907,17 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T12:18:14+00:00",
-          "lastObservedAt": "2026-11-29T13:47:55+00:00",
+          "lastObservedAt": "2026-11-29T20:17:47+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-11-29T13:47:55+00:00",
-      "lastSuccessAt": "2026-11-29T13:47:55+00:00",
+      "checkedAt": "2026-11-29T20:17:47+00:00",
+      "lastSuccessAt": "2026-11-29T20:17:47+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-29T19:47:55.829745+00:00",
+      "nextAttemptAt": "2026-11-30T02:17:47.440235+00:00",
       "surfaceParserVersion": 2,
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
     },
@@ -5415,7 +5409,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-11-29T07:44:37+00:00",
+          "lastObservedAt": "2026-11-29T20:17:47+00:00",
           "visibleInLatestRead": true
         },
         "1fb937d1ca38df4cb11ab64aa4aa12d8dd67f1b08eb1ad242943de3293ac18b7": {
@@ -5430,17 +5424,17 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/4ac581c3cbdaa53d0d42df85c6bf62e45600bc5f",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-11-29T07:44:37+00:00",
+          "lastObservedAt": "2026-11-29T20:17:47+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-11-29T07:44:37+00:00",
-      "lastSuccessAt": "2026-11-29T07:44:37+00:00",
+      "checkedAt": "2026-11-29T20:17:47+00:00",
+      "lastSuccessAt": "2026-11-29T20:17:47+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-29T19:44:37.384477+00:00"
+      "nextAttemptAt": "2026-11-30T08:17:47.440235+00:00"
     },
     {
       "id": "higgsfield-skills-features",
@@ -5468,7 +5462,7 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/17",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-11-29T08:02:44+00:00",
+          "lastObservedAt": "2026-11-29T20:17:47+00:00",
           "visibleInLatestRead": true
         },
         "e94edc22bd4c58b595cce1519dffeb4dacdbc6dbfa6824f483caa1ac0284f7e2": {
@@ -5482,17 +5476,17 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/15",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-11-29T08:02:44+00:00",
+          "lastObservedAt": "2026-11-29T20:17:47+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-11-29T08:02:44+00:00",
-      "lastSuccessAt": "2026-11-29T08:02:44+00:00",
+      "checkedAt": "2026-11-29T20:17:47+00:00",
+      "lastSuccessAt": "2026-11-29T20:17:47+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-29T20:02:44.774138+00:00"
+      "nextAttemptAt": "2026-11-30T08:17:47.440235+00:00"
     },
     {
       "id": "tapnow-agent-docs",
@@ -5503,15 +5497,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 1,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -5555,7 +5542,8 @@
       "error": null,
       "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-30T08:02:44.774138+00:00"
+      "nextAttemptAt": "2026-11-30T08:02:44.774138+00:00",
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-model-directory",
@@ -7271,7 +7259,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-29T19:33:41+00:00",
+    "checkedAt": "2026-11-29T20:17:47+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8271,7 +8259,7 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-11-29T08:12:01+00:00",
+        "lastAttemptAt": "2026-11-29T20:17:47+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -8280,13 +8268,16 @@
           "exactTitleMatches": 26,
           "hasNextCursor": true,
           "selectedProductFeatures": 0,
-          "selectedModelIntegrations": 2
+          "selectedModelIntegrations": 2,
+          "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-11-28T07:52:16+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-11-29T08:12:01+00:00",
+        "countsObservedAt": "2026-11-29T20:17:47+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-11-29T20:17:47+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-29T20:12:01.759892+00:00"
+        "nextAttemptAt": "2026-11-30T08:17:47.440235+00:00",
+        "queryLaneVersion": 2,
+        "etag": "W/\"v1-items-f021611110b0512a\""
       },
       {
         "id": "model-watch-1bd7d344ac446786bc23-aihot",
@@ -8463,8 +8454,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-11-29T19:33:41+00:00",
-      "nextAttemptAt": "2026-11-29T19:58:41.969621+00:00"
+      "lastSuccessAt": "2026-11-29T20:17:47+00:00",
+      "nextAttemptAt": "2026-11-29T20:42:47.440235+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -8477,8 +8468,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-29T19:33:41+00:00",
-        "nextAttemptAt": "2026-11-29T19:58:41.969621+00:00"
+        "lastSuccessAt": "2026-11-29T20:17:47+00:00",
+        "nextAttemptAt": "2026-11-29T20:42:47.440235+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -14841,7 +14832,8 @@
       "publisherLabel": "官方功能合并记录",
       "updateType": "product-feature",
       "category": "app",
-      "claimType": "first-party-developer-change"
+      "claimType": "first-party-developer-change",
+      "semanticEvidenceHash": "7247eba06ec91e7934d34089be29466ea420f64cc939b83430712fddbf9ed087"
     },
     {
       "id": "c1b52bd4682b4b4b671c090651c379d20d72988a3d67a7b6c98587c6ec9ff9ce",
@@ -14885,7 +14877,8 @@
       "publisherLabel": "官方功能合并记录",
       "updateType": "product-feature",
       "category": "app",
-      "claimType": "first-party-developer-change"
+      "claimType": "first-party-developer-change",
+      "semanticEvidenceHash": "9ff959376641270ef1521d480d4d5e68226d205e45a0d59618fa09dadd64f650"
     },
     {
       "id": "2ea59600abfbd59631467486135ded1dd3ebd954a3ce6652480be99413b5e8a8",
@@ -14930,7 +14923,8 @@
       "publisherLabel": "官方插件发布提交",
       "updateType": "product-release",
       "category": "app",
-      "claimType": "first-party-plugin-release"
+      "claimType": "first-party-plugin-release",
+      "semanticEvidenceHash": "b10c8659169d90f4f02867511abf657a60dc9fbdce68738a305039f316fb905d"
     },
     {
       "id": "cef56ddf720aab57f3720198d18d92dd7940a6c2177b14f29244ea06795b3d2c",
@@ -17006,14 +17000,14 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 0,
+    "successfulThisRun": 3,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "platformCoverage": {
-    "checkedAt": "2026-11-29T19:33:46+00:00",
+    "checkedAt": "2026-11-29T20:19:34+00:00",
     "window": "7d",
     "sources": [
       {
@@ -17026,9 +17020,9 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-29T19:32:50+00:00",
+        "fetchedAt": "2026-11-29T20:17:32+00:00",
         "selectedItems": 30,
-        "hotTopics": 4,
+        "hotTopics": 3,
         "errors": [],
         "stale": false
       }
@@ -17038,7 +17032,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 16,
+        "originalCount": 17,
         "providers": [
           "AIPick"
         ],
@@ -17108,7 +17102,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 4,
+        "hotSourceMentionCount": 3,
         "status": "original-observed"
       },
       {
@@ -17124,7 +17118,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 3,
+        "originalCount": 4,
         "providers": [
           "AIPick"
         ],
@@ -17300,10 +17294,11 @@
         "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
-        "gaps": []
+        "gaps": [
+          "aggregate-query-incomplete"
+        ]
       },
       {
         "brand": "Renoise",
