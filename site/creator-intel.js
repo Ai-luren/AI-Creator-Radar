@@ -234,6 +234,31 @@ function competitorResponseStatus(rows){
  if(rows.length)return {label:'相关报道',day:rows[0].day,level:'reported'};
  return {label:'暂无记录',day:'',level:'unknown'};
 }
+// The existing verified account directory can attribute an X permalink.
+ // Aggregator text remains a lead; neither account identity nor date proves availability.
+function competitorOfficialXLead(item,social){
+ if(!item||!item.publishedAt||!item.title)return null;
+ var title=String(item.title),url=creatorOriginalUrl((item.links||{}).original);
+ if(!url||/折扣|优惠|黑五|促销|赠送|抽奖|积分|discount|coupon|black friday|giveaway|pricing/i.test(title))return null;
+ if(!/发布|上线|上新|接入|新增|升级|更新|预告|内测|下架|停用|演示|首发|现已支持|\b(?:launch\w*|introduc\w*|release\w*|update\w*|integrat\w*|preview|beta|deprecat\w*|discontinu\w*|demo|now (?:available|supports?)|new)\b/i.test(title)||!/模型|功能|工具|工作流|工作室|画布|智能体|分镜|生成|剪辑|插件|\b(?:model|feature|tool|workflow|studio|canvas|agent|editor|plugin|storyboard)\b/i.test(title))return null;
+ var u=new URL(url),p=/^\/([a-z0-9_]{1,15})\/status\/([0-9]+)\/?$/i.exec(u.pathname);
+ if(!p||!['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname))return null;
+ var matches=new Set();
+ (social.brands||[]).forEach(function(b){
+  // Jimeng and Dreamina share an international account in the existing
+  // directory; do not infer a region/product from that ambiguous account.
+  var brand=trackingBrands.find(function(n){return n.toLowerCase()===String(b.name||'').replace(/\s+AI$/i,'').toLowerCase()});
+  if(!brand||brand==='即梦'||brand==='Dreamina')return;
+  (b.accounts||[]).forEach(function(a){
+   if(a.status!=='verified'||a.platform!=='X')return;
+   var profile=creatorOriginalUrl(a.url);if(!profile)return;
+   var h=new URL(profile),m=/^\/([a-z0-9_]{1,15})\/?$/i.exec(h.pathname);
+   if(m&&['x.com','www.x.com','twitter.com','www.twitter.com'].includes(h.hostname)&&m[1].toLowerCase()===p[1].toLowerCase())matches.add(brand);
+  });
+ });
+ if(matches.size!==1)return null;
+ return {brand:Array.from(matches)[0],url:'https://x.com/'+p[1].toLowerCase()+'/status/'+p[2]};
+}
 function competitorBriefRows(app,reports,social,now){
  app=app||{};social=social||{};var rows=[],seen=new Map(),sources=app.sources||[];
  function add(brand,title,day,kind,url,proof,meta){
@@ -293,6 +318,16 @@ function competitorBriefRows(app,reports,social,now){
  });
  (reports||[]).forEach(function(r){
   var x=r.item||{},l=x.links||{};
+  var official=!r.story&&competitorOfficialXLead(x,social);
+  if(official){
+   var kind=competitorEventType(x.title);
+   if(/预告|内测|\b(?:preview|beta|coming soon)\b/i.test(x.title))kind='预告 / 内测';
+   else if(/下架|停用|\b(?:deprecat\w*|discontinu\w*)\b/i.test(x.title))kind='模型 / 功能停用线索';
+   else if(kind==='模型接入')kind='模型接入 / 宣发';
+   else if(kind==='相关报道')kind='官方产品宣发线索';
+   add(official.brand,x.title,x.publishedAt,kind,official.url,'官方账号原帖线索 · 聚合摘要',{providers:r.providers||[],note:'账号与原帖链接匹配；未独立读取原帖正文，不代表正式上线。'});
+   return;
+  }
   trackingBrands.filter(function(brand){return creatorSubject(x.title,brand)||creatorIntegrationTarget(x.title,brand)||(!r.story&&creatorLaunchSignal(x.title,brand))}).forEach(function(brand){
    add(brand,x.title,x.publishedAt||x.latestAt||x.discoveredAt,(!r.story&&creatorLaunchSignal(x.title,brand)&&!creatorSubject(x.title,brand)&&!creatorIntegrationTarget(x.title,brand)?'创作者发现线索':competitorEventType(x.title)),r.story?l.story:l.original,r.story?'讨论合集 · 非官方确认':x.publishedAt?'相关报道 · 非官方确认':'发现时间 · 非发布日期',{providers:r.providers||[]});
   });
