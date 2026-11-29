@@ -305,3 +305,5 @@ AIPick 实际快照发现公众号 HTTP 原链和含代表帖的热点合集；�
 2026-11-29 补充近30天中文能力释义：逐条对齐 [Higgsfield 更新日志](https://higgsfield.ai/creator-hub/changelog)、[Flova 更新日志](https://www.flova.ai/en/docs/changelog/)、[Mangaka 产品说明](https://higgsfield.ai/blog/higgsfield-introduces-mangaka)、[GPU Harness 官方介绍](https://higgsfield.ai/blog/higgsfield-gpu-harness)。日期仍取已有事件；功能说明为发布时证据，不表示当前实测开放。仅对精确来源、日期、标题及 URL 匹配生效。
 
 补充 [Higgsfield Skills 官方合并记录](https://github.com/higgsfield-ai/skills/pull/17)；对近30天固定快照的77条官方有日期事件完成逐条摘要绑定，覆盖仅指已收录记录，不代表事件召回率。
+
+历史补证：复核 [Higgsfield 历史日志](https://higgsfield.ai/creator-hub/changelog) 与 [Flova 历史日志](https://www.flova.ai/en/docs/changelog/) 中已入库的15条旧事件，绑定原日期及原链接。新增严格匹配的分辨率、语言、上传上限中文事实规则；不对陌生功能名猜测、不把英文标题通用翻译冒充完整功能摘要。全局搜索、发展史过滤与近期产品更新过滤均索引中文释义。TapNow 原站本轮无法读取，不据此补造旧功能说明。
