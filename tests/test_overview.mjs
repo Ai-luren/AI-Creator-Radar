@@ -1259,3 +1259,18 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  assert.equal(new URL(run("creatorApiUrl('AIPick','competitors','')")).searchParams.get('mode'),'selected');
  assert.equal(new URL(run("creatorApiUrl('AIPick','vendors','')")).searchParams.get('mode'),'selected');
  });
+
+ test('P0 known story expansion returns non-selected child reports to competitor reading once',async()=>{
+ const {run,ctx}=setup({now:'2026-11-29T16:30:00+08:00'});
+ const link='https://aihot.news/story/magi-sample',other='https://aihot.news/story/other-sample';
+ const result={sources:{AIHOT:{data:{items:[{title:'Higgsfield 接入 MAGI-2 模型',publishedAt:'2026-11-28T06:00:00Z',links:{story:link}},{title:'Higgsfield 发布新功能',publishedAt:'2026-11-27T06:00:00Z',links:{story:other}}]}}}};
+ run('creatorPrivate["competitors|Higgsfield"]='+JSON.stringify(result));
+ assert.equal(run('creatorStoryCandidate('+JSON.stringify(result)+',"Higgsfield",Date.now())'),link);
+ let calls=[];ctx.mockRequest=async(url)=>{calls.push(url);return {ok:true,status:200,headers:{get:()=>null},text:async()=>JSON.stringify({story:{publicId:'magi-sample',title:'MAGI-2',reports:[{title:'Higgsfield 接入 MAGI-2 模型',selected:false,publishedAt:'2026-11-28T06:00:00Z',links:{original:'https://example.org/integration'}},{title:'LibTV 发布新功能',selected:false,publishedAt:'2026-11-27T06:00:00Z',links:{original:'https://example.org/canvas'}},{title:'LibTV 模型优惠活动',selected:false,publishedAt:'2026-11-27T06:00:00Z',links:{original:'https://example.org/promo'}},{title:'LibTV 发布未来功能',publishedAt:'2026-11-30T06:00:00Z',links:{original:'https://example.org/future'}},{title:'LibTV 发布新功能',publishedAt:'2026-11-27T06:00:00Z',links:{original:'https://example.org/canvas?utm_source=dup'}}]}})}};
+ await run('creatorExpandOneStory('+JSON.stringify(result)+',"Higgsfield",Date.now(),mockRequest)');assert.equal(calls.length,1);assert.equal(calls[0],'https://aihot.news/api/v1/stories/magi-sample');
+ const batches=JSON.parse(run('JSON.stringify(creatorStoryBatches(Date.now()))'));assert.equal(batches[0].items.length,3);
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows({},creatorRows(creatorStoryBatches(Date.now()),Date.now()),{},Date.now()))'));assert.equal(rows.length,2);assert.ok(rows.every(r=>r.proof==='合集子报道 · 非官方确认'));
+ assert.equal(run('competitorResponseStatus('+JSON.stringify(rows)+').level'),'reported');
+ assert.equal(run('creatorStoryCandidate('+JSON.stringify(result)+',"Higgsfield",Date.now())'),other);
+ assert.equal(run('creatorStoryCandidate('+JSON.stringify(result)+',"Updream",Date.now())'),null);
+ });
