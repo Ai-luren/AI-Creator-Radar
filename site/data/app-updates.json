@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-29T14:01:27+00:00",
+  "checkedAt": "2026-11-29T14:04:04+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -7121,6 +7121,64 @@
       "deferred": true
     },
     {
+      "id": "shotlab-cli-releases",
+      "name": "ShotLab · 官方 CLI / Skill Releases",
+      "vendor": "ShotLab",
+      "url": "https://github.com/shotlab/shotlab-cli",
+      "links": [
+        {
+          "kind": "新片场开放平台 · 官方仓库出处",
+          "url": "https://www.xinpianchang.com/open-platform?from=navigator",
+          "access": "官方页面明确指向 shotlab/shotlab-cli 安装文档；只确认稳定 CLI/Skill 发行，不等于网页功能或模型上线"
+        }
+      ],
+      "type": "github-tag-release",
+      "role": "competitor",
+      "entries": {
+        "03b820cd729c877447cf08842f8243404fe554a1e84b138d7f1ccb5351e0d236": {
+          "featureName": "Shotlab CLI / Skill 1.0.15",
+          "publisherCalendarDay": "2026-11-11",
+          "publisherReleaseAt": "2026-11-11T10:28:53+00:00",
+          "productVersion": "1.0.15",
+          "productArea": "CLI / Agent / Skills",
+          "publisherLabel": "官方 GitHub Release",
+          "updateType": "product-release",
+          "category": "app",
+          "claimType": "first-party-plugin-release",
+          "sourceUrl": "https://github.com/shotlab/shotlab-cli/releases/tag/v1.0.15",
+          "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.15；日志未说明具体功能变化。",
+          "summaryMethod": "official-version-only",
+          "firstObservedAt": "2026-11-29T14:04:04+00:00",
+          "lastObservedAt": "2026-11-29T14:04:04+00:00",
+          "visibleInLatestRead": true
+        },
+        "8d597a75760be307a6e9a6e4a8b0d551145790a6d2a5c940343dc78603442265": {
+          "featureName": "Shotlab CLI / Skill 1.0.12",
+          "publisherCalendarDay": "2026-11-08",
+          "publisherReleaseAt": "2026-11-08T04:50:03+00:00",
+          "productVersion": "1.0.12",
+          "productArea": "CLI / Agent / Skills",
+          "publisherLabel": "官方 GitHub Release",
+          "updateType": "product-release",
+          "category": "app",
+          "claimType": "first-party-plugin-release",
+          "sourceUrl": "https://github.com/shotlab/shotlab-cli/releases/tag/v1.0.12",
+          "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.12；日志未说明具体功能变化。",
+          "summaryMethod": "official-version-only",
+          "firstObservedAt": "2026-11-29T14:04:04+00:00",
+          "lastObservedAt": "2026-11-29T14:04:04+00:00",
+          "visibleInLatestRead": true
+        }
+      },
+      "checkedAt": "2026-11-29T14:04:04+00:00",
+      "lastSuccessAt": "2026-11-29T14:04:04+00:00",
+      "status": "observed",
+      "error": null,
+      "deferred": false,
+      "consecutiveFailures": 0,
+      "nextAttemptAt": "2026-11-30T02:04:04.475775+00:00"
+    },
+    {
       "id": "updream-home",
       "name": "Updream · 官网",
       "vendor": "Updream",
@@ -7221,7 +7279,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-29T14:01:27+00:00",
+    "checkedAt": "2026-11-29T14:04:04+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8941,6 +8999,44 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
+    {
+      "id": "b0077473ae001db457a7429fa7db495c122c7a5512141f4d30fc77ceb9d04d9e",
+      "sourceId": "shotlab-cli-releases",
+      "sourceUrl": "https://github.com/shotlab/shotlab-cli/releases/tag/v1.0.12",
+      "kind": "baseline-plugin-release",
+      "observedAt": "2026-11-29T14:04:04+00:00",
+      "releaseDate": null,
+      "featureName": "Shotlab CLI / Skill 1.0.12",
+      "publisherCalendarDay": "2026-11-08",
+      "publisherReleaseAt": "2026-11-08T04:50:03+00:00",
+      "productVersion": "1.0.12",
+      "productArea": "CLI / Agent / Skills",
+      "publisherLabel": "官方 GitHub Release",
+      "updateType": "product-release",
+      "category": "app",
+      "claimType": "first-party-plugin-release",
+      "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.12；日志未说明具体功能变化。",
+      "summaryMethod": "official-version-only"
+    },
+    {
+      "id": "07a38ecb9ba1933f297a25d1548a03a71fabbeced61209a1adc6d406ededef54",
+      "sourceId": "shotlab-cli-releases",
+      "sourceUrl": "https://github.com/shotlab/shotlab-cli/releases/tag/v1.0.15",
+      "kind": "baseline-plugin-release",
+      "observedAt": "2026-11-29T14:04:04+00:00",
+      "releaseDate": null,
+      "featureName": "Shotlab CLI / Skill 1.0.15",
+      "publisherCalendarDay": "2026-11-11",
+      "publisherReleaseAt": "2026-11-11T10:28:53+00:00",
+      "productVersion": "1.0.15",
+      "productArea": "CLI / Agent / Skills",
+      "publisherLabel": "官方 GitHub Release",
+      "updateType": "product-release",
+      "category": "app",
+      "claimType": "first-party-plugin-release",
+      "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.15；日志未说明具体功能变化。",
+      "summaryMethod": "official-version-only"
+    },
     {
       "id": "b3d13d2baba67e38a2448df58966c1838bc4880378c24e6d16069aa247334a81",
       "sourceId": "renoise-features",
@@ -16514,15 +16610,15 @@
     }
   ],
   "summary": {
-    "configuredSources": 33,
-    "successfulThisRun": 0,
-    "baselineSources": 20,
+    "configuredSources": 34,
+    "successfulThisRun": 1,
+    "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 29
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "platformCoverage": {
-    "checkedAt": "2026-11-29T14:01:31+00:00",
+    "checkedAt": "2026-11-29T14:04:08+00:00",
     "window": "7d",
     "sources": [
       {
@@ -16841,15 +16937,14 @@
       },
       {
         "brand": "ShotLab",
-        "readableOfficialSources": 0,
-        "freshOfficialReads": 0,
+        "readableOfficialSources": 1,
+        "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [
           "AIHOT",
           "AIPick"
         ],
         "gaps": [
-          "official-source-missing",
           "no-relevant-aggregate-sample"
         ]
       }
