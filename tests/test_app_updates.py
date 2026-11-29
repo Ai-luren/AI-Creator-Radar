@@ -932,3 +932,34 @@ class ShotlabReleaseTests(unittest.TestCase):
         row={"id":"s1","sourceId":"shotlab-cli-releases","publisherCalendarDay":"2026-11-29","claimType":"first-party-plugin-release","updateType":"product-release","featureName":"Shotlab CLI / Skill 1.0.15","sourceUrl":"https://github.com/shotlab/shotlab-cli/releases/tag/v1.0.15","summaryZh":"Shotlab CLI 与 Skill 正式发行；日志未说明具体功能变化。","summaryMethod":"official-version-only"}
         doc={"sources":[{"id":"shotlab-cli-releases","vendor":"ShotLab"}],"events":[row]}
         self.assertEqual(analysis_candidates(doc,now,{}),{})
+
+
+class OfficialFreshnessFallbackTests(unittest.TestCase):
+    def test_stale_official_read_is_not_blocked_by_aggregate_and_cooldown_still_applies(self):
+        from scripts.collect_app_updates import collect
+        now=datetime(2026,11,29,12,tzinfo=timezone.utc)
+        spec={"id":"flova-changelog","name":"Flova","vendor":"Flova","type":"dated-changelog","url":"https://www.flova.ai/en/docs/changelog/","minIntervalMinutes":360,"links":[],"aggregateQueryIds":["a","b"]}
+        cfg={"sources":[spec],"targetedDiscovery":{"intervalMinutes":720,"globalIntervalMinutes":25,"queries":[{"id":"a","term":"Flova","provider":"AIHOT"},{"id":"b","term":"Flova","provider":"AIPick"}]}}
+        old={"schema":"app-updates/v1","sources":[{**spec,"lastSuccessAt":(now-timedelta(hours=25)).isoformat(),"status":"observed","entries":{},"nextAttemptAt":(now-timedelta(hours=1)).isoformat()}],"events":[]}
+        calls=[]
+        def fetch(source):
+            calls.append(source["id"])
+            return {"event":{"featureName":"New Feature","publisherCalendarDay":"2026-11-29","claimType":"first-party-product-changelog","updateType":"product-feature","sourceUrl":spec["url"]}}
+        result=collect(cfg,old,now,fetch,lambda *_:({"selectedProductFeatures":0,"selectedModelIntegrations":0},""))
+        self.assertEqual(calls,["flova-changelog"])
+        self.assertIn("officialFreshnessFallback",result["sources"][0])
+        self.assertEqual(result["sources"][0]["status"],"observed")
+        # Provider failure must not override the source's own circuit breaker.
+        old["sources"][0].update(status="probe-unavailable",consecutiveFailures=2,checkedAt=(now-timedelta(hours=1)).isoformat(),nextAttemptAt=(now+timedelta(days=7)).isoformat())
+        blocked=collect(cfg,old,now,lambda *_:self.fail("source cooldown"),lambda *_:({"items":0},""))
+        self.assertTrue(blocked["sources"][0]["deferred"])
+
+    def test_new_official_bootstrap_waits_normally_but_not_on_failed_provider(self):
+        from scripts.collect_app_updates import official_freshness_fallback
+        now=datetime(2026,11,29,12,tzinfo=timezone.utc)
+        spec={"type":"product-surface","aggregateQueryIds":["a","b"]}
+        target={"queries":[{"id":"a","provider":"AIHOT","queuedAt":now.isoformat()}],"providerServices":{}}
+        self.assertFalse(official_freshness_fallback(spec,{},target,now))
+        target["providerServices"]["AIHOT"]={"error":"HTTPError"}
+        self.assertTrue(official_freshness_fallback(spec,{},target,now))
+        self.assertFalse(official_freshness_fallback(spec,{"lastSuccessAt":(now-timedelta(hours=12)).isoformat()},target,now))
