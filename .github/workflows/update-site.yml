@@ -186,6 +186,9 @@ jobs:
         if: steps.plan.outputs.collect == 'true'
         run: python scripts/preflight.py --digest-only --repair-digest
 
+      - name: Check production page and overview payload budget
+        run: node tests/check_payload_budget.mjs
+
       - name: Validate regenerated snapshot in isolated parallel lanes
         run: python scripts/validate_snapshot.py
 

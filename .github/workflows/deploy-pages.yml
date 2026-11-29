@@ -58,6 +58,8 @@ jobs:
         with:
           node-version: "22"
           package-manager-cache: false
+      - name: Check committed page and overview payload budget
+        run: node tests/check_payload_budget.mjs
       - name: Validate committed code and snapshots
         run: python scripts/validate_snapshot.py
       - name: Check whether this site tree is already published
