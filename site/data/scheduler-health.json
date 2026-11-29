@@ -1,13 +1,13 @@
 {
   "schema": "scheduler-health/v1",
-  "generatedAt": "2026-11-29T07:45:02.828320+00:00",
-  "nextDueAt": "2026-11-29T07:45:02.828320+00:00",
+  "generatedAt": "2026-11-29T08:03:07.487579+00:00",
+  "nextDueAt": "2026-11-29T08:10:07.487579+00:00",
   "trigger": {
-    "event": "push",
-    "runId": "46239339766",
+    "event": "workflow_dispatch",
+    "runId": "46240706211",
     "attempt": "1",
     "schedule": "",
-    "scope": ""
+    "scope": "due"
   },
   "groups": {
     "models": {
@@ -17,9 +17,9 @@
       "retryAfter": null
     },
     "selected": {
-      "oldestSnapshotAt": "2026-11-29T06:47:43+00:00",
-      "due": true,
-      "eligible": true,
+      "oldestSnapshotAt": "2026-11-29T08:02:38+00:00",
+      "due": false,
+      "eligible": false,
       "retryAfter": null
     },
     "aipick": {
@@ -32,7 +32,7 @@
       "oldestSnapshotAt": "2026-11-28T10:59:59+00:00",
       "due": true,
       "eligible": false,
-      "retryAfter": "2026-11-29T08:01:27+00:00"
+      "retryAfter": "2026-11-29T08:32:51+00:00"
     },
     "juya_daily": {
       "oldestSnapshotAt": "2026-11-29T02:17:41+00:00",

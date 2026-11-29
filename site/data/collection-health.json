@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-11-29T06:48:07+00:00",
-      "lastSuccessAt": "2026-11-29T06:48:07+00:00",
+      "lastAttemptAt": "2026-11-29T08:02:51+00:00",
+      "lastSuccessAt": "2026-11-29T08:02:51+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
     "aihot-daily": {
-      "lastAttemptAt": "2026-11-29T07:31:27+00:00",
+      "lastAttemptAt": "2026-11-29T08:02:51+00:00",
       "lastSuccessAt": "2026-11-28T11:01:27+00:00",
       "status": "degraded",
-      "consecutiveFailures": 11,
+      "consecutiveFailures": 12,
       "failureRunIds": [
         "46205663100",
         "46208074873",
@@ -23,7 +23,8 @@
         "46228495695",
         "46231692623",
         "46235058978",
-        "46238345415"
+        "46238345415",
+        "46240706211"
       ]
     },
     "juya-daily": {
@@ -45,8 +46,8 @@
       "consecutiveFailures": 0
     },
     "recovery-batch": {
-      "lastAttemptAt": "2026-11-28T20:32:51+00:00",
-      "lastSuccessAt": "2026-11-28T20:32:51+00:00",
+      "lastAttemptAt": "2026-11-29T08:02:51+00:00",
+      "lastSuccessAt": "2026-11-29T08:02:51+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -82,7 +83,8 @@
         "46228495695",
         "46231692623",
         "46235058978",
-        "46238345415"
+        "46238345415",
+        "46240706211"
       ],
       "failedAttempts": [
         {
@@ -139,10 +141,15 @@
           "runId": "46238345415",
           "runAttempt": "1",
           "trigger": "schedule"
+        },
+        {
+          "runId": "46240706211",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
         }
       ],
       "closedAt": null,
-      "lastFailedAt": "2026-11-29T07:31:27+00:00"
+      "lastFailedAt": "2026-11-29T08:02:51+00:00"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
