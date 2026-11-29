@@ -204,64 +204,6 @@
       ]
     },
     {
-      "id": "xiaoyunque-manual",
-      "name": "小云雀 · 官方产品入口",
-      "vendor": "小云雀",
-      "role": "first-party",
-      "url": "https://xyq.jianying.com/tutorials/web-manual",
-      "type": "navigation-only",
-      "minIntervalMinutes": 360,
-      "links": [
-        {
-          "kind": "官方产品入口",
-          "url": "https://xyq.jianying.com/",
-          "access": "国内版"
-        }
-      ]
-    },
-    {
-      "id": "pippit-product",
-      "name": "Pippit · 官方产品入口",
-      "vendor": "Pippit",
-      "role": "first-party",
-      "url": "https://www.pippit.ai/",
-      "type": "navigation-only",
-      "minIntervalMinutes": 360,
-      "links": [
-        {
-          "kind": "Seedance 2.5 官方首发介绍",
-          "url": "https://www.pippit.ai/business/seedance/seedance-2-5-launch",
-          "access": "历史产品介绍；非本周上新"
-        }
-      ]
-    },
-    {
-      "id": "xiaoyunque-ios-cn",
-      "name": "小云雀 · iOS 中国区",
-      "vendor": "小云雀",
-      "role": "first-party",
-      "url": "https://apps.apple.com/cn/app/id6746231056",
-      "type": "apple-store-version",
-      "lookupUrl": "https://itunes.apple.com/lookup?id=6746231056&country=cn&entity=software",
-      "trackId": 6746231056,
-      "expectedName": "小云雀",
-      "minIntervalMinutes": 720,
-      "links": []
-    },
-    {
-      "id": "pippit-ios-sg",
-      "name": "Pippit · iOS 新加坡区",
-      "vendor": "Pippit",
-      "role": "first-party",
-      "url": "https://apps.apple.com/sg/app/id6756709583",
-      "type": "apple-store-version",
-      "lookupUrl": "https://itunes.apple.com/lookup?id=6756709583&country=sg&entity=software",
-      "trackId": 6756709583,
-      "expectedName": "Pippit",
-      "minIntervalMinutes": 720,
-      "links": []
-    },
-    {
       "id": "dreamina-ios-sg",
       "name": "Dreamina · iOS 新加坡区",
       "vendor": "Dreamina",
@@ -465,6 +407,16 @@
       ]
     },
     {
+      "id": "renoise-plugin-releases",
+      "name": "Renoise · 官方 Agent 插件 Releases",
+      "vendor": "Renoise",
+      "role": "competitor",
+      "url": "https://github.com/renoise-ai/renoise-plugins-official",
+      "type": "github-tag-release",
+      "minIntervalMinutes": 360,
+      "links": []
+    },
+    {
       "id": "renoise-features",
       "name": "Renoise · 官方功能目录",
       "vendor": "Renoise",
@@ -500,16 +452,6 @@
       "vendor": "Updream",
       "url": "https://www.updream.cn/",
       "role": "competitor",
-      "type": "navigation-only",
-      "minIntervalMinutes": 720,
-      "links": []
-    },
-    {
-      "id": "xiaoyunque-agent-docs",
-      "name": "小云雀 · 智能生视频 Agent 官方介绍",
-      "vendor": "小云雀",
-      "url": "https://docs.volcengine.com/docs/JimengAI/Xiaoyunque-IntelligentLifeVideoAgent20-ProductIntroduction?lang=zh",
-      "role": "first-party",
       "type": "navigation-only",
       "minIntervalMinutes": 720,
       "links": []
@@ -713,6 +655,23 @@
       "note": "11月1日实操文章确认可在 WorkBuddy 中授权并调用 LibTV；另一篇10月27日实操指南回述10月26日官方公众号公告。原始公众号正文尚未读取，因此采用11月1日的已证实历史可见日期，不断言首次接入日。"
     },
     {
+      "id": "jimeng-short-drama-studio-20261026-reviewed",
+      "sourceId": "jimeng",
+      "brand": "即梦",
+      "claimType": "corroborated-product-milestone",
+      "title": "即梦短剧工作室上线：剧本、资产、分镜与后期一体化",
+      "featureName": "即梦短剧工作室上线",
+      "kind": "新功能",
+      "updateType": "product-feature",
+      "productArea": "Agent / 剧本 / 分镜 / 剪辑",
+      "releaseDate": "2026-10-26",
+      "observedOn": "2026-11-29",
+      "sourceUrl": "https://www.ithome.com/1/017/943.htm",
+      "verificationUrl": "https://www.yicai.com/brief/103409212.html",
+      "observationMethod": "媒体交叉报道 · 原始官方发布页未取得",
+      "note": "两家媒体于10月26日报道短剧工作室上线；提供 DreamScript、Anycook、DreamShot，统一剧本、资产、分镜和视频制作流程。不推断子功能的首次开放日期。"
+    },
+    {
       "id": "oiioii-2-0-20260616-reviewed",
       "sourceId": "oiioii-changelog-entry",
       "brand": "OiiOii",
@@ -785,132 +744,6 @@
       "sourceUrl": "https://renoise.ai/features",
       "observationMethod": "官方公开文档",
       "note": "公开目录标示78项入口；部分是场景模板或专题页，不等同78项独立底层功能。"
-    },
-    {
-      "id": "jm-current-agent",
-      "sourceId": "jimeng",
-      "brand": "即梦",
-      "title": "Agent 模式、技能与创作画布",
-      "claimType": "first-party-documented-capability",
-      "kind": "当前功能",
-      "category": "app",
-      "observedOn": "2026-11-29",
-      "releaseDate": null,
-      "sourceUrl": "https://jimeng.jianying.com/ai-tool/home",
-      "observationMethod": "官方页面搜索索引",
-      "note": "官网索引可见画布、技能、主体与Agent模式；未登录实际操作未验证。"
-    },
-    {
-      "id": "jm-current-remake",
-      "sourceId": "jimeng",
-      "brand": "即梦",
-      "title": "视频复刻、提示词反推、视频局部重拍",
-      "claimType": "first-party-documented-capability",
-      "kind": "当前功能",
-      "category": "app",
-      "observedOn": "2026-11-29",
-      "releaseDate": null,
-      "sourceUrl": "https://jimeng.jianying.com/ai-tool/home",
-      "observationMethod": "官方页面搜索索引",
-      "note": "官网公开入口可见；不把入口日期当上线日期。"
-    },
-    {
-      "id": "jm-current-3d",
-      "sourceId": "jimeng",
-      "brand": "即梦",
-      "title": "3D导演台、深度动作捕捉与3D渲染插件",
-      "claimType": "first-party-documented-capability",
-      "kind": "当前功能",
-      "category": "app",
-      "observedOn": "2026-11-29",
-      "releaseDate": null,
-      "sourceUrl": "https://jimeng.jianying.com/ai-tool/home",
-      "observationMethod": "官方页面搜索索引",
-      "note": "官网说明包含空间预演、动作控制及 Blender/Maya 插件入口。"
-    },
-    {
-      "id": "xyq-current-agent",
-      "sourceId": "xiaoyunque-agent-docs",
-      "brand": "小云雀",
-      "title": "智能生视频 Agent · 脚本、素材补全与剪辑包装",
-      "claimType": "first-party-documented-capability",
-      "kind": "当前功能",
-      "category": "app",
-      "observedOn": "2026-11-29",
-      "releaseDate": null,
-      "sourceUrl": "https://docs.volcengine.com/docs/JimengAI/Xiaoyunque-IntelligentLifeVideoAgent20-ProductIntroduction?lang=zh",
-      "observationMethod": "官方公开文档",
-      "note": "火山引擎官方产品介绍；不推断手机App各版本具备相同能力。"
-    },
-    {
-      "id": "pippit-current-agent",
-      "sourceId": "pippit-product",
-      "brand": "Pippit",
-      "title": "Video Agent · 商品链接转视频",
-      "claimType": "first-party-documented-capability",
-      "kind": "当前功能",
-      "category": "app",
-      "observedOn": "2026-11-29",
-      "releaseDate": null,
-      "sourceUrl": "https://www.pippit.ai/resource/video-suite",
-      "observationMethod": "官方公开文档",
-      "note": "官方说明支持链接、文本、图片、文档输入及数字人视频。"
-    },
-    {
-      "id": "pippit-current-publish",
-      "sourceId": "pippit-product",
-      "brand": "Pippit",
-      "title": "社媒发布与营销工作流",
-      "claimType": "first-party-documented-capability",
-      "kind": "当前功能",
-      "category": "app",
-      "observedOn": "2026-11-29",
-      "releaseDate": null,
-      "sourceUrl": "https://www.pippit.ai/resource/ai-in-marketing",
-      "observationMethod": "官方公开文档",
-      "note": "官网说明连接社媒账号后支持计划发布；平台和地区实际开放需确认。"
-    },
-    {
-      "id": "dreamina-current-seedance",
-      "sourceId": "dreamina-seedance-docs",
-      "brand": "Dreamina",
-      "title": "Seedance 2.5 视频创作",
-      "claimType": "first-party-documented-capability",
-      "kind": "当前功能",
-      "category": "app",
-      "observedOn": "2026-11-29",
-      "releaseDate": null,
-      "sourceUrl": "https://dreamina.capcut.com/seedance/seedance-2-5",
-      "observationMethod": "官方页面搜索索引",
-      "note": "官方功能介绍存在，页面标题提到4K/30秒；不把营销页最高规格等同于账户可用参数。"
-    },
-    {
-      "id": "shotlab-current-cli",
-      "sourceId": "shotlab-open-platform",
-      "brand": "ShotLab",
-      "title": "ShotLab CLI · 外部 Agent 创作入口",
-      "claimType": "first-party-documented-capability",
-      "kind": "当前功能",
-      "category": "app",
-      "observedOn": "2026-11-29",
-      "releaseDate": null,
-      "sourceUrl": "https://www.xinpianchang.com/open-platform?from=navigator",
-      "observationMethod": "官方页面搜索索引",
-      "note": "新片场开放平台索引展示CLI正式版安装入口；完整正文读取超时，未实测。"
-    },
-    {
-      "id": "updream-current-director",
-      "sourceId": "updream-home",
-      "brand": "Updream",
-      "title": "预演台 · AI编导、3D建模与人物走位",
-      "claimType": "first-party-documented-capability",
-      "kind": "当前功能",
-      "category": "app",
-      "observedOn": "2026-11-29",
-      "releaseDate": null,
-      "sourceUrl": "https://www.updream.cn/",
-      "observationMethod": "官方页面搜索索引",
-      "note": "官网搜索索引可见预演台升级与运镜入口；官网直接读取超时，未核实实际开放与发布日期。"
     }
   ],
   "targetedDiscovery": {
@@ -1226,38 +1059,6 @@
         "provider": "AIHOT",
         "priority": 20,
         "intervalMinutes": 1440
-      },
-      {
-        "id": "xiaoyunque-aihot",
-        "label": "小云雀",
-        "term": "小云雀",
-        "provider": "AIHOT",
-        "priority": 4,
-        "intervalMinutes": 720
-      },
-      {
-        "id": "xiaoyunque-aipick",
-        "label": "小云雀",
-        "term": "小云雀",
-        "provider": "AIPick",
-        "priority": 4,
-        "intervalMinutes": 720
-      },
-      {
-        "id": "pippit-aihot",
-        "label": "Pippit",
-        "term": "Pippit",
-        "provider": "AIHOT",
-        "priority": 4,
-        "intervalMinutes": 720
-      },
-      {
-        "id": "pippit-aipick",
-        "label": "Pippit",
-        "term": "Pippit",
-        "provider": "AIPick",
-        "priority": 4,
-        "intervalMinutes": 720
       },
       {
         "id": "gemini-app-aihot",
