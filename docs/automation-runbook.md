@@ -301,3 +301,7 @@ AIPick 实际快照发现公众号 HTTP 原链和含代表帖的热点合集；�
 - [1.20.0](https://github.com/renoise-ai/renoise-plugins-official/commit/a22b3b27f50d816737277e161ae1bf0430e78f9d)
 - [LibTV 1.1.0](https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9)
 - [Higgsfield 更新日志](https://higgsfield.ai/creator-hub/changelog) 与已有 [MAGI-2 官方模型公告](https://sand.ai/blog/magi-2/)；原生模型规格不等于平台开放参数。
+
+2026-11-29 补充近30天中文能力释义：逐条对齐 [Higgsfield 更新日志](https://higgsfield.ai/creator-hub/changelog)、[Flova 更新日志](https://www.flova.ai/en/docs/changelog/)、[Mangaka 产品说明](https://higgsfield.ai/blog/higgsfield-introduces-mangaka)、[GPU Harness 官方介绍](https://higgsfield.ai/blog/higgsfield-gpu-harness)。日期仍取已有事件；功能说明为发布时证据，不表示当前实测开放。仅对精确来源、日期、标题及 URL 匹配生效。
+
+补充 [Higgsfield Skills 官方合并记录](https://github.com/higgsfield-ai/skills/pull/17)；对近30天固定快照的77条官方有日期事件完成逐条摘要绑定，覆盖仅指已收录记录，不代表事件召回率。
