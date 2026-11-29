@@ -431,6 +431,37 @@ class ChangelogText(VisibleText):
         else:
             self.tokens.append(("text",value))
 
+def changelog_body_summary(title, body):
+    """Conservative offline paraphrases of explicit, complete capability sentences.
+
+    No new requests, raw article storage, branding inference or availability claims.
+    Unknown wording, restrictions and negative/forward-looking statements abstain.
+    """
+    body=" ".join(" ".join(body).split())
+    if not body or len(body)>2400:
+        return {}
+    context=title+" "+body
+    if re.search(r"\b(?:not|never|cannot|can't|don't|doesn't|won't|no longer|coming soon|planned|planning|will|may|might|could|beta|preview only|only|except|limited|unless|if|when available|rolling out)\b|尚未|暂不|不支持|不可用|仅限|仅支持|即将|计划|未来|测试版|逐步开放|部分用户|如果|除外",context,re.I):
+        return {}
+    rules=(
+        (r"(?:split|separate) vocals and background music into (?:independent|separate) tracks", "可将人声与背景音乐拆分为独立音轨。"),
+        (r"save and reuse the same character across image and video references", "可保存角色，并在图片与视频参考素材中复用同一角色。"),
+        (r"adjust the light(?:ing)? and export the image to (?:a |the )?canvas", "可调整图像光照，并将结果导出到画布。"),
+        (r"extract audio from (?:a |your )?video(?: files?)?(?: with one click)?", "可从视频中提取音频。"),
+        (r"upload (?:entire |whole )?folders? (?:while preserving|and preserve) (?:the |their )?(?:folder )?(?:hierarchy|structure)", "支持上传文件夹并保留原有层级结构。"),
+        (r"(?:use|adjust|edit) fade-in (?:duration|timing) (?:for|on) (?:video and audio|audio and video) (?:timeline )?clips", "可调整时间线中视频和音频片段的淡入时长。"),
+        (r"translate (?:the |a )?selected (?:audio )?track and retain editable project media", "可翻译选定音轨，并保留可编辑的项目媒体。"),
+        (r"新增参考图生成角色[，,]支持镜头间的身份保持", "可通过参考图生成角色，并保持跨镜头的角色身份一致。"),
+    )
+    for sentence in re.split(r"(?<=[.!?])\s+|[。！？]",body):
+        sentence=sentence.strip().rstrip(".!?").strip()
+        sentence=re.sub(r"^(?:you can(?: now)?|users can(?: now)?|now you can)\s+","",sentence,flags=re.I)
+        for pattern,summary in rules:
+            if re.fullmatch(pattern,sentence,re.I):
+                return {"summaryZh":summary,"summaryMethod":"official-body-rule-v1"}
+    return {}
+
+
 def parse_higgs_changelog(page,source):
     p=ChangelogText()
     p.feed(page)
@@ -486,7 +517,7 @@ def parse_higgs_changelog(page,source):
         key=hashlib.sha256((row["day"]+"|"+title).encode()).hexdigest()
         output[key]={"featureName":title,"publisherCalendarDay":row["day"],"updateType":kind,
                      "productArea":product,"publisherLabel":stage,"category":"app",
-                     "claimType":"first-party-product-changelog"}
+                     "claimType":"first-party-product-changelog",**changelog_body_summary(title,row["tags"][2:])}
     if not output:
         raise ValueError("No relevant dated product changelog entries")
     return dict(list(output.items())[:MAX_CHANGELOG_ROWS])
@@ -525,7 +556,7 @@ def parse_month_changelog(page,source):
         output[key]={"featureName":row["title"],"productVersion":row["version"],
                      "publisherCalendarMonth":row["month"],"datePrecision":"month",
                      "updateType":"product-release","productArea":"平台版本","publisherLabel":"Changelog",
-                     "category":"app","claimType":"first-party-product-milestone"}
+                     "category":"app","claimType":"first-party-product-milestone",**changelog_body_summary(row["title"],row["body"])}
         # Preserve individually named new render backends in this version's
         # explicitly dated paragraph. The month is not a precise launch date.
         for paragraph in row["body"]:
@@ -622,6 +653,7 @@ def parse_dated_changelog(page,source):
         output[key]={"featureName":title,"updateType":kind,"productArea":"","publisherLabel":"Changelog","category":"app",
                      **({"publisherCalendarDay":row["day"],"claimType":"first-party-product-changelog"} if row["day"] else
                         {"publisherCalendarMonth":row["month"],"datePrecision":"month","claimType":"first-party-product-milestone"})}
+        output[key].update(changelog_body_summary(title,row["body"]))
         if row["version"]:
             output[key]["productVersion"]=row["version"]
     if not output:
@@ -1742,7 +1774,11 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                 eid=hashlib.sha256((spec["id"]+"|"+k+"|"+str(original_stamp)).encode()).hexdigest()
                 old_event=events.get(eid)
                 if old_event and old_event.get("sourceId")==spec["id"] and old_event.get("featureName")==value.get("featureName") and old_event.get("publisherCalendarDay")==value.get("publisherCalendarDay") and old_event.get("publisherCalendarMonth")==value.get("publisherCalendarMonth"):
-                    events[eid]={**old_event,**value}
+                    updated={**old_event,**value}
+                    if old_event.get("summaryMethod")=="official-body-rule-v1" and "summaryMethod" not in value:
+                        updated.pop("summaryZh",None)
+                        updated.pop("summaryMethod",None)
+                    events[eid]=updated
             if k not in entries:
                 if value.get("claimType")=="external-product-report":
                     kind="external-product-report"

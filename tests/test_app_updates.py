@@ -135,6 +135,35 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertEqual(second["queries"][0]["lastSuccessAt"],first["queries"][0]["lastSuccessAt"])
         self.assertEqual(second["service"]["nextAttemptAt"],(self.now+timedelta(hours=14)).isoformat())
 
+    def test_official_body_rules_are_title_independent_and_abstain_on_restrictions(self):
+        from scripts.collect_app_updates import changelog_body_summary,parse_higgs_changelog,parse_dated_changelog,parse_month_changelog
+        body="Split vocals and background music into independent tracks."
+        expected="可将人声与背景音乐拆分为独立音轨。"
+        self.assertEqual(changelog_body_summary("Mystery Room",[body])["summaryZh"],expected)
+        for text in ["You cannot split vocals and background music into independent tracks.",body+" Only beta users.",body+" This will launch next month.", "A new creative experience."]:
+            self.assertEqual(changelog_body_summary("Mystery Room",[text]),{})
+        higgs="<h1>What's new</h1><time>November 27, 2026</time><h2>Mystery Room</h2><p>Feature</p><p>Audio</p><p>"+body+"</p>"
+        flova="<h1>Latest Updates</h1><p>2026-11-27</p><h2>Mystery Room</h2><p>"+body+"</p>"
+        for rows in [parse_higgs_changelog(higgs,{}),parse_dated_changelog(flova,{"id":"flova-changelog"})]:
+            event=next(iter(rows.values()))
+            self.assertEqual(event["summaryZh"],expected)
+            self.assertEqual(event["summaryMethod"],"official-body-rule-v1")
+            self.assertNotIn("releaseDate",event)
+        month="<h1>更新日志</h1><h2>v4.5 — 角色引擎（2026-04）</h2><p>新增参考图生成角色，支持镜头间的身份保持。</p>"
+        event=next(iter(parse_month_changelog(month,{"id":"oiioii-changelog-entry"}).values()))
+        self.assertIn("跨镜头",event["summaryZh"])
+        self.assertNotIn("publisherCalendarDay",event)
+
+    def test_body_summary_removed_when_official_reread_no_longer_supports_it(self):
+        from scripts.collect_app_updates import parse_dated_changelog
+        spec={**self.spec,"id":"flova-changelog","type":"dated-changelog","url":"https://www.flova.ai/en/docs/changelog/","minIntervalMinutes":60}
+        prefix="<h1>Latest Updates</h1><p>2026-11-27</p><h2>Mystery Room</h2><p>"
+        first=collect({"sources":[spec]}, {}, self.now, lambda _:parse_dated_changelog(prefix+"Split vocals and background music into independent tracks.</p>",spec))
+        second=collect({"sources":[spec]},first,self.now+timedelta(hours=2),lambda _:parse_dated_changelog(prefix+"This capability is not available to users at this time.</p>",spec))
+        self.assertEqual(first["events"][0]["id"],second["events"][0]["id"])
+        self.assertIn("summaryZh",first["events"][0])
+        self.assertNotIn("summaryZh",second["events"][0])
+
     def test_higgs_changelog_dates_stage_and_no_promotions(self):
         from scripts.collect_app_updates import parse_higgs_changelog
         page="""<h1>What's new</h1><time>November 26, 2026</time><h2>Seedream 5.5 now supports 4K</h2><ul><li>Improvement</li><li>Models</li></ul><p>Existing model resolution option.</p>
