@@ -193,3 +193,19 @@ class ProviderDiagnosticsTests(unittest.TestCase):
         self.assertEqual(doc["semanticHotDigest"]["errorCode"],"http-quota-or-rate-limit")
         self.assertNotIn("secret",str(doc))
         self.assertFalse(enrich_hot_digest(doc,snapshots,now,lambda _:self.fail("retry")))
+
+
+class DailyResearchFocusTests(unittest.TestCase):
+    def test_recent_competitor_focus_is_bounded_and_excludes_nonfacts(self):
+        from scripts.build_model_release_digest import daily_research_focus
+        from datetime import date
+        app={"sources":[{"id":"h","vendor":"Higgsfield"},{"id":"l","vendor":"LibTV"}],"events":[]}
+        for i in range(6):
+            app["events"].append({"id":str(i),"sourceId":"h" if i<5 else "l","publisherCalendarDay":"2026-11-28","claimType":"first-party-product-changelog","updateType":"product-feature","featureName":"Feature "+str(i),"sourceUrl":"https://example.org/"+str(i),"summaryZh":"在创作画布中保存和复用相机布局。"})
+        app["events"].append({**app["events"][0],"id":"bad","claimType":"external-product-report"})
+        app["events"].append({**app["events"][0],"id":"old","publisherCalendarDay":"2026-11-01"})
+        result=daily_research_focus(app,date(2026,11,29),{})
+        self.assertEqual(result["asOf"],"2026-11-29")
+        self.assertEqual(len(result["competitorUpdates"]),4)
+        self.assertEqual({x["brand"] for x in result["competitorUpdates"]},{"Higgsfield","LibTV"})
+        self.assertTrue(all(x["id"] not in {"bad","old"} for x in result["competitorUpdates"]))
