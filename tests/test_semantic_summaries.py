@@ -172,6 +172,28 @@ class SemanticHotDigestTests(unittest.TestCase):
 
 
 class ProviderDiagnosticsTests(unittest.TestCase):
+    def test_analysis_has_longer_bounded_timeout_without_additional_requests(self):
+        from unittest.mock import patch
+        from scripts.collect_semantic_summaries import request_product_analysis, request_summaries, request_json
+        from scripts.collect_semantic_summaries import PRODUCT_ANALYSIS_REQUEST_TIMEOUT, DEFAULT_REQUEST_TIMEOUT
+        rows=[{"id":"a","brand":"Flova","title":"Feature","basis":"可编辑视频字幕。","body":"Editable subtitles"}]
+        with patch("scripts.collect_semantic_summaries.request_json",return_value=[]) as request:
+            self.assertEqual(request_product_analysis(rows,"gemini-test","key"),[])
+            request.assert_called_once()
+            self.assertEqual(request.call_args.kwargs["timeout"],PRODUCT_ANALYSIS_REQUEST_TIMEOUT)
+        with patch("scripts.collect_semantic_summaries.request_json",return_value=[]) as request:
+            self.assertEqual(request_summaries(rows,"gemini-test","key"),[])
+            request.assert_called_once()
+            self.assertNotIn("timeout",request.call_args.kwargs)
+        self.assertEqual(DEFAULT_REQUEST_TIMEOUT,20)
+        self.assertEqual(PRODUCT_ANALYSIS_REQUEST_TIMEOUT,45)
+        with patch("scripts.collect_semantic_summaries.urllib.request.build_opener") as opener:
+            opener.return_value.open.side_effect=TimeoutError("secret")
+            with self.assertRaises(TimeoutError):
+                request_json("prompt","gemini-test","key",timeout=PRODUCT_ANALYSIS_REQUEST_TIMEOUT)
+            opener.return_value.open.assert_called_once()
+            self.assertEqual(opener.return_value.open.call_args.kwargs["timeout"],45)
+
     def test_error_codes_are_sanitized_and_distinguish_quota(self):
         from scripts.collect_semantic_summaries import provider_error_code,ProviderResponseError
         import urllib.error
