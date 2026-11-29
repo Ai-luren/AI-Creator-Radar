@@ -1333,10 +1333,13 @@ function dailyResearchExperiment(recent){
  }
  return null;
 }
+function dailyExperimentHandoff(experiment){
+ return ['# 产品研究实验｜'+experiment.title,'状态：待实测；非已立项或已实现。','官方依据：'+experiment.source.brand+' · '+experiment.source.day+' · '+experiment.source.title,'原文：'+experiment.source.sourceUrl,'能力摘要：'+experiment.source.basis,'固定输入：'+experiment.input,'对照方案：'+experiment.compare,'验收指标：'+experiment.measure,'交付：记录实际使用的模型及版本、输入输出样例、失败样本、对照结果和是否值得产品化的建议。','注意：先确认内部产品现状与权限；未实测不填写提升数值。'].join('\n');
+}
 function overviewResearchEntry(row,action,releaseCount,focus,now){
  var recent=focus&&focus.asOf&&withinDays(focus.asOf,2,now)&&Array.isArray(focus.competitorUpdates)?focus.competitorUpdates.filter(function(r){return r&&r.brand&&r.title&&r.basis&&creatorOriginalUrl(r.sourceUrl)&&withinDays(r.day,7,now)}).slice(0,4):[];
  var cards=recent.map(function(r){return row(productReadingTitle(r.title),r.brand+' · '+r.day+' · 官方记录',r.basis,creatorLink(r.sourceUrl,'原文'))}).join('');
- var experiment=dailyResearchExperiment(recent),experimentCard=experiment?row(experiment.title,'今日建议实验 · 待验证 · '+experiment.source.brand,experiment.input+' '+experiment.compare+' '+experiment.measure,creatorLink(experiment.source.sourceUrl,'依据')):'';
+ var experiment=dailyResearchExperiment(recent),experimentCard=experiment?row(experiment.title,'今日建议实验 · 待验证 · '+experiment.source.brand,experiment.input+' '+experiment.compare+' '+experiment.measure,creatorLink(experiment.source.sourceUrl,'依据'))+'<details class="source-health"><summary>展开并复制今日实验任务单</summary>'+researchHandoffMarkup(dailyExperimentHandoff(experiment))+'</details>':'';
  return '<section class="overview-panel"><header class="overview-panel-head"><div><h2>今日研究入口</h2><p>先读近期官方功能变化，再决定是否测试或转成产品功能。</p></div></header><div class="overview-list">'+
  (cards||'<p class="overview-empty">当前快照暂无可展示的近期竞品功能摘要；不代表没有更新。</p>')+experimentCard+
  row('竞品功能与工作流','近7天 · 官方记录精选','查看完整竞品动态、模型接入证据及待验证的产品构想。',action('feeds','查看竞品动态','data-briefing-target="competitors"'))+
