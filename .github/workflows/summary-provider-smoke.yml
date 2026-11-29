@@ -1,0 +1,42 @@
+name: One-time summary provider connection check
+on:
+  push:
+    branches: [diagnostics/summary-provider-20261129]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Test configured provider with synthetic public fixture
+        env:
+          RADAR_SUMMARY_API_KEY: ${{ secrets.RADAR_SUMMARY_API_KEY }}
+          RADAR_SUMMARY_MODEL: ${{ vars.RADAR_SUMMARY_MODEL }}
+          RADAR_SUMMARY_ENABLED: ${{ vars.RADAR_SUMMARY_ENABLED }}
+        run: |
+          python - <<'PY'
+          import os
+          import urllib.error
+          from scripts.collect_semantic_summaries import request_summaries, valid_output
+          row = {"id": "synthetic-room", "title": "Orbit Room (synthetic test only)", "body": "Arrange reference images on a spatial canvas and reuse camera layouts in later scenes."}
+          if os.getenv("RADAR_SUMMARY_ENABLED") != "true" or not os.getenv("RADAR_SUMMARY_API_KEY") or not os.getenv("RADAR_SUMMARY_MODEL"):
+              print("CHECK: NOT_CONFIGURED")
+          else:
+              try:
+                  result = request_summaries([row], os.environ["RADAR_SUMMARY_MODEL"], os.environ["RADAR_SUMMARY_API_KEY"])
+                  accepted = isinstance(result, list) and len(result) == 1 and isinstance(result[0], dict) and result[0].get("id") == row["id"] and valid_output(result[0], row)
+                  print("CHECK: " + ("VALID_RESPONSE" if accepted else "INVALID_RESPONSE"))
+                  if accepted:
+                      print("Synthetic summary:", result[0]["summary"])
+                      print("Synthetic evidence:", result[0]["evidence"])
+              except urllib.error.HTTPError as exc:
+                  print("CHECK: HTTP_STATUS_" + str(exc.code))
+              except Exception as exc:
+                  print("CHECK: " + type(exc).__name__)
+          PY
