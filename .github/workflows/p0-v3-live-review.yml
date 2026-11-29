@@ -1,0 +1,70 @@
+name: One-time P0 V3 inference and live home review
+on:
+  push:
+    branches: [diagnostics/p0-v3-live-review-20261129]
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Check actual capability alignment without production writes
+        env:
+          RADAR_SUMMARY_API_KEY: ${{ secrets.RADAR_SUMMARY_API_KEY }}
+          RADAR_SUMMARY_MODEL: ${{ vars.RADAR_SUMMARY_MODEL }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from scripts.collect_semantic_summaries import analysis_candidates, reviewed_descriptions, request_product_analysis, analysis_rejection, provider_error_code
+          app=json.loads(Path("site/data/app-updates.json").read_text())
+          candidates=analysis_candidates(app,datetime.now(timezone.utc),reviewed_descriptions(Path("site/creator-intel.js")))
+          targets=["LibTV Codex 插件 1.1.0","Seedream 5.5 now supports 4K","Video and timeline audio translation"]
+          rows=[next((r for r in candidates.values() if r["title"].startswith(t)),None) for t in targets]
+          rows=[r for r in rows if r]
+          print("INPUT COUNT:",len(rows))
+          if not rows or not os.getenv("RADAR_SUMMARY_API_KEY") or not os.getenv("RADAR_SUMMARY_MODEL"):
+              print("CHECK: NO_INPUT_OR_CONFIGURATION")
+          else:
+              try:
+                  result=request_product_analysis(rows,os.environ["RADAR_SUMMARY_MODEL"],os.environ["RADAR_SUMMARY_API_KEY"])
+                  for row in rows:
+                      matches=[x for x in result if isinstance(x,dict) and x.get("id")==row["id"]] if isinstance(result,list) else []
+                      reason=analysis_rejection(matches[0],row) if len(matches)==1 else "missing-or-duplicate"
+                      print("V3 REVIEW:",json.dumps({"title":row["title"],"basis":row["basis"],"rejection":reason,"analysis":matches[0] if not reason else None},ensure_ascii=False))
+                  print("CHECK: COMPLETED")
+              except Exception as exc:
+                  print("CHECK: "+provider_error_code(exc))
+          PY
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Inspect public homepage in a real browser
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install chromium --with-deps
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          const browser=await chromium.launch({headless:true});
+          try {
+            const page=await browser.newPage({viewport:{width:1440,height:900}});
+            const requests=new Set(),errors=[];
+            page.on('request',r=>{const u=new URL(r.url());if(u.pathname.includes('/data/')&&u.pathname.endsWith('.json'))requests.add(u.pathname.split('/').pop())});
+            page.on('pageerror',e=>errors.push(e.name));
+            const start=Date.now();
+            const response=await page.goto('https://ai-luren.github.io/AI-Creator-Radar/',{waitUntil:'domcontentloaded',timeout:30000});
+            await page.getByText('今日建议实验',{exact:false}).first().waitFor({timeout:15000});
+            const text=await page.locator('body').innerText();
+            const panel=page.locator('.overview-panel').filter({hasText:'今日研究入口'}).first();
+            const rows=await panel.locator('.overview-row').count();
+            console.log('LIVE REVIEW:',JSON.stringify({http:response.status(),elapsedToExperimentMs:Date.now()-start,requests:[...requests],errors,researchRows:rows,experiment:text.includes('验证多模态 Agent 意图路由'),officialLinks:await panel.locator('a[href^="https://"]').count()}));
+          } catch(e){console.log('LIVE REVIEW FAILED:',e.name)}
+          finally{await browser.close()}
+          JS
