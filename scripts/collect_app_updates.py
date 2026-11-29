@@ -37,13 +37,16 @@ PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https
                   "tapnow-agent-docs":"https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
                   "flova-agent-docs":"https://www.flova.ai/en/agent-mcp/",
                   "flova-model-directory":"https://www.flova.ai/en/docs/features/generation/models/",
-                  "oiioii-agent-home":"https://www.oiioii.ai/"}
+                  "oiioii-agent-home":"https://www.oiioii.ai/",
+                  "renoise-features":"https://renoise.ai/features"}
 PRODUCT_SURFACE_PARSER_VERSION=2
 LIBTV_PLUGIN_REPO="https://github.com/liblib-ai/marketplace"
 LIBTV_PLUGIN_API="https://api.github.com/repos/liblib-ai/marketplace/commits?sha=main&per_page=30"
 HIGGS_SKILLS_REPO="https://github.com/higgsfield-ai/skills"
 HIGGS_SKILLS_API="https://api.github.com/repos/higgsfield-ai/skills/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=30"
-GITHUB_PRODUCT_APIS={"libtv-codex-plugin":(LIBTV_PLUGIN_REPO,LIBTV_PLUGIN_API),"higgsfield-skills-features":(HIGGS_SKILLS_REPO,HIGGS_SKILLS_API)}
+RENOISE_PLUGIN_REPO="https://github.com/renoise-ai/renoise-plugins-official"
+RENOISE_PLUGIN_API="https://api.github.com/repos/renoise-ai/renoise-plugins-official/releases?per_page=30"
+GITHUB_PRODUCT_APIS={"renoise-plugin-releases":(RENOISE_PLUGIN_REPO,RENOISE_PLUGIN_API),"libtv-codex-plugin":(LIBTV_PLUGIN_REPO,LIBTV_PLUGIN_API),"higgsfield-skills-features":(HIGGS_SKILLS_REPO,HIGGS_SKILLS_API)}
 ALLOWED={"https://jimeng.jianying.com/ai-tool/home",HIGGS_CHANGELOG,*DATED_CHANGELOGS.values(),*PRODUCT_SURFACES.values()}
 VOID={"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
 
@@ -250,6 +253,11 @@ def parse_product_surface(page,source):
                     continue
                 if re.search(r"教程|课程|视频课|电影节|展评|比赛|挑战赛|活动|直播|获奖|作品精选|用户案例|tutorial|course|contest|festival|webinar",label,re.I):
                     continue
+                # Explicit lifecycle notices are observations, not inferred withdrawals.
+                if re.search(r"已下架|正式下架|即将下架|计划下架|停止服务|停止支持|不再提供|\b(?:will be retired|has been retired|is discontinued|will be discontinued|end of support)\b",label,re.I):
+                    if not re.search(r"是否|会不会|可能|风险|如果|传闻|\?|？",label,re.I):
+                        add(label,"首页官方通知",source["url"],stage="lifecycle-notice")
+                    continue
                 if (re.search(r"新增|上新|上线|接入|升级|更新|优化|支持|已开放|正式开放|全新|功能发布|独家首发|\bnew\b|(?<=[\u4e00-\u9fff])New$|\b(?:launch(?:ed)?|introducing|now supports|now available)\b",label,re.I)):
                     # Mixed promo and product headlines are retained only if the
                     # explicit feature/model clause can be separated cleanly.
@@ -272,6 +280,26 @@ def parse_product_surface(page,source):
             add("Flova 官方 Agent 插件 / MCP / Skills","公开开发生态",source["url"])
         if "Flova CLI" in text and "cli.flova.ai" in text:
             add("Flova CLI","公开开发生态",source["url"])
+    elif source["id"]=="renoise-features":
+        if "Renoise Features" not in text or "Core Features" not in text or "Video Tools" not in text:
+            raise ValueError("Renoise feature directory not readable")
+        # Bounded exact first-party functional entrypoints, not SEO/trending
+        # pages or marketing templates; visibility is not launch evidence.
+        known={"/features/renoise-agent":"Renoise Agent",
+               "/features/ai-video-editor":"AI Video Editor",
+               "/features/ai-product-video":"AI Product Video",
+               "/features/ai-video":"AI Video Generation",
+               "/features/ai-storyboard-generator":"AI Storyboard Generator",
+               "/features/ai-image-upscaler":"AI Image Upscaler",
+               "/features/ai-voice-generator":"AI Voice Generator",
+               "/features/ai-song-generator":"AI Song Generator"}
+        for link in parser.links:
+            target=urlsplit(urljoin(source["url"],link["href"]))
+            path=target.path.rstrip("/")
+            if target.scheme=="https" and target.hostname=="renoise.ai" and path in known:
+                add(known[path],"公开功能入口","https://renoise.ai"+path,"catalog-listed")
+        if len(rows)<2:
+            raise ValueError("Renoise feature directory links missing")
     elif source["id"]=="oiioii-agent-home":
         if "OiiOii" not in text or "Oii Studio" not in text:
             raise ValueError("OiiOii public product homepage not readable")
@@ -605,8 +633,6 @@ APPLE_LOOKUP="https://itunes.apple.com/lookup?id=6503676563&country=cn&entity=so
 # Fixed app identities and store regions; never accept arbitrary lookup URLs.
 APPLE_STORES={
     "jimeng-ios-cn":(6503676563,"cn","即梦"),
-    "xiaoyunque-ios-cn":(6746231056,"cn","小云雀"),
-    "pippit-ios-sg":(6756709583,"sg","Pippit"),
     "dreamina-ios-sg":(6749606485,"sg","Dreamina"),
     "gemini-ios-us":(6477489729,"us","Google Gemini"),
 }
@@ -627,7 +653,7 @@ AIPICK_QUERIES={
     ("Higgsfield",None),("Flova",None),("TapNow",None),("LibTV",None),
     ("OiiOii",None),("Lovart",None),("Updream",None),("ShotLab",None),("Renoise",None),("Liblib",None),
     ("MiniMax",None),("Midjourney",None),("ElevenLabs",None),("Dreamina",None),
-    ("小云雀",None),("Pippit",None),("Gemini","ai-products")
+    ("Gemini","ai-products")
 }
 
 
@@ -666,7 +692,9 @@ def release_calendar_age(day, now):
     except (TypeError,ValueError):
         return None
 
-MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","小云雀","Pippit","即梦","Dreamina","Gemini")
+RETIRED_PRODUCT_SOURCE_IDS=frozenset({"xiaoyunque-manual","xiaoyunque-ios-cn","pippit-product","pippit-ios-sg"})
+RETIRED_PRODUCT_BRANDS=frozenset({"小云雀","Pippit"})
+MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini","Renoise","Updream","ShotLab")
 MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|SeedAudio|MAGI|Kling|可灵|Vidu|Wan|HappyHorse|Veo|Gemini|GPT[- ]Image|Nano Banana|Hailuo|海螺|PixVerse|MiniMax|Niji|Midjourney|Suno|ElevenLabs|Scribe|Eleven|HY[- ]?3D)(?:[ -]|\d|$)",re.I)
 def valid_watch_term(term):
     return isinstance(term,str) and len(term)<=80 and bool(MODEL_WATCH_NAME.match(term)) and bool(re.fullmatch(r"[\w .+\-]+",term)) and bool(re.search(r"\d",term))
@@ -848,7 +876,11 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None):
         prior=old.get(spec["id"],{})
         if prior.get("term")!=spec["term"] or prior.get("category")!=spec.get("category") or prior.get("provider","AIPick")!=spec.get("provider","AIPick"):
             prior={}
-        rows.append({**prior,**spec,"queuedAt":prior.get("queuedAt") or stamp})
+        row={**prior,**spec,"queuedAt":prior.get("queuedAt") or stamp}
+        counts=row.get("counts")
+        if isinstance(counts,dict) and isinstance(counts.get("modelWatchBrandMentions"),dict):
+            row["counts"]={**counts,"modelWatchBrandMentions":{k:v for k,v in counts["modelWatchBrandMentions"].items() if k not in RETIRED_PRODUCT_BRANDS}}
+        rows.append(row)
     service=dict(previous.get("service",{}))
     provider_services={k:dict(v) for k,v in previous.get("providerServices",{}).items()}
     if not provider_services and service.get("error"):
@@ -970,6 +1002,43 @@ def parse_libtv_plugin_releases(payload,source):
     return rows
 
 
+
+def parse_renoise_plugin_releases(payload,source):
+    """Published stable release tags, with explicitly user-facing feature notes."""
+    if source.get("id")!="renoise-plugin-releases" or source.get("url")!=RENOISE_PLUGIN_REPO or not isinstance(payload,list):
+        raise ValueError("Unexpected Renoise release source")
+    rows={}
+    for item in payload[:30]:
+        if not isinstance(item,dict) or item.get("draft") is not False or item.get("prerelease") is not False:
+            continue
+        tag=item.get("tag_name","")
+        match=re.fullmatch(r"renoise--v(\d+\.\d+\.\d+)",tag) if isinstance(tag,str) else None
+        stamp=parse_stamp(item.get("published_at"))
+        if not match or not stamp or item.get("html_url")!=RENOISE_PLUGIN_REPO+"/releases/tag/"+tag:
+            continue
+        version=match.group(1)
+        features=[]
+        for line in str(item.get("body") or "").splitlines():
+            m=re.match(r"^\s*[-*]\s+feat(?:\([\w-]+\))?:\s*(.+)",line,re.I)
+            if not m:
+                continue
+            detail=re.split(r"\s+by\s+@|\s+by\s+https?://|\s+in\s+https?://",m.group(1),maxsplit=1)[0]
+            detail=re.sub(r"\s*\("+re.escape(version)+r"\)\s*$","",detail).strip()
+            if 0<len(detail)<=160 and not re.search(r"pricing|discount|coupon|giveaway|subscription|credits",detail,re.I):
+                features.append(detail)
+        if not features:
+            continue
+        key=hashlib.sha256(("renoise-plugin-releases|"+version).encode()).hexdigest()
+        rows[key]={"featureName":"Renoise Agent 插件 "+version+" · "+"；".join(dict.fromkeys(features[:3])),
+                   "publisherCalendarDay":stamp.date().isoformat(),"publisherReleaseAt":stamp.isoformat(),
+                   "productVersion":version,"productArea":"Agent / Skills / 模型路由",
+                   "publisherLabel":"官方 GitHub Release","updateType":"product-release",
+                   "category":"app","claimType":"first-party-plugin-release","sourceUrl":item["html_url"]}
+    if not rows:
+        raise ValueError("No explicit stable Renoise feature releases")
+    return rows
+
+
 def parse_higgs_skills_features(payload,source):
     """Only merged, explicitly user-facing Skills features; not website launches."""
     if source.get("id")!="higgsfield-skills-features" or source.get("url")!=HIGGS_SKILLS_REPO or not isinstance(payload,list):
@@ -1025,7 +1094,7 @@ PRODUCT_DISCOVERY_FEEDS={
     "aiguanchao-featured":"https://aiguanchao.com/feed/featured.xml",
     "kreatorflow-creator-news":"https://kreatorflow.ai/news/rss.xml",
 }
-DISCOVERY_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","小云雀","Pippit","Gemini")
+DISCOVERY_BRANDS=MODEL_WATCH_BRANDS
 def parse_product_discovery_feed(raw,source,now):
     """Public RSS titles and source pointers only; report date is not launch."""
     if PRODUCT_DISCOVERY_FEEDS.get(source.get("id"))!=source.get("url"):
@@ -1097,10 +1166,10 @@ def app_probe_retry_at(exc, now, count):
 def fetch(source):
     is_feed=source.get("type")=="product-discovery-feed"
     is_store=source.get("type")=="apple-store-version"
-    is_plugin=source.get("type") in {"github-plugin-release","github-feature-merge"}
+    is_plugin=source.get("type") in {"github-plugin-release","github-feature-merge","github-tag-release"}
     if is_plugin:
         approved=GITHUB_PRODUCT_APIS.get(source.get("id"))
-        expected={"libtv-codex-plugin":"github-plugin-release","higgsfield-skills-features":"github-feature-merge"}
+        expected={"renoise-plugin-releases":"github-tag-release","libtv-codex-plugin":"github-plugin-release","higgsfield-skills-features":"github-feature-merge"}
         if not approved or source.get("url")!=approved[0] or source.get("type")!=expected.get(source.get("id")):
             raise ValueError("Unapproved GitHub product repository")
         url=approved[1]
@@ -1137,7 +1206,7 @@ def fetch(source):
     if is_feed:
         return parse_product_discovery_feed(data,source,datetime.now(timezone.utc))
     if is_plugin:
-        return (parse_higgs_skills_features if source['id']=='higgsfield-skills-features' else parse_libtv_plugin_releases)(json.loads(data),source)
+        return {'renoise-plugin-releases':parse_renoise_plugin_releases,'higgsfield-skills-features':parse_higgs_skills_features,'libtv-codex-plugin':parse_libtv_plugin_releases}[source['id']](json.loads(data),source)
     if source.get("type")=="higgs-changelog":
         return parse_higgs_changelog(data.decode("utf-8"),source)
     if source.get("type")=="dated-changelog":
@@ -1523,7 +1592,7 @@ def propagation_source_learning(config,previous,snapshots,releases,now):
     for row in (previous or {}).get("observations",[]):
         if not isinstance(row,dict) or not isinstance(row.get("source"),dict) or not isinstance(row.get("day"),str):
             continue
-        if oldest<=row["day"]<=latest and isinstance(row.get("eventKey"),str) and row["source"].get("id"):
+        if row.get("brand") not in RETIRED_PRODUCT_BRANDS and oldest<=row["day"]<=latest and isinstance(row.get("eventKey"),str) and row["source"].get("id"):
             ledger[(row["source"]["id"],row["eventKey"])]=row
     brands=MODEL_WATCH_BRANDS
     models=[]
@@ -1575,9 +1644,24 @@ def propagation_source_learning(config,previous,snapshots,releases,now):
         c=candidates.setdefault(source["id"],{**source,"distinctEvents":0,"brands":set(),"lastPublishedDay":row["day"]})
         c["distinctEvents"]+=1
         c["brands"].add(row["brand"])
-    rows=[{**c,"brands":sorted(c["brands"])} for c in candidates.values()]
-    rows.sort(key=lambda x:(x["distinctEvents"],x["lastPublishedDay"],x["id"]),reverse=True)
-    return {"windowDays":30,"observations":observations,"candidates":rows[:60],"policy":"Named relevant events only; upstream-attributed labels are not verified authors. Repeated coverage is not cooperation. No automatic subscriptions."}
+    # Score independent observed event contribution, not number of reposts.
+    event_sources={}
+    source_events={}
+    for row in observations:
+        sid=row["source"]["id"]
+        event_sources.setdefault(row["eventKey"],set()).add(sid)
+        source_events.setdefault(sid,set()).add(row["eventKey"])
+    rows=[]
+    for c in candidates.values():
+        keys=source_events[c["id"]]
+        exclusive=sum(len(event_sources[k])==1 for k in keys)
+        recent=sum(row["source"]["id"]==c["id"] and row["day"]>=(today-timedelta(days=6)).isoformat() for row in observations)
+        rows.append({**c,"brands":sorted(c["brands"]),"exclusiveObservedEvents":exclusive,
+                     "sharedObservedEvents":len(keys)-exclusive,"recentSevenDayEvents":recent})
+    # Observed recent and exclusive yield is useful for discovery, but never
+    # a reliability/author-verification score. Preserve bounded ledger and ties.
+    rows.sort(key=lambda x:(x["recentSevenDayEvents"],x["exclusiveObservedEvents"],x["distinctEvents"],x["lastPublishedDay"],x["id"]),reverse=True)
+    return {"windowDays":30,"observations":observations,"candidates":rows[:60],"policy":"Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."}
 
 
 def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releases=None,snapshots=None):
@@ -1586,7 +1670,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
     stamp=now.isoformat(timespec="seconds")
     prior={s["id"]:s for s in previous.get("sources",[])}
     events={e["id"]:correct_model_improvement(e) if e.get("sourceId")=="higgsfield-changelog" else e
-            for e in previous.get("events",[]) if e.get("claimType")!="external-product-report" or (parse_stamp(e.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7)}
+            for e in previous.get("events",[]) if e.get("sourceId") not in RETIRED_PRODUCT_SOURCE_IDS and (e.get("claimType")!="external-product-report" or (parse_stamp(e.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7))}
     targeted=collect_targeted(config.get("targetedDiscovery"),previous.get("targetedDiscovery",{}),now,target_fetcher,releases)
     sources=[]
     for spec in config["sources"]:
@@ -1694,6 +1778,27 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                        "reviewedObservations":len(config.get("reviewedObservations",[]))},
             "policy":"App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only."}
 
+def competitor_gap_diagnostics(config,result,now):
+    """Per-brand source and query gaps, never infer no product updates."""
+    today=china_calendar_day(now).isoformat()
+    queries=result.get("targetedDiscovery",{}).get("queries",[])
+    rows=[]
+    for brand in MODEL_WATCH_BRANDS:
+        sources=[s for s in result.get("sources",[]) if s.get("vendor")==brand or brand=="即梦" and s.get("vendor")=="字节跳动" and str(s.get("id","")).startswith("jimeng")]
+        readable=[s for s in sources if s.get("type")!="navigation-only" and s.get("role")!="discovery"]
+        successful=[s for s in readable if (stamp:=parse_stamp(s.get("lastSuccessAt"))) and now-timedelta(days=1)<=stamp<=now and s.get("status")=="observed"]
+        qrows=[q for q in queries if not q.get("modelWatch") and q.get("term")==brand]
+        fresh=[q for q in qrows if q.get("status") in {"observed","unchanged"} and (stamp:=parse_stamp(q.get("lastSuccessAt"))) and now-timedelta(days=1)<=stamp<=now]
+        gaps=[]
+        if not readable:gaps.append("official-source-missing")
+        elif not successful:gaps.append("official-read-stale-or-unavailable")
+        if not qrows:gaps.append("aggregate-query-missing")
+        elif {q.get("provider","AIPick") for q in fresh}!={"AIHOT","AIPick"}:gaps.append("aggregate-query-incomplete")
+        if fresh and not any((q.get("counts") or {}).get(k,0)>0 for q in fresh for k in ("selectedProductFeatures","selectedModelIntegrations","selectedCreatorSignals")):gaps.append("no-relevant-aggregate-sample")
+        rows.append({"brand":brand,"readableOfficialSources":len(readable),"freshOfficialReads":len(successful),"configuredQueries":len(qrows),"freshAggregateProviders":sorted({q.get("provider","AIPick") for q in fresh}),"gaps":gaps})
+    return {"day":today,"brands":rows,"policy":"Source/query health sample only; not independent event recall, not evidence that no update exists."}
+
+
 def refresh_platform_coverage(config, result, data_dir, now):
     """Rebuild derived coverage from the final on-disk snapshots, without network IO."""
     if result.get("schema")!="app-updates/v1":
@@ -1704,7 +1809,14 @@ def refresh_platform_coverage(config, result, data_dir, now):
             snapshots[provider]=json.loads((data_dir/filename).read_text(encoding="utf-8"))
         except (OSError,ValueError):
             pass
-    return {**result,"platformCoverage":snapshot_platform_coverage(config.get("monitoredPlatforms",[]),snapshots,now)}
+    # Recompute learning from the final upstream snapshots, including coverage-only runs.
+    try:
+        releases=json.loads((data_dir/"model-releases-30d.json").read_text(encoding="utf-8")).get("items",[])
+    except (OSError,ValueError,TypeError,AttributeError):
+        releases=[]
+    return {**result,"platformCoverage":snapshot_platform_coverage(config.get("monitoredPlatforms",[]),snapshots,now),
+            "propagationSources":propagation_source_learning(config,result.get("propagationSources",{}),snapshots,releases,now),
+            "competitorGapDiagnostics":competitor_gap_diagnostics(config,result,now)}
 
 
 def main():

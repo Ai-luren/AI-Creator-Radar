@@ -38,8 +38,11 @@ class CreatorIntelTests(unittest.TestCase):
             with self.assertRaises(ValueError):reader.intel_endpoint(provider,mode,term)
         self.assertIn("q=LibTV",reader.intel_endpoint("AIPick","competitors","LibTV"))
 
-    def test_brand_reader_starts_from_editorial_selection(self):
+    def test_brand_reader_recalls_all_but_overview_remains_selected(self):
         url=reader.intel_endpoint("AIHOT","competitors","Higgsfield")
-        self.assertIn("mode=selected",url)
+        self.assertIn("mode=all",url)
+        self.assertIn("mode=selected",reader.intel_endpoint("AIHOT","competitors",""))
+        self.assertIn("mode=selected",reader.intel_endpoint("AIPick","vendors","MiniMax"))
+        self.assertIn("mode=selected",reader.intel_endpoint("AIPick","cases",""))
         self.assertIn("q=Higgsfield",url)
         self.assertIn("by=published",url)
