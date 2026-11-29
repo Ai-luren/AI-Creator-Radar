@@ -431,6 +431,12 @@ class ChangelogText(VisibleText):
         else:
             self.tokens.append(("text",value))
 
+def summary_body_fields(parts):
+    body=" ".join(" ".join(parts).split())
+    # Skip rather than truncate: omitted context can change the meaning.
+    return {"_summaryBody":body} if 12<=len(body)<=2200 else {}
+
+
 def changelog_body_summary(title, body):
     """Conservative offline paraphrases of explicit, complete capability sentences.
 
@@ -517,7 +523,7 @@ def parse_higgs_changelog(page,source):
         key=hashlib.sha256((row["day"]+"|"+title).encode()).hexdigest()
         output[key]={"featureName":title,"publisherCalendarDay":row["day"],"updateType":kind,
                      "productArea":product,"publisherLabel":stage,"category":"app",
-                     "claimType":"first-party-product-changelog",**changelog_body_summary(title,row["tags"][2:])}
+                     "claimType":"first-party-product-changelog",**changelog_body_summary(title,row["tags"][2:]),**summary_body_fields(row["tags"][2:])}
     if not output:
         raise ValueError("No relevant dated product changelog entries")
     return dict(list(output.items())[:MAX_CHANGELOG_ROWS])
@@ -556,7 +562,7 @@ def parse_month_changelog(page,source):
         output[key]={"featureName":row["title"],"productVersion":row["version"],
                      "publisherCalendarMonth":row["month"],"datePrecision":"month",
                      "updateType":"product-release","productArea":"平台版本","publisherLabel":"Changelog",
-                     "category":"app","claimType":"first-party-product-milestone",**changelog_body_summary(row["title"],row["body"])}
+                     "category":"app","claimType":"first-party-product-milestone",**changelog_body_summary(row["title"],row["body"]),**summary_body_fields(row["body"])}
         # Preserve individually named new render backends in this version's
         # explicitly dated paragraph. The month is not a precise launch date.
         for paragraph in row["body"]:
@@ -654,6 +660,7 @@ def parse_dated_changelog(page,source):
                      **({"publisherCalendarDay":row["day"],"claimType":"first-party-product-changelog"} if row["day"] else
                         {"publisherCalendarMonth":row["month"],"datePrecision":"month","claimType":"first-party-product-milestone"})}
         output[key].update(changelog_body_summary(title,row["body"]))
+        output[key].update(summary_body_fields(row["body"]))
         if row["version"]:
             output[key]["productVersion"]=row["version"]
     if not output:
@@ -1028,7 +1035,7 @@ def parse_libtv_plugin_releases(payload,source):
                    "publisherCalendarDay":stamp.date().isoformat(),"publisherCommitAt":stamp.isoformat(),
                    "productVersion":version,"productArea":"Codex / MCP / Skills",
                    "publisherLabel":"官方插件发布提交","updateType":"product-release",
-                   "category":"app","claimType":"first-party-plugin-release","sourceUrl":url}
+                   "category":"app","claimType":"first-party-plugin-release","sourceUrl":url,**summary_body_fields([detail or ""])}
     if not rows:
         raise ValueError("No explicit production plugin version release commits")
     return rows
@@ -1065,7 +1072,7 @@ def parse_renoise_plugin_releases(payload,source):
                    "publisherCalendarDay":stamp.date().isoformat(),"publisherReleaseAt":stamp.isoformat(),
                    "productVersion":version,"productArea":"Agent / Skills / 模型路由",
                    "publisherLabel":"官方 GitHub Release","updateType":"product-release",
-                   "category":"app","claimType":"first-party-plugin-release","sourceUrl":item["html_url"]}
+                   "category":"app","claimType":"first-party-plugin-release","sourceUrl":item["html_url"],**summary_body_fields(features[:3])}
     if not rows:
         raise ValueError("No explicit stable Renoise feature releases")
     return rows
@@ -1100,7 +1107,7 @@ def parse_higgs_skills_features(payload,source):
         rows[key]={"featureName":"Higgsfield Skills · "+name,"publisherCalendarDay":stamp.date().isoformat(),
                    "publisherCommitAt":stamp.isoformat(),"productArea":"Agent / Skills",
                    "publisherLabel":"官方功能合并记录","updateType":"product-feature","category":"app",
-                   "claimType":"first-party-developer-change","sourceUrl":url}
+                   "claimType":"first-party-developer-change","sourceUrl":url,**summary_body_fields([body])}
     if not rows:
         raise ValueError("No explicit merged user-facing Skills features")
     return rows
@@ -1696,7 +1703,7 @@ def propagation_source_learning(config,previous,snapshots,releases,now):
     return {"windowDays":30,"observations":observations,"candidates":rows[:60],"policy":"Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."}
 
 
-def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releases=None,snapshots=None):
+def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releases=None,snapshots=None,summary_queue=None):
     if previous and previous.get("schema")!="app-updates/v1":
         raise ValueError("Unexpected app updates schema")
     stamp=now.isoformat(timespec="seconds")
@@ -1765,6 +1772,8 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
         # delisting; preserve historical observations, track only current view.
         merged={k:{**v,"visibleInLatestRead":False} for k,v in entries.items()}
         for k,value in fresh.items():
+            value=dict(value)
+            body=value.pop("_summaryBody","")
             prev=entries.get(k,{})
             merged[k]={**value,"firstObservedAt":prev.get("firstObservedAt") or stamp,"lastObservedAt":stamp,"visibleInLatestRead":True}
             if k in entries and value.get("claimType") in {"first-party-product-changelog","first-party-product-milestone"}:
@@ -1801,11 +1810,27 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                 eid=hashlib.sha256((spec["id"]+"|"+k+"|"+stamp).encode()).hexdigest()
                 events[eid]={"id":eid,"sourceId":spec["id"],"sourceUrl":spec["url"],"kind":kind,
                              "observedAt":stamp,"releaseDate":None,**value}
+            # Only exact first-party dated events may supply semantic summary evidence.
+            if value.get("claimType") in {"first-party-product-changelog","first-party-product-milestone","first-party-plugin-release","first-party-developer-change"}:
+                eid=hashlib.sha256((spec["id"]+"|"+k+"|"+str(prev.get("firstObservedAt") or stamp)).encode()).hexdigest()
+                event=events.get(eid)
+                if event and event.get("sourceId")==spec["id"] and event.get("featureName")==value.get("featureName") and event.get("publisherCalendarDay")==value.get("publisherCalendarDay") and event.get("publisherCalendarMonth")==value.get("publisherCalendarMonth") and event.get("sourceUrl")==value.get("sourceUrl",spec["url"]):
+                    digest=hashlib.sha256(body.encode()).hexdigest() if body else None
+                    if event.get("semanticEvidenceHash")!=digest:
+                        event={k2:v2 for k2,v2 in event.items() if k2 not in {"semanticSummaryZh","semanticSummaryModel","semanticEvidenceHash"}}
+                    if digest:
+                        event={**event,"semanticEvidenceHash":digest}
+                    events[eid]=event
+                    day=value.get("publisherCalendarDay","")
+                    oldest=(china_calendar_day(now)-timedelta(days=6)).isoformat()
+                    if summary_queue is not None and digest and oldest<=day<=china_calendar_day(now).isoformat() and not event.get("semanticSummaryZh"):
+                        summary_queue.append({"id":eid,"day":day,"title":value.get("featureName",""),"sourceUrl":event["sourceUrl"],"hash":digest,"body":body})
         sources.append({**row,"entries":merged,"checkedAt":stamp,"lastSuccessAt":stamp,"status":"observed",
                         "error":None,"deferred":False,"consecutiveFailures":0,
                         "nextAttemptAt":(now+timedelta(minutes=spec["minIntervalMinutes"])).isoformat()})
     return {"schema":"app-updates/v1","checkedAt":stamp,"sources":sources,"targetedDiscovery":targeted,
             "reviewedObservations":config.get("reviewedObservations",[]),
+            **({"semanticSummaryStatus":previous["semanticSummaryStatus"]} if "semanticSummaryStatus" in previous else {}),
             "propagationSources":propagation_source_learning(config,previous.get("propagationSources",{}),snapshots,releases,now),
             "events":sorted(events.values(),key=lambda e:(e["observedAt"],e["id"]),reverse=True),
             "summary":{"configuredSources":len(config["sources"]),"successfulThisRun":sum(not s.get("deferred") and s["status"]=="observed" for s in sources),
@@ -1864,13 +1889,15 @@ def main():
     read=lambda path:json.loads(path.read_text(encoding="utf-8"))
     config=read(ROOT/"config/app-update-sources.json")
     previous=read(OUTPUT) if OUTPUT.exists() else {}
+    queue_path=os.environ.get("RADAR_SUMMARY_QUEUE")
+    queue=[] if queue_path and not a.dry_run and not a.coverage_only else None
     if a.coverage_only:
         # No source probe, query budget use or mutation of collector timestamps.
         result=previous
     else:
         release_path=ROOT/"site/data/model-releases-30d.json"
         releases=read(release_path).get("items",[]) if release_path.exists() else []
-        result=collect(config,previous,datetime.now(timezone.utc),releases=releases,snapshots=read_selected_snapshots(ROOT/"site/data"))
+        result=collect(config,previous,datetime.now(timezone.utc),releases=releases,snapshots=read_selected_snapshots(ROOT/"site/data"),summary_queue=queue)
     result=refresh_platform_coverage(config,result,ROOT/"site/data",datetime.now(timezone.utc))
     print("Platform coverage:",json.dumps(result["platformCoverage"],ensure_ascii=False))
     if not a.coverage_only:
@@ -1882,6 +1909,11 @@ def main():
         write_json(a.report,result)
     if not a.dry_run:
         write_json(OUTPUT,result)
+        if queue is not None:
+            try:
+                Path(queue_path).write_text(json.dumps(queue,ensure_ascii=False),encoding="utf-8")
+            except OSError:
+                print("Optional semantic summary queue unavailable")
     return 0
 if __name__=="__main__":
     raise SystemExit(main())
