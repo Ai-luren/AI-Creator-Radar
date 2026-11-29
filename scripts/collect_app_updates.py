@@ -1778,7 +1778,17 @@ def official_freshness_fallback(spec,old,targeted,now):
         return False
     last=parse_stamp(old.get("lastSuccessAt"))
     if last:
-        return last<=now-timedelta(hours=24)
+        if last<=now-timedelta(hours=24):
+            return True
+        # Dated logs have independent release value during an upstream outage.
+        # Their existing nextAttemptAt and source circuit are enforced by collect().
+        if spec.get("type") in {"higgs-changelog","dated-changelog"}:
+            return any(
+                q.get("id") in spec["aggregateQueryIds"]
+                and targeted.get("providerServices",{}).get(q.get("provider","AIPick"),{}).get("error")
+                for q in targeted.get("queries",[])
+            )
+        return False
     # New official source: retain aggregate-first bootstrap unless the relevant
     # provider is failing or the initial query has waited a full day.
     for q in targeted.get("queries",[]):

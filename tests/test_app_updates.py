@@ -965,6 +965,37 @@ class OfficialFreshnessFallbackTests(unittest.TestCase):
         self.assertFalse(official_freshness_fallback(spec,{"lastSuccessAt":(now-timedelta(hours=12)).isoformat()},target,now))
 
 
+    def test_due_dated_log_bypasses_failed_aggregate_but_respects_own_cooldown(self):
+        from scripts.collect_app_updates import collect, official_freshness_fallback
+        now=datetime(2026,11,29,12,tzinfo=timezone.utc)
+        spec={"id":"flova-changelog","name":"Flova","vendor":"Flova","type":"dated-changelog","url":"https://www.flova.ai/en/docs/changelog/","minIntervalMinutes":360,"links":[],"aggregateQueryIds":["a","b"]}
+        queries=[{"id":"a","term":"Flova","provider":"AIHOT"},{"id":"b","term":"Flova","provider":"AIPick"}]
+        cfg={"sources":[spec],"targetedDiscovery":{"intervalMinutes":720,"globalIntervalMinutes":25,"queries":queries}}
+        source={**spec,"lastSuccessAt":(now-timedelta(hours=7)).isoformat(),"status":"observed","entries":{},"nextAttemptAt":(now-timedelta(hours=1)).isoformat()}
+        target={"queries":queries,"providerServices":{"AIHOT":{"error":"HTTPError","consecutiveFailures":4,"nextAttemptAt":(now+timedelta(hours=2)).isoformat()}}}
+        self.assertTrue(official_freshness_fallback(spec,source,target,now))
+        self.assertFalse(official_freshness_fallback(spec,source,{**target,"providerServices":{}},now))
+        self.assertFalse(official_freshness_fallback({**spec,"type":"product-surface"},source,target,now))
+        old={"schema":"app-updates/v1","sources":[source],"events":[],"targetedDiscovery":target}
+        calls=[]
+        def fetch(row):
+            calls.append(row["id"])
+            return {"event":{"featureName":"New Feature","publisherCalendarDay":"2026-11-29","claimType":"first-party-product-changelog","updateType":"product-feature","sourceUrl":spec["url"]}}
+        def target_fetch(row,etag):
+            self.assertNotEqual(row["provider"],"AIHOT")
+            return {"items":0,"selectedProductFeatures":0,"selectedModelIntegrations":0},"tag"
+        result=collect(cfg,old,now,fetch,target_fetch)
+        self.assertEqual(calls,["flova-changelog"])
+        self.assertIn("officialFreshnessFallback",result["sources"][0])
+        self.assertEqual(result["events"][0]["publisherCalendarDay"],"2026-11-29")
+        calls.clear()
+        collect(cfg,result,now+timedelta(minutes=30),fetch,target_fetch)
+        self.assertEqual(calls,[])
+        old["sources"][0].update(status="probe-unavailable",consecutiveFailures=2,checkedAt=now.isoformat(),nextAttemptAt=(now+timedelta(days=7)).isoformat())
+        collect(cfg,old,now,fetch,target_fetch)
+        self.assertEqual(calls,[])
+
+
 class TargetProviderFailurePolicyTests(unittest.TestCase):
     def test_repeated_forbidden_opens_circuit_but_rate_limit_respects_reset(self):
         from scripts.collect_app_updates import targeted_failure_policy
