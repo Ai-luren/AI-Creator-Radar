@@ -4,7 +4,7 @@ Runs before persistence/publication: cannot certify its own deployment or start
 the seven-day production clock. Missing measurements are never green.
 """
 from collections import Counter
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from statistics import median
 
 try:
@@ -109,6 +109,64 @@ def retained_feed_latency(data, now):
             "medianSeconds":median(seconds) if seconds else None,"maxSeconds":max(seconds,default=None),
             "excluded":dict(sorted(excluded.items())),"rows":rows,
             "policy":"Retained precise official feed article publication to first recorded observation; includes historical backfill, excludes unknown and missed events. Not independent same-stage event latency, live publication time or a two-hour SLA denominator."}
+
+
+def product_calendar_latency(data, now):
+    """Observed dated competitor records only; not independent recall or hour-level SLA."""
+    china=timezone(timedelta(hours=8))
+    today=now.astimezone(china).date()
+    oldest=today-timedelta(days=6)
+    app=data.get("app_updates",{})
+    sources={s["id"]:s for s in app.get("sources",[]) if s.get("role")=="competitor"}
+    claims={"first-party-product-changelog","first-party-product-milestone",
+            "first-party-plugin-release","first-party-developer-change"}
+    live_kinds={"new-changelog-entry","new-product-milestone","new-plugin-release","new-developer-change"}
+    groups={"newRecords":[],"baselineOrBackfill":[]}
+    excluded=Counter()
+    events=app.get("events",[])
+    ids=Counter(r.get("id") for r in events)
+    for row in events:
+        source=sources.get(row.get("sourceId"))
+        if source is None or row.get("claimType") not in claims:
+            continue
+        raw=row.get("publisherCalendarDay")
+        try:
+            day=date.fromisoformat(raw)
+            if raw!=day.isoformat():
+                raise ValueError("not a calendar day")
+        except (TypeError,ValueError):
+            excluded["missing-day-precision"]+=1
+            continue
+        if not oldest<=day<=today:
+            continue
+        first=stamp(row.get("observedAt"))
+        if not first or first>now or first.astimezone(china).date()<day:
+            excluded["invalid-observation-chronology"]+=1
+            continue
+        if not row.get("id") or ids[row["id"]]!=1:
+            excluded["missing-or-duplicate-id"]+=1
+            continue
+        kind=row.get("kind","")
+        if kind in live_kinds:
+            cohort="newRecords"
+        elif kind.startswith("baseline-") or kind=="historical-changelog-backfill":
+            cohort="baselineOrBackfill"
+        else:
+            excluded["unknown-observation-kind"]+=1
+            continue
+        groups[cohort].append({"id":row["id"],"brand":source.get("vendor"),"publisherDay":raw,
+                               "firstRecordedAt":first.isoformat(),
+                               "calendarLagDays":(first.astimezone(china).date()-day).days})
+    def summarize(rows):
+        days=[r["calendarLagDays"] for r in rows]
+        return {"observedRecords":len(days),"sameOrNextCalendarDay":sum(d<=1 for d in days),
+                "medianCalendarDays":median(days) if days else None,
+                "maxCalendarDays":max(days,default=None),"rows":sorted(rows,key=lambda r:r["id"])}
+    return {"status":"observed-only" if any(groups.values()) else "no-eligible-observations",
+            "windowStart":oldest.isoformat(),"windowEnd":today.isoformat(),
+            **{k:summarize(v) for k,v in groups.items()},
+            "excluded":dict(sorted(excluded.items())),
+            "policy":"Publisher calendar day versus first recorded China calendar day; only observed dated competitor records, not deduplicated independent events, missed events, exact hours, 24-hour SLA or live publication time. Baseline and backfill are separate; reviewed media and undated surfaces excluded."}
 
 
 # Frozen before the new collector instrumentation; older publications are
@@ -239,6 +297,7 @@ def measure(data,report,now):
     }
     gates["priorityDiscoveryLatency"]["retainedFeedDiagnostic"]=retained_feed_latency(data,now)
     gates["priorityDiscoveryLatency"]["prospectiveFeedDiagnostic"]=prospective_feed_latency(data,now)
+    gates["priorityDiscoveryLatency"]["productCalendarDiagnostic"]=product_calendar_latency(data,now)
     gates["automaticRepairRate"]["observedBatchIncidentDiagnostic"]=incident_summary(data.get("health",{}).get("incidents",[]),now)
     fact_review=review_fact_sample(data)
     if fact_review:
