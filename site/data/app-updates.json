@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-29T13:33:05+00:00",
+  "checkedAt": "2026-11-29T13:43:13+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -7221,7 +7221,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-29T13:33:05+00:00",
+    "checkedAt": "2026-11-29T13:43:13+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8919,6 +8919,14 @@
       "note": "官方专题描述 Seedream 5.0 Pro 交互编辑和图层操作；受支持功能及账户范围另查。"
     }
   ],
+  "productDesignAnalysis": {},
+  "productAnalysisStatus": {
+    "version": 2,
+    "attemptDay": "2026-11-29",
+    "requested": 6,
+    "accepted": 0,
+    "status": "provider-unavailable"
+  },
   "propagationSources": {
     "windowDays": 30,
     "observations": [],
@@ -16507,7 +16515,7 @@
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "platformCoverage": {
-    "checkedAt": "2026-11-29T13:33:09+00:00",
+    "checkedAt": "2026-11-29T13:43:17+00:00",
     "window": "7d",
     "sources": [
       {
@@ -16840,109 +16848,5 @@
       }
     ],
     "policy": "Source/query health sample only; not independent event recall, not evidence that no update exists."
-  },
-  "productAnalysisStatus": {
-    "attemptDay": "2026-11-29",
-    "requested": 6,
-    "accepted": 6,
-    "status": "generated"
-  },
-  "productDesignAnalysis": {
-    "d7ea6ca3c0008bda60de8b7300b2a9d7dcbafa7b00bf33e1999fb4fb44866ba0": {
-      "input": {
-        "id": "d7ea6ca3c0008bda60de8b7300b2a9d7dcbafa7b00bf33e1999fb4fb44866ba0",
-        "day": "2026-11-27",
-        "brand": "LibTV",
-        "title": "LibTV Codex 插件 1.1.0 · 新增 libtv-use 顶层通用创作与模型路由技能",
-        "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
-        "basis": "新增 libtv-use 通用创作入口，统一生图、生视频、音频、多模型评测、画布及资产管理，并按意图分流到导演提案、白模运镜和配乐广告 Skill。"
-      },
-      "analysis": {
-        "id": "d7ea6ca3c0008bda60de8b7300b2a9d7dcbafa7b00bf33e1999fb4fb44866ba0",
-        "pain": "多模态创作工具分散，在生图、视频与音频间切换导致工作流割裂，难以统一管理资产。",
-        "idea": "在Renoise中集成统一创作入口，通过脚本将多模型生成任务直接映射至音轨或采样器。",
-        "test": "记录用户在Renoise内完成从文本生成音频到导入采样器的时间，对比传统手动导入流程。"
-      }
-    },
-    "6a3ce4e2c4373a964c5e75a3b4b2db721d30be5c9ca86ab6ff8c74d1eacdb2b2": {
-      "input": {
-        "id": "6a3ce4e2c4373a964c5e75a3b4b2db721d30be5c9ca86ab6ff8c74d1eacdb2b2",
-        "day": "2026-11-26",
-        "brand": "Higgsfield",
-        "title": "Seedream 5.5 now supports 4K",
-        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "Higgsfield 将 Seedream 5.5 的分辨率选项扩展至 4K，适合更高分辨率的图像输出。"
-      },
-      "analysis": {
-        "id": "6a3ce4e2c4373a964c5e75a3b4b2db721d30be5c9ca86ab6ff8c74d1eacdb2b2",
-        "pain": "高分辨率视频素材的音频同步与后期处理复杂，缺乏针对大尺寸视觉内容的音频对齐工具。",
-        "idea": "开发Renoise插件，支持根据4K视频帧率自动调整音频采样率与同步点，确保视听精准匹配。",
-        "test": "测试在4K视频导入后，音频轨道自动对齐帧率的准确性，测量手动微调音频的时间消耗。"
-      }
-    },
-    "6af23412ecd2299e1db911daff9f073e1f58a43b4e21dbec0abe4218235735a5": {
-      "input": {
-        "id": "6af23412ecd2299e1db911daff9f073e1f58a43b4e21dbec0abe4218235735a5",
-        "day": "2026-11-24",
-        "brand": "Higgsfield",
-        "title": "MAGI-2",
-        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "Higgsfield 日志确认接入 MAGI-2。该模型原生支持音视频联合生成，官方模型规格最高 1080p、30 秒；平台实际参数与开放范围以其入口为准。"
-      },
-      "analysis": {
-        "id": "6af23412ecd2299e1db911daff9f073e1f58a43b4e21dbec0abe4218235735a5",
-        "pain": "音视频联合生成模型输出的音频轨道往往缺乏后期编辑灵活性，难以进行精细化混音。",
-        "idea": "构建Renoise桥接工具，将联合生成的音视频流自动拆分为独立音轨并导入Renoise工程。",
-        "test": "对比用户手动分离音频与使用插件自动导入后的混音准备时间，评估工作效率提升幅度。"
-      }
-    },
-    "4a733ce2a6f2978e8155bc292ca5c97ca3336702e6c9bdae686d499fffb4b00b": {
-      "input": {
-        "id": "4a733ce2a6f2978e8155bc292ca5c97ca3336702e6c9bdae686d499fffb4b00b",
-        "day": "2026-11-24",
-        "brand": "Flova",
-        "title": "Video and timeline audio translation",
-        "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-        "basis": "翻译视频中的中英文对白，保留画面并生成可编辑的翻译副本。"
-      },
-      "analysis": {
-        "id": "4a733ce2a6f2978e8155bc292ca5c97ca3336702e6c9bdae686d499fffb4b00b",
-        "pain": "跨语言视频翻译后，音频对白与原视频节奏不匹配，导致后期剪辑需要反复调整时间轴。",
-        "idea": "设计Renoise时间轴同步插件，根据翻译后的对白长度自动生成音频伸缩或节奏标记。",
-        "test": "测量用户在翻译对白后，使用插件自动对齐音频与视频节奏的成功率及耗时。"
-      }
-    },
-    "0eeb44e8834f094088667e6d322588e520c14e71061d8a7efe77bb85976e196a": {
-      "input": {
-        "id": "0eeb44e8834f094088667e6d322588e520c14e71061d8a7efe77bb85976e196a",
-        "day": "2026-11-24",
-        "brand": "Flova",
-        "title": "Audio processing and track separation",
-        "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-        "basis": "可移除人声或背景音乐，也可将人声、音乐、音效分别拆成轨道。"
-      },
-      "analysis": {
-        "id": "0eeb44e8834f094088667e6d322588e520c14e71061d8a7efe77bb85976e196a",
-        "pain": "从复杂音频中提取特定人声或音效极其耗时，且提取后的音频质量难以直接用于采样。",
-        "idea": "集成轨道分离算法至Renoise采样器，实现一键将音频文件拆分为独立轨道并自动切片。",
-        "test": "测试用户从混合音频中提取人声并将其转化为可演奏采样乐器的时间，对比传统手动处理。"
-      }
-    },
-    "1158c24715a77ac0d2a9997db6cd777dbbf9860f07660deb9b6bb452c5df26e8": {
-      "input": {
-        "id": "1158c24715a77ac0d2a9997db6cd777dbbf9860f07660deb9b6bb452c5df26e8",
-        "day": "2026-11-23",
-        "brand": "Flova",
-        "title": "Submit generation and upscale tasks in parallel",
-        "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-        "basis": "原任务继续执行时，可以用相同参数再次提交生成或超分任务。"
-      },
-      "analysis": {
-        "id": "1158c24715a77ac0d2a9997db6cd777dbbf9860f07660deb9b6bb452c5df26e8",
-        "pain": "在Renoise中进行音频渲染或处理时，单线程任务导致等待时间过长，无法同时进行创作。",
-        "idea": "引入并行任务队列管理器，允许在后台异步处理多个音频渲染或超分任务，不阻塞主界面。",
-        "test": "记录用户在后台并行处理任务时，主界面操作的响应延迟，评估多任务处理的流畅度。"
-      }
-    }
   }
 }
