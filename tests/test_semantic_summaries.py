@@ -167,3 +167,27 @@ class SemanticHotDigestTests(unittest.TestCase):
         self.assertFalse(valid_hot_group({**self.result,"summary":"该模型支持高达999秒的原生视频输出。"},rows))
         rows["AIHOT:a"]["title"]="Orbit 2 视频模型内测预告"
         self.assertFalse(valid_hot_group(self.result,rows))
+
+
+class ProviderDiagnosticsTests(unittest.TestCase):
+    def test_error_codes_are_sanitized_and_distinguish_quota(self):
+        from scripts.collect_semantic_summaries import provider_error_code,ProviderResponseError
+        import urllib.error
+        for code,expected in [(429,"http-quota-or-rate-limit"),(403,"http-forbidden"),(404,"http-model-not-found"),(503,"http-server-error")]:
+            self.assertEqual(provider_error_code(urllib.error.HTTPError("https://example.org/secret",code,"secret",{},None)),expected)
+        self.assertEqual(provider_error_code(TimeoutError("secret")),"network-timeout")
+        self.assertEqual(provider_error_code(ProviderResponseError("incomplete-max-tokens")),"incomplete-max-tokens")
+        self.assertEqual(provider_error_code(ValueError("secret")),"invalid-response")
+
+    def test_hot_error_keeps_daily_cap_and_safe_diagnostic(self):
+        from scripts.collect_semantic_summaries import enrich_hot_digest
+        import urllib.error
+        now=datetime(2026,11,29,12,tzinfo=timezone.utc)
+        snapshots={"AIHOT":{"items":[{"id":"a","title":"Orbit 2 视频模型正式发布","summary":"厂商公告介绍参考图生成视频功能。","publishedAt":"2026-11-29T02:00:00Z","selected":True,"links":{"original":"https://example.org/a"}}]}}
+        doc={}
+        def fail(_):
+            raise urllib.error.HTTPError("https://example.org/secret",429,"secret",{},None)
+        self.assertTrue(enrich_hot_digest(doc,snapshots,now,fail))
+        self.assertEqual(doc["semanticHotDigest"]["errorCode"],"http-quota-or-rate-limit")
+        self.assertNotIn("secret",str(doc))
+        self.assertFalse(enrich_hot_digest(doc,snapshots,now,lambda _:self.fail("retry")))
