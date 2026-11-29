@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-29T02:17:57+00:00",
+  "checkedAt": "2026-11-29T03:02:55+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2036,7 +2036,7 @@
       "lastSuccessAt": "2026-11-29T02:17:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-29T08:17:57.880072+00:00",
       "role": "competitor",
@@ -3665,15 +3665,8 @@
       "type": "dated-changelog",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "entries": {
         "7749cf504651c0af364fca62be798bc0ce4450444bdf2de93789b5a7a1bf9cae": {
@@ -5626,15 +5619,8 @@
         "Niji 8"
       ],
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -7118,14 +7104,14 @@
       "lastSuccessAt": "2026-11-29T02:17:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-29T08:17:57.880072+00:00"
     }
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-29T02:17:57+00:00",
+    "checkedAt": "2026-11-29T03:02:55+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7495,7 +7481,7 @@
         "term": "LibTV",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-11-28T14:32:58+00:00",
+        "lastAttemptAt": "2026-11-29T03:02:55+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 1,
@@ -7507,12 +7493,12 @@
           "selectedModelIntegrations": 1,
           "selectedCreatorSignals": 3
         },
-        "countsObservedAt": "2026-11-28T14:32:58+00:00",
+        "countsObservedAt": "2026-11-29T03:02:55+00:00",
         "status": "observed",
-        "etag": "W/\"v1-items-cb556efbf44e7c18\"",
-        "lastSuccessAt": "2026-11-28T14:32:58+00:00",
+        "etag": "W/\"v1-items-d96863faaf168606\"",
+        "lastSuccessAt": "2026-11-29T03:02:55+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-29T02:32:58.907452+00:00",
+        "nextAttemptAt": "2026-11-29T15:02:55.511049+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00"
       },
@@ -8454,8 +8440,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-11-29T02:17:57+00:00",
-      "nextAttemptAt": "2026-11-29T02:42:57.880072+00:00"
+      "lastSuccessAt": "2026-11-29T03:02:55+00:00",
+      "nextAttemptAt": "2026-11-29T03:27:55.511049+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -8467,8 +8453,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-29T02:17:57+00:00",
-        "nextAttemptAt": "2026-11-29T02:42:57.880072+00:00"
+        "lastSuccessAt": "2026-11-29T03:02:55+00:00",
+        "nextAttemptAt": "2026-11-29T03:27:55.511049+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -16123,14 +16109,14 @@
   ],
   "summary": {
     "configuredSources": 27,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 12
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "platformCoverage": {
-    "checkedAt": "2026-11-29T02:18:03+00:00",
+    "checkedAt": "2026-11-29T03:03:00+00:00",
     "window": "7d",
     "sources": [
       {
@@ -16143,7 +16129,7 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-29T02:17:42+00:00",
+        "fetchedAt": "2026-11-29T03:02:39+00:00",
         "selectedItems": 30,
         "hotTopics": 7,
         "errors": [],
