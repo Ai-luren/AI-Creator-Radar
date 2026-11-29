@@ -1832,6 +1832,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
             "reviewedObservations":config.get("reviewedObservations",[]),
             **({"semanticSummaryStatus":previous["semanticSummaryStatus"]} if "semanticSummaryStatus" in previous else {}),
             **({"semanticModelSummaries":previous["semanticModelSummaries"]} if "semanticModelSummaries" in previous else {}),
+            **({k:previous[k] for k in ("productDesignAnalysis","productAnalysisStatus") if k in previous}),
             "propagationSources":propagation_source_learning(config,previous.get("propagationSources",{}),snapshots,releases,now),
             "events":sorted(events.values(),key=lambda e:(e["observedAt"],e["id"]),reverse=True),
             "summary":{"configuredSources":len(config["sources"]),"successfulThisRun":sum(not s.get("deferred") and s["status"]=="observed" for s in sources),
