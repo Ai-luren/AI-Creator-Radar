@@ -244,7 +244,7 @@ function competitorUnselectedLead(item,brand,social){
  var official=competitorOfficialXLead(item,social||{});
  if(official&&official.brand===brand)return true;
  return (creatorSubject(title,brand)||creatorIntegrationTarget(title,brand))&&
- /发布|推出|上线|上新|接入|新增|升级|更新|预告|内测|停用|下架|支持|\b(?:launch\w*|introduc\w*|release\w*|update\w*|integrat\w*|preview|beta|discontinu\w*|now (?:available|supports?))\b/i.test(title)&&
+ /新功能|发布|推出|上线|上新|接入|新增|升级|更新|预告|内测|停用|下架|支持|\b(?:launch\w*|introduc\w*|release\w*|update\w*|integrat\w*|preview|beta|discontinu\w*|now (?:available|supports?))\b/i.test(title)&&
  /模型|功能|工具|工作流|工作室|画布|智能体|分镜|生成|剪辑|插件|MAGI[- ]?\d|Seedance|Seedream|Kling|\b(?:model|feature|tool|workflow|studio|canvas|agent|editor|plugin|storyboard)\b/i.test(title)&&
  !/创作案例|教程|实测|测评|评测|提示词|\b(?:tutorial|review|hands[- ]on)\b/i.test(title);
 }
@@ -341,7 +341,7 @@ function competitorBriefRows(app,reports,social,now){
    add(official.brand,x.title,x.publishedAt||x.digestReportedOn,kind,official.url,x.digestReportedOn?'官方账号线索 · 日报刊期，原帖日期未核实':'官方账号原帖线索 · 聚合摘要',{providers:r.providers||[],note:'账号与原帖链接匹配；未独立读取原帖正文，不代表正式上线。'});
    return;
   }
-  trackingBrands.filter(function(brand){return creatorSubject(x.title,brand)||creatorIntegrationTarget(x.title,brand)||(!r.story&&creatorLaunchSignal(x.title,brand))}).forEach(function(brand){
+  trackingBrands.filter(function(brand){return !r.story&&x.selected===false?competitorUnselectedLead(x,brand,social):creatorSubject(x.title,brand)||creatorIntegrationTarget(x.title,brand)||(!r.story&&creatorLaunchSignal(x.title,brand))}).forEach(function(brand){
    add(brand,x.title,x.publishedAt||x.latestAt||x.discoveredAt,(!r.story&&creatorLaunchSignal(x.title,brand)&&!creatorSubject(x.title,brand)&&!creatorIntegrationTarget(x.title,brand)?'创作者发现线索':competitorEventType(x.title)),r.story?l.story:l.original,r.story?'讨论合集 · 非官方确认':x.digestReportedOn?'日报刊期 · 非原帖发布日期':x.publishedAt?'相关报道 · 非官方确认':'发现时间 · 非发布日期',{providers:r.providers||[]});
   });
  });
