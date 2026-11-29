@@ -8,10 +8,13 @@
       "consecutiveFailures": 0
     },
     "aihot-daily": {
-      "lastAttemptAt": "2026-11-28T11:01:27+00:00",
+      "lastAttemptAt": "2026-11-29T00:17:38+00:00",
       "lastSuccessAt": "2026-11-28T11:01:27+00:00",
-      "status": "healthy",
-      "consecutiveFailures": 0
+      "status": "degraded",
+      "consecutiveFailures": 1,
+      "failureRunIds": [
+        "46205663100"
+      ]
     },
     "juya-daily": {
       "lastAttemptAt": "2026-11-28T11:01:27+00:00",
@@ -50,11 +53,32 @@
       "consecutiveFailures": 0
     }
   },
-  "incidents": [],
+  "incidents": [
+    {
+      "id": "incident-32a1c192259813a4bcdf240c415f7e2c0c5d6e2e2cd8d49372f4f9bcca20dee0",
+      "source": "aihot-daily",
+      "openedAt": "2026-11-29T00:17:38+00:00",
+      "origin": "observed-failure",
+      "firstObservedRunId": "46205663100",
+      "firstObservedTrigger": "workflow_dispatch",
+      "failedRunIds": [
+        "46205663100"
+      ],
+      "failedAttempts": [
+        {
+          "runId": "46205663100",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
+        }
+      ],
+      "closedAt": null,
+      "lastFailedAt": "2026-11-29T00:17:38+00:00"
+    }
+  ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
   "incidentSummary": {
-    "observedIncidents": 0,
-    "openIncidents": 0,
+    "observedIncidents": 1,
+    "openIncidents": 1,
     "closedIncidents": 0,
     "scheduledRecoveries": 0,
     "otherOrUnknownTriggerRecoveries": 0,
