@@ -437,7 +437,7 @@ function literalProductCapability(e){
 function productReadingSummary(e,models){
  var title=e.featureName||e.modelName||'',day=e.publisherCalendarDay||e.publisherCalendarMonth||'',row=reviewedProductSummaries.find(function(r){return r[0]===e.sourceId&&r[1]===day&&r[2]===title&&newsUrlKey(r[4])===newsUrlKey(e.sourceUrl)});
  if(row)return row[3];
- var direct=meaningfulReadingSummary(e.summaryZh)||meaningfulReadingSummary(e.note);if(direct)return direct;
+ var direct=meaningfulReadingSummary(e.summaryZh)||meaningfulReadingSummary(e.note)||meaningfulReadingSummary(e.semanticSummaryZh);if(direct)return direct;
  if(e.updateType==='model-integration'){
   var refs=productChronicleModelRefs(e,models),s=modelReadingSummary({modelMentions:refs},models);
   return s.indexOf('暂无可靠')===0?'平台日志确认接入 '+title+'；具体能力和开放范围尚无可靠中文说明。':'平台接入 '+title+'。模型原生能力：'+s+'（平台具体开放能力以原文为准。）';

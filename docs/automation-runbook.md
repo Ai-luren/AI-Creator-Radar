@@ -307,3 +307,8 @@ AIPick 实际快照发现公众号 HTTP 原链和含代表帖的热点合集；�
 补充 [Higgsfield Skills 官方合并记录](https://github.com/higgsfield-ai/skills/pull/17)；对近30天固定快照的77条官方有日期事件完成逐条摘要绑定，覆盖仅指已收录记录，不代表事件召回率。
 
 历史补证：复核 [Higgsfield 历史日志](https://higgsfield.ai/creator-hub/changelog) 与 [Flova 历史日志](https://www.flova.ai/en/docs/changelog/) 中已入库的15条旧事件，绑定原日期及原链接。新增严格匹配的分辨率、语言、上传上限中文事实规则；不对陌生功能名猜测、不把英文标题通用翻译冒充完整功能摘要。全局搜索、发展史过滤与近期产品更新过滤均索引中文释义。TapNow 原站本轮无法读取，不据此补造旧功能说明。
+
+
+### Optional semantic product summaries (2026-11-29)
+
+Recent official dated product changelog and approved plugin release evidence can be passed through a runner-temporary queue, not committed as raw source text. The optional Gemini REST adapter is disabled by default. To opt in, configure the GitHub Actions repository secret `RADAR_SUMMARY_API_KEY` and repository variables `RADAR_SUMMARY_ENABLED=true` and `RADAR_SUMMARY_MODEL` with a currently available model on a free-tier project (confirm pricing and billing before enabling). No search/tools, one request per China calendar day, at most eight recent events, no retry loop. A missing credential, quota, malformed result or network failure never blocks collection; summaries retain original event identity and links. Output checks bind literal evidence and reject unsupported numbers, but do not prove semantic correctness. The first rollout is product updates, not a replacement for canonical model-release evidence. The daily cap is persisted in app-updates.json on successful snapshot publication; failed persistence cannot guarantee an account-wide quota. Do not enable a paid project without approval.

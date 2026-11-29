@@ -126,6 +126,7 @@ jobs:
         if: steps.plan.outputs.models == 'true'
         env:
           RADAR_GITHUB_API_TOKEN: ${{ github.token }}
+          RADAR_SUMMARY_QUEUE: ${{ runner.temp }}/radar-summary-evidence.json
         run: python scripts/run_collection_batch.py models
 
       - name: Recover model leads from freshly collected briefings
@@ -134,6 +135,7 @@ jobs:
         if: steps.plan.outputs.models != 'true' && (steps.aihot.outcome == 'success' || steps.aihot_daily.outcome == 'success' || steps.juya_daily.outcome == 'success')
         env:
           RADAR_GITHUB_API_TOKEN: ${{ github.token }}
+          RADAR_SUMMARY_QUEUE: ${{ runner.temp }}/radar-summary-evidence.json
         run: python scripts/run_collection_batch.py recovery
 
       - name: Collect resources and rankings in isolated transactions
@@ -181,6 +183,17 @@ jobs:
       - name: Reconcile platform coverage with final upstream snapshots
         if: steps.plan.outputs.collect == 'true'
         run: python scripts/collect_app_updates.py --coverage-only
+
+      - name: Optional semantic summaries of recent official product updates
+        if: steps.plan.outputs.collect == 'true'
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          RADAR_SUMMARY_QUEUE: ${{ runner.temp }}/radar-summary-evidence.json
+          RADAR_SUMMARY_ENABLED: ${{ vars.RADAR_SUMMARY_ENABLED }}
+          RADAR_SUMMARY_MODEL: ${{ vars.RADAR_SUMMARY_MODEL }}
+          RADAR_SUMMARY_API_KEY: ${{ secrets.RADAR_SUMMARY_API_KEY }}
+        run: python scripts/collect_semantic_summaries.py
 
       - name: Reconcile derived release digest after all upstream writes
         if: steps.plan.outputs.collect == 'true'
