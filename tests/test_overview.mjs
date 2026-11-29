@@ -1284,3 +1284,15 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  const rows=JSON.parse(run('JSON.stringify(competitorBriefRows('+JSON.stringify(app)+',[],{},Date.now()))'));
  assert.equal(rows.length,1);assert.equal(rows[0].kind,'下架 / 停服通知');assert.notEqual(run('competitorResponseStatus('+JSON.stringify(rows)+').level'),'confirmed');
  });
+
+
+test('creative signals prioritize overseas, 72-hour freshness, then reported virality',()=>{
+ const {run}=setup({now:'2026-11-29T12:00:00+08:00'});
+ const item=(title,id,day,domestic=false)=>({title,selected:true,category:'tip',publishedAt:day,links:{original:domestic?'https://www.douyin.com/video/'+id:'https://x.com/creator/status/'+id}});
+ const rows=[item('AI 爆款动画复刻',101,'2026-11-24T12:00:00Z'),item('AI 黑五品牌短片制作案例',102,'2026-11-28T12:00:00Z'),item('AI 爆款动画复刻',103,'2026-11-27T12:00:00Z'),item('AI 爆款动画复刻',104,'2026-11-29T01:00:00Z',true)];
+ const batches=[{name:'AIPick',items:rows}];
+ const data=JSON.parse(run('JSON.stringify(creativeDemandRows('+JSON.stringify(batches)+',Date.now()))'));
+ assert.deepEqual(data.map(r=>r.url.split('/').pop()),['103','102','101','104']);
+ const html=run('creativeDemandMarkup('+JSON.stringify(batches)+',Date.now())');
+ assert.match(html,/72小时内/);assert.match(html,/7天补充/);
+});
