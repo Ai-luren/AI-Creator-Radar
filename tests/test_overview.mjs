@@ -1402,3 +1402,20 @@ test('literal capability facts and historical Chinese search terms preserve orig
  run('buildGlobalIndex()');
  assert.ok(run("globalIndex.some(x=>x.type==='topic'&&x.title==='Adobe After Effects plugin in Supercomputer and Higgsfield MCP'&&x.plain.includes('关键帧'))"));
 });
+
+test('earliest adoption evidence excludes pre-launch claims, promotion, own product and preserves same-day ties',()=>{
+ const {run}=setup({now:'2026-11-29T13:00:00Z'});
+ const rows=[
+ {brand:'Higgsfield',day:'2026-11-23',kind:'模型接入',proof:'官方日志',url:'https://example.org/pre'},
+ {brand:'TapNow',day:'2026-11-24',kind:'模型接入 / 宣发',proof:'官方社媒原帖',url:'https://example.org/promo'},
+ {brand:'Renoise',day:'2026-11-24',kind:'模型接入',proof:'官方日志',url:'https://example.org/own'},
+ {brand:'LibTV',day:'2026-11-25',kind:'模型接入',proof:'官方日志',url:'https://example.org/lib'},
+ {brand:'Flova',day:'2026-11-25',kind:'模型接入',proof:'官方日志',url:'https://example.org/flova'},
+ {brand:'OiiOii',day:'2026-11-26',kind:'模型接入',proof:'官方日志',url:'https://example.org/later'}];
+ const expr='earliestIntegrationEvidence('+JSON.stringify(rows)+',"2026-11-24",Date.now())';
+ const result=JSON.parse(run('JSON.stringify('+expr+')'));
+ assert.equal(result.day,'2026-11-25');assert.deepEqual(result.brands,['Flova','LibTV']);
+ assert.match(run('integrationEvidenceMarkup('+expr+')'),/同日，不排序/);
+ assert.match(run('integrationEvidenceMarkup('+expr+')'),/不代表行业实际首发/);
+ assert.equal(run('earliestIntegrationEvidence('+JSON.stringify(rows.slice(0,3))+',"2026-11-24",Date.now())'),null);
+});
