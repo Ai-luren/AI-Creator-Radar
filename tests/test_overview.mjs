@@ -1327,3 +1327,18 @@ test('missing capability snapshot is not reported as unsupported; overview stays
  assert.match(run("versionCapabilityMarkup({category:'video',id:'seedance'},{id:'seedance-2-5'})"),/暂未读取成功/);
 });
 
+test('previously empty platform profiles show dated evidence and documented capabilities without inventing launch dates',async()=>{
+ const {run,node}=setup({query:'?view=topics',now:'2026-11-29T20:00:00+08:00'});await run('loadAllForTests()');
+ const cfg=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
+ const app={sources:cfg.sources,events:[],reviewedObservations:cfg.reviewedObservations};
+ run('state.appUpdates='+JSON.stringify(app)+';render()');
+ for(const [brand,id,n,c] of [['ShotLab','product-shotlab',1,2],['Updream','product-updream',3,2],['Dreamina','product-dreamina',1,2]]){
+  assert.equal(run('productChronicleTopics(state.appUpdates,[]).find(t=>t.id==='+JSON.stringify(id)+').milestones.length'),n);
+  assert.equal(run('productChronicleCurrentRows(state.appUpdates,'+JSON.stringify(brand)+').length'),c);
+  assert.match(run('topicCard(currentChronicleTopics().find(t=>t.id==='+JSON.stringify(id)+'))'),/历史 [1-9] 条 · 能力 [1-9] 条/);
+ }
+ const good=cfg.reviewedObservations.find(x=>x.id==='shotlab-h3-20260805');
+ const bad={...app,reviewedObservations:[{...good,sourceUrl:'https://www.bilibili.com/video/unrelated/'},{...good,releaseDate:'2026-08-05'}]};
+ assert.equal(run('productChronicleTopics('+JSON.stringify(bad)+',[]).find(t=>t.id==="product-shotlab").milestones.length'),0);
+ assert.ok(run('competitorBriefRows(state.appUpdates,[],{},Date.now()).every(r=>r.title!=="MiniMax H3 接入公告")'));
+});
