@@ -1618,9 +1618,24 @@ def propagation_source_learning(config,previous,snapshots,releases,now):
         c=candidates.setdefault(source["id"],{**source,"distinctEvents":0,"brands":set(),"lastPublishedDay":row["day"]})
         c["distinctEvents"]+=1
         c["brands"].add(row["brand"])
-    rows=[{**c,"brands":sorted(c["brands"])} for c in candidates.values()]
-    rows.sort(key=lambda x:(x["distinctEvents"],x["lastPublishedDay"],x["id"]),reverse=True)
-    return {"windowDays":30,"observations":observations,"candidates":rows[:60],"policy":"Named relevant events only; upstream-attributed labels are not verified authors. Repeated coverage is not cooperation. No automatic subscriptions."}
+    # Score independent observed event contribution, not number of reposts.
+    event_sources={}
+    source_events={}
+    for row in observations:
+        sid=row["source"]["id"]
+        event_sources.setdefault(row["eventKey"],set()).add(sid)
+        source_events.setdefault(sid,set()).add(row["eventKey"])
+    rows=[]
+    for c in candidates.values():
+        keys=source_events[c["id"]]
+        exclusive=sum(len(event_sources[k])==1 for k in keys)
+        recent=sum(row["source"]["id"]==c["id"] and row["day"]>=(today-timedelta(days=6)).isoformat() for row in observations)
+        rows.append({**c,"brands":sorted(c["brands"]),"exclusiveObservedEvents":exclusive,
+                     "sharedObservedEvents":len(keys)-exclusive,"recentSevenDayEvents":recent})
+    # Observed recent and exclusive yield is useful for discovery, but never
+    # a reliability/author-verification score. Preserve bounded ledger and ties.
+    rows.sort(key=lambda x:(x["recentSevenDayEvents"],x["exclusiveObservedEvents"],x["distinctEvents"],x["lastPublishedDay"],x["id"]),reverse=True)
+    return {"windowDays":30,"observations":observations,"candidates":rows[:60],"policy":"Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."}
 
 
 def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releases=None,snapshots=None):
@@ -1737,6 +1752,27 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                        "reviewedObservations":len(config.get("reviewedObservations",[]))},
             "policy":"App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only."}
 
+def competitor_gap_diagnostics(config,result,now):
+    """Per-brand source and query gaps, never infer no product updates."""
+    today=china_calendar_day(now).isoformat()
+    queries=result.get("targetedDiscovery",{}).get("queries",[])
+    rows=[]
+    for brand in MODEL_WATCH_BRANDS:
+        sources=[s for s in result.get("sources",[]) if s.get("vendor")==brand or brand=="即梦" and s.get("vendor")=="字节跳动" and str(s.get("id","")).startswith("jimeng")]
+        readable=[s for s in sources if s.get("type")!="navigation-only" and s.get("role")!="discovery"]
+        successful=[s for s in readable if (stamp:=parse_stamp(s.get("lastSuccessAt"))) and now-timedelta(days=1)<=stamp<=now and s.get("status")=="observed"]
+        qrows=[q for q in queries if not q.get("modelWatch") and q.get("term")==brand]
+        fresh=[q for q in qrows if q.get("status") in {"observed","unchanged"} and (stamp:=parse_stamp(q.get("lastSuccessAt"))) and now-timedelta(days=1)<=stamp<=now]
+        gaps=[]
+        if not readable:gaps.append("official-source-missing")
+        elif not successful:gaps.append("official-read-stale-or-unavailable")
+        if not qrows:gaps.append("aggregate-query-missing")
+        elif {q.get("provider","AIPick") for q in fresh}!={"AIHOT","AIPick"}:gaps.append("aggregate-query-incomplete")
+        if fresh and not any((q.get("counts") or {}).get(k,0)>0 for q in fresh for k in ("selectedProductFeatures","selectedModelIntegrations","selectedCreatorSignals")):gaps.append("no-relevant-aggregate-sample")
+        rows.append({"brand":brand,"readableOfficialSources":len(readable),"freshOfficialReads":len(successful),"configuredQueries":len(qrows),"freshAggregateProviders":sorted({q.get("provider","AIPick") for q in fresh}),"gaps":gaps})
+    return {"day":today,"brands":rows,"policy":"Source/query health sample only; not independent event recall, not evidence that no update exists."}
+
+
 def refresh_platform_coverage(config, result, data_dir, now):
     """Rebuild derived coverage from the final on-disk snapshots, without network IO."""
     if result.get("schema")!="app-updates/v1":
@@ -1747,7 +1783,14 @@ def refresh_platform_coverage(config, result, data_dir, now):
             snapshots[provider]=json.loads((data_dir/filename).read_text(encoding="utf-8"))
         except (OSError,ValueError):
             pass
-    return {**result,"platformCoverage":snapshot_platform_coverage(config.get("monitoredPlatforms",[]),snapshots,now)}
+    # Recompute learning from the final upstream snapshots, including coverage-only runs.
+    try:
+        releases=json.loads((data_dir/"model-releases-30d.json").read_text(encoding="utf-8")).get("items",[])
+    except (OSError,ValueError,TypeError,AttributeError):
+        releases=[]
+    return {**result,"platformCoverage":snapshot_platform_coverage(config.get("monitoredPlatforms",[]),snapshots,now),
+            "propagationSources":propagation_source_learning(config,result.get("propagationSources",{}),snapshots,releases,now),
+            "competitorGapDiagnostics":competitor_gap_diagnostics(config,result,now)}
 
 
 def main():
