@@ -20,9 +20,11 @@ from collections import Counter
 try:
     from scripts.collect_models import SameHostRedirect, USER_AGENT, write_json
     from scripts.collect_product_state import parse_stamp
+    from scripts.collect_semantic_summaries import sync_pending_evidence, reviewed_keys
 except ModuleNotFoundError:
     from collect_models import SameHostRedirect, USER_AGENT, write_json
     from collect_product_state import parse_stamp
+    from collect_semantic_summaries import sync_pending_evidence, reviewed_keys
 
 ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/"site/data/app-updates.json"
@@ -1746,6 +1748,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
     prior={s["id"]:s for s in previous.get("sources",[])}
     events={e["id"]:correct_model_improvement(e) if e.get("sourceId")=="higgsfield-changelog" else e
             for e in previous.get("events",[]) if e.get("sourceId") not in RETIRED_PRODUCT_SOURCE_IDS and (e.get("claimType")!="external-product-report" or (parse_stamp(e.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7))}
+    evidence_candidates=[]
     targeted=collect_targeted(config.get("targetedDiscovery"),previous.get("targetedDiscovery",{}),now,target_fetcher,releases)
     sources=[]
     for spec in config["sources"]:
@@ -1859,16 +1862,19 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                     events[eid]=event
                     day=value.get("publisherCalendarDay","")
                     oldest=(china_calendar_day(now)-timedelta(days=6)).isoformat()
-                    if summary_queue is not None and digest and oldest<=day<=china_calendar_day(now).isoformat() and not event.get("semanticSummaryZh"):
-                        summary_queue.append({"id":eid,"day":day,"title":value.get("featureName",""),"sourceUrl":event["sourceUrl"],"hash":digest,"body":body})
+                    if digest and oldest<=day<=china_calendar_day(now).isoformat() and not event.get("semanticSummaryZh"):
+                        candidate={"id":eid,"day":day,"title":value.get("featureName",""),"sourceUrl":event["sourceUrl"],"hash":digest,"body":body}
+                        evidence_candidates.append(candidate)
+                        if summary_queue is not None:
+                            summary_queue.append(candidate)
         sources.append({**row,"entries":merged,"checkedAt":stamp,"lastSuccessAt":stamp,"status":"observed",
                         "error":None,"deferred":False,"consecutiveFailures":0,
                         "nextAttemptAt":(now+timedelta(minutes=spec["minIntervalMinutes"])).isoformat()})
-    return {"schema":"app-updates/v1","checkedAt":stamp,"sources":sources,"targetedDiscovery":targeted,
+    result={"schema":"app-updates/v1","checkedAt":stamp,"sources":sources,"targetedDiscovery":targeted,
             "reviewedObservations":config.get("reviewedObservations",[]),
             **({"semanticSummaryStatus":previous["semanticSummaryStatus"]} if "semanticSummaryStatus" in previous else {}),
             **({"semanticModelSummaries":previous["semanticModelSummaries"]} if "semanticModelSummaries" in previous else {}),
-            **({k:previous[k] for k in ("productDesignAnalysis","productAnalysisStatus","semanticHotDigest") if k in previous}),
+            **({k:previous[k] for k in ("productDesignAnalysis","productAnalysisStatus","semanticHotDigest","semanticPendingEvidence") if k in previous}),
             "propagationSources":propagation_source_learning(config,previous.get("propagationSources",{}),snapshots,releases,now),
             "events":sorted(events.values(),key=lambda e:(e["observedAt"],e["id"]),reverse=True),
             "summary":{"configuredSources":len(config["sources"]),"successfulThisRun":sum(not s.get("deferred") and s["status"]=="observed" for s in sources),
@@ -1876,6 +1882,10 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                        "listedModels":sum(sum(v.get("visibleInLatestRead",False) and v.get("claimType")=="first-party-visible-label" for v in s["entries"].values()) for s in sources),
                        "reviewedObservations":len(config.get("reviewedObservations",[]))},
             "policy":"App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only."}
+
+    sync_pending_evidence(result,evidence_candidates,now,reviewed_keys(ROOT/"site/creator-intel.js"))
+    return result
+
 
 def competitor_gap_diagnostics(config,result,now):
     """Per-brand source and query gaps, never infer no product updates."""
