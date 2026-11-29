@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-29T13:47:55+00:00",
+  "checkedAt": "2026-11-29T13:55:09+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4930,7 +4930,7 @@
       "lastSuccessAt": "2026-11-29T13:47:55+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-29T19:47:55.829745+00:00",
       "surfaceParserVersion": 2
@@ -7221,7 +7221,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-29T13:47:55+00:00",
+    "checkedAt": "2026-11-29T13:55:09+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8457,7 +8457,7 @@
         "nextAttemptAt": "2026-11-29T14:12:55.829745+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
       "primaryCalendarDays": 3,
@@ -8926,6 +8926,13 @@
     "requested": 6,
     "accepted": 0,
     "status": "provider-unavailable"
+  },
+  "semanticHotDigest": {
+    "attemptDay": "2026-11-29",
+    "fingerprint": "de7db82412e7d8c93212268ed551ccb303c9423406a03134d278b19eea8f9d18",
+    "requested": 16,
+    "status": "generated",
+    "groups": []
   },
   "propagationSources": {
     "windowDays": 30,
@@ -16508,14 +16515,14 @@
   ],
   "summary": {
     "configuredSources": 33,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 20,
     "listedModels": 0,
     "reviewedObservations": 29
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "platformCoverage": {
-    "checkedAt": "2026-11-29T13:48:07+00:00",
+    "checkedAt": "2026-11-29T13:55:13+00:00",
     "window": "7d",
     "sources": [
       {
@@ -16848,184 +16855,5 @@
       }
     ],
     "policy": "Source/query health sample only; not independent event recall, not evidence that no update exists."
-  },
-  "semanticHotDigest": {
-    "attemptDay": "2026-11-29",
-    "fingerprint": "de7db82412e7d8c93212268ed551ccb303c9423406a03134d278b19eea8f9d18",
-    "requested": 16,
-    "status": "generated",
-    "groups": [
-      {
-        "result": {
-          "title": "Claude 黎曼猜想证明引发数学界关注与 Lean 社区验证",
-          "summary": "Anthropic 数学家 Levent 发布了黎曼猜想的证明，包含 25 万页 Lean 形式化验证代码。菲尔兹奖得主 Maynard 复盘称 AI 已具备数学品味，Lean 社区正对该证明进行认证。",
-          "members": [
-            "AIPick:a8ch7qfq809afvld671n74qan",
-            "AIPick:a6t3x51xifuk6k59tyxfmi123"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:a8ch7qfq809afvld671n74qan",
-            "provider": "AIPick",
-            "itemId": "a8ch7qfq809afvld671n74qan",
-            "title": "Lean 社区认证 Alpöge 与 Claude 的黎曼猜想证明",
-            "url": "https://aipick.news/story/4c790184-a881-40da-9a04-fa9997a5cc8c",
-            "timestamp": "2026-11-29T03:50:44.000Z",
-            "story": true,
-            "description": ""
-          },
-          {
-            "id": "AIPick:a6t3x51xifuk6k59tyxfmi123",
-            "provider": "AIPick",
-            "itemId": "a6t3x51xifuk6k59tyxfmi123",
-            "title": "菲尔兹奖得主 Maynard 复盘 AI 证明黎曼猜想：AI 已具备数学品味",
-            "url": "https://x.com/dotey/status/2126886554870120927",
-            "timestamp": "2026-11-29T03:50:44.000Z",
-            "story": false,
-            "description": "2022 年菲尔兹奖得主 James Maynard 在 Numberphile 访谈中复盘 AI 证明黎曼猜想一事，该证明由就职于 Anthropic 的数学家 Levent 发布，没有论文，只有 Lean 形式化验证代码，传言篇幅达 25 万页。"
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "创作者利用 Claude 与 AI 工具链实现高效 3D 建模与动画",
-          "summary": "创作者通过 Claude 结合 Blender、SketchUp、Magnific MCP 等工具，实现户型图转 3D 模型、产品广告动画制作及《流浪地球》长镜头建模。",
-          "members": [
-            "AIPick:s368mmimo6gg7lxdn5ezsyg61",
-            "AIPick:kiqbai7jqtkf11lbipcu1q2fk",
-            "AIPick:ihq1pypmtzhlax5fnsigxcnu5"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:s368mmimo6gg7lxdn5ezsyg61",
-            "provider": "AIPick",
-            "itemId": "s368mmimo6gg7lxdn5ezsyg61",
-            "title": "用 Claude 把户型图照片转成可漫游的 3D 房屋模型",
-            "url": "https://www.tiktok.com/@maverickgpt/video/7713390818844871967",
-            "timestamp": "2026-11-29T00:56:03.000Z",
-            "story": false,
-            "description": "作者演示用 Claude 上传户型图照片，输入提示词即可在对话内生成可逐房间漫游的 3D 房屋模型。随后在 Customize 的 Connectors 中连接 SketchUp，再让 Claude 输出可打开编辑的 SketchUp 模型文件；另可连接 Higgsfield 生成客厅写实渲染图和整屋漫游视频。作者称这类 3D 模型文件建筑师收费数千美元。"
-          },
-          {
-            "id": "AIPick:kiqbai7jqtkf11lbipcu1q2fk",
-            "provider": "AIPick",
-            "itemId": "kiqbai7jqtkf11lbipcu1q2fk",
-            "title": "作者用 Claude Opus 5.5 与 Fable 5.2 纯代码建模《流浪地球》长镜头",
-            "url": "https://www.douyin.com/video/7713306290029645094",
-            "timestamp": "2026-11-29T00:00:00.000Z",
-            "story": false,
-            "description": "作者使用 Claude Opus 5.5 和 Claude Fable 5.2，以纯代码方式在 Blender 中建模《流浪地球》长镜头，并标注 #vibecoding 等标签。材料未披露具体提示词、制作步骤或成片效果。"
-          },
-          {
-            "id": "AIPick:ihq1pypmtzhlax5fnsigxcnu5",
-            "provider": "AIPick",
-            "itemId": "ihq1pypmtzhlax5fnsigxcnu5",
-            "title": "用 Claude 加 Magnific MCP 在 Blender 里做产品广告动画",
-            "url": "https://www.tiktok.com/@rourke.heath/video/7713270870113897750",
-            "timestamp": "2026-11-28T17:10:28.000Z",
-            "story": false,
-            "description": "创作者 Rourke Heath 演示了一条无需 3D 基础的产品广告制作流程：先用 Meshi AI 把 AI 图片转成 3D 模型，再让 Claude 在 Blender 中搭建镜头和相机运动，最后通过 Magnific MCP 调用 Seedance 2.5 以视频转视频方式加上真实材质和球场灯光。"
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "GPT-6.2 Astra 快速破解历史谜题与 Anthropic 前景预测",
-          "summary": "GPT-6.2 Astra 在 22 分钟内查明 1808 年匿名画册作者；同时，Leopold Aschenbrenner 发布 167 页长信对 Anthropic 的未来前景进行深度预测。",
-          "members": [
-            "AIPick:g0oewwghy9n06vhdfg926kd6v",
-            "AIPick:wgv08e8yo6y01fzwdsuhvcs46"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:g0oewwghy9n06vhdfg926kd6v",
-            "provider": "AIPick",
-            "itemId": "g0oewwghy9n06vhdfg926kd6v",
-            "title": "GPT-6.2 Astra 22 分钟查明 1808 年匿名画册作者",
-            "url": "https://aipick.news/story/fb61938e-cd9c-4930-8ce0-e574c58e7126",
-            "timestamp": "2026-11-29T10:14:12.000Z",
-            "story": true,
-            "description": ""
-          },
-          {
-            "id": "AIPick:wgv08e8yo6y01fzwdsuhvcs46",
-            "provider": "AIPick",
-            "itemId": "wgv08e8yo6y01fzwdsuhvcs46",
-            "title": "Leopold Aschenbrenner发167页长信预测Anthropic前景",
-            "url": "https://aipick.news/story/f12b8274-4729-49c2-81fc-4c1c558d6690",
-            "timestamp": "2026-11-29T06:37:47.000Z",
-            "story": true,
-            "description": ""
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "可灵 4.0 发布与字节跳动短剧产业链的 AI 赋能",
-          "summary": "可灵 4.0 支持原生 4K 与 10-bit HDR 并上线 fal。字节跳动则通过即梦动效工作室降低短剧制作成本，串联起红果、番茄小说等短剧产业链。",
-          "members": [
-            "AIPick:qcau2ojxranlivk5cm14reri6",
-            "AIPick:fst5l836zlryvdj62v67kd5ok"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:qcau2ojxranlivk5cm14reri6",
-            "provider": "AIPick",
-            "itemId": "qcau2ojxranlivk5cm14reri6",
-            "title": "可灵4.0支持原生4K与10-bit HDR，并上线fal",
-            "url": "https://aipick.news/story/47005d3b-8c90-43b4-b4bb-2767f40d4b54",
-            "timestamp": "2026-11-28T03:00:00.000Z",
-            "story": true,
-            "description": ""
-          },
-          {
-            "id": "AIPick:fst5l836zlryvdj62v67kd5ok",
-            "provider": "AIPick",
-            "itemId": "fst5l836zlryvdj62v67kd5ok",
-            "title": "红果日活破2亿后，字节如何用即梦和番茄串起短剧产业链",
-            "url": "https://www.douyin.com/video/7713036967931333903",
-            "timestamp": "2026-11-29T03:30:15.000Z",
-            "story": false,
-            "description": "红果短剧今年9月日活突破2亿，超过爱优腾芒四家之和，字节借此把番茄小说、即梦、抖音和红果串成一条短剧产业链。作者拆解红果靠免费加看广告和撒金币起量，用即梦动效工作室生成15秒视频约花8元，并称即梦总成本便宜约38%。10月底红果宣布年底前取消金币功能、缩减创作者流量分账，腾讯则以绿泡泡短剧小程序联合发行切入。"
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "AI 辅助开发与内容创作：ComfyUI 前端搭建及 Muse AI 视频复刻",
-          "summary": "开发者利用 ChatGPT 或 Claude 为 ComfyUI 搭建简易前端；Meta 新推出的 Muse AI 则被用于快速复刻 YouTube 频道风格并生成视频内容。",
-          "members": [
-            "AIPick:f5xvzzi4pyzy0q9mds06i8i7v",
-            "AIPick:pfyl7n32bb51fx5xykgmfmg59"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:f5xvzzi4pyzy0q9mds06i8i7v",
-            "provider": "AIPick",
-            "itemId": "f5xvzzi4pyzy0q9mds06i8i7v",
-            "title": "用 ChatGPT 或 Claude 给 ComfyUI 搭一个简洁前端",
-            "url": "https://www.youtube.com/watch?v=Rm4btmX9MtM",
-            "timestamp": "2026-11-28T21:01:48.000Z",
-            "story": false,
-            "description": "Olivio Sarikas 演示如何借助 ChatGPT 或 Claude 在 ComfyUI 之上搭建自己的简易 AI 图像应用，无需编程基础，用“vibe code”方式生成一个对接 ComfyUI API 的自定义前端。界面只保留提示词输入框、Generate 按钮和必要设置，可一键开关 UI 元素、自定义 Prompt Recall 字段，并调用 MOSS 等模型在本地免费出图。"
-          },
-          {
-            "id": "AIPick:pfyl7n32bb51fx5xykgmfmg59",
-            "provider": "AIPick",
-            "itemId": "pfyl7n32bb51fx5xykgmfmg59",
-            "title": "用 Meta 新 Muse AI 十分钟复刻爆款无脸 YouTube 频道",
-            "url": "https://www.tiktok.com/@metaverseaii/video/7713257850352438548",
-            "timestamp": "2026-11-28T16:19:57.000Z",
-            "story": false,
-            "description": "视频演示如何用 Meta 新推出的 Muse AI 复刻爆款无脸 YouTube 频道：复制任意参考频道链接，粘贴进 Muse AI 并附一句提示词，由其内置浏览器分析该频道风格，再自动生成画面和配音、产出可直接上传的视频。作者称一个新频道靠这套风格首条视频获得 200 万播放，并在片尾展示了 Muse AI 生成的 1 分钟纪录片片段。"
-          }
-        ]
-      }
-    ]
   }
 }
