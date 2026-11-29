@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-29T15:02:54+00:00",
+  "checkedAt": "2026-11-29T15:33:00+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -7279,7 +7279,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-29T15:02:54+00:00",
+    "checkedAt": "2026-11-29T15:33:00+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7649,7 +7649,7 @@
         "term": "LibTV",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-11-29T03:02:55+00:00",
+        "lastAttemptAt": "2026-11-29T15:33:00+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 1,
@@ -7662,11 +7662,11 @@
           "selectedCreatorSignals": 3
         },
         "countsObservedAt": "2026-11-29T03:02:55+00:00",
-        "status": "observed",
+        "status": "unchanged",
         "etag": "W/\"v1-items-d96863faaf168606\"",
-        "lastSuccessAt": "2026-11-29T03:02:55+00:00",
+        "lastSuccessAt": "2026-11-29T15:33:00+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-29T15:02:55.511049+00:00",
+        "nextAttemptAt": "2026-11-30T03:33:00.894750+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00"
       },
@@ -8498,8 +8498,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-11-29T14:26:23+00:00",
-      "nextAttemptAt": "2026-11-29T14:51:23.908712+00:00"
+      "lastSuccessAt": "2026-11-29T15:33:00+00:00",
+      "nextAttemptAt": "2026-11-29T15:58:00.894750+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -8511,11 +8511,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-29T14:26:23+00:00",
-        "nextAttemptAt": "2026-11-29T14:51:23.908712+00:00"
+        "lastSuccessAt": "2026-11-29T15:33:00+00:00",
+        "nextAttemptAt": "2026-11-29T15:58:00.894750+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
       "primaryCalendarDays": 3,
@@ -16644,7 +16644,7 @@
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "platformCoverage": {
-    "checkedAt": "2026-11-29T15:02:57+00:00",
+    "checkedAt": "2026-11-29T15:33:04+00:00",
     "window": "7d",
     "sources": [
       {
@@ -16657,9 +16657,9 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-29T14:48:01+00:00",
+        "fetchedAt": "2026-11-29T15:32:42+00:00",
         "selectedItems": 30,
-        "hotTopics": 7,
+        "hotTopics": 6,
         "errors": [],
         "stale": false
       }
@@ -16669,7 +16669,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 15,
+        "originalCount": 16,
         "providers": [
           "AIPick"
         ],
@@ -16754,7 +16754,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 5,
+        "originalCount": 4,
         "providers": [
           "AIPick"
         ],
@@ -16915,10 +16915,10 @@
         "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
         "gaps": [
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
