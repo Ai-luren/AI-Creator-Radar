@@ -1012,6 +1012,36 @@ class OfficialFreshnessFallbackTests(unittest.TestCase):
         self.assertEqual(calls,[])
 
 
+
+
+class ProductCalendarLatencyTests(unittest.TestCase):
+    def test_observed_new_and_baseline_records_are_separate_and_not_sla(self):
+        from scripts.audit_p1_readiness import product_calendar_latency
+        now=datetime(2026,11,29,16,30,tzinfo=timezone.utc)
+        base={"sourceId":"a","claimType":"first-party-product-changelog","kind":"new-changelog-entry",
+              "publisherCalendarDay":"2026-11-29","observedAt":"2026-11-29T16:00:00+00:00"}
+        events=[{**base,"id":"new"},
+                {**base,"id":"old","kind":"baseline-changelog-entry","publisherCalendarDay":"2026-11-25"},
+                {**base,"id":"month","publisherCalendarDay":None},
+                {**base,"id":"future","observedAt":"2026-11-29T17:00:00+00:00"},
+                {**base,"id":"negative","publisherCalendarDay":"2026-11-30","observedAt":"2026-11-29T15:00:00+00:00"},
+                {**base,"id":"dup"},{**base,"id":"dup"},
+                {**base,"id":"external","claimType":"external-product-report"},
+                {**base,"id":"other","sourceId":"b"}]
+        data={"app_updates":{"sources":[{"id":"a","vendor":"Flova","role":"competitor"},{"id":"b","role":"discovery"}],"events":events}}
+        result=product_calendar_latency(data,now)
+        self.assertEqual(result["windowStart"],"2026-11-24")
+        self.assertEqual(result["windowEnd"],"2026-11-30")
+        self.assertEqual(result["newRecords"]["observedRecords"],1)
+        self.assertEqual(result["newRecords"]["medianCalendarDays"],1)
+        self.assertEqual(result["baselineOrBackfill"]["medianCalendarDays"],5)
+        self.assertEqual(result["baselineOrBackfill"]["sameOrNextCalendarDay"],0)
+        self.assertEqual(result["excluded"],{"missing-day-precision":1,"invalid-observation-chronology":2,"missing-or-duplicate-id":2})
+        self.assertEqual(result["status"],"observed-only")
+        self.assertEqual(product_calendar_latency({},now)["status"],"no-eligible-observations")
+
+
+
 class TargetProviderFailurePolicyTests(unittest.TestCase):
     def test_repeated_forbidden_opens_circuit_but_rate_limit_respects_reset(self):
         from scripts.collect_app_updates import targeted_failure_policy
