@@ -36,6 +36,14 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertEqual(result["summary"]["reviewedObservations"],1)
 
 
+    def test_retired_source_events_do_not_reappear_from_stale_snapshot(self):
+        first=self.run_collect()
+        old_event=first["events"][0]
+        retired=[{**old_event,"id":"retired-"+source,"sourceId":source} for source in ("xiaoyunque-ios-cn","pippit-ios-sg")]
+        stale={**first,"events":first["events"]+retired}
+        result=self.run_collect(stale,1)
+        self.assertEqual(result["events"],first["events"])
+
     def test_store_observation_is_not_model_release(self):
         from scripts.collect_app_updates import parse_store
         spec={"trackId":6503676563,"expectedName":"即梦"}
@@ -74,7 +82,9 @@ class AppUpdatesTests(unittest.TestCase):
         config=json.loads((Path(__file__).resolve().parents[1]/"config/app-update-sources.json").read_text(encoding="utf-8"))
         stores=[s for s in config["sources"] if s.get("type")=="apple-store-version"]
         self.assertEqual({s["id"] for s in stores},set(APPLE_STORES))
-        self.assertEqual(len(stores),5)
+        self.assertEqual({s['id'] for s in stores},{'jimeng-ios-cn','dreamina-ios-sg','gemini-ios-us'})
+        self.assertNotIn('xiaoyunque-ios-cn',APPLE_STORES)
+        self.assertNotIn('pippit-ios-sg',APPLE_STORES)
         for spec in stores:
             self.assertEqual(approved_store_url(spec),spec["lookupUrl"])
             for changed in ({"trackId":1},{"lookupUrl":"https://example.org/lookup"},{"url":"https://apps.apple.com/us/app/id1"},{"expectedName":"other"}):
