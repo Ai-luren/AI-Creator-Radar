@@ -607,8 +607,6 @@ APPLE_LOOKUP="https://itunes.apple.com/lookup?id=6503676563&country=cn&entity=so
 # Fixed app identities and store regions; never accept arbitrary lookup URLs.
 APPLE_STORES={
     "jimeng-ios-cn":(6503676563,"cn","即梦"),
-    "xiaoyunque-ios-cn":(6746231056,"cn","小云雀"),
-    "pippit-ios-sg":(6756709583,"sg","Pippit"),
     "dreamina-ios-sg":(6749606485,"sg","Dreamina"),
     "gemini-ios-us":(6477489729,"us","Google Gemini"),
 }
@@ -629,7 +627,7 @@ AIPICK_QUERIES={
     ("Higgsfield",None),("Flova",None),("TapNow",None),("LibTV",None),
     ("OiiOii",None),("Lovart",None),("Updream",None),("ShotLab",None),("Renoise",None),("Liblib",None),
     ("MiniMax",None),("Midjourney",None),("ElevenLabs",None),("Dreamina",None),
-    ("小云雀",None),("Pippit",None),("Gemini","ai-products")
+    ("Gemini","ai-products")
 }
 
 
@@ -668,7 +666,9 @@ def release_calendar_age(day, now):
     except (TypeError,ValueError):
         return None
 
-MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","小云雀","Pippit","即梦","Dreamina","Gemini")
+RETIRED_PRODUCT_SOURCE_IDS=frozenset({"xiaoyunque-manual","xiaoyunque-ios-cn","pippit-product","pippit-ios-sg"})
+RETIRED_PRODUCT_BRANDS=frozenset({"小云雀","Pippit"})
+MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini")
 MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|SeedAudio|MAGI|Kling|可灵|Vidu|Wan|HappyHorse|Veo|Gemini|GPT[- ]Image|Nano Banana|Hailuo|海螺|PixVerse|MiniMax|Niji|Midjourney|Suno|ElevenLabs|Scribe|Eleven|HY[- ]?3D)(?:[ -]|\d|$)",re.I)
 def valid_watch_term(term):
     return isinstance(term,str) and len(term)<=80 and bool(MODEL_WATCH_NAME.match(term)) and bool(re.fullmatch(r"[\w .+\-]+",term)) and bool(re.search(r"\d",term))
@@ -850,7 +850,11 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None):
         prior=old.get(spec["id"],{})
         if prior.get("term")!=spec["term"] or prior.get("category")!=spec.get("category") or prior.get("provider","AIPick")!=spec.get("provider","AIPick"):
             prior={}
-        rows.append({**prior,**spec,"queuedAt":prior.get("queuedAt") or stamp})
+        row={**prior,**spec,"queuedAt":prior.get("queuedAt") or stamp}
+        counts=row.get("counts")
+        if isinstance(counts,dict) and isinstance(counts.get("modelWatchBrandMentions"),dict):
+            row["counts"]={**counts,"modelWatchBrandMentions":{k:v for k,v in counts["modelWatchBrandMentions"].items() if k not in RETIRED_PRODUCT_BRANDS}}
+        rows.append(row)
     service=dict(previous.get("service",{}))
     provider_services={k:dict(v) for k,v in previous.get("providerServices",{}).items()}
     if not provider_services and service.get("error"):
@@ -1064,7 +1068,7 @@ PRODUCT_DISCOVERY_FEEDS={
     "aiguanchao-featured":"https://aiguanchao.com/feed/featured.xml",
     "kreatorflow-creator-news":"https://kreatorflow.ai/news/rss.xml",
 }
-DISCOVERY_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","小云雀","Pippit","Gemini")
+DISCOVERY_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini")
 def parse_product_discovery_feed(raw,source,now):
     """Public RSS titles and source pointers only; report date is not launch."""
     if PRODUCT_DISCOVERY_FEEDS.get(source.get("id"))!=source.get("url"):
@@ -1562,7 +1566,7 @@ def propagation_source_learning(config,previous,snapshots,releases,now):
     for row in (previous or {}).get("observations",[]):
         if not isinstance(row,dict) or not isinstance(row.get("source"),dict) or not isinstance(row.get("day"),str):
             continue
-        if oldest<=row["day"]<=latest and isinstance(row.get("eventKey"),str) and row["source"].get("id"):
+        if row.get("brand") not in RETIRED_PRODUCT_BRANDS and oldest<=row["day"]<=latest and isinstance(row.get("eventKey"),str) and row["source"].get("id"):
             ledger[(row["source"]["id"],row["eventKey"])]=row
     brands=MODEL_WATCH_BRANDS
     models=[]
@@ -1625,7 +1629,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
     stamp=now.isoformat(timespec="seconds")
     prior={s["id"]:s for s in previous.get("sources",[])}
     events={e["id"]:correct_model_improvement(e) if e.get("sourceId")=="higgsfield-changelog" else e
-            for e in previous.get("events",[]) if e.get("claimType")!="external-product-report" or (parse_stamp(e.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7)}
+            for e in previous.get("events",[]) if e.get("sourceId") not in RETIRED_PRODUCT_SOURCE_IDS and (e.get("claimType")!="external-product-report" or (parse_stamp(e.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7))}
     targeted=collect_targeted(config.get("targetedDiscovery"),previous.get("targetedDiscovery",{}),now,target_fetcher,releases)
     sources=[]
     for spec in config["sources"]:
