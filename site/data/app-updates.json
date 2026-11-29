@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-29T08:47:57+00:00",
+  "checkedAt": "2026-11-29T09:21:34+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2072,15 +2072,8 @@
       "type": "dated-changelog",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "entries": {
         "cc54edadd9c091a1ee16e2b4f0f19d0e92934abb1fc836a50b77671b1b478c05": {
@@ -3641,7 +3634,8 @@
       "lastSuccessAt": "2026-11-29T07:44:37+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-29T13:44:37.384477+00:00"
+      "nextAttemptAt": "2026-11-29T13:44:37.384477+00:00",
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "tapnow-changelog",
@@ -4990,17 +4984,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-28T08:59:03+00:00",
-          "lastObservedAt": "2026-11-28T21:02:53+00:00",
+          "lastObservedAt": "2026-11-29T09:21:34+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-11-28T21:02:53+00:00",
-      "lastSuccessAt": "2026-11-28T21:02:53+00:00",
+      "checkedAt": "2026-11-29T09:21:34+00:00",
+      "lastSuccessAt": "2026-11-29T09:21:34+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-29T09:02:53.355038+00:00"
+      "nextAttemptAt": "2026-11-29T21:21:34.958751+00:00"
     },
     {
       "id": "gemini-ios-us",
@@ -5019,17 +5013,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-28T08:59:03+00:00",
-          "lastObservedAt": "2026-11-28T21:02:53+00:00",
+          "lastObservedAt": "2026-11-29T09:21:34+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-11-28T21:02:53+00:00",
-      "lastSuccessAt": "2026-11-28T21:02:53+00:00",
+      "checkedAt": "2026-11-29T09:21:34+00:00",
+      "lastSuccessAt": "2026-11-29T09:21:34+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-29T09:02:53.355038+00:00"
+      "nextAttemptAt": "2026-11-29T21:21:34.958751+00:00"
     },
     {
       "id": "gemini-app-updates",
@@ -5598,15 +5592,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -6475,7 +6462,8 @@
       "error": null,
       "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-29T10:33:02.589183+00:00"
+      "nextAttemptAt": "2026-11-29T10:33:02.589183+00:00",
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-agent-docs",
@@ -6486,15 +6474,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -6516,7 +6497,8 @@
       "error": null,
       "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-30T08:02:44.774138+00:00"
+      "nextAttemptAt": "2026-11-30T08:02:44.774138+00:00",
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "oiioii-agent-home",
@@ -7010,7 +6992,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-29T08:47:57+00:00",
+    "checkedAt": "2026-11-29T09:21:34+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7595,7 +7577,7 @@
         "term": "Renoise",
         "provider": "AIPick",
         "priority": 20,
-        "lastAttemptAt": "2026-11-28T06:27:48+00:00",
+        "lastAttemptAt": "2026-11-29T09:21:34+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -7607,11 +7589,11 @@
           "selectedModelIntegrations": 0
         },
         "countsObservedAt": "2026-11-28T06:27:48+00:00",
-        "status": "observed",
+        "status": "unchanged",
         "etag": "W/\"v1-items-56e80acee6c5f5bb\"",
-        "lastSuccessAt": "2026-11-28T06:27:48+00:00",
+        "lastSuccessAt": "2026-11-29T09:21:34+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-28T18:27:48.240175+00:00",
+        "nextAttemptAt": "2026-11-30T09:21:34.958751+00:00",
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00"
       },
@@ -8229,8 +8211,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-11-29T08:47:57+00:00",
-      "nextAttemptAt": "2026-11-29T09:12:57.541640+00:00"
+      "lastSuccessAt": "2026-11-29T09:21:34+00:00",
+      "nextAttemptAt": "2026-11-29T09:46:34.958751+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -8242,8 +8224,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-29T08:47:57+00:00",
-        "nextAttemptAt": "2026-11-29T09:12:57.541640+00:00"
+        "lastSuccessAt": "2026-11-29T09:21:34+00:00",
+        "nextAttemptAt": "2026-11-29T09:46:34.958751+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -15921,14 +15903,14 @@
   ],
   "summary": {
     "configuredSources": 23,
-    "successfulThisRun": 0,
+    "successfulThisRun": 2,
     "baselineSources": 19,
     "listedModels": 0,
     "reviewedObservations": 13
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "platformCoverage": {
-    "checkedAt": "2026-11-29T08:48:03+00:00",
+    "checkedAt": "2026-11-29T09:21:39+00:00",
     "window": "7d",
     "sources": [
       {
@@ -15941,7 +15923,7 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-29T08:47:40+00:00",
+        "fetchedAt": "2026-11-29T09:21:18+00:00",
         "selectedItems": 30,
         "hotTopics": 8,
         "errors": [],
