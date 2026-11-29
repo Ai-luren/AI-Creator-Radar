@@ -18,7 +18,7 @@ class AIHOTReliabilityTests(unittest.TestCase):
         self.addCleanup(self.output_patch.stop)
 
     def seed(self, items):
-        previous = {"items": items, "etag": "demo", "fetchedAt": "2026-11-25T00:00:00Z"}
+        previous = {"items": items, "etag": "demo", "fetchedAt": "2026-11-25T00:00:00Z", "requestUrl": collect_aihot.API_URL, "window": "7d"}
         self.output.write_text(json.dumps(previous), encoding="utf-8")
         return previous
 
@@ -33,6 +33,18 @@ class AIHOTReliabilityTests(unittest.TestCase):
         self.assertEqual(current["items"], [])
         self.assertEqual(current["fetchedAt"], previous["fetchedAt"])
         self.assertIn("checkedAt", current)
+
+    def test_304_from_old_window_is_rejected_without_overwriting(self):
+        previous = self.seed([{"id": "known"}])
+        previous["requestUrl"] = "https://aihot.news/api/v1/items?mode=selected&window=24h&limit=20"
+        previous["window"] = "24h"
+        self.output.write_text(json.dumps(previous), encoding="utf-8")
+        before = self.output.read_bytes()
+        with patch.object(collect_aihot.urllib.request, "urlopen", side_effect=self.response_error(304)) as request:
+            with self.assertRaises(RuntimeError):
+                collect_aihot.collect()
+            self.assertIsNone(request.call_args.args[0].get_header("If-none-match"))
+        self.assertEqual(self.output.read_bytes(), before)
 
     def test_http_failure_preserves_existing_snapshot(self):
         self.seed([{"id": "known"}])
