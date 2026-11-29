@@ -1741,6 +1741,25 @@ def propagation_source_learning(config,previous,snapshots,releases,now):
     return {"windowDays":30,"observations":observations,"candidates":rows[:60],"policy":"Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."}
 
 
+def official_freshness_fallback(spec,old,targeted,now):
+    """An aggregate sample cannot indefinitely prevent a due official-source read."""
+    if spec.get("type") not in {"higgs-changelog","dated-changelog","product-surface"} or not spec.get("aggregateQueryIds"):
+        return False
+    last=parse_stamp(old.get("lastSuccessAt"))
+    if last:
+        return last<=now-timedelta(hours=24)
+    # New official source: retain aggregate-first bootstrap unless the relevant
+    # provider is failing or the initial query has waited a full day.
+    for q in targeted.get("queries",[]):
+        if q.get("id") not in spec["aggregateQueryIds"]:
+            continue
+        service=targeted.get("providerServices",{}).get(q.get("provider","AIPick"),{})
+        queued=parse_stamp(q.get("queuedAt"))
+        if service.get("error") or (queued and queued<=now-timedelta(hours=24)):
+            return True
+    return False
+
+
 def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releases=None,snapshots=None,summary_queue=None):
     if previous and previous.get("schema")!="app-updates/v1":
         raise ValueError("Unexpected app updates schema")
@@ -1777,9 +1796,13 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
             row["propagationGap"]=propagation_gaps
         else:
             row.pop("propagationGap",None)
+        row.pop("officialFreshnessFallback",None)
         if coverage is not None:
+            fallback=coverage["status"]!="aggregate-gap" and official_freshness_fallback(spec,old,targeted,now)
             row["aggregateCoverage"]=coverage
-            if coverage["status"]!="aggregate-gap" and not model_gaps and not propagation_gaps:
+            if fallback:
+                row["officialFreshnessFallback"]="aggregate-not-a-substitute-for-daily-official-read"
+            if coverage["status"]!="aggregate-gap" and not model_gaps and not propagation_gaps and not fallback:
                 sources.append({**row,"entries":entries,"status":old.get("status","awaiting-aggregate"),"deferred":True,"skipReason":coverage["status"]})
                 continue
         row.pop("skipReason",None)
