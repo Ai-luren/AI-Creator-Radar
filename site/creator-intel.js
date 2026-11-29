@@ -338,6 +338,15 @@ function productDesignHypothesis(app,e,brand,description,now){
  if(!entry||entry.version!==3||!i||!x||i.id!==e.id||i.brand!==brand||i.day!==e.publisherCalendarDay||i.title!==e.featureName||i.sourceUrl!==e.sourceUrl||i.basis!==description||!withinDays(i.day,7,new Date(now)))return null;
  return ['pain','idea','test'].every(function(k){return typeof x[k]==='string'&&x[k].length>0&&x[k].length<=100})?x:null;
 }
+function competitorResearchTask(e,brand,description,analysis,now){
+ if(!productDatedEvent(e)||!['product-feature','product-improvement','product-update','product-release','model-integration'].includes(e.updateType)||!creatorOriginalUrl(e.sourceUrl)||!withinDays(e.publisherCalendarDay,7,new Date(now))||typeof description!=='string'||!description.trim()||e.summaryMethod==='official-version-only')return null;
+ var source={brand:brand,day:e.publisherCalendarDay,title:e.featureName,sourceUrl:e.sourceUrl,basis:description};
+ if(analysis){
+  return {method:'AI 产品启发',text:['# 产品研究｜'+brand+' · '+productReadingTitle(e.featureName),'状态：待实测；非已立项或已实现。','官方依据：'+source.day+' · '+source.sourceUrl,'能力摘要：'+description,'潜在痛点：'+analysis.pain,'Renoise 构想：'+analysis.idea,'最小验证：'+analysis.test,'实施前：确认内部产品基线、可用权限和授权素材；固定输入、版本、输出规格。','交付：对照样例、失败记录、实际测量值与是否值得产品化的建议。'].join('\n')};
+ }
+ var experiment=dailyResearchExperiment([source]);
+ return experiment?{method:'规则匹配 · 非 AI 分析',text:dailyExperimentHandoff(experiment)}:null;
+}
 function competitorBriefRows(app,reports,social,now){
  app=app||{};social=social||{};var rows=[],seen=new Map(),sources=app.sources||[];
  function add(brand,title,day,kind,url,proof,meta){
@@ -360,7 +369,8 @@ function competitorBriefRows(app,reports,social,now){
    if(s&&s.role==='discovery'&&withinDays(e.reportPublishedAt,7,new Date(now)))add(e.reportedBrand,e.featureName,e.reportPublishedAt,'第三方产品线索',e.sourceUrl,'第三方报道日期 · 非上线日期',{note:'独立来源补缺，需交叉确认事件实际日期。'});
   }else if(productDatedEvent(e)){
    var kinds={'model-integration':'模型接入','product-feature':'新功能','product-release':'产品发布','product-improvement':'能力改进','product-update':'功能更新'};
-   add(brand,e.featureName,e.publisherCalendarDay,kinds[e.updateType]||'官方产品更新',e.sourceUrl,productEventProof(e),{modelName:e.updateType==='model-integration'?e.featureName:'',note:productReadingSummary(e,typeof state!=='undefined'?state.models:[]),designAnalysis:productDesignHypothesis(app,e,brand,productReadingSummary(e,typeof state!=='undefined'?state.models:[]),now)});
+   var description=productReadingSummary(e,typeof state!=='undefined'?state.models:[]),analysis=productDesignHypothesis(app,e,brand,description,now);
+   add(brand,e.featureName,e.publisherCalendarDay,kinds[e.updateType]||'官方产品更新',e.sourceUrl,productEventProof(e),{modelName:e.updateType==='model-integration'?e.featureName:'',note:description,designAnalysis:analysis,researchTask:competitorResearchTask(e,brand,description,analysis,now)});
   }else if(e.claimType==='first-party-store-version'&&firstPartyProducts.includes(brand)){
    // Store release timestamps refer to the client version, not model or feature launch.
    if(/^\d+(?:\.\d+){1,4}$/.test(String(e.storeVersion||''))&&withinDays(e.storeVersionReleasedAt,7,new Date(now)))add(brand,'iOS 客户端 '+e.storeVersion,e.storeVersionReleasedAt,'客户端版本',e.sourceUrl,'App Store 版本日期 · 非模型发布日期',{note:'仅确认客户端版本记录，不推断功能或模型首次上线。'});
@@ -629,7 +639,7 @@ function competitorSourceReadMarkup(app,brand,now){
 function competitorBriefPage(head,toolbar,reports,now,term,diagnostics){
  var app=state.appUpdates||{},all=competitorBriefRows(app,reports,state.social||{},now),brands=term?[term]:creatorBrands.competitors;
  var filtered=all.filter(function(r){return brands.includes(r.brand)&&matches([r.brand,r.title,productReadingTitle(r.title),r.kind,r.note].join(' '))});
- function event(r){return '<div class="vendor-event"><time>'+esc(r.day.slice(5))+'</time><div class="vendor-event-main"><strong>'+esc(productReadingTitle(r.title))+'</strong><small>'+esc(r.kind+' · '+r.proof)+'</small>'+(r.note?'<small class="reading-summary">'+esc(r.note)+'</small>':'')+(r.designAnalysis?'<details class="vendor-note"><summary>AI 产品启发 · 待验证</summary><p><strong>潜在痛点：</strong>'+esc(r.designAnalysis.pain)+'</p><p><strong>Renoise 构想：</strong>'+esc(r.designAnalysis.idea)+'</p><p><strong>最小验证：</strong>'+esc(r.designAnalysis.test)+'</p></details>':'')+((r.alternates||[]).length?'<details class="vendor-note"><summary>补充证据</summary>'+r.alternates.map(function(a){return creatorLink(a.url,a.proof)}).join(' · ')+'</details>':'')+'</div>'+creatorLink(r.url,'原文')+'</div>'}
+ function event(r){return '<div class="vendor-event"><time>'+esc(r.day.slice(5))+'</time><div class="vendor-event-main"><strong>'+esc(productReadingTitle(r.title))+'</strong><small>'+esc(r.kind+' · '+r.proof)+'</small>'+(r.note?'<small class="reading-summary">'+esc(r.note)+'</small>':'')+(r.researchTask?'<details class="vendor-note"><summary>'+esc(r.researchTask.method)+' · 待验证</summary>'+(r.designAnalysis?'<p><strong>潜在痛点：</strong>'+esc(r.designAnalysis.pain)+'</p><p><strong>Renoise 构想：</strong>'+esc(r.designAnalysis.idea)+'</p><p><strong>最小验证：</strong>'+esc(r.designAnalysis.test)+'</p>':'')+researchHandoffMarkup(r.researchTask.text)+'</details>':'')+((r.alternates||[]).length?'<details class="vendor-note"><summary>补充证据</summary>'+r.alternates.map(function(a){return creatorLink(a.url,a.proof)}).join(' · ')+'</details>':'')+'</div>'+creatorLink(r.url,'原文')+'</div>'}
  function recentFor(brand){return filtered.filter(function(r){return r.brand===brand&&withinDays(r.day,7,new Date(now))})}
  var traceRows=competitorModelTrace(term?filtered:all.filter(function(r){return matches([r.brand,r.title,r.kind,r.note].join(' '))}),state.modelReleases||[],now);
  // A watch remains visible even when no original evidence has arrived yet.
