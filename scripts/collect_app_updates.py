@@ -844,7 +844,7 @@ def fetch_target(spec,etag):
     params={"mode":"all","window":"7d","by":"published","q":term,"limit":30}
     if category:
         params["category"]=category
-    headers={"Accept":"application/json","User-Agent":USER_AGENT}
+    headers={"Accept":"application/json","User-Agent":USER_AGENT,"Accept-Encoding":"gzip"}
     if etag:
         headers["If-None-Match"]=etag
     provider=spec.get("provider","AIPick")
@@ -853,7 +853,6 @@ def fetch_target(spec,etag):
         raise ValueError("Unapproved aggregate provider")
     if provider=="AIHOT":
         headers["User-Agent"]="aihot-api/2.0.0 "+USER_AGENT
-        headers["Accept-Encoding"]="gzip"
     request=urllib.request.Request(hosts[provider]+"/api/v1/items?"+urlencode(params),headers=headers)
     try:
         with urllib.request.build_opener(SameHostRedirect()).open(request,timeout=15) as response:
@@ -969,7 +968,7 @@ def targeted_failure_policy(exc,failures,now):
     return code,(now+timedelta(minutes=delay)).isoformat()
 
 
-def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None):
+def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snapshots=None):
     if not config:
         return {}
     stamp=now.isoformat(timespec="seconds")
@@ -1017,8 +1016,27 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None):
     chosen=[]
     if budget==1 and cooldown and cooldown>now:
         due=[]
+    reused=0
     for candidate in due:
         provider=candidate.get("provider","AIPick")
+        # A shared selected sample can defer routine competitor searches, but
+        # only if BOTH useful lanes already have readable original links from
+        # this provider. Never substitute this sample for model-specific watches,
+        # bootstrap/failure recovery, or a full query result.
+        if (not candidate.get("modelWatch") and candidate.get("term") in MODEL_WATCH_BRANDS
+                and not provider_services.get(provider,{}).get("error")
+                and candidate.get("status") in {"observed","unchanged"}
+                and not candidate.get("error")
+                and (parse_stamp(candidate.get("lastSharedSampleAt")) or datetime.min.replace(tzinfo=timezone.utc))
+                    < (parse_stamp(candidate.get("lastAttemptAt")) or datetime.min.replace(tzinfo=timezone.utc))):
+            selected=(snapshots or {}).get(provider,{})
+            if isinstance(selected,dict) and not selected.get("errors") and selected.get("window")=="7d":
+                lanes=readable_competitor_lanes({provider:selected},candidate["term"],now)
+                if lanes=={"selectedProductFeatures","selectedModelIntegrations"}:
+                    candidate["lastSharedSampleAt"]=stamp
+                    candidate["nextAttemptAt"]=(now+timedelta(minutes=config["globalIntervalMinutes"])).isoformat()
+                    reused+=1
+                    continue
         if provider not in {x.get("provider","AIPick") for x in chosen}:
             chosen.append(candidate)
         if len(chosen)>=budget:
@@ -1058,7 +1076,7 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None):
             service.update(consecutiveFailures=0,error=None,lastSuccessAt=stamp,
                            nextAttemptAt=(now+timedelta(minutes=config["globalIntervalMinutes"])).isoformat())
     return {"source":"AIHOT + AIPick" if any(r.get("provider")=="AIHOT" for r in rows) else "AIPick","checkedAt":stamp,"queries":rows,"service":service,"providerServices":provider_services,
-            "attemptedThisRun":attempted,
+            "attemptedThisRun":attempted,"sharedSamplesReusedThisRun":reused,
             "recentPolicy":{"calendarTimezone":"Asia/Shanghai","primaryCalendarDays":PRIMARY_CALENDAR_DAYS,"followupCalendarDays":FOLLOWUP_CALENDAR_DAYS,"reviewCalendarDays":REVIEW_CALENDAR_DAYS},
             "policy":"Aggregate query diagnostics only; zero results do not prove absence of product updates. No article redistribution."}
 
@@ -1844,7 +1862,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
     events={e["id"]:correct_model_improvement(e) if e.get("sourceId")=="higgsfield-changelog" else e
             for e in previous.get("events",[]) if e.get("sourceId") not in RETIRED_PRODUCT_SOURCE_IDS and (e.get("claimType")!="external-product-report" or (parse_stamp(e.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7))}
     evidence_candidates=[]
-    targeted=collect_targeted(config.get("targetedDiscovery"),previous.get("targetedDiscovery",{}),now,target_fetcher,releases)
+    targeted=collect_targeted(config.get("targetedDiscovery"),previous.get("targetedDiscovery",{}),now,target_fetcher,releases,snapshots)
     sources=[]
     for spec in config["sources"]:
         old=prior.get(spec["id"],{})
