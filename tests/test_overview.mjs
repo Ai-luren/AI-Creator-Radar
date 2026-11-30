@@ -30,6 +30,7 @@ function setup({query='',fail=[],defer,now=snapshotTime}={}){
   if(fail.includes(name))return {ok:false,status:503};
   return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,'site/data',name),'utf8'))};
  }});
+ vm.runInContext(fs.readFileSync(path.join(root,'site/reviewed-product-summaries.js'),'utf8'),ctx);
  vm.runInContext(fs.readFileSync(path.join(root,'site/creator-intel.js'),'utf8'),ctx);
  vm.runInContext(boot,ctx);
  return {ctx,node,requested,run:s=>vm.runInContext(s==='loadAllForTests()'?'(async()=>{await loadData();await Promise.all(Object.keys(dataFiles).map(requestData));await ensureSearchData();render()})()':s,ctx)};

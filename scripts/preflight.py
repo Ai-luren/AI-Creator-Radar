@@ -49,6 +49,8 @@ def run(*args):
 
 def static_checks():
     run('node', 'tests/check_payload_budget.mjs')
+    run(sys.executable, 'scripts/build_reviewed_product_summaries.py', '--check')
+    run('node', '--check', 'site/reviewed-product-summaries.js')
     run('node', '--check', 'site/creator-intel.js')
     for directory in ('scripts', 'tests'):
         for path in sorted((ROOT / directory).rglob('*.py')):
