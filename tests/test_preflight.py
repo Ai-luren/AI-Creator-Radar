@@ -63,7 +63,14 @@ class PreflightTests(unittest.TestCase):
         for name in files:
             (data / name).write_bytes(b'{}')
         page = site / 'index.html'
-        page.write_bytes(b'x' * (320 * 1024 - 3) + '中'.encode('utf-8'))
+        links = b'<link rel="stylesheet" href="./radar.css"><script src="radar-core.js"></script><script src="radar-ui.js"></script>'
+        css = site / 'radar.css'
+        core = site / 'radar-core.js'
+        ui = site / 'radar-ui.js'
+        css.write_bytes(b'body{}')
+        core.write_bytes(b'var x=1;')
+        ui.write_bytes(b'var y=2;')
+        page.write_bytes(links + b'x' * (320 * 1024 - 3 - len(links) - css.stat().st_size - core.stat().st_size - ui.stat().st_size) + '中'.encode('utf-8'))
         def check():
             return subprocess.run(['node', '--input-type=module', '-e',
                 "import {checkPayloadBudget} from './tests/check_payload_budget.mjs'; checkPayloadBudget(process.argv[1]);",
@@ -72,8 +79,16 @@ class PreflightTests(unittest.TestCase):
         page.write_bytes(page.read_bytes() + b'x')
         result = check()
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn('HTML exceeds 320 KiB', result.stderr)
-        page.write_bytes(b'<html></html>')
+        self.assertIn('HTML + CSS + JS exceeds 320 KiB', result.stderr)
+        page.write_bytes(page.read_bytes()[:-1])
+        for asset in (css, core, ui):
+            original = asset.read_bytes()
+            asset.write_bytes(original + b'x')
+            result = check()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('HTML + CSS + JS exceeds 320 KiB', result.stderr)
+            asset.write_bytes(original)
+        page.write_bytes(links)
         (data / files[0]).write_bytes(b'x' * (256 * 1024 - 8))
         self.assertEqual(check().returncode, 0)
         (data / files[0]).write_bytes(b'x' * (256 * 1024 - 7))

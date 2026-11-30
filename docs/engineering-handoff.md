@@ -6,7 +6,7 @@
 
 目标：帮助 AI 创作产品设计师发现可信的模型发布、竞品能力、创作热点和可复用技术，减少用户人工筛查。不是通用资讯站，也不是人工待审队列。
 
-技术栈：Python 标准库采集和构建，原生 HTML/CSS/JavaScript，Git 中持久化 JSON，GitHub Actions 验证和 GitHub Pages 发布。Cloudflare 只补充调度；本机社媒快照是独立输入。无常驻业务后端；本地服务额外提供只读查询代理，线上静态页面不依赖它。
+技术栈：Python 标准库采集和构建，原生 HTML/CSS/JavaScript（样式位于 site/radar.css），Git 中持久化 JSON，GitHub Actions 验证和 GitHub Pages 发布。Cloudflare 只补充调度；本机社媒快照是独立输入。无常驻业务后端；本地服务额外提供只读查询代理，线上静态页面不依赖它。
 
 从仓库根目录执行：
 
@@ -22,7 +22,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 
 | 问题 | 第一入口 | 下一级 |
 | --- | --- | --- |
-| 页面和导航如何工作 | `site/index.html` 的 state、dataFiles、viewData、currentDataKeys、render | `site/creator-intel.js` 的产品研究、热点、创新渲染与业务选择器 |
+| 页面和导航如何工作 | `site/radar-core.js` 的 state、路由、dataFiles、viewData、currentDataKeys；`site/radar-ui.js` 的通用展示组件；`site/index.html` 的 render | `site/creator-intel.js` 的产品研究、热点、创新渲染与业务选择器 |
 | 采集何时运行 | `.github/workflows/update-site.yml` | `scripts/plan_refresh.py`（到期判断）、`scripts/run_collection_batch.py`（顺序/事务/时间预算） |
 | 模型发布怎样成为事实 | `scripts/collect_verify_model_releases.py` | [模型数据契约](model-data-contract.md)、`scripts/build_model_release_digest.py` |
 | 竞品更新怎样进入页面 | `config/app-update-sources.json` |  `scripts/collect_app_updates.py`（编排）/ `scripts/product_update_parsers.py`（纯解析）→ `app-updates.json` → `creator-intel.js` |

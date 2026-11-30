@@ -1,8 +1,16 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def frontend_source():
+    """Read active scripts in document order, regardless of their file boundaries."""
+    page = (ROOT / "site/index.html").read_text(encoding="utf-8")
+    scripts = re.findall(r'<script src="([a-z0-9-]+\.js)"></script>', page)
+    return "\n".join([page, *((ROOT / "site" / name).read_text(encoding="utf-8") for name in scripts)])
 
 
 class ModelLibrarySchemaTests(unittest.TestCase):
@@ -109,14 +117,14 @@ class ModelLibrarySchemaTests(unittest.TestCase):
                 self.assertGreater(int(alias.get("rank", 0)), 0, (family["id"], alias))
 
     def test_model_ranking_evidence_uses_current_snapshot_rank(self):
-        html = (ROOT / "site/index.html").read_text()
+        html = frontend_source()
         self.assertIn("var row=firstBoardRow(board.rows,a.name)", html)
         self.assertIn("Object.assign({},a,{rank:row.rank})", html)
         self.assertIn("return row&&Number(row.rank)>0?", html)
 
     def test_site_uses_one_live_data_directory(self):
-        html = (ROOT / "site/index.html").read_text()
-        self.assertIn("const DATA='./data/';", html)
+        html = frontend_source()
+        self.assertEqual(html.count("const DATA='./data/';"), 1)
         self.assertNotIn("SOCIAL_DATA", html)
         self.assertIn("social-platforms.json", html)
         self.assertNotIn("data-v3", html)
@@ -125,7 +133,7 @@ class ModelLibrarySchemaTests(unittest.TestCase):
         self.assertTrue((ROOT / "site/data/social-platforms.json").is_file())
 
     def test_model_library_shows_source_coverage_without_composite_rank(self):
-        html = (ROOT / "site/index.html").read_text()
+        html = frontend_source()
         self.assertNotIn("data-model-rank-board", html)
         self.assertIn("items.forEach(function(m){m._boardRefs=modelRanksFor(m,boards)})", html)
         self.assertIn("榜单覆盖只统计可查的来源原榜数量，不计算或混合分数", html)
@@ -134,7 +142,7 @@ class ModelLibrarySchemaTests(unittest.TestCase):
         self.assertNotIn("综合参考第", html)
 
     def test_music_and_tts_categories_use_existing_reference_snapshots(self):
-        html = (ROOT / "site/index.html").read_text()
+        html = frontend_source()
         reference_boards = {board["id"]: board for board in self.reference["boards"]}
         self.assertIn("music-aa-instrumental-aurion-20261112", reference_boards)
         self.assertIn("music-aa-vocal-aurion-202610", reference_boards)

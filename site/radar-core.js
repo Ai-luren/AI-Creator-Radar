@@ -1,0 +1,136 @@
+// Shared workbench state, navigation, and on-demand data loading.
+// Classic script: loaded after creator-intel.js and before the page render/bootstrap.
+const DATA='./data/';
+var state={view:'overview',query:'',overviewReady:false,dataReady:false,indexReady:false,dataErrors:{},models:[],platforms:[],opportunityData:{items:[],discoverySources:[]},promptTemplates:{items:[]},resourceSources:{},creatorLinkStatus:{results:[]},opportunityDiscovery:{sources:[],programSignals:[],candidates:[]},opportunityTab:'contests',opportunityRegion:'all',opportunityCategory:'all',opportunityStatus:'all',programKind:'all',tutorials:[],modelPractice:{items:[]},modelResourceStatus:{},chronicleSync:{},modelPracticeType:'all',practiceCategory:'视频',maomuRankings:{categories:[]},referenceRankings:{boards:[]},unifiedRankings:{categories:[]},topics:[],feedItems:[],aihotDaily:{items:[],fetchedAt:'',title:''},juyaDaily:{items:[],fetchedAt:'',title:''},briefingTab:'competitors',briefingCategory:'all',aihot:{items:[],status:'idle',updatedAt:'',checkedAt:'',error:'',etag:''},aihotTopics:{},social:{brands:[],posts:[]},modelReleases:[],modelReleaseData:null,modelMonitorStatus:null,releaseCategory:'all',releaseMode:'confirmed',releaseSort:'date',releaseWindow:'7',modelCategory:'video',regionFilter:'all',accessFilter:'all',modelSort:'recent',modelGrouping:'flat',selectedModelId:null,selectedVersionId:null,routeNotice:'',modelDetailReturn:null,rankTab:'image',rankVideoTask:'text-to-video-audio',platformCategory:'video',socialRegion:'all',socialCategory:'all',socialView:'brands',activeTopic:null,topicCategory:'all',topicYear:'all',topicReview:'all'};
+var content=document.getElementById('content');
+var labels={overview:'今日概览',today:'近期上新',models:'模型库',practice:'案例与教程',rankings:'能力榜单',feeds:'行业简报',topics:'厂商发展史',social:'官方账号监控',platforms:'创作工具',opportunities:'创作机会'};
+var routeFields={overview:[],today:['releaseCategory','releaseMode','releaseSort','releaseWindow'],models:['modelCategory','regionFilter','accessFilter','modelSort','modelGrouping'],practice:['practiceCategory','modelPracticeType'],rankings:['rankTab','rankVideoTask'],feeds:['briefingTab','briefingCategory'],topics:['activeTopic','topicCategory','topicYear','topicReview'],social:['socialRegion','socialCategory','socialView'],platforms:['platformCategory'],opportunities:['opportunityTab','opportunityRegion','opportunityCategory','opportunityStatus','programKind']};
+var routeNames={releaseCategory:'category',releaseMode:'status',releaseSort:'sort',releaseWindow:'days',modelCategory:'category',regionFilter:'region',accessFilter:'access',modelSort:'sort',modelGrouping:'group',practiceCategory:'category',modelPracticeType:'type',rankTab:'category',rankVideoTask:'task',briefingTab:'briefing',briefingCategory:'category',activeTopic:'topic',topicCategory:'category',topicYear:'year',topicReview:'review',socialRegion:'platform',socialCategory:'category',socialView:'tab',platformCategory:'category',opportunityTab:'tab',opportunityRegion:'region',opportunityCategory:'category',opportunityStatus:'status',programKind:'kind'};
+var routeDefaults={};Object.values(routeFields).flat().forEach(function(k){routeDefaults[k]=state[k]});
+var routeChoices={releaseCategory:['all','video','image','llm','music','tts','audio','speech','audio-other'],releaseMode:['confirmed','apps'],releaseSort:['priority','date'],releaseWindow:['7','30'],modelCategory:['video','image','music','audio','tts','llm','speech','audio-other'],regionFilter:['all','中国','海外'],accessFilter:['all','开源权重','闭源'],modelSort:['priority','vendor','name','coverage','recent'],modelGrouping:['vendor','flat'],practiceCategory:['图片','视频','大语言模型','音乐','音频','语音','综合音频','全部音频'],modelPracticeType:['all','model','demo','tutorial','prompt','select'],briefingTab:['combined','competitors','innovation','matrix','vendors','hot','cases','aihot','juya','selected'],briefingCategory:['all','focus','模型','产品','行业','研究','观点','其他'],topicCategory:['all','image','video','audio','llm','music','speech','audio-other','integration','workflow','tools','delivery','other'],topicReview:['all','verified'],socialView:['brands'],platformCategory:['image','video','music','text','aggregate','social','opensource'],opportunityTab:['contests','programs'],opportunityRegion:['all','domestic','overseas','global'],opportunityCategory:['all','video','image','music'],opportunityStatus:['all','window','closed','unknown'],programKind:['all','cpp','other']};
+var restoringRoute=false,routeScroll=null,routeFocus=null;
+function routeString(p,k){return String(p.get(k)||'').slice(0,180)}
+function routeId(v){return /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,160}$/.test(v||'')?v:null}
+function applyRoute(search){
+ state.routeNotice='';
+ var p=new URLSearchParams(search),v=p.get('view');if(v==='evaluations')v='today';state.view=Object.prototype.hasOwnProperty.call(labels,v)?v:'overview';
+ Object.keys(routeDefaults).forEach(function(k){state[k]=routeDefaults[k]});
+ (routeFields[state.view]||[]).forEach(function(k){var value=routeString(p,routeNames[k]);if(!value)return;if(routeChoices[k]&&!routeChoices[k].includes(value))return;if(k==='activeTopic'){state[k]=routeId(value);return}state[k]=value});
+ state.query=routeString(p,'q');state.selectedModelId=routeId(p.get('model'));state.selectedVersionId=state.selectedModelId?routeId(p.get('version')):null;state.modelDetailReturn=null;
+ document.getElementById('searchInput').value=state.query;
+}
+function routeQuery(){
+ var p=new URLSearchParams();p.set('view',state.view);
+ (routeFields[state.view]||[]).forEach(function(k){if(state[k]!=null&&state[k]!==''&&state[k]!==routeDefaults[k])p.set(routeNames[k],String(state[k]))});
+ if(state.query)p.set('q',state.query.slice(0,180));if(state.selectedModelId){p.set('model',state.selectedModelId);if(state.selectedVersionId)p.set('version',state.selectedVersionId)}
+ return '?'+p.toString();
+}
+function currentScroll(){var t=content.querySelector('.model-table-wrap');return {y:window.scrollY||0,tableTop:t?t.scrollTop:0,tableLeft:t?t.scrollLeft:0}}
+function saveRoute(push,extra){if(!window.history||restoringRoute)return;var prior=window.history.state||{},entry=Object.assign({},push?{}:prior,{radar:true,scroll:currentScroll()},extra||{});if(push)window.history.pushState(entry,'',routeQuery());else window.history.replaceState(entry,'',routeQuery()+(window.location.hash||''))}
+function restoreScroll(position){if(!position)return;window.scrollTo(0,position.y||0);var t=content.querySelector('.model-table-wrap');if(t){t.scrollTop=position.tableTop||0;t.scrollLeft=position.tableLeft||0}}
+function restoreNavigation(entry){restoringRoute=true;applyRoute(window.location.search);revealActiveNav();routeScroll=entry&&entry.scroll||{y:0};routeFocus=entry&&entry.focus||null;render();restoringRoute=false}
+applyRoute(window.location.search);
+if(window.history){window.history.scrollRestoration='manual';var initialEntry=window.history.state;if(initialEntry&&initialEntry.radar)routeScroll=initialEntry.scroll||null;else saveRoute(false)}
+
+// Each active module requests only the snapshots it needs. All callers share one promise per URL.
+var dataRequests={},dataSettled={},activeViewLoad=null,searchLoad=null;
+var dataFiles={
+ release:['model-releases-30d.json',function(x){state.modelReleaseData=x;state.modelReleases=x&&x.items||[]}],
+ monitor:['model-monitor-status.json',function(x){state.modelMonitorStatus=x}],
+ recall:['release-recall-status.json',function(x){state.releaseRecall=x}],
+ appUpdates:['app-updates.json',function(x){state.appUpdates=x||{}}],
+ aipick:['aipick-data.json',function(x){state.aipick=x||{}}],
+ selected:['aihot-items.json',function(x){if(x){state.aihot.items=Array.isArray(x.items)?x.items:[];state.aihot.updatedAt=x.fetchedAt||'';state.aihot.checkedAt=Array.isArray(x.items)?x.checkedAt||'':''}}],
+ aihot:['aihot-daily.json',function(x){if(x)state.aihotDaily=x}],
+ juya:['juya-daily.json',function(x){if(x)state.juyaDaily=x}],
+ capabilities:['model-capabilities.json',function(x){if(x.schema!=='model-capabilities/v1'||!Array.isArray(x.items))throw new Error('模型规格数据格式无效');state.capabilities=x.items}],
+ models:['models.json',function(x){state.models=Array.isArray(x)?x:[]}],
+ reference:['reference-rankings.json',function(x){if(x)state.referenceRankings=x}],
+ maomu:['maomu-rankings.json',function(x){if(x)state.maomuRankings=x}],
+ topics:['topics.json',function(x){state.topics=Array.isArray(x)?x:[]}],
+ cases:['feed-items.json',function(x){state.feedItems=x&&x.items||[]}],
+ social:['social-accounts.json',function(x){if(x)state.social=x}],
+ platforms:['social-platforms.json',function(x){state.platforms=Array.isArray(x)?x:[]}],
+ practice:['model-practice.json',function(x){if(x)state.modelPractice=x}],
+ tutorials:['tutorials.json',function(x){state.tutorials=Array.isArray(x)?x:[]}],
+ chronicle:['chronicle-updates-status.json',function(x){if(x)state.chronicleSync=x}],
+ resourceStatus:['model-resource-status.json',function(x){if(x)state.modelResourceStatus=x}],
+ ranking:['unified-rankings.json',function(x){if(x)state.unifiedRankings=x}],
+ contests:['creator-contests.json',function(x){if(x)state.opportunityData=x}],
+ prompts:['creator-prompts.json',function(x){if(x)state.promptTemplates=x}],
+ resources:['resource-sources.json',function(x){if(x)state.resourceSources=x}],
+ repoRadar:['awesome-repos.json',function(x){state.repoRadar=x||{}}],
+ creatorStatus:['creator-link-status.json',function(x){if(x)state.creatorLinkStatus=x}],
+ creatorDiscovery:['creator-opportunity-discovery.json',function(x){if(x)state.opportunityDiscovery=x}]
+};
+var viewData={
+ overview:['release','monitor','selected','aihot','juya'],
+ today:['release','monitor','social','recall'],
+ models:['models','reference','maomu','capabilities'],
+ practice:['practice','tutorials','resourceStatus','prompts','cases','resources','models'],
+ rankings:['ranking'],
+ feeds:['selected','aihot','juya'],
+ topics:['topics','chronicle','models','appUpdates'],
+ social:['social'],
+ platforms:['platforms'],
+ opportunities:['contests','platforms','creatorStatus','creatorDiscovery']
+};
+function currentDataKeys(){return Array.from(new Set((viewData[state.view]||viewData.overview).concat(state.view==='today'&&state.releaseMode==='apps'?['appUpdates']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['aipick']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='innovation'?['release','appUpdates','aipick','repoRadar']:[],state.view==='feeds'&&state.briefingTab==='matrix'?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='competitors'?['release','social']:[],state.view==='feeds'&&state.briefingTab==='hot'?['release','social']:[],state.view==='platforms'&&state.platformCategory==='opensource'?['repoRadar']:[],state.selectedModelId?viewData.models:[])))}
+function requestData(key){
+ if(dataRequests[key])return dataRequests[key];
+ var spec=dataFiles[key],name=spec[0],options={cache:'no-cache'};
+ if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')options.signal=AbortSignal.timeout(15000);
+ dataRequests[key]=Promise.resolve().then(function(){return fetch(DATA+name+'?schema=1',options)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(x){if(x==null||typeof x!=='object')throw new Error('数据格式无效');spec[1](x)}).catch(function(e){state.dataErrors[name]=String(e.message||e)}).then(function(){dataSettled[key]=true;state.overviewReady=viewData.overview.every(function(k){return dataSettled[k]})});
+ return dataRequests[key];
+}
+function dataReadyFor(keys){return keys.every(function(k){return dataSettled[k]})}
+function ensureViewData(){
+ var keys=currentDataKeys(),signature=keys.join(',');
+ if(dataReadyFor(keys)){state.dataReady=true;return Promise.resolve()}
+ if(activeViewLoad&&activeViewLoad.signature===signature)return activeViewLoad.promise;
+ var task={signature:signature};activeViewLoad=task;
+ task.promise=Promise.all(keys.map(requestData)).then(function(){if(activeViewLoad===task)activeViewLoad=null;if(dataReadyFor(currentDataKeys())){state.dataReady=true;render();if(state.selectedModelId)focusModelVersion(true)}});
+ return task.promise;
+}
+function ensureSearchData(){
+ if(searchLoad)return searchLoad;
+ // Search needs model identities, but not the bulky model-to-board evidence snapshots.
+ var keys=['release','selected','aihot','juya','models','topics','appUpdates','practice','tutorials','cases','platforms','contests','prompts','resources','social','ranking'];
+ searchLoad=Promise.all(keys.map(requestData)).then(function(){state.indexReady=true;buildGlobalIndex();if(document.getElementById('globalSearchDialog').open)renderGlobalSearch()});
+ return searchLoad;
+}
+async function loadData(){
+ render();await ensureViewData();
+ if(location.protocol==='file:'&&currentDataKeys().every(function(k){return state.dataErrors[dataFiles[k][0]]}))throw new Error('本地数据暂不可用');
+}
+
+function setView(v,options){
+ if(!Object.prototype.hasOwnProperty.call(labels,v))return;
+ options=options||{};saveRoute(false);
+ if(state.view!==v||options.activeTopic!==undefined){state.query='';document.getElementById('searchInput').value=''}
+ state.view=v;state.routeNotice='';state.selectedModelId=null;state.selectedVersionId=null;state.modelDetailReturn=null;state.activeTopic=null;
+ Object.keys(options).forEach(function(k){if((routeFields[v]||[]).includes(k)||k==='query')state[k]=k==='socialView'?'brands':options[k]});
+ document.getElementById('searchInput').value=state.query;
+ setMobileNav(false,true);revealActiveNav();
+ window.scrollTo(0,0);saveRoute(true,{scroll:{y:0}});render();window.scrollTo(0,0);
+}
+function openModelDetails(fid,vid){
+ if(!routeId(fid))return;var family=state.models.find(function(m){return m.id===fid});if(dataSettled.models&&!family)return;
+ if(vid&&!routeId(vid))vid=null;if(family&&vid&&!(family.versions||[]).some(function(v){return v.id===vid}))vid=null;
+ if(state.selectedModelId===fid&&state.selectedVersionId===(vid||null))return;
+ state.routeNotice='';var focus={family:fid,version:vid||null};
+ saveRoute(false,{focus:focus});state.modelDetailReturn=fid;state.selectedModelId=fid;state.selectedVersionId=vid||null;
+ saveRoute(true,{modelOverlay:true});render();focusModelVersion(true);
+}
+function focusModelVersion(moveFocus){
+ var panel=content.querySelector('.model-detail-panel');if(!panel)return;
+ var target=state.selectedVersionId&&Array.from(panel.querySelectorAll('[data-version-id]')).find(function(x){return x.dataset.versionId===state.selectedVersionId});
+ if(target){target.scrollIntoView({block:'nearest',behavior:'auto'});if(moveFocus)target.focus({preventScroll:true})}
+ else if(moveFocus)panel.focus({preventScroll:true});
+}
+function closeModelDetails(){
+ if(window.history&&window.history.state&&window.history.state.modelOverlay){window.history.back();return}
+ var id=state.selectedModelId,vid=state.selectedVersionId;state.routeNotice='';state.selectedModelId=null;state.selectedVersionId=null;state.modelDetailReturn=null;saveRoute(false,{modelOverlay:false});render();
+ var trigger=Array.from(content.querySelectorAll('[data-model-open]')).find(function(x){return x.dataset.modelOpen===id&&(!vid||x.dataset.modelVersion===vid)});if(trigger)trigger.focus({preventScroll:true});
+}
+
