@@ -25,7 +25,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 | 页面和导航如何工作 | `site/index.html` 的 state、dataFiles、viewData、currentDataKeys、render | `site/creator-intel.js` 的产品研究、热点、创新渲染与业务选择器 |
 | 采集何时运行 | `.github/workflows/update-site.yml` | `scripts/plan_refresh.py`（到期判断）、`scripts/run_collection_batch.py`（顺序/事务/时间预算） |
 | 模型发布怎样成为事实 | `scripts/collect_verify_model_releases.py` | [模型数据契约](model-data-contract.md)、`scripts/build_model_release_digest.py` |
-| 竞品更新怎样进入页面 | `config/app-update-sources.json` | `scripts/collect_app_updates.py` → `app-updates.json` → `creator-intel.js` |
+| 竞品更新怎样进入页面 | `config/app-update-sources.json` |  `scripts/collect_app_updates.py`（编排）/ `scripts/product_update_parsers.py`（纯解析）→ `app-updates.json` → `creator-intel.js` |
 | 数据怎样持久化并上线 | `.github/workflows/update-site.yml` | `validate_snapshot.py`、`persist_data.sh`、`deploy-pages.yml` |
 | 如何定位失败 | Actions 对应运行、`site/data/collection-health.json`、`scheduler-health.json` | [运行手册](automation-runbook.md) |
 
@@ -144,4 +144,4 @@ python3 scripts/serve_local.py --port 8080 --no-open
 
 ## 下一次简化的边界
 
-先把 collect_app_updates 的纯解析、事件构造、覆盖规则与 I/O 拆开，保持 CLI、配置、JSON 输出和所有门禁不变；再处理前端全局依赖。以固定输入和时间下的旧新输出等价、测试通过以及故障定位更直接为验收依据。不把抽象层数量、文件减少或重命名当成成果。模型核验和调度重构另开变更，不与竞品解析器拆分混做。
+纯解析已移入 product_update_parsers；下一步把 collect_app_updates 的事件构造、覆盖规则与 I/O 拆开，保持 CLI、配置、JSON 输出和所有门禁不变；再处理前端全局依赖。以固定输入和时间下的旧新输出等价、测试通过以及故障定位更直接为验收依据。不把抽象层数量、文件减少或重命名当成成果。模型核验和调度重构另开变更，不与竞品解析器拆分混做。
