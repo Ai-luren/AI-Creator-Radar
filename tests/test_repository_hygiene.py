@@ -34,7 +34,7 @@ class RepositoryHygieneTests(unittest.TestCase):
             content = path.read_text(encoding="utf-8")
             for name in RETIRED:
                 self.assertNotIn(name, content, str(path))
-        page = (ROOT / "site/index.html").read_text(encoding="utf-8")
+        page = "\n".join(p.read_text(encoding="utf-8") for p in [ROOT / "site/index.html", *(ROOT / "site").glob("*.js")])
         for name in ("news.json", "status.json", "sources.json"):
             self.assertIsNone(re.search(r"['\"](?:data/)?" + re.escape(name) + r"['\"]", page), name)
 
@@ -57,7 +57,7 @@ class RepositoryHygieneTests(unittest.TestCase):
             source = (ROOT / "scripts" / name).read_text()
             for retired in ("model-evaluations.json", "social-trends.json", "collect_model_evaluations", "collect_social_trends"):
                 self.assertNotIn(retired, source, name)
-        page = (ROOT / "site/index.html").read_text()
+        page = "\n".join(p.read_text(encoding="utf-8") for p in [ROOT / "site/index.html", *(ROOT / "site").glob("*.js")])
         self.assertNotIn("model-evaluations.json", page)
         self.assertNotIn("social-trends.json", page)
 

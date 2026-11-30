@@ -6,7 +6,7 @@
 
 目标：帮助 AI 创作产品设计师发现可信的模型发布、竞品能力、创作热点和可复用技术，减少用户人工筛查。不是通用资讯站，也不是人工待审队列。
 
-技术栈：Python 标准库采集和构建，原生 HTML/CSS/JavaScript（样式及设计变量位于 site/radar.css），Git 中持久化 JSON，GitHub Actions 验证和 GitHub Pages 发布。Cloudflare 只补充调度；本机社媒快照是独立输入。无常驻业务后端；本地服务额外提供只读查询代理，线上静态页面不依赖它。
+技术栈：Python 标准库采集和构建，原生 HTML/CSS/JavaScript（样式位于 site/radar.css），Git 中持久化 JSON，GitHub Actions 验证和 GitHub Pages 发布。Cloudflare 只补充调度；本机社媒快照是独立输入。无常驻业务后端；本地服务额外提供只读查询代理，线上静态页面不依赖它。
 
 从仓库根目录执行：
 
@@ -22,7 +22,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 
 | 问题 | 第一入口 | 下一级 |
 | --- | --- | --- |
-| 页面和导航如何工作 | `site/index.html` 的 state、dataFiles、viewData、currentDataKeys、render | `site/creator-intel.js` 的产品研究、热点、创新渲染与业务选择器 |
+| 页面和导航如何工作 | `site/radar-core.js` 的 state、路由、dataFiles、viewData、currentDataKeys；`site/index.html` 的 render | `site/creator-intel.js` 的产品研究、热点、创新渲染与业务选择器 |
 | 采集何时运行 | `.github/workflows/update-site.yml` | `scripts/plan_refresh.py`（到期判断）、`scripts/run_collection_batch.py`（顺序/事务/时间预算） |
 | 模型发布怎样成为事实 | `scripts/collect_verify_model_releases.py` | [模型数据契约](model-data-contract.md)、`scripts/build_model_release_digest.py` |
 | 竞品更新怎样进入页面 | `config/app-update-sources.json` |  `scripts/collect_app_updates.py`（编排）/ `scripts/product_update_parsers.py`（纯解析）→ `app-updates.json` → `creator-intel.js` |
@@ -122,7 +122,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 - claim：来源声称的事件；evidence：可复查的证据；reconciliation：对账与待核验任务；recall：固定样本覆盖评估，不是产品召回。
 - 正式发布、官方公告、产品可见性、首次观察时间和服务阶段不可互相代替；版本必须用 family + version ID，不能猜日期。
 - 近期产品情报优先 AIHOT/AIPick 精选及原始链接，必要时官方补证，广域搜索最后。403/429 有限重试；保留旧快照及真实时间。
-- 摘要与产品分析只解释已获得证据，不是发布证明。当前后端读取 creator-intel.js 中人工审核摘要；拆前端文件时必须保留或迁移此依赖并测试。
+- 摘要与产品分析只解释已获得证据，不是发布证明。人工审核摘要唯一维护源为 config/reviewed-product-summaries.json；后端直接读 JSON，浏览器同步加载由 scripts/build_reviewed_product_summaries.py 生成的 site/reviewed-product-summaries.js。修改 JSON 后重新生成，preflight 检查两者一致；不得手工改生成文件。
 - 榜单原始名次、来源和评测任务不因派生计算改变；历史试算仍在生成器内，不要将其当现行主榜。
 - 线上读者不承担人工核验，待审记录不能为了填满页面变成已确认。
 - archive 不是运行输入；禁止删除未经证明无用的历史或用户数据。

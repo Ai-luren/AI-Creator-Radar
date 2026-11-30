@@ -193,14 +193,21 @@ def useful_chinese(value):
         r"^(?:官方(?:更新|日志|模型目录|版本文档|产品页面)|已核实|两条不同官方|请查看官方|暂无可靠)|具体(?:发布阶段|能力|开放范围)待",text)
 
 
-def reviewed_keys(js_path):
-    """Count exact reviewed entries, without executing or modifying the frontend."""
+REVIEWED_PRODUCT_SUMMARIES=ROOT/"config/reviewed-product-summaries.json"
+
+
+def reviewed_descriptions(path=REVIEWED_PRODUCT_SUMMARIES):
+    """Read exact reviewed source/day/title/URL bindings from canonical JSON."""
     try:
-        text=js_path.read_text(encoding="utf-8").split("var reviewedProductSummaries=",1)[1]
-        rows=json.JSONDecoder().raw_decode(text)[0]
-        return {(r[0],r[1],r[2],r[4]) for r in rows if len(r)==5 and useful_chinese(r[3])}
+        rows=json.loads(path.read_text(encoding="utf-8"))
+        return {(r[0],r[1],r[2],r[4]):r[3] for r in rows if isinstance(r,list) and len(r)==5 and all(isinstance(v,str) for v in r) and useful_chinese(r[3])}
     except (OSError,ValueError,IndexError,TypeError):
-        return set()
+        return {}
+
+
+def reviewed_keys(path=REVIEWED_PRODUCT_SUMMARIES):
+    """Count only useful Chinese descriptions with exact evidence keys."""
+    return set(reviewed_descriptions(path))
 
 
 def product_key(event):
@@ -313,15 +320,6 @@ def coverage_report(doc,releases,updates,now,reviewed=()):
         else:
             model["missingEvidenceOrFallback"]+=1
     return {"windowStart":start,"windowEnd":end,"product":product,"model":model}
-
-
-def reviewed_descriptions(js_path):
-    try:
-        text=js_path.read_text(encoding="utf-8").split("var reviewedProductSummaries=",1)[1]
-        rows=json.JSONDecoder().raw_decode(text)[0]
-        return {(r[0],r[1],r[2],r[4]):r[3] for r in rows if len(r)==5 and useful_chinese(r[3])}
-    except (OSError,ValueError,IndexError,TypeError):
-        return {}
 
 
 def analysis_candidates(doc,now,reviewed):
@@ -600,7 +598,7 @@ def main():
         doc=json.loads(target.read_text(encoding="utf-8"))
         releases=json.loads((ROOT/"site/data/model-releases-30d.json").read_text(encoding="utf-8")).get("items",[])
         updates=json.loads((ROOT/"site/data/model-updates.json").read_text(encoding="utf-8")).get("items",[])
-        reviewed=reviewed_keys(ROOT/"site/creator-intel.js")
+        reviewed=reviewed_keys()
         now=datetime.now(timezone.utc)
         if sync_pending_evidence(doc,queue,now,reviewed):
             atomic_write(target,doc)
@@ -613,7 +611,7 @@ def main():
                 print("Semantic summary status:",doc["semanticSummaryStatus"])
             if sync_pending_evidence(doc,[],now,reviewed):
                 atomic_write(target,doc)
-            if enrich_product_analysis(doc,now,reviewed_descriptions(ROOT/"site/creator-intel.js"),lambda rows:request_product_analysis(rows,model,os.environ["RADAR_SUMMARY_API_KEY"])):
+            if enrich_product_analysis(doc,now,reviewed_descriptions(),lambda rows:request_product_analysis(rows,model,os.environ["RADAR_SUMMARY_API_KEY"])):
                 atomic_write(target,doc)
                 print("Product design analysis status:",doc.get("productAnalysisStatus",{}))
             snapshots={}

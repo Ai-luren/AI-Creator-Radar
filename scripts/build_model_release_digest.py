@@ -250,7 +250,7 @@ def build(today: date) -> dict:
         "categories": list(CATEGORIES),
         "items": items,
         "verifiedStages": stages,
-        "researchFocus":daily_research_focus(app,today,reviewed_descriptions(ROOT/"site/creator-intel.js")),
+        "researchFocus":daily_research_focus(app,today,reviewed_descriptions()),
         "pending": collect_pending(families, updates + recovered, items, today, stages),
     }
 

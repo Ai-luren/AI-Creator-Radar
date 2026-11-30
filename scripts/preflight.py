@@ -49,7 +49,10 @@ def run(*args):
 
 def static_checks():
     run('node', 'tests/check_payload_budget.mjs')
+    run(sys.executable, 'scripts/build_reviewed_product_summaries.py', '--check')
+    run('node', '--check', 'site/reviewed-product-summaries.js')
     run('node', '--check', 'site/creator-intel.js')
+    run('node', '--check', 'site/radar-core.js')
     for directory in ('scripts', 'tests'):
         for path in sorted((ROOT / directory).rglob('*.py')):
             ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
