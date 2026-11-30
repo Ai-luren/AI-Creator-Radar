@@ -1,7 +1,10 @@
 """Reviewed summaries share one evidence source across Python and browser."""
+import ast
 import json
 import tempfile
 import unittest
+from datetime import date
+from unittest.mock import patch
 from pathlib import Path
 
 from scripts.build_reviewed_product_summaries import SOURCE, OUTPUT, render
@@ -37,3 +40,25 @@ class ReviewedProductSummaryTests(unittest.TestCase):
         for rows in ([row, row], [row[:4]], {}):
             with self.assertRaises(ValueError):
                 render(rows)
+
+    def test_release_digest_reads_the_shared_reviewed_records(self):
+        from scripts import build_model_release_digest as digest
+        stored = json.loads(digest.OUTPUT.read_text(encoding="utf-8"))
+        with patch.object(digest, "reviewed_descriptions", wraps=reviewed_descriptions) as loader:
+            result = digest.build(date.fromisoformat(stored["windowEnd"]))
+        loader.assert_called_once_with()
+        self.assertEqual(result["researchFocus"], stored["researchFocus"])
+
+    def test_no_production_call_reads_reviewed_summaries_from_javascript(self):
+        for path in (ROOT / "scripts").rglob("*.py"):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if not isinstance(node, ast.Call):
+                    continue
+                name = getattr(node.func, "id", getattr(node.func, "attr", ""))
+                if name in {"reviewed_keys", "reviewed_descriptions"}:
+                    self.assertFalse(any(
+                        isinstance(part, ast.Constant) and isinstance(part.value, str)
+                        and ".js" in part.value
+                        for part in ast.walk(node)
+                    ), str(path))
