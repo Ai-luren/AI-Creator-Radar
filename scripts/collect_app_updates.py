@@ -77,7 +77,7 @@ try:
         readable_competitor_lanes, aggregate_coverage, PLATFORM_CONTENT_PATHS,
         platform_key, snapshot_platform_coverage, propagation_feature_name,
         propagation_official_gap, propagation_source_identity,
-        propagation_source_learning, official_freshness_fallback,
+        propagation_source_learning, official_freshness_fallback, core_official_gap_due, product_run_diagnostics,
         competitor_gap_diagnostics,
     )
 except ModuleNotFoundError:
@@ -85,7 +85,7 @@ except ModuleNotFoundError:
         readable_competitor_lanes, aggregate_coverage, PLATFORM_CONTENT_PATHS,
         platform_key, snapshot_platform_coverage, propagation_feature_name,
         propagation_official_gap, propagation_source_identity,
-        propagation_source_learning, official_freshness_fallback,
+        propagation_source_learning, official_freshness_fallback, core_official_gap_due, product_run_diagnostics,
         competitor_gap_diagnostics,
     )
 
@@ -544,12 +544,16 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
         else:
             row.pop("propagationGap",None)
         row.pop("officialFreshnessFallback",None)
+        row.pop("coreOfficialGapFallback",None)
         if coverage is not None:
             fallback=coverage["status"]!="aggregate-gap" and official_freshness_fallback(spec,old,targeted,now)
             row["aggregateCoverage"]=coverage
             if fallback:
                 row["officialFreshnessFallback"]="aggregate-not-a-substitute-for-daily-official-read"
-            if coverage["status"]!="aggregate-gap" and not model_gaps and not propagation_gaps and not fallback:
+            core_gap=core_official_gap_due(spec,old,targeted,coverage,snapshots,now)
+            if core_gap:
+                row["coreOfficialGapFallback"]="due-core-source-with-incomplete-useful-aggregate-sample"
+            if coverage["status"]!="aggregate-gap" and not model_gaps and not propagation_gaps and not fallback and not core_gap:
                 sources.append({**row,"entries":entries,"status":old.get("status","awaiting-aggregate"),"deferred":True,"skipReason":coverage["status"]})
                 continue
         row.pop("skipReason",None)
@@ -562,6 +566,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                 if next_at>now:
                     row["skipReason"]="source-circuit-open"
         if next_at and next_at>now:
+            row.setdefault("skipReason","interval-cooldown")
             sources.append({**row,"entries":entries,"deferred":True})
             continue
         try:
@@ -596,6 +601,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                        "reviewedObservations":len(config.get("reviewedObservations",[]))},
             "policy":"App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only."}
 
+    result["runDiagnostics"]=product_run_diagnostics(sources,previous,result["events"],now)
     sync_pending_evidence(result,evidence_candidates,now,reviewed_keys())
     return result
 
