@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from scripts import collect_models as collector
+from scripts import model_source_parsers as parsers
 
 
 class SourceReliabilityTests(unittest.TestCase):
@@ -234,7 +235,7 @@ class CollectionPerformanceTests(unittest.TestCase):
         source = {"url":"https://example.com/news","modelMatches":{"demo":["demo"]}}
         page = "".join("<h2>Navigation section %d</h2>" % n for n in range(100))
         page += '<a href="/news/demo"><h2>Introducing Demo 2.0</h2></a>'
-        with patch.object(collector, "find_date_near_title", wraps=collector.find_date_near_title) as scan:
+        with patch.object(parsers, "find_date_near_title", wraps=parsers.find_date_near_title) as scan:
             items = collector.html_page_items(page, source)
         self.assertEqual([i["title"] for i in items], ["Introducing Demo 2.0"])
         self.assertEqual(scan.call_count, 1)
