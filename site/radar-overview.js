@@ -67,7 +67,7 @@ function newsPriority(item){
 }
 // Latest shared source date is chosen before search or category filters.
 function latestBriefingDay(){
- var today=chinaDay(new Date()),days=[state.aihotDaily,state.juyaDaily].filter(function(d){return d&&(d.items||[]).some(function(x){return x.title})}).map(briefIssueDay);
+ var today=chinaDay(new Date()),days=[state.aihotDaily,state.juyaDaily].filter(function(d){return d&&((d.items||[]).some(function(x){return x.title})||d.editionStatus==='publisher-confirmed-empty'&&Array.isArray(d.items)&&!d.items.length)}).map(briefIssueDay);
  (state.aihot.items||[]).forEach(function(x){if(x.selected===true&&x.title)days.push(chinaDay(x.publishedAt))});
  return days.filter(function(d){return d&&d<=today&&chinaDay(d)===d}).sort().pop()||''
 }
@@ -193,7 +193,7 @@ function feedsPage(){
   return pageHead('行业简报','只显示最新有效日期 · 三类信源合并阅读。',(day||'日期待确认')+' · '+events.length+' 个事件 · '+totalReports+' 条原始报道')+'<div class="tabs briefing-tabs" role="group" aria-label="简报来源">'+tabs+'</div><div class="filter-row briefing-category-filters" role="group" aria-label="资讯分类">'+categoryFilters+'</div>'+freshnessNotice+(sections||empty('当前筛选下暂无综合资讯。'))+'<details class="source-health"><summary>来源日期与归并规则</summary><p>'+esc(dates)+'</p><p>日期是来源记录日期，不代表正式模型首发。仅合并明确相同或已核对的报道，疑似重复保持独立。</p></details>';
  }
  if(state.briefingTab==='aihot'){
-  data=latestDigest(state.aihotDaily,day);entries=data.items||[];count=entries.filter(function(x){return matches([x.title,x.summary,x.category,x.sourceName].join(' '))}).length;updated=data.fetchedAt||'';body=digestMarkup(data);
+  data=latestDigest(state.aihotDaily,day);entries=data.items||[];count=entries.filter(function(x){return matches([x.title,x.summary,x.category,x.sourceName].join(' '))}).length;updated=data.fetchedAt||'';body=digestMarkup(data);if(data.editionStatus==='publisher-confirmed-empty'&&briefIssueDay(data)===day&&entries.length===0)body=empty('本期已正常出刊，上游未选出重大事件。');
  }else if(state.briefingTab==='selected'){
   data={items:latestSelectedNews(day),fetchedAt:state.aihot.updatedAt};entries=data.items;count=entries.filter(function(x){return matches([x.title,x.summary,x.category,x.source&&x.source.name].join(' '))}).length;updated=data.fetchedAt||'';body=entries.filter(function(x){return matches([x.title,x.summary,x.category,x.source&&x.source.name].join(' '))}).map(function(x){var links=x.links||{};return '<article class="briefing-card"><details><summary class="briefing-headline"><span class="briefing-headline-copy"><span class="overview-row-meta">'+esc([overviewDateLabel(x.publishedAt),aihotCategoryName(x.category),x.source&&x.source.name||'AIHOT'].join(' · '))+'</span><strong>'+esc(x.title)+'</strong></span><span class="briefing-disclosure">'+icon('chevron')+'</span></summary><div class="briefing-expanded"><p class="briefing-quote">'+esc(x.summary||'来源没有提供摘要。')+'</p><div class="briefing-original-links">'+(safeUrl(links.original)!=='#'?'<a href="'+safeUrl(links.original)+'" target="_blank" rel="noopener noreferrer">原文 ↗</a>':'')+(safeUrl(links.aihot)!=='#'?'<a href="'+safeUrl(links.aihot)+'" target="_blank" rel="noopener noreferrer">AIHOT 条目 ↗</a>':'')+modelMentionLinks(x)+'</div></div></details></article>'}).join('');
  }else{

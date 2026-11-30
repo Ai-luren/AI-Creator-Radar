@@ -1576,3 +1576,16 @@ test('each of the ten public routes loads its own data and renders without dupli
   assert.equal(new Set(requested).size,requested.length,view);
  }
 });
+
+test('publisher-confirmed empty AIHOT edition advances latest date and is not a failed source',async()=>{
+ const {run,node}=setup({query:'?view=feeds&briefing=aihot',now:'2026-11-30T20:00:00+08:00'});
+ await run('loadData()');
+ run("state.aihotDaily={title:'AI 日报 2026-11-30',fetchedAt:'2026-11-30T11:47:00Z',items:[],editionStatus:'publisher-confirmed-empty'};state.juyaDaily={title:'2026-11-29',items:[{title:'昨日旧报道'}]};state.aihot={items:[]};state.briefingTab='aihot';render()");
+ assert.equal(run('latestBriefingDay()'),'2026-11-30');
+ assert.equal(run('briefIssueStale(state.aihotDaily,8,new Date())'),false);
+ assert.match(node('content').innerHTML,/本期已正常出刊，上游未选出重大事件/);
+ assert.doesNotMatch(node('content').innerHTML,/昨日旧报道/);
+ run("delete state.aihotDaily.editionStatus");
+ assert.equal(run('latestBriefingDay()'),'2026-11-29');
+});
+
