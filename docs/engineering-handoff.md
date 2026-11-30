@@ -6,7 +6,7 @@
 
 目标：帮助 AI 创作产品设计师发现可信的模型发布、竞品能力、创作热点和可复用技术，减少用户人工筛查。不是通用资讯站，也不是人工待审队列。
 
-技术栈：Python 标准库采集和构建，原生 HTML/CSS/JavaScript，Git 中持久化 JSON，GitHub Actions 验证和 GitHub Pages 发布。Cloudflare 只补充调度；本机社媒快照是独立输入。无常驻业务后端；本地服务额外提供只读查询代理，线上静态页面不依赖它。
+技术栈：Python 标准库采集和构建，原生 HTML/CSS/JavaScript（样式及设计变量位于 site/radar.css），Git 中持久化 JSON，GitHub Actions 验证和 GitHub Pages 发布。Cloudflare 只补充调度；本机社媒快照是独立输入。无常驻业务后端；本地服务额外提供只读查询代理，线上静态页面不依赖它。
 
 从仓库根目录执行：
 
