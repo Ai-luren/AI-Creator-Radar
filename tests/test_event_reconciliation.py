@@ -3,6 +3,7 @@ from datetime import datetime, timezone, timedelta
 from copy import deepcopy
 from scripts.event_identity import associate_leads, identify, model_index
 from scripts.collect_event_reconciliation import reconcile
+from scripts.event_reconciliation_evidence import build_event_evidence
 
 
 class EventReconciliationTests(unittest.TestCase):
@@ -18,6 +19,19 @@ class EventReconciliationTests(unittest.TestCase):
                   "officialArticleUrls": ["https://official.example/release"]}
         self.b = {"id": "b", "sourceId": "feed", "title": "Demo v3 announced",
                   "reportedAt": "2026-11-22", "dateKind": "external-feed-date", "officialArticleUrls": []}
+
+    def test_shadow_projection_preserves_canonical_inputs(self):
+        before = deepcopy(self.families)
+        ledger, prior, current, versions, probes, statements, conflicts = build_event_evidence(
+            self.families, {}, {}, self.now)
+        self.assertEqual(self.families, before)
+        self.assertEqual(prior, 0)
+        self.assertEqual(len(ledger), 1)
+        self.assertEqual(current, set(ledger))
+        self.assertEqual(next(iter(ledger.values()))["claimType"], "catalog-release")
+        self.assertEqual(conflicts, [])
+        self.assertEqual(probes, {})
+        self.assertEqual(statements, {})
 
     def test_precise_identity_and_variant_boundary(self):
         index = model_index(self.families)

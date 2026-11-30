@@ -8,11 +8,11 @@ import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 try:
-    from scripts.collect_verify_model_releases import release_name, key
+    from scripts.model_release_evidence import release_name, key
     from scripts.collect_release_recall import article_day_stamp, url_key
     from scripts.collect_models import write_json
 except ModuleNotFoundError:
-    from collect_verify_model_releases import release_name, key
+    from model_release_evidence import release_name, key
     from collect_release_recall import article_day_stamp, url_key
     from collect_models import write_json
 

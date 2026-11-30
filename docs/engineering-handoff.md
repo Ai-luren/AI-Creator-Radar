@@ -155,3 +155,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 发现：collect_models 负责编排信源访问、硬超时和观测快照；model_source_parsers 负责 HTML、RSS、JSON-LD、Markdown 纯解析；model_source_policy 负责条件缓存准入、403/429 退避和 Retry-After 规则；标准化：model_observation_normalization 保持候选身份、URL、日期及合并规则；核验：model_release_evidence 提供双源证据准入和历史证明验证，collect_verify_model_releases 负责对账及权威目录受控写入；存储：沿用 models.json 和证据账本；发布：build_model_release_digest、collect_chronicle_updates 仅投影。现阶段保持 CLI、导入兼容、现有事务顺序和回滚；不新建平行事实库。
 
 条件 RSS 缓存版本由采集器、纯解析器、标准化及请求策略四个文件共同计算；任何依赖变更均使旧解析结果失效。实际请求、文章探测、备用地址及隔离子进程暂保留在 collect_models，原超时与回滚门禁不变。
+
+### 跨周期证据与事件对账边界
+
+`model_release_ledger.py` 负责当前候选证据分组、存量证明指纹检查、跨周期复用与冲突隔离，仅返回核验输入，不修改权威目录。`collect_verify_model_releases.py` 仍是自动双源确认及受控写入入口。`event_reconciliation_evidence.py` 负责影子证据投影、历史证据与日期冲突；`collect_event_reconciliation.py` 负责待核验任务状态、来源查询关联和运行快照。两套账本语义不同：影子证据不能直接作为自动确认授权。model intake 直接依赖证据名称规则，不再依赖核验器入口。原有 schema、稳定 ID、时间戳及任务保留策略不变。
