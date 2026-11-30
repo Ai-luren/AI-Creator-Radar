@@ -492,6 +492,23 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertEqual(result["Higgsfield"],1)
         self.assertEqual(result["LibTV"],0)
 
+    def test_model_watch_reads_explicit_adoption_in_summary_without_promoting_claims(self):
+        from scripts.collect_app_updates import model_watch_counts
+        title="字节 Seed 发布 Seed Audio 1.5，支持视频参考与音频分轨"
+        def row(summary,url="https://example.org/news/audio",**extra):
+            return {"selected":True,"title":title,"summary":summary,"links":{"original":url},**extra}
+        # Minimal paraphrase of actual 2026-11-30 AIHOT/AIPick snapshots.
+        actual=row("目前 Seed Audio 1.5 已上线即梦、剪映，API 将于本周上线火山引擎。")
+        listed=row("Seed Audio 1.5 已接入 LibTV、TapNow、即梦。","https://example.org/news/other")
+        result=model_watch_counts([actual,actual,listed],"Seed Audio 1.5")
+        self.assertEqual(result["即梦"],2)
+        self.assertEqual(result["LibTV"],1)
+        self.assertEqual(result["TapNow"],1)
+        for summary in ("Seed Audio 1.5 即将上线 LibTV。","Seed Audio 1.5 尚未接入 TapNow。",
+                        "Seed Audio 1.50 已上线即梦。","Seed Audio 1.5 已发布。LibTV 已上线另一功能。",
+                        "Seed Audio 1.5 与 LibTV 对比。"):
+            self.assertFalse(any(model_watch_counts([row(summary)],"Seed Audio 1.5").values()),summary)
+
     def test_propagation_source_learning_distinct_events_and_unverified_labels(self):
         from scripts.collect_app_updates import propagation_source_learning
         cfg={"monitoredPlatforms":[{"id":"x","domains":["x.com"]},{"id":"douyin","domains":["douyin.com"]},{"id":"wechat-article","domains":["mp.weixin.qq.com"]},{"id":"youtube","domains":["youtube.com"]}]}

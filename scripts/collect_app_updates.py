@@ -251,7 +251,8 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snap
         if prior.get("term")!=spec["term"] or prior.get("category")!=spec.get("category") or prior.get("provider","AIPick")!=spec.get("provider","AIPick"):
             prior={}
         row={**prior,**spec,"queuedAt":prior.get("queuedAt") or stamp}
-        if row.get("queryLaneVersion")!=2:
+        lane_version=3 if row.get("modelWatch") else 2
+        if row.get("queryLaneVersion")!=lane_version:
             row.pop("etag",None)
         # Old counts remain historical diagnostics, not newly evaluated evidence.
         counts=row.get("counts")
@@ -330,7 +331,7 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snap
         provider_state=provider_services.setdefault(row.get("provider","AIPick"),{})
         try:
             result,etag=fetcher(row,row.get("etag",""))
-            if result is None and ("counts" not in row or not row.get("etag") or row.get("queryLaneVersion")!=2):
+            if result is None and ("counts" not in row or not row.get("etag") or row.get("queryLaneVersion")!=(3 if row.get("modelWatch") else 2)):
                 raise ValueError("304 without matching prior classifier counts")
         except (OSError,ValueError,TypeError) as exc:
             failures=int(provider_state.get("consecutiveFailures",0))+1
@@ -347,7 +348,7 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snap
             if result is not None:
                 row["counts"]=result
                 row["countsObservedAt"]=stamp
-                row["queryLaneVersion"]=2
+                row["queryLaneVersion"]=3 if row.get("modelWatch") else 2
             row.pop("errorCode",None)
             provider_state.pop("errorCode",None)
             service.pop("errorCode",None)
