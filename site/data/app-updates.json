@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-30T18:18:09+00:00",
+  "checkedAt": "2026-11-30T18:47:56+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -3678,8 +3678,15 @@
       "type": "dated-changelog",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "entries": {
         "7749cf504651c0af364fca62be798bc0ce4450444bdf2de93789b5a7a1bf9cae": {
@@ -5595,8 +5602,15 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -7542,7 +7556,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-30T18:18:09+00:00",
+    "checkedAt": "2026-11-30T18:47:56+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7855,24 +7869,27 @@
         "term": "TapNow",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-11-29T08:02:44+00:00",
+        "lastAttemptAt": "2026-11-30T18:47:56+00:00",
         "counts": {
-          "items": 0,
+          "items": 1,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 0,
+          "otherOriginalLinks": 1,
           "missingOriginalLinks": 0,
           "exactTitleMatches": 0,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
-          "selectedModelIntegrations": 0
+          "selectedModelIntegrations": 0,
+          "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-11-28T01:47:03+00:00",
-        "status": "unavailable",
-        "lastSuccessAt": "2026-11-28T14:32:58+00:00",
-        "error": "HTTPError",
-        "nextAttemptAt": "2026-11-29T16:02:44.774138+00:00",
+        "countsObservedAt": "2026-11-30T18:47:56+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-11-30T18:47:56+00:00",
+        "error": null,
+        "nextAttemptAt": "2026-12-01T06:47:56.936871+00:00",
         "intervalMinutes": 720,
-        "queuedAt": "2026-11-28T06:49:40+00:00"
+        "queuedAt": "2026-11-28T06:49:40+00:00",
+        "queryLaneVersion": 2,
+        "etag": "W/\"v1-items-e4aeb7c73a25af81\""
       },
       {
         "id": "tapnow-aipick",
@@ -8098,7 +8115,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-11-29T12:17:06+00:00",
+        "lastAttemptAt": "2026-11-30T18:47:56+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -8110,11 +8127,13 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-11-28T10:58:55+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-11-29T12:17:06+00:00",
+        "countsObservedAt": "2026-11-30T18:47:56+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-11-30T18:47:56+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-30T12:17:06.361789+00:00"
+        "nextAttemptAt": "2026-12-01T18:47:56.936871+00:00",
+        "queryLaneVersion": 2,
+        "etag": "W/\"v1-items-30dfb72670f637ff\""
       },
       {
         "id": "renoise-aihot",
@@ -8750,21 +8769,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-11-30T18:18:09+00:00",
-      "nextAttemptAt": "2026-11-30T18:43:09.645746+00:00"
+      "lastSuccessAt": "2026-11-30T18:47:56+00:00",
+      "nextAttemptAt": "2026-11-30T19:12:56.936871+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-30T18:18:09+00:00",
-        "nextAttemptAt": "2026-11-30T18:43:09.645746+00:00"
+        "lastSuccessAt": "2026-11-30T18:47:56+00:00",
+        "nextAttemptAt": "2026-11-30T19:12:56.936871+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-30T18:18:09+00:00",
-        "nextAttemptAt": "2026-11-30T18:43:09.645746+00:00"
+        "lastSuccessAt": "2026-11-30T18:47:56+00:00",
+        "nextAttemptAt": "2026-11-30T19:12:56.936871+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9308,27 +9327,6 @@
     "requested": 16,
     "status": "generated",
     "groups": [
-      {
-        "result": {
-          "title": "Gemini 4 Neon 发布后在 OpenRouter 用量激增",
-          "summary": "据上游摘要，Gemini 4 Neon 发布 12 天后，其在 OpenRouter 上的用量在一周内增长了 524%，达到 3.15T tokens，已成为软件实现场景中排名第二的模型。",
-          "members": [
-            "AIPick:lvf73a8d5e0urkvxw7pwd22ei"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:lvf73a8d5e0urkvxw7pwd22ei",
-            "provider": "AIPick",
-            "itemId": "lvf73a8d5e0urkvxw7pwd22ei",
-            "title": "Gemini 4 Neon 发布 12 天，OpenRouter 用量一周增长 524% 至 3.15T tokens",
-            "url": "https://x.com/_philschmid/status/2127396858398159095",
-            "timestamp": "2026-11-30T13:38:30.000Z",
-            "story": false,
-            "description": "Gemini 4 Neon 发布 12 天，其在 OpenRouter 上的用量本周增长 524% 至 3.15T tokens。该模型已成为软件实现场景排名第二的模型，作者称其聪明、快速，适合对话与协作。"
-          }
-        ]
-      },
       {
         "result": {
           "title": "豆包配合即梦插件实现产品 PDF 转带货短剧",
@@ -17656,13 +17654,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-11-30T18:19:08+00:00",
+    "checkedAt": "2026-11-30T18:48:02+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-11-30T18:02:50+00:00",
-        "itemsValidatedAt": "2026-11-30T18:02:50+00:00",
+        "fetchedAt": "2026-11-30T18:47:40+00:00",
+        "itemsValidatedAt": "2026-11-30T18:47:40+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -17670,8 +17668,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-30T18:17:53+00:00",
-        "itemsValidatedAt": "2026-11-30T18:17:53+00:00",
+        "fetchedAt": "2026-11-30T18:47:40+00:00",
+        "itemsValidatedAt": "2026-11-30T18:47:40+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -17800,7 +17798,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 18,
+        "originalCount": 19,
         "providers": [
           "AIHOT",
           "AIPick"
@@ -17881,10 +17879,10 @@
         "freshOfficialReads": 2,
         "configuredQueries": 2,
         "freshAggregateProviders": [
+          "AIHOT",
           "AIPick"
         ],
         "gaps": [
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
@@ -17978,9 +17976,12 @@
         "readableOfficialSources": 1,
         "freshOfficialReads": 1,
         "configuredQueries": 2,
-        "freshAggregateProviders": [],
+        "freshAggregateProviders": [
+          "AIPick"
+        ],
         "gaps": [
-          "aggregate-query-incomplete"
+          "aggregate-query-incomplete",
+          "no-relevant-aggregate-sample"
         ]
       }
     ],
