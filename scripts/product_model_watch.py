@@ -36,7 +36,7 @@ MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|Seed[\s-]*Audio|MAGI|Kling|å
 def valid_watch_term(term):
     return isinstance(term,str) and len(term)<=80 and bool(MODEL_WATCH_NAME.match(term)) and bool(re.fullmatch(r"[\w .+\-]+",term)) and bool(re.search(r"\d",term))
 
-def official_watch_leads(pending,now):
+def official_watch_leads(pending,now,intake=None):
     """A dated explicit publisher announcement may initiate discovery, not release confirmation."""
     out=[]
     for row in pending or []:
@@ -65,6 +65,30 @@ def official_watch_leads(pending,now):
                     "modelVersionId":"watch-lead-"+m.group(1).replace(".","-"),
                     "publishedAt":day,"category":"audio","url":row["url"],
                     "verificationStatus":"pending","watchLead":True})
+    # The intake queue already validates explicit publisher identity, article
+    # path and date. Require a direct proof matching the same digest row.
+    candidates=(intake or {}).get("items",[])
+    for row in pending or []:
+        if not isinstance(row,dict) or row.get("verificationStatus")!="pending" or row.get("updateType") not in {"release","model-release"}:
+            continue
+        fid=row.get("modelFamilyId")
+        if not fid or fid=="seed-audio":
+            continue
+        day=str(row.get("publishedAt") or "")[:10]
+        age=release_calendar_age(day,now)
+        if age is None or not 0<=age<FOLLOWUP_CALENDAR_DAYS:
+            continue
+        for item in candidates:
+            term=item.get("modelName")
+            if (item.get("modelFamilyId")!=fid or item.get("status")!="needs-version-verification"
+                    or item.get("articleDates")!=[day] or row.get("url") not in item.get("officialArticleUrls",[])
+                    or "direct-"+str(row.get("id")) not in item.get("proofIds",[])
+                    or not valid_watch_term(term)):
+                continue
+            identity=hashlib.sha256((fid+"|"+term.casefold()).encode()).hexdigest()[:16]
+            out.append({"modelName":term,"modelFamilyId":fid,"modelVersionId":"watch-lead-"+identity,
+                        "publishedAt":day,"category":row.get("category"),"url":row["url"],
+                        "verificationStatus":"pending","watchLead":True,"intakeValidated":True})
     return out
 
 
@@ -86,7 +110,7 @@ def model_watch_queries(releases,now):
                 row.get("category") in {"video","image","audio","music","tts","speech","audio-other","llm"} and
                 row.get("modelFamilyId") and row.get("modelVersionId") and
                 ((row.get("verifiedAt") and row.get("evidenceType") in {"official-release","official-model-card","automatic-dual-official"} and row.get("verificationStatus")!="pending") or
-                 (row.get("watchLead") is True and row.get("verificationStatus")=="pending" and row.get("modelFamilyId")=="seed-audio")) and url.scheme=="https" and url.hostname and
+                 (row.get("watchLead") is True and row.get("verificationStatus")=="pending" and (row.get("modelFamilyId")=="seed-audio" or row.get("intakeValidated") is True))) and url.scheme=="https" and url.hostname and
                 not url.username and not url.password and valid_watch_term(name)):
             continue
         key=(row["modelFamilyId"],re.sub(r"[\s_-]+","",name.casefold()))
@@ -103,7 +127,7 @@ def model_watch_queries(releases,now):
         for provider in ("AIHOT","AIPick"):
             out.append({"id":"model-watch-"+key+"-"+provider.lower(),"term":name,"label":name,"provider":provider,
                         "priority":-10 if primary else 10,"intervalMinutes":360 if primary else 720,"watchWindow":"primary-3d" if primary else "followup-7d","modelWatch":True,"modelFamilyId":row["modelFamilyId"],
-                        "modelVersionId":row["modelVersionId"],"publisherCalendarDay":day,**({"watchLead":True} if row.get("watchLead") else {})})
+                        "modelVersionId":row["modelVersionId"],"publisherCalendarDay":day,**({"watchLead":True,"publisherUrl":row["url"]} if row.get("watchLead") else {})})
     return out
 
 def model_watch_pattern(term):
