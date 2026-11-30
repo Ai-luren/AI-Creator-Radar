@@ -7,15 +7,61 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-11-30T15:47:39+00:00",
-  "etag": "W/\"v1-items-658c5a3b5435253a\"",
+  "fetchedAt": "2026-11-30T17:32:45+00:00",
+  "etag": "W/\"v1-items-ca19888ed5ec2aa4\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk1NTc4NjgyNTM4LCJpIjoiY2ViYXZpbzN1eWp3bGk1cjNpbXN1cTFzaSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk1NTkyMDY0Njg0LCJpIjoidXlvZGpiMTZqbmdsb2lseXBzbTFkM3EwZCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "ig40do47hlh31oipt4ok5z5ei",
+      "title": "Philipp Schmid 解析 Agent Swarm 的四个核心组件与 /swarm 实践用法",
+      "originalTitle": "What are agent swarms, and how do they differ from sub-agents? Agents running in parallel on 1 goal, collaborating via message boards, mo...",
+      "summary": "Philipp Schmid 长文解析 agent swarm 与传统 sub-agent 的区别：多个智能体并行围绕一个目标协作，而非单个编排器分发固定子任务。",
+      "source": {
+        "name": "X：Philipp Schmid（Google DeepMind 开发者体验） (@_philschmid)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/ig40do47hlh31oipt4ok5z5ei",
+        "original": "https://x.com/_philschmid/status/2127436989637251123"
+      },
+      "publishedAt": "2026-11-30T16:17:58.000Z",
+      "discoveredAt": "2026-11-30T16:42:38.268Z",
+      "category": "tip",
+      "score": 65,
+      "selected": true,
+      "reason": "文章拆解 agent swarm 与 sub-agent 的区别和四个核心组件，并给出成本权衡和 /swarm 实际用法，可迁移到并行任务设计。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/ig40do47hlh31oipt4ok5z5ei"
+      }
+    },
+    {
+      "id": "juzhhwdu7zm960v01gtvy9hrd",
+      "title": "Ai2 发布全开源混合架构小模型套件 Olmicro，含 275M 至 2.7B 五个尺寸",
+      "originalTitle": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+      "summary": "Ai2 发布 Olmicro，一套五个全开源基座语言模型，参数量从 275M 到 2.7B，采用 80% Gated DeltaNet 循环层加 20% 全注意力层的混合架构，支持 64K 上下文，65,536 token 时上下文内存约 1.55 GiB，远低于同等全注意力模型。",
+      "source": {
+        "name": "Ai2 / Allen Institute for AI（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/juzhhwdu7zm960v01gtvy9hrd",
+        "original": "https://allenai.org/blog/olmicro"
+      },
+      "publishedAt": "2026-11-30T08:00:00.000Z",
+      "discoveredAt": "2026-11-30T17:03:36.340Z",
+      "category": "ai-models",
+      "score": 62,
+      "selected": true,
+      "reason": "官方开源五档小模型套件并公布全部检查点、数据和代码，给算力有限的学术实验室提供了可复现的研究路径。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/juzhhwdu7zm960v01gtvy9hrd"
+      }
+    },
     {
       "id": "udpvvb1vrmslfa84tgx93t2ku",
       "title": "Apple 与多家新闻机构合作扩展 Siri AI 回答中的新闻内容",
@@ -691,54 +737,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/uyodjb16jngloilypsm1d3q0d"
       }
-    },
-    {
-      "id": "hyofqy3ukzks1eyr4bu317bez",
-      "title": "MIT 与 Microsoft 论文：GitHub Copilot 使初级软件工程师招聘下降约 40%",
-      "originalTitle": "A great new paper from MIT and Microsoft",
-      "summary": "MIT 和 Microsoft 的新论文《AI-Assisted Programming and Labor Demand》利用 5,414 家跨国公司（覆盖 38% 美国程序员）的 GitHub 合同审查时点构造自然实验，估计 Copilot 采用对劳动力需求的影响。",
-      "source": {
-        "name": "X：Rohan Paul (@rohanpaul_ai)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/hyofqy3ukzks1eyr4bu317bez",
-        "original": "https://x.com/rohanpaul_ai/status/2125461932111229203"
-      },
-      "publishedAt": "2026-11-25T05:29:48.000Z",
-      "discoveredAt": "2026-11-25T05:43:23.738Z",
-      "category": "paper",
-      "score": 77,
-      "selected": true,
-      "reason": "论文用合同审查时点构造自然实验，给出了 Copilot 采用对初级工程师招聘影响的因果证据，可作讨论 AI 与就业的依据。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/hyofqy3ukzks1eyr4bu317bez"
-      }
-    },
-    {
-      "id": "cebavio3uyjwli5r3imsuq1si",
-      "title": "千问App免费开放打电话服务，可代用户拨号沟通需求",
-      "originalTitle": "@所有人 打电话这种小事，今天起就交给我吧",
-      "summary": "千问App宣布千问Go打电话服务免费开放，用户告知打给谁、要办什么事并授权后，AI可代为拨打电话、沟通需求。文中举例称可帮用户联系酒店前台找回遗落行李并沟通寄回，还适用于订包间、催快递等场景。",
-      "source": {
-        "name": "公众号：千问APP（阿里）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/cebavio3uyjwli5r3imsuq1si",
-        "original": "https://mp.weixin.qq.com/s/jZumD5cprhI7bgmOI7mUEw"
-      },
-      "publishedAt": "2026-11-25T04:32:44.000Z",
-      "discoveredAt": "2026-11-25T04:41:44.561Z",
-      "category": "ai-products",
-      "score": 73,
-      "selected": true,
-      "reason": "千问App官方介绍免费开放的代打电话服务，说明了授权流程和订包间、催快递等典型使用场景。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/cebavio3uyjwli5r3imsuq1si"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-11-30T16:32:48+00:00",
-  "checkedAt": "2026-11-30T16:32:48+00:00"
+  "itemsValidatedAt": "2026-11-30T17:32:45+00:00"
 }
