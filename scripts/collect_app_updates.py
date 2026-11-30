@@ -78,7 +78,7 @@ try:
         platform_key, snapshot_platform_coverage, propagation_feature_name,
         propagation_official_gap, propagation_source_identity,
         propagation_source_learning, official_freshness_fallback, core_official_gap_due, product_run_diagnostics,
-        competitor_gap_diagnostics,
+        competitor_gap_diagnostics, shared_model_watch_leads,
     )
 except ModuleNotFoundError:
     from product_source_coverage import (
@@ -86,7 +86,7 @@ except ModuleNotFoundError:
         platform_key, snapshot_platform_coverage, propagation_feature_name,
         propagation_official_gap, propagation_source_identity,
         propagation_source_learning, official_freshness_fallback, core_official_gap_due, product_run_diagnostics,
-        competitor_gap_diagnostics,
+        competitor_gap_diagnostics, shared_model_watch_leads,
     )
 
 try:
@@ -625,7 +625,8 @@ def refresh_platform_coverage(config, result, data_dir, now):
         releases=json.loads((data_dir/"model-releases-30d.json").read_text(encoding="utf-8")).get("items",[])
     except (OSError,ValueError,TypeError,AttributeError):
         releases=[]
-    return {**result,"platformCoverage":snapshot_platform_coverage(config.get("monitoredPlatforms",[]),snapshots,now),
+    return {**result,"modelWatchSharedLeads":shared_model_watch_leads(result.get("targetedDiscovery",{}),snapshots,now),
+            "platformCoverage":snapshot_platform_coverage(config.get("monitoredPlatforms",[]),snapshots,now),
             "propagationSources":propagation_source_learning(config,result.get("propagationSources",{}),snapshots,releases,now),
             "competitorGapDiagnostics":competitor_gap_diagnostics(config,result,now)}
 
@@ -648,7 +649,9 @@ def main():
         release_path=ROOT/"site/data/model-releases-30d.json"
         digest=read(release_path) if release_path.exists() else {}
         now=datetime.now(timezone.utc)
-        releases=[*digest.get("items",[]),*official_watch_leads(digest.get("pending",[]),now)]
+        intake_path=ROOT/"site/data/model-intake.json"
+        intake=read(intake_path) if intake_path.exists() else {}
+        releases=[*digest.get("items",[]),*official_watch_leads(digest.get("pending",[]),now,intake)]
         result=collect(config,previous,datetime.now(timezone.utc),releases=releases,snapshots=read_selected_snapshots(ROOT/"site/data"),summary_queue=queue)
     result=refresh_platform_coverage(config,result,ROOT/"site/data",datetime.now(timezone.utc))
     print("Platform coverage:",json.dumps(result["platformCoverage"],ensure_ascii=False))

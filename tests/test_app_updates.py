@@ -358,7 +358,7 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertEqual(early["platformCoverage"]["platforms"][0]["originalCount"],0)
         self.assertEqual(final["platformCoverage"]["platforms"][0]["originalCount"],1)
         self.assertEqual(final["platformCoverage"]["sources"][1]["fetchedAt"],later.isoformat())
-        derived={"platformCoverage","propagationSources","competitorGapDiagnostics"}
+        derived={"platformCoverage","propagationSources","competitorGapDiagnostics","modelWatchSharedLeads"}
         self.assertEqual({k:v for k,v in final.items() if k not in derived},
                          {k:v for k,v in previous.items() if k not in derived})
 
@@ -647,6 +647,32 @@ class AppUpdatesTests(unittest.TestCase):
         dual={**verified,"evidenceType":"automatic-dual-official","watchLead":False}
         self.assertEqual(len(model_watch_queries([dual],now)),2)
         self.assertTrue(all(not q.get("watchLead") for q in model_watch_queries([dual],now)))
+
+    def test_intake_direct_proof_can_start_other_model_watch(self):
+        from scripts.product_model_watch import official_watch_leads,model_watch_queries
+        now=datetime(2026,11,30,12,tzinfo=timezone.utc)
+        row={"id":"release-1","modelFamilyId":"seedance","category":"video","title":"Seedance 3.5 正式发布",
+             "url":"https://seed.bytedance.com/zh/blog/seedance","publishedAt":"2026-11-30","verificationStatus":"pending","updateType":"release"}
+        item={"modelFamilyId":"seedance","modelName":"Seedance 3.5","status":"needs-version-verification","articleDates":["2026-11-30"],
+              "officialArticleUrls":[row["url"]],"proofIds":["direct-release-1"]}
+        self.assertEqual(len(model_watch_queries(official_watch_leads([row],now,{"items":[item]}),now)),2)
+        for patch in ({"proofIds":["other"]},{"status":"publication-date-conflict"},{"articleDates":["2026-11-29"]},{"officialArticleUrls":["https://example.org"]}):
+            self.assertFalse(official_watch_leads([row],now,{"items":[{**item,**patch}]}))
+
+    def test_shared_model_watch_recovers_later_reports_without_query(self):
+        from scripts.product_source_coverage import shared_model_watch_leads
+        now=datetime(2026,11,30,16,33,tzinfo=timezone.utc)
+        q={"modelWatch":True,"term":"Seed Audio 1.5","modelFamilyId":"seed-audio","publisherCalendarDay":"2026-11-30"}
+        row={"title":"Seed Audio 1.5 影像级音频模型上线 LibTV","selected":True,
+             "publishedAt":"2026-11-30T11:32:46Z","links":{"original":"https://www.douyin.com/video/7713925986894548287"}}
+        snap={"items":[row],"itemsValidatedAt":now.isoformat()}
+        result=shared_model_watch_leads({"queries":[q,q]},{"AIHOT":snap,"AIPick":snap},now)
+        self.assertEqual(len(result),1)
+        self.assertEqual(result[0]["brand"],"LibTV")
+        self.assertEqual(result[0]["providers"],["AIHOT","AIPick"])
+        self.assertEqual(result[0]["claimType"],"aggregate-model-watch-lead")
+        self.assertEqual(shared_model_watch_leads({"queries":[q]},{"AIHOT":{**snap,"itemsValidatedAt":"2026-11-29T00:00:00Z"}},now),[])
+        self.assertEqual(shared_model_watch_leads({"queries":[q]},{"AIHOT":{**snap,"items":[{**row,"links":{**row["links"],"story":"https://example.org"}}]}},now),[])
 
     def test_model_watch_matches_spacing_without_collapsing_variants(self):
         from scripts.collect_app_updates import model_watch_pattern

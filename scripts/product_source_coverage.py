@@ -18,13 +18,13 @@ except ModuleNotFoundError:
 try:
     from scripts.product_model_watch import (
         MODEL_WATCH_BRANDS, RETIRED_PRODUCT_BRANDS, china_calendar_day,
-        valid_watch_term, model_watch_pattern, creator_launch_signal,
+        valid_watch_term, model_watch_pattern, model_watch_counts, release_calendar_age, creator_launch_signal,
         product_query_lane,
     )
 except ModuleNotFoundError:
     from product_model_watch import (
         MODEL_WATCH_BRANDS, RETIRED_PRODUCT_BRANDS, china_calendar_day,
-        valid_watch_term, model_watch_pattern, creator_launch_signal,
+        valid_watch_term, model_watch_pattern, model_watch_counts, release_calendar_age, creator_launch_signal,
         product_query_lane,
     )
 
@@ -84,6 +84,50 @@ def readable_competitor_lanes(snapshots,term,now):
             if lane:
                 found.add({"productFeature":"selectedProductFeatures","modelIntegration":"selectedModelIntegrations"}[lane])
     return found
+
+
+def shared_model_watch_leads(targeted,snapshots,now):
+    """Reconcile active watches with final already-read selected snapshots.
+    No query timestamps, counts, or formal release/adoption claims are changed.
+    """
+    watches={}
+    for q in targeted.get("queries",[]):
+        term=q.get("term")
+        age=release_calendar_age(q.get("publisherCalendarDay"),now)
+        if q.get("modelWatch") is True and valid_watch_term(term) and age is not None and 0<=age<7:
+            watches[(q.get("modelFamilyId"),term)]=q
+    leads={}
+    for provider,payload in sorted((snapshots or {}).items()):
+        stamp=selected_validation_stamp(payload)
+        if not stamp or not now-timedelta(hours=12)<=stamp<=now:
+            continue
+        for row in payload.get("items",[]):
+            if not isinstance(row,dict) or row.get("selected") is not True:
+                continue
+            when=parse_stamp(row.get("publishedAt"))
+            links=row.get("links") or {}
+            if not when or not now-timedelta(days=7)<=when<=now or not isinstance(links,dict) or links.get("story"):
+                continue
+            url=links.get("original")
+            if not isinstance(url,str):
+                continue
+            title=str(row.get("title") or "").strip()
+            if not title:
+                continue
+            for (fid,term),q in watches.items():
+                if china_calendar_day(when).isoformat()<q["publisherCalendarDay"]:
+                    continue
+                for brand,count in model_watch_counts([row],term).items():
+                    if not count:
+                        continue
+                    u=urlsplit(url)
+                    key=(fid,term,brand,u.hostname,u.path,u.query)
+                    item=leads.setdefault(key,{"modelFamilyId":fid,"modelName":term,"brand":brand,
+                        "title":title[:300],"url":url,"reportPublishedAt":row["publishedAt"],
+                        "providers":[],"claimType":"aggregate-model-watch-lead"})
+                    if provider not in item["providers"]:
+                        item["providers"].append(provider)
+    return sorted(leads.values(),key=lambda r:(r["reportPublishedAt"],r["brand"],r["url"]),reverse=True)[:120]
 
 
 def aggregate_coverage(spec,targeted,now,snapshots=None):

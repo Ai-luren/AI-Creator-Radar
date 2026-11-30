@@ -135,6 +135,10 @@ function competitorBriefRows(app,reports,social,now){
   if(!brand)return;
   add(brand,e.title,e.releaseDate||e.observedOn,e.kind,e.sourceUrl,e.releaseDate?(e.observationMethod==='官方文章发布日期'?'官方文章':'官方文档所述日期'):'官网人工观察 · 非发布日期',{modelName:e.modelName||'',note:e.note||''});
  });
+ (app.modelWatchSharedLeads||[]).forEach(function(e){
+  if(e.claimType!=='aggregate-model-watch-lead'||!withinDays(e.reportPublishedAt,7,new Date(now)))return;
+  add(e.brand,e.title,e.reportPublishedAt,'模型接入 / 宣发线索',e.url,'聚合快照 · 非官方确认',{modelName:e.modelName,providers:e.providers||[],note:'模型与平台相关报道，待核实实际接入状态。'});
+ });
  (reports||[]).forEach(function(r){
   var x=r.item||{},l=x.links||{};
   if(!r.story&&x.selected===false&&!trackingBrands.some(function(b){return competitorUnselectedLead(x,b,social)}))return;
@@ -377,13 +381,17 @@ function competitorBriefPage(head,toolbar,reports,now,term,diagnostics){
   var watches=((app.targetedDiscovery||{}).queries||[]).filter(function(q){return q.modelWatch&&withinDays(q.publisherCalendarDay,7,new Date(now))});
   watches.forEach(function(q){
    var model=(state.modelReleases||[]).find(function(m){return m.modelFamilyId===q.modelFamilyId&&m.modelVersionId===q.modelVersionId&&m.publishedAt===q.publisherCalendarDay});
+   if(!model&&q.watchLead&&creatorOriginalUrl(q.publisherUrl)){
+    var pending=((state.modelReleaseData||{}).pending||[]).find(function(p){return p.modelFamilyId===q.modelFamilyId&&p.url===q.publisherUrl&&p.verificationStatus==='pending'});
+    if(pending)model={modelFamilyId:q.modelFamilyId,modelVersionId:q.modelVersionId,modelName:q.term,vendor:pending.vendor,publishedAt:q.publisherCalendarDay,url:q.publisherUrl,verificationStatus:'pending'};
+   }
    if(!model||!matches([model.modelName,model.vendor].join(' ')))return;
    var trace=traceRows.find(function(x){return x.model.modelFamilyId===q.modelFamilyId&&x.model.modelVersionId===q.modelVersionId});
-   if(!trace){trace={model:model,brands:[],rows:[]};traceRows.push(trace)}
+   if(!trace){var related=all.filter(function(r){return withinDays(r.day,7,new Date(now))&&(r.modelName?innovationModelKey(r.modelName)===innovationModelKey(model.modelName):competitorModelPattern(model.modelName).test(r.title))});trace={model:model,brands:Array.from(new Set(related.map(function(r){return r.brand}))),rows:related};traceRows.push(trace)}
    (trace.watchQueries||(trace.watchQueries=[])).push(q);
   });
  }
- var traces=traceRows.map(function(x){return '<article class="briefing-card vendor-model"><details><summary class="briefing-headline"><span class="briefing-headline-copy"><span class="overview-row-meta">'+esc(x.model.publishedAt+' · '+x.model.vendor+' · '+x.brands.length+' 家有相关证据')+'</span><strong>'+esc(x.model.modelName+' · 接入与宣发')+'</strong><span class="vendor-response">'+(x.brands.length?x.brands:[]).map(function(brand){var rs=x.rows.filter(function(r){return r.brand===brand}),status=competitorResponseStatus(rs);return '<span class="vendor-response-item"><span class="vendor-dot '+esc(status.level)+'"></span><span><strong>'+esc(brand)+'</strong><small>'+esc(status.label+(status.day?' · '+status.day.slice(5):''))+'</small></span></span>'}).join('')+'</span></span><span class="briefing-disclosure">'+icon('chevron')+'</span></summary><div class="briefing-expanded">'+creatorLink(x.model.url,'模型官方发布')+integrationEvidenceMarkup(x.earliest)+(x.watchQueries?'<p class="page-desc">专项定向发现：'+esc(x.watchQueries.map(function(q){return q.provider+' · '+(q.status==='unavailable'?'最近查询未成功':q.lastSuccessAt?'已查询':q.lastAttemptAt?'查询未成功':'待查询')}).join(' / '))+'。命中数量不等于接入证据。</p>':'')+x.brands.map(function(brand){return '<h3>'+esc(brand)+'</h3>'+x.rows.filter(function(r){return r.brand===brand}).map(event).join('')}).join('')+(!term?'<p class="page-desc">重点平台尚无相关证据：'+esc(priorityCompetitors.concat(firstPartyProducts).filter(function(b){return !x.brands.includes(b)}).join('、')||'无')+'</p>':'')+'</div></details></article>'}).join('');
+ var traces=traceRows.map(function(x){return '<article class="briefing-card vendor-model"><details><summary class="briefing-headline"><span class="briefing-headline-copy"><span class="overview-row-meta">'+esc(x.model.publishedAt+' · '+x.model.vendor+' · '+x.brands.length+' 家有相关证据')+'</span><strong>'+esc(x.model.modelName+' · 接入与宣发')+'</strong><span class="vendor-response">'+(x.brands.length?x.brands:[]).map(function(brand){var rs=x.rows.filter(function(r){return r.brand===brand}),status=competitorResponseStatus(rs);return '<span class="vendor-response-item"><span class="vendor-dot '+esc(status.level)+'"></span><span><strong>'+esc(brand)+'</strong><small>'+esc(status.label+(status.day?' · '+status.day.slice(5):''))+'</small></span></span>'}).join('')+'</span></span><span class="briefing-disclosure">'+icon('chevron')+'</span></summary><div class="briefing-expanded">'+creatorLink(x.model.url,x.model.verificationStatus==='pending'?'官方公告 · 版本待核验':'模型官方发布')+integrationEvidenceMarkup(x.earliest)+(x.watchQueries?'<p class="page-desc">专项定向发现：'+esc(x.watchQueries.map(function(q){return q.provider+' · '+(q.status==='unavailable'?'最近查询未成功':q.lastSuccessAt?'已查询':q.lastAttemptAt?'查询未成功':'待查询')}).join(' / '))+'。命中数量不等于接入证据。</p>':'')+x.brands.map(function(brand){return '<h3>'+esc(brand)+'</h3>'+x.rows.filter(function(r){return r.brand===brand}).map(event).join('')}).join('')+(!term?'<p class="page-desc">重点平台尚无相关证据：'+esc(priorityCompetitors.concat(firstPartyProducts).filter(function(b){return !x.brands.includes(b)}).join('、')||'无')+'</p>':'')+'</div></details></article>'}).join('');
  var matrix=competitorMatrixRows(app,now,competitorMatrixReviewed);
  // Recent dated facts before reports on the same day; observed signals remain separate.
  var orderedBrands=brands.slice().sort(function(a,b){var ar=recentFor(a),br=recentFor(b);var pa=priorityCompetitors.indexOf(a),pb=priorityCompetitors.indexOf(b);return (pa<0?99:pa)-(pb<0?99:pb)||String(br[0]&&br[0].day||'').localeCompare(String(ar[0]&&ar[0].day||''))||Number(br.length>0)-Number(ar.length>0)||brands.indexOf(a)-brands.indexOf(b)});
