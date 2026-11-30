@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime,timezone
 from scripts.collect_cross_platform import tracker_model_leads, tracker_leads
-from scripts.collect_model_intake import stage
+from scripts.collect_model_intake import stage, direct_article_candidates
 from scripts.audit_radar_system import inspect
 
 class IntakeAuditTests(unittest.TestCase):
@@ -31,6 +31,30 @@ class IntakeAuditTests(unittest.TestCase):
         row={"id":"x","status":"article-date-verified","modelId":"demo","title":"Introducing Demo 3","articlePublishedAt":"2026-11-23","url":"https://official.example/blog/demo"}
         self.assertEqual(stage([family],{"items":[row]}, {},self.now)["items"],[])
         self.assertEqual(stage([family],{"items":[dict(row,title="Introducing Demo 4",status="date-unresolved")]}, {},self.now)["items"],[])
+    def test_direct_seed_article_stages_exact_identity_without_formal_release(self):
+        url="https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+        item={"id":"0adb7b98b07b1cdcf1","modelId":"seed-audio","title":"从音频创作走向专业生产｜Seed Audio 1.5 正式发布",
+              "url":url,"sourceId":"seed-official","official":True,"updateType":"release",
+              "publishedAt":"2026-11-30T00:00:00Z","publicationObservedAt":"2026-11-30T12:30:14Z","publicationDateKind":"article-explicit-date"}
+        source={"id":"seed-official","url":"https://seed.bytedance.com/zh/","active":True,"official":True,"modelMatches":{"seed-audio":["seed audio"]}}
+        obs={k:item[k] for k in ("modelId","title","url","publishedAt")}
+        state={"sources":[{"id":"seed-official","checkedAt":item["publicationObservedAt"],"publicationObservations":[obs]}]}
+        hosts={"seed.bytedance.com":["/zh/blog/"]}
+        family={"id":"seed-audio","versions":[{"name":"Seed Audio 1.0"}]}
+        now=datetime(2026,11,30,13,tzinfo=timezone.utc)
+        direct=list(direct_article_candidates([item],[source],state,hosts))
+        self.assertEqual(len(direct),1)
+        row=stage([family],{}, {},now,direct)["items"][0]
+        self.assertEqual(row["modelName"],"Seed Audio 1.5")
+        self.assertEqual(row["status"],"needs-version-verification")
+        self.assertEqual(row["articleDates"],["2026-11-30"])
+        self.assertNotIn("releaseDate",row)
+        self.assertEqual(len(family["versions"]),1)
+        for patch in ({"official":False},{"publicationDateKind":"discovery-date"},{"publicationObservedAt":"old"},
+                      {"title":"Seed Audio 1.5 即将正式发布"},{"url":"https://seed.bytedance.com.evil.test/zh/blog/x"}):
+            self.assertEqual(list(direct_article_candidates([{**item,**patch}],[source],state,hosts)),[])
+        self.assertEqual(list(direct_article_candidates([item],[source],{"sources":[]},hosts)),[])
+
     def test_adversarial_audit_separates_coverage_from_structural_errors(self):
         families=[{"id":"demo","vendor":"Vendor","category":"llm","versions":[{"id":"v1","name":"Demo 1"}]}]
         data={"models":families,"topics":[],"digest":{"items":[]},"recall":{"negativeControls":[{"incorrectConfirmedIds":["bad"]}]}}

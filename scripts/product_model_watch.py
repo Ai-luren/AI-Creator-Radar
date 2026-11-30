@@ -85,7 +85,7 @@ def model_watch_queries(releases,now):
         if not (age is not None and 0<=age<FOLLOWUP_CALENDAR_DAYS and
                 row.get("category") in {"video","image","audio","music","tts","speech","audio-other","llm"} and
                 row.get("modelFamilyId") and row.get("modelVersionId") and
-                ((row.get("verifiedAt") and row.get("evidenceType") in {"official-release","official-model-card"} and row.get("verificationStatus")!="pending") or
+                ((row.get("verifiedAt") and row.get("evidenceType") in {"official-release","official-model-card","automatic-dual-official"} and row.get("verificationStatus")!="pending") or
                  (row.get("watchLead") is True and row.get("verificationStatus")=="pending" and row.get("modelFamilyId")=="seed-audio")) and url.scheme=="https" and url.hostname and
                 not url.username and not url.password and valid_watch_term(name)):
             continue

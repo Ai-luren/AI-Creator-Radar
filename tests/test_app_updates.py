@@ -623,6 +623,9 @@ class AppUpdatesTests(unittest.TestCase):
             self.assertEqual(official_watch_leads([{**row,**patch}],now),[])
         verified={**leads[0],"modelVersionId":"seed-audio-1-5","verificationStatus":"confirmed","verifiedAt":"2026-11-30","evidenceType":"official-release"}
         self.assertEqual(len(model_watch_queries([verified,*leads],now)),2)
+        dual={**verified,"evidenceType":"automatic-dual-official","watchLead":False}
+        self.assertEqual(len(model_watch_queries([dual],now)),2)
+        self.assertTrue(all(not q.get("watchLead") for q in model_watch_queries([dual],now)))
 
     def test_model_watch_matches_spacing_without_collapsing_variants(self):
         from scripts.collect_app_updates import model_watch_pattern
