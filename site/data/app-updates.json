@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-30T18:47:56+00:00",
+  "checkedAt": "2026-11-30T19:33:31+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -47,7 +47,7 @@
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-27T04:20:20+00:00",
           "lastObservedAt": "2026-11-30T13:33:10+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         },
         "ios-2.4.4-2ffc51481cd881f2ec613180547277cdf06c2ca0978fba8c16da6eb9d20171df": {
           "storeVersion": "2.4.4",
@@ -57,18 +57,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T07:17:48+00:00",
-          "lastObservedAt": "2026-11-30T07:17:48+00:00",
-          "visibleInLatestRead": false
+          "lastObservedAt": "2026-11-30T19:33:31+00:00",
+          "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-11-30T13:33:10+00:00",
-      "lastSuccessAt": "2026-11-30T13:33:10+00:00",
+      "checkedAt": "2026-11-30T19:33:31+00:00",
+      "lastSuccessAt": "2026-11-30T19:33:31+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-30T19:33:10.103012+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-01T01:33:31.368423+00:00"
     },
     {
       "id": "higgsfield-changelog",
@@ -7556,7 +7555,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-30T18:47:56+00:00",
+    "checkedAt": "2026-11-30T19:33:31+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8595,7 +8594,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-11-28T19:17:47+00:00",
+        "lastAttemptAt": "2026-11-30T19:33:31+00:00",
         "counts": {
           "items": 4,
           "wechatOriginalLinks": 2,
@@ -8607,11 +8606,13 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 1
         },
-        "countsObservedAt": "2026-11-28T19:17:47+00:00",
+        "countsObservedAt": "2026-11-30T19:33:31+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-11-28T19:17:47+00:00",
+        "lastSuccessAt": "2026-11-30T19:33:31+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-29T19:17:47.768207+00:00"
+        "nextAttemptAt": "2026-12-01T19:33:31.368423+00:00",
+        "queryLaneVersion": 2,
+        "etag": "W/\"v1-items-da4fca5e07c9d360\""
       },
       {
         "id": "gemini-app-aihot",
@@ -8732,24 +8733,24 @@
         "publisherCalendarDay": "2026-11-30",
         "watchLead": true,
         "queuedAt": "2026-11-30T13:03:07+00:00",
-        "lastAttemptAt": "2026-11-30T13:03:07+00:00",
+        "lastAttemptAt": "2026-11-30T19:33:31+00:00",
         "counts": {
-          "items": 4,
-          "wechatOriginalLinks": 1,
-          "otherOriginalLinks": 3,
+          "items": 15,
+          "wechatOriginalLinks": 2,
+          "otherOriginalLinks": 13,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 3,
+          "exactTitleMatches": 12,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
-          "selectedModelIntegrations": 0,
+          "selectedModelIntegrations": 1,
           "selectedCreatorSignals": 0,
           "modelWatchBrandMentions": {
             "Higgsfield": 0,
-            "LibTV": 0,
+            "LibTV": 1,
             "TapNow": 0,
             "OiiOii": 0,
             "Flova": 0,
-            "即梦": 0,
+            "即梦": 2,
             "Dreamina": 0,
             "Gemini": 0,
             "Renoise": 0,
@@ -8757,33 +8758,34 @@
             "ShotLab": 0
           }
         },
-        "countsObservedAt": "2026-11-30T13:03:07+00:00",
-        "queryLaneVersion": 2,
+        "countsObservedAt": "2026-11-30T19:33:31+00:00",
+        "queryLaneVersion": 3,
         "status": "observed",
-        "lastSuccessAt": "2026-11-30T13:03:07+00:00",
+        "lastSuccessAt": "2026-11-30T19:33:31+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-30T19:03:07.367680+00:00",
-        "publisherUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
+        "nextAttemptAt": "2026-12-01T01:33:31.368423+00:00",
+        "publisherUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+        "etag": "W/\"v1-items-959ea1423f5b284c\""
       }
     ],
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-11-30T18:47:56+00:00",
-      "nextAttemptAt": "2026-11-30T19:12:56.936871+00:00"
+      "lastSuccessAt": "2026-11-30T19:33:31+00:00",
+      "nextAttemptAt": "2026-11-30T19:58:31.368423+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-30T18:47:56+00:00",
-        "nextAttemptAt": "2026-11-30T19:12:56.936871+00:00"
+        "lastSuccessAt": "2026-11-30T19:33:31+00:00",
+        "nextAttemptAt": "2026-11-30T19:58:31.368423+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-30T18:47:56+00:00",
-        "nextAttemptAt": "2026-11-30T19:12:56.936871+00:00"
+        "lastSuccessAt": "2026-11-30T19:33:31+00:00",
+        "nextAttemptAt": "2026-11-30T19:58:31.368423+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -17596,7 +17598,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 0,
+    "successfulThisRun": 1,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -17604,11 +17606,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 21,
+      "interval-cooldown": 20,
       "navigation-only": 12,
+      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -17654,13 +17657,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-11-30T18:48:02+00:00",
+    "checkedAt": "2026-11-30T19:33:38+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-11-30T18:47:40+00:00",
-        "itemsValidatedAt": "2026-11-30T18:47:40+00:00",
+        "fetchedAt": "2026-11-30T19:32:36+00:00",
+        "itemsValidatedAt": "2026-11-30T19:32:36+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -17668,8 +17671,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-30T18:47:40+00:00",
-        "itemsValidatedAt": "2026-11-30T18:47:40+00:00",
+        "fetchedAt": "2026-11-30T19:32:36+00:00",
+        "itemsValidatedAt": "2026-11-30T19:32:36+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -17798,7 +17801,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 19,
+        "originalCount": 18,
         "providers": [
           "AIHOT",
           "AIPick"

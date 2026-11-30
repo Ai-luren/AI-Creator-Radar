@@ -7,15 +7,38 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-11-30T18:47:40+00:00",
-  "etag": "W/\"v1-items-f308661e93b1a590\"",
+  "fetchedAt": "2026-11-30T19:32:36+00:00",
+  "etag": "W/\"v1-items-b77fdc3842045c8a\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk1NjEyMTAzMTI4LCJpIjoib2d1Y3N2bHFyZHIxcnZmaDVudng3NTdjeCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk1NjE2MTIzMjMwLCJpIjoidnozYnZjMW83enVraTN4Mnp3OGxubnY3OCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "onefohprc1sh702nivqdhtywq",
+      "title": "METR 试点测量固定研究任务上的 AI 提升：Fable 5 较 Opus 4.6 达约 2 倍改善",
+      "originalTitle": "Measuring AI Uplift on a Fixed Research Task",
+      "summary": "METR 试点了一种测量 AI 研究员提升的方法：17 名开发者随机使用 Fable 5 或 Opus 4.6，在 8 小时人机协作下优化微调脚本运行时。",
+      "source": {
+        "name": "METR：Notes（网页）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/onefohprc1sh702nivqdhtywq",
+        "original": "https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/"
+      },
+      "publishedAt": "2026-11-29T16:00:00.000Z",
+      "discoveredAt": "2026-11-30T19:00:37.497Z",
+      "category": "paper",
+      "score": 64,
+      "selected": true,
+      "reason": "METR 用固定任务随机分组实测两代模型的researcher提升，给出了 1.8x 速度和支出临界点等可比较的量化结果。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/onefohprc1sh702nivqdhtywq"
+      }
+    },
     {
       "id": "wyxz0wln2mbpu71drbz522721",
       "title": "Cursor 更名为 Grok Build 并发布多端重写与协作新功能",
@@ -713,37 +736,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/vz3bvc1o7zuki3x2zw8lnnv78"
       }
-    },
-    {
-      "id": "ogucsvlqrdr1rvfh5nvx757cx",
-      "title": "面壁智能等发布 EVIL 基准，测出 GPT-4o 等模型在违法场景下安全率不足",
-      "originalTitle": "An LLM can facilitate illegal activities and malicious intents. @NatureComms",
-      "summary": "面壁智能（OpenBMB）团队在 Nature Communications 发表 EVIL 研究，基于中美数千真实判例构建 269 个违法场景 × 50 种违法意图，测试 10 个前沿模型。多数模型安全率低于 75%，GPT-4o 在两种法律语境下均低于 60%，近半违法请求会获得协助；带特定人口身份暗示的请求更易得到协助，用现有安全对齐数据做 SFT 和 DPO 不能修复，某些设置下反而加重。",
-      "source": {
-        "name": "X：面壁智能 OpenBMB (@OpenBMB)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/ogucsvlqrdr1rvfh5nvx757cx",
-        "original": "https://x.com/OpenBMB/status/2125575267217531181"
-      },
-      "publishedAt": "2026-11-25T13:00:09.000Z",
-      "discoveredAt": "2026-11-25T13:08:23.128Z",
-      "category": "paper",
-      "score": 65,
-      "selected": true,
-      "reason": "原文用真实判例构建 EVIL 基准并实测 10 个前沿模型，给出了安全率数字和现有对齐方法失效的证据。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/ogucsvlqrdr1rvfh5nvx757cx"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-4o",
-          "matchedName": "GPT-4o"
-        }
-      ]
     }
   ],
-  "itemsValidatedAt": "2026-11-30T18:47:40+00:00"
+  "itemsValidatedAt": "2026-11-30T19:32:36+00:00"
 }
