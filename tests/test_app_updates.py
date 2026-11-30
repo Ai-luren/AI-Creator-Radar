@@ -358,7 +358,7 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertEqual(early["platformCoverage"]["platforms"][0]["originalCount"],0)
         self.assertEqual(final["platformCoverage"]["platforms"][0]["originalCount"],1)
         self.assertEqual(final["platformCoverage"]["sources"][1]["fetchedAt"],later.isoformat())
-        derived={"platformCoverage","propagationSources","competitorGapDiagnostics"}
+        derived={"platformCoverage","propagationSources","competitorGapDiagnostics","watchRecallDiagnostics"}
         self.assertEqual({k:v for k,v in final.items() if k not in derived},
                          {k:v for k,v in previous.items() if k not in derived})
 
@@ -647,6 +647,35 @@ class AppUpdatesTests(unittest.TestCase):
         dual={**verified,"evidenceType":"automatic-dual-official","watchLead":False}
         self.assertEqual(len(model_watch_queries([dual],now)),2)
         self.assertTrue(all(not q.get("watchLead") for q in model_watch_queries([dual],now)))
+
+    def test_generic_direct_publisher_watch_and_shared_snapshot_recall(self):
+        from scripts.product_model_watch import official_watch_leads, model_watch_queries, shared_watch_diagnostics, model_watch_official_gap
+        now=datetime(2026,11,30,13,tzinfo=timezone.utc)
+        url="https://seed.bytedance.com/zh/blog/seedance-3-5"
+        pending={"id":"p1","modelFamilyId":"seedance","category":"video","title":"Seedance 3.5 正式发布","url":url,
+                 "publishedAt":"2026-11-30T00:00:00Z","verificationStatus":"pending","updateType":"release"}
+        proof={"id":"direct-p1","modelId":"seedance","url":url,"articlePublishedAt":pending["publishedAt"],"title":"Seedance 3.5 正式发布"}
+        self.assertEqual(official_watch_leads([pending],now),[])
+        self.assertEqual(official_watch_leads([pending],now,[{**proof,"url":"https://example.org/other"}]),[])
+        leads=official_watch_leads([pending],now,[proof])
+        self.assertEqual(len(leads),1)
+        queries=model_watch_queries(leads,now)
+        self.assertEqual(len(queries),2)
+        self.assertTrue(all(q["watchLeadUrl"]==url for q in queries))
+        # No new targeted request is required to recognize a shared sample.
+        item={"title":"Seedance 3.5 发布","summary":"Seedance 3.5 已接入 LibTV、TapNow。","selected":True,
+              "publishedAt":now.isoformat(),"links":{"original":"https://example.org/report"}}
+        snapshots={"AIPick":{"itemsValidatedAt":now.isoformat(),"items":[item,item]},
+                   "AIHOT":{"itemsValidatedAt":(now-timedelta(hours=13)).isoformat(),"items":[item]}}
+        target={"queries":queries}
+        shared=shared_watch_diagnostics(target,snapshots,now)
+        providers={p["provider"]:p for p in shared[0]["providers"]}
+        self.assertEqual(providers["AIPick"]["brandMentions"],{"LibTV":1,"TapNow":1})
+        self.assertEqual(providers["AIHOT"]["brandMentions"],{})
+        self.assertEqual(providers["AIPick"]["queryStatus"],"not-attempted")
+        spec={"vendor":"LibTV","type":"product-surface"}
+        self.assertEqual(model_watch_official_gap(spec,target,{},now,shared),["Seedance 3.5"])
+        self.assertEqual(model_watch_official_gap({"vendor":"OiiOii","type":"product-surface"},target,{},now,shared),[])
 
     def test_model_watch_matches_spacing_without_collapsing_variants(self):
         from scripts.collect_app_updates import model_watch_pattern

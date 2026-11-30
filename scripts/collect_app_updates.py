@@ -60,7 +60,7 @@ try:
         PRIMARY_CALENDAR_DAYS, FOLLOWUP_CALENDAR_DAYS, REVIEW_CALENDAR_DAYS,
         china_calendar_day, release_calendar_age, RETIRED_PRODUCT_SOURCE_IDS,
         RETIRED_PRODUCT_BRANDS, MODEL_WATCH_BRANDS, MODEL_WATCH_NAME, valid_watch_term,
-        model_watch_queries, model_watch_pattern, model_watch_counts, official_watch_leads,
+        model_watch_queries, model_watch_pattern, model_watch_counts, official_watch_leads, shared_watch_diagnostics,
         creator_launch_signal, product_query_lane, model_watch_official_gap,
     )
 except ModuleNotFoundError:
@@ -68,7 +68,7 @@ except ModuleNotFoundError:
         PRIMARY_CALENDAR_DAYS, FOLLOWUP_CALENDAR_DAYS, REVIEW_CALENDAR_DAYS,
         china_calendar_day, release_calendar_age, RETIRED_PRODUCT_SOURCE_IDS,
         RETIRED_PRODUCT_BRANDS, MODEL_WATCH_BRANDS, MODEL_WATCH_NAME, valid_watch_term,
-        model_watch_queries, model_watch_pattern, model_watch_counts, official_watch_leads,
+        model_watch_queries, model_watch_pattern, model_watch_counts, official_watch_leads, shared_watch_diagnostics,
         creator_launch_signal, product_query_lane, model_watch_official_gap,
     )
 
@@ -99,6 +99,11 @@ except ModuleNotFoundError:
         PRODUCT_SURFACE_PARSER_VERSION, correct_model_improvement,
         retained_events, merge_source_observations,
     )
+
+try:
+    from scripts.collect_model_intake import direct_article_candidates
+except ModuleNotFoundError:
+    from collect_model_intake import direct_article_candidates
 
 ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/"site/data/app-updates.json"
@@ -525,6 +530,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
     events=retained_events(previous,now)
     evidence_candidates=[]
     targeted=collect_targeted(config.get("targetedDiscovery"),previous.get("targetedDiscovery",{}),now,target_fetcher,releases,snapshots)
+    shared=shared_watch_diagnostics(targeted,snapshots,now)
     sources=[]
     for spec in config["sources"]:
         old=prior.get(spec["id"],{})
@@ -542,7 +548,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
             entries={k:correct_model_improvement(v) for k,v in entries.items()}
             row["entries"]=entries
         coverage=aggregate_coverage(spec,targeted,now,snapshots)
-        model_gaps=model_watch_official_gap(spec,targeted,previous,now)
+        model_gaps=model_watch_official_gap(spec,targeted,previous,now,shared)
         if model_gaps:
             row["modelWatchGap"]=model_gaps
         else:
@@ -627,7 +633,8 @@ def refresh_platform_coverage(config, result, data_dir, now):
         releases=[]
     return {**result,"platformCoverage":snapshot_platform_coverage(config.get("monitoredPlatforms",[]),snapshots,now),
             "propagationSources":propagation_source_learning(config,result.get("propagationSources",{}),snapshots,releases,now),
-            "competitorGapDiagnostics":competitor_gap_diagnostics(config,result,now)}
+            "competitorGapDiagnostics":competitor_gap_diagnostics(config,result,now),
+            "watchRecallDiagnostics":shared_watch_diagnostics(result.get("targetedDiscovery",{}),snapshots,now)}
 
 
 def main():
@@ -648,7 +655,10 @@ def main():
         release_path=ROOT/"site/data/model-releases-30d.json"
         digest=read(release_path) if release_path.exists() else {}
         now=datetime.now(timezone.utc)
-        releases=[*digest.get("items",[]),*official_watch_leads(digest.get("pending",[]),now)]
+        direct=direct_article_candidates(read(ROOT/"site/data/model-updates.json").get("items",[]),
+            read(ROOT/"config/model-sources.json"),read(ROOT/"site/data/model-monitor-status.json"),
+            read(ROOT/"config/cross-platform-sources.json").get("officialArticleHosts",{}))
+        releases=[*digest.get("items",[]),*official_watch_leads(digest.get("pending",[]),now,direct)]
         result=collect(config,previous,datetime.now(timezone.utc),releases=releases,snapshots=read_selected_snapshots(ROOT/"site/data"),summary_queue=queue)
     result=refresh_platform_coverage(config,result,ROOT/"site/data",datetime.now(timezone.utc))
     print("Platform coverage:",json.dumps(result["platformCoverage"],ensure_ascii=False))
