@@ -32,7 +32,7 @@ def release_calendar_age(day, now):
 RETIRED_PRODUCT_SOURCE_IDS=frozenset({"xiaoyunque-manual","xiaoyunque-ios-cn","pippit-product","pippit-ios-sg"})
 RETIRED_PRODUCT_BRANDS=frozenset({"小云雀","Pippit"})
 MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini","Renoise","Updream","ShotLab")
-MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|SeedAudio|MAGI|Kling|可灵|Vidu|Wan|HappyHorse|Veo|Gemini|GPT[- ]Image|Nano Banana|Hailuo|海螺|PixVerse|MiniMax|Niji|Midjourney|Suno|ElevenLabs|Scribe|Eleven|HY[- ]?3D)(?:[ -]|\d|$)",re.I)
+MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|SeedAudio|MAGI|Kling|可灵|Vidu|Wan|HappyHorse|Veo|Gemini|GPT[- ]Image|Nano Banana|Hailuo|海螺|PixVerse|MiniMax|Niji|Midjourney|Suno|ElevenLabs|Scribe|Eleven|HY[- ]?3D|SenseNova)(?:[ -]|\d|$)",re.I)
 def valid_watch_term(term):
     return isinstance(term,str) and len(term)<=80 and bool(MODEL_WATCH_NAME.match(term)) and bool(re.fullmatch(r"[\w .+\-]+",term)) and bool(re.search(r"\d",term))
 
@@ -174,10 +174,27 @@ def model_watch_official_gap(spec,targeted,previous,now):
     for (_,_,term),rows in groups.items():
         if not valid_watch_term(term) or {r.get("provider") for r in rows}!={"AIHOT","AIPick"}:
             continue
-        if any(not (now-timedelta(hours=12)<=(parse_stamp(r.get("lastAttemptAt")) or datetime.min.replace(tzinfo=timezone.utc))<=now) for r in rows):
+        # Two recent attempts remain a valid broad gap check. A single
+        # successful, recent brand-specific mention may also authorize the
+        # existing official probe when the other provider is unavailable.
+        # A mention is never proof of integration; source-local cooldown
+        # and circuit breaker are still enforced by collect().
+        day=rows[0].get("publisherCalendarDay") or ""
+        age=release_calendar_age(day,now)
+        if age is None or not 0<=age<FOLLOWUP_CALENDAR_DAYS or any(r.get("publisherCalendarDay")!=day for r in rows):
+            continue
+        limit=now-timedelta(hours=12)
+        two_attempts=all(limit<=(parse_stamp(r.get("lastAttemptAt")) or datetime.min.replace(tzinfo=timezone.utc))<=now for r in rows)
+        def fresh_mention(r):
+            stamp=parse_stamp(r.get("lastSuccessAt"))
+            mentions=(r.get("counts") or {}).get("modelWatchBrandMentions") or {}
+            count=mentions.get(brand,0) if isinstance(mentions,dict) else 0
+            return (r.get("status") in {"observed","unchanged"} and not r.get("error")
+                    and stamp and limit<=stamp<=now
+                    and type(count) is int and count>0)
+        if not two_attempts and not any(fresh_mention(r) for r in rows):
             continue
         pattern=model_watch_pattern(term)
-        day=rows[0].get("publisherCalendarDay") or ""
         if not any(d>=day and pattern.search(name) for name,d in evidence if isinstance(name,str) and isinstance(d,str)):
             gaps.append(term)
     return sorted(set(gaps))
