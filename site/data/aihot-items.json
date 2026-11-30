@@ -7,15 +7,74 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-11-30T21:02:42+00:00",
-  "etag": "W/\"v1-items-1d09015093f2e3af\"",
+  "fetchedAt": "2026-11-30T21:47:44+00:00",
+  "etag": "W/\"v1-items-cf10b58b66c01c78\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk1NjE2MTIzMjMwLCJpIjoidnozYnZjMW83enVraTN4Mnp3OGxubnY3OCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk1NjI2NTAxNTMzLCJpIjoiYnI2dXN5M214djFxMG16eGhnZjl5OHFhbSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "qvgc3ulngg9nhw6zficn3kikp",
+      "title": "Google Antigravity 负责人 Varun Mohan 谈智能体如何重塑软件工程",
+      "originalTitle": "How agents are reshaping software engineering",
+      "summary": "Google 博客专访 Google Antigravity 负责人 Varun Mohan，介绍团队近期在 Antigravity 中推出 Gemini 4 Neon、Hydrogen、Carbon 及 Orchestrator、/swarm、Remote Agents 等智能体功能。",
+      "source": {
+        "name": "Google Blog：AI（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/qvgc3ulngg9nhw6zficn3kikp",
+        "original": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
+      },
+      "publishedAt": "2026-11-30T17:00:00.000Z",
+      "discoveredAt": "2026-11-30T21:12:37.205Z",
+      "category": "opinion",
+      "score": 63,
+      "selected": true,
+      "reason": "访谈给出 Orchestrator 在 Terminal-Bench 4.0 上快 19%、省 24% 配额等实测细节，可帮助读者理解多模型协作与代码库可验证性的做法。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/qvgc3ulngg9nhw6zficn3kikp"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "gemini",
+          "modelVersionId": "gemini-4-neon",
+          "matchedName": "Gemini 4 Neon"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "gemini",
+          "matchedName": "Gemini 4 Neon"
+        }
+      ]
+    },
+    {
+      "id": "plfyu8038vg1p0ghs9zbakkdu",
+      "title": "Claude projects 在 Team 和 Enterprise 套餐开启 beta",
+      "originalTitle": "Claude projects are now in beta on Team and Enterprise plans",
+      "summary": "Anthropic 将重新设计的 projects 体验以 beta 形式带到 Team 和 Enterprise 套餐。每个项目有一个 coordinator 主对话，Claude 会把请求拆分到独立线程并行运行，云端线程可借助项目记忆在合上电脑后继续工作；旧项目更名为 classic projects 仍可使用，升级为可选且仅创建者能操作。",
+      "source": {
+        "name": "Claude：Blog（网页）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/plfyu8038vg1p0ghs9zbakkdu",
+        "original": "https://claude.com/blog/claude-projects-beta-on-team-and-enterprise"
+      },
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "discoveredAt": "2026-11-30T21:05:38.159Z",
+      "category": "ai-products",
+      "score": 69,
+      "selected": true,
+      "reason": "官方说明了新版 projects 的协调者机制、线程并行与管理员控制，读者可据此评估团队协作流程和用量计费的变化。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/plfyu8038vg1p0ghs9zbakkdu"
+      }
+    },
     {
       "id": "onefohprc1sh702nivqdhtywq",
       "title": "METR 试点测量固定研究任务上的 AI 提升：Fable 5 较 Opus 4.6 达约 2 倍改善",
@@ -690,53 +749,7 @@
           "matchedName": "Gemini 3.8 Flash"
         }
       ]
-    },
-    {
-      "id": "h1ja45355xx1xf9rqf89cv1if",
-      "title": "Anthropic 复盘 Messages API 从 Python 迁移到 Rust 的校验方法",
-      "originalTitle": "Migrating our Messages API to Rust",
-      "summary": "Anthropic 介绍如何将 Messages API 从 Python 迁移到 Rust，并把生产系统本身当作校验器。该 API 流量从 2024 年初到 2026 年秋增长约 1800 倍，迁移后每请求 CPU 降低约 70%，首 token 中位时间缩短约 20%，且未停服或冻结功能开发。",
-      "source": {
-        "name": "Anthropic：Research（发表成果 · 网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/h1ja45355xx1xf9rqf89cv1if",
-        "original": "https://www.anthropic.com/research/migrating-api-to-rust"
-      },
-      "publishedAt": "2026-11-24T16:00:00.000Z",
-      "discoveredAt": "2026-11-25T16:46:35.613Z",
-      "category": "tip",
-      "score": 73,
-      "selected": true,
-      "reason": "原文复盘了用生产系统当校验器迁移 API 的完整方法，读者可以借鉴定位和修复重写中的行为差异。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/h1ja45355xx1xf9rqf89cv1if"
-      }
-    },
-    {
-      "id": "vz3bvc1o7zuki3x2zw8lnnv78",
-      "title": "OpenClaw 2026.11.10 发布，新增 Deep Research、Knowledge 记忆系统与 Browser handoff",
-      "originalTitle": "OpenClaw 2026.11.10 is out! 🦞",
-      "summary": "OpenClaw 发布 2026.11.10 版本，新增聊天内 Deep Research、新的 OpenClaw 记忆系统 Knowledge，以及 Browser handoff 功能。本次版本包含 7,671 个 PR、349 位贡献者，完整说明见 https://docs.openclaw.ai/releases/2026.11.10。",
-      "source": {
-        "name": "X：OpenClaw (@openclaw)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/vz3bvc1o7zuki3x2zw8lnnv78",
-        "original": "https://x.com/openclaw/status/2125591827600531554"
-      },
-      "publishedAt": "2026-11-25T14:05:57.000Z",
-      "discoveredAt": "2026-11-25T14:15:23.230Z",
-      "category": "ai-products",
-      "score": 66,
-      "selected": true,
-      "reason": "官方版本发布，列出 Deep Research、记忆系统和浏览器交接三项新能力，读者可据此评估是否升级。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/vz3bvc1o7zuki3x2zw8lnnv78"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-11-30T21:02:42+00:00"
+  "itemsValidatedAt": "2026-11-30T21:47:44+00:00"
 }
