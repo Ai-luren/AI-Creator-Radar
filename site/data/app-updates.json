@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-30T08:05:28+00:00",
+  "checkedAt": "2026-11-30T08:09:11+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4931,7 +4931,10 @@
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-30T08:18:36.894095+00:00",
       "surfaceParserVersion": 2,
-      "skipReason": "awaiting-aggregate"
+      "modelWatchGap": [
+        "MAGI-2"
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-models-entry",
@@ -7281,7 +7284,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-30T08:05:28+00:00",
+    "checkedAt": "2026-11-30T08:09:11+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8421,6 +8424,34 @@
         "watchWindow": "followup-7d",
         "queryLaneVersion": 2,
         "etag": "W/\"v1-items-01768d7ebf06e8c6\""
+      },
+      {
+        "id": "model-watch-0c377b36371acf24a3b5-aihot",
+        "term": "SenseNova U1.6",
+        "label": "SenseNova U1.6",
+        "provider": "AIHOT",
+        "priority": 10,
+        "intervalMinutes": 720,
+        "watchWindow": "followup-7d",
+        "modelWatch": true,
+        "modelFamilyId": "sensenova-u",
+        "modelVersionId": "sensenova-u1-6",
+        "publisherCalendarDay": "2026-11-24",
+        "queuedAt": "2026-11-30T08:09:11+00:00"
+      },
+      {
+        "id": "model-watch-0c377b36371acf24a3b5-aipick",
+        "term": "SenseNova U1.6",
+        "label": "SenseNova U1.6",
+        "provider": "AIPick",
+        "priority": 10,
+        "intervalMinutes": 720,
+        "watchWindow": "followup-7d",
+        "modelWatch": true,
+        "modelFamilyId": "sensenova-u",
+        "modelVersionId": "sensenova-u1-6",
+        "publisherCalendarDay": "2026-11-24",
+        "queuedAt": "2026-11-30T08:09:11+00:00"
       },
       {
         "id": "model-watch-74fe8f5670051bef5bfd-aihot",
@@ -17082,8 +17113,8 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "awaiting-aggregate": 10,
-      "interval-cooldown": 11,
+      "awaiting-aggregate": 9,
+      "interval-cooldown": 12,
       "navigation-only": 12,
       "source-circuit-open": 1
     },
@@ -17095,7 +17126,7 @@
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "platformCoverage": {
-    "checkedAt": "2026-11-30T08:05:31+00:00",
+    "checkedAt": "2026-11-30T08:09:15+00:00",
     "window": "7d",
     "sources": [
       {
