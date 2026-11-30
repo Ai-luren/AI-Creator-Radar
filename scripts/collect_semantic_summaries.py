@@ -348,6 +348,34 @@ def analysis_candidates(doc,now,reviewed):
 
 
 PRODUCT_ANALYSIS_VERSION=3
+PRODUCT_ANALYSIS_RETRY_DELAY=timedelta(hours=4)
+PRODUCT_ANALYSIS_MAX_ATTEMPTS=2
+PRODUCT_ANALYSIS_TRANSIENT_ERRORS={"network-timeout","network-or-io","http-server-error"}
+
+
+def product_analysis_attempt(previous,today,now):
+    """Return the next bounded attempt number, or zero if not eligible.
+
+    Legacy same-day attempts without a recorded retry time remain closed.
+    A completed or rejected request, quota, auth and invalid model never retry.
+    """
+    if previous.get("attemptDay")!=today or previous.get("version") not in (2,PRODUCT_ANALYSIS_VERSION):
+        return 1
+    count=previous.get("attemptCount",1)
+    if type(count) is not int or count!=1 or previous.get("version")!=PRODUCT_ANALYSIS_VERSION:
+        return 0
+    if previous.get("status")!="provider-unavailable" or previous.get("accepted")!=0 or previous.get("errorCode") not in PRODUCT_ANALYSIS_TRANSIENT_ERRORS:
+        return 0
+    try:
+        attempted=datetime.fromisoformat(previous["attemptedAt"])
+        retry=datetime.fromisoformat(previous["retryAt"])
+        if attempted.tzinfo is None or retry.tzinfo is None:
+            return 0
+        if retry<attempted+PRODUCT_ANALYSIS_RETRY_DELAY or now<retry:
+            return 0
+    except (KeyError,TypeError,ValueError):
+        return 0
+    return 2
 
 
 def request_product_analysis(rows,model,key):
@@ -401,7 +429,7 @@ def analysis_rejection(item,row):
 
 
 def enrich_product_analysis(doc,now,reviewed,provider):
-    """One additional capped request/day; no new crawl or historical backfill."""
+    """One normal request/day plus one delayed transient-failure recovery."""
     candidates=analysis_candidates(doc,now,reviewed)
     old=doc.get("productDesignAnalysis",{})
     if not isinstance(old,dict):
@@ -415,12 +443,17 @@ def enrich_product_analysis(doc,now,reviewed,provider):
     if changed:
         doc["productDesignAnalysis"]=cache
     today=now.astimezone(timezone(timedelta(hours=8))).date().isoformat()
-    if doc.get("productAnalysisStatus",{}).get("attemptDay")==today and doc.get("productAnalysisStatus",{}).get("version") in (2,PRODUCT_ANALYSIS_VERSION):
+    previous=doc.get("productAnalysisStatus",{})
+    attempt=product_analysis_attempt(previous,today,now)
+    if not attempt:
         return changed
-    pending=sorted((r for i,r in candidates.items() if i not in cache),key=lambda r:(r["day"],r["id"]),reverse=True)[:6]
+    # Smaller recovery batch bounds latency and additional free-tier usage.
+    pending=sorted((r for i,r in candidates.items() if i not in cache),key=lambda r:(r["day"],r["id"]),reverse=True)[:(6 if attempt==1 else 2)]
     if not pending:
         return changed
-    status={"version":PRODUCT_ANALYSIS_VERSION,"attemptDay":today,"requested":len(pending),"accepted":0,"status":"provider-unavailable"}
+    status={"version":PRODUCT_ANALYSIS_VERSION,"attemptDay":today,
+            "attemptCount":attempt,"attemptedAt":now.isoformat(),
+            "requested":len(pending),"accepted":0,"status":"provider-unavailable"}
     doc["productAnalysisStatus"]=status
     try:
         response=provider(pending)
@@ -444,6 +477,8 @@ def enrich_product_analysis(doc,now,reviewed,provider):
         status["status"]="generated" if status["accepted"] else "no-valid-output"
     except (OSError,ValueError,KeyError,TypeError,AttributeError) as exc:
         status["errorCode"]=provider_error_code(exc)
+        if attempt<PRODUCT_ANALYSIS_MAX_ATTEMPTS and status["accepted"]==0 and status["errorCode"] in PRODUCT_ANALYSIS_TRANSIENT_ERRORS:
+            status["retryAt"]=(now+PRODUCT_ANALYSIS_RETRY_DELAY).isoformat()
     doc["productDesignAnalysis"]=cache
     return True
 

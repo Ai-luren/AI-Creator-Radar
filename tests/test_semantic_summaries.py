@@ -101,6 +101,51 @@ class ProductDesignAnalysisTests(unittest.TestCase):
         self.doc={"events":[self.e],"sources":[{"id":"higgs","vendor":"Higgsfield"}]}
         self.result={"id":"p","pain":"多镜头创作时可能需要反复调整空间中的机位。","idea":"可探索把场景布局保存为可复用的项目模板。","test":"用相同素材比较手动调整与模板复用的操作步骤。"}
 
+    def test_transient_analysis_retry_is_delayed_smaller_and_once(self):
+        from scripts.collect_semantic_summaries import enrich_product_analysis
+        self.doc["events"]=[{**self.e,"id":f"p{i}"} for i in range(6)]
+        calls=[]
+        def fail(rows):
+            calls.append(len(rows))
+            raise TimeoutError("private transport detail")
+        self.assertTrue(enrich_product_analysis(self.doc,self.now,{},fail))
+        status=self.doc["productAnalysisStatus"]
+        self.assertEqual(status["attemptCount"],1)
+        self.assertEqual(status["errorCode"],"network-timeout")
+        self.assertEqual(status["retryAt"],(self.now+timedelta(hours=4)).isoformat())
+        self.assertFalse(enrich_product_analysis(self.doc,self.now+timedelta(hours=3),{},lambda _:self.fail("too early")))
+        self.assertTrue(enrich_product_analysis(self.doc,self.now+timedelta(hours=4),{},fail))
+        self.assertEqual(calls,[6,2])
+        self.assertEqual(self.doc["productAnalysisStatus"]["attemptCount"],2)
+        self.assertNotIn("retryAt",self.doc["productAnalysisStatus"])
+        self.assertFalse(enrich_product_analysis(self.doc,self.now+timedelta(hours=8),{},lambda _:self.fail("retry loop")))
+
+    def test_quota_and_legacy_failure_do_not_trigger_recovery(self):
+        from scripts.collect_semantic_summaries import enrich_product_analysis
+        from urllib.error import HTTPError
+        def quota(_):
+            raise HTTPError("https://example.org/",429,"quota",{},None)
+        self.assertTrue(enrich_product_analysis(self.doc,self.now,{},quota))
+        self.assertEqual(self.doc["productAnalysisStatus"]["errorCode"],"http-quota-or-rate-limit")
+        self.assertNotIn("retryAt",self.doc["productAnalysisStatus"])
+        self.assertFalse(enrich_product_analysis(self.doc,self.now+timedelta(hours=5),{},lambda _:self.fail("quota retry")))
+        self.doc["productAnalysisStatus"]={"version":3,"attemptDay":"2026-11-29","accepted":0,
+                                          "status":"provider-unavailable","errorCode":"network-timeout"}
+        self.assertFalse(enrich_product_analysis(self.doc,self.now+timedelta(hours=5),{},lambda _:self.fail("legacy timestamp unknown")))
+
+    def test_successful_recovery_preserves_grounding_and_closes_budget(self):
+        from scripts.collect_semantic_summaries import enrich_product_analysis
+        def fail(_):
+            raise TimeoutError()
+        original=copy.deepcopy(self.e)
+        self.assertTrue(enrich_product_analysis(self.doc,self.now,{},fail))
+        self.assertTrue(enrich_product_analysis(self.doc,self.now+timedelta(hours=4),{},lambda rows:[self.result]))
+        self.assertEqual(self.doc["productAnalysisStatus"]["status"],"generated")
+        self.assertEqual(self.doc["productAnalysisStatus"]["attemptCount"],2)
+        self.assertEqual(self.doc["productDesignAnalysis"]["p"]["analysis"],self.result)
+        self.assertEqual(self.e,original)
+        self.assertFalse(enrich_product_analysis(self.doc,self.now+timedelta(hours=8),{},lambda _:self.fail("duplicate")))
+
     def test_daily_cap_cache_invalidation_and_fact_separation(self):
         from scripts.collect_semantic_summaries import enrich_product_analysis
         original=copy.deepcopy(self.e)
