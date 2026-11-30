@@ -11,15 +11,18 @@ export const OVERVIEW_LIMIT=256*1024;
 export function checkPayloadBudget(directory=root){
  const htmlBytes=fs.statSync(path.join(directory,'site/index.html')).size;
  const cssBytes=fs.statSync(path.join(directory,'site/radar.css')).size;
- const coreBytes=fs.statSync(path.join(directory,'site/radar-core.js')).size;
  const html=fs.readFileSync(path.join(directory,'site/index.html'),'utf8');
  assert.ok(html.includes('<link rel="stylesheet" href="./radar.css">'),'workbench stylesheet link missing');
  assert.ok(html.includes('<script src="radar-core.js"></script>'),'workbench core script missing');
- assert.ok(cssBytes>0&&coreBytes>0,'workbench static asset empty');
+ const scripts=Array.from(html.matchAll(/<script src="(radar-[a-z0-9-]+\.js)"><\/script>/g),m=>m[1]);
+ assert.ok(scripts.includes('radar-core.js')&&scripts.includes('radar-ui.js'),'workbench shared scripts missing');
+ assert.equal(new Set(scripts).size,scripts.length,'duplicate workbench script');
+ const jsBytes=scripts.reduce((n,name)=>{const size=fs.statSync(path.join(directory,'site',name)).size;assert.ok(size>0,'workbench script empty: '+name);return n+size},0);
+ assert.ok(cssBytes>0,'workbench stylesheet empty');
  const overviewBytes=OVERVIEW_FILES.reduce((n,f)=>n+fs.statSync(path.join(directory,'site/data',f)).size,0);
- console.log('BUDGET HTML '+htmlBytes+' + CSS '+cssBytes+' + core '+coreBytes+' / '+HTML_LIMIT+' bytes; overview JSON '+overviewBytes+' / '+OVERVIEW_LIMIT+' bytes');
- assert.ok(htmlBytes+cssBytes+coreBytes<=HTML_LIMIT,'HTML + CSS + core exceeds 320 KiB; review initial payload growth');
+ console.log('BUDGET HTML '+htmlBytes+' + CSS '+cssBytes+' + JS '+jsBytes+' / '+HTML_LIMIT+' bytes; overview JSON '+overviewBytes+' / '+OVERVIEW_LIMIT+' bytes');
+ assert.ok(htmlBytes+cssBytes+jsBytes<=HTML_LIMIT,'HTML + CSS + JS exceeds 320 KiB; review initial payload growth');
  assert.ok(overviewBytes<=OVERVIEW_LIMIT,'overview snapshots exceed 256 KiB; review data growth');
- return {htmlBytes,cssBytes,coreBytes,overviewBytes};
+ return {htmlBytes,cssBytes,jsBytes,overviewBytes};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))checkPayloadBudget();
