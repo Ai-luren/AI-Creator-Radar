@@ -40,7 +40,7 @@ def direct_article_candidates(updates, sources, monitor, allowed):
         source=configured.get(item.get("sourceId"),{})
         status=statuses.get(item.get("sourceId"),{})
         fid=item.get("modelId")
-        pattern=NEW_NAMES.get(fid) or (r"Seed[\\s-]*Audio\\s*\\d+(?:\\.\\d+){1,2}" if fid=="seed-audio" else None)
+        pattern=NEW_NAMES.get(fid) or (r"Seed[\s-]*Audio\s*\d+(?:\.\d+){1,2}" if fid=="seed-audio" else None)
         if (not pattern or not source.get("active") or source.get("official") is not True
                 or item.get("official") is not True or fid not in source.get("modelMatches",{})
                 or item.get("updateType") not in {"release","model-release"} or status.get("error")
@@ -62,7 +62,7 @@ def direct_article_candidates(updates, sources, monitor, allowed):
         if not name or not re.fullmatch(pattern,name,re.I) or not item.get("id"):
             continue
         if fid=="seed-audio":
-            name=re.sub(r"^Seed[\\s-]*Audio\\s*", "Seed Audio ",name,flags=re.I)
+            name=re.sub(r"^Seed[\s-]*Audio\s*", "Seed Audio ",name,flags=re.I)
         yield {"id":"direct-"+item["id"],"status":"article-date-verified","modelId":fid,
                "title":name+" 正式发布","articlePublishedAt":item.get("publishedAt"),"url":url}
 
