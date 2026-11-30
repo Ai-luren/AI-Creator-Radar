@@ -4,7 +4,7 @@ from pathlib import PurePosixPath
 import subprocess
 
 MODEL_FILES = {'model-sources', 'cross-platform-sources', 'release-recall-benchmark', 'chronicle-release-links', 'product-state-sources', 'independent-audit-sources', 'app-update-sources', 'publisher-statement-benchmark', 'same-stage-event-benchmark', 'independent-fact-reviews'}
-MODEL_SCRIPTS = {'collect_models', 'collect_cross_platform', 'collect_resolve_model_leads', 'collect_release_recall', 'collect_verify_model_releases', 'collect_model_intake', 'collect_chronicle_updates', 'build_model_release_digest', 'collect_event_reconciliation', 'event_identity', 'collect_product_state', 'collect_source_search', 'collect_event_claims', 'collect_independent_audit', 'collect_historical_evidence', 'collect_app_updates', 'product_update_parsers', 'publisher_statement_recovery', 'audit_publisher_statements', 'audit_radar_system', 'audit_p1_readiness', 'audit_same_stage_recall', 'report_acceptance'}
+MODEL_SCRIPTS = {'collect_models', 'collect_cross_platform', 'collect_resolve_model_leads', 'collect_release_recall', 'collect_verify_model_releases', 'collect_model_intake', 'collect_chronicle_updates', 'build_model_release_digest', 'collect_event_reconciliation', 'event_identity', 'collect_product_state', 'collect_source_search', 'collect_event_claims', 'collect_independent_audit', 'collect_historical_evidence', 'collect_app_updates', 'product_update_parsers', 'product_model_watch', 'product_source_coverage', 'publisher_statement_recovery', 'audit_publisher_statements', 'audit_radar_system', 'audit_p1_readiness', 'audit_same_stage_recall', 'report_acceptance'}
 
 
 def scopes(paths):
