@@ -8,17 +8,18 @@
       "consecutiveFailures": 0
     },
     "aihot-daily": {
-      "lastAttemptAt": "2026-11-30T03:35:58+00:00",
+      "lastAttemptAt": "2026-11-30T04:17:37+00:00",
       "lastSuccessAt": "2026-11-29T10:47:54+00:00",
       "status": "degraded",
-      "consecutiveFailures": 6,
+      "consecutiveFailures": 7,
       "failureRunIds": [
         "46327993753",
         "46330454102",
         "46335477851",
         "46339941023",
         "46344523057",
-        "46347929308"
+        "46347929308",
+        "46352296519"
       ]
     },
     "juya-daily": {
@@ -179,7 +180,8 @@
         "46335477851",
         "46339941023",
         "46344523057",
-        "46347929308"
+        "46347929308",
+        "46352296519"
       ],
       "failedAttempts": [
         {
@@ -211,10 +213,15 @@
           "runId": "46347929308",
           "runAttempt": "1",
           "trigger": "push"
+        },
+        {
+          "runId": "46352296519",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
         }
       ],
       "closedAt": null,
-      "lastFailedAt": "2026-11-30T03:35:58+00:00"
+      "lastFailedAt": "2026-11-30T04:17:37+00:00"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
