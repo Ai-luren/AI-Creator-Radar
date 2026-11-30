@@ -83,6 +83,8 @@ def collect(dry_run: bool = False) -> dict:
         "etags": dict(etags),
         "items": previous.get("items", []),
         "hotTopics": previous.get("hotTopics", []),
+        "itemsValidatedAt": previous.get("itemsValidatedAt") or previous.get("fetchedAt"),
+        "hotTopicsValidatedAt": previous.get("hotTopicsValidatedAt") or previous.get("fetchedAt"),
         "unchanged": [],
         "errors": [],
     }
@@ -94,12 +96,14 @@ def collect(dry_run: bool = False) -> dict:
                 if not has_snapshot:
                     raise ValueError("304 without existing snapshot")
                 payload["unchanged"].append(key)
+                payload[key + "ValidatedAt"] = checked
                 continue
             if key == "items":
                 payload["items"] = data["items"]
             else:
                 payload["hotTopics"] = data["items"]
             payload["etags"][key] = etag
+            payload[key + "ValidatedAt"] = checked
         except Exception as error:
             payload["errors"].append(f"{key}: {error}")
             if not isinstance(previous.get(key), list):

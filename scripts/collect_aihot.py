@@ -80,11 +80,13 @@ def collect(dry_run: bool = False) -> tuple[int, bool]:
             raise
         if "If-None-Match" not in headers or not isinstance(previous.get("items"), list):
             raise RuntimeError("AIHOT returned 304 without a matching existing snapshot") from error
-        payload = {**previous, "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+        checked = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        payload = {**previous, "checkedAt": checked, "itemsValidatedAt": checked}
         if not dry_run:
             atomic_write(payload)
         return len(payload["items"]), True
 
+    payload["itemsValidatedAt"] = payload["fetchedAt"]
     if not dry_run:
         atomic_write(payload)
     return len(payload["items"]), False

@@ -305,7 +305,7 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snap
                 and (parse_stamp(candidate.get("lastSharedSampleAt")) or datetime.min.replace(tzinfo=timezone.utc))
                     < (parse_stamp(candidate.get("lastAttemptAt")) or datetime.min.replace(tzinfo=timezone.utc))):
             selected=(snapshots or {}).get(provider,{})
-            if isinstance(selected,dict) and not selected.get("errors") and selected.get("window")=="7d":
+            if isinstance(selected,dict) and not any(str(e).startswith("items:") for e in selected.get("errors",[])) and selected.get("window")=="7d":
                 lanes=readable_competitor_lanes({provider:selected},candidate["term"],now)
                 if lanes=={"selectedProductFeatures","selectedModelIntegrations"}:
                     candidate["lastSharedSampleAt"]=stamp

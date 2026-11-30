@@ -33,6 +33,7 @@ class AIHOTReliabilityTests(unittest.TestCase):
         self.assertEqual(current["items"], [])
         self.assertEqual(current["fetchedAt"], previous["fetchedAt"])
         self.assertIn("checkedAt", current)
+        self.assertEqual(current["itemsValidatedAt"], current["checkedAt"])
 
     def test_304_from_old_window_is_rejected_without_overwriting(self):
         previous = self.seed([{"id": "known"}])
