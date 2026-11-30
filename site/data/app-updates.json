@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-30T15:48:33+00:00",
+  "checkedAt": "2026-11-30T16:33:39+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4786,8 +4786,18 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures"
+        ],
+        "queryLanes": [
+          "selectedModelIntegrations"
+        ],
+        "readableLanes": [
+          "selectedModelIntegrations"
+        ],
+        "successfulProviders": 1,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "entries": {
         "299599761d29515375724c09d34c9cdbc5b84ae133317f7f91fb12f6541cdecc": {
@@ -4976,7 +4986,6 @@
       "nextAttemptAt": "2026-11-30T21:03:44.060857+00:00",
       "surfaceParserVersion": 2,
       "modelWatchGap": [
-        "MAGI-2",
         "Seed Audio 1.5"
       ],
       "skipReason": "interval-cooldown"
@@ -7221,9 +7230,10 @@
       "lastSuccessAt": "2026-11-30T15:48:33+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-30T21:48:33.851014+00:00"
+      "nextAttemptAt": "2026-11-30T21:48:33.851014+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -7532,7 +7542,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-30T15:48:33+00:00",
+    "checkedAt": "2026-11-30T16:33:39+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7924,27 +7934,27 @@
         "term": "LibTV",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-11-30T03:35:54+00:00",
+        "lastAttemptAt": "2026-11-30T16:33:39+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 1,
           "otherOriginalLinks": 29,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 23,
+          "exactTitleMatches": 22,
           "hasNextCursor": true,
           "selectedProductFeatures": 0,
-          "selectedModelIntegrations": 0,
+          "selectedModelIntegrations": 1,
           "selectedCreatorSignals": 3
         },
-        "countsObservedAt": "2026-11-30T03:35:54+00:00",
+        "countsObservedAt": "2026-11-30T16:33:39+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-11-30T03:35:54+00:00",
+        "lastSuccessAt": "2026-11-30T16:33:39+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-30T15:35:54.386900+00:00",
+        "nextAttemptAt": "2026-12-01T04:33:39.572405+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-d96863faaf168606\""
+        "etag": "W/\"v1-items-59d7531908e723f2\""
       },
       {
         "id": "oiioii-aihot",
@@ -8219,11 +8229,11 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-11-28T10:17:52+00:00",
+        "lastAttemptAt": "2026-11-30T16:33:39+00:00",
         "counts": {
-          "items": 2,
+          "items": 3,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 2,
+          "otherOriginalLinks": 3,
           "missingOriginalLinks": 0,
           "exactTitleMatches": 2,
           "hasNextCursor": false,
@@ -8231,11 +8241,13 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-11-28T10:17:52+00:00",
+        "countsObservedAt": "2026-11-30T16:33:39+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-11-28T10:17:52+00:00",
+        "lastSuccessAt": "2026-11-30T16:33:39+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-29T10:17:52.679498+00:00"
+        "nextAttemptAt": "2026-12-01T16:33:39.572405+00:00",
+        "queryLaneVersion": 2,
+        "etag": "W/\"v1-items-5e5701c26e9f8779\""
       },
       {
         "id": "midjourney-aipick",
@@ -8722,169 +8734,26 @@
         "lastSuccessAt": "2026-11-30T13:03:07+00:00",
         "error": null,
         "nextAttemptAt": "2026-11-30T19:03:07.367680+00:00"
-      },
-      {
-        "id": "model-watch-1bd7d344ac446786bc23-aihot",
-        "term": "MAGI-2",
-        "label": "MAGI-2",
-        "provider": "AIHOT",
-        "priority": 10,
-        "intervalMinutes": 720,
-        "modelWatch": true,
-        "modelFamilyId": "magi-2",
-        "modelVersionId": "magi-2",
-        "publisherCalendarDay": "2026-11-24",
-        "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-11-28T15:56:34+00:00",
-        "counts": {
-          "items": 22,
-          "wechatOriginalLinks": 2,
-          "otherOriginalLinks": 20,
-          "missingOriginalLinks": 0,
-          "exactTitleMatches": 21,
-          "hasNextCursor": false,
-          "selectedProductFeatures": 0,
-          "selectedModelIntegrations": 0,
-          "modelWatchBrandMentions": {
-            "Higgsfield": 0,
-            "LibTV": 0,
-            "TapNow": 0,
-            "OiiOii": 0,
-            "即梦": 0,
-            "Dreamina": 0,
-            "Gemini": 0
-          }
-        },
-        "countsObservedAt": "2026-11-28T06:55:38+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-11-28T15:56:34+00:00",
-        "error": null,
-        "nextAttemptAt": "2026-11-29T03:56:34.852684+00:00",
-        "watchWindow": "followup-7d"
-      },
-      {
-        "id": "model-watch-1bd7d344ac446786bc23-aipick",
-        "term": "MAGI-2",
-        "label": "MAGI-2",
-        "provider": "AIPick",
-        "priority": 10,
-        "intervalMinutes": 720,
-        "modelWatch": true,
-        "modelFamilyId": "magi-2",
-        "modelVersionId": "magi-2",
-        "publisherCalendarDay": "2026-11-24",
-        "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-11-30T05:48:00+00:00",
-        "counts": {
-          "items": 30,
-          "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 30,
-          "missingOriginalLinks": 0,
-          "exactTitleMatches": 27,
-          "hasNextCursor": true,
-          "selectedProductFeatures": 0,
-          "selectedModelIntegrations": 0,
-          "selectedCreatorSignals": 2,
-          "modelWatchBrandMentions": {
-            "Higgsfield": 0,
-            "LibTV": 1,
-            "TapNow": 0,
-            "OiiOii": 0,
-            "Flova": 0,
-            "即梦": 0,
-            "Dreamina": 0,
-            "Gemini": 0,
-            "Renoise": 0,
-            "Updream": 0,
-            "ShotLab": 0
-          }
-        },
-        "countsObservedAt": "2026-11-29T17:32:37+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-11-30T05:48:00+00:00",
-        "error": null,
-        "nextAttemptAt": "2026-11-30T17:48:00.154332+00:00",
-        "watchWindow": "followup-7d",
-        "queryLaneVersion": 2
-      },
-      {
-        "id": "model-watch-0c377b36371acf24a3b5-aihot",
-        "term": "SenseNova U1.6",
-        "label": "SenseNova U1.6",
-        "provider": "AIHOT",
-        "priority": 10,
-        "intervalMinutes": 720,
-        "watchWindow": "followup-7d",
-        "modelWatch": true,
-        "modelFamilyId": "sensenova-u",
-        "modelVersionId": "sensenova-u1-6",
-        "publisherCalendarDay": "2026-11-24",
-        "queuedAt": "2026-11-30T08:09:11+00:00"
-      },
-      {
-        "id": "model-watch-0c377b36371acf24a3b5-aipick",
-        "term": "SenseNova U1.6",
-        "label": "SenseNova U1.6",
-        "provider": "AIPick",
-        "priority": 10,
-        "intervalMinutes": 720,
-        "watchWindow": "followup-7d",
-        "modelWatch": true,
-        "modelFamilyId": "sensenova-u",
-        "modelVersionId": "sensenova-u1-6",
-        "publisherCalendarDay": "2026-11-24",
-        "queuedAt": "2026-11-30T08:09:11+00:00",
-        "lastAttemptAt": "2026-11-30T11:02:50+00:00",
-        "counts": {
-          "items": 4,
-          "wechatOriginalLinks": 1,
-          "otherOriginalLinks": 3,
-          "missingOriginalLinks": 0,
-          "exactTitleMatches": 4,
-          "hasNextCursor": false,
-          "selectedProductFeatures": 0,
-          "selectedModelIntegrations": 0,
-          "selectedCreatorSignals": 0,
-          "modelWatchBrandMentions": {
-            "Higgsfield": 0,
-            "LibTV": 0,
-            "TapNow": 0,
-            "OiiOii": 0,
-            "Flova": 0,
-            "即梦": 0,
-            "Dreamina": 0,
-            "Gemini": 0,
-            "Renoise": 0,
-            "Updream": 0,
-            "ShotLab": 0
-          }
-        },
-        "countsObservedAt": "2026-11-30T11:02:50+00:00",
-        "queryLaneVersion": 2,
-        "status": "observed",
-        "lastSuccessAt": "2026-11-30T11:02:50+00:00",
-        "error": null,
-        "nextAttemptAt": "2026-11-30T23:02:50.061075+00:00"
       }
     ],
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-11-30T15:48:33+00:00",
-      "nextAttemptAt": "2026-11-30T16:13:33.851014+00:00"
+      "lastSuccessAt": "2026-11-30T16:33:39+00:00",
+      "nextAttemptAt": "2026-11-30T16:58:39.572405+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-30T15:48:33+00:00",
-        "nextAttemptAt": "2026-11-30T16:13:33.851014+00:00"
+        "lastSuccessAt": "2026-11-30T16:33:39+00:00",
+        "nextAttemptAt": "2026-11-30T16:58:39.572405+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-30T15:48:33+00:00",
-        "nextAttemptAt": "2026-11-30T16:13:33.851014+00:00"
+        "lastSuccessAt": "2026-11-30T16:33:39+00:00",
+        "nextAttemptAt": "2026-11-30T16:58:39.572405+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9368,23 +9237,162 @@
       "note": "官方专题描述 Seedream 5.0 Pro 交互编辑和图层操作；受支持功能及账户范围另查。"
     }
   ],
-  "productDesignAnalysis": {},
+  "semanticSummaryStatus": {
+    "attemptDay": "2026-12-01",
+    "requested": 4,
+    "accepted": 3,
+    "status": "generated"
+  },
+  "semanticModelSummaries": {},
+  "productDesignAnalysis": {
+    "d7ea6ca3c0008bda60de8b7300b2a9d7dcbafa7b00bf33e1999fb4fb44866ba0": {
+      "version": 3,
+      "input": {
+        "id": "d7ea6ca3c0008bda60de8b7300b2a9d7dcbafa7b00bf33e1999fb4fb44866ba0",
+        "day": "2026-11-27",
+        "brand": "LibTV",
+        "title": "LibTV Codex 插件 1.1.0 · 新增 libtv-use 顶层通用创作与模型路由技能",
+        "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
+        "basis": "新增 libtv-use 通用创作入口，统一生图、生视频、音频、多模型评测、画布及资产管理，并按意图分流到导演提案、白模运镜和配乐广告 Skill。"
+      },
+      "analysis": {
+        "id": "d7ea6ca3c0008bda60de8b7300b2a9d7dcbafa7b00bf33e1999fb4fb44866ba0",
+        "pain": "创作者在多模型工作流中频繁切换工具，导致意图理解偏差与资产管理碎片化，难以实现跨模态的统一创作。",
+        "idea": "Renoise构建智能路由Agent，根据自然语言意图自动分发任务至导演提案、运镜或配乐模型，实现创作流程的自动化闭环。",
+        "test": "对比手动分发任务与Renoise自动路由的效率，测量用户在完成同一多模态项目时，手动干预模型选择的次数与任务完成时间。"
+      }
+    },
+    "6a3ce4e2c4373a964c5e75a3b4b2db721d30be5c9ca86ab6ff8c74d1eacdb2b2": {
+      "version": 3,
+      "input": {
+        "id": "6a3ce4e2c4373a964c5e75a3b4b2db721d30be5c9ca86ab6ff8c74d1eacdb2b2",
+        "day": "2026-11-26",
+        "brand": "Higgsfield",
+        "title": "Seedream 5.5 now supports 4K",
+        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
+        "basis": "Seedream 5.5 图像输出新增 4K 选项，与原 1K、1.5K、2K 并列；公告注明当时美国地区不可用。"
+      },
+      "analysis": {
+        "id": "6a3ce4e2c4373a964c5e75a3b4b2db721d30be5c9ca86ab6ff8c74d1eacdb2b2",
+        "pain": "在生成高分辨率视觉资产时，模型输出的细节一致性与纹理质量往往随分辨率提升而下降，导致后期合成困难。",
+        "idea": "Renoise引入多尺度一致性生成引擎，在4K输出模式下强制锁定低分辨率阶段的构图与语义特征，确保高分辨率下的细节还原度。",
+        "test": "以相同提示词分别生成1K与4K图像，通过结构相似性指数（SSIM）评估两组图像在核心构图与语义特征上的匹配度，验证高分辨率下的细节稳定性。"
+      }
+    }
+  },
   "productAnalysisStatus": {
     "version": 3,
-    "attemptDay": "2026-11-30",
-    "requested": 5,
-    "accepted": 0,
-    "status": "provider-unavailable",
-    "errorCode": "network-timeout"
+    "attemptDay": "2026-12-01",
+    "attemptCount": 1,
+    "attemptedAt": "2026-11-30T16:33:45.628785+00:00",
+    "requested": 2,
+    "accepted": 2,
+    "status": "generated",
+    "rejectedByReason": {}
   },
   "semanticHotDigest": {
     "version": 2,
-    "attemptDay": "2026-11-30",
-    "fingerprint": "bb48162a7ad842874eb5bde054c26eedea4569f6e784ac621fecf23bb420f585",
+    "attemptDay": "2026-12-01",
+    "fingerprint": "c6c6664fb2e8a1571b5fef1dc05c0a0f2a25a6e7eb98d2bfc0c77f1d9358927e",
     "requested": 16,
     "status": "generated",
-    "groups": []
+    "groups": [
+      {
+        "result": {
+          "title": "Mistral 发布开源多模态嵌入模型 Clipstral",
+          "summary": "据报道，Mistral 发布了参数量为 1.24B 的多模态嵌入模型 Mistral Multimodal Embed（Clipstral），旨在将图像、视频和多语言文本统一嵌入共享向量空间，在同类规模模型中表现突出。",
+          "members": [
+            "AIHOT:t3z2660xynyi9i8muqb28juns"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIHOT:t3z2660xynyi9i8muqb28juns",
+            "provider": "AIHOT",
+            "itemId": "t3z2660xynyi9i8muqb28juns",
+            "title": "Mistral 发布开源多模态嵌入模型 Mistral Multimodal Embed（Clipstral）",
+            "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+            "timestamp": "2026-11-30T12:00:18.000Z",
+            "story": false,
+            "description": "Mistral 发布开源权重多模态嵌入模型 Mistral Multimodal Embed（Clipstral），参数量 1.24B，将图像、视频和多语言文本统一嵌入共享向量空间，在 4B 参数以内的开放模型中取得最强的图像与视频检索表现。"
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "Gemini 4 Neon 发布后在 OpenRouter 用量激增",
+          "summary": "据上游摘要，Gemini 4 Neon 发布 12 天后，其在 OpenRouter 上的用量在一周内增长了 524%，达到 3.15T tokens，已成为软件实现场景中排名第二的模型。",
+          "members": [
+            "AIPick:lvf73a8d5e0urkvxw7pwd22ei"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIPick:lvf73a8d5e0urkvxw7pwd22ei",
+            "provider": "AIPick",
+            "itemId": "lvf73a8d5e0urkvxw7pwd22ei",
+            "title": "Gemini 4 Neon 发布 12 天，OpenRouter 用量一周增长 524% 至 3.15T tokens",
+            "url": "https://x.com/_philschmid/status/2127396858398159095",
+            "timestamp": "2026-11-30T13:38:30.000Z",
+            "story": false,
+            "description": "Gemini 4 Neon 发布 12 天，其在 OpenRouter 上的用量本周增长 524% 至 3.15T tokens。该模型已成为软件实现场景排名第二的模型，作者称其聪明、快速，适合对话与协作。"
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "AI 视频生成工具 Vivix W1.2 成本与效率表现",
+          "summary": "据上游摘要，博主测试显示使用 Vivix W1.2 生成 45 秒 1440p 视频的成本约为 0.68 美元，耗时 3 分钟，反映出 AI 视频生成领域的成本正在进一步下降。",
+          "members": [
+            "AIPick:o38jvyjd686x0lmad1eu1ch05"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIPick:o38jvyjd686x0lmad1eu1ch05",
+            "provider": "AIPick",
+            "itemId": "o38jvyjd686x0lmad1eu1ch05",
+            "title": "Vivix W1.2 生成 45 秒 1440p 视频，成本 0.68 美元、耗时 3 分钟",
+            "url": "https://x.com/EHuanglu/status/2127369777257828391",
+            "timestamp": "2026-11-30T11:50:54.000Z",
+            "story": false,
+            "description": "博主用 Vivix W1.2 生成了一段 45 秒、1440p 的视频，成本仅 0.68 美元，耗时 3 分钟。该推文以这段生成结果说明 AI 视频的成本正在下降。"
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "豆包配合即梦插件实现产品 PDF 转带货短剧",
+          "summary": "据上游摘要，有创作者演示了利用豆包提炼产品 PDF 卖点，并联动即梦插件生成带货短剧的完整工作流，包括镜头素材查看、局部重拍及导演工具箱剪辑等功能。",
+          "members": [
+            "AIPick:iqrua3zcvmrwn7tp64usuqwpu"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIPick:iqrua3zcvmrwn7tp64usuqwpu",
+            "provider": "AIPick",
+            "itemId": "iqrua3zcvmrwn7tp64usuqwpu",
+            "title": "用豆包配合即梦插件，从产品 PDF 直出带货短剧",
+            "url": "https://www.douyin.com/video/7713965372713618739",
+            "timestamp": "2026-11-30T14:05:41.000Z",
+            "story": false,
+            "description": "作者演示用豆包配合即梦插件，把一份简陋的产品 PDF 交给豆包，让它提炼卖点、确认故事方向并调用即梦生成带货短剧视频。流程中可在即梦画布查看镜头素材，用局部重拍修改穿帮片段，并在导演工具箱按剧情切换运镜，最后用时间线合成出片。作者称即梦图片、视频进入大算力时代，即梦5对5可30天随便用。"
+          }
+        ]
+      }
+    ]
   },
+  "semanticPendingEvidence": [
+    {
+      "id": "f2b45d5d4a884d08589b2e889b008124461950e722b24178d4bb6fb14815380e",
+      "day": "2026-11-30",
+      "title": "Renoise Agent 插件 1.36.0 · sound rules cover a template's own soundtrack",
+      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.0",
+      "hash": "e61dab93a0f224394e192ec5d28fe80afeef74b694c4a5985f24594c98bd803c",
+      "body": "sound rules cover a template's own soundtrack"
+    }
+  ],
   "propagationSources": {
     "windowDays": 30,
     "observations": [
@@ -9453,7 +9461,9 @@
       "updateType": "product-release",
       "category": "app",
       "claimType": "first-party-plugin-release",
-      "semanticEvidenceHash": "0d8641830abe9f95eec595f3b08ccdcd93ed8dbc4c37cbfec9dc53949624a9a4"
+      "semanticEvidenceHash": "0d8641830abe9f95eec595f3b08ccdcd93ed8dbc4c37cbfec9dc53949624a9a4",
+      "semanticSummaryZh": "Renoise Agent 插件支持使用用户提供的照片对源素材进行人物替换编辑。",
+      "semanticSummaryModel": "gemini-3.1-flash-lite"
     },
     {
       "id": "e31a60f400b31e50c414c30ba94b7d140d6c4825fe3e00126066de6cc283dcaa",
@@ -9471,7 +9481,9 @@
       "updateType": "product-release",
       "category": "app",
       "claimType": "first-party-plugin-release",
-      "semanticEvidenceHash": "3c8b852b2e0ec226f9b0b2ce44d6eb14f0700c5c2bde8ea010e6a2f35ff698b4"
+      "semanticEvidenceHash": "3c8b852b2e0ec226f9b0b2ce44d6eb14f0700c5c2bde8ea010e6a2f35ff698b4",
+      "semanticSummaryZh": "Renoise Agent 插件支持将视频放大任务路由至 Topaz Starlight Precise 2.6 模型。",
+      "semanticSummaryModel": "gemini-3.1-flash-lite"
     },
     {
       "id": "08d850fd4980c3da04885b37c6a366f12f875fcaaa333f39894e6fb61e680e9b",
@@ -9489,7 +9501,9 @@
       "updateType": "product-release",
       "category": "app",
       "claimType": "first-party-plugin-release",
-      "semanticEvidenceHash": "17ece4a3e67298cb71c9919b6dac2acd5aa689b4caff0389840365d2d4936294"
+      "semanticEvidenceHash": "17ece4a3e67298cb71c9919b6dac2acd5aa689b4caff0389840365d2d4936294",
+      "semanticSummaryZh": "Renoise Agent 插件支持将人物替换任务路由至 Seedance 2.5 Flash 模型，并以 720p 分辨率处理。",
+      "semanticSummaryModel": "gemini-3.1-flash-lite"
     },
     {
       "id": "fa0544dde2b27b90421ef1461dd28530be95f58bc99ca4db48b544ed96ec0f03",
@@ -17615,7 +17629,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -17623,60 +17637,25 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 20,
+      "interval-cooldown": 21,
       "navigation-only": 12,
-      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 1,
-    "newObservedRecords": 4,
+    "attemptedDirectSources": 0,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
-  "semanticPendingEvidence": [
-    {
-      "id": "f2b45d5d4a884d08589b2e889b008124461950e722b24178d4bb6fb14815380e",
-      "day": "2026-11-30",
-      "title": "Renoise Agent 插件 1.36.0 · sound rules cover a template's own soundtrack",
-      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.0",
-      "hash": "e61dab93a0f224394e192ec5d28fe80afeef74b694c4a5985f24594c98bd803c",
-      "body": "sound rules cover a template's own soundtrack"
-    },
-    {
-      "id": "e737e8663477f59b1ab73cafcd87087b656405acbd36f9ded763e2bb32f63063",
-      "day": "2026-11-30",
-      "title": "Renoise Agent 插件 1.34.0 · person-swap route edits the source with the user's own photos",
-      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.34.0",
-      "hash": "0d8641830abe9f95eec595f3b08ccdcd93ed8dbc4c37cbfec9dc53949624a9a4",
-      "body": "person-swap route edits the source with the user's own photos"
-    },
-    {
-      "id": "e31a60f400b31e50c414c30ba94b7d140d6c4825fe3e00126066de6cc283dcaa",
-      "day": "2026-11-30",
-      "title": "Renoise Agent 插件 1.36.1 · route video upscaling to Topaz Starlight Precise 2.6",
-      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.1",
-      "hash": "3c8b852b2e0ec226f9b0b2ce44d6eb14f0700c5c2bde8ea010e6a2f35ff698b4",
-      "body": "route video upscaling to Topaz Starlight Precise 2.6"
-    },
-    {
-      "id": "08d850fd4980c3da04885b37c6a366f12f875fcaaa333f39894e6fb61e680e9b",
-      "day": "2026-11-30",
-      "title": "Renoise Agent 插件 1.35.0 · person swaps route to Seedance 2.5 Flash at 720p",
-      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
-      "hash": "17ece4a3e67298cb71c9919b6dac2acd5aa689b4caff0389840365d2d4936294",
-      "body": "person swaps route to Seedance 2.5 Flash at 720p"
-    }
-  ],
   "platformCoverage": {
-    "checkedAt": "2026-11-30T15:48:46+00:00",
+    "checkedAt": "2026-11-30T16:33:45+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-11-30T15:47:39+00:00",
-        "itemsValidatedAt": "2026-11-30T15:47:39+00:00",
+        "itemsValidatedAt": "2026-11-30T16:32:48+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -17684,8 +17663,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-30T15:47:39+00:00",
-        "itemsValidatedAt": "2026-11-30T15:47:39+00:00",
+        "fetchedAt": "2026-11-30T16:32:48+00:00",
+        "itemsValidatedAt": "2026-11-30T16:32:48+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -17697,11 +17676,11 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 16,
+        "originalCount": 18,
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 4,
+        "hotSourceMentionCount": 6,
         "status": "original-observed"
       },
       {
@@ -17767,7 +17746,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 3,
+        "hotSourceMentionCount": 4,
         "status": "original-observed"
       },
       {
@@ -17783,7 +17762,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 2,
+        "originalCount": 1,
         "providers": [
           "AIPick"
         ],
@@ -17812,12 +17791,12 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 20,
+        "originalCount": 19,
         "providers": [
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 6,
+        "hotSourceMentionCount": 5,
         "status": "original-observed"
       },
       {
@@ -17860,7 +17839,7 @@
     "policy": "Distinct recent selected original-link pointers in available snapshots, not direct platform access, verified update facts or exhaustive coverage. Hot source-name mentions are separate; zero is no sample observation, not an outage."
   },
   "competitorGapDiagnostics": {
-    "day": "2026-11-30",
+    "day": "2026-12-01",
     "brands": [
       {
         "brand": "Higgsfield",
@@ -17994,13 +17973,5 @@
       }
     ],
     "policy": "Source/query health sample only; not independent event recall, not evidence that no update exists."
-  },
-  "semanticSummaryStatus": {
-    "attemptDay": "2026-11-30",
-    "requested": 4,
-    "accepted": 0,
-    "status": "provider-unavailable",
-    "errorCode": "http-server-error"
-  },
-  "semanticModelSummaries": {}
+  }
 }
