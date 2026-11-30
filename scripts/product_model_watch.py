@@ -85,7 +85,7 @@ def model_watch_queries(releases,now):
         if not (age is not None and 0<=age<FOLLOWUP_CALENDAR_DAYS and
                 row.get("category") in {"video","image","audio","music","tts","speech","audio-other","llm"} and
                 row.get("modelFamilyId") and row.get("modelVersionId") and
-                ((row.get("verifiedAt") and row.get("evidenceType") in {"official-release","official-model-card"} and row.get("verificationStatus")!="pending") or
+                ((row.get("verifiedAt") and row.get("evidenceType") in {"official-release","official-model-card","automatic-dual-official"} and row.get("verificationStatus")!="pending") or
                  (row.get("watchLead") is True and row.get("verificationStatus")=="pending" and row.get("modelFamilyId")=="seed-audio")) and url.scheme=="https" and url.hostname and
                 not url.username and not url.password and valid_watch_term(name)):
             continue
@@ -123,7 +123,7 @@ def model_watch_counts(rows,term):
         if not isinstance(row,dict) or row.get("selected") is not True:
             continue
         title=str(row.get("title") or "")
-        if not pattern.search(title) or re.search(r"折扣|优惠券|黑五|discount|coupon|black friday",title,re.I):
+        if re.search(r"折扣|优惠券|黑五|discount|coupon|black friday",title,re.I):
             continue
         links=row.get("links") or {}
         original=links.get("original") if isinstance(links,dict) else None
@@ -135,9 +135,33 @@ def model_watch_counts(rows,term):
                 continue
         except ValueError:
             continue
-        for brand in MODEL_WATCH_BRANDS:
-            if not re.search(r"(?<![A-Za-z0-9])"+re.escape(brand)+r"(?![A-Za-z0-9])",title,re.I):
-                continue
+        # Resolve the set of explicitly named destinations first, then count
+        # each brand once per original URL. Never copy upstream summaries.
+        matched=set()
+        if pattern.search(title):
+            matched.update(b for b in MODEL_WATCH_BRANDS if re.search(r"(?<![A-Za-z0-9])"+re.escape(b)+r"(?![A-Za-z0-9])",title,re.I))
+        summary=row.get("summary")
+        sentences=re.split(r"[。！？!?；;\n]+|(?<!\d)\.(?=\s|$)",summary[:2500]) if isinstance(summary,str) else []
+        positive=r"(?:已(?:正式)?(?:上线|接入|上架|登陆|登录|支持)|现已(?:上线|接入|支持)|now available on|now live on|now supports|has integrated)"
+        negative=r"尚未|暂未|未接入|未上线|没有接入|不支持|即将|计划|预计|将于|将上线|将接入|未来|coming soon|not yet|will be|planned|comparison|对比|教程"
+        aliases={b.casefold():b for b in MODEL_WATCH_BRANDS}
+        for sentence in sentences:
+            for clause in re.split(r"[，,](?=\s*(?:API\b|预计|计划|即将|尚未|暂未|将于|将上线|将接入|未来))",sentence,flags=re.I):
+                if not pattern.search(clause) or re.search(negative,clause,re.I):
+                    continue
+                # Destination-list form: model identity immediately before
+                # explicit adoption verb, then bounded list of exact names.
+                for m in re.finditer(pattern.pattern+r"\s*(?:模型)?\s*"+positive+r"\s*([^，,。；;！？!?\n]{1,180}(?:\s*[,，]\s*[^，,。；;！？!?\n]{1,40}){0,6})",clause,re.I):
+                    for token in re.split(r"[、,，/&]|\s+(?:and|和|及)\s+|和|及",m.group(1)):
+                        brand=aliases.get(token.strip().casefold())
+                        if brand:
+                            matched.add(brand)
+                # Subject form: exact brand, adoption verb, exact model.
+                for brand in MODEL_WATCH_BRANDS:
+                    bp=r"(?<![A-Za-z0-9])"+re.escape(brand)+r"(?![A-Za-z0-9])"
+                    if re.search(bp+r"\s*(?:平台)?\s*"+positive+r"\s*"+pattern.pattern,clause,re.I):
+                        matched.add(brand)
+        for brand in sorted(matched):
             k=(brand,u.hostname,u.path,u.query)
             if k not in seen:
                 seen.add(k)
