@@ -3,6 +3,7 @@ import unittest
 from datetime import date
 
 from scripts.collect_verify_model_releases import reconcile, release_name, automatic_evidence_valid
+from scripts.model_release_ledger import collect_release_proofs
 from scripts.collect_chronicle_updates import sync_automatic_confirmations, PENDING_STATUS
 from unittest.mock import patch
 from scripts.collect_models import rss_items, html_page_items
@@ -26,6 +27,16 @@ class AutoReleaseVerificationTests(unittest.TestCase):
 
     def run_gate(self):
         return reconcile(self.models, self.updates, self.sources, self.status, {"vendor": ["Vendor"]}, self.today)
+
+    def test_proof_projection_does_not_mutate_canonical_or_source_inputs(self):
+        args = (self.models, self.updates, self.sources, self.status, {"vendor": ["Vendor"]}, self.today)
+        before = copy.deepcopy(args)
+        groups, conflicts, families, ledger, current = collect_release_proofs(*args)
+        self.assertEqual(args, before)
+        self.assertEqual(len(groups[("seedance", "seedance3")]), 2)
+        self.assertEqual(conflicts[("seedance", "seedance3")], {"2026-11-26"})
+        self.assertEqual(ledger, {})
+        self.assertEqual(current, set())
 
     def test_dual_source_new_model_and_idempotence(self):
         result = self.run_gate()
