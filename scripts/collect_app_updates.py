@@ -596,7 +596,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                        "reviewedObservations":len(config.get("reviewedObservations",[]))},
             "policy":"App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only."}
 
-    sync_pending_evidence(result,evidence_candidates,now,reviewed_keys(ROOT/"site/creator-intel.js"))
+    sync_pending_evidence(result,evidence_candidates,now,reviewed_keys())
     return result
 
 

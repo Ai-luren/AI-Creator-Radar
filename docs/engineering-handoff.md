@@ -122,7 +122,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 - claim：来源声称的事件；evidence：可复查的证据；reconciliation：对账与待核验任务；recall：固定样本覆盖评估，不是产品召回。
 - 正式发布、官方公告、产品可见性、首次观察时间和服务阶段不可互相代替；版本必须用 family + version ID，不能猜日期。
 - 近期产品情报优先 AIHOT/AIPick 精选及原始链接，必要时官方补证，广域搜索最后。403/429 有限重试；保留旧快照及真实时间。
-- 摘要与产品分析只解释已获得证据，不是发布证明。当前后端读取 creator-intel.js 中人工审核摘要；拆前端文件时必须保留或迁移此依赖并测试。
+- 摘要与产品分析只解释已获得证据，不是发布证明。人工审核摘要唯一维护源为 config/reviewed-product-summaries.json；后端直接读 JSON，浏览器同步加载由 scripts/build_reviewed_product_summaries.py 生成的 site/reviewed-product-summaries.js。修改 JSON 后重新生成，preflight 检查两者一致；不得手工改生成文件。
 - 榜单原始名次、来源和评测任务不因派生计算改变；历史试算仍在生成器内，不要将其当现行主榜。
 - 线上读者不承担人工核验，待审记录不能为了填满页面变成已确认。
 - archive 不是运行输入；禁止删除未经证明无用的历史或用户数据。
