@@ -1518,3 +1518,13 @@ test('creative case research handoff is specific but does not invent viewed foot
  const batches=[{name:'AIPick',items:[{title:'AI 爆款动画复刻',selected:true,publishedAt:'2026-11-29T08:00:00Z',links:{original:r.url}}]}];
  const html=run('creativeDemandMarkup('+JSON.stringify(batches)+',Date.now())');assert.match(html,/复制研发任务单/);assert.match(html,/先看片/);
 });
+
+test('model research pages use separate loaded scripts and retain shared entry points',()=>{
+ const {run}=setup();
+ for(const [name,entry] of [['radar-releases.js','recentReleasesPage'],['radar-models.js','modelPage'],['radar-rankings.js','rankingsPage']]){
+  assert.ok(html.includes('<script src="'+name+'"></script>'),name);
+  assert.equal(run('typeof '+entry),'function',entry);
+ }
+ assert.equal(run('typeof releaseDetailTarget'),'function');
+ assert.equal(run('typeof modelDetails'),'function');
+});
