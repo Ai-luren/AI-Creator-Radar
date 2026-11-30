@@ -305,7 +305,15 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snap
                 and (parse_stamp(candidate.get("lastSharedSampleAt")) or datetime.min.replace(tzinfo=timezone.utc))
                     < (parse_stamp(candidate.get("lastAttemptAt")) or datetime.min.replace(tzinfo=timezone.utc))):
             selected=(snapshots or {}).get(provider,{})
-            if isinstance(selected,dict) and not any(str(e).startswith("items:") for e in selected.get("errors",[])) and selected.get("window")=="7d":
+            errors=selected.get("errors",[]) if isinstance(selected,dict) else []
+            validated=parse_stamp(selected.get("itemsValidatedAt")) if isinstance(selected,dict) else None
+            # Unknown or selected-endpoint errors must block reuse. Only an
+            # explicitly revalidated selected endpoint may survive a known
+            # hot-topics-only failure.
+            hot_only=(isinstance(errors,list) and bool(errors)
+                      and all(isinstance(e,str) and e.startswith("hotTopics:") for e in errors)
+                      and validated and now-timedelta(hours=12)<=validated<=now)
+            if isinstance(selected,dict) and (not errors or hot_only) and selected.get("window")=="7d":
                 lanes=readable_competitor_lanes({provider:selected},candidate["term"],now)
                 if lanes=={"selectedProductFeatures","selectedModelIntegrations"}:
                     candidate["lastSharedSampleAt"]=stamp
