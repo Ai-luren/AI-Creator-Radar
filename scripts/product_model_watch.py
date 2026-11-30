@@ -135,35 +135,33 @@ def model_watch_counts(rows,term):
                 continue
         except ValueError:
             continue
-        # Use upstream summaries only for same-sentence explicit adoption leads.
-        # Do not retain or publish summary text, infer a platform launch date,
-        # or conflate future plans, tutorials or comparisons with adoption.
+        # Resolve the set of explicitly named destinations first, then count
+        # each brand once per original URL. Never copy upstream summaries.
+        matched=set()
+        if pattern.search(title):
+            matched.update(b for b in MODEL_WATCH_BRANDS if re.search(r"(?<![A-Za-z0-9])"+re.escape(b)+r"(?![A-Za-z0-9])",title,re.I))
         summary=row.get("summary")
         sentences=re.split(r"[。！？!?；;\n]+|(?<!\d)\.(?=\s|$)",summary[:2500]) if isinstance(summary,str) else []
-        positive=r"已(?:正式)?(?:上线|接入|上架|登陆|登录)|现已(?:上线|接入|支持)|(?:now available on|now live on|now supports|has integrated)"
+        positive=r"(?:已(?:正式)?(?:上线|接入|上架|登陆|登录|支持)|现已(?:上线|接入|支持)|now available on|now live on|now supports|has integrated)"
         negative=r"尚未|暂未|未接入|未上线|没有接入|不支持|即将|计划|预计|将于|将上线|将接入|未来|coming soon|not yet|will be|planned|comparison|对比|教程"
-        for brand in MODEL_WATCH_BRANDS:
-            brand_pattern=r"(?<![A-Za-z0-9])"+re.escape(brand)+r"(?![A-Za-z0-9])"
-            title_match=pattern.search(title) and re.search(brand_pattern,title,re.I)
-            summary_match=False
-            for sentence in sentences:
-                if not pattern.search(sentence):
+        aliases={b.casefold():b for b in MODEL_WATCH_BRANDS}
+        for sentence in sentences:
+            for clause in re.split(r"[，,](?=\s*(?:API\b|预计|计划|即将|尚未|暂未|将于|将上线|将接入|未来))",sentence,flags=re.I):
+                if not pattern.search(clause) or re.search(negative,clause,re.I):
                     continue
-                # Split before an unrelated future/negative clause; keep
-                # the model identity in the positive clause itself.
-                for clause in re.split(r"[，,](?=\s*(?:API\b|预计|计划|即将|尚未|暂未|将于|将上线|将接入|未来))",sentence,flags=re.I):
-                    if not pattern.search(clause) or re.search(negative,clause,re.I):
-                        continue
-                    # Accept an explicit destination list (including Chinese
-                    # list separators), or a brand as subject of adoption.
-                    if (re.search(positive+r"\s*(?:[\w .+-]{1,40}\s*[、,，/&和及]\s*){0,6}"+brand_pattern,clause,re.I)
-                            or re.search(brand_pattern+r"\s*(?:平台)?\s*"+positive,clause,re.I)):
-                        summary_match=True
-                        break
-                if summary_match:
-                    break
-            if not title_match and not summary_match:
-                continue
+                # Destination-list form: model identity immediately before
+                # explicit adoption verb, then bounded list of exact names.
+                for m in re.finditer(pattern.pattern+r"\s*(?:模型)?\s*"+positive+r"\s*([^，,。；;！？!?\n]{1,180}(?:\s*[,，]\s*[^，,。；;！？!?\n]{1,40}){0,6})",clause,re.I):
+                    for token in re.split(r"[、,，/&]|\s+(?:and|和|及)\s+|和|及",m.group(1)):
+                        brand=aliases.get(token.strip().casefold())
+                        if brand:
+                            matched.add(brand)
+                # Subject form: exact brand, adoption verb, exact model.
+                for brand in MODEL_WATCH_BRANDS:
+                    bp=r"(?<![A-Za-z0-9])"+re.escape(brand)+r"(?![A-Za-z0-9])"
+                    if re.search(bp+r"\s*(?:平台)?\s*"+positive+r"\s*"+pattern.pattern,clause,re.I):
+                        matched.add(brand)
+        for brand in sorted(matched):
             k=(brand,u.hostname,u.path,u.query)
             if k not in seen:
                 seen.add(k)

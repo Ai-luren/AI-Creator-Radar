@@ -500,6 +500,10 @@ class AppUpdatesTests(unittest.TestCase):
         # Minimal paraphrase of actual 2026-11-30 AIHOT/AIPick snapshots.
         actual=row("目前 Seed Audio 1.5 已上线即梦、剪映，API 将于本周上线火山引擎。")
         listed=row("Seed Audio 1.5 已接入 LibTV、TapNow、即梦。","https://example.org/news/other")
+        first=model_watch_counts([actual,actual],"Seed Audio 1.5")
+        self.assertEqual({k:v for k,v in first.items() if v},{"即梦":1})
+        second=model_watch_counts([listed],"Seed Audio 1.5")
+        self.assertEqual({k:v for k,v in second.items() if v},{"LibTV":1,"TapNow":1,"即梦":1})
         result=model_watch_counts([actual,actual,listed],"Seed Audio 1.5")
         self.assertEqual(result["即梦"],2)
         self.assertEqual(result["LibTV"],1)
