@@ -15,7 +15,8 @@ try:
     from scripts.audit_discovery_coverage import inspect_leads
     from scripts.collect_release_recall import url_key
     from scripts.plan_refresh import plan
-    from scripts.collect_models import write_json, title_identity
+    from scripts.snapshot_io import write_json
+    from scripts.model_source_parsers import title_identity
 except ModuleNotFoundError:
     from audit_model_completeness import audit
     from audit_p1_readiness import measure
@@ -25,7 +26,8 @@ except ModuleNotFoundError:
     from audit_discovery_coverage import inspect_leads
     from collect_release_recall import url_key
     from plan_refresh import plan
-    from collect_models import write_json, title_identity
+    from snapshot_io import write_json
+    from model_source_parsers import title_identity
 ROOT=Path(__file__).resolve().parents[1]
 
 def inspect(data, config, now):

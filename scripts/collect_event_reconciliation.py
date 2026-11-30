@@ -10,14 +10,14 @@ import json
 from pathlib import Path
 
 try:
-    from scripts.collect_models import write_json
+    from scripts.snapshot_io import write_json
     from scripts.collect_release_recall import url_key
     from scripts.audit_model_completeness import audit
     from scripts.audit_publisher_statements import inspect_statements
     from scripts.event_identity import associate_leads, day, identify, model_index
     from scripts.collect_source_search import augment_discovery
 except ModuleNotFoundError:
-    from collect_models import write_json
+    from snapshot_io import write_json
     from collect_release_recall import url_key
     from audit_model_completeness import audit
     from audit_publisher_statements import inspect_statements

@@ -16,10 +16,10 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 try:
-    from scripts.collect_models import write_json
+    from scripts.snapshot_io import write_json
     from scripts.model_observation_normalization import normalize_url
 except ModuleNotFoundError:
-    from collect_models import write_json
+    from snapshot_io import write_json
     from model_observation_normalization import normalize_url
 
 try:

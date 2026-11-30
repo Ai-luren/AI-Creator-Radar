@@ -159,3 +159,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 ### 跨周期证据与事件对账边界
 
 `model_release_ledger.py` 负责当前候选证据分组、存量证明指纹检查、跨周期复用与冲突隔离，仅返回核验输入，不修改权威目录。`collect_verify_model_releases.py` 仍是自动双源确认及受控写入入口。`event_reconciliation_evidence.py` 负责影子证据投影、历史证据与日期冲突；`collect_event_reconciliation.py` 负责待核验任务状态、来源查询关联和运行快照。两套账本语义不同：影子证据不能直接作为自动确认授权。model intake 直接依赖证据名称规则，不再依赖核验器入口。原有 schema、稳定 ID、时间戳及任务保留策略不变。
+
+### 快照 IO 与生产事务
+
+公共 JSON 读取、原子替换集中在 `scripts/snapshot_io.py`；旧 `collect_models` 导出兼容保留。核验、候选暂存、事件对账、召回与系统审计直接使用快照 IO，不再为了读写文件导入完整采集器。`run_collection_batch.py` 保留现有独立事务、时间预算、数据目录备份、回滚与发布阻断。models 和 recovery 均运行派生快照构建是有意的事务边界：第二事务失败时第一事务已验证结果仍可保留；未验证等价前不直接去掉重复构建。其他采集模块的专用 IO 尚未统一，不扩大迁移范围。

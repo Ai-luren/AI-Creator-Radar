@@ -9,9 +9,11 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
 
 try:
-    from scripts.collect_models import write_json, non_release_title
+    from scripts.snapshot_io import write_json
+    from scripts.model_source_parsers import non_release_title
 except ModuleNotFoundError:
-    from collect_models import write_json, non_release_title
+    from snapshot_io import write_json
+    from model_source_parsers import non_release_title
 
 ROOT = Path(__file__).resolve().parents[1]
 TRACKING = {"tab", "view_from", "trk", "source", "lang", "ref", "fbclid", "gclid"}
