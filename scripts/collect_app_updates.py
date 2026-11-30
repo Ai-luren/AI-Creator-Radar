@@ -89,10 +89,20 @@ except ModuleNotFoundError:
         competitor_gap_diagnostics,
     )
 
+try:
+    from scripts.product_observation_state import (
+        PRODUCT_SURFACE_PARSER_VERSION, correct_model_improvement,
+        retained_events, merge_source_observations,
+    )
+except ModuleNotFoundError:
+    from product_observation_state import (
+        PRODUCT_SURFACE_PARSER_VERSION, correct_model_improvement,
+        retained_events, merge_source_observations,
+    )
+
 ROOT=Path(__file__).resolve().parents[1]
 OUTPUT=ROOT/"site/data/app-updates.json"
 MAX_BYTES=6*1024*1024
-PRODUCT_SURFACE_PARSER_VERSION=2
 ALLOWED={"https://jimeng.jianying.com/ai-tool/home",HIGGS_CHANGELOG,*DATED_CHANGELOGS.values(),*PRODUCT_SURFACES.values()}
 AIPICK_QUERIES={
     ("即梦","ai-products"),("SeedAudio",None),("可灵","ai-products"),
@@ -498,23 +508,12 @@ def read_selected_snapshots(data_dir):
     return snapshots
 
 
-def correct_model_improvement(row):
-    """Correct a derived label using existing first-party tags, without re-observing."""
-    if (row.get("claimType")=="first-party-product-changelog"
-            and row.get("publisherLabel")=="Improvement"
-            and row.get("productArea")=="Models"
-            and row.get("updateType")=="model-integration"):
-        return {**row,"updateType":"product-improvement"}
-    return row
-
-
 def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releases=None,snapshots=None,summary_queue=None):
     if previous and previous.get("schema")!="app-updates/v1":
         raise ValueError("Unexpected app updates schema")
     stamp=now.isoformat(timespec="seconds")
     prior={s["id"]:s for s in previous.get("sources",[])}
-    events={e["id"]:correct_model_improvement(e) if e.get("sourceId")=="higgsfield-changelog" else e
-            for e in previous.get("events",[]) if e.get("sourceId") not in RETIRED_PRODUCT_SOURCE_IDS and (e.get("claimType")!="external-product-report" or (parse_stamp(e.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7))}
+    events=retained_events(previous,now)
     evidence_candidates=[]
     targeted=collect_targeted(config.get("targetedDiscovery"),previous.get("targetedDiscovery",{}),now,target_fetcher,releases,snapshots)
     sources=[]
@@ -575,70 +574,12 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                             "status":"probe-unavailable","error":f"{type(exc).__name__}: {str(exc)[:160]}","deferred":False,
                             "consecutiveFailures":count,"nextAttemptAt":app_probe_retry_at(exc,now,count)})
             continue
-        surface_version=PRODUCT_SURFACE_PARSER_VERSION+(1 if spec["id"]=="oiioii-agent-home" else 0)
-        surface_migration=(spec.get("type")=="product-surface" and old.get("surfaceParserVersion")!=surface_version)
+        merged,surface_version,candidates=merge_source_observations(spec,old,entries,fresh,events,now)
         if spec.get("type")=="product-surface":
             row["surfaceParserVersion"]=surface_version
-        # Absence from home marketing/navigation is NOT a withdrawal or
-        # delisting; preserve historical observations, track only current view.
-        merged={k:{**v,"visibleInLatestRead":False} for k,v in entries.items()}
-        for k,value in fresh.items():
-            value=dict(value)
-            body=value.pop("_summaryBody","")
-            prev=entries.get(k,{})
-            merged[k]={**value,"firstObservedAt":prev.get("firstObservedAt") or stamp,"lastObservedAt":stamp,"visibleInLatestRead":True}
-            if k in entries and value.get("claimType") in {"first-party-product-changelog","first-party-product-milestone"}:
-                # An improved parser can correct the existing record, without
-                # making a duplicate event or resetting the original observation.
-                original_stamp=prev.get("firstObservedAt")
-                eid=hashlib.sha256((spec["id"]+"|"+k+"|"+str(original_stamp)).encode()).hexdigest()
-                old_event=events.get(eid)
-                if old_event and old_event.get("sourceId")==spec["id"] and old_event.get("featureName")==value.get("featureName") and old_event.get("publisherCalendarDay")==value.get("publisherCalendarDay") and old_event.get("publisherCalendarMonth")==value.get("publisherCalendarMonth"):
-                    updated={**old_event,**value}
-                    if old_event.get("summaryMethod")=="official-body-rule-v1" and "summaryMethod" not in value:
-                        updated.pop("summaryZh",None)
-                        updated.pop("summaryMethod",None)
-                    events[eid]=updated
-            if k not in entries:
-                if value.get("claimType")=="external-product-report":
-                    kind="external-product-report"
-                elif value.get("claimType")=="first-party-store-version":
-                    kind="store-version-or-notes-changed" if old.get("lastSuccessAt") else "baseline-store-version"
-                elif value.get("claimType")=="first-party-product-milestone":
-                    kind="new-product-milestone" if old.get("lastSuccessAt") else "baseline-product-milestone"
-                elif value.get("claimType")=="first-party-developer-change":
-                    kind="new-developer-change" if old.get("lastSuccessAt") else "baseline-developer-change"
-                elif value.get("claimType")=="first-party-plugin-release":
-                    kind="new-plugin-release" if old.get("lastSuccessAt") else "baseline-plugin-release"
-                elif value.get("claimType")=="first-party-product-changelog":
-                    old_day=(china_calendar_day(now)-timedelta(days=REVIEW_CALENDAR_DAYS-1)).isoformat()
-                    kind=("historical-changelog-backfill" if value.get("publisherCalendarDay","")<old_day else
-                          "new-changelog-entry" if old.get("lastSuccessAt") else "baseline-changelog-entry")
-                elif value.get("claimType")=="first-party-product-surface":
-                    kind="new-product-surface" if old.get("lastSuccessAt") and not surface_migration else "baseline-product-surface"
-                else:
-                    kind="new-visible-label" if old.get("lastSuccessAt") else "baseline-visible-label"
-                eid=hashlib.sha256((spec["id"]+"|"+k+"|"+stamp).encode()).hexdigest()
-                events[eid]={"id":eid,"sourceId":spec["id"],"sourceUrl":spec["url"],"kind":kind,
-                             "observedAt":stamp,"releaseDate":None,**value}
-            # Only exact first-party dated events may supply semantic summary evidence.
-            if value.get("claimType") in {"first-party-product-changelog","first-party-product-milestone","first-party-plugin-release","first-party-developer-change"}:
-                eid=hashlib.sha256((spec["id"]+"|"+k+"|"+str(prev.get("firstObservedAt") or stamp)).encode()).hexdigest()
-                event=events.get(eid)
-                if event and event.get("sourceId")==spec["id"] and event.get("featureName")==value.get("featureName") and event.get("publisherCalendarDay")==value.get("publisherCalendarDay") and event.get("publisherCalendarMonth")==value.get("publisherCalendarMonth") and event.get("sourceUrl")==value.get("sourceUrl",spec["url"]):
-                    digest=hashlib.sha256(body.encode()).hexdigest() if body else None
-                    if event.get("semanticEvidenceHash")!=digest:
-                        event={k2:v2 for k2,v2 in event.items() if k2 not in {"semanticSummaryZh","semanticSummaryModel","semanticEvidenceHash"}}
-                    if digest:
-                        event={**event,"semanticEvidenceHash":digest}
-                    events[eid]=event
-                    day=value.get("publisherCalendarDay","")
-                    oldest=(china_calendar_day(now)-timedelta(days=6)).isoformat()
-                    if digest and oldest<=day<=china_calendar_day(now).isoformat() and not event.get("semanticSummaryZh"):
-                        candidate={"id":eid,"day":day,"title":value.get("featureName",""),"sourceUrl":event["sourceUrl"],"hash":digest,"body":body}
-                        evidence_candidates.append(candidate)
-                        if summary_queue is not None:
-                            summary_queue.append(candidate)
+        evidence_candidates.extend(candidates)
+        if summary_queue is not None:
+            summary_queue.extend(candidates)
         sources.append({**row,"entries":merged,"checkedAt":stamp,"lastSuccessAt":stamp,"status":"observed",
                         "error":None,"deferred":False,"consecutiveFailures":0,
                         "nextAttemptAt":(now+timedelta(minutes=spec["minIntervalMinutes"])).isoformat()})
@@ -663,12 +604,7 @@ def refresh_platform_coverage(config, result, data_dir, now):
     """Rebuild derived coverage from the final on-disk snapshots, without network IO."""
     if result.get("schema")!="app-updates/v1":
         raise ValueError("Unexpected app updates schema")
-    snapshots={}
-    for provider,filename in (("AIHOT","aihot-items.json"),("AIPick","aipick-data.json")):
-        try:
-            snapshots[provider]=json.loads((data_dir/filename).read_text(encoding="utf-8"))
-        except (OSError,ValueError):
-            pass
+    snapshots=read_selected_snapshots(data_dir)
     # Recompute learning from the final upstream snapshots, including coverage-only runs.
     try:
         releases=json.loads((data_dir/"model-releases-30d.json").read_text(encoding="utf-8")).get("items",[])
