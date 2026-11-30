@@ -53,6 +53,8 @@ python3 scripts/link_model_records.py
 python3 scripts/validate_model_links.py
 ```
 
+最新事实复核：[第三轮独立事实抽检（2026-11-30）](independent-fact-review-round3-2026-11-30.md)；保留[第二轮独立事实复核](independent-fact-review-round2-2026-11-28.md)及首轮真值。
+
 日常文案、来源审核记录保留在 `docs/`；完成任务的临时实施计划归档到 `archive/engineering-history/`，不要把历史叙述加进 `AGENTS.md`。
 
 ## 当前生产验收（2026-11-27）
