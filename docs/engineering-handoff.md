@@ -24,7 +24,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 | --- | --- | --- |
 | 页面和导航如何工作 | `site/radar-core.js` 的 state、路由、dataFiles、viewData、currentDataKeys；`site/radar-ui.js` 的通用展示组件；`site/radar-shell.js` 的 render、事件与导航，`site/radar-search.js` 的全局搜索，`site/radar-start.js` 的唯一启动入口（index.html 仅页面骨架及资源顺序）；近期上新 `site/radar-releases.js`、模型库 `site/radar-models.js`、能力榜单 `site/radar-rankings.js` | 概览与简报 `site/radar-overview.js`、创作资源 `site/radar-resources.js`、社媒 `site/radar-social.js`；情报入口 `site/creator-intel.js`，竞品与功能矩阵 `site/creator-competitors.js`，创作案例 `site/creator-creative.js`，创新 `site/creator-innovation.js`，历史 `site/creator-history.js`，共享阅读 `site/creator-reading.js` |
 | 采集何时运行 | `.github/workflows/update-site.yml` | `scripts/plan_refresh.py`（到期判断）、`scripts/run_collection_batch.py`（顺序/事务/时间预算） |
-| 模型发布怎样成为事实 | `scripts/collect_verify_model_releases.py` | [模型数据契约](model-data-contract.md)、`scripts/build_model_release_digest.py` |
+| 模型发布怎样成为事实 | `scripts/model_observation_normalization.py`（候选标准化）→ `scripts/model_release_evidence.py`（证据准入）→ `scripts/collect_verify_model_releases.py`（核验编排及受控持久化） | [模型数据契约](model-data-contract.md)、`scripts/build_model_release_digest.py` |
 | 竞品更新怎样进入页面 | `config/app-update-sources.json` |  `scripts/collect_app_updates.py`（编排）/ `scripts/product_update_parsers.py`（纯解析）→ `app-updates.json` → `creator-competitors.js` |
 | 数据怎样持久化并上线 | `.github/workflows/update-site.yml` | `validate_snapshot.py`、`persist_data.sh`、`deploy-pages.yml` |
 | 如何定位失败 | Actions 对应运行、`site/data/collection-health.json`、`scheduler-health.json` | [运行手册](automation-runbook.md) |
@@ -149,3 +149,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 ### 前端接手验收
 
 页面脚本按 index.html 声明的顺序加载，radar-start.js 最后执行。全局搜索读取既有视图及快照，不创建平行事实源。浏览器依赖仍使用兼容 classic script 全局接口；这是有意保留的迁移边界，不声称已完成 ES Module 化。测试覆盖十个公开路由、单次启动、按需加载和请求去重，正式发布仍要求 validate、Chromium、WebKit 全通过。
+
+### 模型事实链路职责
+
+发现：collect_models 负责信源访问、解析、退避和观测快照；标准化：model_observation_normalization 保持候选身份、URL、日期及合并规则；核验：model_release_evidence 提供双源证据准入和历史证明验证，collect_verify_model_releases 负责对账及权威目录受控写入；存储：沿用 models.json 和证据账本；发布：build_model_release_digest、collect_chronicle_updates 仅投影。现阶段保持 CLI、导入兼容、现有事务顺序和回滚；不新建平行事实库。

@@ -16,157 +16,50 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 try:
-    from scripts.collect_models import normalize_url, write_json
+    from scripts.collect_models import write_json
+    from scripts.model_observation_normalization import normalize_url
 except ModuleNotFoundError:
-    from collect_models import normalize_url, write_json
+    from collect_models import write_json
+    from model_observation_normalization import normalize_url
+
+try:
+    from scripts.model_release_evidence import (
+        METHOD,
+        DATE_KINDS,
+        NEW_NAMES,
+        STAGE_WARNING,
+        TITLE_FORMS,
+        release_name,
+        key,
+        host_for,
+        independent_article_pair,
+        evidence_item,
+        fingerprint,
+        proof_key,
+        ledger_record,
+        prior_eligible,
+        automatic_evidence_valid,
+    )
+except ModuleNotFoundError:
+    from model_release_evidence import (
+        METHOD,
+        DATE_KINDS,
+        NEW_NAMES,
+        STAGE_WARNING,
+        TITLE_FORMS,
+        release_name,
+        key,
+        host_for,
+        independent_article_pair,
+        evidence_item,
+        fingerprint,
+        proof_key,
+        ledger_record,
+        prior_eligible,
+        automatic_evidence_valid,
+    )
 
 ROOT = Path(__file__).resolve().parents[1]
-METHOD = "automatic-dual-official"
-DATE_KINDS = {"jsonld-datePublished", "feed-published"}
-# New identities are intentionally limited to uncomplicated numeric versions
-# of canonical families. Named variants and unfamiliar model families stay pending.
-NEW_NAMES = {
-    "seedance": r"Seedance \d+(?:\.\d+){0,2}",
-    "seedream": r"Seedream \d+(?:\.\d+){0,2}",
-    "glm": r"GLM-\d+(?:\.\d+){0,2}",
-    "llama": r"Llama \d+(?:\.\d+){0,2}",
-    "kling": r"Kling \d+(?:\.\d+){0,2}",
-    "kling-image": r"Kling Image \d+(?:\.\d+){0,2}",
-    "veo": r"Veo \d+(?:\.\d+){0,2}",
-    "vidu": r"Vidu \d+(?:\.\d+){0,2}",
-    "qwen-image": r"Qwen-Image \d+(?:\.\d+){0,2}",
-    "midjourney": r"Midjourney V?\d+(?:\.\d+){0,2}",
-    "suno": r"Suno V?\d+(?:\.\d+){0,2}",
-}
-STAGE_WARNING = re.compile(
-    r"\b(?:preview|alpha|beta|early access|waitlist|coming soon|api|rollout|"
-    r"update|upgrade|weights|research|limited access|select users|not yet|will be)\b"
-    r"|预览|内测|公测|预约|即将|接口|权重|灰度|更新|升级|部分用户", re.I)
-TITLE_FORMS = (
-    r"(.+?)\s+(?:officially released|officially launched|has been released|is released|release[d]?)",
-    r"(?:official release of|official launch of|releasing)\s+(.+?)",
-    r"(.+?)\s*(?:正式发布|正式推出)",
-    r"(?:正式发布|正式推出)\s*(.+?)",
-)
-
-
-def release_name(title):
-    title = str(title or "").strip().rstrip("!.！。").strip()
-    for pattern in TITLE_FORMS:
-        match = re.fullmatch(pattern, title, re.I)
-        if match:
-            name = match.group(1).strip()
-            if len(name) <= 80 and re.search(r"\d", name) and not STAGE_WARNING.search(name):
-                return name
-    return None
-
-
-def key(name):
-    return re.sub(r"[\s_-]+", "", str(name or "").casefold())
-
-
-def host_for(url):
-    try:
-        value = urlsplit(url)
-        return value.hostname if value.scheme == "https" and not value.username and not value.password and value.port in (None, 443) else None
-    except (ValueError, TypeError):
-        return None
-
-
-def independent_article_pair(a, b):
-    """Different hostnames alone do not make mirrored articles independent."""
-    first, second = urlsplit(a["sourceUrl"]), urlsplit(b["sourceUrl"])
-    if first.hostname.removeprefix("www.") == second.hostname.removeprefix("www."):
-        return False
-    def path_identity(p):
-        return re.sub(r"^/(?:en|zh|cn|ja|en-us|zh-cn)(?=/)", "", p.path.casefold()).rstrip("/")
-    return (a["sourceId"] != b["sourceId"] and a["sourceUpdateId"] != b["sourceUpdateId"]
-            and a["sourceUrl"] != b["sourceUrl"]
-            and path_identity(first) != path_identity(second))
-
-
-def evidence_item(item, source, status, today):
-    if not source or not source.get("active") or source.get("official") is not True:
-        return None
-    if item.get("official") is not True or item.get("updateType") not in {"release", "model-release"}:
-        return None
-    if item.get("modelId") not in source.get("modelMatches", {}):
-        return None
-    if item.get("publicationDateKind") not in DATE_KINDS or not status or status.get("error"):
-        return None
-    if not item.get("publicationObservedAt") or item["publicationObservedAt"] != status.get("checkedAt"):
-        return None
-    if "publicationObservations" in status and not any(
-            o.get("modelId") == item.get("modelId") and o.get("title") == item.get("title")
-            and o.get("publishedAt") == item.get("publishedAt") and normalize_url(o.get("url") or "") == normalize_url(item.get("url") or "")
-            for o in status["publicationObservations"]):
-        return None
-    if STAGE_WARNING.search(str(item.get("summary") or "")):
-        return None
-    name = release_name(item.get("title"))
-    if not name or not item.get("id"):
-        return None
-    try:
-        day = date.fromisoformat(str(item.get("publishedAt"))[:10])
-    except ValueError:
-        return None
-    if not today - timedelta(days=29) <= day <= today:
-        return None
-    url = normalize_url(item.get("url") or "")
-    host = host_for(url)
-    # No URL guesses, arbitrary external links, listing pages or same-page translations.
-    endpoints = [source["url"], *source.get("fallbackUrls", [])]
-    allowed_hosts = {host_for(u) for u in endpoints} | set(source.get("announcementHosts", []))
-    if not host or host not in allowed_hosts or url in {normalize_url(u) for u in endpoints}:
-        return None
-    if not urlsplit(url).path.strip("/"):
-        return None
-    return {"sourceId": source["id"], "sourceUrl": url, "sourceName": source["name"],
-            "sourceUpdateId": item["id"], "title": item["title"], "modelName": name,
-            "publishedAt": day.isoformat(), "publicationDateKind": item["publicationDateKind"],
-            "observedAt": item["publicationObservedAt"]}
-
-
-def fingerprint(value):
-    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True,
-                                     separators=(",", ":")).encode()).hexdigest()
-
-
-def proof_key(proof):
-    return fingerprint({k: v for k, v in proof.items() if k != "observedAt"})
-
-
-def ledger_record(fid, proof, source):
-    data = {"modelFamilyId": fid, "proof": proof, "sourceConfigHash": fingerprint(source)}
-    return {"id": fingerprint(data), **data, "quarantineReason": None}
-
-
-def prior_eligible(entry, source, family, vendor_group, today):
-    proof = entry["proof"]
-    if (entry.get("quarantineReason") or not source or source.get("active") is not True
-            or source.get("official") is not True or not family
-            or entry["sourceConfigHash"] != fingerprint(source)
-            or entry["modelFamilyId"] not in source.get("modelMatches", {})):
-        return False
-    vendor = vendor_group.get(str(family.get("vendor", "")).casefold())
-    if not vendor or vendor_group.get(str(source.get("vendor", "")).casefold()) != vendor:
-        return False
-    try:
-        published = date.fromisoformat(proof["publishedAt"])
-        observed = datetime.fromisoformat(proof["observedAt"].replace("Z", "+00:00"))
-    except (ValueError, TypeError, KeyError, AttributeError):
-        return False
-    endpoints = [source["url"], *source.get("fallbackUrls", [])]
-    allowed = {host_for(u) for u in endpoints} | set(source.get("announcementHosts", []))
-    return (today - timedelta(days=29) <= published <= today
-            and observed.tzinfo is not None and published <= observed.date() <= today
-            and proof.get("publicationDateKind") in DATE_KINDS
-            and bool(proof.get("sourceUpdateId")) and bool(release_name(proof.get("title")))
-            and key(release_name(proof["title"])) == key(proof.get("modelName"))
-            and host_for(proof.get("sourceUrl")) in allowed and bool(host_for(proof.get("sourceUrl")))
-            and proof["sourceUrl"] not in {normalize_url(u) for u in endpoints})
-
-
 def reconcile(families, updates, sources, status, vendor_topics, today, previous=None):
     source_by_id = {s["id"]: s for s in sources}
     source_status = {s["id"]: s for s in status.get("sources", [])}
@@ -349,41 +242,6 @@ def reconcile(families, updates, sources, status, vendor_topics, today, previous
                                               "currentValidatedProofs": len(current_keys)}})
     return result
 
-
-
-def automatic_evidence_valid(family, version):
-    """Validate stored automatic proof, without requiring the source to remain online."""
-    evidence = version.get("releaseEvidence") or {}
-    if evidence.get("verificationMethod") != METHOD:
-        return evidence.get("evidenceType") != METHOD
-    proofs = evidence.get("corroboratingSources")
-    if not isinstance(proofs, list) or len(proofs) != 2 or not all(isinstance(p, dict) for p in proofs):
-        return False
-    a, b = proofs
-    try:
-        day = date.fromisoformat(evidence["publishedAt"])
-        verified = date.fromisoformat(evidence["verifiedAt"])
-        if not day <= verified:
-            return False
-    except (KeyError, TypeError, ValueError):
-        return False
-    if (evidence.get("evidenceType") != METHOD or version.get("releaseDate") != day.isoformat()
-            or version.get("recordKind") or version.get("historicalMilestones")
-            or evidence.get("modelName") != version.get("name")
-            or evidence.get("category") != family.get("category")
-            or evidence.get("sourceUrl") != a.get("sourceUrl")
-            or evidence.get("sourceUpdateIds") != [a.get("sourceUpdateId"), b.get("sourceUpdateId")]
-            or not evidence.get("eventId")):
-        return False
-    if (not a.get("sourceId") or not b.get("sourceId") or a["sourceId"] == b["sourceId"]
-            or not a.get("sourceUpdateId") or not b.get("sourceUpdateId") or a["sourceUpdateId"] == b["sourceUpdateId"]
-            or not host_for(a.get("sourceUrl")) or not host_for(b.get("sourceUrl"))
-            or not independent_article_pair(a, b)):
-        return False
-    return all(p.get("publicationDateKind") in DATE_KINDS and p.get("observedAt")
-               and p.get("publishedAt") == day.isoformat()
-               and key(release_name(p.get("title"))) == key(version["name"])
-               and key(p.get("modelName")) == key(version["name"]) for p in proofs)
 
 
 def main():
