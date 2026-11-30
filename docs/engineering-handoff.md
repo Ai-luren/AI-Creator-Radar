@@ -22,10 +22,10 @@ python3 scripts/serve_local.py --port 8080 --no-open
 
 | 问题 | 第一入口 | 下一级 |
 | --- | --- | --- |
-| 页面和导航如何工作 | `site/radar-core.js` 的 state、路由、dataFiles、viewData、currentDataKeys；`site/radar-ui.js` 的通用展示组件；`site/index.html` 的 render；近期上新 `site/radar-releases.js`、模型库 `site/radar-models.js`、能力榜单 `site/radar-rankings.js` | `site/creator-intel.js` 的产品研究、热点、创新渲染与业务选择器 |
+| 页面和导航如何工作 | `site/radar-core.js` 的 state、路由、dataFiles、viewData、currentDataKeys；`site/radar-ui.js` 的通用展示组件；`site/index.html` 的 render；近期上新 `site/radar-releases.js`、模型库 `site/radar-models.js`、能力榜单 `site/radar-rankings.js` | 概览与简报 `site/radar-overview.js`、创作资源 `site/radar-resources.js`、社媒 `site/radar-social.js`；情报入口 `site/creator-intel.js`，竞品与功能矩阵 `site/creator-competitors.js`，创作案例 `site/creator-creative.js`，创新 `site/creator-innovation.js`，历史 `site/creator-history.js`，共享阅读 `site/creator-reading.js` |
 | 采集何时运行 | `.github/workflows/update-site.yml` | `scripts/plan_refresh.py`（到期判断）、`scripts/run_collection_batch.py`（顺序/事务/时间预算） |
 | 模型发布怎样成为事实 | `scripts/collect_verify_model_releases.py` | [模型数据契约](model-data-contract.md)、`scripts/build_model_release_digest.py` |
-| 竞品更新怎样进入页面 | `config/app-update-sources.json` |  `scripts/collect_app_updates.py`（编排）/ `scripts/product_update_parsers.py`（纯解析）→ `app-updates.json` → `creator-intel.js` |
+| 竞品更新怎样进入页面 | `config/app-update-sources.json` |  `scripts/collect_app_updates.py`（编排）/ `scripts/product_update_parsers.py`（纯解析）→ `app-updates.json` → `creator-competitors.js` |
 | 数据怎样持久化并上线 | `.github/workflows/update-site.yml` | `validate_snapshot.py`、`persist_data.sh`、`deploy-pages.yml` |
 | 如何定位失败 | Actions 对应运行、`site/data/collection-health.json`、`scheduler-health.json` | [运行手册](automation-runbook.md) |
 

@@ -1,0 +1,206 @@
+// Daily overview, news identity, industry briefing and local reader.
+function selectedValidationStamp(){
+ var fetched=state.aihot.updatedAt,checked=state.aihot.checkedAt,downloadTime=Date.parse(fetched||''),checkTime=Date.parse(checked||'');
+ return Number.isFinite(downloadTime)&&Number.isFinite(checkTime)&&checkTime>=downloadTime?checked:fetched
+}
+function briefIssueDay(data){
+ var title=String((data||{}).title||''),m=title.match(/(20\d{2})\s*(?:年|-)\s*(\d{1,2})\s*(?:月|-)\s*(\d{1,2})/);
+ return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):'';
+}
+function briefIssueStale(data,hour,now){
+ now=now||new Date();var local=new Date(now.getTime()+8*3600000),today=chinaDay(now),expected=local.getUTCHours()*60+local.getUTCMinutes()>=hour*60+5?today:chinaDay(new Date(now.getTime()-86400000));
+ var issue=briefIssueDay(data),stamp=Date.parse((data||{}).fetchedAt||'');
+ return !issue||issue<expected||issue>today||!Number.isFinite(stamp)||stamp>now.getTime()||chinaDay(new Date(stamp))<issue;
+}
+function briefArticleLinks(item){
+ var entries=Array.isArray(item.links)?item.links:[],out=[];
+ function add(url,label){if(safeUrl(url)==='#'||out.some(function(x){return x.url===url}))return;out.push({url:url,label:label})}
+ if(item.url)add(item.url,'条目来源');
+ entries.filter(function(x){return /^(原文|原始来源|官方原文|original)$/i.test(String(x.label||'').trim())}).forEach(function(x){add(x.url,'原文')});
+ entries.filter(function(x){return x.label===item.title}).slice(0,1).forEach(function(x){add(x.url,'资讯条目')});
+ return out.slice(0,2);
+}
+// News identity is conservative: explicit primary article URLs, exact titles,
+// and audited equivalent official links. Never use nearby/related article links.
+var NEWS_EQUIVALENT_URLS=[
+ ['https://claude.com/blog/install-as-app','https://claude.com/resources/articles/install-as-app'],
+ ['https://x.com/AnthropicAI/status/2125341904644763678','https://safeguards.anthropic.com/2026/siren'],
+ ['https://x.com/OpenAI/status/2125334383490105601','https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities'],
+ ['https://x.com/_philschmid/status/2125296446459056156','https://developers.google.com/workspace/guides/workspace-cli']
+];
+function newsUrlKey(value){
+ try{var u=new URL(value);if(u.protocol!=='https:')return '';
+  var keys=Array.from(u.searchParams.keys());keys.forEach(function(k){if(/^utm_/i.test(k)||/^(fbclid|gclid)$/.test(k))u.searchParams.delete(k)});u.searchParams.sort();
+  // Keep meaningful query parameters and fragments (e.g. release-note anchors).
+  var host=u.hostname.toLowerCase().replace(/^www\./,'');
+  if(host==='twitter.com')host='x.com';
+  return host+u.pathname.replace(/\/+$/,'')+u.search+u.hash
+ }catch(e){return ''}
+}
+function newsTitleKey(value){return String(value||'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'')}
+function newsIdentityKeys(item,selected){
+ var links=selected?item.links||{}:null;
+ var urls=selected?[links.original,links.aihot]:[item.url].concat((item.links||[]).filter(function(l){return /^(原文|原始来源|官方原文|original)$/i.test(String(l.label||'').trim())||l.label===item.title}).map(function(l){return l.url}));
+ var keys=urls.map(newsUrlKey).filter(function(k){return k&&!/^(?:aihot\.news\/(?:daily|topics|leaderboard)|daily\.juya\.uk\/issues\/)/.test(k)});
+ var out=keys.map(function(k){return 'url:'+k});
+ NEWS_EQUIVALENT_URLS.forEach(function(group,i){if(group.map(newsUrlKey).some(function(k){return keys.includes(k)}))out.push('reviewed:'+i)});
+ var title=newsTitleKey(item.title);if(title.length>=12)out.push('title:'+title);
+ return Array.from(new Set(out))
+}
+function newsCategory(item){
+ var c=String(item.category||''),headline=String(item.title||'');
+ if(/^(?:报道称|据报道|传闻)|难以安全发布|员工.*担忧/.test(headline))return '行业';
+ if(/模型发布|^ai-models$/.test(c)||/发布(?:并开源)?(?:第.{0,8}代)?(?:编码|翻译|语言|图像|视频|语音)?模型|模型.{0,12}(?:发布|开源)|\bH3 Family\b/i.test(headline))return '模型';
+ if(/产品发布|^ai-products$/.test(c))return '产品';
+ if(/论文|研究|技术与洞察|^paper$/.test(c))return '研究';
+ if(/行业|^industry$/.test(c))return '行业';
+ if(/观点|技巧|^tip$|^opinion$/.test(c))return '观点';
+ return '其他'
+}
+function newsPriority(item){
+ var text=String(item.title||''),cat=item.category;
+ if(cat==='模型'&&/视频|图像|图片|音乐|语音|音频|音效|Seedance|Seedream|Kling|Veo|Vidu|PixVerse|Niji|Midjourney|MAGI|H3 Family|Suno|Mureka|ElevenLabs/i.test(text))return 0;
+ if(cat==='模型'&&/OpenAI|GPT[- ]?\d|Claude|Anthropic|Gemini|Google|DeepSeek|GLM|Qwen|Kimi|MiniMax/i.test(text))return 1;
+ if(cat==='产品'&&/OpenAI|ChatGPT|Claude|Gemini|Google|即梦|可灵|创作|视频|图像|音频|Agent|Work/i.test(text))return 2;
+ if(cat==='模型')return 3;
+ return 4
+}
+// Latest shared source date is chosen before search or category filters.
+function latestBriefingDay(){
+ var today=chinaDay(new Date()),days=[state.aihotDaily,state.juyaDaily].filter(function(d){return d&&(d.items||[]).some(function(x){return x.title})}).map(briefIssueDay);
+ (state.aihot.items||[]).forEach(function(x){if(x.selected===true&&x.title)days.push(chinaDay(x.publishedAt))});
+ return days.filter(function(d){return d&&d<=today&&chinaDay(d)===d}).sort().pop()||''
+}
+function latestSelectedNews(day){return (state.aihot.items||[]).filter(function(x){return x.selected===true&&x.title&&day&&chinaDay(x.publishedAt)===day}).slice().sort(function(a,b){return String(b.publishedAt||'').localeCompare(String(a.publishedAt||''))})}
+function latestDigest(data,day){data=data||{};return Object.assign({},data,{items:day&&briefIssueDay(data)===day?(data.items||[]):[]})}
+function combinedNews(day){
+ var inputs=[];
+ function add(data,source,selected){(data.items||[]).filter(function(x){return x.title&&(!selected||x.selected===true)}).forEach(function(x){
+  var links=selected?[{url:(x.links||{}).original,label:'原文'},{url:(x.links||{}).aihot,label:'AIHOT 条目'}].filter(function(l){return safeUrl(l.url)!=='#'}):briefArticleLinks(x);
+  inputs.push({title:x.title,summary:x.summary||'',category:newsCategory(x),source:source,day:selected?chinaDay(x.publishedAt):briefIssueDay(data),dateKind:selected?'来源发布时间':'日报刊期',links:links,keys:newsIdentityKeys(x,selected),raw:x})
+ })}
+ add(state.aihotDaily||{},'AIHOT 日报',false);add(state.juyaDaily||{},'橘鸦早报',false);add(state.aihot||{},'AIHOT 精选',true);
+ if(typeof day==='string')inputs=inputs.filter(function(row){return !!day&&row.day===day});
+ var groups=[];
+ inputs.forEach(function(row){
+  var matched=groups.filter(function(g){return row.keys.some(function(k){return g.keys.has(k)})});
+  if(!matched.length){groups.push({rows:[row],keys:new Set(row.keys)});return}
+  var target=matched[0];target.rows.push(row);row.keys.forEach(function(k){target.keys.add(k)});
+  matched.slice(1).forEach(function(g){target.rows.push.apply(target.rows,g.rows);g.keys.forEach(function(k){target.keys.add(k)});groups.splice(groups.indexOf(g),1)})
+ });
+ return groups.map(function(g){
+  // Prefer explicitly categorized reports over generic "要闻". Preserve all originals.
+  var best=g.rows.slice().sort(function(a,b){return (a.category==='其他')-(b.category==='其他')||(a.category==='模型'?-1:0)-(b.category==='模型'?-1:0)||b.summary.length-a.summary.length})[0];
+  var sources=Array.from(new Set(g.rows.map(function(x){return x.source}))),day=g.rows.map(function(x){return x.day||''}).sort().pop()||'';
+  return {title:best.title,summary:best.summary,category:best.category,day:day,sources:sources,rows:g.rows,keys:Array.from(g.keys),priority:newsPriority(best)}
+ }).sort(function(a,b){return b.day.localeCompare(a.day)||a.priority-b.priority||a.title.localeCompare(b.title,'zh-CN')})
+}
+function newsMatches(x){return matches([x.title,x.summary,x.category,x.sources.join(' ')].concat(x.rows.map(function(r){return r.title+' '+r.summary})).join(' '))}
+function newsEventLinks(x){
+ var seen=new Set();return x.rows.flatMap(function(r){return r.links.map(function(l){return {url:l.url,label:r.source+' · '+l.label}})}).filter(function(l){var k=newsUrlKey(l.url);if(!k||seen.has(k))return false;seen.add(k);return true})
+}
+function newsEventSourceLine(x){return x.sources.join(' / ')}
+function uniqueNewsSummary(text,seen){var value=String(text||'').trim(),key=value.replace(/\s+/g,' ');if(!key||seen.has(key))return '';seen.add(key);return '<p class="briefing-quote">'+esc(value)+'</p>'}
+function newsEventCard(x){
+ var links=newsEventLinks(x),first=links[0],short=Array.from(String(x.summary||'来源未提供摘要。').replace(/\s+/g,' ')),preview=short.slice(0,100).join('')+(short.length>100?'…':'');
+ var seenSummaries=new Set(),mainSummary=uniqueNewsSummary(x.summary,seenSummaries);
+ return '<article class="briefing-card combined-news-card"><details class="news-source-details"><summary class="briefing-headline"><span class="briefing-headline-copy"><span class="overview-row-meta">'+esc(x.category+' · '+newsEventSourceLine(x))+'</span><strong>'+esc(x.title)+'</strong></span><span class="briefing-disclosure">'+icon('chevron')+'</span></summary><div class="briefing-expanded"><div class="briefing-preview">'+(mainSummary||'<p>来源未提供摘要。</p>')+'</div><div class="briefing-original-links">'+(first?'<a href="'+safeUrl(first.url)+'" target="_blank" rel="noopener noreferrer">查看来源 ↗</a>':'')+'</div><p class="briefing-source-caption">完整摘要与来源 ('+x.rows.length+')</p>'+x.rows.map(function(r){return '<div><strong>'+esc(r.source+' · '+r.title)+'</strong><small>'+esc(r.dateKind+' '+(r.day||'待确认'))+'</small>'+uniqueNewsSummary(r.summary,seenSummaries)+r.links.map(function(l){return '<a href="'+safeUrl(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.label)+' ↗</a>'}).join('')+'</div>'}).join('')+'</div></details></article>'
+}
+function modelSuccessStamp(status){if(!status)return null;if(Object.prototype.hasOwnProperty.call(status,'lastSuccessfulCheckAt'))return status.lastSuccessfulCheckAt;if(status.successSources===0)return (status.sources||[]).map(function(s){return s.lastSuccessAt}).filter(Boolean).sort().pop()||null;return status.checkedAt}
+function overviewSummary(now){
+ var confirmed=releaseEvents((state.modelReleases||[]).filter(function(x){return releaseCategoryOrder(x.category)<99&&withinDays(x.publishedAt,7,now)}),'priority');
+ var selected=(state.aihot.items||[]).filter(function(x){return x.selected===true&&['ai-models','ai-products'].indexOf(x.category)>=0&&withinDays(x.publishedAt,7,now)}).sort(function(a,b){return String(b.publishedAt||'').localeCompare(String(a.publishedAt||''))});
+ return {confirmed:confirmed,selected:selected};
+}
+function overviewPage(){
+ var now=new Date(),today=chinaDay(now),summary=overviewSummary(now),releaseData=state.modelReleaseData,monitor=state.modelMonitorStatus,allRecent=summary.confirmed;
+ var releaseMissing=!releaseData||!Array.isArray(releaseData.items),dataDate=releaseData&&releaseData.windowEnd,releaseStale=!!dataDate&&dataDate<today;
+ var failed=Object.keys(state.dataErrors).filter(function(k){return ['model-releases-30d.json','model-monitor-status.json','aihot-items.json','aihot-daily.json','juya-daily.json'].includes(k)});
+ function action(view,label,attrs){return '<button type="button" class="overview-link" data-view="'+view+'" '+(attrs||'')+'>'+esc(label)+' →</button>'}
+ function row(title,meta,detail,links,modelButton){return '<article class="overview-row"><div class="overview-row-main"><div class="overview-row-meta">'+esc(meta)+'</div><h3>'+(modelButton||esc(title||'未命名记录'))+'</h3>'+(detail?'<p>'+esc(detail)+'</p>':'')+'</div>'+(links||'')+'</article>'}
+ function sourceLink(url,label){return safeUrl(url)!=='#'?'<a class="overview-row-link" href="'+safeUrl(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':''}
+ function panel(title,sub,rows,button,emptyText){return '<section class="overview-panel"><header class="overview-panel-head"><div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'+ '<div class="overview-panel-actions">'+button+'</div></header><div class="overview-list">'+(rows||'<p class="overview-empty">'+esc(emptyText)+'</p>')+'</div></section>'}
+ var categories=MODEL_TABS.map(function(x){return x[0]});
+ var counts=categories.map(function(c){var count=allRecent.filter(function(x){return categoryFilter(x,c)}).length;return '<button type="button" class="overview-category'+(!releaseMissing&&!count?' zero':'')+'" data-view="today" data-release-target="'+c+'" data-release-mode-target="confirmed" data-release-window-target="7" aria-label="'+esc(categoryName(c)+'：'+(releaseMissing?'正式发布数据暂缺':count+' 次正式发布'))+'"><span class="overview-category-label">'+esc(categoryName(c))+'</span><span class="overview-category-metric"><strong>'+esc(releaseMissing?'—':count)+'</strong></span></button>'}).join('');
+ var confirmed=allRecent.filter(releaseEventMatches),seen={},shortlist=confirmed.filter(function(x){var c=x.category;seen[c]=(seen[c]||0)+1;return seen[c]<=1}).slice(0,4);
+ if(shortlist.length<4)shortlist=shortlist.concat(confirmed.filter(function(x){return !shortlist.includes(x)}).slice(0,4-shortlist.length));
+ // Navigate only using canonical IDs already present in the verified release digest.
+ function releaseModelButton(event){
+  var target=releaseDetailTarget(event);
+  return target?'<button type="button" class="overview-model-open"'+releaseDetailAttrs(target)+' aria-label="查看 '+esc(event.modelName)+' '+(target.version?'型号':'家族')+'详情">'+esc(event.modelName||'未命名记录')+'</button>':'';
+ }
+ var recentRows=shortlist.map(function(x){return row(x.modelName,[overviewDateLabel(x.publishedAt),categoryName(x.category),x.vendor].join(' · '),x.summary|| (x.versions.length>1?x.versions.length+' 个型号':''),sourceLink(x.url,'证据'),releaseModelButton(x))}).join('');
+ // Cross-module duplicates are removed only when the same release is visibly in the shortlist.
+ // Exact reviewed article identities; keep the complete news event in the briefing.
+ var confirmedUrls=new Set(shortlist.flatMap(function(e){return e.versions.map(function(v){return newsUrlKey(v.url)})}).filter(Boolean));
+ var coveredReleaseNews=[
+  {family:'magi-2',day:'2026-11-24',article:'https://mp.weixin.qq.com/s/JkZM9s6tC_Wz5MKeYcccxw'},
+  {family:'tencent-hy-mt',day:'2026-11-24',article:'https://huggingface.co/collections/tencent/hy-mt3'},
+  {family:'sensenova-u',day:'2026-11-24',article:'https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT-Native/tree/ed98cc5ca5a1891028db2041f665b43b96a43cfa'}
+ ];
+ coveredReleaseNews.forEach(function(x){if(shortlist.some(function(e){return e.modelFamilyId===x.family&&chinaDay(e.publishedAt)===x.day}))confirmedUrls.add(newsUrlKey(x.article))});
+ var news=combinedNews(latestBriefingDay()).filter(newsMatches).filter(function(e){return !e.keys.some(function(k){return k.startsWith('url:')&&confirmedUrls.has(k.slice(4))})});
+ var featured=overviewProductNews(news).slice(0,4),newsRows=featured.map(function(x){var first=newsEventLinks(x)[0];return row(x.title,[x.day||'日期待确认',isCoreProductNews(x)?'产品情报 · 相关报道':x.category,x.sources.length+' 类来源'].join(' · '),'',first?sourceLink(first.url,'来源'):'')}).join('');
+ function stale(value,hours){var age=(now.getTime()-Date.parse(value||''))/3600000;return !Number.isFinite(age)||age<0||age>hours}
+ var monitorSuccess=modelSuccessStamp(monitor),monitorStale=stale(monitorSuccess,2);
+ var freshness=[['模型信源',monitorSuccess,monitorStale],['发布清单',releaseData&&releaseData.updatedAt,stale(releaseData&&releaseData.updatedAt,2)],['AIHOT 精选验证',selectedValidationStamp(),stale(selectedValidationStamp(),2)],['AIHOT 日报',state.aihotDaily&&state.aihotDaily.fetchedAt,briefIssueStale(state.aihotDaily,8,now)],['橘鸦早报',state.juyaDaily&&state.juyaDaily.fetchedAt,briefIssueStale(state.juyaDaily,10,now)]];
+ var delayed=freshness.filter(function(x){return x[2]});
+ return pageHead('今日概览','AI 创作产品与模型情报','北京时间 '+esc(today))+
+ (failed.length?'<p class="overview-notice" role="status">部分概览数据未加载，以下内容可能不完整。请刷新重试。</p>':'')+
+ (releaseStale?'<p class="overview-notice">发布清单截止 '+esc(dataDate)+'，并非今日完整数据。</p>':'')+
+
+ overviewResearchEntry(row,action,allRecent.length,releaseData&&releaseData.researchFocus,now)+
+ '<section class="overview-metrics-panel"><div class="overview-section-heading"><h2>近 7 天 · 新模型发布</h2><span>'+(releaseMissing?'数据待同步':'共 '+allRecent.length+' 次发布')+'</span></div><div class="overview-category-grid" aria-label="近七天正式发布事件计数">'+counts+'</div></section>'+
+ '<div class="overview-grid overview-dashboard"><div class="overview-column">'+panel('模型重点','近 7 天 · 创作优先',recentRows,action('today','全部上新','data-release-target="all" data-release-mode-target="confirmed" data-release-window-target="7"'),releaseMissing?'发布数据暂不可用。':'近 7 天暂无符合条件的已核实发布证据。')+'</div><div class="overview-column">'+panel('今日行业简报',latestBriefingDay()||'日期待确认',newsRows,action('feeds','竞品总览','data-briefing-target="competitors"')+' '+action('feeds','行业资讯','data-briefing-target="combined"'),'暂无可展示的资讯。')+'</div></div>'+
+
+ '<details class="source-health"><summary>数据状态 · V3.6 · '+(delayed.length?'部分信源延迟':monitor&&monitor.failedSources?'部分信源异常':'最近检查 '+esc(overviewTime(monitor&&monitor.checkedAt)))+'</summary>'+(delayed.length?'<p>同步延迟 · '+esc(delayed.map(function(x){return x[0]}).join('、'))+'；以下保留最近已采集数据。</p>':'')+'<p>模型信源最近尝试 '+esc(overviewTime(monitor&&monitor.checkedAt))+' · 最近成功读取 '+esc(overviewTime(monitorSuccess))+'。</p><p>发布清单生成 '+esc(overviewTime(releaseData&&releaseData.updatedAt))+' · '+(monitor?Number(monitor.failedSources||0)+' 个采集异常':'检查状态暂不可用')+'；类别为零表示当前清单没有对应正式发布证据，不代表没有新模型；服务开放不计入正式发布；未经核验的发现不进入正式信息流。</p><p>AIHOT 日报刊期 '+esc(briefIssueDay(state.aihotDaily)||'待确认')+' · 橘鸦早报刊期 '+esc(briefIssueDay(state.juyaDaily)||'待确认')+'。</p><p>最近成功读取或验证（北京时间）：'+freshness.map(function(x){return esc(x[0]+' '+overviewTime(x[1])+(x[2]?'（延迟或未记录）':''))}).join(' · ')+'</p></details>'+
+ '<div class="footer"><span>本页仅整理已采集快照，不代表全网实时覆盖。</span></div>';
+}
+
+
+function fetchLocalAihot(path){
+ var urls=[path];if(location.protocol==='http:'&&location.port==='8080'&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))urls.push('http://127.0.0.1:8081'+path);
+ function readAt(index,lastError){return fetch(urls[index],{cache:'no-store'}).then(function(response){return response.text().then(function(text){var data;try{data=JSON.parse(text)}catch(e){throw new Error('当前网页服务器没有 AIHOT 本机接口')}if(!response.ok)throw new Error(data.error||('HTTP '+response.status));return data})}).catch(function(error){if(index+1<urls.length)return readAt(index+1,error);throw new Error(error&&error.message?error.message:(lastError&&lastError.message)||'本机 AIHOT 服务不可用')})}
+ return readAt(0,null)
+}
+function aihotCategoryName(v){return {'ai-models':'人工智能模型','ai-products':'人工智能产品',industry:'行业动态',paper:'论文',tip:'教程',opinion:'观点'}[v]||v||'行业动态'}
+
+
+function feedsPage(){
+ var sources=[['competitors','竞品动态',''],['innovation','创新机会',''],['matrix','功能矩阵',''],['vendors','模型厂商',''],['hot','事件专题',''],['cases','海外爆款',''],['combined','综合资讯',''],['aihot','AIHOT 日报',''],['juya','橘鸦 AI 早报',''],['selected','AIHOT 精选','']];
+ var day=latestBriefingDay(),active=sources.find(function(x){return x[0]===state.briefingTab});if(!active){active=sources[0];state.briefingTab=active[0]}
+ var industry=['combined','vendors','hot','aihot','juya','selected'],inIndustry=industry.includes(state.briefingTab);
+ function tab(x,label,active){return '<button class="tab '+(active?'active':'')+'" aria-pressed="'+active+'" data-briefing="'+x[0]+'">'+esc(label||x[1])+'</button>'}
+ var tabs=[tab(sources[0],'竞品总览',state.briefingTab==='competitors'),tab(sources[2],null,state.briefingTab==='matrix'),tab(sources[1],null,state.briefingTab==='innovation'),tab(sources[5],null,state.briefingTab==='cases'),tab(sources[6],'行业资讯',inIndustry)].join('');
+ if(inIndustry)tabs+='</div><div class="tabs briefing-tabs" role="group" aria-label="行业资讯分类">'+sources.filter(function(x){return industry.includes(x[0])&&x[0]!=='combined'}).map(function(x){return tab(x,null,state.briefingTab===x[0])}).join('');
+ if(state.briefingTab==='innovation')return innovationPage(tabs);
+ if(state.briefingTab==='matrix')return competitorMatrixPage(tabs);
+ if(['competitors','vendors','hot','cases'].includes(state.briefingTab))return creatorIntelPage(tabs);
+ var body='',count=0,updated='',data={},entries=[];
+ var overdue=[['AIHOT 日报',state.aihotDaily,8],['橘鸦早报',state.juyaDaily,10]].filter(function(x){return briefIssueStale(x[1],x[2],new Date())}).map(function(x){return x[0]});
+ var freshnessNotice=overdue.length?'<div class="overview-notice" role="status">刊期待同步：'+esc(overdue.join('、'))+' · 保留最近有效内容。</div>':'';
+ function digestMarkup(data){
+  var items=(data.items||[]).filter(function(x){return matches([x.title,x.summary,x.category,x.sourceName].join(' '))});
+  var groups=[];items.forEach(function(x){var key=x.category||'今日要闻';var group=groups.find(function(g){return g.name===key});if(!group){group={name:key,items:[]};groups.push(group)}group.items.push(x)});
+  return groups.map(function(g){return '<section class="briefing-digest-section"><div class="section-head"><h2>'+esc(g.name)+'</h2><span class="head-meta">'+g.items.length+' 条</span></div><div class="briefing-list">'+g.items.map(function(x){return '<article class="briefing-card"><details><summary class="briefing-headline"><strong>'+esc(x.title||'未命名资讯')+'</strong><span class="briefing-disclosure">'+icon('chevron')+'</span></summary><div class="briefing-expanded"><p class="briefing-quote">'+esc(x.summary||'来源没有提供摘要。')+'</p>'+'<div class="briefing-original-links">'+briefArticleLinks(x).map(function(l){return '<a href="'+safeUrl(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.label)+' ↗</a>'}).join('')+modelMentionLinks(x)+'</div></div></details></article>'}).join('')+'</div></section>'}).join('')
+ }
+ if(state.briefingTab==='combined'){
+  var allEvents=combinedNews(day).filter(newsMatches),filter=state.briefingCategory,events=allEvents.filter(function(x){return filter==='all'||(filter==='focus'?x.priority<=2:x.category===filter)}),totalReports=events.reduce(function(n,e){return n+e.rows.length},0);
+  var categoryFilters=[['all','全部'],['focus','重点关注'],['模型','模型'],['产品','产品'],['行业','行业'],['研究','研究'],['观点','观点'],['其他','其他']].map(function(x){var n=allEvents.filter(function(e){return x[0]==='all'||(x[0]==='focus'?e.priority<=2:e.category===x[0])}).length;return '<button class="filter-chip '+(filter===x[0]?'active':'')+'" aria-pressed="'+(filter===x[0])+'" data-briefing-category="'+x[0]+'">'+x[1]+' '+n+'</button>'}).join('');
+  var dates=[['AIHOT 日报',briefIssueDay(state.aihotDaily)],['橘鸦早报',briefIssueDay(state.juyaDaily)],['AIHOT 精选下载',overviewTime(state.aihot.updatedAt)],['精选验证',overviewTime(selectedValidationStamp())]].map(function(x){return x[0]+' '+(x[1]||'待确认')}).join(' · ');
+  var byDate=new Map();events.forEach(function(x){if(!byDate.has(x.day))byDate.set(x.day,[]);byDate.get(x.day).push(x)});
+  var sections=Array.from(byDate.entries()).map(function(entry){return '<section class="briefing-digest-section"><div class="section-head"><h2>'+esc(entry[0]||'日期待确认')+'</h2><span class="head-meta">'+entry[1].length+' 个事件</span></div><div class="briefing-list combined-news-list">'+entry[1].map(newsEventCard).join('')+'</div></section>'}).join('');
+  return pageHead('行业简报','只显示最新有效日期 · 三类信源合并阅读。',(day||'日期待确认')+' · '+events.length+' 个事件 · '+totalReports+' 条原始报道')+'<div class="tabs briefing-tabs" role="group" aria-label="简报来源">'+tabs+'</div><div class="filter-row briefing-category-filters" role="group" aria-label="资讯分类">'+categoryFilters+'</div>'+freshnessNotice+(sections||empty('当前筛选下暂无综合资讯。'))+'<details class="source-health"><summary>来源日期与归并规则</summary><p>'+esc(dates)+'</p><p>日期是来源记录日期，不代表正式模型首发。仅合并明确相同或已核对的报道，疑似重复保持独立。</p></details>';
+ }
+ if(state.briefingTab==='aihot'){
+  data=latestDigest(state.aihotDaily,day);entries=data.items||[];count=entries.filter(function(x){return matches([x.title,x.summary,x.category,x.sourceName].join(' '))}).length;updated=data.fetchedAt||'';body=digestMarkup(data);
+ }else if(state.briefingTab==='selected'){
+  data={items:latestSelectedNews(day),fetchedAt:state.aihot.updatedAt};entries=data.items;count=entries.filter(function(x){return matches([x.title,x.summary,x.category,x.source&&x.source.name].join(' '))}).length;updated=data.fetchedAt||'';body=entries.filter(function(x){return matches([x.title,x.summary,x.category,x.source&&x.source.name].join(' '))}).map(function(x){var links=x.links||{};return '<article class="briefing-card"><details><summary class="briefing-headline"><span class="briefing-headline-copy"><span class="overview-row-meta">'+esc([overviewDateLabel(x.publishedAt),aihotCategoryName(x.category),x.source&&x.source.name||'AIHOT'].join(' · '))+'</span><strong>'+esc(x.title)+'</strong></span><span class="briefing-disclosure">'+icon('chevron')+'</span></summary><div class="briefing-expanded"><p class="briefing-quote">'+esc(x.summary||'来源没有提供摘要。')+'</p><div class="briefing-original-links">'+(safeUrl(links.original)!=='#'?'<a href="'+safeUrl(links.original)+'" target="_blank" rel="noopener noreferrer">原文 ↗</a>':'')+(safeUrl(links.aihot)!=='#'?'<a href="'+safeUrl(links.aihot)+'" target="_blank" rel="noopener noreferrer">AIHOT 条目 ↗</a>':'')+modelMentionLinks(x)+'</div></div></details></article>'}).join('');
+ }else{
+  data=latestDigest(state.juyaDaily,day);entries=data.items||[];count=entries.filter(function(x){return matches([x.title,x.summary,x.category].join(' '))}).length;updated=data.fetchedAt||'';body=digestMarkup(data);
+
+ }
+ var desc=state.briefingTab==='selected'?'AIHOT 已选动态，按来源发布时间倒序展示；原文与条目分开链接。':state.briefingTab==='aihot'?'按原刊栏目阅读，点击标题展开。':'按原刊栏目阅读，点击标题展开。';
+ var sourceUrl=data.sourceUrl||(state.briefingTab==='selected'?'https://aihot.news/':state.briefingTab==='aihot'?'https://aihot.news/daily':'https://daily.juya.uk/archive/');
+ return pageHead('行业简报','只显示最新有效日期 · 不回填旧刊。',(day||'日期待确认')+' · '+count+' 条 · '+(briefIssueDay(data)&&briefIssueDay(data)!==day?'最近刊期 '+esc(briefIssueDay(data))+' · ':'')+(updated?'抓取 '+esc(overviewTime(updated)):'等待同步'))+'<div class="tabs briefing-tabs" role="group" aria-label="简报来源">'+tabs+'</div>'+freshnessNotice+'<div class="news-toolbar"><p class="page-desc briefing-description">'+esc(desc)+'</p><span>'+count+' 条</span></div><div class="'+(state.briefingTab==='selected'?'briefing-list':'briefing-digest-groups')+'">'+(body||empty('最新日期暂无该来源的内容，不回填前一天。'))+'</div><div class="footer"><span>AIHOT / 橘鸦 · 自动同步由 GitHub Actions 运行</span><a class="text-link" href="'+safeUrl(sourceUrl)+'" target="_blank" rel="noopener noreferrer">打开当前信源 ↗</a></div>'
+}
