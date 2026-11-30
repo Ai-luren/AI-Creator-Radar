@@ -14,6 +14,8 @@ Follow the [unified P0 delivery plan](docs/renoise-agent-research.md) for curren
 
 ## Directory conventions
 
+- Start with the [engineering handoff map](docs/engineering-handoff.md) for current entry points, data ownership and the execution graph; update it when these boundaries change.
+
 - `site/index.html` is the single website entry point; `site/assets/` contains published assets.
 - `site/data/` is the single live data directory. Keep the canonical model registry at `site/data/models.json`.
 - `archive/` contains read-only historical pages, datasets, research, and completed engineering notes; current code must not depend on archived files.
