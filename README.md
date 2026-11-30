@@ -2,6 +2,8 @@
 
 面向 AI 创作产品设计师和影像创作者的个人研究工作台：跟踪关键模型及竞品能力、发现创作相关开源技术、研究产品功能机会，并保留模型资料和创作资源。
 
+**首次接手工程：** [15 分钟工程接手地图](docs/engineering-handoff.md)。
+
 **[打开线上工作台](https://ai-luren.github.io/AI-Creator-Radar/)** · [榜单规则](site/ranking-rules.html) · [维护文档](docs/README.md) · [设计系统](DESIGN.md)
 
 <p align="center"><img src="assets/readme/hero.svg" width="100%" alt="V3.6 工作台功能结构示意：十个导航入口、四大模型类别和三个音频子类。"></p>
