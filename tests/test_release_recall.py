@@ -30,6 +30,14 @@ class ReleaseRecallTests(unittest.TestCase):
         self.item["modelId"]="other"
         self.assertEqual(self.run_score([self.item])["events"][0]["outcome"],"identity-mismatch")
 
+    def test_supplemental_sample_does_not_change_fixed_denominator(self):
+        self.bench["supplementalEvents"]=[{**self.bench["events"][0],"id":"new"}]
+        result=self.run_score([self.item])
+        self.assertEqual(result["allSample"]["events"],1)
+        self.assertEqual(result["supplemental"]["allSample"]["events"],1)
+        self.assertEqual(result["supplemental"]["allSample"]["endToEndDated"],1)
+        self.assertEqual(result["supplemental"]["events"][0]["id"],"new")
+
     def test_multi_model_event_requires_all_versions(self):
         row={"modelFamilyId":"demo","modelName":"Demo 3","publishedAt":"2026-11-23","url":self.url}
         self.assertFalse(self.run_score([self.item],{"items":[row]})["events"][0]["canonicalComplete"])
