@@ -4,6 +4,60 @@ function socialAccountState(a){return publishedSocialAccount(a)?'已核验主页
 function socialFollowerValue(a){return a&&a.status==='verified'&&typeof a.followers==='number'&&Number.isFinite(a.followers)&&a.followers>=0?a.followers:null}
 function socialFollowerTotal(accounts){var seen=new Set(),values=[];accounts.forEach(function(a){var n=socialFollowerValue(a);if(n===null)return;var key=a.platform+'|'+(safeUrl(a.url)==='#'?a.handle:safeUrl(a.url));if(seen.has(key))return;seen.add(key);values.push(n)});return {count:values.length,total:values.reduce(function(a,b){return a+b},0)}}
 function socialFollowerFormat(n){return n>=10000?Number((n/10000).toFixed(1)).toLocaleString('zh-CN')+'万':n.toLocaleString('zh-CN')}
+// Direct content permalinks only; never treat an account or search page as a post.
+function socialContentPlatform(value){
+ var safe=creatorOriginalUrl(value);if(!safe)return '';
+ var u=new URL(safe),h=u.hostname.toLowerCase().replace(/^www\./,''),p=u.pathname;
+ if(['x.com','twitter.com'].includes(h)&&/^\/[a-z0-9_]{1,15}\/status\/\d+\/?$/i.test(p))return 'X';
+ if(h==='bilibili.com'&&/^\/video\/(?:BV[a-z0-9]+|av\d+)\/?$/i.test(p))return 'B站';
+ if(h==='douyin.com'&&/^\/video\/\d+\/?$/.test(p))return '抖音';
+ if(h==='xiaohongshu.com'&&/^\/(?:explore|discovery\/item)\/[a-f0-9]+\/?$/i.test(p))return '小红书';
+ if(h==='mp.weixin.qq.com'&&(/^\/s\/[a-z0-9_-]+\/?$/i.test(p)||(p==='/s'&&u.searchParams.get('__biz')&&u.searchParams.get('mid'))))return '微信公众号';
+ if((h==='youtube.com'&&p==='/watch'&&/^[a-z0-9_-]{11}$/i.test(u.searchParams.get('v')||''))||(h==='youtu.be'&&/^\/[a-z0-9_-]{11}\/?$/i.test(p)))return 'YouTube';
+ if(h==='instagram.com'&&/^\/(?:p|reel)\/[a-z0-9_-]+\/?$/i.test(p))return 'Instagram';
+ if(h==='tiktok.com'&&/^\/@[^/]+\/video\/\d+\/?$/.test(p))return 'TikTok';
+ return '';
+}
+function socialContentRows(social,batches,now){
+ var rows=[],seen=new Map(),brands=social.brands||[];
+ function add(row){
+  var platform=socialContentPlatform(row.url);
+  if(!platform||!withinDays(row.day,7,new Date(now))||!row.title)return;
+  var k=[row.brand,newsUrlKey(row.url)].join('|'),old=seen.get(k);
+  if(old&&old.rank<=row.rank)return;
+  var item=Object.assign({},row,{platform:platform});
+  if(old)rows[rows.indexOf(old)]=item;else rows.push(item);
+  seen.set(k,item);
+ }
+ (social.posts||[]).forEach(function(p){
+  var brand=brands.find(function(b){return b.id===p.brandId});
+  if(!brand||p.verificationStatus!=='verified-direct-link'||!/^\d{4}-\d{2}-\d{2}$/.test(p.publishedLabel||''))return;
+  add({brand:brand.name,day:p.publishedLabel,title:p.title,url:p.url,summary:p.note||'',proof:'已核验原帖快照',rank:0,category:brand.category||'模型厂商'});
+ });
+ // Reuse competitor classifiers; an aggregate original link is a reading
+ // lead even when the publisher account matches the verified directory.
+ (batches||[]).forEach(function(batch){
+  (batch.items||[]).forEach(function(x){
+   if(!x||!x.publishedAt||!Number.isFinite(Date.parse(x.publishedAt))||Date.parse(x.publishedAt)>now||!withinDays(x.publishedAt,7,new Date(now))||!socialContentPlatform((x.links||{}).original)||(x.links||{}).story)return;
+   var official=competitorOfficialXLead(x,social);
+   var reports=[{item:x,story:false,providers:[batch.provider]}];
+   competitorBriefRows({},reports,{brands:brands,posts:[]},now).forEach(function(r){
+    var brand=brands.find(function(b){return String(b.name||'').replace(/\s+AI$/i,'').toLowerCase()===r.brand.toLowerCase()});
+    var kind=competitorEventType(r.title);
+    if(!brand||(!official&&!['模型接入','产品 / 功能','宣发 / 演示','下架 / 停服通知'].includes(kind)))return;
+    add({brand:brand.name,day:r.day,title:r.title,url:r.url,summary:typeof x.summary==='string'?x.summary.slice(0,280):'',proof:official&&official.brand===r.brand?'官方账号链接匹配 · 聚合线索':'相关社媒报道 · 非官方确认',provider:batch.provider,rank:official&&official.brand===r.brand?1:2,category:brand.category||'模型厂商'});
+   });
+  });
+ });
+ return rows.sort(function(a,b){return b.day.localeCompare(a.day)||a.rank-b.rank||a.brand.localeCompare(b.brand,'zh-CN')});
+}
+function socialContentMarkup(rows,platforms,category,region){
+ var allowed=platforms.concat(region==='all'||region==='domestic'?['微信公众号']:[]);
+ var visible=rows.filter(function(r){return allowed.includes(r.platform)&&(category==='all'||r.category===category)&&matches([r.title,r.brand,r.summary].join(' '))});
+ var official=visible.filter(function(r){return r.rank<2}),other=visible.filter(function(r){return r.rank===2});
+ function cards(items){return items.slice(0,12).map(function(r){return '<article class="briefing-card"><div class="briefing-headline-copy"><span class="overview-row-meta">'+esc([r.day,r.brand,r.platform,r.proof,r.provider].filter(Boolean).join(' · '))+'</span><strong>'+esc(r.title)+'</strong>'+(r.summary?'<p>'+esc(r.summary)+'</p>':'')+'<div class="briefing-original-links">'+creatorLink(r.url,'查看原文')+'</div></div></article>'}).join('')}
+ return '<section class="briefing-digest-section"><div class="section-head"><div><h2>近期官方内容与产品动态</h2><p>近7天 · 新品、功能、接入与演示；聚合线索不等于正式上线证据。</p></div><span class="head-meta">'+official.length+' 条官方相关 / '+other.length+' 条报道线索</span></div><div class="briefing-list">'+(cards(official)||empty('当前样本暂无匹配的官方原帖；不代表厂商没有发布。'))+'</div>'+(other.length?'<details class="source-health"><summary>相关社媒报道线索 · '+other.length+' 条</summary><div class="briefing-list">'+cards(other)+'</div></details>':'')+'</section>';
+}
 function socialPage(){
  var brands=state.social.brands||[],platforms=state.social.trackedPlatforms||['抖音','B站','小红书','X','Instagram','TikTok','YouTube','Facebook'],domestic=['抖音','B站','小红书'],foreign=['X','Instagram','TikTok','YouTube','Facebook'];
  var categories=[['all','全部品牌'],['模型厂商','模型厂商'],['模型聚合平台','模型聚合平台']],view='brands';state.socialView=view;
@@ -40,8 +94,8 @@ function socialPage(){
  body='<div class="social-v3-status"><span>'+rows.length+' 个品牌 · '+snapshots+' 个已知粉丝快照 · 粉丝合计'+(overall.count?'：<strong>约 '+socialFollowerFormat(overall.total)+'</strong>':'：—')+'</span></div>'+(rows.length?'<div class="social-matrix-wrap"><table class="social-matrix"><thead><tr><th scope="col">品牌</th>'+visiblePlatforms.map(function(p){return '<th scope="col">'+esc(p)+'</th>'}).join('')+'<th scope="col">粉丝合计</th></tr></thead><tbody>'+rows.slice(page*size,(page+1)*size).map(brandRow).join('')+'</tbody></table></div><div class="social-matrix-footer"><span>第 '+(page*size+1)+'–'+Math.min(rows.length,(page+1)*size)+' / '+rows.length+' 个品牌</span><span>当前筛选合计：<strong>'+(overall.count?'约 '+socialFollowerFormat(overall.total):'—')+'</strong></span><span><button type="button" data-social-page="-1" '+(page===0?'disabled':'')+'>上一页</button> '+(page+1)+' / '+pages+' <button type="button" data-social-page="1" '+(page===pages-1?'disabled':'')+'>下一页</button></span></div>':empty('当前筛选没有匹配品牌。'));
 
  }
- return pageHead('官方账号监控','各平台粉丝快照 · 点击数字访问官方主页。',latest?'最近粉丝快照 '+esc(latest):'暂无粉丝快照')+
- '<div class="social-v3-controls"><div class="social-filter-row"><div class="filter-row">'+categoryTabs+'</div><div class="social-filter-selects" role="group" aria-label="平台与排序"><label class="social-platform-filter">平台<select data-social-platform-filter aria-label="按社交平台筛选">'+platformOptions+'</select></label><label class="social-platform-filter">排序<select data-social-sort aria-label="粉丝排序">'+sortOptions+'</select></label></div></div></div>' +body+
+ return pageHead('官方账号监控','近期内容与产品动态优先 · 粉丝数仅作辅助快照。',latest?'最近粉丝快照 '+esc(latest):'暂无粉丝快照')+
+ '<div class="social-v3-controls"><div class="social-filter-row"><div class="filter-row">'+categoryTabs+'</div><div class="social-filter-selects" role="group" aria-label="平台与排序"><label class="social-platform-filter">平台<select data-social-platform-filter aria-label="按社交平台筛选">'+platformOptions+'</select></label><label class="social-platform-filter">排序<select data-social-sort aria-label="粉丝排序">'+sortOptions+'</select></label></div></div></div>' +socialContentMarkup(socialContentRows(state.social,[{provider:'AIHOT',items:(state.aihot||{}).items},{provider:'AIPick',items:(state.aipick||{}).items}],Date.now()),visiblePlatforms,state.socialCategory,state.socialRegion)+body+
  '<details class="source-health"><summary>监控范围与数据口径</summary><p>粉丝数为各平台主页快照，不代表实时值。仅展示已核验主页及有效快照；暂无已核实主页不代表账号不存在。合计仅加总当前筛选范围内已核验、已读取的粉丝/订阅快照；同一主页在合计中去重，但不同平台可能有重复用户，不代表独立受众人数。缺失快照不按零计。</p><p>当前筛选 '+resultAccounts.length+' 个账号位；数据更新 '+esc(state.social.updatedAt||'待确认')+'。</p></details>';
 }
 

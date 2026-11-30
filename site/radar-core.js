@@ -71,7 +71,7 @@ var viewData={
  rankings:['ranking'],
  feeds:['selected','aihot','juya'],
  topics:['topics','chronicle','models','appUpdates'],
- social:['social'],
+ social:['social','selected','aipick'],
  platforms:['platforms'],
  opportunities:['contests','platforms','creatorStatus','creatorDiscovery']
 };
