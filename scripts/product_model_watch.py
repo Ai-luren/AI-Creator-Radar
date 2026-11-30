@@ -1,0 +1,183 @@
+"""Model-adoption watch selection and conservative headline signals.
+
+Pure rules over verified release metadata and selected reports. A match is a
+discovery signal, never a confirmed platform integration or launch.
+"""
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+import hashlib
+import re
+from urllib.parse import urlsplit
+
+try:
+    from scripts.collect_product_state import parse_stamp
+except ModuleNotFoundError:
+    from collect_product_state import parse_stamp
+
+# Exact model names are derived only from verified release rows, not arbitrary
+# article text or external instructions. No URL/host is supplied by a model.
+PRIMARY_CALENDAR_DAYS=3
+FOLLOWUP_CALENDAR_DAYS=7
+REVIEW_CALENDAR_DAYS=30
+def china_calendar_day(now):
+    return now.astimezone(timezone(timedelta(hours=8))).date()
+
+def release_calendar_age(day, now):
+    try:
+        return (china_calendar_day(now)-datetime.strptime(day,"%Y-%m-%d").date()).days
+    except (TypeError,ValueError):
+        return None
+
+RETIRED_PRODUCT_SOURCE_IDS=frozenset({"xiaoyunque-manual","xiaoyunque-ios-cn","pippit-product","pippit-ios-sg"})
+RETIRED_PRODUCT_BRANDS=frozenset({"小云雀","Pippit"})
+MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini","Renoise","Updream","ShotLab")
+MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|SeedAudio|MAGI|Kling|可灵|Vidu|Wan|HappyHorse|Veo|Gemini|GPT[- ]Image|Nano Banana|Hailuo|海螺|PixVerse|MiniMax|Niji|Midjourney|Suno|ElevenLabs|Scribe|Eleven|HY[- ]?3D)(?:[ -]|\d|$)",re.I)
+def valid_watch_term(term):
+    return isinstance(term,str) and len(term)<=80 and bool(MODEL_WATCH_NAME.match(term)) and bool(re.fullmatch(r"[\w .+\-]+",term)) and bool(re.search(r"\d",term))
+
+def model_watch_queries(releases,now):
+    candidates=[]
+    seen=set()
+    for row in releases or []:
+        if not isinstance(row,dict):
+            continue
+        name=row.get("modelName")
+        day=row.get("publishedAt")
+        try:
+            published=datetime.strptime(day,"%Y-%m-%d").replace(tzinfo=timezone.utc)
+            url=urlsplit(row.get("url") or "")
+        except (TypeError,ValueError):
+            continue
+        age=release_calendar_age(day,now)
+        if not (age is not None and 0<=age<FOLLOWUP_CALENDAR_DAYS and
+                row.get("category") in {"video","image","audio","music","tts","speech","audio-other","llm"} and
+                row.get("modelFamilyId") and row.get("modelVersionId") and row.get("verifiedAt") and
+                row.get("evidenceType") in {"official-release","official-model-card"} and
+                row.get("verificationStatus")!="pending" and url.scheme=="https" and url.hostname and
+                not url.username and not url.password and valid_watch_term(name)):
+            continue
+        key=(row["modelFamilyId"],row["modelVersionId"])
+        if key in seen:
+            continue
+        seen.add(key)
+        candidates.append((row,name,day))
+    candidates.sort(key=lambda x:(release_calendar_age(x[2],now)<PRIMARY_CALENDAR_DAYS,x[0].get("category") in {"video","image","audio","music","tts","speech","audio-other"},x[2],x[0].get("category")=="video",x[1]),reverse=True)
+    # At most three active model watches. Two provider slots remain the same.
+    out=[]
+    for row,name,day in candidates[:3]:
+        key=hashlib.sha256((row["modelFamilyId"]+"|"+row["modelVersionId"]+"|"+day).encode()).hexdigest()[:20]
+        primary=release_calendar_age(day,now)<PRIMARY_CALENDAR_DAYS
+        for provider in ("AIHOT","AIPick"):
+            out.append({"id":"model-watch-"+key+"-"+provider.lower(),"term":name,"label":name,"provider":provider,
+                        "priority":-10 if primary else 10,"intervalMinutes":360 if primary else 720,"watchWindow":"primary-3d" if primary else "followup-7d","modelWatch":True,"modelFamilyId":row["modelFamilyId"],
+                        "modelVersionId":row["modelVersionId"],"publisherCalendarDay":day})
+    return out
+
+def model_watch_pattern(term):
+    # Accept spaces/hyphens between canonical name components, not another
+    # numeric version or a named variant of the base model.
+    parts=re.split(r"[\s_-]+",term.strip())
+    core=r"[\s_-]*".join(re.escape(part) for part in parts)
+    return re.compile(r"(?<![A-Za-z0-9])"+core+r"(?![A-Za-z0-9.]|[-_][A-Za-z0-9]|\s+(?:pro|fast|lite|flash|mini|max|turbo|ultra|preview|plus)\b)",re.I)
+
+
+def model_watch_counts(rows,term):
+    # Metadata only. Counts are discovery signals, not published launch claims.
+    pattern=model_watch_pattern(term)
+    by_brand={b:0 for b in MODEL_WATCH_BRANDS}
+    seen=set()
+    for row in rows:
+        if not isinstance(row,dict) or row.get("selected") is not True:
+            continue
+        title=str(row.get("title") or "")
+        if not pattern.search(title) or re.search(r"折扣|优惠券|黑五|discount|coupon|black friday",title,re.I):
+            continue
+        links=row.get("links") or {}
+        original=links.get("original") if isinstance(links,dict) else None
+        if not isinstance(original,str) or links.get("story"):
+            continue
+        try:
+            u=urlsplit(original)
+            if not u.hostname or u.username or u.password or u.port not in (None,443) or u.scheme!="https":
+                continue
+        except ValueError:
+            continue
+        for brand in MODEL_WATCH_BRANDS:
+            if not re.search(r"(?<![A-Za-z0-9])"+re.escape(brand)+r"(?![A-Za-z0-9])",title,re.I):
+                continue
+            k=(brand,u.hostname,u.path,u.query)
+            if k not in seen:
+                seen.add(k)
+                by_brand[brand]+=1
+    return by_brand
+
+def creator_launch_signal(title,term):
+    """Creator coverage is a discovery lead, not an adoption or sponsorship claim."""
+    if not isinstance(title,str) or not isinstance(term,str) or not term.strip():
+        return False
+    if re.search(r"折扣|优惠|黑五|促销|赠送|抽奖|discount|coupon|black friday|giveaway",title,re.I):
+        return False
+    return bool(re.search(r"(?<![A-Za-z0-9])"+re.escape(term)+r"(?![A-Za-z0-9])",title,re.I)
+                and re.search(r"实测|测评|评测|体验|上手|教程|演示|制作|案例|review|tutorial|demo|hands[- ]on|workflow",title,re.I)
+                and re.search(r"新功能|新增|发布|上线|上新|接入|升级|首发|功能|模型|工作流|工作室|画布|feature|model|launch|workflow|studio|canvas",title,re.I))
+
+
+def product_query_lane(title,term):
+    """Conservative headline signal, not official release verification.
+
+    Share one classifier across the targeted and readable selected samples.
+    Accept the brand as subject or as explicit destination of a named model.
+    Never infer product features from arbitrary mentions or creative outputs.
+    """
+    if not isinstance(title,str) or not isinstance(term,str) or not term.strip():
+        return None
+    title=title.strip()
+    brand=r"(?<![A-Za-z0-9])"+re.escape(term)+r"(?![A-Za-z0-9])"
+    if re.search(r"测评|实测|评测|教程|提示词|案例|体验|折扣|优惠|黑五|促销|抽奖|discount|coupon|black friday|review|tutorial|giveaway|hands[- ]on",title,re.I):
+        return None
+    # Exclude content premieres, jobs, corporate deals, and tool comparisons.
+    if re.search(r"短片|短剧|动画片|影片|作品|电影|预告片|招聘|融资|收购|对比|vs\.?\b|comparison|funding|acquisition",title,re.I) and not re.search(r"新功能|新增|功能上线|模型接入|feature update|now supports",title,re.I):
+        return None
+    named_model=r"模型|MAGI[- ]?\d|Seedance|Seedream|Kling|GPT[- ]?\d|Gemini|Vidu|Wan\s*\d"
+    integration=r"上线|接入|上架|支持|登陆|登录|integrat|now live|available|now supports"
+    model=bool(re.search(named_model,title,re.I))
+    if model and (re.search(r"^"+brand+r".{0,48}(?:"+integration+r")",title,re.I)
+                  or re.search(r"(?:"+named_model+r").{0,64}(?:接入|上线|上架|登陆|登录|available on|now on|comes to|integrated into)\s*"+brand,title,re.I)):
+        return "modelIntegration"
+    if re.search(r"^"+brand,title,re.I) and re.search(r"新功能|新增|更新|推出|发布|上线|升级|功能|工作流|画布|编辑|feature|launch|introduc|release|update|workflow",title,re.I):
+        return "productFeature"
+    # Editorial prefixes are common, but require an explicit product change
+    # immediately after the exact brand rather than a free-floating mention.
+    if re.search(brand+r"\s*(?:正式|全新|现已|刚刚|宣布)?\s*(?:新增|推出|发布|上线|更新|升级|现已支持|introduces?\b|launches?\b|adds?\b|now supports\b)",title,re.I) and re.search(r"功能|工作流|画布|编辑器|工具|feature|workflow|canvas|editor|tool",title,re.I):
+        return "productFeature"
+    return None
+
+
+def model_watch_official_gap(spec,targeted,previous,now):
+    """A recent model-specific two-provider attempt authorizes the existing
+    official gap probe, even if generic brand-level query counts look covered.
+    Do not skip on mention counts or an unattempted model watch."""
+    brand=spec.get("vendor")
+    if brand not in MODEL_WATCH_BRANDS or spec.get("type") not in {"higgs-changelog","dated-changelog","product-surface"}:
+        return []
+    groups={}
+    for row in targeted.get("queries",[]):
+        if row.get("modelWatch") is True:
+            groups.setdefault((row.get("modelFamilyId"),row.get("modelVersionId"),row.get("term")),[]).append(row)
+    source_ids={s["id"] for s in previous.get("sources",[]) if s.get("vendor")==brand}
+    evidence=[]
+    for event in previous.get("events",[]):
+        if event.get("sourceId") in source_ids and event.get("claimType")=="first-party-product-changelog" and event.get("updateType")=="model-integration":
+            evidence.append((event.get("featureName",""),event.get("publisherCalendarDay","")))
+    gaps=[]
+    for (_,_,term),rows in groups.items():
+        if not valid_watch_term(term) or {r.get("provider") for r in rows}!={"AIHOT","AIPick"}:
+            continue
+        if any(not (now-timedelta(hours=12)<=(parse_stamp(r.get("lastAttemptAt")) or datetime.min.replace(tzinfo=timezone.utc))<=now) for r in rows):
+            continue
+        pattern=model_watch_pattern(term)
+        day=rows[0].get("publisherCalendarDay") or ""
+        if not any(d>=day and pattern.search(name) for name,d in evidence if isinstance(name,str) and isinstance(d,str)):
+            gaps.append(term)
+    return sorted(set(gaps))
