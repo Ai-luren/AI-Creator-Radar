@@ -41,6 +41,33 @@ class BriefingCollectorTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 compact_aihot(incomplete, "https://aihot.news/daily", "now")
 
+    def test_aihot_explicitly_empty_completed_edition_is_valid_but_partial_parse_is_not(self):
+        # Minimal structural fixture based on the public November 30 issue.
+        page = """<main><article><h1>AI 日报 2026 年 11 月 30 日</h1>
+        <section><h2>今日安静，无大事发生</h2>
+        <p>北京时间 11 月 29 日 08:00 至 11 月 30 日 08:00，没有新的 AI 大事。</p></section>
+        <footer>（本期完）</footer></article></main>"""
+        result = compact_aihot(page, "https://aihot.news/daily", "2026-11-30T11:47:00Z")
+        self.assertEqual(result["items"], [])
+        self.assertEqual(result["editionStatus"], "publisher-confirmed-empty")
+        with tempfile.TemporaryDirectory() as root:
+            from scripts.plan_refresh import daily_due
+            from datetime import datetime, timezone
+            path = Path(root) / "aihot-daily.json"
+            write_snapshot(path, {"title": "AI 日报 2026 年 11 月 29 日", "items": []})
+            write_snapshot(path, result)
+            self.assertEqual(json.loads(path.read_text()), result)
+            self.assertFalse(daily_due(Path(root), "aihot_daily", datetime(2026,11,30,12,tzinfo=timezone.utc)))
+        for partial in (page.replace("（本期完）", ""),
+                        page.replace("没有新的 AI 大事", "正在整理"),
+                        page.replace("今日安静，无大事发生", "今日要闻"),
+                        page.replace("2026 年 11 月 30 日", "日期未知"),
+                        page.replace("<article>", "<article><section class='daily'><article><h3>漏读条目</h3></article></section>")):
+            # A non-empty article cannot be hidden by a quiet header; the
+            # production guard rejects partially parsed item cards.
+            with self.assertRaises(ValueError):
+                compact_aihot(partial, "https://aihot.news/daily", "now")
+
     def test_juya_extracts_multiple_items_and_category_groups(self):
         page = """<main><h1>AI 早报 2026-11-22</h1><h2>开发生态</h2>
         <section class='news-item'><h3>第一条 #1</h3><p>第一条摘要</p><p>更多内容</p><p>相关链接：</p><ul><li><a href='https://example.com/1'>https://example.com/1</a></li></ul></section>

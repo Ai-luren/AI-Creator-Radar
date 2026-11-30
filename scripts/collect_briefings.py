@@ -152,6 +152,17 @@ def compact_aihot(body: bytes | str, source_url: str, fetched_at: str) -> dict:
     # A genuinely small edition is not a network failure. On 2026-11-29
     # the publisher declared one major story and marked the edition complete.
     # Do not accept a partial parse merely because it returned one lead.
+    # A published quiet edition has explicit publisher text, not merely
+    # an empty parser result. Keep the real issue date and zero news items.
+    if not items:
+        quiet_heading = any(re.fullmatch(r"今日安静[，,、]\s*无大事发生[。]?", h.text())
+                            for h in report.find_all("h2"))
+        quiet_body = any(re.search(r"没有新的\s*AI\s*大事", p.text(), re.I)
+                         for p in report.find_all("p"))
+        complete = bool(re.search(r"[（(]\s*本期完\s*[）)]", main.text()))
+        if quiet_heading and quiet_body and complete and not list(report.find_all("article")) and edition_day({"title": title}):
+            return {"source": "AIHOT 日报", "sourceUrl": source_url, "title": title[:300],
+                    "fetchedAt": fetched_at, "items": [], "editionStatus": "publisher-confirmed-empty"}
     if len(items) < 2:
         declared = re.search(r"(?<!\d)(\d+)\s*件\s*大事", report.text())
         has_end = bool(re.search(r"[（(]\s*本期完\s*[）)]", main.text()))
