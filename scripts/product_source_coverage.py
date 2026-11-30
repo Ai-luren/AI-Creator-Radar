@@ -28,6 +28,30 @@ except ModuleNotFoundError:
         product_query_lane,
     )
 
+def selected_validation_stamp(payload, endpoint="items"):
+    """Freshness of a successful representation read, not an article date.
+
+    Legacy AIHOT checkedAt was written only after a valid same-URL 304.
+    Legacy AIPick fetchedAt certifies the last complete read; checkedAt
+    alone may reflect a partial failure and must not certify either endpoint.
+    """
+    if not isinstance(payload,dict) or endpoint not in {"items","hotTopics"}:
+        return None
+    if not isinstance(payload.get(endpoint),list):
+        return None
+    explicit=parse_stamp(payload.get(endpoint+"ValidatedAt"))
+    fetched=parse_stamp(payload.get("fetchedAt"))
+    if explicit:
+        return explicit
+    if (endpoint=="items" and payload.get("source")=="AIHOT"
+            and payload.get("requestUrl")=="https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30"
+            and payload.get("window")=="7d" and payload.get("etag")):
+        checked=parse_stamp(payload.get("checkedAt"))
+        if checked and (not fetched or checked>=fetched):
+            return checked
+    return fetched
+
+
 def readable_competitor_lanes(snapshots,term,now):
     """Only recent selected original links actually present in saved reading data."""
     found=set()
@@ -36,7 +60,7 @@ def readable_competitor_lanes(snapshots,term,now):
     for payload in (snapshots or {}).values():
         if not isinstance(payload,dict):
             continue
-        stamp=parse_stamp(payload.get("fetchedAt"))
+        stamp=selected_validation_stamp(payload)
         if not stamp or not now-timedelta(hours=12)<=stamp<=now:
             continue
         for item in payload.get("items",[]):
@@ -160,8 +184,9 @@ def snapshot_platform_coverage(platforms,snapshots,now):
     for provider,payload in snapshots.items():
         if not isinstance(payload,dict):
             continue
-        stamp=parse_stamp(payload.get("fetchedAt"))
+        stamp=selected_validation_stamp(payload)
         source_states.append({"provider":provider,"fetchedAt":payload.get("fetchedAt"),
+                              "itemsValidatedAt":stamp.isoformat() if stamp else None,
                               "selectedItems":len(payload.get("items",[])),
                               "hotTopics":len(payload.get("hotTopics",[])),
                               "errors":payload.get("errors",[]),
@@ -251,10 +276,11 @@ def propagation_official_gap(spec,previous,snapshots,now):
     for payload in (snapshots or {}).values():
         if not isinstance(payload,dict):
             continue
-        stamp=parse_stamp(payload.get("fetchedAt"))
-        if not stamp or not now-timedelta(hours=12)<=stamp<=now:
-            continue
+        stamp=selected_validation_stamp(payload)
         for story,items in ((False,payload.get("items",[])),(True,payload.get("hotTopics",[]))):
+            stamp=selected_validation_stamp(payload,"hotTopics" if story else "items")
+            if not stamp or not now-timedelta(hours=12)<=stamp<=now:
+                continue
             for item in items if isinstance(items,list) else []:
                 if not isinstance(item,dict) or not story and item.get("selected") is not True:
                     continue
@@ -364,7 +390,7 @@ def propagation_source_learning(config,previous,snapshots,releases,now):
     for payload in (snapshots or {}).values():
         if not isinstance(payload,dict):
             continue
-        stamp=parse_stamp(payload.get("fetchedAt"))
+        stamp=selected_validation_stamp(payload)
         if not stamp or not now-timedelta(hours=12)<=stamp<=now:
             continue
         for item in payload.get("items",[]):

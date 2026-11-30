@@ -1206,6 +1206,17 @@ class SharedSelectedSnapshotTests(unittest.TestCase):
         for invalid in ({"AIHOT":{**snapshots["AIHOT"],"items":items[:1]}},{"AIHOT":{**snapshots["AIHOT"],"errors":["partial failure"]}},{"AIPick":snapshots["AIHOT"]}):
             result=collect_targeted(cfg,prior,now,lambda *_:({"items":2},"new"),snapshots=invalid)
             self.assertEqual(result["attemptedThisRun"],1)
+        # Explicit selected validation permits only a known hot-only error;
+        # neither a legacy partial failure nor a selected failure qualifies.
+        for errors,validated,expected in [
+                (["hotTopics: offline"],now.isoformat(),0),
+                (["hotTopics: offline"],None,1),
+                (["hotTopics: offline"],(now-timedelta(hours=13)).isoformat(),1),
+                (["items: offline"],now.isoformat(),1),
+                (["hotTopics: offline","unknown failure"],now.isoformat(),1)]:
+            partial={"AIHOT":{**snapshots["AIHOT"],"errors":errors,"itemsValidatedAt":validated}}
+            result=collect_targeted(cfg,prior,now,lambda *_:({"items":2},"new"),snapshots=partial)
+            self.assertEqual(result["attemptedThisRun"],expected,(errors,validated))
         failed={**prior,"providerServices":{"AIHOT":{"error":"HTTPError"}}}
         result=collect_targeted(cfg,failed,now,lambda *_:({"items":2},"new"),snapshots=snapshots)
         self.assertEqual(result["attemptedThisRun"],1)

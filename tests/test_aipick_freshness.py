@@ -13,6 +13,8 @@ class AIPickFreshnessTests(unittest.TestCase):
         self.assertEqual(result["items"],[])
         self.assertEqual(result["hotTopics"],[{"title":"new"}])
         self.assertTrue(result["errors"])
+        self.assertEqual(result["itemsValidatedAt"],self.previous["fetchedAt"])
+        self.assertEqual(result["hotTopicsValidatedAt"],result["checkedAt"])
         write.assert_called_once_with(result)
 
     def test_two_successful_304_revalidate_complete_snapshot(self):
@@ -20,6 +22,8 @@ class AIPickFreshnessTests(unittest.TestCase):
             result=collector.collect(dry_run=True)
         self.assertEqual(result["fetchedAt"],result["checkedAt"])
         self.assertEqual(result["unchanged"],["items","hotTopics"])
+        self.assertEqual(result["itemsValidatedAt"],result["checkedAt"])
+        self.assertEqual(result["hotTopicsValidatedAt"],result["checkedAt"])
         self.assertEqual(result["errors"],[])
         self.assertEqual(fetch.call_count,2)
 
@@ -32,3 +36,11 @@ class AIPickFreshnessTests(unittest.TestCase):
     def test_cli_reports_partial_failure(self):
         with patch.object(collector,"collect",return_value={"items":[],"hotTopics":[],"unchanged":[],"errors":["items: offline"]}), patch("sys.argv",["collect_aipick.py"]):
             self.assertEqual(collector.main(),1)
+
+    def test_hot_failure_does_not_invalidate_successful_selected_read(self):
+        with patch.object(collector,"read_existing",return_value=self.previous), patch.object(collector,"request_json",side_effect=[(None,"a",True),OSError("offline")]):
+            result=collector.collect(dry_run=True)
+        self.assertEqual(result["itemsValidatedAt"],result["checkedAt"])
+        self.assertEqual(result["hotTopicsValidatedAt"],self.previous["fetchedAt"])
+        self.assertEqual(result["fetchedAt"],self.previous["fetchedAt"])
+        self.assertTrue(result["errors"])
