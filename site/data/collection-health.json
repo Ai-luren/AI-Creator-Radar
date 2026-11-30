@@ -2,16 +2,19 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-11-29T23:48:36+00:00",
-      "lastSuccessAt": "2026-11-29T23:48:36+00:00",
+      "lastAttemptAt": "2026-11-30T00:17:56+00:00",
+      "lastSuccessAt": "2026-11-30T00:17:56+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
     "aihot-daily": {
-      "lastAttemptAt": "2026-11-29T10:47:54+00:00",
+      "lastAttemptAt": "2026-11-30T00:17:56+00:00",
       "lastSuccessAt": "2026-11-29T10:47:54+00:00",
-      "status": "healthy",
-      "consecutiveFailures": 0
+      "status": "degraded",
+      "consecutiveFailures": 1,
+      "failureRunIds": [
+        "46327993753"
+      ]
     },
     "juya-daily": {
       "lastAttemptAt": "2026-11-29T02:18:02+00:00",
@@ -20,8 +23,8 @@
       "consecutiveFailures": 0
     },
     "models-batch": {
-      "lastAttemptAt": "2026-11-29T23:48:36+00:00",
-      "lastSuccessAt": "2026-11-29T23:48:36+00:00",
+      "lastAttemptAt": "2026-11-30T00:17:56+00:00",
+      "lastSuccessAt": "2026-11-30T00:17:56+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -44,8 +47,8 @@
       "consecutiveFailures": 0
     },
     "aipick-selected": {
-      "lastAttemptAt": "2026-11-29T23:48:36+00:00",
-      "lastSuccessAt": "2026-11-29T23:48:36+00:00",
+      "lastAttemptAt": "2026-11-30T00:17:56+00:00",
+      "lastSuccessAt": "2026-11-30T00:17:56+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     }
@@ -157,12 +160,32 @@
       "recoveryRunId": "46254025910",
       "recoveryRunAttempt": "1",
       "recoveryTrigger": "workflow_dispatch"
+    },
+    {
+      "id": "incident-388d2a42207d5e431aa694a8b251b177efac4f9922ff8bbc285f5db9d09f03d5",
+      "source": "aihot-daily",
+      "openedAt": "2026-11-30T00:17:56+00:00",
+      "origin": "observed-failure",
+      "firstObservedRunId": "46327993753",
+      "firstObservedTrigger": "workflow_dispatch",
+      "failedRunIds": [
+        "46327993753"
+      ],
+      "failedAttempts": [
+        {
+          "runId": "46327993753",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
+        }
+      ],
+      "closedAt": null,
+      "lastFailedAt": "2026-11-30T00:17:56+00:00"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
   "incidentSummary": {
-    "observedIncidents": 1,
-    "openIncidents": 0,
+    "observedIncidents": 2,
+    "openIncidents": 1,
     "closedIncidents": 1,
     "scheduledRecoveries": 0,
     "otherOrUnknownTriggerRecoveries": 1,
