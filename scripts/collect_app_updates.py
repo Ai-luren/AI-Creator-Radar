@@ -60,7 +60,7 @@ try:
         PRIMARY_CALENDAR_DAYS, FOLLOWUP_CALENDAR_DAYS, REVIEW_CALENDAR_DAYS,
         china_calendar_day, release_calendar_age, RETIRED_PRODUCT_SOURCE_IDS,
         RETIRED_PRODUCT_BRANDS, MODEL_WATCH_BRANDS, MODEL_WATCH_NAME, valid_watch_term,
-        model_watch_queries, model_watch_pattern, model_watch_counts,
+        model_watch_queries, model_watch_pattern, model_watch_counts, official_watch_leads,
         creator_launch_signal, product_query_lane, model_watch_official_gap,
     )
 except ModuleNotFoundError:
@@ -68,7 +68,7 @@ except ModuleNotFoundError:
         PRIMARY_CALENDAR_DAYS, FOLLOWUP_CALENDAR_DAYS, REVIEW_CALENDAR_DAYS,
         china_calendar_day, release_calendar_age, RETIRED_PRODUCT_SOURCE_IDS,
         RETIRED_PRODUCT_BRANDS, MODEL_WATCH_BRANDS, MODEL_WATCH_NAME, valid_watch_term,
-        model_watch_queries, model_watch_pattern, model_watch_counts,
+        model_watch_queries, model_watch_pattern, model_watch_counts, official_watch_leads,
         creator_launch_signal, product_query_lane, model_watch_official_gap,
     )
 
@@ -645,7 +645,9 @@ def main():
         result=previous
     else:
         release_path=ROOT/"site/data/model-releases-30d.json"
-        releases=read(release_path).get("items",[]) if release_path.exists() else []
+        digest=read(release_path) if release_path.exists() else {}
+        now=datetime.now(timezone.utc)
+        releases=[*digest.get("items",[]),*official_watch_leads(digest.get("pending",[]),now)]
         result=collect(config,previous,datetime.now(timezone.utc),releases=releases,snapshots=read_selected_snapshots(ROOT/"site/data"),summary_queue=queue)
     result=refresh_platform_coverage(config,result,ROOT/"site/data",datetime.now(timezone.utc))
     print("Platform coverage:",json.dumps(result["platformCoverage"],ensure_ascii=False))

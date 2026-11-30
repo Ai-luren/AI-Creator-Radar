@@ -1589,3 +1589,11 @@ test('publisher-confirmed empty AIHOT edition advances latest date and is not a 
  assert.equal(run('latestBriefingDay()'),'2026-11-29');
 });
 
+
+test('explicit dated Seed Audio publisher lead remains visible without becoming a formal release',async()=>{
+ const {run,node}=setup({now:'2026-11-30T20:45:00+08:00'});await run('loadAllForTests()');
+ const candidate={id:'seed-audio-lead',modelFamilyId:'seed-audio',category:'audio',title:'从音频创作走向专业生产｜Seed Audio 1.5 正式发布',url:'https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production',publishedAt:'2026-11-30T00:00:00Z',verificationStatus:'pending'};
+ run('state.modelReleaseData.pending='+JSON.stringify([candidate])+';state.releaseMode="confirmed";setView("today");render()');
+ assert.match(node('content').innerHTML,/重点官方发布线索 · 待核验/);assert.match(node('content').innerHTML,/Seed Audio 1.5/);assert.match(node('content').innerHTML,/不计入正式发布数/);
+ run("state.modelReleaseData.pending[0].url='https://example.org/zh/blog/model';render()");assert.doesNotMatch(node('content').innerHTML,/重点官方发布线索 · 待核验/);
+});

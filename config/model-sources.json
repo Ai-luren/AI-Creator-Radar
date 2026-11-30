@@ -21,13 +21,16 @@
         "seedrealtime"
       ],
       "seed-audio": [
-        "seed audio"
+        "re:\\bSeed[\\s-]*Audio\\b"
       ]
     },
     "articleDateCheck": true,
     "articleHosts": [
       "seed.bytedance.com"
-    ]
+    ],
+    "versionPatterns": {
+      "seed-audio": "\\b(Seed[\\s-]*Audio\\s*\\d+(?:\\.\\d+){1,2})(?![\\d.])"
+    }
   },
   {
     "id": "kuaishou-ir",
@@ -975,7 +978,9 @@
     "name": "Sand.ai 官方研究与发布目录",
     "type": "html",
     "url": "https://sand.ai/research/",
-    "fallbackUrls": ["https://sandai.cn/research"],
+    "fallbackUrls": [
+      "https://sandai.cn/research"
+    ],
     "fallbackOnZeroMatch": true,
     "vendor": "Sand.ai",
     "official": true,

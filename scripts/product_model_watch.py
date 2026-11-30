@@ -32,9 +32,41 @@ def release_calendar_age(day, now):
 RETIRED_PRODUCT_SOURCE_IDS=frozenset({"xiaoyunque-manual","xiaoyunque-ios-cn","pippit-product","pippit-ios-sg"})
 RETIRED_PRODUCT_BRANDS=frozenset({"小云雀","Pippit"})
 MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini","Renoise","Updream","ShotLab")
-MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|SeedAudio|MAGI|Kling|可灵|Vidu|Wan|HappyHorse|Veo|Gemini|GPT[- ]Image|Nano Banana|Hailuo|海螺|PixVerse|MiniMax|Niji|Midjourney|Suno|ElevenLabs|Scribe|Eleven|HY[- ]?3D|SenseNova)(?:[ -]|\d|$)",re.I)
+MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|Seed[\s-]*Audio|MAGI|Kling|可灵|Vidu|Wan|HappyHorse|Veo|Gemini|GPT[- ]Image|Nano Banana|Hailuo|海螺|PixVerse|MiniMax|Niji|Midjourney|Suno|ElevenLabs|Scribe|Eleven|HY[- ]?3D|SenseNova)(?:[ -]|\d|$)",re.I)
 def valid_watch_term(term):
     return isinstance(term,str) and len(term)<=80 and bool(MODEL_WATCH_NAME.match(term)) and bool(re.fullmatch(r"[\w .+\-]+",term)) and bool(re.search(r"\d",term))
+
+def official_watch_leads(pending,now):
+    """A dated explicit publisher announcement may initiate discovery, not release confirmation."""
+    out=[]
+    for row in pending or []:
+        if not isinstance(row,dict) or row.get("verificationStatus")!="pending" or row.get("updateType") not in {"release","model-release"}:
+            continue
+        # The digest includes only official-source candidates. Narrow this
+        # first extension to the known Seed audio publisher and exact version.
+        if row.get("modelFamilyId")!="seed-audio" or row.get("category")!="audio":
+            continue
+        try:
+            u=urlsplit(row.get("url") or "")
+            if u.scheme!="https" or u.hostname!="seed.bytedance.com" or u.username or u.password or u.port not in (None,443) or not re.match(r"^/(?:zh|en)/blog/",u.path):
+                continue
+            day=str(row.get("publishedAt") or "")[:10]
+            age=release_calendar_age(day,now)
+        except (TypeError,ValueError):
+            continue
+        if age is None or not 0<=age<FOLLOWUP_CALENDAR_DAYS:
+            continue
+        title=str(row.get("title") or "")
+        m=re.search(r"(?<![A-Za-z0-9])Seed[\s-]*Audio\s*(\d+(?:\.\d+){1,2})\s*正式发布[！!。.]?$",title,re.I)
+        if not m or re.search(r"预览|内测|灰度|即将|公测|传闻|preview|beta|coming soon",title,re.I):
+            continue
+        name="Seed Audio "+m.group(1)
+        out.append({"modelName":name,"modelFamilyId":"seed-audio",
+                    "modelVersionId":"watch-lead-"+m.group(1).replace(".","-"),
+                    "publishedAt":day,"category":"audio","url":row["url"],
+                    "verificationStatus":"pending","watchLead":True})
+    return out
+
 
 def model_watch_queries(releases,now):
     candidates=[]
@@ -52,12 +84,12 @@ def model_watch_queries(releases,now):
         age=release_calendar_age(day,now)
         if not (age is not None and 0<=age<FOLLOWUP_CALENDAR_DAYS and
                 row.get("category") in {"video","image","audio","music","tts","speech","audio-other","llm"} and
-                row.get("modelFamilyId") and row.get("modelVersionId") and row.get("verifiedAt") and
-                row.get("evidenceType") in {"official-release","official-model-card"} and
-                row.get("verificationStatus")!="pending" and url.scheme=="https" and url.hostname and
+                row.get("modelFamilyId") and row.get("modelVersionId") and
+                ((row.get("verifiedAt") and row.get("evidenceType") in {"official-release","official-model-card"} and row.get("verificationStatus")!="pending") or
+                 (row.get("watchLead") is True and row.get("verificationStatus")=="pending" and row.get("modelFamilyId")=="seed-audio")) and url.scheme=="https" and url.hostname and
                 not url.username and not url.password and valid_watch_term(name)):
             continue
-        key=(row["modelFamilyId"],row["modelVersionId"])
+        key=(row["modelFamilyId"],re.sub(r"[\s_-]+","",name.casefold()))
         if key in seen:
             continue
         seen.add(key)
@@ -71,7 +103,7 @@ def model_watch_queries(releases,now):
         for provider in ("AIHOT","AIPick"):
             out.append({"id":"model-watch-"+key+"-"+provider.lower(),"term":name,"label":name,"provider":provider,
                         "priority":-10 if primary else 10,"intervalMinutes":360 if primary else 720,"watchWindow":"primary-3d" if primary else "followup-7d","modelWatch":True,"modelFamilyId":row["modelFamilyId"],
-                        "modelVersionId":row["modelVersionId"],"publisherCalendarDay":day})
+                        "modelVersionId":row["modelVersionId"],"publisherCalendarDay":day,**({"watchLead":True} if row.get("watchLead") else {})})
     return out
 
 def model_watch_pattern(term):

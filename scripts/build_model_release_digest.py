@@ -121,6 +121,7 @@ def collect_pending(families: list, updates: list, confirmed: list, today: date,
             "publishedAt": published, "discoveredAt": discovered,
             "modelFamilyId": family["id"], "updateType": update.get("updateType"),
             "verificationStatus": "pending",
+            **({"modelVersion":update["modelVersion"]} if update.get("modelVersion") else {}),
         }
         old = candidates.get(key)
         if old is None or str(candidate.get("discoveredAt") or "") < str(old.get("discoveredAt") or ""):
