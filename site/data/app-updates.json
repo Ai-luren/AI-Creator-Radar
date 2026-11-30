@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-30T06:54:18+00:00",
+  "checkedAt": "2026-11-30T07:17:48+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -47,17 +47,27 @@
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-27T04:20:20+00:00",
           "lastObservedAt": "2026-11-30T01:02:50+00:00",
+          "visibleInLatestRead": false
+        },
+        "ios-2.4.4-2ffc51481cd881f2ec613180547277cdf06c2ca0978fba8c16da6eb9d20171df": {
+          "storeVersion": "2.4.4",
+          "storeVersionReleasedAt": "2026-11-30T02:07:46+00:00",
+          "notesSha256": "2ffc51481cd881f2ec613180547277cdf06c2ca0978fba8c16da6eb9d20171df",
+          "hasReleaseNotes": true,
+          "category": "app",
+          "claimType": "first-party-store-version",
+          "firstObservedAt": "2026-11-30T07:17:48+00:00",
+          "lastObservedAt": "2026-11-30T07:17:48+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-11-30T01:02:50+00:00",
-      "lastSuccessAt": "2026-11-30T01:02:50+00:00",
+      "checkedAt": "2026-11-30T07:17:48+00:00",
+      "lastSuccessAt": "2026-11-30T07:17:48+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-30T07:02:50.889380+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-11-30T13:17:48.435300+00:00"
     },
     {
       "id": "higgsfield-changelog",
@@ -7277,7 +7287,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-30T06:54:18+00:00",
+    "checkedAt": "2026-11-30T07:17:48+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9077,6 +9087,20 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
+    {
+      "id": "963308baf82708693c8865f204e698e1b90c7fde0ac5c83641626d4337fe4854",
+      "sourceId": "jimeng-ios-cn",
+      "sourceUrl": "https://apps.apple.com/cn/app/id6503676563",
+      "kind": "store-version-or-notes-changed",
+      "observedAt": "2026-11-30T07:17:48+00:00",
+      "releaseDate": null,
+      "storeVersion": "2.4.4",
+      "storeVersionReleasedAt": "2026-11-30T02:07:46+00:00",
+      "notesSha256": "2ffc51481cd881f2ec613180547277cdf06c2ca0978fba8c16da6eb9d20171df",
+      "hasReleaseNotes": true,
+      "category": "app",
+      "claimType": "first-party-store-version"
+    },
     {
       "id": "b0077473ae001db457a7429fa7db495c122c7a5512141f4d30fc77ceb9d04d9e",
       "sourceId": "shotlab-cli-releases",
@@ -17051,7 +17075,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 0,
+    "successfulThisRun": 1,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -17060,19 +17084,20 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "awaiting-aggregate": 3,
-      "interval-cooldown": 18,
+      "interval-cooldown": 17,
       "navigation-only": 12,
+      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 0,
-    "newObservedRecords": 0,
+    "attemptedDirectSources": 1,
+    "newObservedRecords": 1,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "platformCoverage": {
-    "checkedAt": "2026-11-30T06:54:21+00:00",
+    "checkedAt": "2026-11-30T07:17:52+00:00",
     "window": "7d",
     "sources": [
       {
@@ -17085,7 +17110,7 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-30T06:45:01+00:00",
+        "fetchedAt": "2026-11-30T07:17:42+00:00",
         "selectedItems": 30,
         "hotTopics": 7,
         "errors": [],
@@ -17097,7 +17122,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 16,
+        "originalCount": 17,
         "providers": [
           "AIPick"
         ],
@@ -17183,7 +17208,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 4,
+        "originalCount": 3,
         "providers": [
           "AIPick"
         ],
