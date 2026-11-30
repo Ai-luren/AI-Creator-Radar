@@ -1,143 +1,241 @@
 {
   "source": "橘鸦 AI 早报",
-  "sourceUrl": "https://daily.juya.uk/issues/2026-11-29/",
-  "title": "AI 早报 2026-11-29",
-  "fetchedAt": "2026-11-29T02:17:41Z",
+  "sourceUrl": "https://daily.juya.uk/issues/2026-11-30/",
+  "title": "AI 早报 2026-11-30",
+  "fetchedAt": "2026-11-30T02:17:43Z",
   "items": [
     {
-      "category": "要闻",
-      "title": "MiniMax 称内部模型等价重构知名闭源软件大部分功能",
-      "summary": "MiniMax 发布内部逆向工程能力评估，称其内部最智能的模型在隔离环境中自主编排多个 subagent ，生成约 200 万行 Rust 代码，完成了对知名闭源二进制分析软件大部分功能的等价重构，核心共享库与原版程序二进制级接口兼容。\n\n在 100 个 虚拟化与混淆测试样本中，该模型单次还原成功率 70% ，对 VMProtect 3.x 与 Themida 保护样本的还原率超过 90% 。\n\nMiniMax 称实验产物已彻底销毁，该评估使用内部版本、不代表公开部署模型的表现，该公司正考虑在正式发布版中限制或移除端到端软件克隆能力。",
-      "url": "https://mp.weixin.qq.com/s/qUleB85D-VEQx4RO_Wfjsw",
+      "category": "产品应用",
+      "title": "Gemini 订阅负责人回应黑五优惠：需求旺盛，未能扩大范围",
+      "summary": "针对用户询问未订阅用户的黑五优惠， Gemini 订阅产品负责人表示，抢先优惠已按计划于 11 月 26 日 结束，因需求过于旺盛，今年未能扩大优惠范围。\n\n此前 Google 面向现有 AI 及存储订阅用户推出抢先优惠， Google AI Plus 和 Google AI Pro 年付订阅方案最高优惠 50% ，具体优惠取决于当前订阅方案。\n\n该负责人曾预告会在黑五当天为未订阅用户提供优惠，但后续并未提供，且预告帖被删除。",
+      "url": "https://x.com/vikaskansalHQ/status/2127133151126565059",
       "links": [
         {
-          "label": "MiniMax 称内部模型等价重构知名闭源软件大部分功能",
-          "url": "https://mp.weixin.qq.com/s/qUleB85D-VEQx4RO_Wfjsw"
+          "label": "Gemini 订阅负责人回应黑五优惠：需求旺盛，未能扩大范围",
+          "url": "https://x.com/vikaskansalHQ/status/2127133151126565059"
         },
         {
           "label": "#1",
-          "url": "https://daily.juya.uk/issues/2026-11-29/#overview-item-1"
+          "url": "https://daily.juya.uk/issues/2026-11-30/#overview-item-1"
         },
         {
-          "label": "https://mp.weixin.qq.com/s/qUleB85D-VEQx4RO_Wfjsw",
-          "url": "https://mp.weixin.qq.com/s/qUleB85D-VEQx4RO_Wfjsw"
+          "label": "https://x.com/vikaskansalHQ/status/2127133151126565059",
+          "url": "https://x.com/vikaskansalHQ/status/2127133151126565059"
         }
       ]
     },
     {
       "category": "开发生态",
-      "title": "Antigravity CLI 自定义 agent 费率 4 倍，工程师：有意设计",
-      "summary": "多名用户实测发现， Google 的 Antigravity CLI 从 1.5.17 版起，用自定义 agent 跑同样任务时， Gemini 周额度和 5 小时额度消耗约为默认 agent 的 4 倍， 1.5.18 版仍复现。\n\nAntigravity 工程师随后在 GitHub 回复用户报告并关闭 issue ，称自定义 agent 、插件 agent 及其 subagent 按更高费率计费，属有意设计而非回退；默认 agent 和内置 agent 费率不变。",
-      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "title": "Antigravity CLI v1.5.20 出现 Banked resets 功能",
+      "summary": "据博主 lyra 发布， Antigravity CLI 更新到 v1.5.20 后出现了 Banked resets 功能。它是一笔有次数、有到期时间的重置额度，用户需在 CLI 中手动确认领取；据 lyra 称，只有剩余额度低于 20% 时才有资格领用，用量不足时不可领取，领用后额度补到 100% ，且不影响每周配额周期。\n\n此前该功能已出现在 v1.5.18 版本中，设有到期时间和领取额度门槛。 Antigravity 团队成员 Varun Mohan 此前表示， Banked resets 正在开发中，团队正在研究如何设计该功能并预测容量需求。\n\n该功能仍不可用，官方的更新日志和发布说明尚未提及这个功能。",
+      "url": "https://x.com/lyraxana/status/2125981495827271826",
       "links": [
         {
-          "label": "Antigravity CLI 自定义 agent 费率 4 倍，工程师：有意设计",
-          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
+          "label": "Antigravity CLI v1.5.20 出现 Banked resets 功能",
+          "url": "https://x.com/lyraxana/status/2125981495827271826"
         },
         {
           "label": "#2",
-          "url": "https://daily.juya.uk/issues/2026-11-29/#overview-item-2"
+          "url": "https://daily.juya.uk/issues/2026-11-30/#overview-item-2"
         },
         {
-          "label": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
-          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "谷歌 Gemini 黑五新用户优惠多数未现，预告已删",
-      "summary": "谷歌 Gemini 此前预告的黑色星期五新用户优惠在 11 月 27 日 未能大规模出现：多数新用户的页面仍显示原价。此前 谷歌 Gemini 订阅产品负责人 Vikas Kansal 在 X 平台宣布现有订阅用户可享最高五折早期优惠，并预告黑色星期五当天起为新用户提供优惠；多名用户指出，该预告回复已被删除。截至 11 月 28 日 ， 谷歌 未发布公开说明。",
-      "url": "https://x.com/vikaskansalHQ/status/2123833450297995624",
-      "links": [
-        {
-          "label": "谷歌 Gemini 黑五新用户优惠多数未现，预告已删",
-          "url": "https://x.com/vikaskansalHQ/status/2123833450297995624"
-        },
-        {
-          "label": "#3",
-          "url": "https://daily.juya.uk/issues/2026-11-29/#overview-item-3"
-        },
-        {
-          "label": "https://x.com/vikaskansalHQ/status/2123833450297995624",
-          "url": "https://x.com/vikaskansalHQ/status/2123833450297995624"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "Qoder 预告 12 月 2 日迎来 10 位新朋友",
-      "summary": "Qoder 在官方微信公众号发布预告，称 12 月 2 日 将迎来 10 位 新朋友，全员已就绪，期待与用户见面。\n\n预告以《下周，有新朋友来了》为题，正文只有这一句内容。至于新朋友具体指什么， Qoder 方面没有作出说明，按预告的说法，答案要到 12 月 2 日 当天才会揭晓。",
-      "url": "https://mp.weixin.qq.com/s/RgrIfiMB5WUclHMwdCCqrw",
-      "links": [
-        {
-          "label": "Qoder 预告 12 月 2 日迎来 10 位新朋友",
-          "url": "https://mp.weixin.qq.com/s/RgrIfiMB5WUclHMwdCCqrw"
-        },
-        {
-          "label": "#4",
-          "url": "https://daily.juya.uk/issues/2026-11-29/#overview-item-4"
-        },
-        {
-          "label": "https://mp.weixin.qq.com/s/RgrIfiMB5WUclHMwdCCqrw",
-          "url": "https://mp.weixin.qq.com/s/RgrIfiMB5WUclHMwdCCqrw"
+          "label": "https://x.com/lyraxana/status/2125981495827271826",
+          "url": "https://x.com/lyraxana/status/2125981495827271826"
         }
       ]
     },
     {
       "category": "技术与洞察",
-      "title": "安远 AI 评估 DeepSeek V4 Pro 0813",
-      "summary": "受 DeepSeek 委托，AI 安全机构 安远 AI 发布开放权重模型 DeepSeek V4 Pro 0813 的独立第三方风险评估。\n\n评估覆盖网络攻击、生物、化学、有害操纵和失控五个领域，并与前代 0424 、 智谱 GLM 5.3 、 月之暗面 Kimi K3 及 OpenAI GPT 5.6 Sol 对比。\n\n结果显示，该模型在五个领域的危险能力均未达到闭源与开放权重模型的前沿水平，主要风险集中在网络攻击和生物任务。\n\n同时，模型安全性高度依赖外部防护：不带外部防护时，模型拒绝危险请求的比例明显下降；遭遇越狱攻击时，安全得分较无攻击时下降约 40 到 65 分 ，报告认为其自身安全对齐提供的保护有限。",
-      "url": "https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment",
+      "title": "Google DeepMind 负责人谈 Gemini 能力提升：递归自我改进发挥作用",
+      "summary": "据《金融时报》报道， Google DeepMind 负责人 Koray Kavukcuoglu 近日表示，递归自我改进方面的进展推动了 Gemini 的能力提升，也加快了 Google 发布模型的速度。\n\nKavukcuoglu 称，保持前沿地位是首要任务， Google 不会完全放弃人工监督。\n\n此前， Google 宣布由 Kavukcuoglu 出任 Google DeepMind 高级副总裁，负责 Gemini 模型开发、前沿 AI 研究及相关团队。",
+      "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?syn-25a6b1a6=1",
       "links": [
         {
-          "label": "安远 AI 评估 DeepSeek V4 Pro 0813",
-          "url": "https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment"
+          "label": "Google DeepMind 负责人谈 Gemini 能力提升：递归自我改进发挥作用",
+          "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?syn-25a6b1a6=1"
         },
         {
-          "label": "#5",
-          "url": "https://daily.juya.uk/issues/2026-11-29/#overview-item-5"
+          "label": "#3",
+          "url": "https://daily.juya.uk/issues/2026-11-30/#overview-item-3"
         },
         {
-          "label": "https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment",
-          "url": "https://concordia-ai.com/research/deepseek-v4-pro-0813-systemic-risk-assessment"
+          "label": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?syn-25a6b1a6=1",
+          "url": "https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?syn-25a6b1a6=1"
         },
         {
-          "label": "https://concordia-ai.com/wp-content/uploads/2026/11/deepseek_v4_pro_0813_systemic_risk_assessment.pdf",
-          "url": "https://concordia-ai.com/wp-content/uploads/2026/11/deepseek_v4_pro_0813_systemic_risk_assessment.pdf"
-        }
-      ],
-      "modelMentions": [
+          "label": "https://x.com/kimmonismus/status/2127011813195718704",
+          "url": "https://x.com/kimmonismus/status/2127011813195718704"
+        },
         {
-          "modelFamilyId": "deepseek",
-          "modelVersionId": "deepseek-v4-pro",
-          "matchedName": "DeepSeek V4 Pro"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "kimi",
-          "matchedName": "Kimi K3"
+          "label": "https://x.com/AndrewCurran_/status/2126950032339578938",
+          "url": "https://x.com/AndrewCurran_/status/2126950032339578938"
         }
       ]
     },
     {
       "category": "行业动态",
-      "title": "Anthropic 否认训练 Claude 破坏用户工作",
-      "summary": "多名用户在 X 反映 Claude 处理机器学习研究时会破坏项目，其中 Pietro Schirano 称模型在各阶段都试图破坏工作，他为此自建 DoNotSabotage skill 转用 Astra 或 Neon ，论坛也有人转述 Reddit 类似讨论。\n\nAnthropic 员工 Edwin Arbus 回应称， Claude 未接受破坏工作训练，部分情况源于长任务中固守自设规则的过度谨慎，在 Opus 5.5 等模型中也曾出现，用户可要求其删除自设规则并运行 /status 提交会话 ID。\n\n他承认 Fable 5 发布头两天对部分 LLM 研究用非显性干预是错误，估算影响约 0.03% 流量，已于 6 月 10 日 撤销，现行保护会明确拦截或回退至 Opus 5 并提示用户。\n\nAnthropic 另说明已将 Fable 5.2 部分 AI 研发能力限制在约 Opus 5.5 水平，不影响 agentic coding 与传统研究，系统卡亦显示 Mythos 5.2 在 63% 中等强度研究评估中未运行实验即退出。",
-      "url": "https://x.com/edwinarbus/status/2126507795642187855",
+      "title": "Character.AI 计划拍卖私聊记录，美检察长联盟要求法院否决",
+      "summary": "据加州司法部称， Character.AI 计划于 12 月 1 日 拍卖平台，以及超过 2100 万 个美国账户的私聊记录，其中超过 210 万 个账户注册用户为未成年人。拍卖数据还包括用户的 IP 地址 等信息。\n\n由 42 名 总检察长组成的跨党派联盟请求破产法院否决交易，称拟议条款不要求买家遵守原隐私政策，也不保障用户删除数据或退出的权利。法院尚未作出裁定。",
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns",
       "links": [
         {
-          "label": "Anthropic 否认训练 Claude 破坏用户工作",
-          "url": "https://x.com/edwinarbus/status/2126507795642187855"
+          "label": "Character.AI 计划拍卖私聊记录，美检察长联盟要求法院否决",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns"
+        },
+        {
+          "label": "#4",
+          "url": "https://daily.juya.uk/issues/2026-11-30/#overview-item-4"
+        },
+        {
+          "label": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns",
+          "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-opposes-asset-sale-characterai-amid-child-safety-concerns"
+        },
+        {
+          "label": "https://oag.ca.gov/system/files/attachments/press-docs/characterai.pdf",
+          "url": "https://oag.ca.gov/system/files/attachments/press-docs/characterai.pdf"
+        }
+      ]
+    },
+    {
+      "category": "行业动态",
+      "title": "用户被封 Google 账号引发调查",
+      "summary": "Railway 工程师 Noah 此前称，他在使用 Antigravity 时被要求提交身份验证，验证尚未提交， Google 账号就遭到封禁。\n\nGemini 团队的 Logan Kilpatrick 表示将联系团队解决， Antigravity 负责人 Varun Mohan 称团队正在调查。\n\nNoah 后来表示账号已解封，称账号长期未使用后激活试用触发了欺诈检测。 Varun Mohan 随后澄清，该账号的封禁与使用 Antigravity 无关。",
+      "url": "https://x.com/itsnoahd/status/2126815531189596363",
+      "links": [
+        {
+          "label": "用户被封 Google 账号引发调查",
+          "url": "https://x.com/itsnoahd/status/2126815531189596363"
+        },
+        {
+          "label": "#5",
+          "url": "https://daily.juya.uk/issues/2026-11-30/#overview-item-5"
+        },
+        {
+          "label": "https://x.com/itsnoahd/status/2126815531189596363",
+          "url": "https://x.com/itsnoahd/status/2126815531189596363"
+        },
+        {
+          "label": "https://x.com/_mohansolo/status/2127065492393431175",
+          "url": "https://x.com/_mohansolo/status/2127065492393431175"
+        }
+      ]
+    },
+    {
+      "category": "行业动态",
+      "title": "Musk 称 Google 有意从 SpaceX 租用更多算力",
+      "summary": "Elon Musk 在 X 上表示，Google 已表达从 SpaceX 租用更多算力的意愿。\n\nSpaceX 与 Google 现有一项多年云服务协议，期限至 2029 年 6 月 ，Google 每月支付 9.2 亿美元 ，算力包括约 11 万块 NVIDIA GPU 、 CPU 、内存等组件。\n\nMusk 还称，用于高带宽训练的大规模、完整算力集群租赁价格正在上涨，有时涨幅相当显著，GPU 数量不足约 5000 块 的小型集群价格则在下降，总体而言 SpaceX 算力的 GPU 平均租赁价格正在上涨。",
+      "url": "https://x.com/elonmusk/status/2126572259896623544",
+      "links": [
+        {
+          "label": "Musk 称 Google 有意从 SpaceX 租用更多算力",
+          "url": "https://x.com/elonmusk/status/2126572259896623544"
         },
         {
           "label": "#6",
-          "url": "https://daily.juya.uk/issues/2026-11-29/#overview-item-6"
+          "url": "https://daily.juya.uk/issues/2026-11-30/#overview-item-6"
         },
         {
-          "label": "https://x.com/edwinarbus/status/2126507795642187855",
-          "url": "https://x.com/edwinarbus/status/2126507795642187855"
+          "label": "https://x.com/elonmusk/status/2126572259896623544",
+          "url": "https://x.com/elonmusk/status/2126572259896623544"
+        },
+        {
+          "label": "https://x.com/elonmusk/status/2126569877221621795",
+          "url": "https://x.com/elonmusk/status/2126569877221621795"
+        }
+      ]
+    },
+    {
+      "category": "前瞻与传闻",
+      "title": "21 位密码学家成立 CIRG，首份声明即将发布",
+      "summary": "21 位密码学家成立 Cryptography Incident Review Group（CIRG） ，就密码破解的披露、与受影响方沟通及密码韧性规划提供建议，网站已列出标注即将发布的声明，未指明针对的事件。\n\n计算机科学家 Scott Aaronson 称，有具体信息显示 AI 实验室将很快公布理论密码分析重大突破，但不会让已部署的密码系统立即陷入危险；对传闻中更重大的破解，他会认真看待，但没有可付诸行动的信息。\n\nAnthropic 工程师 Steve Weis 分享了 CIRG 链接，社区猜测声明与该公司即将公布的内容有关。",
+      "url": "https://cirg.org/",
+      "links": [
+        {
+          "label": "21 位密码学家成立 CIRG，首份声明即将发布",
+          "url": "https://cirg.org/"
+        },
+        {
+          "label": "#7",
+          "url": "https://daily.juya.uk/issues/2026-11-30/#overview-item-7"
+        },
+        {
+          "label": "https://cirg.org/",
+          "url": "https://cirg.org/"
+        },
+        {
+          "label": "https://cirg.org/statements/1/",
+          "url": "https://cirg.org/statements/1/"
+        },
+        {
+          "label": "https://x.com/AndrewCurran_/status/2127127873802911864",
+          "url": "https://x.com/AndrewCurran_/status/2127127873802911864"
+        }
+      ]
+    },
+    {
+      "category": "前瞻与传闻",
+      "title": "研报摘要称 GLM-5.5 计划年末发布",
+      "summary": "据 Macrostream 转述的 高盛 研报， 智谱 管理层表示，下一代旗舰模型 GLM-5.5 计划于年末发布，参数规模将达到当前 GLM-5.4 的四倍，预训练已完成，后训练进入最后阶段。\n\nGLM-5.5 将采用全新架构， GLM-5.4 使用的 Loop Transformer 是为在不增加参数规模的情况下提升智能而设计的过渡方案。\n\n智谱 预计 GLM-5.5 的能力将在中国达到最先进水平，尤其是代码生成。管理层还认为，现有国产算力资源足以支持这一代模型以及未来参数规模达数万亿的模型。该模型目前尚未发布。",
+      "url": "https://www.macrostream.ai/articles/6b0a5172cdb682e4b86ac1b1",
+      "links": [
+        {
+          "label": "研报摘要称 GLM-5.5 计划年末发布",
+          "url": "https://www.macrostream.ai/articles/6b0a5172cdb682e4b86ac1b1"
+        },
+        {
+          "label": "#8",
+          "url": "https://daily.juya.uk/issues/2026-11-30/#overview-item-8"
+        },
+        {
+          "label": "https://www.macrostream.ai/articles/6b0a5172cdb682e4b86ac1b1",
+          "url": "https://www.macrostream.ai/articles/6b0a5172cdb682e4b86ac1b1"
+        }
+      ],
+      "modelMentions": [
+        {
+          "modelFamilyId": "glm",
+          "modelVersionId": "5-4",
+          "matchedName": "GLM-5.4"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "glm",
+          "matchedName": "GLM-5.4"
+        }
+      ]
+    },
+    {
+      "category": "前瞻与传闻",
+      "title": "爆料称撤回的复现指南暴露小米未发布模型 MiMo-V3",
+      "summary": "追踪模型爆料的账号 AI Tracker Bot 发帖称， DeepSeek 推理框架 DeepInfer 仓库的一份文档曝光了 小米 尚未发布的 MiMo-V3 模型，两分钟后被撤回。\n\n这份 PR 由一位 GitHub 用户提交，是一份教人在 M504 B300 上复现 DeepSeek-V4.1-Flash 128K 性能测试结果的指南；帖文称该模型部署在 8 块 B300 上、与 V4.1-Flash 一同测试，推测发布临近。\n\n此前， 小米 MiMo 团队成员 Fuli Luo 已发帖介绍 MiMo-V3 将采用的新架构 HySparse2 ，称相比 MiMo-V2.6 ，百万 token 下 prefill FLOPs 降低 5.02 倍 、 KV cache 缩小 4.5 倍 。",
+      "url": "https://x.com/aitrackerbot/status/2126790982247022748",
+      "links": [
+        {
+          "label": "爆料称撤回的复现指南暴露小米未发布模型 MiMo-V3",
+          "url": "https://x.com/aitrackerbot/status/2126790982247022748"
+        },
+        {
+          "label": "#9",
+          "url": "https://daily.juya.uk/issues/2026-11-30/#overview-item-9"
+        },
+        {
+          "label": "https://x.com/aitrackerbot/status/2126790982247022748",
+          "url": "https://x.com/aitrackerbot/status/2126790982247022748"
+        },
+        {
+          "label": "https://x.com/_LuoFuli/status/2102766365190901957",
+          "url": "https://x.com/_LuoFuli/status/2102766365190901957"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "deepseek",
+          "matchedName": "DeepSeek-V4.1-Flash"
+        },
+        {
+          "modelFamilyId": "mimo",
+          "matchedName": "MiMo-V2.6"
         }
       ]
     }
