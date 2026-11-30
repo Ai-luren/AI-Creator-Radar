@@ -148,6 +148,11 @@ except ModuleNotFoundError:
         retryable_source_error,
     )
 
+try:
+    from scripts.snapshot_io import load_json, write_json
+except ModuleNotFoundError:
+    from snapshot_io import load_json, write_json
+
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_FILE = ROOT / "config" / "model-sources.json"
 MODELS_FILE = ROOT / "site" / "data" / "models.json"
@@ -157,22 +162,6 @@ STATE_FILE = ROOT / "site" / "data" / "model-monitor-state.json"
 MAX_BYTES = 6 * 1024 * 1024
 RETENTION_DAYS = 730
 USER_AGENT = "AI-Creator-Radar/2.0 (+https://github.com/Ai-luren/AI-Creator-Radar)"
-
-def load_json(path: Path, fallback):
-    try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
-        return fallback
-
-
-def write_json(path: Path, payload) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    rendered = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as tmp:
-        tmp.write(rendered)
-        temp_path = Path(tmp.name)
-    temp_path.replace(path)
-
 
 class SameHostRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
