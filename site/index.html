@@ -804,10 +804,11 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
       <button data-view="feeds" aria-label="行业简报" title="行业简报"><span class="nav-icon" data-icon="newspaper"></span><span class="nav-text">行业简报</span></button>
       <button data-view="social" aria-label="官方账号监控" title="官方账号监控"><span class="nav-icon" data-icon="megaphone"></span><span class="nav-text">官方账号监控</span></button>
     </nav></section>
-    <section class="nav-group" data-nav-group="research"><button type="button" class="nav-label nav-group-toggle" data-nav-group-toggle="research" aria-controls="nav-research" aria-expanded="true"><span>模型研究</span><span data-icon="down"></span></button><nav class="nav" id="nav-research" aria-label="模型研究">
+    <section class="nav-group" data-nav-group="research"><button type="button" class="nav-label nav-group-toggle" data-nav-group-toggle="research" aria-controls="nav-research" aria-expanded="true"><span>模型与研发</span><span data-icon="down"></span></button><nav class="nav" id="nav-research" aria-label="模型与研发">
       <button data-view="models" aria-label="模型库" title="模型库"><span class="nav-icon" data-icon="layers"></span><span class="nav-text">模型库</span></button>
       <button data-view="rankings" aria-label="能力榜单" title="能力榜单"><span class="nav-icon" data-icon="chart"></span><span class="nav-text">能力榜单</span></button>
       <button data-view="topics" aria-label="厂商发展史" title="厂商发展史"><span class="nav-icon" data-icon="history"></span><span class="nav-text">厂商发展史</span></button>
+      <button data-view="opensource" aria-label="开源创新雷达" title="开源创新雷达"><span class="nav-icon" data-icon="code"></span><span class="nav-text">开源创新雷达</span></button>
     </nav></section>
     <section class="nav-group" data-nav-group="resources"><button type="button" class="nav-label nav-group-toggle" data-nav-group-toggle="resources" aria-controls="nav-resources" aria-expanded="true"><span>创作资源</span><span data-icon="down"></span></button><nav class="nav" id="nav-resources" aria-label="创作资源">
       <button data-view="platforms" aria-label="创作工具" title="创作工具"><span class="nav-icon" data-icon="wand"></span><span class="nav-text">创作工具</span></button>
@@ -886,17 +887,17 @@ function empty(t){return '<div class="empty">'+esc(t)+'</div>'}
 function daysSince(value){return calendarAge(value,new Date())}
 var state={view:'overview',query:'',overviewReady:false,dataReady:false,indexReady:false,dataErrors:{},models:[],platforms:[],opportunityData:{items:[],discoverySources:[]},promptTemplates:{items:[]},resourceSources:{},creatorLinkStatus:{results:[]},opportunityDiscovery:{sources:[],programSignals:[],candidates:[]},opportunityTab:'contests',opportunityRegion:'all',opportunityCategory:'all',opportunityStatus:'all',programKind:'all',tutorials:[],modelPractice:{items:[]},modelResourceStatus:{},chronicleSync:{},modelPracticeType:'all',practiceCategory:'视频',maomuRankings:{categories:[]},referenceRankings:{boards:[]},unifiedRankings:{categories:[]},topics:[],feedItems:[],aihotDaily:{items:[],fetchedAt:'',title:''},juyaDaily:{items:[],fetchedAt:'',title:''},briefingTab:'competitors',briefingCategory:'all',aihot:{items:[],status:'idle',updatedAt:'',checkedAt:'',error:'',etag:''},aihotTopics:{},social:{brands:[],posts:[]},modelReleases:[],modelReleaseData:null,modelMonitorStatus:null,releaseCategory:'all',releaseMode:'confirmed',releaseSort:'date',releaseWindow:'7',modelCategory:'video',regionFilter:'all',accessFilter:'all',modelSort:'recent',modelGrouping:'flat',selectedModelId:null,selectedVersionId:null,routeNotice:'',modelDetailReturn:null,rankTab:'image',rankVideoTask:'text-to-video-audio',platformCategory:'video',socialRegion:'all',socialCategory:'all',socialView:'brands',activeTopic:null,topicCategory:'all',topicYear:'all',topicReview:'all'};
 var content=document.getElementById('content');
-var labels={overview:'今日概览',today:'近期上新',models:'模型库',practice:'案例与教程',rankings:'能力榜单',feeds:'行业简报',topics:'厂商发展史',social:'官方账号监控',platforms:'创作工具',opportunities:'创作机会'};
-var routeFields={overview:[],today:['releaseCategory','releaseMode','releaseSort','releaseWindow'],models:['modelCategory','regionFilter','accessFilter','modelSort','modelGrouping'],practice:['practiceCategory','modelPracticeType'],rankings:['rankTab','rankVideoTask'],feeds:['briefingTab','briefingCategory'],topics:['activeTopic','topicCategory','topicYear','topicReview'],social:['socialRegion','socialCategory','socialView'],platforms:['platformCategory'],opportunities:['opportunityTab','opportunityRegion','opportunityCategory','opportunityStatus','programKind']};
+var labels={overview:'今日概览',today:'近期上新',models:'模型库',practice:'案例与教程',rankings:'能力榜单',feeds:'行业简报',topics:'厂商发展史',social:'官方账号监控',platforms:'创作工具',opensource:'开源创新雷达',opportunities:'创作机会'};
+var routeFields={overview:[],today:['releaseCategory','releaseMode','releaseSort','releaseWindow'],models:['modelCategory','regionFilter','accessFilter','modelSort','modelGrouping'],practice:['practiceCategory','modelPracticeType'],rankings:['rankTab','rankVideoTask'],feeds:['briefingTab','briefingCategory'],topics:['activeTopic','topicCategory','topicYear','topicReview'],social:['socialRegion','socialCategory','socialView'],platforms:['platformCategory'],opensource:[],opportunities:['opportunityTab','opportunityRegion','opportunityCategory','opportunityStatus','programKind']};
 var routeNames={releaseCategory:'category',releaseMode:'status',releaseSort:'sort',releaseWindow:'days',modelCategory:'category',regionFilter:'region',accessFilter:'access',modelSort:'sort',modelGrouping:'group',practiceCategory:'category',modelPracticeType:'type',rankTab:'category',rankVideoTask:'task',briefingTab:'briefing',briefingCategory:'category',activeTopic:'topic',topicCategory:'category',topicYear:'year',topicReview:'review',socialRegion:'platform',socialCategory:'category',socialView:'tab',platformCategory:'category',opportunityTab:'tab',opportunityRegion:'region',opportunityCategory:'category',opportunityStatus:'status',programKind:'kind'};
 var routeDefaults={};Object.values(routeFields).flat().forEach(function(k){routeDefaults[k]=state[k]});
-var routeChoices={releaseCategory:['all','video','image','llm','music','tts','audio','speech','audio-other'],releaseMode:['confirmed','apps'],releaseSort:['priority','date'],releaseWindow:['7','30'],modelCategory:['video','image','music','audio','tts','llm','speech','audio-other'],regionFilter:['all','中国','海外'],accessFilter:['all','开源权重','闭源'],modelSort:['priority','vendor','name','coverage','recent'],modelGrouping:['vendor','flat'],practiceCategory:['图片','视频','大语言模型','音乐','音频','语音','综合音频','全部音频'],modelPracticeType:['all','model','demo','tutorial','prompt','select'],briefingTab:['combined','competitors','innovation','matrix','vendors','hot','cases','aihot','juya','selected'],briefingCategory:['all','focus','模型','产品','行业','研究','观点','其他'],topicCategory:['all','image','video','audio','llm','music','speech','audio-other','integration','workflow','tools','delivery','other'],topicReview:['all','verified'],socialView:['brands'],platformCategory:['image','video','music','text','aggregate','social','opensource'],opportunityTab:['contests','programs'],opportunityRegion:['all','domestic','overseas','global'],opportunityCategory:['all','video','image','music'],opportunityStatus:['all','window','closed','unknown'],programKind:['all','cpp','other']};
+var routeChoices={releaseCategory:['all','video','image','llm','music','tts','audio','speech','audio-other'],releaseMode:['confirmed','apps'],releaseSort:['priority','date'],releaseWindow:['7','30'],modelCategory:['video','image','music','audio','tts','llm','speech','audio-other'],regionFilter:['all','中国','海外'],accessFilter:['all','开源权重','闭源'],modelSort:['priority','vendor','name','coverage','recent'],modelGrouping:['vendor','flat'],practiceCategory:['图片','视频','大语言模型','音乐','音频','语音','综合音频','全部音频'],modelPracticeType:['all','model','demo','tutorial','prompt','select'],briefingTab:['combined','competitors','innovation','matrix','vendors','hot','cases','aihot','juya','selected'],briefingCategory:['all','focus','模型','产品','行业','研究','观点','其他'],topicCategory:['all','image','video','audio','llm','music','speech','audio-other','integration','workflow','tools','delivery','other'],topicReview:['all','verified'],socialView:['brands'],platformCategory:['image','video','music','text','aggregate','social'],opportunityTab:['contests','programs'],opportunityRegion:['all','domestic','overseas','global'],opportunityCategory:['all','video','image','music'],opportunityStatus:['all','window','closed','unknown'],programKind:['all','cpp','other']};
 var restoringRoute=false,routeScroll=null,routeFocus=null;
 function routeString(p,k){return String(p.get(k)||'').slice(0,180)}
 function routeId(v){return /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,160}$/.test(v||'')?v:null}
 function applyRoute(search){
  state.routeNotice='';
- var p=new URLSearchParams(search),v=p.get('view');if(v==='evaluations')v='today';state.view=Object.prototype.hasOwnProperty.call(labels,v)?v:'overview';
+ var p=new URLSearchParams(search),v=p.get('view');if(v==='evaluations')v='today';if(v==='platforms'&&p.get('category')==='opensource')v='opensource';state.view=Object.prototype.hasOwnProperty.call(labels,v)?v:'overview';
  Object.keys(routeDefaults).forEach(function(k){state[k]=routeDefaults[k]});
  (routeFields[state.view]||[]).forEach(function(k){var value=routeString(p,routeNames[k]);if(!value)return;if(routeChoices[k]&&!routeChoices[k].includes(value))return;if(k==='activeTopic'){state[k]=routeId(value);return}state[k]=value});
  state.query=routeString(p,'q');state.selectedModelId=routeId(p.get('model'));state.selectedVersionId=state.selectedModelId?routeId(p.get('version')):null;state.modelDetailReturn=null;
@@ -956,9 +957,10 @@ var viewData={
  topics:['topics','chronicle','models','appUpdates'],
  social:['social'],
  platforms:['platforms'],
+ opensource:['repoRadar'],
  opportunities:['contests','platforms','creatorStatus','creatorDiscovery']
 };
-function currentDataKeys(){return Array.from(new Set((viewData[state.view]||viewData.overview).concat(state.view==='today'&&state.releaseMode==='apps'?['appUpdates']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['aipick']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='innovation'?['release','appUpdates','aipick','repoRadar']:[],state.view==='feeds'&&state.briefingTab==='matrix'?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='competitors'?['release','social']:[],state.view==='feeds'&&state.briefingTab==='hot'?['release','social']:[],state.view==='platforms'&&state.platformCategory==='opensource'?['repoRadar']:[],state.selectedModelId?viewData.models:[])))}
+function currentDataKeys(){return Array.from(new Set((viewData[state.view]||viewData.overview).concat(state.view==='today'&&state.releaseMode==='apps'?['appUpdates']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['aipick']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='innovation'?['release','appUpdates','aipick','repoRadar']:[],state.view==='feeds'&&state.briefingTab==='matrix'?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='competitors'?['release','social']:[],state.view==='feeds'&&state.briefingTab==='hot'?['release','social']:[],state.selectedModelId?viewData.models:[])))}
 function requestData(key){
  if(dataRequests[key])return dataRequests[key];
  var spec=dataFiles[key],name=spec[0],options={cache:'no-cache'};
@@ -989,7 +991,7 @@ async function loadData(){
 
 function setView(v,options){
  if(!Object.prototype.hasOwnProperty.call(labels,v))return;
- options=options||{};saveRoute(false);
+ options=options||{};if(v==='platforms'&&options.platformCategory==='opensource')v='opensource';saveRoute(false);
  if(state.view!==v||options.activeTopic!==undefined){state.query='';document.getElementById('searchInput').value=''}
  state.view=v;state.routeNotice='';state.selectedModelId=null;state.selectedVersionId=null;state.modelDetailReturn=null;state.activeTopic=null;
  Object.keys(options).forEach(function(k){if((routeFields[v]||[]).includes(k)||k==='query')state[k]=k==='socialView'?'brands':options[k]});
@@ -1031,6 +1033,7 @@ function render(){
  else if(state.view==='topics')content.innerHTML=topicsPage();
  else if(state.view==='social')content.innerHTML=socialPage();
  else if(state.view==='platforms')content.innerHTML=platformsPage();
+ else if(state.view==='opensource')content.innerHTML=repositoryRadarPage();
  else if(state.view==='opportunities')content.innerHTML=opportunitiesPage();
  else content.innerHTML=overviewPage();
  if(state.view!=='overview'||state.selectedModelId){
@@ -1664,11 +1667,10 @@ function platformHasOfficialEntry(platform){
 }
 function visiblePlatformItems(){return (state.platforms||[]).filter(platformHasOfficialEntry)}
 function platformsPage(){
- var cats=[['image','图像','image'],['video','视频','video'],['music','音乐','music'],['text','文字','type'],['aggregate','聚合平台','layers'],['social','社交媒体','megaphone'],['opensource','开源创新雷达','layers']];
+ var cats=[['image','图像','image'],['video','视频','video'],['music','音乐','music'],['text','文字','type'],['aggregate','聚合平台','layers'],['social','社交媒体','megaphone']];
  if(!cats.some(function(x){return x[0]===state.platformCategory}))state.platformCategory='video';
  var visible=visiblePlatformItems(),favorites=platformFavorites(),items=visible.filter(function(p){return (p.categories||[]).indexOf(state.platformCategory)>=0&&matches([p.name,p.type,p.note].join(' '))});items.sort(function(a,b){return Number(favorites.includes(b.id))-Number(favorites.includes(a.id))||Number(b.status==='常用')-Number(a.status==='常用')});
  var tabs=cats.map(function(x){return '<button class="platform-tab '+(state.platformCategory===x[0]?'active':'')+'" aria-pressed="'+(state.platformCategory===x[0])+'" data-platform-cat="'+x[0]+'">'+icon(x[2])+x[1]+'</button>'}).join('');
- if(state.platformCategory==='opensource')return repositoryRadarPage(tabs);
  var category=cats.find(function(x){return x[0]===state.platformCategory})[1];
  return pageHead('创作工具','常用与收藏优先 · 直达官方平台。',new Set(visible.map(function(p){return p.name})).size+' 个工具 · '+visible.filter(function(p){return favorites.includes(p.id)}).length+' 个已收藏')+'<div class="platform-tabs">'+tabs+'</div><div class="section-head"><div><h2>'+category+'</h2></div><span class="head-meta">'+items.length+' 个平台</span></div><div class="platform-grid">'+(items.length?items.map(platformCard).join(''):empty('这个分类暂时没有官方入口的工具。'))+'</div>'
 }
