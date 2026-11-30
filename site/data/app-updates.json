@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-30T19:33:31+00:00",
+  "checkedAt": "2026-11-30T20:17:49+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -65,9 +65,10 @@
       "lastSuccessAt": "2026-11-30T19:33:31+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T01:33:31.368423+00:00"
+      "nextAttemptAt": "2026-12-01T01:33:31.368423+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -4802,7 +4803,7 @@
         "readableLanes": [
           "selectedModelIntegrations"
         ],
-        "successfulProviders": 1,
+        "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "entries": {
@@ -7555,7 +7556,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-30T19:33:31+00:00",
+    "checkedAt": "2026-11-30T20:17:49+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7924,25 +7925,27 @@
         "term": "LibTV",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-11-30T13:33:10+00:00",
+        "lastAttemptAt": "2026-11-30T20:17:49+00:00",
         "counts": {
-          "items": 3,
+          "items": 4,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 3,
+          "otherOriginalLinks": 4,
           "missingOriginalLinks": 0,
           "exactTitleMatches": 0,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
-          "selectedModelIntegrations": 0
+          "selectedModelIntegrations": 0,
+          "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-11-28T01:15:59+00:00",
-        "status": "unavailable",
-        "lastSuccessAt": "2026-11-28T13:48:00+00:00",
-        "error": "TimeoutError",
-        "nextAttemptAt": "2026-11-30T14:33:10.103012+00:00",
+        "countsObservedAt": "2026-11-30T20:17:49+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-11-30T20:17:49+00:00",
+        "error": null,
+        "nextAttemptAt": "2026-12-01T08:17:49.975208+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "errorCode": "timeout"
+        "queryLaneVersion": 2,
+        "etag": "W/\"v1-items-ea2a2e07ee431211\""
       },
       {
         "id": "libtv-aipick",
@@ -8006,7 +8009,7 @@
         "term": "OiiOii",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-11-30T08:03:37+00:00",
+        "lastAttemptAt": "2026-11-30T20:17:49+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8020,9 +8023,9 @@
         },
         "countsObservedAt": "2026-11-29T19:33:41+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-11-30T08:03:37+00:00",
+        "lastSuccessAt": "2026-11-30T20:17:49+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-30T20:03:37.798937+00:00",
+        "nextAttemptAt": "2026-12-01T08:17:49.975208+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -8771,21 +8774,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-11-30T19:33:31+00:00",
-      "nextAttemptAt": "2026-11-30T19:58:31.368423+00:00"
+      "lastSuccessAt": "2026-11-30T20:17:49+00:00",
+      "nextAttemptAt": "2026-11-30T20:42:49.975208+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-30T19:33:31+00:00",
-        "nextAttemptAt": "2026-11-30T19:58:31.368423+00:00"
+        "lastSuccessAt": "2026-11-30T20:17:49+00:00",
+        "nextAttemptAt": "2026-11-30T20:42:49.975208+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-30T19:33:31+00:00",
-        "nextAttemptAt": "2026-11-30T19:58:31.368423+00:00"
+        "lastSuccessAt": "2026-11-30T20:17:49+00:00",
+        "nextAttemptAt": "2026-11-30T20:42:49.975208+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -17598,7 +17601,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -17606,12 +17609,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 20,
+      "interval-cooldown": 21,
       "navigation-only": 12,
-      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -17657,13 +17659,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-11-30T19:33:38+00:00",
+    "checkedAt": "2026-11-30T20:17:55+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-11-30T19:32:36+00:00",
-        "itemsValidatedAt": "2026-11-30T19:32:36+00:00",
+        "itemsValidatedAt": "2026-11-30T20:17:34+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -17671,8 +17673,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-30T19:32:36+00:00",
-        "itemsValidatedAt": "2026-11-30T19:32:36+00:00",
+        "fetchedAt": "2026-11-30T20:17:34+00:00",
+        "itemsValidatedAt": "2026-11-30T20:17:34+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -17806,7 +17808,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 4,
+        "hotSourceMentionCount": 3,
         "status": "original-observed"
       },
       {
@@ -17870,11 +17872,10 @@
         "freshOfficialReads": 2,
         "configuredQueries": 2,
         "freshAggregateProviders": [
+          "AIHOT",
           "AIPick"
         ],
-        "gaps": [
-          "aggregate-query-incomplete"
-        ]
+        "gaps": []
       },
       {
         "brand": "TapNow",
