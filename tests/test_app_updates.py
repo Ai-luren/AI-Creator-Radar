@@ -563,6 +563,47 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertTrue(got["sources"][0]["deferred"])
         self.assertEqual(got["summary"]["successfulThisRun"],0)
 
+    def test_single_fresh_model_mention_can_fill_provider_gap_without_confirming_adoption(self):
+        from scripts.collect_app_updates import model_watch_official_gap, collect
+        now=datetime(2026,11,30,6,tzinfo=timezone.utc)
+        spec={"id":"libtv-home","name":"LibTV","vendor":"LibTV","type":"product-surface",
+              "url":"https://www.liblib.tv/","links":[],"minIntervalMinutes":360}
+        base={"modelWatch":True,"modelFamilyId":"magi-2","modelVersionId":"magi-2",
+              "term":"MAGI-2","publisherCalendarDay":"2026-11-24"}
+        stale={**base,"provider":"AIHOT","status":"unavailable",
+               "lastAttemptAt":(now-timedelta(days=1)).isoformat()}
+        fresh={**base,"provider":"AIPick","status":"unchanged","lastSuccessAt":now.isoformat(),
+               "lastAttemptAt":now.isoformat(),"counts":{"modelWatchBrandMentions":{"LibTV":1}}}
+        target={"queries":[stale,fresh]}
+        self.assertEqual(model_watch_official_gap(spec,target,{},now),["MAGI-2"])
+        self.assertEqual(model_watch_official_gap({**spec,"vendor":"Flova"},target,{},now),[])
+        for patch in ({"status":"unavailable"},{"error":"HTTPError"},
+                      {"lastSuccessAt":(now-timedelta(hours=13)).isoformat()},
+                      {"lastSuccessAt":(now+timedelta(hours=1)).isoformat()},
+                      {"counts":{"modelWatchBrandMentions":{"LibTV":0}}},
+                      {"counts":{"modelWatchBrandMentions":{"LibTV":True}}}):
+            self.assertEqual(model_watch_official_gap(spec,{"queries":[stale,{**fresh,**patch}]},{},now),[],patch)
+        prior={"sources":[spec],"events":[{"sourceId":"libtv-home","claimType":"first-party-product-changelog",
+               "updateType":"model-integration","featureName":"MAGI-2","publisherCalendarDay":"2026-11-24"}]}
+        self.assertEqual(model_watch_official_gap(spec,target,prior,now),[])
+        self.assertEqual(model_watch_official_gap(spec,target,{},now+timedelta(days=1)),[])
+        self.assertEqual(model_watch_official_gap(spec,{"queries":[fresh]}, {},now),[])
+
+    def test_verified_sensenova_image_model_fills_existing_third_watch_slot(self):
+        from scripts.collect_app_updates import model_watch_queries, valid_watch_term, model_watch_pattern
+        now=datetime(2026,11,30,6,tzinfo=timezone.utc)
+        def row(name,category):
+            return {"modelName":name,"modelFamilyId":name,"modelVersionId":name,
+                    "category":category,"publishedAt":"2026-11-24","verifiedAt":"2026-11-24",
+                    "evidenceType":"official-release","url":"https://example.org/release"}
+        watches=model_watch_queries([row("MAGI-2","video"),row("Niji 8","image"),row("SenseNova U1.6","image")],now)
+        self.assertEqual(len(watches),6)
+        self.assertEqual({q["term"] for q in watches},{"MAGI-2","Niji 8","SenseNova U1.6"})
+        self.assertTrue(valid_watch_term("SenseNova U1.6"))
+        self.assertFalse(valid_watch_term("SenseNova U1.6?bad"))
+        self.assertFalse(model_watch_pattern("SenseNova U1.6").search("SenseNova U1.60"))
+        self.assertFalse(model_watch_queries([{**row("SenseNova U1.6","image"),"verificationStatus":"pending"}],now))
+
     def test_model_watch_matches_spacing_without_collapsing_variants(self):
         from scripts.collect_app_updates import model_watch_pattern
         p=model_watch_pattern("MAGI-2")
