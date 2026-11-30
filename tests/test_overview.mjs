@@ -1528,3 +1528,11 @@ test('model research pages use separate loaded scripts and retain shared entry p
  assert.equal(run('typeof releaseDetailTarget'),'function');
  assert.equal(run('typeof modelDetails'),'function');
 });
+
+test('remaining business modules load their existing public entry points',()=>{
+ const {run}=setup();
+ for(const [file,entry] of [["radar-overview.js","overviewPage"],["radar-overview.js","feedsPage"],["radar-resources.js","opportunitiesPage"],["radar-resources.js","platformsPage"],["radar-resources.js","modelPracticePage"],["radar-social.js","socialPage"],["creator-competitors.js","competitorBriefPage"],["creator-competitors.js","competitorMatrixPage"],["creator-creative.js","creativeDemandRows"],["creator-innovation.js","innovationPage"],["creator-history.js","topicsPage"],["creator-reading.js","overviewResearchEntry"]]){
+  assert.ok(html.includes('<script src="'+file+'"></script>'),file);
+  assert.equal(run('typeof '+entry),'function',entry);
+ }
+});
