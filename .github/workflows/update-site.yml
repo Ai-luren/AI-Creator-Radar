@@ -6,6 +6,7 @@ on:
     # Run after collector/config changes, not after routine UI or docs pushes.
     paths:
       - 'scripts/collect_*.py'
+      - 'scripts/product_update_parsers.py'
       - 'scripts/build_*.py'
       - 'scripts/check_*.py'
       - 'scripts/link_model_records.py'
