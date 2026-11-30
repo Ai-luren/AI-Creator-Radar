@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-30T14:17:54+00:00",
+  "checkedAt": "2026-11-30T15:03:44+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2053,15 +2053,8 @@
       "nextAttemptAt": "2026-11-30T17:48:28.306850+00:00",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "modelWatchGap": [
         "Seed Audio 1.5"
@@ -3654,7 +3647,6 @@
       "modelWatchGap": [
         "Seed Audio 1.5"
       ],
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "interval-cooldown"
     },
     {
@@ -4363,7 +4355,6 @@
       "modelWatchGap": [
         "Seed Audio 1.5"
       ],
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "interval-cooldown"
     },
     {
@@ -4410,15 +4401,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "entries": {
         "a412ad57b350085eb4a084f6d4b37e5275cc1d5b164f0f73fdd8c3506967a4cd": {
@@ -4833,7 +4817,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
-          "lastObservedAt": "2026-11-30T08:49:40+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
           "visibleInLatestRead": true
         },
         "c4891467d3e0e9be7f1d5ef1e1f68c3d429f77aec101a538092ea815e270bbbf": {
@@ -4844,7 +4828,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
-          "lastObservedAt": "2026-11-30T08:49:40+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
           "visibleInLatestRead": true
         },
         "046aa769fabbf83f01dd18c3a3eb538509f7770c35ced28e0d1663cef0553402": {
@@ -4855,7 +4839,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
-          "lastObservedAt": "2026-11-30T08:49:40+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
           "visibleInLatestRead": true
         },
         "bdd20649da574e5c978f77c8643a15a1ff3f4ae7722e1df0ea4dabc4e3d90dc6": {
@@ -4866,7 +4850,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
-          "lastObservedAt": "2026-11-30T08:49:40+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
           "visibleInLatestRead": true
         },
         "54f49477fe7fb54660b078281a2d26db0fc1414faaafcb8198aa9f8752ed41e3": {
@@ -4877,7 +4861,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T05:41:40+00:00",
-          "lastObservedAt": "2026-11-30T08:49:40+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
           "visibleInLatestRead": true
         },
         "589138efa97cfe8747f0264832d754ee73b5b5cc7e8491ecc0be11a7220eb542": {
@@ -4943,7 +4927,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T12:18:14+00:00",
-          "lastObservedAt": "2026-11-30T08:49:40+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
           "visibleInLatestRead": true
         },
         "dd59b56aab2ef7d5979ebf08743caef712d1232cfaa2c3de8de45d2c756762d5": {
@@ -4954,23 +4938,33 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T12:18:14+00:00",
-          "lastObservedAt": "2026-11-30T08:49:40+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
+          "visibleInLatestRead": true
+        },
+        "ae9ff1771646451908f19040ccecbc55ae02301a9a1c2734f4fa95472bc40072": {
+          "featureName": "SeedAudio 1.5模型上新",
+          "productArea": "首页近期推荐",
+          "featureUrl": "https://www.liblib.tv/",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "firstObservedAt": "2026-11-30T15:03:44+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-11-30T08:49:40+00:00",
-      "lastSuccessAt": "2026-11-30T08:49:40+00:00",
+      "checkedAt": "2026-11-30T15:03:44+00:00",
+      "lastSuccessAt": "2026-11-30T15:03:44+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-30T14:49:40.051314+00:00",
+      "nextAttemptAt": "2026-11-30T21:03:44.060857+00:00",
       "surfaceParserVersion": 2,
       "modelWatchGap": [
         "MAGI-2",
         "Seed Audio 1.5"
-      ],
-      "skipReason": "interval-cooldown"
+      ]
     },
     {
       "id": "renoise-models-entry",
@@ -6517,7 +6511,6 @@
       "modelWatchGap": [
         "Seed Audio 1.5"
       ],
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "interval-cooldown"
     },
     {
@@ -6577,7 +6570,7 @@
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
-      "surfaceParserVersion": 2,
+      "surfaceParserVersion": 3,
       "entries": {
         "df3f3fac9a0f3865aada740e7e792188d858101836f334e0c73cb9009382975c": {
           "featureName": "Oii Plugin",
@@ -6587,21 +6580,104 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-11-29T14:26:23+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
+          "visibleInLatestRead": true
+        },
+        "60ce778fc5e5e7305c096469584ceac60c91a5dc59008464ccb75136a86acd7c": {
+          "featureName": "OiiOii Social Media",
+          "productArea": "公开功能入口",
+          "featureUrl": "https://www.oiioii.ai/",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "surfaceStage": "catalog-listed",
+          "firstObservedAt": "2026-11-30T15:03:44+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
+          "visibleInLatestRead": true
+        },
+        "edba90153de7272b353183c9322fdec6fe176ff04654a47168ad17b7d1d0b95e": {
+          "featureName": "OiiOii Short Drama",
+          "productArea": "公开功能入口",
+          "featureUrl": "https://www.oiioii.ai/",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "surfaceStage": "catalog-listed",
+          "firstObservedAt": "2026-11-30T15:03:44+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
+          "visibleInLatestRead": true
+        },
+        "f77e5c0081763ace8ec6bea1272cb43aedb46446f103332148eed9fc9445e868": {
+          "featureName": "OiiOii MV",
+          "productArea": "公开功能入口",
+          "featureUrl": "https://www.oiioii.ai/",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "surfaceStage": "catalog-listed",
+          "firstObservedAt": "2026-11-30T15:03:44+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
+          "visibleInLatestRead": true
+        },
+        "32e8a9905e53ca1a6012b3b4028e3fc91d0114ed5959d5f3a673d75e18ace807": {
+          "featureName": "OiiOii E-commerce",
+          "productArea": "公开功能入口",
+          "featureUrl": "https://www.oiioii.ai/",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "surfaceStage": "catalog-listed",
+          "firstObservedAt": "2026-11-30T15:03:44+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
+          "visibleInLatestRead": true
+        },
+        "b29d1824383e4bf37adb46220479a5e9c4e61d2826071afc77c1de27ae77867a": {
+          "featureName": "OiiOii Advertising",
+          "productArea": "公开功能入口",
+          "featureUrl": "https://www.oiioii.ai/",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "surfaceStage": "catalog-listed",
+          "firstObservedAt": "2026-11-30T15:03:44+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
+          "visibleInLatestRead": true
+        },
+        "1e2f129c83799e0b760ddf8cfcd18121be23006e805429d88c8439ec28df0b31": {
+          "featureName": "OiiOii Games",
+          "productArea": "公开功能入口",
+          "featureUrl": "https://www.oiioii.ai/",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "surfaceStage": "catalog-listed",
+          "firstObservedAt": "2026-11-30T15:03:44+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
+          "visibleInLatestRead": true
+        },
+        "7c340e1a7aadfe0e517adb6a73a290870428f5fa1583b999415e48c19085b8ca": {
+          "featureName": "OiiOii Motion",
+          "productArea": "公开功能入口",
+          "featureUrl": "https://www.oiioii.ai/",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "surfaceStage": "catalog-listed",
+          "firstObservedAt": "2026-11-30T15:03:44+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-11-29T14:26:23+00:00",
-      "lastSuccessAt": "2026-11-29T14:26:23+00:00",
+      "checkedAt": "2026-11-30T15:03:44+00:00",
+      "lastSuccessAt": "2026-11-30T15:03:44+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-30T14:26:23.908712+00:00",
+      "nextAttemptAt": "2026-12-01T15:03:44.060857+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ],
-      "skipReason": "interval-cooldown"
+      ]
     },
     {
       "id": "aiguanchao-featured",
@@ -7236,7 +7312,7 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.15；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-11-30T02:18:36+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
           "visibleInLatestRead": true
         },
         "8d597a75760be307a6e9a6e4a8b0d551145790a6d2a5c940343dc78603442265": {
@@ -7253,18 +7329,17 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.12；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-11-30T02:18:36+00:00",
+          "lastObservedAt": "2026-11-30T15:03:44+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-11-30T02:18:36+00:00",
-      "lastSuccessAt": "2026-11-30T02:18:36+00:00",
+      "checkedAt": "2026-11-30T15:03:44+00:00",
+      "lastSuccessAt": "2026-11-30T15:03:44+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-30T14:18:36.894095+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-01T03:03:44.060857+00:00"
     },
     {
       "id": "updream-home",
@@ -7367,7 +7442,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-30T14:17:54+00:00",
+    "checkedAt": "2026-11-30T15:03:44+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7649,7 +7724,7 @@
         "term": "Flova",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-11-30T02:18:36+00:00",
+        "lastAttemptAt": "2026-11-30T15:03:44+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -7662,10 +7737,10 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-11-30T02:18:36+00:00",
-        "status": "observed",
-        "lastSuccessAt": "2026-11-30T02:18:36+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-11-30T15:03:44+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-30T14:18:36.894095+00:00",
+        "nextAttemptAt": "2026-12-01T03:03:44.060857+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -8414,23 +8489,25 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-11-28T19:54:48+00:00",
+        "lastAttemptAt": "2026-11-30T15:03:44+00:00",
         "counts": {
-          "items": 30,
+          "items": 29,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 30,
+          "otherOriginalLinks": 29,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 23,
+          "exactTitleMatches": 22,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-11-28T19:54:48+00:00",
+        "countsObservedAt": "2026-11-30T15:03:44+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-11-28T19:54:48+00:00",
+        "lastSuccessAt": "2026-11-30T15:03:44+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-29T07:54:48.328100+00:00"
+        "nextAttemptAt": "2026-12-01T03:03:44.060857+00:00",
+        "queryLaneVersion": 2,
+        "etag": "W/\"v1-items-3ceadaccabf4aa42\""
       },
       {
         "id": "gemini-app-aipick",
@@ -8503,7 +8580,6 @@
         "countsObservedAt": "2026-11-30T13:03:07+00:00",
         "queryLaneVersion": 2,
         "status": "observed",
-        "etag": "W/\"v1-items-be60b489d44bf1c1\"",
         "lastSuccessAt": "2026-11-30T13:03:07+00:00",
         "error": null,
         "nextAttemptAt": "2026-11-30T19:03:07.367680+00:00"
@@ -8550,7 +8626,6 @@
         "countsObservedAt": "2026-11-30T13:03:07+00:00",
         "queryLaneVersion": 2,
         "status": "observed",
-        "etag": "W/\"v1-items-667ff56cd2ef243d\"",
         "lastSuccessAt": "2026-11-30T13:03:07+00:00",
         "error": null,
         "nextAttemptAt": "2026-11-30T19:03:07.367680+00:00"
@@ -8637,8 +8712,7 @@
         "error": null,
         "nextAttemptAt": "2026-11-30T17:48:00.154332+00:00",
         "watchWindow": "followup-7d",
-        "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-01768d7ebf06e8c6\""
+        "queryLaneVersion": 2
       },
       {
         "id": "model-watch-0c377b36371acf24a3b5-aihot",
@@ -8695,7 +8769,6 @@
         "countsObservedAt": "2026-11-30T11:02:50+00:00",
         "queryLaneVersion": 2,
         "status": "observed",
-        "etag": "W/\"v1-items-099196136da34160\"",
         "lastSuccessAt": "2026-11-30T11:02:50+00:00",
         "error": null,
         "nextAttemptAt": "2026-11-30T23:02:50.061075+00:00"
@@ -8704,25 +8777,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-11-30T14:17:54+00:00",
-      "nextAttemptAt": "2026-11-30T14:42:54.788280+00:00"
+      "lastSuccessAt": "2026-11-30T15:03:44+00:00",
+      "nextAttemptAt": "2026-11-30T15:28:44.060857+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 1,
-        "error": "TimeoutError",
-        "lastSuccessAt": "2026-11-30T13:03:07+00:00",
-        "nextAttemptAt": "2026-11-30T14:33:10.103012+00:00",
-        "errorCode": "timeout"
+        "consecutiveFailures": 0,
+        "error": null,
+        "lastSuccessAt": "2026-11-30T15:03:44+00:00",
+        "nextAttemptAt": "2026-11-30T15:28:44.060857+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-30T14:17:54+00:00",
-        "nextAttemptAt": "2026-11-30T14:42:54.788280+00:00"
+        "lastSuccessAt": "2026-11-30T15:03:44+00:00",
+        "nextAttemptAt": "2026-11-30T15:28:44.060857+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -9254,6 +9326,125 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
+    {
+      "id": "fa0544dde2b27b90421ef1461dd28530be95f58bc99ca4db48b544ed96ec0f03",
+      "sourceId": "oiioii-agent-home",
+      "sourceUrl": "https://www.oiioii.ai/",
+      "kind": "baseline-product-surface",
+      "observedAt": "2026-11-30T15:03:44+00:00",
+      "releaseDate": null,
+      "featureName": "OiiOii Advertising",
+      "productArea": "公开功能入口",
+      "featureUrl": "https://www.oiioii.ai/",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation",
+      "surfaceStage": "catalog-listed"
+    },
+    {
+      "id": "dc74f618e40eb547dbb650c46d0a6252507661f432524e8d3f3370b49d6255d6",
+      "sourceId": "oiioii-agent-home",
+      "sourceUrl": "https://www.oiioii.ai/",
+      "kind": "baseline-product-surface",
+      "observedAt": "2026-11-30T15:03:44+00:00",
+      "releaseDate": null,
+      "featureName": "OiiOii E-commerce",
+      "productArea": "公开功能入口",
+      "featureUrl": "https://www.oiioii.ai/",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation",
+      "surfaceStage": "catalog-listed"
+    },
+    {
+      "id": "db738808a83d37a7b56ac659b420ec559bc9b1bb79b066d2054182fdd75f6203",
+      "sourceId": "oiioii-agent-home",
+      "sourceUrl": "https://www.oiioii.ai/",
+      "kind": "baseline-product-surface",
+      "observedAt": "2026-11-30T15:03:44+00:00",
+      "releaseDate": null,
+      "featureName": "OiiOii Short Drama",
+      "productArea": "公开功能入口",
+      "featureUrl": "https://www.oiioii.ai/",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation",
+      "surfaceStage": "catalog-listed"
+    },
+    {
+      "id": "c0bf193d576cc7d965c681ea374eb8206b2669fb326e8be59cc023d1025a9db2",
+      "sourceId": "oiioii-agent-home",
+      "sourceUrl": "https://www.oiioii.ai/",
+      "kind": "baseline-product-surface",
+      "observedAt": "2026-11-30T15:03:44+00:00",
+      "releaseDate": null,
+      "featureName": "OiiOii Motion",
+      "productArea": "公开功能入口",
+      "featureUrl": "https://www.oiioii.ai/",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation",
+      "surfaceStage": "catalog-listed"
+    },
+    {
+      "id": "bde793f1f254f0727c896fe21ebb3c79d547ecc45a1bbe580590c973913e12f8",
+      "sourceId": "libtv-home",
+      "sourceUrl": "https://www.liblib.tv/",
+      "kind": "new-product-surface",
+      "observedAt": "2026-11-30T15:03:44+00:00",
+      "releaseDate": null,
+      "featureName": "SeedAudio 1.5模型上新",
+      "productArea": "首页近期推荐",
+      "featureUrl": "https://www.liblib.tv/",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation"
+    },
+    {
+      "id": "853f968e7997b2c4735aed5dc7dd39893bc6248cd81a9d939a5d0e8d7d503e0c",
+      "sourceId": "oiioii-agent-home",
+      "sourceUrl": "https://www.oiioii.ai/",
+      "kind": "baseline-product-surface",
+      "observedAt": "2026-11-30T15:03:44+00:00",
+      "releaseDate": null,
+      "featureName": "OiiOii Games",
+      "productArea": "公开功能入口",
+      "featureUrl": "https://www.oiioii.ai/",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation",
+      "surfaceStage": "catalog-listed"
+    },
+    {
+      "id": "6e1ab6d55d4309f65a60d8ce2e9b522f98af56540d1d3d74c2d65745cc2757bf",
+      "sourceId": "oiioii-agent-home",
+      "sourceUrl": "https://www.oiioii.ai/",
+      "kind": "baseline-product-surface",
+      "observedAt": "2026-11-30T15:03:44+00:00",
+      "releaseDate": null,
+      "featureName": "OiiOii Social Media",
+      "productArea": "公开功能入口",
+      "featureUrl": "https://www.oiioii.ai/",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation",
+      "surfaceStage": "catalog-listed"
+    },
+    {
+      "id": "292637843107ff17f354ce822d9a4224ab33fd7684a828e98bd870b9bef37f29",
+      "sourceId": "oiioii-agent-home",
+      "sourceUrl": "https://www.oiioii.ai/",
+      "kind": "baseline-product-surface",
+      "observedAt": "2026-11-30T15:03:44+00:00",
+      "releaseDate": null,
+      "featureName": "OiiOii MV",
+      "productArea": "公开功能入口",
+      "featureUrl": "https://www.oiioii.ai/",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation",
+      "surfaceStage": "catalog-listed"
+    },
     {
       "id": "aa773fc784d0bc5ff6e6e29decc0885d4785d29bf023e4e2f56c813041947611",
       "sourceId": "dreamina-ios-sg",
@@ -17259,7 +17450,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 0,
+    "successfulThisRun": 3,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -17267,25 +17458,26 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 21,
+      "interval-cooldown": 18,
       "navigation-only": 12,
+      "read-success": 3,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 0,
-    "newObservedRecords": 0,
+    "attemptedDirectSources": 3,
+    "newObservedRecords": 8,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
-    "newBaselineOrHistoricalRecords": 0,
+    "newBaselineOrHistoricalRecords": 7,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "platformCoverage": {
-    "checkedAt": "2026-11-30T14:18:01+00:00",
+    "checkedAt": "2026-11-30T15:04:07+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-11-30T13:32:42+00:00",
-        "itemsValidatedAt": "2026-11-30T14:17:34+00:00",
+        "fetchedAt": "2026-11-30T15:02:42+00:00",
+        "itemsValidatedAt": "2026-11-30T15:02:42+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -17293,8 +17485,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-30T14:17:34+00:00",
-        "itemsValidatedAt": "2026-11-30T14:17:34+00:00",
+        "fetchedAt": "2026-11-30T15:02:42+00:00",
+        "itemsValidatedAt": "2026-11-30T15:02:42+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -17310,7 +17502,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 2,
+        "hotSourceMentionCount": 4,
         "status": "original-observed"
       },
       {
@@ -17565,11 +17757,10 @@
         "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [
+          "AIHOT",
           "AIPick"
         ],
-        "gaps": [
-          "aggregate-query-incomplete"
-        ]
+        "gaps": []
       },
       {
         "brand": "Renoise",
