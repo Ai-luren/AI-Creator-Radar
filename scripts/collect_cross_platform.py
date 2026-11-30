@@ -30,7 +30,7 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/cross-platform-sources.json"
 OUTPUT = ROOT / "site/data/cross-platform-discovery.json"
-MODEL_SIGNAL = re.compile(r"\b(?:GPT[- ]?(?:Image|Live|\d)|Claude|Gemini|Veo|Imagen|Nano Banana|Seedance|Seedream|Kling|Niji|Midjourney|GLM|DeepSeek|Qwen|Wan\d|HappyHorse|MiniMax|Hailuo|Vidu|PixVerse|Grok|Muse|Suno|Mureka|Scribe|Eleven|Llama|MAGI)\b", re.I)
+MODEL_SIGNAL = re.compile(r"\b(?:GPT[- ]?(?:Image|Live|\d)|Claude|Gemini|Veo|Imagen|Nano Banana|Seedance|Seedream|Seed[\s-]*Audio|Kling|Niji|Midjourney|GLM|DeepSeek|Qwen|Wan\d|HappyHorse|MiniMax|Hailuo|Vidu|PixVerse|Grok|Muse|Suno|Mureka|Scribe|Eleven|Llama|MAGI)\b", re.I)
 
 
 def https_url(value):

@@ -18,6 +18,16 @@ class CrossPlatformTests(unittest.TestCase):
         self.assertEqual(rows[0]["verificationStatus"],"unverified-lead")
         self.assertNotIn("publishedAt",rows[0])
 
+    def test_seed_audio_aliases_are_discovery_only(self):
+        for title in ("Seed Audio 1.5", "SeedAudio 1.5", "Seed-Audio 1.5"):
+            xml = (f'<rss><channel><item><title>{title}</title><link>https://example.org/news/audio</link>'
+                   '<description>https://seed.bytedance.com/zh/blog/audio</description></item></channel></rss>').encode()
+            rows = feed_leads(xml,self.source,{"seed.bytedance.com":["/zh/blog/"]})
+            self.assertEqual(len(rows),1,title)
+            self.assertEqual(rows[0]["officialArticleUrls"],["https://seed.bytedance.com/zh/blog/audio"])
+            self.assertEqual(rows[0]["verificationStatus"],"unverified-lead")
+            self.assertNotIn("publishedAt",rows[0])
+
     def test_repository_creation_does_not_become_release_date(self):
         src = dict(self.source,author="zai-org")
         rows = hf_leads(json.dumps([{"id":"zai-org/GLM-5","createdAt":"2026-11-25T00:00:00Z"},
