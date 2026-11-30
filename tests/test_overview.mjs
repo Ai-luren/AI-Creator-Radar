@@ -8,8 +8,9 @@ import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const html=fs.readFileSync(path.join(root,'site/index.html'),'utf8');
-const script=html.split('<script>')[1].split('</script>')[0];
-const boot=script.slice(0,script.indexOf('\nloadData().catch('));
+const scriptFiles=Array.from(html.matchAll(/<script src="([a-z0-9-]+\.js)"><\/script>/g),m=>m[1]);
+const activeScripts=scriptFiles.map(name=>fs.readFileSync(path.join(root,'site',name),'utf8'));
+const runtimeSource=html+'\n'+activeScripts.join('\n');
 // Render historical snapshots deterministically, not against the runner's wall clock.
 const releaseSnapshot=JSON.parse(fs.readFileSync(path.join(root,'site/data/model-releases-30d.json'),'utf8'));
 const snapshotTime=Date.parse(releaseSnapshot.windowEnd+'T23:59:59+08:00');
@@ -30,10 +31,10 @@ function setup({query='',fail=[],defer,now=snapshotTime}={}){
   if(fail.includes(name))return {ok:false,status:503};
   return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,'site/data',name),'utf8'))};
  }});
- for(const match of html.matchAll(/<script src="([a-z0-9-]+\.js)"><\/script>/g)){
-  vm.runInContext(fs.readFileSync(path.join(root,'site',match[1]),'utf8'),ctx);
+ for(const [index,name] of scriptFiles.entries()){
+  if(name==='radar-start.js')continue; // Tests explicitly control when data loading begins.
+  vm.runInContext(activeScripts[index],ctx,{filename:name});
  }
- vm.runInContext(boot,ctx);
  return {ctx,node,requested,run:s=>vm.runInContext(s==='loadAllForTests()'?'(async()=>{await loadData();await Promise.all(Object.keys(dataFiles).map(requestData));await ensureSearchData();render()})()':s,ctx)};
 }
 test('default overview and original ranking entry are preserved',()=>{
@@ -191,7 +192,7 @@ test('canonical history preserves audited combined events and audio subclasses',
  assert.doesNotMatch(node('content').innerHTML,/<h3[^>]*>.*Candidate/);
 });
 test('active frontend no longer ships unreachable ranking or evaluation renderers',()=>{
- for(const name of ['legacyRankingsPage','aihotLeaderboardPage','evaluationTargets','modelCard','expandTopicMilestones'])assert.ok(!html.includes('function '+name+'('),name);
+ for(const name of ['legacyRankingsPage','aihotLeaderboardPage','evaluationTargets','modelCard','expandTopicMilestones'])assert.ok(!runtimeSource.includes('function '+name+'('),name);
 });
 
 
@@ -1534,5 +1535,28 @@ test('remaining business modules load their existing public entry points',()=>{
  for(const [file,entry] of [["radar-overview.js","overviewPage"],["radar-overview.js","feedsPage"],["radar-resources.js","opportunitiesPage"],["radar-resources.js","platformsPage"],["radar-resources.js","modelPracticePage"],["radar-social.js","socialPage"],["creator-competitors.js","competitorBriefPage"],["creator-competitors.js","competitorMatrixPage"],["creator-creative.js","creativeDemandRows"],["creator-innovation.js","innovationPage"],["creator-history.js","topicsPage"],["creator-reading.js","overviewResearchEntry"]]){
   assert.ok(html.includes('<script src="'+file+'"></script>'),file);
   assert.equal(run('typeof '+entry),'function',entry);
+ }
+});
+
+test('static shell loads unique scripts and starts once, only after all dependencies',async()=>{
+ assert.equal(new Set(scriptFiles).size,scriptFiles.length);
+ assert.equal(scriptFiles.at(-1),'radar-start.js');
+ assert.ok(scriptFiles.indexOf('radar-search.js')<scriptFiles.indexOf('radar-shell.js'));
+ assert.doesNotMatch(html,/<script>/);
+ let calls=0;
+ const ctx=vm.createContext({loadData:()=>{calls++;return Promise.resolve()}});
+ vm.runInContext(activeScripts.at(-1),ctx);
+ await Promise.resolve();
+ assert.equal(calls,1);
+});
+test('each of the ten public routes loads its own data and renders without duplicate fetches',async()=>{
+ for(const view of ['overview','today','models','rankings','feeds','topics','social','platforms','practice','opportunities']){
+  const {run,node,requested}=setup({query:'?view='+view});
+  await run('loadData()');
+  assert.equal(run('state.view'),view);
+  assert.equal(run('state.dataReady'),true,view);
+  assert.equal(run('Object.keys(state.dataErrors).length'),0,view);
+  assert.ok(node('content').innerHTML.length>0,view);
+  assert.equal(new Set(requested).size,requested.length,view);
  }
 });
