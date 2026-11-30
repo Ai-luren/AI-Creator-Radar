@@ -1603,6 +1603,17 @@ test('publisher-confirmed empty AIHOT edition advances latest date and is not a 
 });
 
 
+test('pending official model watch is visible in competitor response without a formal release',async()=>{
+ const {run,node}=setup({now:'2026-11-30T20:45:00+08:00'});await run('loadAllForTests()');
+ const url='https://seed.bytedance.com/zh/blog/seedance-3-5';
+ const pending={id:'watch-pending-test',modelFamilyId:'seedance',category:'video',vendor:'字节跳动 Seed',title:'Seedance 3.5 正式发布',url,publishedAt:'2026-11-30T00:00:00Z',verificationStatus:'pending',updateType:'release'};
+ const q={modelWatch:true,watchLead:true,watchLeadUrl:url,term:'Seedance 3.5',modelFamilyId:'seedance',modelVersionId:'watch-lead-fixture',publisherCalendarDay:'2026-11-30',provider:'AIPick'};
+ const app={sources:[],events:[],targetedDiscovery:{queries:[q]},watchRecallDiagnostics:[{term:q.term,publisherCalendarDay:q.publisherCalendarDay,providers:[{provider:'AIPick',sampleFresh:true,brandMentions:{LibTV:1}}]}]};
+ run('state.modelReleases=[];state.modelReleaseData.pending='+JSON.stringify([pending])+';state.appUpdates='+JSON.stringify(app)+';setView("feeds",{briefingTab:"competitors"});render()');
+ assert.match(node('content').innerHTML,/Seedance 3\.5 · 接入与宣发/);assert.match(node('content').innerHTML,/官方公告 · 正式版本待核验/);assert.match(node('content').innerHTML,/已有精选样本/);assert.match(node('content').innerHTML,/AIPick · LibTV/);
+ assert.equal(run('state.modelReleases.length'),0);
+});
+
 test('explicit dated Seed Audio publisher lead remains visible without becoming a formal release',async()=>{
  const {run,node}=setup({now:'2026-11-30T20:45:00+08:00'});await run('loadAllForTests()');
  const candidate={id:'seed-audio-lead',modelFamilyId:'seed-audio',category:'audio',title:'从音频创作走向专业生产｜Seed Audio 1.5 正式发布',url:'https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production',publishedAt:'2026-11-30T00:00:00Z',verificationStatus:'pending'};

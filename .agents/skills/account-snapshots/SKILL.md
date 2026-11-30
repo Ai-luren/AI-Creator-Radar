@@ -12,7 +12,8 @@ description: Read dated public follower-count snapshots for verified official ac
 - 开始前读取项目的 `AGENTS.md` 和 `docs/social-monitor-data-guide.md`。
 - 只访问 `status: "verified"` 且有 `url` 的已有账号，不搜索、猜测或新增账号，不改账号归属和官方链接。
 - 平台范围以数据文件 `trackedPlatforms` 为准。按页面实际显示的平台和 handle 核对身份后再读取数字。
-- 只录粉丝数或订阅数。不要把关注数、获赞、播放量、作品数或粉丝列表当作粉丝数。
+- 粉丝统计只录粉丝数或订阅数。不要把关注数、获赞、播放量、作品数或粉丝列表当作粉丝数。
+- 内容优先：在同一已核验公开主页读取最近7天的重要模型发布、功能上新、平台接入及官方演示，优先最近3天。优先检查即梦、Higgsfield、LibTV、TapNow、OiiOii、Flova 的 B站、X、抖音、小红书、YouTube；其余账号按现有范围检查。先采近期内容再读粉丝，不额外调度。
 
 ## 通过 Ego Lite 读取
 
@@ -33,6 +34,13 @@ description: Read dated public follower-count snapshots for verified official ac
 - Facebook：只读明确标注“粉丝” / `followers` 的数字。“好友” / `friends` 和点赞 / 心情数都不能当粉丝数。若主页没有显示粉丝数字，保留原值和日期。
 
 页面刚打开时可能只显示导航、标题或消息入口。先等待主页资料区域加载，再核对平台名、handle 和数字标签；如果仍无粉丝数字，就按未读取处理，不从其他数字推算。
+
+## 近期内容写入
+
+- 在已核验主页打开具体作品或文章，核对发布者身份、真实公开日期和原帖永久链接。只有三者齐全才新增或更新 `posts`；具体链接需区别于搜索入口、账号主页及转载。
+- 使用现有字段：`id`（同一品牌与原帖链接稳定去重）、`brandId`、`brand`、`platform`、`publishedLabel`、`sortKey`（准确 YYYY-MM-DD）、`title`、`type`、`url`、`sourceUrl`、`sourceLabel`、`note`（简短中文能力说明）、`verificationStatus: "verified-direct-link"`。不确定发布日期或作者的条目不升级为已核验。
+- 保留历史条目；同一原帖已有待补链接且内容、日期与作者一致时再更新，不复制。失败保留原记录，不把本次运行时间当作品发布时间。
+- 单独汇报各平台主页读取数、直接原帖新增数、实际无匹配内容数及受阻数。未能打开主页或日期不可见不是零更新。不要为了填满页面采集普通创作作品、促销或无关广告。
 
 ## 写入规则
 

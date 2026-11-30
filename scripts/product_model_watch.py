@@ -36,12 +36,27 @@ MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|Seed[\s-]*Audio|MAGI|Kling|�
 def valid_watch_term(term):
     return isinstance(term,str) and len(term)<=80 and bool(MODEL_WATCH_NAME.match(term)) and bool(re.fullmatch(r"[\w .+\-]+",term)) and bool(re.search(r"\d",term))
 
-def official_watch_leads(pending,now):
+def official_watch_leads(pending,now,direct=()):
     """A dated explicit publisher announcement may initiate discovery, not release confirmation."""
     out=[]
+    # These are direct_article_candidates outputs from configured official
+    # sources, not arbitrary provider summaries or user-supplied URL hints.
+    proofs={p["id"]:p for p in direct if p.get("id")}
     for row in pending or []:
         if not isinstance(row,dict) or row.get("verificationStatus")!="pending" or row.get("updateType") not in {"release","model-release"}:
             continue
+        proof=proofs.get("direct-"+str(row.get("id") or ""))
+        if proof and proof.get("modelId")==row.get("modelFamilyId") and proof.get("url")==row.get("url") and proof.get("articlePublishedAt")==row.get("publishedAt"):
+            day=str(row.get("publishedAt") or "")[:10]
+            age=release_calendar_age(day,now)
+            name=re.sub(r"\s*正式发布$","",str(proof.get("title") or ""))
+            if age is not None and 0<=age<FOLLOWUP_CALENDAR_DAYS and valid_watch_term(name):
+                fid=row["modelFamilyId"]
+                version=(name.split()[-1].replace(".","-") if fid=="seed-audio" else hashlib.sha256((fid+"|"+re.sub(r"[\s_-]+","",name.casefold())).encode()).hexdigest()[:16])
+                out.append({"modelName":name,"modelFamilyId":fid,"modelVersionId":"watch-lead-"+version,
+                            "publishedAt":day,"category":row.get("category"),"url":row["url"],
+                            "verificationStatus":"pending","watchLead":True,"watchLeadOrigin":"direct-publisher"})
+                continue
         # The digest includes only official-source candidates. Narrow this
         # first extension to the known Seed audio publisher and exact version.
         if row.get("modelFamilyId")!="seed-audio" or row.get("category")!="audio":
@@ -86,7 +101,7 @@ def model_watch_queries(releases,now):
                 row.get("category") in {"video","image","audio","music","tts","speech","audio-other","llm"} and
                 row.get("modelFamilyId") and row.get("modelVersionId") and
                 ((row.get("verifiedAt") and row.get("evidenceType") in {"official-release","official-model-card","automatic-dual-official"} and row.get("verificationStatus")!="pending") or
-                 (row.get("watchLead") is True and row.get("verificationStatus")=="pending" and row.get("modelFamilyId")=="seed-audio")) and url.scheme=="https" and url.hostname and
+                 (row.get("watchLead") is True and row.get("verificationStatus")=="pending" and (row.get("modelFamilyId")=="seed-audio" or row.get("watchLeadOrigin")=="direct-publisher"))) and url.scheme=="https" and url.hostname and
                 not url.username and not url.password and valid_watch_term(name)):
             continue
         key=(row["modelFamilyId"],re.sub(r"[\s_-]+","",name.casefold()))
@@ -103,7 +118,7 @@ def model_watch_queries(releases,now):
         for provider in ("AIHOT","AIPick"):
             out.append({"id":"model-watch-"+key+"-"+provider.lower(),"term":name,"label":name,"provider":provider,
                         "priority":-10 if primary else 10,"intervalMinutes":360 if primary else 720,"watchWindow":"primary-3d" if primary else "followup-7d","modelWatch":True,"modelFamilyId":row["modelFamilyId"],
-                        "modelVersionId":row["modelVersionId"],"publisherCalendarDay":day,**({"watchLead":True} if row.get("watchLead") else {})})
+                        "modelVersionId":row["modelVersionId"],"publisherCalendarDay":day,**({"watchLead":True,"watchLeadUrl":row["url"]} if row.get("watchLead") else {})})
     return out
 
 def model_watch_pattern(term):
@@ -168,6 +183,36 @@ def model_watch_counts(rows,term):
                 by_brand[brand]+=1
     return by_brand
 
+def shared_watch_diagnostics(targeted,snapshots,now):
+    """Read already persisted selected samples without claiming a query ran.
+    
+    Separate per-provider counts are not additive and do not establish adoption.
+    """
+    groups={}
+    for q in targeted.get("queries",[]):
+        day=q.get("publisherCalendarDay")
+        age=release_calendar_age(day,now)
+        if q.get("modelWatch") is not True or not valid_watch_term(q.get("term")) or age is None or not 0<=age<FOLLOWUP_CALENDAR_DAYS:
+            continue
+        groups.setdefault((q["term"],day),[]).append(q)
+    result=[]
+    for (term,day),queries in sorted(groups.items()):
+        providers=[]
+        for name in ("AIHOT","AIPick"):
+            payload=(snapshots or {}).get(name,{})
+            stamp=parse_stamp(payload.get("itemsValidatedAt") or payload.get("fetchedAt"))
+            fresh=bool(stamp and now-timedelta(hours=12)<=stamp<=now and payload.get("window","7d")=="7d"
+                       and not any(str(e).startswith("items:") for e in payload.get("errors",[])))
+            items=[x for x in payload.get("items",[]) if isinstance(x,dict) and (p:=parse_stamp(x.get("publishedAt"))) and now-timedelta(days=7)<=p<=now] if fresh else []
+            mentions=model_watch_counts(items,term)
+            q=next((q for q in queries if q.get("provider")==name),{})
+            providers.append({"provider":name,"sampleAt":stamp.isoformat() if stamp else None,"sampleFresh":fresh,
+                              "brandMentions":{k:v for k,v in mentions.items() if v},
+                              "queryStatus":"not-attempted" if not q.get("lastAttemptAt") else "old-classifier" if q.get("queryLaneVersion")!=3 else "failed" if q.get("error") else "queried"})
+        result.append({"term":term,"publisherCalendarDay":day,"providers":providers})
+    return result
+
+
 def creator_launch_signal(title,term):
     """Creator coverage is a discovery lead, not an adoption or sponsorship claim."""
     if not isinstance(title,str) or not isinstance(term,str) or not term.strip():
@@ -210,7 +255,7 @@ def product_query_lane(title,term):
     return None
 
 
-def model_watch_official_gap(spec,targeted,previous,now):
+def model_watch_official_gap(spec,targeted,previous,now,shared=()):
     """A recent model-specific two-provider attempt authorizes the existing
     official gap probe, even if generic brand-level query counts look covered.
     Do not skip on mention counts or an unattempted model watch."""
@@ -248,7 +293,8 @@ def model_watch_official_gap(spec,targeted,previous,now):
             return (r.get("status") in {"observed","unchanged"} and not r.get("error")
                     and stamp and limit<=stamp<=now
                     and type(count) is int and count>0)
-        if not two_attempts and not any(fresh_mention(r) for r in rows):
+        shared_mention=any(x.get("term")==term and x.get("publisherCalendarDay")==day and any(p.get("sampleFresh") is True and (p.get("brandMentions") or {}).get(brand,0)>0 for p in x.get("providers",[])) for x in shared)
+        if not two_attempts and not any(fresh_mention(r) for r in rows) and not shared_mention:
             continue
         pattern=model_watch_pattern(term)
         if not any(d>=day and pattern.search(name) for name,d in evidence if isinstance(name,str) and isinstance(d,str)):
