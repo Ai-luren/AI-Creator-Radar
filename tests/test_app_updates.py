@@ -604,6 +604,26 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertFalse(model_watch_pattern("SenseNova U1.6").search("SenseNova U1.60"))
         self.assertFalse(model_watch_queries([{**row("SenseNova U1.6","image"),"verificationStatus":"pending"}],now))
 
+    def test_seed_audio_explicit_publisher_lead_starts_watch_without_release_promotion(self):
+        from scripts.product_model_watch import official_watch_leads, model_watch_queries, valid_watch_term
+        now=datetime(2026,11,30,12,30,tzinfo=timezone.utc)
+        row={"id":"0adb7b98b07b1cdcf1","modelFamilyId":"seed-audio","category":"audio",
+             "title":"从音频创作走向专业生产｜Seed Audio 1.5 正式发布",
+             "url":"https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
+             "publishedAt":"2026-11-30T00:00:00Z","verificationStatus":"pending","updateType":"release"}
+        self.assertTrue(valid_watch_term("Seed Audio 1.5"))
+        self.assertTrue(valid_watch_term("SeedAudio 1.5"))
+        leads=official_watch_leads([row],now)
+        self.assertEqual(len(leads),1)
+        self.assertEqual(leads[0]["verificationStatus"],"pending")
+        watches=model_watch_queries(leads,now)
+        self.assertEqual({q["provider"] for q in watches},{"AIHOT","AIPick"})
+        self.assertTrue(all(q["watchLead"] and q["priority"]==-10 for q in watches))
+        for patch in ({"url":"https://example.org/zh/blog/model"},{"title":"Seed Audio 1.5 即将正式发布"},{"title":"Seed Audio 1.5"},{"publishedAt":"2026-12-01"},{"publishedAt":"2026-11-20"},{"verificationStatus":"confirmed"},{"updateType":"announcement"}):
+            self.assertEqual(official_watch_leads([{**row,**patch}],now),[])
+        verified={**leads[0],"modelVersionId":"seed-audio-1-5","verificationStatus":"confirmed","verifiedAt":"2026-11-30","evidenceType":"official-release"}
+        self.assertEqual(len(model_watch_queries([verified,*leads],now)),2)
+
     def test_model_watch_matches_spacing_without_collapsing_variants(self):
         from scripts.collect_app_updates import model_watch_pattern
         p=model_watch_pattern("MAGI-2")
