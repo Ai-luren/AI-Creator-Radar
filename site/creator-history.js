@@ -184,3 +184,24 @@ function topicsPage(){
  return pageHead('厂商发展史','Renoise 产品研究 · 创作平台演进与模型技术历史，共用已有证据。',platforms.length+' 个创作平台 · '+list.length+' 家模型厂商')+productGroup('重点研究 · 五大竞品','Higgsfield、LibTV、TapNow、OiiOii、Flova · 重大功能、模型接入、工作流',priority)+productGroup('第一方创作产品','研究原生模型如何转化为创作能力',firstParty)+productGroup('其他创作平台','历史与当前能力分别显示；记录数量不是平台能力排名',otherProducts)+'<section class="topic-section" id="topic-group-company"><div class="topic-section-head"><div><h2>重点模型厂商</h2><p>核心模型厂商及创作相关厂商 · 非能力排名</p></div></div><div class="topic-grid">'+(core.length?core.map(topicCard).join(''):empty('没有匹配的重点厂商。'))+'</div></section>'+(others.length?'<section class="topic-section"><div class="topic-section-head"><h2>其他厂商</h2></div><div class="topic-grid">'+others.map(topicCard).join('')+'</div></section>':'')+'<p class="page-desc">官方来源同步检查：'+esc(syncDate)+'</p><div class="footer"><span>每条节点保留原始来源；发现线索由内部流程核验后入库。</span><span>每日采集日期 '+esc(syncDate)+'</span></div>'
 }
 
+
+// One shared consumer eligibility predicate for timeline, counts, search.
+function publishedChronicleNode(x){
+ if(!x||x.externalUnreviewed||!x.title||!/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(x.date||'')||safeUrl(x.url)==='#')return false;
+ if(x.autoCollected===true)return x.verificationMethod==='automatic-dual-official'&&!!x.automaticReleaseEventId&&Array.isArray(x.corroboratingSources)&&x.corroboratingSources.length>=2;
+ return /^(已确认|已核实)/.test(String(x.verificationStatus||''))&&!/待复核|待核验/.test(String(x.verificationStatus||''));
+}
+function publishedChronicleRows(topic){
+ var seen=new Set();
+ return (topic&&Array.isArray(topic.milestones)?topic.milestones:[]).filter(publishedChronicleNode).filter(function(x){
+  var key=x.auditId?'audit|'+x.auditId:x.automaticReleaseEventId||x.canonicalReleaseEventId?'release|'+(x.automaticReleaseEventId||x.canonicalReleaseEventId):[x.date,x.kind||'',String(x.title).trim().toLowerCase(),x.url].join('|');
+  if(seen.has(key))return false;seen.add(key);return true;
+ });
+}
+function topicMilestoneCounts(topic){
+ var rows=publishedChronicleRows(topic);
+ return {verified:rows.length,total:rows.length};
+}
+function topicEvidenceStatus(x){
+ return '<span class="topic-event-status confirmed">'+esc(x.verificationStatus||'已核验')+(x.autoCollected&&x.sourceName?' · '+esc(x.sourceName):'')+'</span>';
+}

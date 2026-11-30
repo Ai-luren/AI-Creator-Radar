@@ -22,7 +22,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 
 | 问题 | 第一入口 | 下一级 |
 | --- | --- | --- |
-| 页面和导航如何工作 | `site/radar-core.js` 的 state、路由、dataFiles、viewData、currentDataKeys；`site/radar-ui.js` 的通用展示组件；`site/index.html` 的 render；近期上新 `site/radar-releases.js`、模型库 `site/radar-models.js`、能力榜单 `site/radar-rankings.js` | 概览与简报 `site/radar-overview.js`、创作资源 `site/radar-resources.js`、社媒 `site/radar-social.js`；情报入口 `site/creator-intel.js`，竞品与功能矩阵 `site/creator-competitors.js`，创作案例 `site/creator-creative.js`，创新 `site/creator-innovation.js`，历史 `site/creator-history.js`，共享阅读 `site/creator-reading.js` |
+| 页面和导航如何工作 | `site/radar-core.js` 的 state、路由、dataFiles、viewData、currentDataKeys；`site/radar-ui.js` 的通用展示组件；`site/radar-shell.js` 的 render、事件与导航，`site/radar-search.js` 的全局搜索，`site/radar-start.js` 的唯一启动入口（index.html 仅页面骨架及资源顺序）；近期上新 `site/radar-releases.js`、模型库 `site/radar-models.js`、能力榜单 `site/radar-rankings.js` | 概览与简报 `site/radar-overview.js`、创作资源 `site/radar-resources.js`、社媒 `site/radar-social.js`；情报入口 `site/creator-intel.js`，竞品与功能矩阵 `site/creator-competitors.js`，创作案例 `site/creator-creative.js`，创新 `site/creator-innovation.js`，历史 `site/creator-history.js`，共享阅读 `site/creator-reading.js` |
 | 采集何时运行 | `.github/workflows/update-site.yml` | `scripts/plan_refresh.py`（到期判断）、`scripts/run_collection_batch.py`（顺序/事务/时间预算） |
 | 模型发布怎样成为事实 | `scripts/collect_verify_model_releases.py` | [模型数据契约](model-data-contract.md)、`scripts/build_model_release_digest.py` |
 | 竞品更新怎样进入页面 | `config/app-update-sources.json` |  `scripts/collect_app_updates.py`（编排）/ `scripts/product_update_parsers.py`（纯解析）→ `app-updates.json` → `creator-competitors.js` |
@@ -145,3 +145,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 ## 下一次简化的边界
 
 纯解析已移入 product_update_parsers，模型接入追踪移入 product_model_watch，信源覆盖与补证规则移入 product_source_coverage；事件构造与历史状态合并移入 product_observation_state；collect_app_updates 保留网络访问、退避、采集编排及快照写入，保持 CLI、配置、JSON 输出和所有门禁不变；再处理前端全局依赖。以固定输入和时间下的旧新输出等价、测试通过以及故障定位更直接为验收依据。不把抽象层数量、文件减少或重命名当成成果。模型核验和调度重构另开变更，不与竞品解析器拆分混做。
+
+### 前端接手验收
+
+页面脚本按 index.html 声明的顺序加载，radar-start.js 最后执行。全局搜索读取既有视图及快照，不创建平行事实源。浏览器依赖仍使用兼容 classic script 全局接口；这是有意保留的迁移边界，不声称已完成 ES Module 化。测试覆盖十个公开路由、单次启动、按需加载和请求去重，正式发布仍要求 validate、Chromium、WebKit 全通过。
