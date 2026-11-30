@@ -454,6 +454,67 @@ def official_freshness_fallback(spec,old,targeted,now):
     return False
 
 
+def core_official_gap_due(spec, old, targeted, coverage, snapshots, now):
+    """A mature core source may fill a known reading gap at its existing cadence.
+
+    A single provider's empty sample is not absence of news. Do not wait for
+    the second query when a due, established official source can fill the gap.
+    Bootstrap, healthy covered samples and source-local cooldown remain intact.
+    """
+    if not coverage or coverage.get("status") != "awaiting-aggregate":
+        return False
+    if spec.get("id") not in {"higgsfield-changelog", "flova-changelog",
+            "tapnow-changelog", "higgsfield-home", "libtv-home",
+            "oiioii-model-directory", "flova-model-directory"}:
+        return False
+    last = parse_stamp(old.get("lastSuccessAt"))
+    due = parse_stamp(old.get("nextAttemptAt"))
+    if not last or not due or due > now or last > now:
+        return False
+    if now - last < timedelta(minutes=spec["minIntervalMinutes"]):
+        return False
+    ids = set(spec.get("aggregateQueryIds", []))
+    recent = [q for q in targeted.get("queries", []) if q.get("id") in ids
+              and q.get("status") in {"observed", "unchanged"}
+              and (stamp := parse_stamp(q.get("lastSuccessAt")))
+              and now - timedelta(hours=12) <= stamp <= now]
+    if not recent:
+        return False
+    lanes = {"selectedProductFeatures", "selectedModelIntegrations"}
+    counted = {lane for lane in lanes if any((q.get("counts") or {}).get(lane, 0) > 0 for q in recent)}
+    visible = readable_competitor_lanes(snapshots, spec.get("vendor"), now)
+    return bool(lanes - (counted & visible))
+
+
+def product_run_diagnostics(sources, previous, events, now):
+    """Separate transport, deliberate deferral, and newly observed records."""
+    dispositions = {}
+    for row in sources:
+        if row.get("type") == "navigation-only":
+            state = "navigation-only"
+        elif row.get("deferred"):
+            state = row.get("skipReason") or "interval-cooldown"
+        else:
+            state = "read-success" if row.get("status") == "observed" else "read-failed"
+        dispositions[state] = dispositions.get(state, 0) + 1
+    prior_ids = {e["id"] for e in previous.get("events", [])}
+    today = china_calendar_day(now)
+    lower = (today - timedelta(days=6)).isoformat()
+    upper = today.isoformat()
+    substantive = {"new-changelog-entry", "new-product-milestone", "new-developer-change", "new-plugin-release"}
+    new = [e for e in events if e["id"] not in prior_ids]
+    recent = [e for e in new if e.get("kind") in substantive
+              and e.get("updateType") in {"product-feature", "product-improvement", "model-integration"}
+              and lower <= (e.get("publisherCalendarDay") or "") <= upper]
+    return {"sourceDispositions": dict(sorted(dispositions.items())),
+            "attemptedDirectSources": dispositions.get("read-success", 0) + dispositions.get("read-failed", 0),
+            "newObservedRecords": len(new),
+            "newRecentDatedProductRecords": len(recent),
+            "newRecentDatedProductRecordIds": sorted(e["id"] for e in recent),
+            "newBaselineOrHistoricalRecords": sum(str(e.get("kind", "")).startswith(("baseline-", "historical-")) for e in new),
+            "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."}
+
+
 def competitor_gap_diagnostics(config,result,now):
     """Per-brand source and query gaps, never infer no product updates."""
     today=china_calendar_day(now).isoformat()
