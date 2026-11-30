@@ -410,7 +410,7 @@ def analysis_rejection(item,row):
         return "format-or-safety"
     basis=row["basis"]
     idea,test=item["idea"],item["test"]
-    if re.search(r"4K",basis,re.I) and "分辨率" in basis and re.search(r"图像|图片",basis):
+    if re.search(r"4K",basis,re.I) and re.search(r"图像|图片",basis) and ("分辨率" in basis or re.search(r"输出.{0,24}4K.{0,12}选项",basis,re.I)) and not re.search(r"仅支持超分|仅支持放大",basis):
         if not re.search(r"超分|锐化|修复",basis) and re.search(r"超分|锐化|修复",idea):
             return "resolution-substitution"
         if not re.search(r"4K",idea+" "+test,re.I) or not re.search(r"分辨率|低分辨率",test):
@@ -425,6 +425,11 @@ def analysis_rejection(item,row):
             return "routing-workflow-missing"
         if not re.search(r"路由|分流|选择|匹配|返工|确认|耗时|时间|步骤",test):
             return "routing-test-missing"
+    if re.search(r"音视频联合生成|音画联合生成|同步生成音视频",basis) and "局部编辑" in basis:
+        if not re.search(r"音视频|音画|声音|音频|对白",idea) or not re.search(r"局部|片段|编辑",idea):
+            return "joint-generation-workflow-missing"
+        if not re.search(r"同步|口型|对齐|时序|一致性|保留",test):
+            return "joint-generation-test-missing"
     return ""
 
 

@@ -1487,6 +1487,22 @@ test('daily research experiment is anchored to a recent explicit capability and 
 });
 
 
+test('real production capability descriptions all yield bounded copyable experiments without extra fetches',async()=>{
+ const {run,node,requested}=setup({now:'2026-11-30T16:00:00+08:00'});
+ await run('loadData()');
+ const focus={"asOf":"2026-11-30","competitorUpdates":[{"id":"d7ea6ca3c0008bda60de8b7300b2a9d7dcbafa7b00bf33e1999fb4fb44866ba0","day":"2026-11-27","brand":"LibTV","title":"LibTV Codex 插件 1.1.0 · 新增 libtv-use 顶层通用创作与模型路由技能","sourceUrl":"https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9","basis":"新增 libtv-use 通用创作入口，统一生图、生视频、音频、多模型评测、画布及资产管理，并按意图分流到导演提案、白模运镜和配乐广告 Skill。"},{"id":"6a3ce4e2c4373a964c5e75a3b4b2db721d30be5c9ca86ab6ff8c74d1eacdb2b2","day":"2026-11-26","brand":"Higgsfield","title":"Seedream 5.5 now supports 4K","sourceUrl":"https://higgsfield.ai/creator-hub/changelog","basis":"Seedream 5.5 图像输出新增 4K 选项，与原 1K、1.5K、2K 并列；公告注明当时美国地区不可用。"},{"id":"4a733ce2a6f2978e8155bc292ca5c97ca3336702e6c9bdae686d499fffb4b00b","day":"2026-11-24","brand":"Flova","title":"Video and timeline audio translation","sourceUrl":"https://www.flova.ai/en/docs/changelog/","basis":"可将视频中中文或英文对白翻译为选定语言，保留原画；整段剪辑翻译会另生成视频及可编辑副本，原剪辑不变。"},{"id":"6af23412ecd2299e1db911daff9f073e1f58a43b4e21dbec0abe4218235735a5","day":"2026-11-24","brand":"Higgsfield","title":"MAGI-2","sourceUrl":"https://higgsfield.ai/creator-hub/changelog","basis":"Higgsfield 日志宣布接入 MAGI-2，支持音视频联合生成及局部编辑；公告列出 1080p、25 fps、4–30 秒，单次最多参考 10 图、5 视频、5 音频，并支持首尾帧。"}]};
+ const titles=focus.competitorUpdates.map(r=>run('dailyResearchExperiment(['+JSON.stringify(r)+']).title'));
+ assert.deepEqual(titles,['验证多模态 Agent 意图路由','验证高分辨率图像交付价值','验证多语言视频交付工作流','验证音视频联合生成与局部编辑']);
+ run('state.modelReleaseData.researchFocus='+JSON.stringify(focus)+';render()');
+ const content=node('content').innerHTML,section=content.slice(content.indexOf('今日研究入口'),content.indexOf('近 7 天 · 新模型发布'));
+ for(const title of titles)assert.ok(section.includes(title),title);
+ assert.match(section,/其余近期官方记录 · 3 条/);
+ assert.match(section,/非编辑区域保留/);
+ assert.equal(requested.length,5);
+ assert.equal(run("dailyResearchExperiment([{basis:'仅支持超分，将图片输出放大到4K选项',sourceUrl:'https://example.org/official'}])"),null);
+ assert.equal(run("dailyResearchExperiment([{basis:'支持视频4K输出和局部编辑',sourceUrl:'https://example.org/official'}])"),null);
+});
+
 test('competitor research handoff uses verified recent capability and distinguishes AI from rule fallback',()=>{
  const {run}=setup({now:'2026-11-30T02:00:00+08:00'});
  const e={id:'research-test',claimType:'first-party-product-changelog',updateType:'product-improvement',publisherCalendarDay:'2026-11-26',featureName:'4K image generation',sourceUrl:'https://higgsfield.ai/creator-hub/changelog'};

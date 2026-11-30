@@ -324,6 +324,20 @@ class ProductCapabilityGroundingTests(unittest.TestCase):
         self.assertEqual(analysis_rejection(item,route),"")
         self.assertEqual(analysis_rejection({**item,"test":"比较连续分镜之间的视觉风格一致性。"},route),"routing-test-missing")
 
+    def test_real_production_phrasing_preserves_resolution_and_joint_generation(self):
+        from scripts.collect_semantic_summaries import analysis_rejection
+        fixture=ProductDesignAnalysisTests()
+        fixture.setUp()
+        base=fixture.result
+        resolution={"basis":"Seedream 5.5 图像输出新增 4K 选项，与原 1K、1.5K、2K 并列；公告注明当时美国地区不可用。"}
+        self.assertEqual(analysis_rejection({**base,"idea":"构建图像超分与细节增强工具，自动修复纹理。"},resolution),"resolution-substitution")
+        self.assertEqual(analysis_rejection({**base,"idea":"探索明确的4K图像输出与交付预览。","test":"固定输入，对比两种分辨率的图像细节及耗时。"},resolution),"")
+        joint={"basis":"Higgsfield 日志宣布接入 MAGI-2，支持音视频联合生成及局部编辑；公告列出 1080p、25 fps、4–30 秒，单次最多参考 10 图、5 视频、5 音频，并支持首尾帧。"}
+        self.assertEqual(analysis_rejection(base,joint),"joint-generation-workflow-missing")
+        good={**base,"idea":"探索音视频联合生成后的局部编辑流程。","test":"比较两种流程的音画同步与非编辑区域保留。"}
+        self.assertEqual(analysis_rejection(good,joint),"")
+        self.assertEqual(analysis_rejection({**good,"test":"比较两种方案的操作次数与生成耗时。"},joint),"joint-generation-test-missing")
+
     def test_translation_and_migration_do_not_retry_same_day(self):
         from scripts.collect_semantic_summaries import analysis_rejection,enrich_product_analysis
         row={"basis":"翻译视频对白，保留画面并生成可编辑副本。"}

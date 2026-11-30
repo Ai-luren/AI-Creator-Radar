@@ -4,8 +4,9 @@
 function dailyResearchExperiment(recent){
  var rules=[
   {match:function(r){return /模型路由|意图分流/.test(r.basis)&&/生图|生视频|音频/.test(r.basis)},title:'验证多模态 Agent 意图路由',input:'固定同一份产品广告 brief、参考图和交付要求。',compare:'手动选择模型与工具 vs 待验证的统一意图路由原型；原型不存在时先做离线路由模拟。',measure:'记录任务路由正确性、人工确认与返工次数、可用素材比例和完成耗时。'},
-  {match:function(r){return /4K/i.test(r.basis)&&/分辨率/.test(r.basis)&&/图像|图片/.test(r.basis)},title:'验证高分辨率图像交付价值',input:'固定产品参考图、提示词和画幅，先确认地区与分辨率实际可用。',compare:'对比同模型可选的较低分辨率和 4K 输出；如具备超分工具，可另设对照组，不假定为同一技术。',measure:'盲评文字、产品细节、边缘伪影和可交付比例，记录耗时。'},
-  {match:function(r){return /翻译/.test(r.basis)&&/对白/.test(r.basis)&&/可编辑/.test(r.basis)},title:'验证多语言视频交付工作流',input:'固定一段有授权的中文或英文对白视频及目标语言。',compare:'人工翻译、配音及对齐流程 vs 待验证的自动翻译与可编辑副本流程；原型不存在则先模拟。',measure:'记录翻译准确性、对白时序、原画保留情况、修改次数与完成耗时。'}
+  {match:function(r){return /4K/i.test(r.basis)&&/图像|图片/.test(r.basis)&&(/分辨率/.test(r.basis)||/输出.{0,24}4K.{0,12}选项/i.test(r.basis))&&!/仅支持超分|仅支持放大/.test(r.basis)},title:'验证高分辨率图像交付价值',input:'固定产品参考图、提示词和画幅，先确认地区与分辨率实际可用。',compare:'对比同模型可选的较低分辨率和 4K 输出；如具备超分工具，可另设对照组，不假定为同一技术。',measure:'盲评文字、产品细节、边缘伪影和可交付比例，记录耗时。'},
+  {match:function(r){return /翻译/.test(r.basis)&&/对白/.test(r.basis)&&/可编辑/.test(r.basis)},title:'验证多语言视频交付工作流',input:'固定一段有授权的中文或英文对白视频及目标语言。',compare:'人工翻译、配音及对齐流程 vs 待验证的自动翻译与可编辑副本流程；原型不存在则先模拟。',measure:'记录翻译准确性、对白时序、原画保留情况、修改次数与完成耗时。'},
+  {match:function(r){return /音视频联合生成|音画联合生成|同步生成音视频/.test(r.basis)&&/局部编辑/.test(r.basis)},title:'验证音视频联合生成与局部编辑',input:'固定一段有授权的参考图、对白和目标镜头，确认模型接口及可用地区。',compare:'分别生成画面与音频再对齐 vs 音视频联合生成；另用同一生成结果比较整段重生成和局部编辑（仅在实际支持时）。',measure:'盲评口型与声音同步、画面一致性、非编辑区域保留、返工次数与耗时。'}
  ];
  for(var i=0;i<recent.length;i++){
   var r=recent[i];
@@ -24,7 +25,7 @@ function overviewResearchEntry(row,action,releaseCount,focus,now){
  function evidence(r){return row(productReadingTitle(r.title),r.brand+' · '+r.day+' · 官方记录',r.basis,creatorLink(r.sourceUrl,'原文'))}
  var main=experiment?experiment.source:recent[0],other=recent.filter(function(r){return r!==main});
  var experimentCard=experiment?row(experiment.title,'今日建议实验 · 规则匹配 · 待验证 · '+experiment.source.brand,experiment.measure,creatorLink(experiment.source.sourceUrl,'依据'))+'<details class="source-health"><summary>展开并复制今日实验任务单</summary>'+researchHandoffMarkup(dailyExperimentHandoff(experiment))+'</details>':'';
- var secondary=other.length?'<details class="source-health"><summary>其余近期官方记录 · '+other.length+' 条</summary>'+other.map(evidence).join('')+'</details>':'';
+ var secondary=other.length?'<details class="source-health"><summary>其余近期官方记录 · '+other.length+' 条</summary>'+other.map(function(r){var task=dailyResearchExperiment([r]);return evidence(r)+(task?'<details class="source-health"><summary>'+esc(task.title)+' · 规则匹配 · 待验证</summary>'+researchHandoffMarkup(dailyExperimentHandoff(task))+'</details>':'')}).join('')+'</details>':'';
  var links=action('feeds','查看竞品动态','data-briefing-target="competitors"')+' '+action('today','查看模型动态（'+releaseCount+'）','data-release-target="all" data-release-mode-target="confirmed" data-release-window-target="7"')+' '+action('feeds','查看创新机会','data-briefing-target="innovation"')+' '+action('feeds','查看海外爆款','data-briefing-target="cases"');
  return '<section class="overview-panel"><header class="overview-panel-head"><div><h2>今日研究入口</h2><p>先选择一项待验证的研究任务，再阅读相关证据。</p></div></header><div class="overview-list">'+
  experimentCard+(main?evidence(main):'<p class="overview-empty">当前快照暂无可展示的近期竞品功能摘要；不代表没有更新。</p>')+secondary+
