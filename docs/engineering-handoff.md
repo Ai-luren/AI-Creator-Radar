@@ -144,4 +144,4 @@ python3 scripts/serve_local.py --port 8080 --no-open
 
 ## 下一次简化的边界
 
-纯解析已移入 product_update_parsers，模型接入追踪移入 product_model_watch，信源覆盖与补证规则移入 product_source_coverage；下一步把 collect_app_updates 的事件构造与 I/O 拆开，保持 CLI、配置、JSON 输出和所有门禁不变；再处理前端全局依赖。以固定输入和时间下的旧新输出等价、测试通过以及故障定位更直接为验收依据。不把抽象层数量、文件减少或重命名当成成果。模型核验和调度重构另开变更，不与竞品解析器拆分混做。
+纯解析已移入 product_update_parsers，模型接入追踪移入 product_model_watch，信源覆盖与补证规则移入 product_source_coverage；事件构造与历史状态合并移入 product_observation_state；collect_app_updates 保留网络访问、退避、采集编排及快照写入，保持 CLI、配置、JSON 输出和所有门禁不变；再处理前端全局依赖。以固定输入和时间下的旧新输出等价、测试通过以及故障定位更直接为验收依据。不把抽象层数量、文件减少或重命名当成成果。模型核验和调度重构另开变更，不与竞品解析器拆分混做。
