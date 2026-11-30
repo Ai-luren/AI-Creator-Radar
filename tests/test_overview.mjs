@@ -295,6 +295,19 @@ test('Scribe variants form one reviewed batch with two preserved versions',()=>{
  const {run}=setup();const fixtures=['Scribe v3','Scribe v3 Live'].map((modelName,i)=>({id:'asr-'+i,modelFamilyId:'eleven-scribe',modelVersionId:'asr-'+i,modelName,category:'audio',vendor:'ElevenLabs',publishedAt:'2026-11-09'}));const events=JSON.parse(run('JSON.stringify(releaseEvents('+JSON.stringify(fixtures)+'))'));assert.equal(events.length,1);assert.equal(events[0].versions.length,2);assert.equal(events[0].modelName,'Scribe v3 系列');
 });
 
+test('official social content uses exact recent permalinks and distinguishes aggregate leads',async()=>{
+ const {run,node}=setup({now:'2026-11-30T20:45:00+08:00'});await run('loadAllForTests()');
+ const social={brands:[{id:'libtv',name:'LibTV',category:'模型聚合平台',accounts:[{platform:'X',status:'verified',url:'https://x.com/LibTV_ai'}]}],posts:[{brandId:'libtv',title:'LibTV 官方功能演示',publishedLabel:'2026-11-29',url:'https://www.bilibili.com/video/BV123abc4567',verificationStatus:'verified-direct-link'},{brandId:'libtv',title:'不能视为原帖的搜索入口',publishedLabel:'2026-11-29',url:'https://search.bilibili.com/all?keyword=LibTV',verificationStatus:'needs-original-post-link'}]};
+ const item={title:'LibTV 发布新功能：节点式工作流',summary:'新增节点式工作流编辑。',selected:true,publishedAt:'2026-11-30T03:00:00Z',links:{original:'https://x.com/LibTV_ai/status/123'}};
+ const other={...item,links:{original:'https://x.com/reporter/status/456'}};
+ const rows=JSON.parse(run('JSON.stringify(socialContentRows('+JSON.stringify(social)+','+JSON.stringify([{provider:'AIHOT',items:[item,other]},{provider:'AIPick',items:[item]}])+',Date.now()))'));
+ assert.equal(rows.length,3);assert.deepEqual(rows.map(r=>r.rank).sort(),[0,1,2]);assert.ok(rows.every(r=>r.title!=='不能视为原帖的搜索入口'));
+ assert.equal(run("socialContentPlatform('https://x.com/LibTV_ai')"),'');assert.equal(run("socialContentPlatform('https://search.bilibili.com/all?keyword=LibTV')"),'');
+ run('state.social='+JSON.stringify(social)+';state.aihot.items='+JSON.stringify([item,other])+';state.aipick.items=[];setView("social");render()');
+ assert.match(node('content').innerHTML,/近期官方内容与产品动态/);assert.match(node('content').innerHTML,/官方账号链接匹配/);assert.match(node('content').innerHTML,/非官方确认/);assert.match(node('content').innerHTML,/social-matrix/);
+ run('state.socialRegion="platform:X";render()');assert.doesNotMatch(node('content').innerHTML,/LibTV 官方功能演示/);
+});
+
 test('single platform filter and sorting remain in brand matrix',async()=>{const {run,node}=setup();await run('loadAllForTests()');run("setView('social',{socialRegion:'platform:X'})");assert.match(node('content').innerHTML,/social-matrix/);assert.doesNotMatch(node('content').innerHTML,/data-social-view="platforms"|social-platform-record/);assert.match(node('content').innerHTML,/data-platform="X"/);assert.doesNotMatch(node('content').innerHTML,/data-platform="抖音"/);run("state.socialSort='X';render()");assert.match(node('content').innerHTML,/X 粉丝/);run("setView('opportunities')");assert.match(node('content').innerHTML,/opportunity-summary summary-grid/);});
 
  test('follower sums exclude unknown and unverified counts, deduplicate identical accounts and preserve zero',async()=>{const {run}=setup();assert.equal(run("socialFollowerTotal([{status:'verified',platform:'X',url:'https://x.com/a',followers:100},{status:'verified',platform:'X',url:'https://x.com/a',followers:100},{status:'review',platform:'X',url:'https://x.com/b',followers:500},{status:'verified',platform:'YouTube',url:'https://youtube.com/@a',followers:0},{status:'verified',platform:'Instagram',followers:null}]).total"),100);assert.equal(run("socialFollowerTotal([{status:'verified',platform:'X',url:'https://x.com/a',followers:0}]).count"),1);assert.equal(run("socialFollowerFormat(236000)"),'23.6万');});
