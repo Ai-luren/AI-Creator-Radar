@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-11-30T15:03:44+00:00",
+  "checkedAt": "2026-11-30T15:48:33+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2053,8 +2053,15 @@
       "nextAttemptAt": "2026-11-30T17:48:28.306850+00:00",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "modelWatchGap": [
         "Seed Audio 1.5"
@@ -2081,8 +2088,15 @@
       "type": "dated-changelog",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "entries": {
         "cc54edadd9c091a1ee16e2b4f0f19d0e92934abb1fc836a50b77671b1b478c05": {
@@ -4401,8 +4415,15 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "entries": {
         "a412ad57b350085eb4a084f6d4b37e5275cc1d5b164f0f73fdd8c3506967a4cd": {
@@ -4765,15 +4786,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 1,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "entries": {
         "299599761d29515375724c09d34c9cdbc5b84ae133317f7f91fb12f6541cdecc": {
@@ -4957,14 +4971,15 @@
       "lastSuccessAt": "2026-11-30T15:03:44+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-11-30T21:03:44.060857+00:00",
       "surfaceParserVersion": 2,
       "modelWatchGap": [
         "MAGI-2",
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-models-entry",
@@ -5637,8 +5652,15 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -6522,8 +6544,15 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -6672,12 +6701,13 @@
       "lastSuccessAt": "2026-11-30T15:03:44+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-01T15:03:44.060857+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aiguanchao-featured",
@@ -6748,7 +6778,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.3",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "9abe2c853cfc51607d6df0fb561d3e771a5d5d44410f2b9575fe624ff767ef3d": {
@@ -6763,7 +6793,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.2",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "1ee6209798e29325c576735a0f586d301c39e5e7abe425a3c71b1a1542c9c0be": {
@@ -6778,7 +6808,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.1",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "c969a5d3b2a135ab215a3a0dc9c6c8f88ec63970fc47be204891ac4df16ec547": {
@@ -6793,7 +6823,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "b144e24628763370b4ad781edc2e48371034de557639fb53cb939960901f99dd": {
@@ -6808,7 +6838,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.32.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "02437bf523e5c88c580251a8deb9c38bbaa89ade11b5d7e8542ad4c10017ac6a": {
@@ -6823,7 +6853,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.1",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "1466e3c73799327a2af0c9cc40e90a4e4c603ba65f60f5f210792d9caaf1513d": {
@@ -6838,7 +6868,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "7f36d50f9e4b1e3ae24bf4817331f8a0df424400d701d18a36994f765af097b1": {
@@ -6853,7 +6883,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.30.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "54078b01c924633d165fc2c90716f8a15512ec439baa2aa685a5a29aa15aa3ff": {
@@ -6868,7 +6898,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.29.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "5d3a3683755721ec126b552cdab15d9fd171c793f9a8a5d3576d06702efa24a9": {
@@ -6883,7 +6913,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.28.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "a330b40ea36316fed704f31d7e4e99d66c01ff4e6ff1ddd687f395c9f5775724": {
@@ -6898,7 +6928,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.27.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "cb724d4c17066ba85ae2bb9a0f86ef817cd0c5a7ba1a52f5459e221b4b21b00a": {
@@ -6913,7 +6943,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.26.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "1feae4e16a6107725390b16ff00288244ded2103a0610ea20cf10cdb0d575606": {
@@ -6928,7 +6958,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.25.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "7a66bd940afee5f551bf547c662b4102d5055628f8c89718356510f8d04e3caa": {
@@ -6943,7 +6973,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.24.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "28f16d27f8f44f7f252c35ee3a17396a9f3407c407d214b5eb91f26603b3f42b": {
@@ -6958,7 +6988,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.23.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "72009abfc683ceb91a75fd559a2a760ce7d6d1c3273e04a21d958099ee89a40e": {
@@ -6973,7 +7003,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.22.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "ebe19f45601182d6433b0a3045d15f43891b7a0d5141262223023111b87dabf6": {
@@ -6988,7 +7018,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.21.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "03db1dba4c983432c1559af5bc7c42465acfcfbb5a209d21de4a895112ee3163": {
@@ -7003,7 +7033,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.20.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "e854cac9bfe5b61dbd141b6981c611fda4ef75271184e57d59dfcc1ee1eac10b": {
@@ -7018,7 +7048,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.19.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "a78027d9a4653716390df647b9379d3a3ddc9796c73fafccd63aaaa268f703a9": {
@@ -7033,7 +7063,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.18.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "a40ba04d7be1e6605f828c210ebc18ff6a676c9841f4aef2a27ceb292ed0d1d0": {
@@ -7048,7 +7078,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.17.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "903c0e668006379d2b5af6ab3f3797c921a2e6d54c093203dcf071a29108c6ef": {
@@ -7063,7 +7093,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.16.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         },
         "8c1df2e4b89b867a4541e640cb4e5635660dce801d6fd0f78cadd7d253a51644": {
@@ -7079,7 +7109,7 @@
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.15.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
           "lastObservedAt": "2026-11-30T09:18:30+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         },
         "e65e2be5d980fefacc15d906e2244808b343af89900d6ac58b600fe6aa833eb6": {
           "featureName": "Renoise Agent 插件 1.10.0 · run Renoise through the remote MCP on every host",
@@ -7094,7 +7124,7 @@
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.10.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
           "lastObservedAt": "2026-11-30T09:18:30+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         },
         "b1631084c0b885b6b500294e727d4584aee42047ba8cb0a103e19f763373c184": {
           "featureName": "Renoise Agent 插件 1.9.6 · refresh model routing — Lyria 3 Pro, Wan 3.0, drop Nano Banana Lite/Pro",
@@ -7109,7 +7139,7 @@
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.9.6",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
           "lastObservedAt": "2026-11-30T09:18:30+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         },
         "c3e0a164c9b077e1a0067725d7dadc847074254ac619d4aaab1373b05023f24f": {
           "featureName": "Renoise Agent 插件 1.9.5 · cloud sandbox counts as a shell; remakes may measure the source",
@@ -7124,17 +7154,76 @@
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.9.5",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
           "lastObservedAt": "2026-11-30T09:18:30+00:00",
+          "visibleInLatestRead": false
+        },
+        "0c9352a22f2abbe7a6a8218102eb3369b82f8db88e5dca7ab3ccfb30cbb4d0aa": {
+          "featureName": "Renoise Agent 插件 1.36.1 · route video upscaling to Topaz Starlight Precise 2.6",
+          "publisherCalendarDay": "2026-11-30",
+          "publisherReleaseAt": "2026-11-30T15:25:25+00:00",
+          "productVersion": "1.36.1",
+          "productArea": "Agent / Skills / 模型路由",
+          "publisherLabel": "官方 GitHub Release",
+          "updateType": "product-release",
+          "category": "app",
+          "claimType": "first-party-plugin-release",
+          "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.1",
+          "firstObservedAt": "2026-11-30T15:48:33+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
+          "visibleInLatestRead": true
+        },
+        "8f8058e45854b6f02dc92175874247bc81a095b346515004722f5046037fc800": {
+          "featureName": "Renoise Agent 插件 1.36.0 · sound rules cover a template's own soundtrack",
+          "publisherCalendarDay": "2026-11-30",
+          "publisherReleaseAt": "2026-11-30T13:59:16+00:00",
+          "productVersion": "1.36.0",
+          "productArea": "Agent / Skills / 模型路由",
+          "publisherLabel": "官方 GitHub Release",
+          "updateType": "product-release",
+          "category": "app",
+          "claimType": "first-party-plugin-release",
+          "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.0",
+          "firstObservedAt": "2026-11-30T15:48:33+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
+          "visibleInLatestRead": true
+        },
+        "084354da3c760bb62668ef2a748eb852f5701e21c34d00f2f4ce440f5124292a": {
+          "featureName": "Renoise Agent 插件 1.35.0 · person swaps route to Seedance 2.5 Flash at 720p",
+          "publisherCalendarDay": "2026-11-30",
+          "publisherReleaseAt": "2026-11-30T13:48:53+00:00",
+          "productVersion": "1.35.0",
+          "productArea": "Agent / Skills / 模型路由",
+          "publisherLabel": "官方 GitHub Release",
+          "updateType": "product-release",
+          "category": "app",
+          "claimType": "first-party-plugin-release",
+          "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
+          "firstObservedAt": "2026-11-30T15:48:33+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
+          "visibleInLatestRead": true
+        },
+        "77733779091fdd1a55de304b547e3f368a21c19ed59a5578d2909e6a295c6ebc": {
+          "featureName": "Renoise Agent 插件 1.34.0 · person-swap route edits the source with the user's own photos",
+          "publisherCalendarDay": "2026-11-30",
+          "publisherReleaseAt": "2026-11-30T11:51:46+00:00",
+          "productVersion": "1.34.0",
+          "productArea": "Agent / Skills / 模型路由",
+          "publisherLabel": "官方 GitHub Release",
+          "updateType": "product-release",
+          "category": "app",
+          "claimType": "first-party-plugin-release",
+          "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.34.0",
+          "firstObservedAt": "2026-11-30T15:48:33+00:00",
+          "lastObservedAt": "2026-11-30T15:48:33+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-11-30T09:18:30+00:00",
-      "lastSuccessAt": "2026-11-30T09:18:30+00:00",
+      "checkedAt": "2026-11-30T15:48:33+00:00",
+      "lastSuccessAt": "2026-11-30T15:48:33+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-11-30T15:18:30.019704+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-11-30T21:48:33.851014+00:00"
     },
     {
       "id": "renoise-features",
@@ -7337,9 +7426,10 @@
       "lastSuccessAt": "2026-11-30T15:03:44+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T03:03:44.060857+00:00"
+      "nextAttemptAt": "2026-12-01T03:03:44.060857+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "updream-home",
@@ -7442,7 +7532,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-11-30T15:03:44+00:00",
+    "checkedAt": "2026-11-30T15:48:33+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7671,7 +7761,7 @@
         "term": "Higgsfield",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-11-30T03:03:39+00:00",
+        "lastAttemptAt": "2026-11-30T15:48:33+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -7683,22 +7773,22 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-11-30T03:03:39+00:00",
+        "countsObservedAt": "2026-11-30T15:48:33+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-11-30T03:03:39+00:00",
+        "lastSuccessAt": "2026-11-30T15:48:33+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-30T15:03:39.234913+00:00",
+        "nextAttemptAt": "2026-12-01T03:48:33.851014+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-dfeb64bc3fd89654\""
+        "etag": "W/\"v1-items-040d30c655b3139e\""
       },
       {
         "id": "flova-aihot",
         "label": "Flova",
         "term": "Flova",
         "provider": "AIHOT",
-        "lastAttemptAt": "2026-11-28T21:02:53+00:00",
+        "lastAttemptAt": "2026-11-30T15:48:33+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -7707,16 +7797,19 @@
           "exactTitleMatches": 0,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
-          "selectedModelIntegrations": 0
+          "selectedModelIntegrations": 0,
+          "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-11-28T00:17:51+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-11-28T21:02:53+00:00",
+        "countsObservedAt": "2026-11-30T15:48:33+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-11-30T15:48:33+00:00",
         "error": null,
-        "nextAttemptAt": "2026-11-29T09:02:53.355038+00:00",
+        "nextAttemptAt": "2026-12-01T03:48:33.851014+00:00",
         "priority": 0,
         "intervalMinutes": 720,
-        "queuedAt": "2026-11-28T06:49:40+00:00"
+        "queuedAt": "2026-11-28T06:49:40+00:00",
+        "queryLaneVersion": 2,
+        "etag": "W/\"v1-items-42b37bf08eea1f2a\""
       },
       {
         "id": "flova-aipick",
@@ -8777,21 +8870,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-11-30T15:03:44+00:00",
-      "nextAttemptAt": "2026-11-30T15:28:44.060857+00:00"
+      "lastSuccessAt": "2026-11-30T15:48:33+00:00",
+      "nextAttemptAt": "2026-11-30T16:13:33.851014+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-30T15:03:44+00:00",
-        "nextAttemptAt": "2026-11-30T15:28:44.060857+00:00"
+        "lastSuccessAt": "2026-11-30T15:48:33+00:00",
+        "nextAttemptAt": "2026-11-30T16:13:33.851014+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-11-30T15:03:44+00:00",
-        "nextAttemptAt": "2026-11-30T15:28:44.060857+00:00"
+        "lastSuccessAt": "2026-11-30T15:48:33+00:00",
+        "nextAttemptAt": "2026-11-30T16:13:33.851014+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9326,6 +9419,78 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
+    {
+      "id": "f2b45d5d4a884d08589b2e889b008124461950e722b24178d4bb6fb14815380e",
+      "sourceId": "renoise-plugin-releases",
+      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.0",
+      "kind": "new-plugin-release",
+      "observedAt": "2026-11-30T15:48:33+00:00",
+      "releaseDate": null,
+      "featureName": "Renoise Agent 插件 1.36.0 · sound rules cover a template's own soundtrack",
+      "publisherCalendarDay": "2026-11-30",
+      "publisherReleaseAt": "2026-11-30T13:59:16+00:00",
+      "productVersion": "1.36.0",
+      "productArea": "Agent / Skills / 模型路由",
+      "publisherLabel": "官方 GitHub Release",
+      "updateType": "product-release",
+      "category": "app",
+      "claimType": "first-party-plugin-release",
+      "semanticEvidenceHash": "e61dab93a0f224394e192ec5d28fe80afeef74b694c4a5985f24594c98bd803c"
+    },
+    {
+      "id": "e737e8663477f59b1ab73cafcd87087b656405acbd36f9ded763e2bb32f63063",
+      "sourceId": "renoise-plugin-releases",
+      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.34.0",
+      "kind": "new-plugin-release",
+      "observedAt": "2026-11-30T15:48:33+00:00",
+      "releaseDate": null,
+      "featureName": "Renoise Agent 插件 1.34.0 · person-swap route edits the source with the user's own photos",
+      "publisherCalendarDay": "2026-11-30",
+      "publisherReleaseAt": "2026-11-30T11:51:46+00:00",
+      "productVersion": "1.34.0",
+      "productArea": "Agent / Skills / 模型路由",
+      "publisherLabel": "官方 GitHub Release",
+      "updateType": "product-release",
+      "category": "app",
+      "claimType": "first-party-plugin-release",
+      "semanticEvidenceHash": "0d8641830abe9f95eec595f3b08ccdcd93ed8dbc4c37cbfec9dc53949624a9a4"
+    },
+    {
+      "id": "e31a60f400b31e50c414c30ba94b7d140d6c4825fe3e00126066de6cc283dcaa",
+      "sourceId": "renoise-plugin-releases",
+      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.1",
+      "kind": "new-plugin-release",
+      "observedAt": "2026-11-30T15:48:33+00:00",
+      "releaseDate": null,
+      "featureName": "Renoise Agent 插件 1.36.1 · route video upscaling to Topaz Starlight Precise 2.6",
+      "publisherCalendarDay": "2026-11-30",
+      "publisherReleaseAt": "2026-11-30T15:25:25+00:00",
+      "productVersion": "1.36.1",
+      "productArea": "Agent / Skills / 模型路由",
+      "publisherLabel": "官方 GitHub Release",
+      "updateType": "product-release",
+      "category": "app",
+      "claimType": "first-party-plugin-release",
+      "semanticEvidenceHash": "3c8b852b2e0ec226f9b0b2ce44d6eb14f0700c5c2bde8ea010e6a2f35ff698b4"
+    },
+    {
+      "id": "08d850fd4980c3da04885b37c6a366f12f875fcaaa333f39894e6fb61e680e9b",
+      "sourceId": "renoise-plugin-releases",
+      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
+      "kind": "new-plugin-release",
+      "observedAt": "2026-11-30T15:48:33+00:00",
+      "releaseDate": null,
+      "featureName": "Renoise Agent 插件 1.35.0 · person swaps route to Seedance 2.5 Flash at 720p",
+      "publisherCalendarDay": "2026-11-30",
+      "publisherReleaseAt": "2026-11-30T13:48:53+00:00",
+      "productVersion": "1.35.0",
+      "productArea": "Agent / Skills / 模型路由",
+      "publisherLabel": "官方 GitHub Release",
+      "updateType": "product-release",
+      "category": "app",
+      "claimType": "first-party-plugin-release",
+      "semanticEvidenceHash": "17ece4a3e67298cb71c9919b6dac2acd5aa689b4caff0389840365d2d4936294"
+    },
     {
       "id": "fa0544dde2b27b90421ef1461dd28530be95f58bc99ca4db48b544ed96ec0f03",
       "sourceId": "oiioii-agent-home",
@@ -17450,7 +17615,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 3,
+    "successfulThisRun": 1,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -17458,26 +17623,60 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 18,
+      "interval-cooldown": 20,
       "navigation-only": 12,
-      "read-success": 3,
+      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 3,
-    "newObservedRecords": 8,
+    "attemptedDirectSources": 1,
+    "newObservedRecords": 4,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
-    "newBaselineOrHistoricalRecords": 7,
+    "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
+  "semanticPendingEvidence": [
+    {
+      "id": "f2b45d5d4a884d08589b2e889b008124461950e722b24178d4bb6fb14815380e",
+      "day": "2026-11-30",
+      "title": "Renoise Agent 插件 1.36.0 · sound rules cover a template's own soundtrack",
+      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.0",
+      "hash": "e61dab93a0f224394e192ec5d28fe80afeef74b694c4a5985f24594c98bd803c",
+      "body": "sound rules cover a template's own soundtrack"
+    },
+    {
+      "id": "e737e8663477f59b1ab73cafcd87087b656405acbd36f9ded763e2bb32f63063",
+      "day": "2026-11-30",
+      "title": "Renoise Agent 插件 1.34.0 · person-swap route edits the source with the user's own photos",
+      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.34.0",
+      "hash": "0d8641830abe9f95eec595f3b08ccdcd93ed8dbc4c37cbfec9dc53949624a9a4",
+      "body": "person-swap route edits the source with the user's own photos"
+    },
+    {
+      "id": "e31a60f400b31e50c414c30ba94b7d140d6c4825fe3e00126066de6cc283dcaa",
+      "day": "2026-11-30",
+      "title": "Renoise Agent 插件 1.36.1 · route video upscaling to Topaz Starlight Precise 2.6",
+      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.1",
+      "hash": "3c8b852b2e0ec226f9b0b2ce44d6eb14f0700c5c2bde8ea010e6a2f35ff698b4",
+      "body": "route video upscaling to Topaz Starlight Precise 2.6"
+    },
+    {
+      "id": "08d850fd4980c3da04885b37c6a366f12f875fcaaa333f39894e6fb61e680e9b",
+      "day": "2026-11-30",
+      "title": "Renoise Agent 插件 1.35.0 · person swaps route to Seedance 2.5 Flash at 720p",
+      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
+      "hash": "17ece4a3e67298cb71c9919b6dac2acd5aa689b4caff0389840365d2d4936294",
+      "body": "person swaps route to Seedance 2.5 Flash at 720p"
+    }
+  ],
   "platformCoverage": {
-    "checkedAt": "2026-11-30T15:04:07+00:00",
+    "checkedAt": "2026-11-30T15:48:46+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-11-30T15:02:42+00:00",
-        "itemsValidatedAt": "2026-11-30T15:02:42+00:00",
+        "fetchedAt": "2026-11-30T15:47:39+00:00",
+        "itemsValidatedAt": "2026-11-30T15:47:39+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -17485,8 +17684,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-11-30T15:02:42+00:00",
-        "itemsValidatedAt": "2026-11-30T15:02:42+00:00",
+        "fetchedAt": "2026-11-30T15:47:39+00:00",
+        "itemsValidatedAt": "2026-11-30T15:47:39+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -17498,7 +17697,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 18,
+        "originalCount": 16,
         "providers": [
           "AIPick"
         ],
@@ -17584,7 +17783,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 1,
+        "originalCount": 2,
         "providers": [
           "AIPick"
         ],
@@ -17613,12 +17812,12 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 21,
+        "originalCount": 20,
         "providers": [
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 5,
+        "hotSourceMentionCount": 6,
         "status": "original-observed"
       },
       {
@@ -17720,10 +17919,10 @@
         "freshOfficialReads": 3,
         "configuredQueries": 2,
         "freshAggregateProviders": [
+          "AIHOT",
           "AIPick"
         ],
         "gaps": [
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
@@ -17795,5 +17994,13 @@
       }
     ],
     "policy": "Source/query health sample only; not independent event recall, not evidence that no update exists."
-  }
+  },
+  "semanticSummaryStatus": {
+    "attemptDay": "2026-11-30",
+    "requested": 4,
+    "accepted": 0,
+    "status": "provider-unavailable",
+    "errorCode": "http-server-error"
+  },
+  "semanticModelSummaries": {}
 }
