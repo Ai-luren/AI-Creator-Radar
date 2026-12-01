@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-01T18:48:05+00:00",
+  "checkedAt": "2026-12-01T19:33:23+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -341,6 +341,26 @@
             "reportedReleaseDate": "2026-02-23"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
+        "alibaba|qwen3.5-omni-flash": {
+          "product": {
+            "providerId": "alibaba",
+            "productId": "qwen3.5-omni-flash",
+            "name": "Qwen3.5 Omni Flash",
+            "reportedReleaseDate": "2026-03-30"
+          },
+          "firstSeenAt": "2026-12-01T19:33:23+00:00",
+          "missingChecks": 0
+        },
+        "alibaba|qwen3.5-omni-plus": {
+          "product": {
+            "providerId": "alibaba",
+            "productId": "qwen3.5-omni-plus",
+            "name": "Qwen3.5 Omni Plus",
+            "reportedReleaseDate": "2026-03-30"
+          },
+          "firstSeenAt": "2026-12-01T19:33:23+00:00",
           "missingChecks": 0
         },
         "alibaba|qwen3.5-plus": {
@@ -2134,12 +2154,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-01T18:03:08+00:00",
-      "lastSuccessAt": "2026-12-01T18:03:08+00:00",
+      "checkedAt": "2026-12-01T19:33:23+00:00",
+      "lastSuccessAt": "2026-12-01T19:33:23+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T19:03:08.178775+00:00",
+      "nextAttemptAt": "2026-12-01T20:33:23.685552+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5222,12 +5242,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-01T18:03:08+00:00",
-      "lastSuccessAt": "2026-12-01T18:03:08+00:00",
+      "checkedAt": "2026-12-01T19:33:23+00:00",
+      "lastSuccessAt": "2026-12-01T19:33:23+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T19:03:08.178775+00:00",
+      "nextAttemptAt": "2026-12-01T20:33:23.685552+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5570,16 +5590,62 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-01T18:03:08+00:00",
-      "lastSuccessAt": "2026-12-01T18:03:08+00:00",
+      "checkedAt": "2026-12-01T19:33:23+00:00",
+      "lastSuccessAt": "2026-12-01T19:33:23+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T19:03:08.178775+00:00",
+      "nextAttemptAt": "2026-12-01T20:33:23.685552+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "f3c0815c1c065c98ffae09ba5f6f92309ab5f81fe39413119588ed88fcf40c67",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-01T19:33:23+00:00",
+      "productKey": "alibaba|qwen3.5-omni-flash",
+      "product": {
+        "providerId": "alibaba",
+        "productId": "qwen3.5-omni-flash",
+        "name": "Qwen3.5 Omni Flash",
+        "reportedReleaseDate": "2026-03-30"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "4e2fbd4155035c8a3ba2bf8513a0157d23c5c2b546dc3b45c240690161ce72d1",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-01T19:33:23+00:00",
+      "productKey": "alibaba|qwen3.5-omni-plus",
+      "product": {
+        "providerId": "alibaba",
+        "productId": "qwen3.5-omni-plus",
+        "name": "Qwen3.5 Omni Plus",
+        "reportedReleaseDate": "2026-03-30"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "e0d871362168c7dc93e9751c5ae7459f345154398fd519dba91b84746406bc5d",
       "sourceId": "openrouter-models",
@@ -6482,10 +6548,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 37,
-    "listedEntries": 541
+    "successfulThisRun": 3,
+    "newEvents": 2,
+    "retainedEvents": 39,
+    "listedEntries": 543
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
