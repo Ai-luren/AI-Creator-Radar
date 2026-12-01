@@ -7,15 +7,38 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-01T21:02:32+00:00",
-  "etag": "W/\"v1-items-cd499dda50b5a1ef\"",
+  "fetchedAt": "2026-12-01T21:47:44+00:00",
+  "etag": "W/\"v1-items-a4b3fa056b503d85\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk1ODcwOTE4Njk2LCJpIjoiajkwM3p4OWQwdjgwcnN4aTNhdzd5ajEycyIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MDIyNzE0Mzc4LCJpIjoiaW9mZTFteGx2YmdrOGxpaXd5cmNzNWV3MyIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "rdf82dxfo1nj2xv8805sbia3f",
+      "title": "vLLM 实现 Amazon Ergo 1.1T MoE 模型 Day-0 支持",
+      "originalTitle": "Day 0 support for Amazon Ergo on vLLM",
+      "summary": "vLLM 与 Amazon Frontier Model Research 合作，为 Amazon Ergo 提供发布当日支持。Ergo 是 1.1T 总参数（55B 激活）的稀疏 MoE 模型，64 层、256 个非门控 ReLU² 专家、262K 词表、1M token 上下文窗口，面向长程推理和智能体编码。",
+      "source": {
+        "name": "vLLM 官方博客（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/rdf82dxfo1nj2xv8805sbia3f",
+        "original": "https://vllm.ai/blog/2026-12-01-amazon-ergo"
+      },
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "discoveredAt": "2026-12-01T21:18:30.789Z",
+      "category": "ai-products",
+      "score": 72,
+      "selected": true,
+      "reason": "原文给出 Amazon Ergo 的完整架构参数、量化版本和 Day-0 部署配方，可据此评估在自有硬件上的推理与 RL 落地方案。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/rdf82dxfo1nj2xv8805sbia3f"
+      }
+    },
     {
       "id": "x2ksebjgu4ea86lagfzjt2rjq",
       "title": "The Information：OpenAI 预计今年现金消耗达 450 亿美元，比 2 月预测高出 80%",
@@ -754,30 +777,7 @@
           "matchedName": "Seed Audio"
         }
       ]
-    },
-    {
-      "id": "j903zx9d0v80rsxi3aw7yj12s",
-      "title": "MiniMax 评估内部模型逆向能力：200 万行 Rust 克隆知名二进制分析软件",
-      "originalTitle": null,
-      "summary": "MiniMax 发布对内部最智能模型逆向工程能力的内部评估报告，称模型可自主编排多智能体对闭源软件做端到端功能复刻，并绕过代码混淆与虚拟化保护。",
-      "source": {
-        "name": "公众号：MiniMax（稀宇科技）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/j903zx9d0v80rsxi3aw7yj12s",
-        "original": "https://mp.weixin.qq.com/s/qUleB85D-VEQx4RO_Wfjsw"
-      },
-      "publishedAt": "2026-11-28T12:52:31.000Z",
-      "discoveredAt": "2026-11-28T13:01:58.696Z",
-      "category": "paper",
-      "score": 75,
-      "selected": true,
-      "reason": "MiniMax 以内部模型实测闭源软件克隆与虚拟化脱壳，给出了具体数字和能力边界，对关注软件保护体系的读者有参考价值。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/j903zx9d0v80rsxi3aw7yj12s"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-01T21:02:32+00:00"
+  "itemsValidatedAt": "2026-12-01T21:47:44+00:00"
 }

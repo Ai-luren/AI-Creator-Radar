@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-01T21:02:50+00:00",
+  "checkedAt": "2026-12-01T21:48:09+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -65,9 +65,10 @@
       "lastSuccessAt": "2026-12-01T21:02:50+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T03:02:50.598894+00:00"
+      "nextAttemptAt": "2026-12-02T03:02:50.598894+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -5516,7 +5517,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-12-01T09:33:04+00:00",
+          "lastObservedAt": "2026-12-01T21:48:09+00:00",
           "visibleInLatestRead": true
         },
         "1fb937d1ca38df4cb11ab64aa4aa12d8dd67f1b08eb1ad242943de3293ac18b7": {
@@ -5531,18 +5532,17 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/4ac581c3cbdaa53d0d42df85c6bf62e45600bc5f",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-12-01T09:33:04+00:00",
+          "lastObservedAt": "2026-12-01T21:48:09+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-01T09:33:04+00:00",
-      "lastSuccessAt": "2026-12-01T09:33:04+00:00",
+      "checkedAt": "2026-12-01T21:48:09+00:00",
+      "lastSuccessAt": "2026-12-01T21:48:09+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T21:33:04.727316+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-02T09:48:09.220794+00:00"
     },
     {
       "id": "higgsfield-skills-features",
@@ -5570,7 +5570,7 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/17",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-12-01T09:33:04+00:00",
+          "lastObservedAt": "2026-12-01T21:48:09+00:00",
           "visibleInLatestRead": true
         },
         "e94edc22bd4c58b595cce1519dffeb4dacdbc6dbfa6824f483caa1ac0284f7e2": {
@@ -5584,18 +5584,17 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/15",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-12-01T09:33:04+00:00",
+          "lastObservedAt": "2026-12-01T21:48:09+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-01T09:33:04+00:00",
-      "lastSuccessAt": "2026-12-01T09:33:04+00:00",
+      "checkedAt": "2026-12-01T21:48:09+00:00",
+      "lastSuccessAt": "2026-12-01T21:48:09+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T21:33:04.727316+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-02T09:48:09.220794+00:00"
     },
     {
       "id": "tapnow-agent-docs",
@@ -7575,7 +7574,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-01T21:02:50+00:00",
+    "checkedAt": "2026-12-01T21:48:09+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8718,13 +8717,13 @@
         "publisherCalendarDay": "2026-11-30",
         "watchLead": true,
         "queuedAt": "2026-11-30T13:03:07+00:00",
-        "lastAttemptAt": "2026-12-01T14:47:57+00:00",
+        "lastAttemptAt": "2026-12-01T21:48:09+00:00",
         "counts": {
-          "items": 8,
-          "wechatOriginalLinks": 2,
+          "items": 9,
+          "wechatOriginalLinks": 3,
           "otherOriginalLinks": 6,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 8,
+          "exactTitleMatches": 9,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
@@ -8743,14 +8742,14 @@
             "ShotLab": 0
           }
         },
-        "countsObservedAt": "2026-12-01T08:03:36+00:00",
+        "countsObservedAt": "2026-12-01T21:48:09+00:00",
         "queryLaneVersion": 3,
-        "status": "unchanged",
-        "lastSuccessAt": "2026-12-01T14:47:57+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-01T21:48:09+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-01T20:47:57.485242+00:00",
+        "nextAttemptAt": "2026-12-02T03:48:09.220794+00:00",
         "publisherUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
-        "etag": "W/\"v1-items-4d31bc087c93ee17\""
+        "etag": "W/\"v1-items-76af1ec5f47046a3\""
       },
       {
         "id": "model-watch-1a73c4c196735b77d021-aipick",
@@ -8766,24 +8765,24 @@
         "publisherCalendarDay": "2026-11-30",
         "watchLead": true,
         "queuedAt": "2026-11-30T13:03:07+00:00",
-        "lastAttemptAt": "2026-12-01T14:47:57+00:00",
+        "lastAttemptAt": "2026-12-01T21:48:09+00:00",
         "counts": {
           "items": 30,
-          "wechatOriginalLinks": 5,
-          "otherOriginalLinks": 25,
+          "wechatOriginalLinks": 6,
+          "otherOriginalLinks": 24,
           "missingOriginalLinks": 0,
           "exactTitleMatches": 27,
           "hasNextCursor": true,
           "selectedProductFeatures": 0,
-          "selectedModelIntegrations": 1,
+          "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0,
           "modelWatchBrandMentions": {
             "Higgsfield": 0,
-            "LibTV": 1,
+            "LibTV": 0,
             "TapNow": 1,
             "OiiOii": 0,
             "Flova": 0,
-            "即梦": 1,
+            "即梦": 0,
             "Dreamina": 0,
             "Gemini": 1,
             "Renoise": 0,
@@ -8791,34 +8790,34 @@
             "ShotLab": 0
           }
         },
-        "countsObservedAt": "2026-12-01T14:47:57+00:00",
+        "countsObservedAt": "2026-12-01T21:48:09+00:00",
         "queryLaneVersion": 3,
         "status": "observed",
-        "lastSuccessAt": "2026-12-01T14:47:57+00:00",
+        "lastSuccessAt": "2026-12-01T21:48:09+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-01T20:47:57.485242+00:00",
+        "nextAttemptAt": "2026-12-02T03:48:09.220794+00:00",
         "publisherUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
-        "etag": "W/\"v1-items-3c17bc5b4bad3adc\""
+        "etag": "W/\"v1-items-ce7046a4eb1b0d12\""
       }
     ],
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-01T21:02:50+00:00",
-      "nextAttemptAt": "2026-12-01T21:27:50.598894+00:00"
+      "lastSuccessAt": "2026-12-01T21:48:09+00:00",
+      "nextAttemptAt": "2026-12-01T22:13:09.220794+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-01T21:02:50+00:00",
-        "nextAttemptAt": "2026-12-01T21:27:50.598894+00:00"
+        "lastSuccessAt": "2026-12-01T21:48:09+00:00",
+        "nextAttemptAt": "2026-12-01T22:13:09.220794+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-01T21:02:50+00:00",
-        "nextAttemptAt": "2026-12-01T21:27:50.598894+00:00"
+        "lastSuccessAt": "2026-12-01T21:48:09+00:00",
+        "nextAttemptAt": "2026-12-01T22:13:09.220794+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -17660,7 +17659,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 1,
+    "successfulThisRun": 2,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -17668,12 +17667,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 20,
+      "interval-cooldown": 19,
       "navigation-only": 12,
-      "read-success": 1,
+      "read-success": 2,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 2,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -17695,13 +17694,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-01T21:02:57+00:00",
+    "checkedAt": "2026-12-01T21:48:15+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-01T21:02:32+00:00",
-        "itemsValidatedAt": "2026-12-01T21:02:32+00:00",
+        "fetchedAt": "2026-12-01T21:47:44+00:00",
+        "itemsValidatedAt": "2026-12-01T21:47:44+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -17709,8 +17708,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-01T21:02:33+00:00",
-        "itemsValidatedAt": "2026-12-01T21:02:33+00:00",
+        "fetchedAt": "2026-12-01T21:47:44+00:00",
+        "itemsValidatedAt": "2026-12-01T21:47:44+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -17787,7 +17786,7 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 4,
+        "originalCount": 3,
         "providers": [
           "AIHOT",
           "AIPick"
