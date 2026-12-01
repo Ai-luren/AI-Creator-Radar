@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-01T15:33:23+00:00",
+  "checkedAt": "2026-12-01T16:32:59+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2065,17 +2065,10 @@
       "nextAttemptAt": "2026-12-01T18:33:13.660136+00:00",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
-      "skipReason": "interval-cooldown"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-changelog",
@@ -4431,15 +4424,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "entries": {
         "a412ad57b350085eb4a084f6d4b37e5275cc1d5b164f0f73fdd8c3506967a4cd": {
@@ -4782,7 +4768,7 @@
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-01T18:33:13.660136+00:00",
       "surfaceParserVersion": 2,
-      "skipReason": "interval-cooldown"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "libtv-home",
@@ -6729,12 +6715,13 @@
       "lastSuccessAt": "2026-12-01T15:33:23+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-02T15:33:23.382659+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aiguanchao-featured",
@@ -7429,7 +7416,7 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.15；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-12-01T03:33:35+00:00",
+          "lastObservedAt": "2026-12-01T16:32:59+00:00",
           "visibleInLatestRead": true
         },
         "8d597a75760be307a6e9a6e4a8b0d551145790a6d2a5c940343dc78603442265": {
@@ -7446,18 +7433,17 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.12；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-12-01T03:33:35+00:00",
+          "lastObservedAt": "2026-12-01T16:32:59+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-01T03:33:35+00:00",
-      "lastSuccessAt": "2026-12-01T03:33:35+00:00",
+      "checkedAt": "2026-12-01T16:32:59+00:00",
+      "lastSuccessAt": "2026-12-01T16:32:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T15:33:35.723372+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-02T04:32:59.209463+00:00"
     },
     {
       "id": "updream-home",
@@ -7560,7 +7546,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-01T15:33:23+00:00",
+    "checkedAt": "2026-12-01T16:32:59+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7818,7 +7804,7 @@
         "label": "Flova",
         "term": "Flova",
         "provider": "AIHOT",
-        "lastAttemptAt": "2026-12-01T04:18:43+00:00",
+        "lastAttemptAt": "2026-12-01T16:32:59+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -7832,9 +7818,9 @@
         },
         "countsObservedAt": "2026-11-30T15:48:33+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-01T04:18:43+00:00",
+        "lastSuccessAt": "2026-12-01T16:32:59+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-01T16:18:43.735827+00:00",
+        "nextAttemptAt": "2026-12-02T04:32:59.209463+00:00",
         "priority": 0,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
@@ -7847,7 +7833,7 @@
         "term": "Flova",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-01T03:33:35+00:00",
+        "lastAttemptAt": "2026-12-01T16:32:59+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -7861,9 +7847,9 @@
         },
         "countsObservedAt": "2026-11-30T02:18:36+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-01T03:33:35+00:00",
+        "lastSuccessAt": "2026-12-01T16:32:59+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-01T15:33:35.723372+00:00",
+        "nextAttemptAt": "2026-12-02T04:32:59.209463+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -8789,21 +8775,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-01T15:33:23+00:00",
-      "nextAttemptAt": "2026-12-01T15:58:23.382659+00:00"
+      "lastSuccessAt": "2026-12-01T16:32:59+00:00",
+      "nextAttemptAt": "2026-12-01T16:57:59.209463+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-01T15:33:23+00:00",
-        "nextAttemptAt": "2026-12-01T15:58:23.382659+00:00"
+        "lastSuccessAt": "2026-12-01T16:32:59+00:00",
+        "nextAttemptAt": "2026-12-01T16:57:59.209463+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-01T15:33:23+00:00",
-        "nextAttemptAt": "2026-12-01T15:58:23.382659+00:00"
+        "lastSuccessAt": "2026-12-01T16:32:59+00:00",
+        "nextAttemptAt": "2026-12-01T16:57:59.209463+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9288,10 +9274,11 @@
     }
   ],
   "semanticSummaryStatus": {
-    "attemptDay": "2026-12-01",
-    "requested": 4,
-    "accepted": 3,
-    "status": "generated"
+    "attemptDay": "2026-12-02",
+    "requested": 2,
+    "accepted": 0,
+    "status": "provider-unavailable",
+    "errorCode": "network-timeout"
   },
   "semanticModelSummaries": {},
   "productDesignAnalysis": {
@@ -9342,11 +9329,54 @@
   },
   "semanticHotDigest": {
     "version": 2,
-    "attemptDay": "2026-12-01",
-    "fingerprint": "c6c6664fb2e8a1571b5fef1dc05c0a0f2a25a6e7eb98d2bfc0c77f1d9358927e",
+    "attemptDay": "2026-12-02",
+    "fingerprint": "1bd84468c1269045ef8d41a56a05b555d32653827d5a663149c114d22dc8670b",
     "requested": 16,
     "status": "generated",
-    "groups": []
+    "groups": [
+      {
+        "result": {
+          "title": "可灵 AI 引入 Dolby Vision 技术提升视频创作画质",
+          "summary": "据上游摘要，可灵 AI 宣布与 Dolby 达成合作，将 Dolby Vision 技术引入 AI 视频创作，旨在提升画面的亮度、黑位表现及色彩细节。",
+          "members": [
+            "AIPick:oes5zqciq7mzrm7o09sf7fyl8"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIPick:oes5zqciq7mzrm7o09sf7fyl8",
+            "provider": "AIPick",
+            "itemId": "oes5zqciq7mzrm7o09sf7fyl8",
+            "title": "可灵 AI 与 Dolby 合作，将 Dolby Vision 引入 AI 视频创作",
+            "url": "https://x.com/Kling_ai/status/2127780007715979372",
+            "timestamp": "2026-12-01T15:01:00.000Z",
+            "story": false,
+            "description": "可灵 AI 宣布与 Dolby 合作，把 Dolby Vision 引入 AI 视频创作。官方称该合作带来更亮的高光、更深的黑位、更丰富的色彩和更生动的细节，并放出视频展示 Dolby Vision 对创作画面的效果。"
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "DeepSeek 开源 DeepInfer 昇腾推理代码",
+          "summary": "据上游摘要，DeepSeek 开源了 DeepInfer 在华为昇腾平台上的生产级推理代码，通过优化算子与调度流程，已支持大规模用户流量。",
+          "members": [
+            "AIHOT:ad7vg3afd3adoivb1d5xzzqcz"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIHOT:ad7vg3afd3adoivb1d5xzzqcz",
+            "provider": "AIHOT",
+            "itemId": "ad7vg3afd3adoivb1d5xzzqcz",
+            "title": "DeepSeek 开源 DeepInfer 在华为昇腾上的生产级推理代码",
+            "url": "https://mp.weixin.qq.com/s/8Y1J1SYx3F6qTCtIlD3pWg",
+            "timestamp": "2026-12-01T12:22:12.000Z",
+            "story": false,
+            "description": "深度求索开源 DeepInfer 在华为昇腾平台上的生产级推理代码，系统性优化核心算子、通信与内存管理、推理流程与任务调度，并已承接 DeepSeek V4.1 Flash 的大规模用户流量。"
+          }
+        ]
+      }
+    ]
   },
   "semanticPendingEvidence": [
     {
@@ -9394,7 +9424,7 @@
         "lastPublishedDay": "2026-11-25",
         "exclusiveObservedEvents": 1,
         "sharedObservedEvents": 0,
-        "recentSevenDayEvents": 1
+        "recentSevenDayEvents": 0
       }
     ],
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
@@ -17626,7 +17656,8 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 20,
+      "awaiting-aggregate": 2,
+      "interval-cooldown": 18,
       "navigation-only": 12,
       "read-success": 1,
       "source-circuit-open": 1
@@ -17665,13 +17696,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-01T15:33:31+00:00",
+    "checkedAt": "2026-12-01T16:33:10+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-01T14:47:35+00:00",
-        "itemsValidatedAt": "2026-12-01T15:32:46+00:00",
+        "fetchedAt": "2026-12-01T16:32:36+00:00",
+        "itemsValidatedAt": "2026-12-01T16:32:36+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -17679,8 +17710,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-01T15:32:46+00:00",
-        "itemsValidatedAt": "2026-12-01T15:32:46+00:00",
+        "fetchedAt": "2026-12-01T16:32:36+00:00",
+        "itemsValidatedAt": "2026-12-01T16:32:36+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -17692,7 +17723,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 19,
+        "originalCount": 18,
         "providers": [
           "AIPick"
         ],
@@ -17757,7 +17788,7 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 7,
+        "originalCount": 6,
         "providers": [
           "AIHOT",
           "AIPick"
@@ -17809,12 +17840,12 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 13,
+        "originalCount": 14,
         "providers": [
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 8,
+        "hotSourceMentionCount": 7,
         "status": "original-observed"
       },
       {
@@ -17857,7 +17888,7 @@
     "policy": "Distinct recent selected original-link pointers in available snapshots, not direct platform access, verified update facts or exhaustive coverage. Hot source-name mentions are separate; zero is no sample observation, not an outage."
   },
   "competitorGapDiagnostics": {
-    "day": "2026-12-01",
+    "day": "2026-12-02",
     "brands": [
       {
         "brand": "Higgsfield",

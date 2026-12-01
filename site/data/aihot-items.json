@@ -7,15 +7,102 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-01T14:47:35+00:00",
-  "etag": "W/\"v1-items-56786a77be1b9a91\"",
+  "fetchedAt": "2026-12-01T16:32:36+00:00",
+  "etag": "W/\"v1-items-549a117ce55884e2\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk1NjUxMzMzMzgyLCJpIjoibXJ1djByeDNveG5rank5bGw4MDVxYWlkYyIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk1NjY1ODQ4MDkzLCJpIjoiZ3YxeTgxMXNwNXA5a2w3cDNjaTd4anQ1biIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "c9nzfjb17ij3wgah6fnb4go8y",
+      "title": "Anthropic 介绍 Claude Code 动态工作流：一句话让子智能体团队跑任务",
+      "originalTitle": "Advent of Claude 2026 - Day 1 - Claude Code - Dynamic Workflows",
+      "summary": "Anthropic 开发者关系员工 Ado Kukic 发布 Advent of Claude 2026 Day 1 内容，演示 Claude Code 的动态工作流。说一句 use a workflow，Claude 会编写一个脚本来运行整组子智能体，循环和结果都在代码中，上下文只会看到最终答案。",
+      "source": {
+        "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/c9nzfjb17ij3wgah6fnb4go8y",
+        "original": "https://x.com/adocomplete/status/2127799202994405826"
+      },
+      "publishedAt": "2026-12-01T16:17:17.000Z",
+      "discoveredAt": "2026-12-01T16:25:21.377Z",
+      "category": "tip",
+      "score": 67,
+      "selected": true,
+      "reason": "Anthropic 员工演示 Claude Code 的新用法，说明如何用一句话生成管理子智能体团队的工作流脚本并节省上下文。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/c9nzfjb17ij3wgah6fnb4go8y"
+      }
+    },
+    {
+      "id": "ealhuizdzcr8zma4n3sb315qg",
+      "title": "AISI：GPT-6 Astra 与 GPT-6.2 Astra 攻破迄今最难网络靶场 Zero Energy",
+      "originalTitle": "GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date",
+      "summary": "英国 AI Security Institute 发布博客称，GPT-6 Astra 和 GPT-6.2 Astra 在所有完成的运行中攻破其迄今最难的仿真网络靶场 Zero Energy，该靶场无预设攻击路径并与 NCSC 协商设计，GPT-5.6 Sol 则全部尝试失败。",
+      "source": {
+        "name": "英国 AI Security Institute：Blog（网页）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/ealhuizdzcr8zma4n3sb315qg",
+        "original": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+      },
+      "publishedAt": "2026-11-30T23:00:00.000Z",
+      "discoveredAt": "2026-12-01T16:09:22.664Z",
+      "category": "paper",
+      "score": 80,
+      "selected": true,
+      "reason": "原文详述了无预设攻击路径的仿真环境下模型自主攻破加固网络的过程与成本数据，还明确列出测试局限。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/ealhuizdzcr8zma4n3sb315qg"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-2-astra",
+          "matchedName": "GPT-6.2 Astra"
+        },
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-astra",
+          "matchedName": "GPT-6 Astra"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "gpt",
+          "matchedName": "GPT-6.2 Astra"
+        }
+      ]
+    },
+    {
+      "id": "iecwhia75qmpmniw0x32d4rst",
+      "title": "Ai2 发布开源深度研究智能体 DR Tulu 2 及模拟训练框架 DR-Anything",
+      "originalTitle": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+      "summary": "Ai2 发布 DR Tulu 2 开源深度研究智能体及自动构建模拟搜索环境的 DR-Anything 框架。",
+      "source": {
+        "name": "Ai2 / Allen Institute for AI（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/iecwhia75qmpmniw0x32d4rst",
+        "original": "https://allenai.org/blog/dr-tulu2"
+      },
+      "publishedAt": "2026-12-01T08:00:00.000Z",
+      "discoveredAt": "2026-12-01T15:57:21.423Z",
+      "category": "ai-models",
+      "score": 73,
+      "selected": true,
+      "reason": "原文给出 DR-Anything 仿真训练框架的成本对比和基准数据，读者可以据此评估小规模开源深度研究智能体的可行路径。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/iecwhia75qmpmniw0x32d4rst"
+      }
+    },
     {
       "id": "ad7vg3afd3adoivb1d5xzzqcz",
       "title": "DeepSeek 开源 DeepInfer 在华为昇腾上的生产级推理代码",
@@ -690,77 +777,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/gv1y811sp5p9kl7p3ci7xjt5n"
       }
-    },
-    {
-      "id": "g5yjacklnlbp3v51hkzciksjy",
-      "title": "OEMpocalypse Part 2：利用 Knox DualDAR 漏洞链 root Galaxy S23 与 S26 旗舰机",
-      "originalTitle": "OEMpocalypse Part 2: Rooting Samsung Flagships via Knox DualDAR",
-      "summary": "Calif Research 发布 OEMpocalypse 系列第二篇，通过 Knox DualDAR 的 confused-deputy 漏洞与内核驱动页 UAF 组成两阶段利用链，从零权限应用在 Galaxy S23、S26 EU、S26 US 和 S26 Ultra 四款机型上高可靠获取 root。",
-      "source": {
-        "name": "Calif：Research（AI 漏洞研究）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/g5yjacklnlbp3v51hkzciksjy",
-        "original": "https://calif.io/research/oempocalypse-part-2"
-      },
-      "publishedAt": "2026-11-26T00:00:00.000Z",
-      "discoveredAt": "2026-11-26T04:04:08.070Z",
-      "category": "paper",
-      "score": 72,
-      "selected": true,
-      "reason": "作者亲历复现并披露完整漏洞细节，读者可了解 OEM 驱动漏洞链如何绕过 RKP 等多层防御获取 root。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/g5yjacklnlbp3v51hkzciksjy"
-      }
-    },
-    {
-      "id": "gc4qp85ij5qzhu53qzkg8quqj",
-      "title": "Karpathy 用 Claude Code 和 Opus 5.5 把美国真实数据做成文明风格游戏地图",
-      "originalTitle": "Wow!",
-      "summary": "Karpathy 分享用 Claude Code 桌面版加 Opus 5.5（开启 ultracode）构建的美国文明风格游戏地图，7 小时生成 45K 行代码，整合 Census、BEA、BLS、EIA、NOAA 等 31 个真实数据源，统一到 25 km 六边形网格。GDP 映射为金产量、城市按真实产业分化，含 19 个视图、524 个都市的 City View 和覆盖 3,100+ 县的 Explorer，已部署在 https://karpathy.ai/usaciv/。作者 Ado 转发并感叹。",
-      "source": {
-        "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/gc4qp85ij5qzhu53qzkg8quqj",
-        "original": "https://x.com/adocomplete/status/2125994186252161315"
-      },
-      "publishedAt": "2026-11-26T16:44:47.000Z",
-      "discoveredAt": "2026-11-26T16:53:27.075Z",
-      "category": "tip",
-      "score": 67,
-      "selected": true,
-      "reason": "Karpathy 用 Claude Code 和 Opus 5.5 耗时 7 小时写出 45K 行代码，把美国真实数据做成了文明风格游戏地图，展示了 Agent 长程编码的实际产出。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/gc4qp85ij5qzhu53qzkg8quqj"
-      }
-    },
-    {
-      "id": "mruv0rx3oxnkjy9ll805qaidc",
-      "title": "卡兹克把《人生意义设计课》做成AI Prompt，帮你设计人生的意义",
-      "originalTitle": null,
-      "summary": "公众号作者卡兹克将斯坦福《人生意义设计课》新书的核心方法改编成一个多轮对话Prompt，通过四个阶段6到9个问题，最终生成一份5000到7000字的《个人意义设计手册》。他用GPT-6.2完整实测并展示了手册内容，包括意义地图、思维误区重构、罗盘价值观和可执行的意义时刻设计，全程约20到30分钟。",
-      "source": {
-        "name": "公众号：数字生命卡兹克"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/mruv0rx3oxnkjy9ll805qaidc",
-        "original": "https://mp.weixin.qq.com/s/d-MoIMsMdxtR9qw3dn-8sg"
-      },
-      "publishedAt": "2026-11-25T23:56:00.000Z",
-      "discoveredAt": "2026-11-26T00:02:13.382Z",
-      "category": "tip",
-      "score": 71,
-      "selected": true,
-      "reason": "作者基于《人生意义设计课》改编出可直接复用的多轮对话Prompt，并附完整实测流程，读者可拿来即用。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/mruv0rx3oxnkjy9ll805qaidc"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-01T15:32:46+00:00",
-  "checkedAt": "2026-12-01T15:32:46+00:00"
+  "itemsValidatedAt": "2026-12-01T16:32:36+00:00"
 }
