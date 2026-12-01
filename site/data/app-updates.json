@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-01T09:33:04+00:00",
+  "checkedAt": "2026-12-01T10:18:02+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -5540,9 +5540,10 @@
       "lastSuccessAt": "2026-12-01T09:33:04+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T21:33:04.727316+00:00"
+      "nextAttemptAt": "2026-12-01T21:33:04.727316+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-skills-features",
@@ -5592,9 +5593,10 @@
       "lastSuccessAt": "2026-12-01T09:33:04+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T21:33:04.727316+00:00"
+      "nextAttemptAt": "2026-12-01T21:33:04.727316+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-agent-docs",
@@ -6750,14 +6752,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-11-30T21:48:45+00:00",
-      "lastSuccessAt": "2026-11-30T21:48:45+00:00",
+      "checkedAt": "2026-12-01T10:18:02+00:00",
+      "lastSuccessAt": "2026-12-01T10:18:02+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T09:48:45.332317+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-01T22:18:02.828805+00:00"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -6774,14 +6775,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-11-30T21:48:45+00:00",
-      "lastSuccessAt": "2026-11-30T21:48:45+00:00",
+      "checkedAt": "2026-12-01T10:18:02+00:00",
+      "lastSuccessAt": "2026-12-01T10:18:02+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T09:48:45.332317+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-01T22:18:02.828805+00:00"
     },
     {
       "id": "renoise-plugin-releases",
@@ -7559,7 +7559,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-01T09:33:04+00:00",
+    "checkedAt": "2026-12-01T10:18:02+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8378,7 +8378,7 @@
         "term": "Dreamina",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-11-30T21:48:45+00:00",
+        "lastAttemptAt": "2026-12-01T10:18:02+00:00",
         "counts": {
           "items": 2,
           "wechatOriginalLinks": 0,
@@ -8392,9 +8392,9 @@
         },
         "countsObservedAt": "2026-11-30T09:45:39+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-11-30T21:48:45+00:00",
+        "lastSuccessAt": "2026-12-01T10:18:02+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-01T09:48:45.332317+00:00",
+        "nextAttemptAt": "2026-12-01T22:18:02.828805+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -8788,15 +8788,15 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-01T09:33:04+00:00",
-      "nextAttemptAt": "2026-12-01T09:58:04.727316+00:00"
+      "lastSuccessAt": "2026-12-01T10:18:02+00:00",
+      "nextAttemptAt": "2026-12-01T10:43:02.828805+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-01T09:33:04+00:00",
-        "nextAttemptAt": "2026-12-01T09:58:04.727316+00:00"
+        "lastSuccessAt": "2026-12-01T10:18:02+00:00",
+        "nextAttemptAt": "2026-12-01T10:43:02.828805+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
@@ -8805,7 +8805,7 @@
         "nextAttemptAt": "2026-12-01T09:58:04.727316+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -17652,13 +17652,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-01T09:33:13+00:00",
+    "checkedAt": "2026-12-01T10:18:16+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-01T05:47:36+00:00",
-        "itemsValidatedAt": "2026-12-01T09:32:47+00:00",
+        "itemsValidatedAt": "2026-12-01T10:17:46+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -17666,8 +17666,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-01T09:32:47+00:00",
-        "itemsValidatedAt": "2026-12-01T09:32:47+00:00",
+        "fetchedAt": "2026-12-01T10:17:47+00:00",
+        "itemsValidatedAt": "2026-12-01T10:17:47+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -17749,7 +17749,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 6,
+        "hotSourceMentionCount": 7,
         "status": "original-observed"
       },
       {
@@ -17765,7 +17765,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 4,
+        "originalCount": 5,
         "providers": [
           "AIPick"
         ],
