@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-01T02:17:52+00:00",
+  "checkedAt": "2026-12-01T02:47:59+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2121,7 +2121,7 @@
             "reportedReleaseDate": "2025-09-29"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "anthropic|claude-sonnet-4-5-20250929": {
           "product": {
@@ -2131,15 +2131,15 @@
             "reportedReleaseDate": "2025-09-29"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-01T01:18:41+00:00",
-      "lastSuccessAt": "2026-12-01T01:18:41+00:00",
+      "checkedAt": "2026-12-01T02:47:59+00:00",
+      "lastSuccessAt": "2026-12-01T02:47:59+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T02:18:41.069638+00:00",
+      "nextAttemptAt": "2026-12-01T03:47:59.482379+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5222,12 +5222,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-01T01:18:41+00:00",
-      "lastSuccessAt": "2026-12-01T01:18:41+00:00",
+      "checkedAt": "2026-12-01T02:47:59+00:00",
+      "lastSuccessAt": "2026-12-01T02:47:59+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T02:18:41.069638+00:00",
+      "nextAttemptAt": "2026-12-01T03:47:59.482379+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5570,16 +5570,68 @@
           "missingChecks": 0
         }
       },
-      "checkedAt": "2026-12-01T01:18:41+00:00",
-      "lastSuccessAt": "2026-12-01T01:18:41+00:00",
+      "checkedAt": "2026-12-01T02:47:59+00:00",
+      "lastSuccessAt": "2026-12-01T02:47:59+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T02:18:41.069638+00:00",
+      "nextAttemptAt": "2026-12-01T03:47:59.482379+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "afdab72c5e73f05f4b908d678b56b313679023461a31a1f73c1667542f168278",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-01T02:47:59+00:00",
+      "productKey": "anthropic|claude-sonnet-4-5",
+      "product": {
+        "providerId": "anthropic",
+        "productId": "claude-sonnet-4-5",
+        "name": "Claude Sonnet 4.5 (latest)",
+        "reportedReleaseDate": "2025-09-29"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "claude",
+        "modelVersionId": "claude-sonnet-4-5"
+      },
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "0b0dab4b890be7eb2e9ff9f4127895d09305a90b5f165754203488e298439b80",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-01T02:47:59+00:00",
+      "productKey": "anthropic|claude-sonnet-4-5-20250929",
+      "product": {
+        "providerId": "anthropic",
+        "productId": "claude-sonnet-4-5-20250929",
+        "name": "Claude Sonnet 4.5",
+        "reportedReleaseDate": "2025-09-29"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "claude",
+        "modelVersionId": "claude-sonnet-4-5"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "fb237801d9f879bf9b9b34082ec1aa150aa95f97c5b0eaf54949cb4dc14fd226",
       "sourceId": "models-dev",
@@ -6316,9 +6368,9 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 30,
+    "successfulThisRun": 3,
+    "newEvents": 2,
+    "retainedEvents": 32,
     "listedEntries": 546
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
