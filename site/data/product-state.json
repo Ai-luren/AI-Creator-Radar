@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-01T14:03:15+00:00",
+  "checkedAt": "2026-12-01T14:48:00+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2134,12 +2134,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-01T13:17:54+00:00",
-      "lastSuccessAt": "2026-12-01T13:17:54+00:00",
+      "checkedAt": "2026-12-01T14:48:00+00:00",
+      "lastSuccessAt": "2026-12-01T14:48:00+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T14:17:54.940023+00:00",
+      "nextAttemptAt": "2026-12-01T15:48:00.026725+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5169,7 +5169,7 @@
             "providerRecordCreatedAt": "2025-06-17T15:01:28+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "google|google/gemini-2.5-pro": {
           "product": {
@@ -5179,7 +5179,7 @@
             "providerRecordCreatedAt": "2025-06-17T14:12:24+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "moonshotai|moonshotai/kimi-k2": {
           "product": {
@@ -5199,7 +5199,7 @@
             "providerRecordCreatedAt": "2025-10-16T14:23:03+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "qwen|qwen/qwen3-235b-a22b-thinking-2507": {
           "product": {
@@ -5222,12 +5222,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-01T13:17:54+00:00",
-      "lastSuccessAt": "2026-12-01T13:17:54+00:00",
+      "checkedAt": "2026-12-01T14:48:00+00:00",
+      "lastSuccessAt": "2026-12-01T14:48:00+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T14:17:54.940023+00:00",
+      "nextAttemptAt": "2026-12-01T15:48:00.026725+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5557,7 +5557,7 @@
             "providerRecordCreatedAt": "2025-10-16T14:23:03+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "openai|openai/gpt-image-1-mini": {
           "product": {
@@ -5567,19 +5567,133 @@
             "providerRecordCreatedAt": "2026-06-24T01:31:53+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-01T13:17:54+00:00",
-      "lastSuccessAt": "2026-12-01T13:17:54+00:00",
+      "checkedAt": "2026-12-01T14:48:00+00:00",
+      "lastSuccessAt": "2026-12-01T14:48:00+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-01T14:17:54.940023+00:00",
+      "nextAttemptAt": "2026-12-01T15:48:00.026725+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "e0d871362168c7dc93e9751c5ae7459f345154398fd519dba91b84746406bc5d",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-01T14:48:00+00:00",
+      "productKey": "openai|openai/gpt-5-image-mini",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/gpt-5-image-mini",
+        "name": "OpenAI: GPT-5 Image Mini",
+        "providerRecordCreatedAt": "2025-10-16T14:23:03+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "gpt",
+        "modelVersionId": "gpt-5"
+      },
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "ba5f908fff72dea7c51d1cc85e0dba7eb5e68320b1644d8bdbd5703c938d083a",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-01T14:48:00+00:00",
+      "productKey": "google|google/gemini-2.5-pro",
+      "product": {
+        "providerId": "google",
+        "productId": "google/gemini-2.5-pro",
+        "name": "Google: Gemini 2.5 Pro",
+        "providerRecordCreatedAt": "2025-06-17T14:12:24+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "b29131ba18919ee4226200826459cbdefac9140fa0f6ac388f83bf736a172f0d",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-01T14:48:00+00:00",
+      "productKey": "google|google/gemini-2.5-flash",
+      "product": {
+        "providerId": "google",
+        "productId": "google/gemini-2.5-flash",
+        "name": "Google: Gemini 2.5 Flash",
+        "providerRecordCreatedAt": "2025-06-17T15:01:28+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "a883bc8fb860844bf1dd7a5ff60d7e98081d4c827552b8737ffc55313bf34f6d",
+      "sourceId": "openrouter-images",
+      "sourceUrl": "https://openrouter.ai/api/v1/images/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/images/list-image-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-01T14:48:00+00:00",
+      "productKey": "openai|openai/gpt-image-1-mini",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/gpt-image-1-mini",
+        "name": "OpenAI: GPT Image 1 Mini",
+        "providerRecordCreatedAt": "2026-06-24T01:31:53+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "gpt-image",
+        "modelVersionId": "gpt-image-1-mini"
+      },
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "22f25f137a3e173781ebcff8b94388c4f2f1226c53d492ff22b10bc656b06207",
+      "sourceId": "openrouter-images",
+      "sourceUrl": "https://openrouter.ai/api/v1/images/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/images/list-image-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-01T14:48:00+00:00",
+      "productKey": "openai|openai/gpt-5-image-mini",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/gpt-5-image-mini",
+        "name": "OpenAI: GPT-5 Image Mini",
+        "providerRecordCreatedAt": "2025-10-16T14:23:03+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "gpt",
+        "modelVersionId": "gpt-5"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "afdab72c5e73f05f4b908d678b56b313679023461a31a1f73c1667542f168278",
       "sourceId": "models-dev",
@@ -6368,9 +6482,9 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 32,
+    "successfulThisRun": 3,
+    "newEvents": 5,
+    "retainedEvents": 37,
     "listedEntries": 541
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
