@@ -1,6 +1,6 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-01T02:03:02+00:00",
+  "checkedAt": "2026-12-01T02:17:49+00:00",
   "service": {
     "lastAttemptAt": "2026-11-30T13:33:00+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
@@ -9,11 +9,11 @@
     "lastSuccessAt": "2026-11-28T01:09:27+00:00"
   },
   "aihotService": {
-    "lastAttemptAt": "2026-11-30T18:47:53+00:00",
-    "lastSuccessAt": "2026-11-30T18:47:53+00:00",
+    "lastAttemptAt": "2026-12-01T02:17:49+00:00",
+    "lastSuccessAt": "2026-12-01T02:17:49+00:00",
     "error": null,
     "consecutiveFailures": 0,
-    "nextAttemptAt": "2026-11-30T19:17:53.970452+00:00"
+    "nextAttemptAt": "2026-12-01T02:47:49.289222+00:00"
   },
   "aipickService": {
     "lastAttemptAt": "2026-11-30T20:17:47+00:00",
@@ -23,6 +23,48 @@
     "nextAttemptAt": "2026-11-30T20:47:47.730900+00:00"
   },
   "targets": [
+    {
+      "id": "134561d7d675c63159cd13d7174e2054b7cfdff19000c1a0541b619609e44f8c",
+      "query": "Qwen Audio 3.1 Live",
+      "identity": {
+        "modelFamilyId": "qwen-audio-realtime",
+        "modelVersionId": "qwen-audio-3-1-live"
+      },
+      "originIds": [
+        "e3a3ead05daea87fc420"
+      ],
+      "firstDetectedAt": "2026-12-01T02:17:45Z",
+      "priorityDay": "2026-12-01",
+      "repositoryBacked": false,
+      "active": true,
+      "aihotLastAttemptAt": "2026-12-01T02:17:49+00:00",
+      "results": [],
+      "aihotETag": "W/\"v1-items-a172d6b735a18441\"",
+      "aihotLastSuccessAt": "2026-12-01T02:17:49+00:00",
+      "aihotStatus": "no-matching-index-results",
+      "aihotNextAttemptAt": "2026-12-02T02:17:49.289222+00:00",
+      "localContext": [
+        {
+          "kind": "historical-api-availability",
+          "sourceUrl": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+          "sourceRecordId": "evidence-15d1afbaa2272423d8150f78f0cdc545a6f2c2d8168739a6b7aaa1683322d1ab",
+          "assertedDate": "2026-11-23",
+          "originalVerificationAt": "2026-11-24",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        },
+        {
+          "kind": "publisher-channel-pointer-unverified",
+          "sourceUrl": "https://mp.weixin.qq.com/s/4c2RjOa39oAhC9LMTjZiwQ",
+          "sourceRecordId": "e3a3ead05daea87fc420",
+          "sourceId": "local-juya-daily",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-01T02:17:45Z",
+          "provenance": "existing-discovery"
+        }
+      ]
+    },
     {
       "id": "14ba1e813f28373743fb1332cf62f8b720262ceb238877f892d067b32d47ef90",
       "query": "GPT Image 2.6 Flare",
@@ -64,7 +106,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-01T02:02:53+00:00",
+          "lastObservedAt": "2026-12-01T02:17:46+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -166,7 +208,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-01T02:02:53+00:00",
+          "lastObservedAt": "2026-12-01T02:17:46+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -483,7 +525,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-01T02:02:53+00:00",
+          "lastObservedAt": "2026-12-01T02:17:46+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -617,7 +659,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-01T02:02:53+00:00",
+          "lastObservedAt": "2026-12-01T02:17:46+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -724,7 +766,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-01T02:02:53+00:00",
+          "lastObservedAt": "2026-12-01T02:17:46+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -1103,7 +1145,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-01T02:02:53+00:00",
+          "lastObservedAt": "2026-12-01T02:17:46+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -1330,6 +1372,64 @@
       "aipickNextAttemptAt": "2026-12-01T15:48:31.161544+00:00"
     },
     {
+      "id": "b88cc353cf5959e98d00d36ca5a42ea798a8946cb60c79769808d709f4e1cdd9",
+      "query": "Qwen4 Max",
+      "identity": {
+        "modelFamilyId": "qwen",
+        "modelVersionId": "qwen4-max"
+      },
+      "originIds": [
+        "c939ecbe4177fbdfa04a"
+      ],
+      "firstDetectedAt": "2026-12-01T02:17:45Z",
+      "priorityDay": "2026-12-01",
+      "repositoryBacked": false,
+      "active": true,
+      "localContext": [
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://models.dev/api.json",
+          "sourceRecordId": "alibaba|qwen4-max",
+          "sourceId": "models-dev",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-01T01:18:41+00:00",
+          "reportedReleaseDate": "2026-11-16",
+          "firstObservedAt": "2026-11-27T03:11:31+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://openrouter.ai/api/v1/models",
+          "sourceRecordId": "qwen|qwen/qwen4-max",
+          "sourceId": "openrouter-models",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-01T01:18:41+00:00",
+          "reportedReleaseDate": null,
+          "firstObservedAt": "2026-11-27T03:11:31+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://qwen.ai/blog?id=qwen4-max",
+          "sourceRecordId": "evidence-c4e92e31150cdadeb529c47c071261c23953c7161a25aa15fd1301ff86fbec62",
+          "assertedDate": "2026-11-16",
+          "originalVerificationAt": "2026-11-25",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        },
+        {
+          "kind": "publisher-channel-pointer-unverified",
+          "sourceUrl": "https://mp.weixin.qq.com/s/Mk-TfpZz_ZgCYw9U3gAPPg",
+          "sourceRecordId": "c939ecbe4177fbdfa04a",
+          "sourceId": "local-juya-daily",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-01T02:17:45Z",
+          "provenance": "existing-discovery"
+        }
+      ]
+    },
+    {
       "id": "c15b4a90facb49a5df97768e531f372c8ab808d88c18aa0a91a7a6d0a1cf14c1",
       "query": "MiniMax-H3-Image-PE",
       "identity": null,
@@ -1429,7 +1529,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-01T02:02:53+00:00",
+          "lastObservedAt": "2026-12-01T02:17:46+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -1564,7 +1664,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-01T02:02:53+00:00",
+          "lastObservedAt": "2026-12-01T02:17:46+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -1589,30 +1689,30 @@
     }
   ],
   "summary": {
-    "activeTargets": 26,
-    "attemptedThisRun": 0,
+    "activeTargets": 28,
+    "attemptedThisRun": 1,
     "targetStates": {
-      "awaiting-search": 19,
+      "awaiting-search": 21,
       "index-unavailable": 6,
       "no-matching-index-results": 1
     },
     "priorityTargetCounts": {
-      "latestThreeDays": 1,
+      "latestThreeDays": 3,
       "remainingSevenDays": 3,
       "outsideHotWindowOrUnknown": 22
     },
-    "broadDeferredForAggregators": 0,
+    "broadDeferredForAggregators": 2,
     "broadDeadlineSeconds": 8,
-    "targetsWithLocalContext": 19,
-    "localContextRecords": 83,
+    "targetsWithLocalContext": 21,
+    "localContextRecords": 89,
     "officialCandidates": 0,
     "indexReports": 0,
     "aipickAttemptedThisRun": 0,
     "aipickLastSuccessAt": "2026-11-30T20:17:47+00:00",
     "aipickError": null,
     "aipickPointers": 0,
-    "aihotAttemptedThisRun": 0,
-    "aihotLastSuccessAt": "2026-11-30T18:47:53+00:00",
+    "aihotAttemptedThisRun": 1,
+    "aihotLastSuccessAt": "2026-12-01T02:17:49+00:00",
     "aihotError": null,
     "aihotPointers": 0,
     "indexLastSuccessAt": "2026-11-28T01:09:27+00:00",
