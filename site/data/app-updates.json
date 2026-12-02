@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-02T06:03:25+00:00",
+  "checkedAt": "2026-12-02T06:48:08+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -3687,15 +3687,8 @@
       "type": "dated-changelog",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "entries": {
         "7749cf504651c0af364fca62be798bc0ce4450444bdf2de93789b5a7a1bf9cae": {
@@ -4799,8 +4792,17 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [
+          "selectedModelIntegrations"
+        ],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "entries": {
         "299599761d29515375724c09d34c9cdbc5b84ae133317f7f91fb12f6541cdecc": {
@@ -4984,14 +4986,14 @@
       "lastSuccessAt": "2026-12-02T06:03:25+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-02T12:03:25.633179+00:00",
       "surfaceParserVersion": 2,
       "modelWatchGap": [
         "Seed Audio 1.5"
       ],
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-models-entry",
@@ -5598,15 +5600,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -7255,9 +7250,10 @@
       "lastSuccessAt": "2026-12-02T06:03:25+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T12:03:25.633179+00:00"
+      "nextAttemptAt": "2026-12-02T12:03:25.633179+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -7566,7 +7562,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-02T06:03:25+00:00",
+    "checkedAt": "2026-12-02T06:48:08+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7965,7 +7961,7 @@
         "term": "LibTV",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-01T18:03:05+00:00",
+        "lastAttemptAt": "2026-12-02T06:48:08+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 2,
@@ -7978,10 +7974,10 @@
           "selectedCreatorSignals": 2
         },
         "countsObservedAt": "2026-12-01T18:03:05+00:00",
-        "status": "observed",
-        "lastSuccessAt": "2026-12-01T18:03:05+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-02T06:48:08+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-02T06:03:05.745530+00:00",
+        "nextAttemptAt": "2026-12-02T18:48:08.970660+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -8051,7 +8047,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-11-30T23:18:39+00:00",
+        "lastAttemptAt": "2026-12-02T06:48:08+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8064,10 +8060,10 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-11-30T23:18:39+00:00",
-        "status": "observed",
-        "lastSuccessAt": "2026-11-30T23:18:39+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-02T06:48:08+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-01T23:18:39.162546+00:00",
+        "nextAttemptAt": "2026-12-03T06:48:08.970660+00:00",
         "queryLaneVersion": 2,
         "etag": "W/\"v1-items-80b2b7548bcf5ef5\""
       },
@@ -8795,21 +8791,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-02T06:03:25+00:00",
-      "nextAttemptAt": "2026-12-02T06:28:25.633179+00:00"
+      "lastSuccessAt": "2026-12-02T06:48:08+00:00",
+      "nextAttemptAt": "2026-12-02T07:13:08.970660+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-02T06:03:25+00:00",
-        "nextAttemptAt": "2026-12-02T06:28:25.633179+00:00"
+        "lastSuccessAt": "2026-12-02T06:48:08+00:00",
+        "nextAttemptAt": "2026-12-02T07:13:08.970660+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-02T06:03:25+00:00",
-        "nextAttemptAt": "2026-12-02T06:28:25.633179+00:00"
+        "lastSuccessAt": "2026-12-02T06:48:08+00:00",
+        "nextAttemptAt": "2026-12-02T07:13:08.970660+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -17651,7 +17647,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -17659,12 +17655,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 19,
+      "interval-cooldown": 21,
       "navigation-only": 12,
-      "read-success": 2,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 2,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -17686,13 +17681,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-02T06:03:42+00:00",
+    "checkedAt": "2026-12-02T06:48:14+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-02T06:02:43+00:00",
-        "itemsValidatedAt": "2026-12-02T06:02:43+00:00",
+        "itemsValidatedAt": "2026-12-02T06:47:47+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -17700,8 +17695,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-02T06:02:43+00:00",
-        "itemsValidatedAt": "2026-12-02T06:02:43+00:00",
+        "fetchedAt": "2026-12-02T06:47:47+00:00",
+        "itemsValidatedAt": "2026-12-02T06:47:47+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -17713,11 +17708,11 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 12,
+        "originalCount": 14,
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 3,
+        "hotSourceMentionCount": 4,
         "status": "original-observed"
       },
       {
@@ -17778,12 +17773,12 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 4,
+        "originalCount": 3,
         "providers": [
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 8,
+        "hotSourceMentionCount": 7,
         "status": "original-observed"
       },
       {
@@ -17830,7 +17825,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 16,
+        "originalCount": 15,
         "providers": [
           "AIHOT",
           "AIPick"
@@ -17999,11 +17994,11 @@
         "freshOfficialReads": 0,
         "configuredQueries": 2,
         "freshAggregateProviders": [
+          "AIHOT",
           "AIPick"
         ],
         "gaps": [
           "official-source-missing",
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
