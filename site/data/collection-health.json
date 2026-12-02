@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-12-02T13:02:55+00:00",
-      "lastSuccessAt": "2026-12-02T13:02:55+00:00",
+      "lastAttemptAt": "2026-12-02T13:48:50+00:00",
+      "lastSuccessAt": "2026-12-02T13:48:50+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -20,8 +20,8 @@
       "consecutiveFailures": 0
     },
     "models-batch": {
-      "lastAttemptAt": "2026-12-02T13:02:55+00:00",
-      "lastSuccessAt": "2026-12-02T13:02:55+00:00",
+      "lastAttemptAt": "2026-12-02T13:48:50+00:00",
+      "lastSuccessAt": "2026-12-02T13:48:50+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -44,10 +44,13 @@
       "consecutiveFailures": 0
     },
     "aipick-selected": {
-      "lastAttemptAt": "2026-12-02T13:02:55+00:00",
+      "lastAttemptAt": "2026-12-02T13:48:50+00:00",
       "lastSuccessAt": "2026-12-02T13:02:55+00:00",
-      "status": "healthy",
-      "consecutiveFailures": 0
+      "status": "degraded",
+      "consecutiveFailures": 1,
+      "failureRunIds": [
+        "46895262495"
+      ]
     }
   },
   "incidents": [
@@ -299,12 +302,32 @@
       "recoveryRunId": "46389102711",
       "recoveryRunAttempt": "1",
       "recoveryTrigger": "workflow_dispatch"
+    },
+    {
+      "id": "incident-933cb800243ece2d48535495d83f9e28bf684bfe7a49142d3d99f84aa4dad476",
+      "source": "aipick-selected",
+      "openedAt": "2026-12-02T13:48:50+00:00",
+      "origin": "observed-failure",
+      "firstObservedRunId": "46895262495",
+      "firstObservedTrigger": "workflow_dispatch",
+      "failedRunIds": [
+        "46895262495"
+      ],
+      "failedAttempts": [
+        {
+          "runId": "46895262495",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
+        }
+      ],
+      "closedAt": null,
+      "lastFailedAt": "2026-12-02T13:48:50+00:00"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
   "incidentSummary": {
-    "observedIncidents": 3,
-    "openIncidents": 0,
+    "observedIncidents": 4,
+    "openIncidents": 1,
     "closedIncidents": 3,
     "scheduledRecoveries": 0,
     "otherOrUnknownTriggerRecoveries": 3,
