@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-02T05:17:55+00:00",
+  "checkedAt": "2026-12-02T06:03:34+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -1943,6 +1943,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "zai|glm-5.4": {
+          "product": {
+            "providerId": "zai",
+            "productId": "glm-5.4",
+            "name": "GLM-5.4",
+            "reportedReleaseDate": "2026-11-23"
+          },
+          "firstSeenAt": "2026-12-02T06:03:34+00:00",
+          "missingChecks": 0
+        },
         "zai|glm-5v-turbo": {
           "product": {
             "providerId": "zai",
@@ -2123,6 +2133,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "zhipuai|glm-5.4": {
+          "product": {
+            "providerId": "zhipuai",
+            "productId": "glm-5.4",
+            "name": "GLM-5.4",
+            "reportedReleaseDate": "2026-11-23"
+          },
+          "firstSeenAt": "2026-12-02T06:03:34+00:00",
+          "missingChecks": 0
+        },
         "zhipuai|glm-5v-turbo": {
           "product": {
             "providerId": "zhipuai",
@@ -2154,12 +2174,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T04:33:08+00:00",
-      "lastSuccessAt": "2026-12-02T04:33:08+00:00",
+      "checkedAt": "2026-12-02T06:03:34+00:00",
+      "lastSuccessAt": "2026-12-02T06:03:34+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T05:33:08.748090+00:00",
+      "nextAttemptAt": "2026-12-02T07:03:34.156441+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5161,6 +5181,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "z-ai|z-ai/glm-5.4": {
+          "product": {
+            "providerId": "z-ai",
+            "productId": "z-ai/glm-5.4",
+            "name": "Z.ai: GLM 5.4",
+            "providerRecordCreatedAt": "2026-12-02T04:47:16+00:00"
+          },
+          "firstSeenAt": "2026-12-02T06:03:34+00:00",
+          "missingChecks": 0
+        },
         "z-ai|z-ai/glm-5v-turbo": {
           "product": {
             "providerId": "z-ai",
@@ -5242,12 +5272,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T04:33:08+00:00",
-      "lastSuccessAt": "2026-12-02T04:33:08+00:00",
+      "checkedAt": "2026-12-02T06:03:34+00:00",
+      "lastSuccessAt": "2026-12-02T06:03:34+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T05:33:08.748090+00:00",
+      "nextAttemptAt": "2026-12-02T07:03:34.156441+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5590,16 +5620,92 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T04:33:08+00:00",
-      "lastSuccessAt": "2026-12-02T04:33:08+00:00",
+      "checkedAt": "2026-12-02T06:03:34+00:00",
+      "lastSuccessAt": "2026-12-02T06:03:34+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T05:33:08.748090+00:00",
+      "nextAttemptAt": "2026-12-02T07:03:34.156441+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "ed1e3c556e13881ee4044287b8fd871ecc2c025112ece6eda73982ef45736ec9",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-02T06:03:34+00:00",
+      "productKey": "z-ai|z-ai/glm-5.4",
+      "product": {
+        "providerId": "z-ai",
+        "productId": "z-ai/glm-5.4",
+        "name": "Z.ai: GLM 5.4",
+        "providerRecordCreatedAt": "2026-12-02T04:47:16+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "glm",
+        "modelVersionId": "5-4"
+      },
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "75ade2665988e9895d591c297614675007b3c4c72c6ce355d363b4e7e01cccea",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-02T06:03:34+00:00",
+      "productKey": "zai|glm-5.4",
+      "product": {
+        "providerId": "zai",
+        "productId": "glm-5.4",
+        "name": "GLM-5.4",
+        "reportedReleaseDate": "2026-11-23"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "glm",
+        "modelVersionId": "5-4"
+      },
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "2d80c0aadee8afae0ab567e7d187757fd78fc9a1de125a2bb1ccc073505b7abf",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-02T06:03:34+00:00",
+      "productKey": "zhipuai|glm-5.4",
+      "product": {
+        "providerId": "zhipuai",
+        "productId": "glm-5.4",
+        "name": "GLM-5.4",
+        "reportedReleaseDate": "2026-11-23"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "glm",
+        "modelVersionId": "5-4"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "f3c0815c1c065c98ffae09ba5f6f92309ab5f81fe39413119588ed88fcf40c67",
       "sourceId": "models-dev",
@@ -6548,10 +6654,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 39,
-    "listedEntries": 543
+    "successfulThisRun": 3,
+    "newEvents": 3,
+    "retainedEvents": 42,
+    "listedEntries": 546
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
