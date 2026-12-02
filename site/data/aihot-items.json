@@ -7,15 +7,84 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-01T23:17:33+00:00",
-  "etag": "W/\"v1-items-807b791ae3801e3f\"",
+  "fetchedAt": "2026-12-02T00:47:44+00:00",
+  "etag": "W/\"v1-items-f27991fbc0624785\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MDQ5MDIzNTQwLCJpIjoidDN6MjY2MHh5bnlpOWk4bXVxYjI4anVucyIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MDU2OTU4MjY4LCJpIjoiaWc0MGRvNDdobGgzMW9pcHQ0b2s1ejVlaSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "rv7lgjzaibjjivjb70xxjmgju",
+      "title": "OpenRouter 实测 RAG 与 CAG 在三种文档规模下的准确率和成本",
+      "originalTitle": "RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes",
+      "summary": "OpenRouter 在 9K、66K、330K tokens 三档目录上用 40 个问题实测 RAG 与 CAG。",
+      "source": {
+        "name": "OpenRouter：Announcements（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/rv7lgjzaibjjivjb70xxjmgju",
+        "original": "https://openrouter.ai/blog/insights/rag-vs-cag/"
+      },
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "discoveredAt": "2026-12-02T00:25:34.264Z",
+      "category": "tip",
+      "score": 70,
+      "selected": true,
+      "reason": "OpenRouter 用三个规模的实测数据对比 RAG 与 CAG 的准确率和成本，并给出 session_id 固定路由等可直接复用的优化方法。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/rv7lgjzaibjjivjb70xxjmgju"
+      }
+    },
+    {
+      "id": "jtih1iv07snrgl6ff8pn31jwk",
+      "title": "OpenRouter 实测 AI token 价格：中位 $0.41/$1.93，缓存与推理设置可降本 72%",
+      "originalTitle": "How Much Does an AI Token Cost? Real Prices, Measured",
+      "summary": "OpenRouter 测算其目录中 354 个付费文本模型的价格，截至 2026 年 11 月 16 日，中位价格为每百万输入 token $0.41、输出 $1.93；按真实流量加权后降至 $0.09/$0.50。",
+      "source": {
+        "name": "OpenRouter：Announcements（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/jtih1iv07snrgl6ff8pn31jwk",
+        "original": "https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/"
+      },
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "discoveredAt": "2026-12-02T00:25:34.256Z",
+      "category": "tip",
+      "score": 70,
+      "selected": true,
+      "reason": "OpenRouter 用自家 354 个模型目录和一周真实流量实测 token 价格差异，给出分词器、缓存、推理档位和路由对实际账单的具体影响。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/jtih1iv07snrgl6ff8pn31jwk"
+      }
+    },
+    {
+      "id": "w2f5x9l7dqcfh5p2kov0st39p",
+      "title": "Latent Space AI News 汇总：Amazon 发布 1.1T 开放权重模型 Ergo、Anthropic 公布格密码量子算法论文",
+      "originalTitle": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
+      "summary": "Latent Space 的 AINews 期刊汇总 12 月 1 日动态。",
+      "source": {
+        "name": "Latent Space（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/w2f5x9l7dqcfh5p2kov0st39p",
+        "original": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/"
+      },
+      "publishedAt": "2026-12-02T00:02:51.000Z",
+      "discoveredAt": "2026-12-02T00:09:35.022Z",
+      "category": "industry",
+      "score": 78,
+      "selected": true,
+      "reason": "Latent Space 汇总了 Amazon Ergo、Anthropic 格密码论文等多条动态及社区反应，读者可在一篇内把握各自的核心事实与争议点。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/w2f5x9l7dqcfh5p2kov0st39p"
+      }
+    },
     {
       "id": "ggc5pum8i0io0a3i00ym5ryh5",
       "title": "Gemini 4 Hydrogen 登陆 Google Antigravity，面向付费用户开放",
@@ -726,77 +795,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/ig40do47hlh31oipt4ok5z5ei"
       }
-    },
-    {
-      "id": "juzhhwdu7zm960v01gtvy9hrd",
-      "title": "Ai2 发布全开源混合架构小模型套件 Olmicro，含 275M 至 2.7B 五个尺寸",
-      "originalTitle": "Introducing Olmicro: Small, efficient hybrid models built in the open",
-      "summary": "Ai2 发布 Olmicro，一套五个全开源基座语言模型，参数量从 275M 到 2.7B，采用 80% Gated DeltaNet 循环层加 20% 全注意力层的混合架构，支持 64K 上下文，65,536 token 时上下文内存约 1.55 GiB，远低于同等全注意力模型。",
-      "source": {
-        "name": "Ai2 / Allen Institute for AI（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/juzhhwdu7zm960v01gtvy9hrd",
-        "original": "https://allenai.org/blog/olmicro"
-      },
-      "publishedAt": "2026-11-30T08:00:00.000Z",
-      "discoveredAt": "2026-11-30T17:03:36.340Z",
-      "category": "ai-models",
-      "score": 62,
-      "selected": true,
-      "reason": "官方开源五档小模型套件并公布全部检查点、数据和代码，给算力有限的学术实验室提供了可复现的研究路径。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/juzhhwdu7zm960v01gtvy9hrd"
-      }
-    },
-    {
-      "id": "udpvvb1vrmslfa84tgx93t2ku",
-      "title": "Apple 与多家新闻机构合作扩展 Siri AI 回答中的新闻内容",
-      "originalTitle": "Apple partnerships expand access to news content in Siri AI responses",
-      "summary": "Apple 宣布与 Associated Press、BBC、CNN、The Guardian、The Washington Post 等多家新闻机构建立商业合作，将选定出版机构的历史与实时报道整合进 Siri AI 的通用知识回答中。回答会附带所引用来源的链接，用户可点入出版方平台深入了解；随着 Siri AI 向全球用户推出，Apple 还将与更多全球和地区出版机构合作提供本地化新闻内容。",
-      "source": {
-        "name": "Apple：Newsroom（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/udpvvb1vrmslfa84tgx93t2ku",
-        "original": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/"
-      },
-      "publishedAt": "2026-11-29T16:00:00.000Z",
-      "discoveredAt": "2026-11-30T14:34:22.128Z",
-      "category": "industry",
-      "score": 63,
-      "selected": true,
-      "reason": "原文给出 Siri AI 与多家新闻机构的合作名单及回复附带来源链接的机制，读者可据此了解其新闻内容接入方式。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/udpvvb1vrmslfa84tgx93t2ku"
-      }
-    },
-    {
-      "id": "t3z2660xynyi9i8muqb28juns",
-      "title": "Mistral 发布开源多模态嵌入模型 Mistral Multimodal Embed（Clipstral）",
-      "originalTitle": "Research Introducing Mistral Multimodal Embed Mistral Multimodal Embed, aka Clipstral, is an open-weight 1.2B multimodal embedding model for images, videos and multilingual text, leading zero-shot classification and retrieval. November 30, 2026 By Mistral",
-      "summary": "Mistral 发布开源权重多模态嵌入模型 Mistral Multimodal Embed（Clipstral），参数量 1.24B，将图像、视频和多语言文本统一嵌入共享向量空间，在 4B 参数以内的开放模型中取得最强的图像与视频检索表现。",
-      "source": {
-        "name": "Mistral AI：News（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/t3z2660xynyi9i8muqb28juns",
-        "original": "https://mistral.ai/news/mistral-multimodal-embed/"
-      },
-      "publishedAt": "2026-11-30T12:00:18.000Z",
-      "discoveredAt": "2026-11-30T15:46:37.857Z",
-      "category": "ai-models",
-      "score": 62,
-      "selected": true,
-      "reason": "原文给出 1.24B 多模态嵌入模型的完整基准、长上下文与多语言检索数据，以及 Apache 2.0 权重入口，可评估其部署价值。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/t3z2660xynyi9i8muqb28juns"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-02T00:02:41+00:00",
-  "checkedAt": "2026-12-02T00:02:41+00:00"
+  "itemsValidatedAt": "2026-12-02T00:47:44+00:00"
 }
