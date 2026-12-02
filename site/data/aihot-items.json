@@ -7,15 +7,38 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-02T16:32:38+00:00",
-  "etag": "W/\"v1-items-0051ef924525117e\"",
+  "fetchedAt": "2026-12-02T17:17:38+00:00",
+  "etag": "W/\"v1-items-2761a0abed078a43\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MDczMTU3MjA1LCJpIjoicXZnYzN1bG5nZzluaHc2emZpY24za2lrcCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MDgwMjk3NTkyLCJpIjoiZThieGZmYjB3dTBybHhsbG8xZzBhcm15MiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "qd7mnkuakqnuyvjawt4rmk183",
+      "title": "Claude Code 技能技巧：用 !`gh pr diff` 让技能加载时先跑 shell 命令",
+      "originalTitle": "Advent of Claude 2026 - Day 2 - Claude Code - Skills that run the shell first",
+      "summary": "Anthropic 开发者关系的 Ado 在 Advent of Claude 2026 第二天介绍 Claude Code 的一个技巧，技能可以在 Claude 读取前先运行 shell 命令。在 SKILL.md 中写入 !`gh pr diff`，技能加载时真实 diff 就已就位，省去一轮'让我看看 diff'的等待。",
+      "source": {
+        "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/qd7mnkuakqnuyvjawt4rmk183",
+        "original": "https://x.com/adocomplete/status/2128161673454489903"
+      },
+      "publishedAt": "2026-12-02T16:17:36.000Z",
+      "discoveredAt": "2026-12-02T16:41:30.115Z",
+      "category": "tip",
+      "score": 69,
+      "selected": true,
+      "reason": "作者演示了 Claude Code 技能可在加载时先运行 shell 命令的写法，方法可直接迁移到日常 SKILL.md 编排。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/qd7mnkuakqnuyvjawt4rmk183"
+      }
+    },
     {
       "id": "v1m0m6kqoatp2d26k1lba56kr",
       "title": "Mistral 发布生成内容标记与检测工具",
@@ -747,43 +770,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/e8bxffb0wu0rlxllo1g0army2"
       }
-    },
-    {
-      "id": "qvgc3ulngg9nhw6zficn3kikp",
-      "title": "Google Antigravity 负责人 Varun Mohan 谈智能体如何重塑软件工程",
-      "originalTitle": "How agents are reshaping software engineering",
-      "summary": "Google 博客专访 Google Antigravity 负责人 Varun Mohan，介绍团队近期在 Antigravity 中推出 Gemini 4 Neon、Hydrogen、Carbon 及 Orchestrator、/swarm、Remote Agents 等智能体功能。",
-      "source": {
-        "name": "Google Blog：AI（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/qvgc3ulngg9nhw6zficn3kikp",
-        "original": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"
-      },
-      "publishedAt": "2026-11-30T17:00:00.000Z",
-      "discoveredAt": "2026-11-30T21:12:37.205Z",
-      "category": "opinion",
-      "score": 63,
-      "selected": true,
-      "reason": "访谈给出 Orchestrator 在 Terminal-Bench 4.0 上快 19%、省 24% 配额等实测细节，可帮助读者理解多模型协作与代码库可验证性的做法。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/qvgc3ulngg9nhw6zficn3kikp"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "gemini",
-          "modelVersionId": "gemini-4-neon",
-          "matchedName": "Gemini 4 Neon"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gemini",
-          "matchedName": "Gemini 4 Neon"
-        }
-      ]
     }
   ],
-  "itemsValidatedAt": "2026-12-02T16:32:38+00:00"
+  "itemsValidatedAt": "2026-12-02T17:17:38+00:00"
 }
