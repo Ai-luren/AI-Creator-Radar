@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-02T03:03:07+00:00",
+  "checkedAt": "2026-12-02T03:48:14+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -65,9 +65,10 @@
       "lastSuccessAt": "2026-12-02T03:03:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T09:03:07.438504+00:00"
+      "nextAttemptAt": "2026-12-02T09:03:07.438504+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -7575,7 +7576,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-02T03:03:07+00:00",
+    "checkedAt": "2026-12-02T03:48:14+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8718,7 +8719,7 @@
         "publisherCalendarDay": "2026-11-30",
         "watchLead": true,
         "queuedAt": "2026-11-30T13:03:07+00:00",
-        "lastAttemptAt": "2026-12-01T21:48:09+00:00",
+        "lastAttemptAt": "2026-12-02T03:48:14+00:00",
         "counts": {
           "items": 9,
           "wechatOriginalLinks": 3,
@@ -8745,10 +8746,10 @@
         },
         "countsObservedAt": "2026-12-01T21:48:09+00:00",
         "queryLaneVersion": 3,
-        "status": "observed",
-        "lastSuccessAt": "2026-12-01T21:48:09+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-02T03:48:14+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-02T03:48:09.220794+00:00",
+        "nextAttemptAt": "2026-12-02T09:48:14.561228+00:00",
         "publisherUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
         "etag": "W/\"v1-items-76af1ec5f47046a3\""
       },
@@ -8766,7 +8767,7 @@
         "publisherCalendarDay": "2026-11-30",
         "watchLead": true,
         "queuedAt": "2026-11-30T13:03:07+00:00",
-        "lastAttemptAt": "2026-12-01T21:48:09+00:00",
+        "lastAttemptAt": "2026-12-02T03:48:14+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 6,
@@ -8791,34 +8792,34 @@
             "ShotLab": 0
           }
         },
-        "countsObservedAt": "2026-12-01T21:48:09+00:00",
+        "countsObservedAt": "2026-12-02T03:48:14+00:00",
         "queryLaneVersion": 3,
         "status": "observed",
-        "lastSuccessAt": "2026-12-01T21:48:09+00:00",
+        "lastSuccessAt": "2026-12-02T03:48:14+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-02T03:48:09.220794+00:00",
+        "nextAttemptAt": "2026-12-02T09:48:14.561228+00:00",
         "publisherUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
-        "etag": "W/\"v1-items-ce7046a4eb1b0d12\""
+        "etag": "W/\"v1-items-c5da76124c2fee36\""
       }
     ],
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-02T03:03:07+00:00",
-      "nextAttemptAt": "2026-12-02T03:28:07.438504+00:00"
+      "lastSuccessAt": "2026-12-02T03:48:14+00:00",
+      "nextAttemptAt": "2026-12-02T04:13:14.561228+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-02T03:03:07+00:00",
-        "nextAttemptAt": "2026-12-02T03:28:07.438504+00:00"
+        "lastSuccessAt": "2026-12-02T03:48:14+00:00",
+        "nextAttemptAt": "2026-12-02T04:13:14.561228+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-02T03:03:07+00:00",
-        "nextAttemptAt": "2026-12-02T03:28:07.438504+00:00"
+        "lastSuccessAt": "2026-12-02T03:48:14+00:00",
+        "nextAttemptAt": "2026-12-02T04:13:14.561228+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -17660,7 +17661,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -17668,12 +17669,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 20,
+      "interval-cooldown": 21,
       "navigation-only": 12,
-      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -17695,13 +17695,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-02T03:03:13+00:00",
+    "checkedAt": "2026-12-02T03:48:19+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-02T00:47:44+00:00",
-        "itemsValidatedAt": "2026-12-02T03:02:34+00:00",
+        "itemsValidatedAt": "2026-12-02T03:47:45+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -17709,8 +17709,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-02T03:02:34+00:00",
-        "itemsValidatedAt": "2026-12-02T03:02:34+00:00",
+        "fetchedAt": "2026-12-02T03:47:45+00:00",
+        "itemsValidatedAt": "2026-12-02T03:47:45+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -17828,7 +17828,7 @@
         "id": "youtube",
         "label": "YouTube",
         "role": "social",
-        "originalCount": 3,
+        "originalCount": 2,
         "providers": [
           "AIPick"
         ],
@@ -17839,12 +17839,12 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 16,
+        "originalCount": 17,
         "providers": [
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 8,
+        "hotSourceMentionCount": 9,
         "status": "original-observed"
       },
       {
