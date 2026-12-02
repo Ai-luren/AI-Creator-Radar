@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-02T09:02:59+00:00",
+  "checkedAt": "2026-12-02T09:47:49+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -57,18 +57,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T07:17:48+00:00",
-          "lastObservedAt": "2026-12-02T03:03:07+00:00",
+          "lastObservedAt": "2026-12-02T09:47:49+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-02T03:03:07+00:00",
-      "lastSuccessAt": "2026-12-02T03:03:07+00:00",
+      "checkedAt": "2026-12-02T09:47:49+00:00",
+      "lastSuccessAt": "2026-12-02T09:47:49+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T09:03:07.438504+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-02T15:47:49.816188+00:00"
     },
     {
       "id": "higgsfield-changelog",
@@ -5201,13 +5200,14 @@
       },
       "lastSuccessAt": "2026-12-02T09:02:59+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-02T09:02:59+00:00",
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-03T09:02:59.657942+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-model-directory",
@@ -5656,12 +5656,13 @@
       "lastSuccessAt": "2026-12-02T09:02:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-03T09:02:59.657942+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-model-directory",
@@ -6598,12 +6599,13 @@
       "lastSuccessAt": "2026-12-02T09:02:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-03T09:02:59.657942+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-agent-home",
@@ -7573,7 +7575,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-02T09:02:59+00:00",
+    "checkedAt": "2026-12-02T09:47:49+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7691,28 +7693,28 @@
         "label": "Vidu",
         "term": "Vidu",
         "category": "ai-products",
-        "lastAttemptAt": "2026-12-01T02:47:57+00:00",
+        "lastAttemptAt": "2026-12-02T09:47:49+00:00",
         "counts": {
-          "items": 12,
+          "items": 7,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 12,
+          "otherOriginalLinks": 7,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 11,
+          "exactTitleMatches": 7,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-01T02:47:57+00:00",
+        "countsObservedAt": "2026-12-02T09:47:49+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-01T02:47:57+00:00",
+        "lastSuccessAt": "2026-12-02T09:47:49+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-02T02:47:57.080184+00:00",
+        "nextAttemptAt": "2026-12-03T09:47:49.816188+00:00",
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-104ecb1868865b0b\""
+        "etag": "W/\"v1-items-a56d0d54918d4b9f\""
       },
       {
         "id": "pixverse-products",
@@ -8535,7 +8537,7 @@
         "category": "ai-products",
         "provider": "AIHOT",
         "priority": 20,
-        "lastAttemptAt": "2026-12-01T09:33:04+00:00",
+        "lastAttemptAt": "2026-12-02T09:47:49+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8549,9 +8551,9 @@
         },
         "countsObservedAt": "2026-11-30T08:03:37+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-01T09:33:04+00:00",
+        "lastSuccessAt": "2026-12-02T09:47:49+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-02T09:33:04.727316+00:00",
+        "nextAttemptAt": "2026-12-03T09:47:49.816188+00:00",
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -8802,21 +8804,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-02T09:02:59+00:00",
-      "nextAttemptAt": "2026-12-02T09:27:59.657942+00:00"
+      "lastSuccessAt": "2026-12-02T09:47:49+00:00",
+      "nextAttemptAt": "2026-12-02T10:12:49.816188+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-02T09:02:59+00:00",
-        "nextAttemptAt": "2026-12-02T09:27:59.657942+00:00"
+        "lastSuccessAt": "2026-12-02T09:47:49+00:00",
+        "nextAttemptAt": "2026-12-02T10:12:49.816188+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-02T09:02:59+00:00",
-        "nextAttemptAt": "2026-12-02T09:27:59.657942+00:00"
+        "lastSuccessAt": "2026-12-02T09:47:49+00:00",
+        "nextAttemptAt": "2026-12-02T10:12:49.816188+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -17658,7 +17660,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 3,
+    "successfulThisRun": 1,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -17666,12 +17668,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 18,
+      "interval-cooldown": 20,
       "navigation-only": 12,
-      "read-success": 3,
+      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 3,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -17693,13 +17695,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-02T09:03:09+00:00",
+    "checkedAt": "2026-12-02T09:47:55+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-02T08:17:36+00:00",
-        "itemsValidatedAt": "2026-12-02T09:02:41+00:00",
+        "itemsValidatedAt": "2026-12-02T09:47:33+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -17707,8 +17709,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-02T09:02:41+00:00",
-        "itemsValidatedAt": "2026-12-02T09:02:41+00:00",
+        "fetchedAt": "2026-12-02T09:47:33+00:00",
+        "itemsValidatedAt": "2026-12-02T09:47:33+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -17720,7 +17722,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 14,
+        "originalCount": 12,
         "providers": [
           "AIPick"
         ],
@@ -17790,7 +17792,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 7,
+        "hotSourceMentionCount": 6,
         "status": "original-observed"
       },
       {
@@ -17806,7 +17808,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 3,
+        "originalCount": 5,
         "providers": [
           "AIPick"
         ],
