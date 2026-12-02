@@ -6,13 +6,105 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-02T19:17:34+00:00",
-  "checkedAt": "2026-12-02T19:17:34+00:00",
+  "fetchedAt": "2026-12-02T20:02:36+00:00",
+  "checkedAt": "2026-12-02T20:02:36+00:00",
   "etags": {
-    "items": "W/\"v1-items-aa1f4251e5465997\"",
-    "hotTopics": "W/\"v1-hot-f818ffeaf63b4e2f\""
+    "items": "W/\"v1-items-fcadfafaf33d6cdc\"",
+    "hotTopics": "W/\"v1-hot-aa26183cca79171f\""
   },
   "items": [
+    {
+      "id": "o8ssqo23mj030ydspg1rqyo2c",
+      "title": "Google 在 Gemini Live API 发布 Gemini 4 Live 与 Gemini 4 Live Translate",
+      "originalTitle": "December 2, 2026: Gemini 4 Live (gemini-4-live)",
+      "summary": "Google 在 Gemini Live API 上发布 Gemini 4 Live（gemini-4-live），把快速默认对话与更深的后台推理统一到一个端点。",
+      "source": {
+        "name": "Gemini API 更新日志"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/o8ssqo23mj030ydspg1rqyo2c",
+        "original": "https://aistudio.google.com/docs/changelog#12-02-2026"
+      },
+      "publishedAt": "2026-12-02T00:00:00.000Z",
+      "discoveredAt": "2026-12-02T19:40:39.031Z",
+      "category": "ai-models",
+      "score": 62,
+      "selected": true,
+      "reason": "原文给出新旧版本首字音频延迟 3 倍以上差异和 2000+ 预设音色，适合实测同一段对话在 Gemini 3.8 Live 与 4 Live 下的响应速度对比。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/o8ssqo23mj030ydspg1rqyo2c"
+      }
+    },
+    {
+      "id": "hai3t5okt3bbj2pyrozro42su",
+      "title": "博主分享 Seedance 2.5 城市失重 VFX 的 20 秒提示词",
+      "originalTitle": "This is the kind of VFX shot that instantly makes you stop scrolling. 👀 Everything starts completely normal. Then gravity simply decides to stop working. The real challenge isn’t making cars float — it’s keeping the entire city physically believable while reality breaks around one grounded character. Seedance 2.5 handles this kind of large-scale VFX surprisingly well. I’m sharing the exact 20s prompt below 👇 Ultra-realistic blockbuster sci-fi VFX, 20-second one-shot. ARRI Alexa 35, anamorphic lens, aggressive forward tracking, subtle drone rise, premium daylight realism, deep city reflections, dust, particles, shockwave detail. A man walks through a busy downtown street in daylight. Suddenly gravity breaks locally around him. 0-5s: Normal city life. He walks calmly toward camera. Cars, buses, pedestrians, glass towers. 5-10s: He stops and looks up. A distortion ripple tears through the air above the avenue. Street signs vibrate, papers float, tiny debris rises. 10-15s: Gravity fully",
+      "summary": "博主用 Seedance 2.5 生成一段城市局部失重的科幻 VFX 镜头，并公开了完整的 20 秒提示词。提示词按 0-5 秒、5-10 秒、10-15 秒、15-20 秒分段描述镜头运动与画面变化，从日常街景逐步过渡到整条路口悬浮，强调保持城市物理可信和单镜头连续。",
+      "source": {
+        "name": "X · Charaspower"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/hai3t5okt3bbj2pyrozro42su",
+        "original": "https://x.com/CharaspowerAI/status/2128202594740834432"
+      },
+      "publishedAt": "2026-12-02T19:00:13.000Z",
+      "discoveredAt": "2026-12-02T19:39:39.570Z",
+      "category": "tip",
+      "score": 60,
+      "selected": true,
+      "reason": "作者放出完整 20 秒 Seedance 2.5 提示词和成片，适合拆解分镜时间轴，演示如何用一段提示词做出城市失重特效。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/hai3t5okt3bbj2pyrozro42su"
+      }
+    },
+    {
+      "id": "i0i5mnzg010do9enc48ebvm13",
+      "title": "宝玉拆解 Baocut 字幕翻译六步流程",
+      "originalTitle": "字幕翻译我做的 Baocut （https://t.co/euHwLjxY8s）应该是处理的最好的。 1. 第一步要转录词级时间戳，确保可以知道每个单词精确的时间。 这一步是后续所有操作的基础，只有这样才可以在拆分后还能对得上时间轴。 现在主流都是用 Whisper 转录，实际上 Whisper 是不准的，经常会出错，对齐后需要借助词对齐的模型二次对齐，这一点 Qwen-asr 和 Moss 是做的最好的。 可选是识别发言人，同样推荐 Moss。 2. 第二步要修正错别字和断句 错别字如果不一开始纠正后续再改成本很高，会导致整个翻译都是错的； 断句的目的是为了为翻译准备，多语言的翻译，句子内部顺序经常会不一样，比如中文和英文的倒装顺序是不一样的，这就意味着句子内很难按顺序对齐，但是无论什么语言，按句子是可以一一对应的。 模型转录的话，断句和错别字都很难做好，必须要借助大语言模型去做校对和重新断句。现在模型能力很强，配合视频的标题、介绍可以解决绝大部分拼写问题，另外断句也很准。 这个技术不难，但是控制成本是个精细活，不能完全交给模型，需要配合 diff 算法才可以成本做到最低，这点 baocut 做了大量优化，只要 flash 级别的模型和简单的提示词就可以做的非常高质量。 3. 第三步要整体翻译而不是按句子翻译 大部分软件做字幕翻译都是按照句子做翻译，这就会导致上下文很难统一。 要做到高质量字幕翻译，就要整篇文章一起翻译。 整篇文章一起翻译又会导致一个问题就是内容太长模型无法一次性处理，就需要分页。 分页的话又可能会导致上下文不一致的问题，每一页都是独立的。所以还需要在翻以前先提取一下摘要和专业术语，作为上下文在每一页的时候带上，确保翻译的一致性。 为了后续对齐方便，翻译还必须保证每一句都能对得上，所以翻译的时候得用结构化的格式，比如 json 或者 xml，这样才好做校验。 4. 第四步是做句子内的拆分和对齐 一个句子可能很长，一行放不下，所以要拆分，但是怎么拆有讲究。 最理想情况下，两种语言（比如英文翻译为中文）顺序是一致的，这样情况下好拆分对齐。 但是经常会遇到中英文语序不一样的情况，这样你无法对照。 这种情况有两种处理方法： 一是重新翻译，让顺序对应起来 二是不要一一对照，就生拆 其实你要是留心一下，电影的字幕翻译，拆分时并不是一一对照的，经常会对不上，所以",
+      "summary": "宝玉介绍自己做的字幕翻译工具 Baocut，并拆解其六步流程：词级时间戳转录、用大语言模型修正错别字与断句、整篇翻译并提取摘要和术语保持上下文一致、句内拆分对齐、人工校对、烧录导出。",
+      "source": {
+        "name": "X · 宝玉"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/i0i5mnzg010do9enc48ebvm13",
+        "original": "https://x.com/dotey/status/2128196006265164000"
+      },
+      "publishedAt": "2026-12-02T18:34:02.000Z",
+      "discoveredAt": "2026-12-02T19:35:41.331Z",
+      "category": "tip",
+      "score": 60,
+      "selected": true,
+      "reason": "作者拆解自家 Baocut 字幕翻译六步流程，可对照讲 Whisper 转录不准、Qwen-asr 与 Moss 二次对齐这些具体做法。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/i0i5mnzg010do9enc48ebvm13"
+      }
+    },
+    {
+      "id": "qwy500jxqj48h82te52w6p9e3",
+      "title": "Anthropic 研究约 2000 名 Claude 用户：使用方式比使用时长更影响幸福感",
+      "originalTitle": "How is AI use connected to people’s wellbeing? We ran a paid observational study that surveyed ~2,000 Claude users about their life satisfaction, capabilities, relationships, and self-knowledge. Then we followed up with ~600 of them six months later and compared their answers with data on their AI use. We found that how much people used AI didn’t say much about their wellbeing. What mattered more was how they used AI—in particular, people who used AI more intentionally tended to also have higher wellbeing. There was also a small dip in how capable people felt over the six months, which was steepest among 18- to 24-year-olds, the group that used AI the least intentionally. This is early research. The links we found were modest, and because our study was observational, we can’t say what causes what. But it’s a start to understanding how AI use may affect people’s wellbeing, while the technology is still relatively new. Read more: https://t.co/IOn5P3KUQs",
+      "summary": "Anthropic 对约 2000 名 Claude 用户开展付费观察研究，调查其生活满意度、能力感、人际关系和自我认知，并在六个月后回访其中约 600 人，将回答与 AI 使用数据对照。",
+      "source": {
+        "name": "X · Anthropic"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/qwy500jxqj48h82te52w6p9e3",
+        "original": "https://x.com/AnthropicAI/status/2128191064435802542"
+      },
+      "publishedAt": "2026-12-02T18:14:24.000Z",
+      "discoveredAt": "2026-12-02T19:31:38.245Z",
+      "category": "paper",
+      "score": 58,
+      "selected": true,
+      "reason": "Anthropic 对约 2000 名 Claude 用户做付费观察研究，可围绕使用方式比使用时长更影响幸福感这一发现做热点评论。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/qwy500jxqj48h82te52w6p9e3"
+      }
+    },
     {
       "id": "jinahbjcva8wci9r03ntxhcmd",
       "title": "方巾AI说实测 PICO Space Pro：用 Seedance 语音生成 180 度立体视频",
@@ -57,6 +149,29 @@
       "attribution": {
         "name": "AIPick",
         "url": "https://aipick.news/items/x5t7e4dl015gedsoc2gnft6v5"
+      }
+    },
+    {
+      "id": "fivmu271rxu5krv3slb5si50f",
+      "title": "GLM-5.4 上线 Mistral Cloud，采用 Loop Transformer 架构并支持图像输入",
+      "originalTitle": "GLM-5.4 is available on Mistral Cloud. Day 0. Congrats to the team at https://t.co/DzXDHE1YcP on the launch! This is the first model built on https://t.co/DzXDHE1YcP's Loop Transformer architecture, which adds reasoning depth without adding parameters. GLM-5.4 also takes images, so your agents can work from UI screenshots and architecture diagrams. Head over to https://t.co/7KkaApPhF6 to try it out.",
+      "summary": "GLM-5.4 已在 Mistral Cloud 上线，Mistral AI 在发布当天宣布了这一消息。该模型是首个基于 Loop Transformer 架构构建的模型，能在不增加参数量的情况下提升推理深度，同时支持图像输入，可让智能体基于 UI 截图和架构图工作。Mistral AI 给出了试用入口。",
+      "source": {
+        "name": "X · Mistral AI"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/fivmu271rxu5krv3slb5si50f",
+        "original": "https://x.com/MistralAI/status/2128172448981885077"
+      },
+      "publishedAt": "2026-12-02T17:00:26.000Z",
+      "discoveredAt": "2026-12-02T19:26:43.030Z",
+      "category": "ai-products",
+      "score": 58,
+      "selected": true,
+      "reason": "Mistral Cloud 上线 GLM-5.4 并开放试用入口，可实测它从 UI 截图和架构图直接推理的效果。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/fivmu271rxu5krv3slb5si50f"
       }
     },
     {
@@ -587,121 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/nla2az4k3xdhdwe3s0frfop07"
       }
-    },
-    {
-      "id": "oxzr68pzj8fayt0momnii5z8n",
-      "title": "创作者用 Kling AI 复刻 Bandit YB 与 Juice WRLD 的 AI 视频趋势",
-      "originalTitle": "How do you make the Bandit YB and Juice WRLD AI trend bandit yb verse ai video tutorial yb performing bandit bandit yb and juice wrld ai template bandit ai bandit ai video Bandit AI trend tutorial Juice WRLD Bandit AI video NBA YoungBoy Bandit AI trend Bringing Juice WRLD back on Bandit Using AI Trying the viral Bandit YB & Juice WRLD AI trend AI remake of #Bandit #NBAYoungBoy #YoungBoyNeverBrokeAgain #KlingCreators #KlingAI",
-      "summary": "创作者发布 TikTok 视频，演示如何用 Kling AI 制作 Bandit YB 与 Juice WRLD 的 AI 视频趋势模板，并带上 #KlingCreators 和 #KlingAI 标签。视频标题提到教程、模板和 AI 重制 #Bandit，但正文未给出具体操作步骤。",
-      "source": {
-        "name": "TikTok · 搜「kling」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/oxzr68pzj8fayt0momnii5z8n",
-        "original": "https://www.tiktok.com/@magniaosick/video/7713831425589464351"
-      },
-      "publishedAt": "2026-11-30T05:26:03.000Z",
-      "discoveredAt": "2026-12-02T02:12:40.100Z",
-      "category": "tip",
-      "score": 50,
-      "selected": true,
-      "reason": null,
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/oxzr68pzj8fayt0momnii5z8n"
-      }
-    },
-    {
-      "id": "k4910bekipjfrw8k9lk8p813f",
-      "title": "Google 在 OpenRouter 支出占比升至约 51%，Gemini 4 Neon 智能指数超过 Opus 5.5",
-      "originalTitle": "Google just overtook Claude in the AI race. Here's what actually happened: On 29 November, Google took about 51% of what people spent on Google and Anthropic models through OpenRouter. In late October it was about 20%. Its newest model, Gemini 4 Neon, scores higher than Opus 5.5 on the Artificial Analysis Intelligence Index (62 to 59), and it gets to its first answer much sooner at top effort. I still wouldn't switch completely. Use both, keep your context in a second brain that's separate from any one model, and send each task to whichever model is best that day. Follow along. The step-by-step setup guide is coming over the next week. #claude #gemini #googleai #ainews #aitools",
-      "summary": "11 月 29 日，在 OpenRouter 上花在 Google 和 Anthropic 模型上的支出中，约 51% 流向 Google，而 10 月底这一比例约为 20%。",
-      "source": {
-        "name": "TikTok · nocode.joshua"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/k4910bekipjfrw8k9lk8p813f",
-        "original": "https://www.tiktok.com/@nocode.joshua/video/7714430482141826310"
-      },
-      "publishedAt": "2026-12-01T20:10:24.000Z",
-      "discoveredAt": "2026-12-02T01:46:38.792Z",
-      "category": "opinion",
-      "score": 58,
-      "selected": true,
-      "reason": "用 OpenRouter 上 Google 与 Anthropic 的支出占比从 20% 升到 51% 的数据，讲清 Gemini 4 Neon 反超 Opus 5.5 后该不该换模型。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/k4910bekipjfrw8k9lk8p813f"
-      }
-    },
-    {
-      "id": "po9u0bpkau1tiydsltx0vh92z",
-      "title": "Kris Kashtanova 分享 AI 故事创意法：把经典童话改写成新类型",
-      "originalTitle": "Easy AI story idea: take a fairy tale everyone knows and reimagine it in a new genre. Little Red Riding Hood as a heist movie. Cinderella as a space opera. The Three Little Pigs as a nature documentary. People get it in one second, so you only need a few shots.",
-      "summary": "Kris Kashtanova 分享了一个简单的 AI 故事创意方法：拿人人熟悉的童话，换一个类型重新想象，比如把《小红帽》拍成劫案片、《灰姑娘》拍成太空歌剧、《三只小猪》拍成自然纪录片。她认为这类设定观众一秒就能理解，因此只需要几个镜头就够。",
-      "source": {
-        "name": "X · Kris Kashtanova"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/po9u0bpkau1tiydsltx0vh92z",
-        "original": "https://x.com/icreatelife/status/2127927838204387693"
-      },
-      "publishedAt": "2026-12-02T00:48:26.000Z",
-      "discoveredAt": "2026-12-02T01:36:39.419Z",
-      "category": "tip",
-      "score": 58,
-      "selected": true,
-      "reason": "原文给出童话换类型的具体创意公式和三个例子，适合按这个思路做几组短视频生成效果对比。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/po9u0bpkau1tiydsltx0vh92z"
-      }
-    },
-    {
-      "id": "um93kapy4yp79pjnnz03ras6c",
-      "title": "OpenAI 发布 GPT-6.2 Cyber 模型，并联合 AWS 提供最高 2500 万美元额度",
-      "originalTitle": "GPT-6.2 Cyber is our new model with unprecedented cybersecurity capabilities and more efficient token use. To help security teams put those capabilities to work, we're funding up to $25 million in AWS credits for cyber use cases in essential-services sectors, as part of our expanded partnership with @AWSCloud. Our teams will also work directly with customers through a joint forward-deployed engineering offering. Eligible customers will get early access to GPT-6.2 Cyber through the OpenAI API, Codex, and Amazon Bedrock. On Bedrock, that early access builds on what eligible AWS customers can already use today, with GPT-6 Cyber through Daybreak Red and GPT-6 Sol and GPT-6 Luna through Daybreak Blue. Learn more about our partnership: https://t.co/ZryuAKxJUJ Apply for cyber credits for essential services: https://t.co/88PqVpvyFx",
-      "summary": "OpenAI 发布新模型 GPT-6.2 Cyber，称其具备前所未有的网络安全能力，token 使用效率也更高。作为与 AWS 扩大合作的一部分，OpenAI 将为关键服务领域的网络安全用例提供最高 2500 万美元的 AWS 额度，并通过联合前置部署工程服务直接支持客户。",
-      "source": {
-        "name": "X · OpenAI"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/um93kapy4yp79pjnnz03ras6c",
-        "original": "https://x.com/OpenAI/status/2127922309256388620"
-      },
-      "publishedAt": "2026-12-02T00:26:28.000Z",
-      "discoveredAt": "2026-12-02T01:21:40.000Z",
-      "category": "ai-models",
-      "score": 58,
-      "selected": true,
-      "reason": "OpenAI 官方发布 GPT-6.2 Cyber，可围绕网络安全能力与更省 token 的官方说法，结合 API、Codex、Bedrock 三个入口做上手实测。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/um93kapy4yp79pjnnz03ras6c"
-      }
-    },
-    {
-      "id": "gyn3lzan3r1v2opuymwdkhjgm",
-      "title": "fal 用 Unreal Engine 5.9 与 Claude Opus 5.5 快速原型游戏机制",
-      "originalTitle": "Unreal Engine 5.9 and Claude Opus 5.5 are a powerful combo that allow you to rapid prototype game mechanics like this \"Wedding Videographer Simulator.\" Claude also fully 3D modeled, textured, rigged, and wrote the Unreal Engine pawn kinematics for the camera gimbal! Watch the full gameplay demo and tutorial on YouTube: https://t.co/d1Fsf0jyiV",
-      "summary": "fal 称 Unreal Engine 5.9 与 Claude Opus 5.5 组合可快速原型化游戏机制，演示了“Wedding Videographer Simulator”。Claude 还完成了相机云台的 3D 建模、贴图、绑定，并编写了 Unreal Engine pawn 运动学代码，完整玩法演示与教程发布在 YouTube。",
-      "source": {
-        "name": "X · fal"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/gyn3lzan3r1v2opuymwdkhjgm",
-        "original": "https://x.com/fal/status/2127882554216706405"
-      },
-      "publishedAt": "2026-12-01T21:48:29.000Z",
-      "discoveredAt": "2026-12-02T00:16:42.338Z",
-      "category": "tip",
-      "score": 62,
-      "selected": true,
-      "reason": "原文展示了用 Claude Opus 5.5 在 Unreal Engine 5.9 里快速做出游戏机制演示，适合跟着教程复现建模、绑定和云台运动学部分。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/gyn3lzan3r1v2opuymwdkhjgm"
-      }
     }
   ],
   "hotTopics": [
@@ -783,6 +783,30 @@
     },
     {
       "rank": 4,
+      "id": "f9s2lepid3i1kd71e4oyecrjw",
+      "title": "OpenAI 将 Dots 智能体从 Plus 小范围测试扩至全球 Plus 用户",
+      "source": {
+        "name": "OpenAI News"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/f9s2lepid3i1kd71e4oyecrjw",
+        "original": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+        "story": "https://aipick.news/story/ea14bf7e-0bd3-4efe-92c5-06bf56012f03"
+      },
+      "sourceCount": 5,
+      "signalCount": 0,
+      "participantCount": 5,
+      "sourceNames": [
+        "X · Tibo",
+        "TikTok · OpenAI",
+        "TechCrunch · AI",
+        "The Verge · AI",
+        "OpenAI：部署安全与系统卡"
+      ],
+      "latestAt": "2026-12-02T17:30:49.000Z"
+    },
+    {
+      "rank": 5,
       "id": "hbgsymi8z1ffzd5030053pkb2",
       "title": "阶跃星辰发布 Step 5 并上线多个编程平台",
       "source": {
@@ -805,30 +829,6 @@
         "公众号 · 智东西"
       ],
       "latestAt": "2026-12-02T09:01:11.000Z"
-    },
-    {
-      "rank": 5,
-      "id": "f9s2lepid3i1kd71e4oyecrjw",
-      "title": "OpenAI 将 Dots 智能体从 Plus 小范围测试扩至全球 Plus 用户",
-      "source": {
-        "name": "OpenAI News"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/f9s2lepid3i1kd71e4oyecrjw",
-        "original": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
-        "story": "https://aipick.news/story/ea14bf7e-0bd3-4efe-92c5-06bf56012f03"
-      },
-      "sourceCount": 5,
-      "signalCount": 0,
-      "participantCount": 5,
-      "sourceNames": [
-        "X · Tibo",
-        "X · Greg Brockman",
-        "TechCrunch · AI",
-        "The Verge · AI",
-        "OpenAI：部署安全与系统卡"
-      ],
-      "latestAt": "2026-12-02T17:30:49.000Z"
     },
     {
       "rank": 6,
@@ -941,8 +941,8 @@
       "latestAt": "2026-12-02T16:00:01.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-02T19:17:34+00:00",
-  "hotTopicsValidatedAt": "2026-12-02T19:17:34+00:00",
+  "itemsValidatedAt": "2026-12-02T20:02:36+00:00",
+  "hotTopicsValidatedAt": "2026-12-02T20:02:36+00:00",
   "unchanged": [],
   "errors": []
 }

@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-02T19:17:54+00:00",
+  "checkedAt": "2026-12-02T20:03:06+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2174,12 +2174,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T18:48:14+00:00",
-      "lastSuccessAt": "2026-12-02T18:48:14+00:00",
+      "checkedAt": "2026-12-02T20:03:06+00:00",
+      "lastSuccessAt": "2026-12-02T20:03:06+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T19:48:14.411563+00:00",
+      "nextAttemptAt": "2026-12-02T21:03:06.034462+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -3287,16 +3287,6 @@
             "productId": "minimax/minimax-m3:batch",
             "name": "MiniMax: MiniMax M3 (batch)",
             "providerRecordCreatedAt": "2026-05-31T16:36:14+00:00"
-          },
-          "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 0
-        },
-        "moonshotai|moonshotai/kimi-k2-0905": {
-          "product": {
-            "providerId": "moonshotai",
-            "productId": "moonshotai/kimi-k2-0905",
-            "name": "MoonshotAI: Kimi K2 0905",
-            "providerRecordCreatedAt": "2025-09-04T21:25:47+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
@@ -5201,6 +5191,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 2
         },
+        "moonshotai|moonshotai/kimi-k2-0905": {
+          "product": {
+            "providerId": "moonshotai",
+            "productId": "moonshotai/kimi-k2-0905",
+            "name": "MoonshotAI: Kimi K2 0905",
+            "providerRecordCreatedAt": "2025-09-04T21:25:47+00:00"
+          },
+          "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 1
+        },
         "openai|openai/gpt-4-turbo:batch": {
           "product": {
             "providerId": "openai",
@@ -5272,12 +5272,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T18:48:14+00:00",
-      "lastSuccessAt": "2026-12-02T18:48:14+00:00",
+      "checkedAt": "2026-12-02T20:03:06+00:00",
+      "lastSuccessAt": "2026-12-02T20:03:06+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T19:48:14.411563+00:00",
+      "nextAttemptAt": "2026-12-02T21:03:06.034462+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5620,12 +5620,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T18:48:14+00:00",
-      "lastSuccessAt": "2026-12-02T18:48:14+00:00",
+      "checkedAt": "2026-12-02T20:03:06+00:00",
+      "lastSuccessAt": "2026-12-02T20:03:06+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T19:48:14.411563+00:00",
+      "nextAttemptAt": "2026-12-02T21:03:06.034462+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
@@ -6837,10 +6837,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
+    "successfulThisRun": 3,
     "newEvents": 0,
     "retainedEvents": 50,
-    "listedEntries": 538
+    "listedEntries": 537
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
