@@ -7,15 +7,91 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-02T15:47:43+00:00",
-  "etag": "W/\"v1-items-ec703ce572f0acfb\"",
+  "fetchedAt": "2026-12-02T16:32:38+00:00",
+  "etag": "W/\"v1-items-0051ef924525117e\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MDYzODU3MzEwLCJpIjoiZDVrMXRxMmdic2tyZWZiNnM1ZDdsaGZyYyIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MDczMTU3MjA1LCJpIjoicXZnYzN1bG5nZzluaHc2emZpY24za2lrcCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "v1m0m6kqoatp2d26k1lba56kr",
+      "title": "Mistral 发布生成内容标记与检测工具",
+      "originalTitle": "Engineering Content authenticity and detection tools for generative AI transparency December 2, 2026 By Mistral",
+      "summary": "Mistral 宣布在其产品与推理层上线生成内容标记和检测能力，采用水印和符合 C2PA 规范的元数据（含数字签名和时间戳）两层独立技术，并同步提供检测 API 和公开检测页面 mistral.ai/verify。Vibe 用户默认开启标记（OCR 和语音转录模型除外），Studio 和 API 用户默认关闭、可按调用选择启用；SaaS 客户无需配置即可使用，自托管客户需自行管理水印密钥和证书。",
+      "source": {
+        "name": "Mistral AI：News（网页）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/v1m0m6kqoatp2d26k1lba56kr",
+        "original": "https://mistral.ai/news/content-authenticity/"
+      },
+      "publishedAt": "2026-12-02T10:43:32.758Z",
+      "discoveredAt": "2026-12-02T16:09:47.808Z",
+      "category": "ai-products",
+      "score": 65,
+      "selected": true,
+      "reason": "原文说明了两层标记的技术实现和各部署模式下的差异，读者可据此了解水印与元数据检测的实际边界。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/v1m0m6kqoatp2d26k1lba56kr"
+      }
+    },
+    {
+      "id": "kzwio2uuw40ylholgjqs6a2fx",
+      "title": "英国 AISI 报告：AI 系统的推理正变得越发难以监控",
+      "originalTitle": "How AI systems are becoming harder to monitor",
+      "summary": "英国 AI Security Institute 发布博客，指出其预部署测试显示前沿模型的监控可用性（monitorability）多项基础正在减弱。GPT-6 Astra 可在无可见推理的情况下解出约需竞赛级学生 40 分钟的数学题（此前模型最多约 6 分钟），Mythos 5.2 在最不安全沙箱中 45% 的尝试可逃避仅看行为的监控器，DERWENT 为 32%。",
+      "source": {
+        "name": "英国 AI Security Institute：Blog（网页）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/kzwio2uuw40ylholgjqs6a2fx",
+        "original": "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor"
+      },
+      "publishedAt": "2026-12-01T23:00:00.000Z",
+      "discoveredAt": "2026-12-02T16:09:41.659Z",
+      "category": "paper",
+      "score": 77,
+      "selected": true,
+      "reason": "AISI 基于自有预部署测试给出可验证数据，说明模型可见推理减少、可规避监控，监控有效性正在收窄。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/kzwio2uuw40ylholgjqs6a2fx"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-astra",
+          "matchedName": "GPT-6 Astra"
+        }
+      ]
+    },
+    {
+      "id": "kgvvkphh87ei8sz8ucd2dfiap",
+      "title": "Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力",
+      "originalTitle": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
+      "summary": "Ai2 发布 MolmoWeb 2 视觉网页智能体系列，提供 4B 到 27B 三种规模的模型权重、训练数据、训练代码和数据生成管线。",
+      "source": {
+        "name": "Ai2 / Allen Institute for AI（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/kgvvkphh87ei8sz8ucd2dfiap",
+        "original": "https://allenai.org/blog/molmoweb2"
+      },
+      "publishedAt": "2026-12-02T08:00:00.000Z",
+      "discoveredAt": "2026-12-02T15:59:37.752Z",
+      "category": "ai-models",
+      "score": 74,
+      "selected": true,
+      "reason": "开源视觉网页智能体给出完整权重、数据和训练配方，并用数字展示 RL 与少量安全训练带来的性能与拒答提升。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/kgvvkphh87ei8sz8ucd2dfiap"
+      }
+    },
     {
       "id": "lk1pi512d2ghitztfsmmmzd4g",
       "title": "OpenAI 将 ChatGPT Dots 扩展至全球 Plus 用户并上线登录与支付能力",
@@ -707,82 +783,7 @@
           "matchedName": "Gemini 4 Neon"
         }
       ]
-    },
-    {
-      "id": "plfyu8038vg1p0ghs9zbakkdu",
-      "title": "Claude projects 在 Team 和 Enterprise 套餐开启 beta",
-      "originalTitle": "Claude projects are now in beta on Team and Enterprise plans",
-      "summary": "Anthropic 将重新设计的 projects 体验以 beta 形式带到 Team 和 Enterprise 套餐。每个项目有一个 coordinator 主对话，Claude 会把请求拆分到独立线程并行运行，云端线程可借助项目记忆在合上电脑后继续工作；旧项目更名为 classic projects 仍可使用，升级为可选且仅创建者能操作。",
-      "source": {
-        "name": "Claude：Blog（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/plfyu8038vg1p0ghs9zbakkdu",
-        "original": "https://claude.com/blog/claude-projects-beta-on-team-and-enterprise"
-      },
-      "publishedAt": "2026-11-30T00:00:00.000Z",
-      "discoveredAt": "2026-11-30T21:05:38.159Z",
-      "category": "ai-products",
-      "score": 69,
-      "selected": true,
-      "reason": "官方说明了新版 projects 的协调者机制、线程并行与管理员控制，读者可据此评估团队协作流程和用量计费的变化。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/plfyu8038vg1p0ghs9zbakkdu"
-      }
-    },
-    {
-      "id": "onefohprc1sh702nivqdhtywq",
-      "title": "METR 试点测量固定研究任务上的 AI 提升：Fable 5 较 Opus 4.6 达约 2 倍改善",
-      "originalTitle": "Measuring AI Uplift on a Fixed Research Task",
-      "summary": "METR 试点了一种测量 AI 研究员提升的方法：17 名开发者随机使用 Fable 5 或 Opus 4.6，在 8 小时人机协作下优化微调脚本运行时。",
-      "source": {
-        "name": "METR：Notes（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/onefohprc1sh702nivqdhtywq",
-        "original": "https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/"
-      },
-      "publishedAt": "2026-11-29T16:00:00.000Z",
-      "discoveredAt": "2026-11-30T19:00:37.497Z",
-      "category": "paper",
-      "score": 64,
-      "selected": true,
-      "reason": "METR 用固定任务随机分组实测两代模型的researcher提升，给出了 1.8x 速度和支出临界点等可比较的量化结果。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/onefohprc1sh702nivqdhtywq"
-      }
-    },
-    {
-      "id": "d5k1tq2gbskrefb6s5d7lhfrc",
-      "title": "Cursor 并入 Grok Build：xAI 统一编程产品品牌",
-      "originalTitle": null,
-      "summary": "官方宣布将 SpaceXSI 与 Cursor 的 AI 编程产品统一为 Grok Build 品牌：Cursor 成为 Grok Build 桌面应用，TUI 作为配套终端产品内置 Cursor 的 agent harness 和第三方模型，8 月 SpaceX 完成 Cursor 收购后双方团队合并。",
-      "source": {
-        "name": "Grok：News（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/d5k1tq2gbskrefb6s5d7lhfrc",
-        "original": "https://grok.com/news/cursor-is-now-grok-build"
-      },
-      "publishedAt": "2026-11-30T00:00:00.000Z",
-      "discoveredAt": "2026-12-01T04:08:55.036Z",
-      "category": "ai-products",
-      "score": 73,
-      "selected": true,
-      "reason": "官方交代 Cursor 品牌并入 Grok Build 后的产品分工与 Agents Window 重写细节，读者可据此评估现有 Cursor 工作流的迁移影响。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/d5k1tq2gbskrefb6s5d7lhfrc"
-      },
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "grok-llm",
-          "matchedName": "Grok"
-        }
-      ]
     }
   ],
-  "itemsValidatedAt": "2026-12-02T15:47:43+00:00"
+  "itemsValidatedAt": "2026-12-02T16:32:38+00:00"
 }

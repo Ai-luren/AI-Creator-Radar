@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-02T15:48:04+00:00",
+  "checkedAt": "2026-12-02T16:33:16+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -65,9 +65,10 @@
       "lastSuccessAt": "2026-12-02T15:48:04+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T21:48:04.610239+00:00"
+      "nextAttemptAt": "2026-12-02T21:48:04.610239+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -6953,12 +6954,13 @@
       "lastSuccessAt": "2026-12-02T15:48:04+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-03T15:48:04.610239+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aiguanchao-featured",
@@ -7668,7 +7670,7 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.15；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-12-02T04:33:06+00:00",
+          "lastObservedAt": "2026-12-02T16:33:16+00:00",
           "visibleInLatestRead": true
         },
         "8d597a75760be307a6e9a6e4a8b0d551145790a6d2a5c940343dc78603442265": {
@@ -7685,18 +7687,17 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.12；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-12-02T04:33:06+00:00",
+          "lastObservedAt": "2026-12-02T16:33:16+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-02T04:33:06+00:00",
-      "lastSuccessAt": "2026-12-02T04:33:06+00:00",
+      "checkedAt": "2026-12-02T16:33:16+00:00",
+      "lastSuccessAt": "2026-12-02T16:33:16+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T16:33:06.996779+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-03T04:33:16.549299+00:00"
     },
     {
       "id": "updream-home",
@@ -7799,7 +7800,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-02T15:48:04+00:00",
+    "checkedAt": "2026-12-02T16:33:16+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8057,7 +8058,7 @@
         "label": "Flova",
         "term": "Flova",
         "provider": "AIHOT",
-        "lastAttemptAt": "2026-12-02T04:33:06+00:00",
+        "lastAttemptAt": "2026-12-02T16:33:16+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8071,9 +8072,9 @@
         },
         "countsObservedAt": "2026-11-30T15:48:33+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-02T04:33:06+00:00",
+        "lastSuccessAt": "2026-12-02T16:33:16+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-02T16:33:06.996779+00:00",
+        "nextAttemptAt": "2026-12-03T04:33:16.549299+00:00",
         "priority": 0,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
@@ -8086,7 +8087,7 @@
         "term": "Flova",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-02T04:33:06+00:00",
+        "lastAttemptAt": "2026-12-02T16:33:16+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8100,9 +8101,9 @@
         },
         "countsObservedAt": "2026-11-30T02:18:36+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-02T04:33:06+00:00",
+        "lastSuccessAt": "2026-12-02T16:33:16+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-02T16:33:06.996779+00:00",
+        "nextAttemptAt": "2026-12-03T04:33:16.549299+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -8933,9 +8934,9 @@
         "term": "Seed Audio 1.5",
         "label": "Seed Audio 1.5",
         "provider": "AIHOT",
-        "priority": -10,
-        "intervalMinutes": 360,
-        "watchWindow": "primary-3d",
+        "priority": 10,
+        "intervalMinutes": 720,
+        "watchWindow": "followup-7d",
         "modelWatch": true,
         "modelFamilyId": "seed-audio",
         "modelVersionId": "watch-lead-1-5",
@@ -8981,9 +8982,9 @@
         "term": "Seed Audio 1.5",
         "label": "Seed Audio 1.5",
         "provider": "AIPick",
-        "priority": -10,
-        "intervalMinutes": 360,
-        "watchWindow": "primary-3d",
+        "priority": 10,
+        "intervalMinutes": 720,
+        "watchWindow": "followup-7d",
         "modelWatch": true,
         "modelFamilyId": "seed-audio",
         "modelVersionId": "watch-lead-1-5",
@@ -9028,21 +9029,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-02T15:48:04+00:00",
-      "nextAttemptAt": "2026-12-02T16:13:04.610239+00:00"
+      "lastSuccessAt": "2026-12-02T16:33:16+00:00",
+      "nextAttemptAt": "2026-12-02T16:58:16.549299+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-02T15:48:04+00:00",
-        "nextAttemptAt": "2026-12-02T16:13:04.610239+00:00"
+        "lastSuccessAt": "2026-12-02T16:33:16+00:00",
+        "nextAttemptAt": "2026-12-02T16:58:16.549299+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-02T15:48:04+00:00",
-        "nextAttemptAt": "2026-12-02T16:13:04.610239+00:00"
+        "lastSuccessAt": "2026-12-02T16:33:16+00:00",
+        "nextAttemptAt": "2026-12-02T16:58:16.549299+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9527,11 +9528,11 @@
     }
   ],
   "semanticSummaryStatus": {
-    "attemptDay": "2026-12-02",
-    "requested": 2,
+    "attemptDay": "2026-12-03",
+    "requested": 8,
     "accepted": 0,
     "status": "provider-unavailable",
-    "errorCode": "network-timeout"
+    "errorCode": "http-server-error"
   },
   "semanticModelSummaries": {},
   "productDesignAnalysis": {
@@ -9551,23 +9552,6 @@
         "idea": "Renoise构建智能路由Agent，根据自然语言意图自动分发任务至导演提案、运镜或配乐模型，实现创作流程的自动化闭环。",
         "test": "对比手动分发任务与Renoise自动路由的效率，测量用户在完成同一多模态项目时，手动干预模型选择的次数与任务完成时间。"
       }
-    },
-    "6a3ce4e2c4373a964c5e75a3b4b2db721d30be5c9ca86ab6ff8c74d1eacdb2b2": {
-      "version": 3,
-      "input": {
-        "id": "6a3ce4e2c4373a964c5e75a3b4b2db721d30be5c9ca86ab6ff8c74d1eacdb2b2",
-        "day": "2026-11-26",
-        "brand": "Higgsfield",
-        "title": "Seedream 5.5 now supports 4K",
-        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "Seedream 5.5 图像输出新增 4K 选项，与原 1K、1.5K、2K 并列；公告注明当时美国地区不可用。"
-      },
-      "analysis": {
-        "id": "6a3ce4e2c4373a964c5e75a3b4b2db721d30be5c9ca86ab6ff8c74d1eacdb2b2",
-        "pain": "在生成高分辨率视觉资产时，模型输出的细节一致性与纹理质量往往随分辨率提升而下降，导致后期合成困难。",
-        "idea": "Renoise引入多尺度一致性生成引擎，在4K输出模式下强制锁定低分辨率阶段的构图与语义特征，确保高分辨率下的细节还原度。",
-        "test": "以相同提示词分别生成1K与4K图像，通过结构相似性指数（SSIM）评估两组图像在核心构图与语义特征上的匹配度，验证高分辨率下的细节稳定性。"
-      }
     }
   },
   "productAnalysisStatus": {
@@ -9582,11 +9566,12 @@
   },
   "semanticHotDigest": {
     "version": 2,
-    "attemptDay": "2026-12-02",
-    "fingerprint": "1bd84468c1269045ef8d41a56a05b555d32653827d5a663149c114d22dc8670b",
+    "attemptDay": "2026-12-03",
+    "fingerprint": "2158a214a675d13242646d6f8117f1f36308cc752fc01daff074742432f9ec60",
     "requested": 16,
-    "status": "generated",
-    "groups": []
+    "status": "provider-unavailable",
+    "groups": [],
+    "errorCode": "http-server-error"
   },
   "semanticPendingEvidence": [
     {
@@ -9700,46 +9685,6 @@
       "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
       "hash": "02c4df75b26e6fbc158893fc22d9b131dc1849212b2a3af86043522285a95515",
       "body": "Upload a video and preview basic adjustments and presets; sign in to apply the grade."
-    },
-    {
-      "id": "c5b821e8385e41e7ae06044db7744d22f67e676ed9774b03cca0c851aec42d37",
-      "day": "2026-11-26",
-      "title": "Standalone video extender",
-      "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-      "hash": "19dfff527a6514e9f71c7707e8db0ce64bb978e29a81b41b8c79fb4dbfacc71b",
-      "body": "Upload a video, choose extension settings and estimate credits, then submit and view results and history. A new-version account is required."
-    },
-    {
-      "id": "672da2706d719f9cc19e8781313e9aae87df9981532dd6e0ee435de1de13ea35",
-      "day": "2026-11-26",
-      "title": "Personal model prices for subscribers",
-      "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-      "hash": "dc0051c9f24bcd1e25523de676c767f7b36300966b43828576d770016193dac0",
-      "body": "Eligible subscribers can see the paying account’s current model prices, discount source, and expiry in the price table."
-    },
-    {
-      "id": "450574c384e80757ff67642b5fd4c9ecd438fb45d8eb30de4522eacfd89c3524",
-      "day": "2026-11-26",
-      "title": "Multilingual Skill sharing",
-      "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-      "hash": "af74b1a4bfd86ebbeac24a28f6551619e733f8735213260054e10fcf5c122712",
-      "body": "Public Skill links open a matching language version using the page language for visitors or the account region for signed-in users; otherwise the original is shown."
-    },
-    {
-      "id": "2a7e27dd54d2473e9bc6bbc635bf12371510e0ce09c02db37407fadffffe3bbf",
-      "day": "2026-11-26",
-      "title": "Choose credit deduction order",
-      "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-      "hash": "ecc72e4c0be14bd7a38a593d38100ceb43fab7e68f274189ef5bb06616b28e80",
-      "body": "In preferences, choose the system default, model-specific credits first, or general credits first."
-    },
-    {
-      "id": "18e523b190bc20a7833e4768864b2dcc30297ff0ed36c8bb87317f14c152ee48",
-      "day": "2026-11-26",
-      "title": "MiniMax H3 Image",
-      "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-      "hash": "d5fbaf907d6e6dd3d4660dbf6fbfb8ed90974f0fb239c6d0b5f65b965c192d1e",
-      "body": "Generate and edit images with support for 1K, 2K, and 4K."
     }
   ],
   "propagationSources": {
@@ -18318,7 +18263,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 2,
+    "successfulThisRun": 1,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18326,12 +18271,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 19,
+      "interval-cooldown": 20,
       "navigation-only": 12,
-      "read-success": 2,
+      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 2,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18353,13 +18298,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-02T15:48:13+00:00",
+    "checkedAt": "2026-12-02T16:33:22+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-02T15:47:43+00:00",
-        "itemsValidatedAt": "2026-12-02T15:47:43+00:00",
+        "fetchedAt": "2026-12-02T16:32:38+00:00",
+        "itemsValidatedAt": "2026-12-02T16:32:38+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18367,8 +18312,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-02T15:47:43+00:00",
-        "itemsValidatedAt": "2026-12-02T15:47:43+00:00",
+        "fetchedAt": "2026-12-02T16:32:38+00:00",
+        "itemsValidatedAt": "2026-12-02T16:32:38+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18380,7 +18325,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 8,
+        "originalCount": 9,
         "providers": [
           "AIPick"
         ],
@@ -18445,7 +18390,7 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 3,
+        "originalCount": 4,
         "providers": [
           "AIHOT",
           "AIPick"
@@ -18497,7 +18442,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 17,
+        "originalCount": 16,
         "providers": [
           "AIHOT",
           "AIPick"
@@ -18545,7 +18490,7 @@
     "policy": "Distinct recent selected original-link pointers in available snapshots, not direct platform access, verified update facts or exhaustive coverage. Hot source-name mentions are separate; zero is no sample observation, not an outage."
   },
   "competitorGapDiagnostics": {
-    "day": "2026-12-02",
+    "day": "2026-12-03",
     "brands": [
       {
         "brand": "Higgsfield",
