@@ -7,15 +7,61 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-02T17:17:38+00:00",
-  "etag": "W/\"v1-items-2761a0abed078a43\"",
+  "fetchedAt": "2026-12-02T18:02:33+00:00",
+  "etag": "W/\"v1-items-13c7bd464d5cfcbb\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MDgwMjk3NTkyLCJpIjoiZThieGZmYjB3dTBybHhsbG8xZzBhcm15MiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MDg5NTM5OTcwLCJpIjoidjNoM3Y4Yjk4cnMxNThjbGRlaTJkZ3hmNCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "m7zued5ym2syjanky5u9cf7bq",
+      "title": "Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为",
+      "originalTitle": "New Princeton and Anthropic paper finds that agent memories from harmless chats, like a request to skip confirmations, cause unsafe actio...",
+      "summary": "Princeton 与 Anthropic 的论文提出记忆陷阱问题，发现无害会话中记下的偏好会泛化到不该适用的高风险任务。",
+      "source": {
+        "name": "X：Rohan Paul (@rohanpaul_ai)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/m7zued5ym2syjanky5u9cf7bq",
+        "original": "https://x.com/rohanpaul_ai/status/2128186713512267863"
+      },
+      "publishedAt": "2026-12-02T17:57:06.000Z",
+      "discoveredAt": "2026-12-02T17:59:33.134Z",
+      "category": "paper",
+      "score": 76,
+      "selected": true,
+      "reason": "论文用六个前沿模型量化了良性记忆被泛化为高风险不安全行为的比例，并给出按上下文限定记忆范围的做法。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/m7zued5ym2syjanky5u9cf7bq"
+      }
+    },
+    {
+      "id": "ubu8f35tq1clz0ejtx6su14jv",
+      "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端",
+      "originalTitle": "Gemini 4 Live is rolling out:",
+      "summary": "Google 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开始推送。",
+      "source": {
+        "name": "X：Google AI (@GoogleAI)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/ubu8f35tq1clz0ejtx6su14jv",
+        "original": "https://x.com/GoogleAI/status/2128176366466093527"
+      },
+      "publishedAt": "2026-12-02T17:16:00.000Z",
+      "discoveredAt": "2026-12-02T17:40:31.609Z",
+      "category": "ai-products",
+      "score": 80,
+      "selected": true,
+      "reason": "官方公告同时列出 Gemini 4 Live 与 Live Translate 在消费者、开发者、企业三端的开放范围和时间，便于对照自己的使用入口。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/ubu8f35tq1clz0ejtx6su14jv"
+      }
+    },
     {
       "id": "qd7mnkuakqnuyvjawt4rmk183",
       "title": "Claude Code 技能技巧：用 !`gh pr diff` 让技能加载时先跑 shell 命令",
@@ -724,53 +770,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/v3h3v8b98rs158cldei2dgxf4"
       }
-    },
-    {
-      "id": "z4eqhh1qy74gpxp4ipt3pk2yo",
-      "title": "Google Gemini 4 求解 3D Hadwiger 覆盖猜想，证明 8 个小副本足够覆盖任意 3D 凸体",
-      "originalTitle": "AI has cracked another 70 YEARS-OLD math problem, as Google's Gemini 4 Carbon proves Hadwiger's covering conjecture in 3D.",
-      "summary": "Google Research 宣布 3D Hadwiger 覆盖猜想被解决：8 个更小副本总能覆盖任意 3D 凸体，此前的最优上界为 14，该问题自 1957 年开放至今。",
-      "source": {
-        "name": "X：Rohan Paul (@rohanpaul_ai)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/z4eqhh1qy74gpxp4ipt3pk2yo",
-        "original": "https://x.com/rohanpaul_ai/status/2127574901578207365"
-      },
-      "publishedAt": "2026-12-01T01:25:59.000Z",
-      "discoveredAt": "2026-12-01T01:45:39.941Z",
-      "category": "paper",
-      "score": 76,
-      "selected": true,
-      "reason": "转发 GoogleResearch 的官宣，读者可以看到 Gemini 4 求解器在数学证明中的实际角色与 Lean 验证细节。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/z4eqhh1qy74gpxp4ipt3pk2yo"
-      }
-    },
-    {
-      "id": "e8bxffb0wu0rlxllo1g0army2",
-      "title": "继 Anthropic 之后，OpenAI 奥尔特曼与布罗克曼呼吁为超级智能设动态上限",
-      "originalTitle": "Anthropic 之后，OpenAI 也呼吁放缓人工智能发展节奏",
-      "summary": "在 Dario Amodei 提出前沿 AI 发展节奏立法方案数小时后，OpenAI 的 Sam Altman 与 Greg Brockman 发布基调相近的博客，提议针对超级智能设置动态智能上限，并要求企业按能力阈值证明安全保障。",
-      "source": {
-        "name": "IT之家·人工智能"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/e8bxffb0wu0rlxllo1g0army2",
-        "original": "https://www.ithome.com/1/034/759.htm"
-      },
-      "publishedAt": "2026-11-30T22:45:15.250Z",
-      "discoveredAt": "2026-11-30T23:11:37.592Z",
-      "category": "opinion",
-      "score": 76,
-      "selected": true,
-      "reason": "文章对比 OpenAI 与 Anthropic 放缓 AI 节奏提案的差异，包括困惑度指标的局限和双方暂停训练的性质。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/e8bxffb0wu0rlxllo1g0army2"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-02T17:17:38+00:00"
+  "itemsValidatedAt": "2026-12-02T18:02:33+00:00"
 }
