@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-02T09:47:51+00:00",
+  "checkedAt": "2026-12-02T10:32:55+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2174,12 +2174,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T09:03:06+00:00",
-      "lastSuccessAt": "2026-12-02T09:03:06+00:00",
+      "checkedAt": "2026-12-02T10:32:55+00:00",
+      "lastSuccessAt": "2026-12-02T10:32:55+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T10:03:06.025639+00:00",
+      "nextAttemptAt": "2026-12-02T11:32:55.148266+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5209,7 +5209,7 @@
             "providerRecordCreatedAt": "2024-04-09T00:00:00+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "openai|openai/gpt-4.1-nano:batch": {
           "product": {
@@ -5219,7 +5219,7 @@
             "providerRecordCreatedAt": "2025-04-14T17:22:49+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "openai|openai/gpt-5-image-mini": {
           "product": {
@@ -5239,7 +5239,7 @@
             "providerRecordCreatedAt": "2025-01-31T19:28:41+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "openai|openai/o4-mini:batch": {
           "product": {
@@ -5249,7 +5249,7 @@
             "providerRecordCreatedAt": "2025-04-16T16:29:02+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "qwen|qwen/qwen3-235b-a22b-thinking-2507": {
           "product": {
@@ -5272,12 +5272,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T09:03:06+00:00",
-      "lastSuccessAt": "2026-12-02T09:03:06+00:00",
+      "checkedAt": "2026-12-02T10:32:55+00:00",
+      "lastSuccessAt": "2026-12-02T10:32:55+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T10:03:06.025639+00:00",
+      "nextAttemptAt": "2026-12-02T11:32:55.148266+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5620,16 +5620,100 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T09:03:06+00:00",
-      "lastSuccessAt": "2026-12-02T09:03:06+00:00",
+      "checkedAt": "2026-12-02T10:32:55+00:00",
+      "lastSuccessAt": "2026-12-02T10:32:55+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T10:03:06.025639+00:00",
+      "nextAttemptAt": "2026-12-02T11:32:55.148266+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "9b821ae5b17a0a65e78d938aff34021b7c5fca18e8b08ebf5b7aa10c7f1fdb42",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-02T10:32:55+00:00",
+      "productKey": "openai|openai/gpt-4-turbo:batch",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/gpt-4-turbo:batch",
+        "name": "OpenAI: GPT-4 Turbo (batch)",
+        "providerRecordCreatedAt": "2024-04-09T00:00:00+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "2b78a7dc471002679e2aeb1dafdd433622938acd80785cb86669d5aec08326de",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-02T10:32:55+00:00",
+      "productKey": "openai|openai/gpt-4.1-nano:batch",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/gpt-4.1-nano:batch",
+        "name": "OpenAI: GPT-4.1 Nano (batch)",
+        "providerRecordCreatedAt": "2025-04-14T17:22:49+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "0a20cf222be028fdb47c97c5e11137866758efe752e7882b85de1fc87759a0d4",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-02T10:32:55+00:00",
+      "productKey": "openai|openai/o3-mini:batch",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/o3-mini:batch",
+        "name": "OpenAI: o3 Mini (batch)",
+        "providerRecordCreatedAt": "2025-01-31T19:28:41+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "0927e39e0accf8d4b337bb8d38a1cf25630073b3c36bb5664729fdd2f597f8a3",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-02T10:32:55+00:00",
+      "productKey": "openai|openai/o4-mini:batch",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/o4-mini:batch",
+        "name": "OpenAI: o4 Mini (batch)",
+        "providerRecordCreatedAt": "2025-04-16T16:29:02+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "ed1e3c556e13881ee4044287b8fd871ecc2c025112ece6eda73982ef45736ec9",
       "sourceId": "openrouter-models",
@@ -6654,9 +6738,9 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 42,
+    "successfulThisRun": 3,
+    "newEvents": 4,
+    "retainedEvents": 46,
     "listedEntries": 542
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
