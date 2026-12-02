@@ -7,15 +7,38 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-02T20:02:36+00:00",
-  "etag": "W/\"v1-items-a9127629da53885c\"",
+  "fetchedAt": "2026-12-02T21:32:34+00:00",
+  "etag": "W/\"v1-items-fca95fd6b848f103\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MTQwNjQxNDIzLCJpIjoiaWVjd2hpYTc1cW1wbW5pdzB4MzJkNHJzdCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MTQyMzIxMzc3LCJpIjoiYzluemZqYjE3aWozd2dhaDZmbmI0Z284eSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "chrgc1dl45ystu00s2tfrddnj",
+      "title": "SGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理",
+      "originalTitle": "Paged Experts: Serving MoE Models Larger Than Your GPU in SGLang",
+      "summary": "SGLang 团队宣布 Paged Experts 已合入主干，通过 --enable-paged-experts 让 MoE 模型的专家权重只在 GPU 保留一部分、其余放在主机内存或 NVMe，计算仍在 GPU 上完成。",
+      "source": {
+        "name": "LMSYS Blog"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/chrgc1dl45ystu00s2tfrddnj",
+        "original": "https://www.lmsys.org/blog/2026-12-02-paged-experts"
+      },
+      "publishedAt": "2026-12-01T16:00:00.000Z",
+      "discoveredAt": "2026-12-02T20:55:33.299Z",
+      "category": "ai-products",
+      "score": 71,
+      "selected": true,
+      "reason": "原文给出 Paged Experts 的机制、实测数据和启动命令，读者可据此判断消费级 GPU 跑大 MoE 模型的可行性与代价。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/chrgc1dl45ystu00s2tfrddnj"
+      }
+    },
     {
       "id": "qic7e801g4tes4ut069vhgixi",
       "title": "CMU 发布 Safety Nudges 浏览器扩展，在聊天机器人对话中实时提示安全风险",
@@ -37,6 +60,29 @@
       "attribution": {
         "name": "AIHOT",
         "url": "https://aihot.news/items/qic7e801g4tes4ut069vhgixi"
+      }
+    },
+    {
+      "id": "rwk3pz40azp5tgk42sevckodh",
+      "title": "Gemini 任务代办功能免费扩展至 184 个国家和地区",
+      "originalTitle": "New in Gemini: You can now give tasks to Gemini in 184 more countries for free!",
+      "summary": "Google Labs VP Josh Woodward 宣布 Gemini 的任务代办能力新增覆盖 184 个国家和地区并免费开放，过去 15 天从 6 个国家/地区扩展到 184 个。他表示多数人仍把 AI 当问答机器，建议把任务交给 Gemini 在后台充当个人助理以省时省钱。",
+      "source": {
+        "name": "X：Josh Woodward (@joshwoodward, Google Labs VP)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/rwk3pz40azp5tgk42sevckodh",
+        "original": "https://x.com/joshwoodward/status/2128229982975689048"
+      },
+      "publishedAt": "2026-12-02T20:49:03.000Z",
+      "discoveredAt": "2026-12-02T20:50:35.618Z",
+      "category": "ai-products",
+      "score": 69,
+      "selected": true,
+      "reason": "Google 高管宣布 Gemini 任务代办功能免费扩展至 184 个国家，15 天内覆盖范围从 6 国扩大，并倡导把 AI 从问答工具转为任务助手。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/rwk3pz40azp5tgk42sevckodh"
       }
     },
     {
@@ -696,72 +742,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/c9nzfjb17ij3wgah6fnb4go8y"
       }
-    },
-    {
-      "id": "ealhuizdzcr8zma4n3sb315qg",
-      "title": "AISI：GPT-6 Astra 与 GPT-6.2 Astra 攻破迄今最难网络靶场 Zero Energy",
-      "originalTitle": "GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date",
-      "summary": "英国 AI Security Institute 发布博客称，GPT-6 Astra 和 GPT-6.2 Astra 在所有完成的运行中攻破其迄今最难的仿真网络靶场 Zero Energy，该靶场无预设攻击路径并与 NCSC 协商设计，GPT-5.6 Sol 则全部尝试失败。",
-      "source": {
-        "name": "英国 AI Security Institute：Blog（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/ealhuizdzcr8zma4n3sb315qg",
-        "original": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
-      },
-      "publishedAt": "2026-11-30T23:00:00.000Z",
-      "discoveredAt": "2026-12-01T16:09:22.664Z",
-      "category": "paper",
-      "score": 80,
-      "selected": true,
-      "reason": "原文详述了无预设攻击路径的仿真环境下模型自主攻破加固网络的过程与成本数据，还明确列出测试局限。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/ealhuizdzcr8zma4n3sb315qg"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-2-astra",
-          "matchedName": "GPT-6.2 Astra"
-        },
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-astra",
-          "matchedName": "GPT-6 Astra"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "matchedName": "GPT-6.2 Astra"
-        }
-      ]
-    },
-    {
-      "id": "iecwhia75qmpmniw0x32d4rst",
-      "title": "Ai2 发布开源深度研究智能体 DR Tulu 2 及模拟训练框架 DR-Anything",
-      "originalTitle": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
-      "summary": "Ai2 发布 DR Tulu 2 开源深度研究智能体及自动构建模拟搜索环境的 DR-Anything 框架。",
-      "source": {
-        "name": "Ai2 / Allen Institute for AI（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/iecwhia75qmpmniw0x32d4rst",
-        "original": "https://allenai.org/blog/dr-tulu2"
-      },
-      "publishedAt": "2026-12-01T08:00:00.000Z",
-      "discoveredAt": "2026-12-01T15:57:21.423Z",
-      "category": "ai-models",
-      "score": 73,
-      "selected": true,
-      "reason": "原文给出 DR-Anything 仿真训练框架的成本对比和基准数据，读者可以据此评估小规模开源深度研究智能体的可行路径。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/iecwhia75qmpmniw0x32d4rst"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-02T20:47:33+00:00",
-  "checkedAt": "2026-12-02T20:47:33+00:00"
+  "itemsValidatedAt": "2026-12-02T21:32:34+00:00"
 }
