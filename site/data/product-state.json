@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-02T08:17:57+00:00",
+  "checkedAt": "2026-12-02T09:03:06+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2174,12 +2174,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T07:33:05+00:00",
-      "lastSuccessAt": "2026-12-02T07:33:05+00:00",
+      "checkedAt": "2026-12-02T09:03:06+00:00",
+      "lastSuccessAt": "2026-12-02T09:03:06+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T08:33:05.939387+00:00",
+      "nextAttemptAt": "2026-12-02T10:03:06.025639+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -3401,16 +3401,6 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
-        "openai|openai/gpt-4-turbo:batch": {
-          "product": {
-            "providerId": "openai",
-            "productId": "openai/gpt-4-turbo:batch",
-            "name": "OpenAI: GPT-4 Turbo (batch)",
-            "providerRecordCreatedAt": "2024-04-09T00:00:00+00:00"
-          },
-          "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 0
-        },
         "openai|openai/gpt-4.1": {
           "product": {
             "providerId": "openai",
@@ -3446,16 +3436,6 @@
             "providerId": "openai",
             "productId": "openai/gpt-4.1-nano",
             "name": "OpenAI: GPT-4.1 Nano",
-            "providerRecordCreatedAt": "2025-04-14T17:22:49+00:00"
-          },
-          "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 0
-        },
-        "openai|openai/gpt-4.1-nano:batch": {
-          "product": {
-            "providerId": "openai",
-            "productId": "openai/gpt-4.1-nano:batch",
-            "name": "OpenAI: GPT-4.1 Nano (batch)",
             "providerRecordCreatedAt": "2025-04-14T17:22:49+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
@@ -4381,16 +4361,6 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
-        "openai|openai/o3-mini:batch": {
-          "product": {
-            "providerId": "openai",
-            "productId": "openai/o3-mini:batch",
-            "name": "OpenAI: o3 Mini (batch)",
-            "providerRecordCreatedAt": "2025-01-31T19:28:41+00:00"
-          },
-          "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 0
-        },
         "openai|openai/o3-pro": {
           "product": {
             "providerId": "openai",
@@ -4407,16 +4377,6 @@
             "productId": "openai/o3:batch",
             "name": "OpenAI: o3 (batch)",
             "providerRecordCreatedAt": "2025-04-16T17:10:57+00:00"
-          },
-          "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 0
-        },
-        "openai|openai/o4-mini:batch": {
-          "product": {
-            "providerId": "openai",
-            "productId": "openai/o4-mini:batch",
-            "name": "OpenAI: o4 Mini (batch)",
-            "providerRecordCreatedAt": "2025-04-16T16:29:02+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
@@ -5241,6 +5201,26 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 2
         },
+        "openai|openai/gpt-4-turbo:batch": {
+          "product": {
+            "providerId": "openai",
+            "productId": "openai/gpt-4-turbo:batch",
+            "name": "OpenAI: GPT-4 Turbo (batch)",
+            "providerRecordCreatedAt": "2024-04-09T00:00:00+00:00"
+          },
+          "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 1
+        },
+        "openai|openai/gpt-4.1-nano:batch": {
+          "product": {
+            "providerId": "openai",
+            "productId": "openai/gpt-4.1-nano:batch",
+            "name": "OpenAI: GPT-4.1 Nano (batch)",
+            "providerRecordCreatedAt": "2025-04-14T17:22:49+00:00"
+          },
+          "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 1
+        },
         "openai|openai/gpt-5-image-mini": {
           "product": {
             "providerId": "openai",
@@ -5250,6 +5230,26 @@
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 2
+        },
+        "openai|openai/o3-mini:batch": {
+          "product": {
+            "providerId": "openai",
+            "productId": "openai/o3-mini:batch",
+            "name": "OpenAI: o3 Mini (batch)",
+            "providerRecordCreatedAt": "2025-01-31T19:28:41+00:00"
+          },
+          "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 1
+        },
+        "openai|openai/o4-mini:batch": {
+          "product": {
+            "providerId": "openai",
+            "productId": "openai/o4-mini:batch",
+            "name": "OpenAI: o4 Mini (batch)",
+            "providerRecordCreatedAt": "2025-04-16T16:29:02+00:00"
+          },
+          "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 1
         },
         "qwen|qwen/qwen3-235b-a22b-thinking-2507": {
           "product": {
@@ -5272,12 +5272,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T07:33:05+00:00",
-      "lastSuccessAt": "2026-12-02T07:33:05+00:00",
+      "checkedAt": "2026-12-02T09:03:06+00:00",
+      "lastSuccessAt": "2026-12-02T09:03:06+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T08:33:05.939387+00:00",
+      "nextAttemptAt": "2026-12-02T10:03:06.025639+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5620,12 +5620,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T07:33:05+00:00",
-      "lastSuccessAt": "2026-12-02T07:33:05+00:00",
+      "checkedAt": "2026-12-02T09:03:06+00:00",
+      "lastSuccessAt": "2026-12-02T09:03:06+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T08:33:05.939387+00:00",
+      "nextAttemptAt": "2026-12-02T10:03:06.025639+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
@@ -6654,10 +6654,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
+    "successfulThisRun": 3,
     "newEvents": 0,
     "retainedEvents": 42,
-    "listedEntries": 546
+    "listedEntries": 542
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
