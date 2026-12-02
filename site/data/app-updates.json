@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-02T23:02:58+00:00",
+  "checkedAt": "2026-12-02T23:47:56+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -5771,9 +5771,10 @@
       "lastSuccessAt": "2026-12-02T23:02:58+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T11:02:58.774255+00:00"
+      "nextAttemptAt": "2026-12-03T11:02:58.774255+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-skills-features",
@@ -5823,9 +5824,10 @@
       "lastSuccessAt": "2026-12-02T23:02:58+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T11:02:58.774255+00:00"
+      "nextAttemptAt": "2026-12-03T11:02:58.774255+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-agent-docs",
@@ -6975,14 +6977,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-02T11:15:26+00:00",
-      "lastSuccessAt": "2026-12-02T11:15:26+00:00",
+      "checkedAt": "2026-12-02T23:47:56+00:00",
+      "lastSuccessAt": "2026-12-02T23:47:56+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T23:15:26.517170+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-03T11:47:56.674450+00:00"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -6999,14 +7000,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-02T11:15:26+00:00",
-      "lastSuccessAt": "2026-12-02T11:15:26+00:00",
+      "checkedAt": "2026-12-02T23:47:56+00:00",
+      "lastSuccessAt": "2026-12-02T23:47:56+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T23:15:26.517170+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-03T11:47:56.674450+00:00"
     },
     {
       "id": "renoise-plugin-releases",
@@ -7799,7 +7799,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-02T23:02:58+00:00",
+    "checkedAt": "2026-12-02T23:47:56+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8618,7 +8618,7 @@
         "term": "Dreamina",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-02T11:15:26+00:00",
+        "lastAttemptAt": "2026-12-02T23:47:56+00:00",
         "counts": {
           "items": 2,
           "wechatOriginalLinks": 0,
@@ -8632,9 +8632,9 @@
         },
         "countsObservedAt": "2026-11-30T09:45:39+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-02T11:15:26+00:00",
+        "lastSuccessAt": "2026-12-02T23:47:56+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-02T23:15:26.517170+00:00",
+        "nextAttemptAt": "2026-12-03T11:47:56.674450+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9028,15 +9028,15 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-02T23:02:58+00:00",
-      "nextAttemptAt": "2026-12-02T23:27:58.774255+00:00"
+      "lastSuccessAt": "2026-12-02T23:47:56+00:00",
+      "nextAttemptAt": "2026-12-03T00:12:56.674450+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-02T22:17:56+00:00",
-        "nextAttemptAt": "2026-12-02T22:42:56.063042+00:00"
+        "lastSuccessAt": "2026-12-02T23:47:56+00:00",
+        "nextAttemptAt": "2026-12-03T00:12:56.674450+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
@@ -18284,13 +18284,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-02T23:03:04+00:00",
+    "checkedAt": "2026-12-02T23:48:05+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-02T21:32:34+00:00",
-        "itemsValidatedAt": "2026-12-02T23:02:43+00:00",
+        "itemsValidatedAt": "2026-12-02T23:47:33+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18298,8 +18298,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-02T23:02:43+00:00",
-        "itemsValidatedAt": "2026-12-02T23:02:43+00:00",
+        "fetchedAt": "2026-12-02T23:47:33+00:00",
+        "itemsValidatedAt": "2026-12-02T23:47:33+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18400,7 +18400,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 1,
+        "hotSourceMentionCount": 0,
         "status": "original-observed"
       },
       {
