@@ -1,9 +1,9 @@
 {
   "schema": "event-reconciliation/v1",
-  "checkedAt": "2026-12-02T18:02:53+00:00",
+  "checkedAt": "2026-12-02T18:48:21+00:00",
   "inputObservations": {
-    "discovery": "2026-12-02T18:02:45+00:00",
-    "resolution": "2026-12-02T18:02:50+00:00"
+    "discovery": "2026-12-02T18:47:53+00:00",
+    "resolution": "2026-12-02T18:48:07+00:00"
   },
   "evidence": [
     {
@@ -104,6 +104,17 @@
       "datePrecision": "day",
       "originalVerificationAt": "2026-11-24",
       "sourceRecordId": "v48-qwen-0154"
+    },
+    {
+      "id": "evidence-06aedc1bbe279e4fecaba05f43c338b22ff6f4b27b70080f7472a8733e89e09f",
+      "claimType": "article-publication",
+      "modelFamilyId": "gemini",
+      "modelVersionId": null,
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "assertedDate": "2026-12-02T00:00:00Z",
+      "datePrecision": "publisher-timestamp-or-day",
+      "originalVerificationAt": "2026-12-02T18:48:07+00:00",
+      "sourceRecordId": "recovery-8914fd3ef0b5b92c8744"
     },
     {
       "id": "evidence-0811a95c6b2befd0cd49ce1b15c823125654cfd857741d8b7db2dde47e1bc9b0",
@@ -3691,6 +3702,7 @@
     "evidence-03237c58190bee96a1077ed32d91d28fbcf821d0f834f65c62cb2dc1cfd9ec91",
     "evidence-0586547581f1800b28289208bc5b3348f69f8916f9892b3a85f8b5fd6443e02a",
     "evidence-05e94a9dfa57e75e438a974ba5adfe874dc7be5c6824179bebccbb7c564fa4ca",
+    "evidence-06aedc1bbe279e4fecaba05f43c338b22ff6f4b27b70080f7472a8733e89e09f",
     "evidence-0811a95c6b2befd0cd49ce1b15c823125654cfd857741d8b7db2dde47e1bc9b0",
     "evidence-08ab3d9e3e4f888c5a1be78c870abfdf6a3bf119ed863b06060f6c98d858a278",
     "evidence-08adec5493ddafe8597729a96015e8471b184ed755888b749734fbe207110603",
@@ -4247,7 +4259,7 @@
       "titles": [
         "OpenAI announces GPT-6.2 Cyber"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -4268,7 +4280,7 @@
       "titles": [
         "Introducing Claude Fable 5.2 and Claude Mythos 5.2"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://www.anthropic.com/claude-fable-and-mythos-5-2"
       ],
@@ -4295,7 +4307,7 @@
       "titles": [
         "Expanding our partnership with GSA to bring Claude to all levels of government"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://www.anthropic.com/news/expanding-partnership-gsa"
       ],
@@ -4540,7 +4552,7 @@
       "titles": [
         "Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:33Z",
+      "lastSourceObservationAt": "2026-12-02T18:47:43Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -4638,7 +4650,7 @@
         "Gemini 4 Hydrogen",
         "Gemini 4 Hydrogen — Google DeepMind"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
       ],
@@ -4742,7 +4754,7 @@
       "titles": [
         "GPT-Live-1.1 — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -4804,7 +4816,7 @@
         "GLM-5.4",
         "Z.ai launches GLM-5.4"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://docs.z.ai/guides/llm/glm-5.4",
         "https://z.ai/blog/glm-5.4"
@@ -4878,6 +4890,37 @@
         "repositoryEvidenceIds": [],
         "nextAttemptAt": null
       }
+    },
+    {
+      "id": "task-39c91887a9ef2a61475eb8b7a4d0091b1e4d3328b49090d8ba83d33e448b0abd",
+      "firstDetectedAt": "2026-12-02T18:48:21+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-02",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "cfa8f63ee2aa2cafc221"
+      ],
+      "sourceIds": [
+        "isitsota-releases"
+      ],
+      "titles": [
+        "Gemini 4 Live"
+      ],
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
+      "originalUrls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "https://deepmind.google/models/model-cards/gemini-4-audio/"
+      ],
+      "probeStates": {
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate": [
+          "article-date-verified"
+        ],
+        "https://deepmind.google/models/model-cards/gemini-4-audio": [
+          "date-unresolved"
+        ]
+      },
+      "nextAttemptAt": "2026-12-02T20:48:07+00:00"
     },
     {
       "id": "task-3e0e5c6ce6a57d15e4b6044e5e099eef12275a652f98d55c780cbb83216d1886",
@@ -5033,7 +5076,7 @@
       "titles": [
         "Expanding our partnership with GSA to bring Claude to all levels of government"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://www.anthropic.com/news/expanding-partnership-gsa"
       ],
@@ -5164,7 +5207,7 @@
       "titles": [
         "Gemini Decision 1 — Google DeepMind"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -5205,7 +5248,7 @@
       "titles": [
         "Early progress on accelerating drug development with Claude"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -5235,7 +5278,7 @@
         "GPT-6.2 Astra — OpenAI",
         "OpenAI releases GPT-6.2 Astra"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-gpt-6-2-astra-sol"
       ],
@@ -5319,7 +5362,7 @@
       "titles": [
         "Gemini Omni 1.2 Flash — Google DeepMind"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -5504,7 +5547,7 @@
       "titles": [
         "Google DeepMind 开源 CellGemma 细胞响应预测模型"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:33Z",
+      "lastSourceObservationAt": "2026-12-02T18:47:43Z",
       "originalUrls": [
         "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"
       ],
@@ -5618,7 +5661,7 @@
         "MAGI-2",
         "Sand.ai 发布 480B 视频模型 MAGI-2，作者实测称质量接近 Seedance 2.3 水准且价格仅为其 1/10"
       ],
-      "lastSourceObservationAt": "2026-12-02T16:33:03+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://sand.ai/blog/magi-2/"
       ],
@@ -5705,6 +5748,37 @@
         "indexCandidates": 0,
         "indexReports": 0
       }
+    },
+    {
+      "id": "task-75d52dc65acaf7189053356bc0069a75b2f6fe6aed6f3860545f5b717bc0b547",
+      "firstDetectedAt": "2026-12-02T18:48:21+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-02",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "f1ce6a181371c126e1c9"
+      ],
+      "sourceIds": [
+        "isitsota-releases"
+      ],
+      "titles": [
+        "Gemini 4 Live Translate"
+      ],
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
+      "originalUrls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+        "https://deepmind.google/models/model-cards/gemini-4-audio/"
+      ],
+      "probeStates": {
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate": [
+          "article-date-verified"
+        ],
+        "https://deepmind.google/models/model-cards/gemini-4-audio": [
+          "date-unresolved"
+        ]
+      },
+      "nextAttemptAt": "2026-12-02T20:48:07+00:00"
     },
     {
       "id": "task-76887e45bda27bdc8a7a90ef8458b50761a2431f1de9eb351dd2b0c1d5989b4a",
@@ -5869,7 +5943,7 @@
         "Gemini 4 Carbon — Google DeepMind",
         "Google announces Gemini 4 Carbon"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
       ],
@@ -5973,7 +6047,7 @@
       "titles": [
         "Niji V8"
       ],
-      "lastSourceObservationAt": "2026-12-02T16:33:03+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://nijijourney.com/blog/niji-8"
       ],
@@ -6136,7 +6210,7 @@
       "titles": [
         "Seed Audio 1.5"
       ],
-      "lastSourceObservationAt": "2026-12-02T16:33:03+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
       ],
@@ -6163,7 +6237,7 @@
       "titles": [
         "GPT-6-Cyber — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -6228,7 +6302,7 @@
       "titles": [
         "Anthropic deprecates Claude Opus 4.5"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -6263,7 +6337,7 @@
       "titles": [
         "Gemini 4 Carbon introductory pricing ends"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -6303,7 +6377,7 @@
         "GPT-Image-2.6 Sunburst",
         "GPT-Image-2.6 Sunburst — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-images-2-6"
       ],
@@ -6478,7 +6552,7 @@
       "titles": [
         "Ai2 发布开源深度研究智能体 DR Tulu 2 及模拟训练框架 DR-Anything"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:33Z",
+      "lastSourceObservationAt": "2026-12-02T18:47:43Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -6634,7 +6708,7 @@
         "GPT-Image-2.6 Flare",
         "GPT-Image-2.6 Flare — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-images-2-6"
       ],
@@ -6707,7 +6781,7 @@
       "titles": [
         "Muse Ember — Meta AI"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -6822,7 +6896,7 @@
       "titles": [
         "Claude Sonnet 4.5 retired"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -7021,7 +7095,7 @@
       "titles": [
         "Introducing Claude Fable 5.2 and Claude Mythos 5.2"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://www.anthropic.com/news/claude-fable-and-mythos-5-2"
       ],
@@ -7057,7 +7131,7 @@
         "GPT-6.2 Sol — OpenAI",
         "OpenAI releases GPT-6.2 Sol"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-gpt-6-2-astra-sol"
       ],
@@ -7161,7 +7235,7 @@
       "titles": [
         "ElevenLabs: Nothing’s new Ear (note) uses ElevenLabs Scribe v3 to transcribe recordings"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://elevenlabs.io/blog/nothing-ear-note"
       ],
@@ -7248,7 +7322,7 @@
       "titles": [
         "Artificial Analysis 评测 Amazon Ergo：38 分登顶美国开放权重模型"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:33Z",
+      "lastSourceObservationAt": "2026-12-02T18:47:43Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -7293,7 +7367,7 @@
       "titles": [
         "Claude Fable 5.2 — Anthropic"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -7556,7 +7630,7 @@
       "titles": [
         "Gemini 4 Argon introductory pricing ends"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -7693,7 +7767,7 @@
       "titles": [
         "GPT-6 Rosalind — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -7723,7 +7797,7 @@
         "Gemini 4 Neon — Google DeepMind",
         "Google releases Gemini 4 Neon"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
       ],
@@ -7792,7 +7866,7 @@
         "GPT-6.1 Terra",
         "OpenAI releases GPT-6.1 Terra"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-gpt-6-1-terra"
       ],
@@ -7834,7 +7908,7 @@
       "titles": [
         "Claude Mythos 5.2 — Anthropic"
       ],
-      "lastSourceObservationAt": "2026-12-02T18:02:45+00:00",
+      "lastSourceObservationAt": "2026-12-02T18:47:53+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -7851,9 +7925,9 @@
     }
   ],
   "summary": {
-    "evidenceCount": 334,
-    "newEvidence": 0,
-    "currentlyReferencedEvidence": 332,
+    "evidenceCount": 335,
+    "newEvidence": 1,
+    "currentlyReferencedEvidence": 333,
     "relatedLeads": 17,
     "publisherStatementEvidence": 3,
     "tasksWithPublisherStatementContext": 2,
@@ -7865,7 +7939,7 @@
       "needs-repository-identity": 2,
       "needs-source": 48,
       "no-longer-in-current-input": 4,
-      "probe-unresolved": 10,
+      "probe-unresolved": 12,
       "repository-auxiliary-classified": 1
     }
   },
