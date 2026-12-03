@@ -6,13 +6,36 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-03T14:17:39+00:00",
-  "checkedAt": "2026-12-03T14:17:39+00:00",
+  "fetchedAt": "2026-12-03T15:02:50+00:00",
+  "checkedAt": "2026-12-03T15:02:50+00:00",
   "etags": {
-    "items": "W/\"v1-items-fd4f91e65b72aa45\"",
-    "hotTopics": "W/\"v1-hot-a8a9301b0dd819e0\""
+    "items": "W/\"v1-items-2efa4dc7e15ed3c8\"",
+    "hotTopics": "W/\"v1-hot-132856fa49f72dec\""
   },
   "items": [
+    {
+      "id": "i38kdx25tkrfer5m4l8w15vid",
+      "title": "Sakana AI 用 LLM 自动发现更快的最小二乘算法",
+      "originalTitle": "Excited to share \"From Worst Case to Practical Case: Automated Discovery of Faster Algorithms for Least Squares\" Blog: https://t.co/cRdNbqmF8Q Classical algorithms are designed for worst case inputs, which rarely show up in practice. We use LLMs to find faster ones tailored to the problems you have. Least squares, the math behind fitting a model to data, goes back to Gauss, who used it in 1795 to predict the orbits of celestial bodies. Today it is used everywhere from particle physics to economics, and decades of work have gone into designing algorithms and software that reach high accuracy on every possible input. Yet most people solve the same kind of problem again and again, and only need an answer that is accurate enough. In our work, we instead search for the fastest algorithm for a given family of problems at a given accuracy. Using ShinkaEvolve, LLMs repeatedly rewrite an algorithm's code, and each candidate that passes an accuracy check is scored by how fast it actually runs. T",
+      "summary": "Sakana AI 发布研究《From Worst Case to Practical Case》，用 ShinkaEvolve 让 LLM 反复改写算法代码，按真实运行速度筛选候选，自动发现针对特定问题族和精度要求的最快最小二乘算法。",
+      "source": {
+        "name": "X · Sakana AI"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/i38kdx25tkrfer5m4l8w15vid",
+        "original": "https://x.com/SakanaAILabs/status/2128481883524837709"
+      },
+      "publishedAt": "2026-12-03T13:30:00.000Z",
+      "discoveredAt": "2026-12-03T14:57:41.932Z",
+      "category": "paper",
+      "score": 58,
+      "selected": true,
+      "reason": "原文给出用 ShinkaEvolve 让 LLM 改写最小二乘算法代码、在百万行物理数据上比最优基线快 2 倍的实测结果，适合做效果对比。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/i38kdx25tkrfer5m4l8w15vid"
+      }
+    },
     {
       "id": "bbkd03vy196h8dzvb2sw4b7cm",
       "title": "Kling 4.0 让对话场景生成更有表现力",
@@ -679,29 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/qwk1z4lhaanew194reg01hmzt"
       }
-    },
-    {
-      "id": "aw3o2mkszm0610nn936z170un",
-      "title": "MAGI 2 实测对比 Seedance 2.5：镜头语言更大胆，但画面有噪点",
-      "originalTitle": "Seedance 2.5跌落神坛？ #MAGI2 #Seedance #我在抖音学AI #普通人的AI发布会 #AI短剧",
-      "summary": "作者用同一套提示词分别让 MAGI 2 和 Seedance 2.5 生成 15 秒三维动画短剧，对比后认为 MAGI 2 在导演能力、表演和指令遵循上不弱于 Seedance 2.5，镜头语言更大胆，但画面有噪点颗粒感、音频偏平。",
-      "source": {
-        "name": "抖音 · 话题 #Seedance"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/aw3o2mkszm0610nn936z170un",
-        "original": "https://www.douyin.com/video/7714239326640426281"
-      },
-      "publishedAt": "2026-12-01T10:00:00.000Z",
-      "discoveredAt": "2026-12-02T23:15:40.369Z",
-      "category": "ai-products",
-      "score": 60,
-      "selected": true,
-      "reason": "作者用同一套提示词让 MAGI 2 和 Seedance 2.5 各跑一段 15 秒多角色短剧，逐镜对比镜头语言与噪点差异，适合做效果对比。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/aw3o2mkszm0610nn936z170un"
-      }
     }
   ],
   "hotTopics": [
@@ -874,6 +874,27 @@
     },
     {
       "rank": 8,
+      "id": "l4kbb07obvgoyrv26214k05lq",
+      "title": "Mistral发布物理基础模型Crashtral",
+      "source": {
+        "name": "Mistral AI"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/l4kbb07obvgoyrv26214k05lq",
+        "original": "https://mistral.ai/news/mistral-crash-dynamics/",
+        "story": "https://aipick.news/story/cdaab6bb-f92e-4efd-8e01-011b2cba1440"
+      },
+      "sourceCount": 2,
+      "signalCount": 0,
+      "participantCount": 2,
+      "sourceNames": [
+        "The Decoder",
+        "Mistral AI"
+      ],
+      "latestAt": "2026-12-03T14:00:08.000Z"
+    },
+    {
+      "rank": 9,
       "id": "cjssdnu2j4ujirbqxb6zgrxr9",
       "title": "Salesforce 与 OpenAI 推出 ChatGPTforce",
       "source": {
@@ -894,7 +915,7 @@
       "latestAt": "2026-12-03T04:31:52.000Z"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "id": "xbvvfg5rk3dgbue17kxg5bl2u",
       "title": "PaddleOCR-VL-1.8 发布，称精度与速度提升",
       "source": {
@@ -913,31 +934,10 @@
         "X · AK"
       ],
       "latestAt": "2026-12-03T13:27:43.000Z"
-    },
-    {
-      "rank": 10,
-      "id": "f3pqksue7m5mngi7kezbdtdmg",
-      "title": "Sakana AI上线首款官方移动应用",
-      "source": {
-        "name": "发布页 · Sakana AI"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/f3pqksue7m5mngi7kezbdtdmg",
-        "original": "https://sakana.ai/sakana-ai-app/",
-        "story": "https://aipick.news/story/93707a2a-7275-4929-9e4d-5a25991e8812"
-      },
-      "sourceCount": 2,
-      "signalCount": 0,
-      "participantCount": 2,
-      "sourceNames": [
-        "X · Sakana AI",
-        "发布页 · Sakana AI"
-      ],
-      "latestAt": "2026-12-03T04:39:01.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-03T14:17:39+00:00",
-  "hotTopicsValidatedAt": "2026-12-03T14:17:39+00:00",
+  "itemsValidatedAt": "2026-12-03T15:02:50+00:00",
+  "hotTopicsValidatedAt": "2026-12-03T15:02:50+00:00",
   "unchanged": [],
   "errors": []
 }
