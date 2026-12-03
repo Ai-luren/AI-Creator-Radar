@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-03T18:48:10+00:00",
+  "checkedAt": "2026-12-03T19:33:02+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2174,12 +2174,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-03T18:02:57+00:00",
-      "lastSuccessAt": "2026-12-03T18:02:57+00:00",
+      "checkedAt": "2026-12-03T19:33:02+00:00",
+      "lastSuccessAt": "2026-12-03T19:33:02+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T19:02:57.706448+00:00",
+      "nextAttemptAt": "2026-12-03T20:33:02.857983+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5302,12 +5302,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-03T18:02:57+00:00",
-      "lastSuccessAt": "2026-12-03T18:02:57+00:00",
+      "checkedAt": "2026-12-03T19:33:02+00:00",
+      "lastSuccessAt": "2026-12-03T19:33:02+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T19:02:57.706448+00:00",
+      "nextAttemptAt": "2026-12-03T20:33:02.857983+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5319,6 +5319,16 @@
         "url": "https://openrouter.ai/docs/api/api-reference/images/list-image-models"
       },
       "entries": {
+        "black-forest-labs|black-forest-labs/flux-3-1-image": {
+          "product": {
+            "providerId": "black-forest-labs",
+            "productId": "black-forest-labs/flux-3-1-image",
+            "name": "Black Forest Labs: FLUX 3.1 Image",
+            "providerRecordCreatedAt": "2026-12-03T18:47:12+00:00"
+          },
+          "firstSeenAt": "2026-12-03T19:33:02+00:00",
+          "missingChecks": 0
+        },
         "black-forest-labs|black-forest-labs/flux-3-image": {
           "product": {
             "providerId": "black-forest-labs",
@@ -5650,16 +5660,37 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-03T18:02:57+00:00",
-      "lastSuccessAt": "2026-12-03T18:02:57+00:00",
+      "checkedAt": "2026-12-03T19:33:02+00:00",
+      "lastSuccessAt": "2026-12-03T19:33:02+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T19:02:57.706448+00:00",
+      "nextAttemptAt": "2026-12-03T20:33:02.857983+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "b29b2d1fe3da9e0c5c029b9a24da49bd36327463efe4260f505de8b09c1e28e0",
+      "sourceId": "openrouter-images",
+      "sourceUrl": "https://openrouter.ai/api/v1/images/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/images/list-image-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-03T19:33:02+00:00",
+      "productKey": "black-forest-labs|black-forest-labs/flux-3-1-image",
+      "product": {
+        "providerId": "black-forest-labs",
+        "productId": "black-forest-labs/flux-3-1-image",
+        "name": "Black Forest Labs: FLUX 3.1 Image",
+        "providerRecordCreatedAt": "2026-12-03T18:47:12+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "c868a83b2bd0b698034353f17f273cdcae5caf1117958f8e15fba2995d625135",
       "sourceId": "openrouter-models",
@@ -7012,10 +7043,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 56,
-    "listedEntries": 540
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 57,
+    "listedEntries": 541
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
