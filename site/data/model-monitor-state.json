@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-03T07:32:34Z",
+  "checkedAt": "2026-12-03T08:17:53Z",
   "sourceIds": [
     "seed-official",
     "kuaishou-ir",
@@ -49,84 +49,6 @@
     "zhipu-research-index"
   ],
   "conditionalFeedCache": {
-    "qwen-agent-releases": {
-      "key": "1df0be2c76f2c5542971df5b96b53a7dc16e43921f00d79e59f52ed9e0be3935",
-      "etag": "W/\"c1ce36e5bfcb7d83a49fa71e9dd72749\"",
-      "downloadedAt": "2026-12-03T04:32:45+00:00",
-      "items": [
-        {
-          "title": "v0.0.26",
-          "summary": "bugfix: support set sse_read_timeout and automatic reconnection for mcp",
-          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.26",
-          "publishedAt": "2025-05-29T09:36:00Z",
-          "modelId": "qwen-agent"
-        },
-        {
-          "title": "v0.0.25",
-          "summary": "support streamable-http for mcp change license to apache 2.0",
-          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.25",
-          "publishedAt": "2025-05-22T10:29:30Z",
-          "modelId": "qwen-agent"
-        },
-        {
-          "title": "v0.0.24",
-          "summary": "allow tool response to be empty string add a fallback for invalid tool call output support resource in mcp server as tool support transformers models, audio input, and fix openvino",
-          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.24",
-          "publishedAt": "2025-05-19T11:19:10Z",
-          "modelId": "qwen-agent"
-        },
-        {
-          "title": "v0.0.23",
-          "summary": "fix missing dashscope api_key after creating fncall_agent with qwen3",
-          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.23",
-          "publishedAt": "2025-05-16T04:48:21Z",
-          "modelId": "qwen-agent"
-        },
-        {
-          "title": "v0.0.22",
-          "summary": "add Qwen3 examples and MCP cookbooks change keygen model in rag bugfix: pass reasoning_content to oai interface",
-          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.22",
-          "publishedAt": "2025-05-08T13:21:46Z",
-          "modelId": "qwen-agent"
-        },
-        {
-          "title": "v0.0.21",
-          "summary": "add qwen3 example fix bug of typewriter_print for code_interpreter",
-          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.21",
-          "publishedAt": "2025-05-01T18:36:04Z",
-          "modelId": "qwen-agent"
-        },
-        {
-          "title": "v0.0.20",
-          "summary": "fix mcp dangling processes add truncation for function role set QWEN_AGENT_MAX_LLM_CALL_PER_RUN=20, QWEN_AGENT_DEFAULT_MAX_INPUT_TOKENS=58k",
-          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.20",
-          "publishedAt": "2025-04-28T17:42:00Z",
-          "modelId": "qwen-agent"
-        },
-        {
-          "title": "v0.0.18",
-          "summary": "llm: Add omni support gui: Modify the dependency version of gradio",
-          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.18",
-          "publishedAt": "2025-04-01T08:51:47Z",
-          "modelId": "qwen-agent"
-        },
-        {
-          "title": "v0.0.17",
-          "summary": "Adjust MCP as an optional dependency Modify some search strategy in RAG",
-          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.17",
-          "publishedAt": "2025-03-30T12:47:02Z",
-          "modelId": "qwen-agent"
-        },
-        {
-          "title": "v0.0.16",
-          "summary": "Add reasoning_content filed to Message Adjust the default Function Call template Add a function to assist in printing streaming str response on the terminal",
-          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.16",
-          "publishedAt": "2025-03-18T09:06:32Z",
-          "modelId": "qwen-agent"
-        }
-      ],
-      "itemsHash": "f1a9ad4b1bc912b3e08b2f53f3678d1ee351b7b45e7d4746bd6688fccca99ae5"
-    },
     "claude-code-releases": {
       "key": "fc06436a66ef3d3f44dfcabaf5236f23890772203399c126b36257cccc45d9e4",
       "etag": "W/\"4d7f8c946fb30073876d9f3a31cf325f\"",
@@ -205,11 +127,96 @@
       ],
       "itemsHash": "12eccb9c25b2724c7cbeb2da388449aef2375a7b740538cec0f6af220e92681c"
     },
+    "qwen-agent-releases": {
+      "key": "1df0be2c76f2c5542971df5b96b53a7dc16e43921f00d79e59f52ed9e0be3935",
+      "etag": "W/\"c1ce36e5bfcb7d83a49fa71e9dd72749\"",
+      "downloadedAt": "2026-12-03T04:32:45+00:00",
+      "items": [
+        {
+          "title": "v0.0.26",
+          "summary": "bugfix: support set sse_read_timeout and automatic reconnection for mcp",
+          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.26",
+          "publishedAt": "2025-05-29T09:36:00Z",
+          "modelId": "qwen-agent"
+        },
+        {
+          "title": "v0.0.25",
+          "summary": "support streamable-http for mcp change license to apache 2.0",
+          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.25",
+          "publishedAt": "2025-05-22T10:29:30Z",
+          "modelId": "qwen-agent"
+        },
+        {
+          "title": "v0.0.24",
+          "summary": "allow tool response to be empty string add a fallback for invalid tool call output support resource in mcp server as tool support transformers models, audio input, and fix openvino",
+          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.24",
+          "publishedAt": "2025-05-19T11:19:10Z",
+          "modelId": "qwen-agent"
+        },
+        {
+          "title": "v0.0.23",
+          "summary": "fix missing dashscope api_key after creating fncall_agent with qwen3",
+          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.23",
+          "publishedAt": "2025-05-16T04:48:21Z",
+          "modelId": "qwen-agent"
+        },
+        {
+          "title": "v0.0.22",
+          "summary": "add Qwen3 examples and MCP cookbooks change keygen model in rag bugfix: pass reasoning_content to oai interface",
+          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.22",
+          "publishedAt": "2025-05-08T13:21:46Z",
+          "modelId": "qwen-agent"
+        },
+        {
+          "title": "v0.0.21",
+          "summary": "add qwen3 example fix bug of typewriter_print for code_interpreter",
+          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.21",
+          "publishedAt": "2025-05-01T18:36:04Z",
+          "modelId": "qwen-agent"
+        },
+        {
+          "title": "v0.0.20",
+          "summary": "fix mcp dangling processes add truncation for function role set QWEN_AGENT_MAX_LLM_CALL_PER_RUN=20, QWEN_AGENT_DEFAULT_MAX_INPUT_TOKENS=58k",
+          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.20",
+          "publishedAt": "2025-04-28T17:42:00Z",
+          "modelId": "qwen-agent"
+        },
+        {
+          "title": "v0.0.18",
+          "summary": "llm: Add omni support gui: Modify the dependency version of gradio",
+          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.18",
+          "publishedAt": "2025-04-01T08:51:47Z",
+          "modelId": "qwen-agent"
+        },
+        {
+          "title": "v0.0.17",
+          "summary": "Adjust MCP as an optional dependency Modify some search strategy in RAG",
+          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.17",
+          "publishedAt": "2025-03-30T12:47:02Z",
+          "modelId": "qwen-agent"
+        },
+        {
+          "title": "v0.0.16",
+          "summary": "Add reasoning_content filed to Message Adjust the default Function Call template Add a function to assist in printing streaming str response on the terminal",
+          "url": "https://github.com/QwenLM/Qwen-Agent/releases/tag/v0.0.16",
+          "publishedAt": "2025-03-18T09:06:32Z",
+          "modelId": "qwen-agent"
+        }
+      ],
+      "itemsHash": "f1a9ad4b1bc912b3e08b2f53f3678d1ee351b7b45e7d4746bd6688fccca99ae5"
+    },
     "codex-cli-releases": {
       "key": "b7652df91cd25975e1cb02372f8316ae278f5b4b9faef7c1bf0aa4877647471f",
-      "etag": "W/\"ff65406ad1eb24a9fe20100992efa01f\"",
-      "downloadedAt": "2026-12-03T07:32:34+00:00",
+      "etag": "W/\"07e9b24c3d76fd5ebb775ca3bfb3a32b\"",
+      "downloadedAt": "2026-12-03T08:17:53+00:00",
       "items": [
+        {
+          "title": "rust-v0.175.0-alpha.18",
+          "summary": "Release 0.175.0-alpha.18",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.18",
+          "publishedAt": "2026-12-03T07:51:14Z",
+          "modelId": "codex"
+        },
         {
           "title": "0.175.0-alpha.17",
           "summary": "Release 0.175.0-alpha.17",
@@ -272,16 +279,9 @@
           "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.9",
           "publishedAt": "2026-12-02T16:51:07Z",
           "modelId": "codex"
-        },
-        {
-          "title": "0.175.0-alpha.8",
-          "summary": "Release 0.175.0-alpha.8",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0-alpha.8",
-          "publishedAt": "2026-12-02T15:21:32Z",
-          "modelId": "codex"
         }
       ],
-      "itemsHash": "15e83eed759a733e21bff59a7799e5f9671fb2b5467f65975808dc4ed1fd1b9f"
+      "itemsHash": "7f776a3d76680d96e050e85c6cdd94947b4fae6ae68e2a59381de1e959694717"
     },
     "qwen-official-rss": {
       "key": "aee15f55c1cf967092da4a29b358b9bda4115201f6542af344eac0ccf6d6e7e2",
