@@ -6,13 +6,59 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-03T04:32:43+00:00",
-  "checkedAt": "2026-12-03T04:32:43+00:00",
+  "fetchedAt": "2026-12-03T05:17:39+00:00",
+  "checkedAt": "2026-12-03T05:17:39+00:00",
   "etags": {
-    "items": "W/\"v1-items-7637601e9d25fbd2\"",
-    "hotTopics": "W/\"v1-hot-8721405517f1cf87\""
+    "items": "W/\"v1-items-c08b3a879170e97f\"",
+    "hotTopics": "W/\"v1-hot-c64aa5c09e711aee\""
   },
   "items": [
+    {
+      "id": "wwh98b1xdm9b0ss2y5j6sepee",
+      "title": "SemiAnalysis 测算：200 美元 Claude Ultra 与 Google AI Ultra 按 API 标价折算价值超 1 万美元",
+      "originalTitle": "Claude Ultra 和 Google AI Ultra 月费 200 美元，按 API 价格算能用出 1 万多美元 研究机构 SemiAnalysis 12 月 3 日发布测算：每月 200 美元的 Claude Ultra 和 Google AI Ultra，如果每周把用量额度全部用完，按 API 标价折算，一个月分别值 11,726 美元和 10,436 美元，是月费的 58.6 倍和 52.2 倍。 同样 200 美元的 ChatGPT Pro 是 17.7 到 22.4 倍。换成各家最强的旗舰模型，这个倍数会明显下降。 【先弄懂\"折算价值\"和\"补贴\"】 用 AI 模型有两种付钱方式。一种是订阅：每月交固定的钱，在 ChatGPT、Claude 这类应用或编程工具里用，有用量上限，用完要等每 5 小时或每周重置。另一种是 API：开发者把模型接进自己的程序，按 Token 计费，用多少付多少。Token 是模型处理文字的计量单位，一个英文单词通常算一到两个 Token。 \"按 API 标价折算价值\"，就是算一算：订阅额度里能用的 Token，如果改用 API 按公开价格付费，要花多少钱。折算出来的钱比月费高出越多，说明 AI 公司在订阅上让利越多。SemiAnalysis 把这部分差额叫作\"补贴\"，也就是用户少付、由 AI 公司承担的那部分。 SemiAnalysis 的测法是：用真实的订阅账号反复发请求，看用量进度条走了多少，反推出每种 Token 占额度的比例，再按\"智能体编程\"的典型 Token 组合算总价。智能体编程指让 AI 自己读代码、改代码、运行命令，一次任务要来回调用模型很多次。 【200 美元档：各家能用出多少】 1. Claude Ultra：用 Opus 5.5 折合 11,726 美元，58.6 倍；用 Fable 5.2 折合 2,460 美元，12.3 倍。 2. Google AI Ultra（200 美元的\"20x\"档）：用 Gemini 4 Neon 折合 10,436 美元，52.2 倍；用 Gemini 4 Carbon 折合 3,477 美元，17.4 倍。 3. ChatGPT Pro 200：用 GPT-6.2 Sol 折合 4,484 美元，22.4 倍；用 GPT-6.2 Astra 折合 3,538 美元",
+      "summary": "研究机构 SemiAnalysis 12 月 3 日发布测算，每月 200 美元的 Claude Ultra 和 Google AI Ultra 若每周用满额度，按 API 标价折算分别值 11,726 美元和 10,436 美元，是月费的 58.6 倍和 52.2 倍。",
+      "source": {
+        "name": "X · 宝玉"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/wwh98b1xdm9b0ss2y5j6sepee",
+        "original": "https://x.com/dotey/status/2128325059513131057"
+      },
+      "publishedAt": "2026-12-03T03:06:51.000Z",
+      "discoveredAt": "2026-12-03T04:38:41.337Z",
+      "category": "industry",
+      "score": 58,
+      "selected": true,
+      "reason": "SemiAnalysis 用真实订阅账号反推额度消耗，把 200 美元套餐按 API 标价折算成上万美元，适合做订阅与 API 谁更划算的对比解读。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/wwh98b1xdm9b0ss2y5j6sepee"
+      }
+    },
+    {
+      "id": "ky0xu0xcexegc2mlfdi32cg3p",
+      "title": "SubQ Savant 模型发布：400 万 token 上下文，采用二次方稀疏注意力",
+      "originalTitle": "SubQ Savant这个新的模型有点意思，它居然有 400 万上下文长度。 主要的核心是注意力机制。传统的 Transformer 注意力计算量，如果上下文长度翻倍，计算量大概会翻 4 倍，所以超长上下文就非常贵。 他们换了一种做法，叫二次方稀疏注意力：模型会根据内容挑出值得关注的部分，只计算这些位置，所以它的计算量是线性增长的，不会随着上下文长度增长而指数增长。 在 400 万 token 上下文的时候，他们每个注意力层的计算量要比 Transformer 那种稠密注意力低 575 倍，而且不管上下文增长多长，甚至每个 token 的计算量都基本不变。 价格和性能方面： 价格：每百万输入 $0.1，输出 $0.5，长上下文价格不变 速度：输出非常快，即使塞满了 400 万 token，首个 token 也能在 45 秒以内输出 感觉可以试试。目前还没有三方关于模型能力的评估结果，可以等等看。",
+      "summary": "SubQ Savant 发布新模型，支持 400 万 token 上下文，核心是二次方稀疏注意力机制，只计算模型挑出的值得关注位置，计算量随上下文线性增长。作者称在 400 万 token 上下文时，每个注意力层的计算量比 Transformer 稠密注意力低 575 倍，且每个 token 的计算量基本不变。",
+      "source": {
+        "name": "X · 歸藏"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/ky0xu0xcexegc2mlfdi32cg3p",
+        "original": "https://x.com/op7418/status/2128333256882065771"
+      },
+      "publishedAt": "2026-12-03T03:39:25.000Z",
+      "discoveredAt": "2026-12-03T04:37:39.083Z",
+      "category": "ai-models",
+      "score": 58,
+      "selected": true,
+      "reason": "原文给出 400 万 token 上下文、每百万输入 $0.1 的价格和 45 秒内出首 token 的速度，适合做长上下文实测对比。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/ky0xu0xcexegc2mlfdi32cg3p"
+      }
+    },
     {
       "id": "hphzb3d9wu9y9o4zdiliedbtj",
       "title": "PICO Space Pro 发布：264g 分体式 XR 头显，配 PICO CLI 让 Agent 生成 3D 世界",
@@ -656,52 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/l6mf13b9lhrebr654kqkzfz69"
       }
-    },
-    {
-      "id": "ntonh4kuaczor5kzt9gjqb79v",
-      "title": "PICO Space Pro 深度实测：把 NAS 电影搬进头显当私人 IMAX",
-      "originalTitle": "把IMAX影院戴在头上？PICO Space Pro深度实测 平时喜欢看电影，也喜欢折腾 NAS，这次尝试了一种不太一样的观影方式。 把 NAS 里的电影直接搬进头显，4K、8K、3D 影片都能看，还能切换不同的影院环境。坐着看、躺着看，甚至出门也能随身带着自己的电影库，这次主要聊聊 PICO Space Pro 的实际观影体验，头显除了玩游戏，还能有多少新玩法？ #PICO #VR #家庭影院",
-      "summary": "作者实测 PICO Space Pro 的影音体验，通过安装绿联云客户端或 SMB、WebDAV 协议直接播放 NAS 里的 4K、8K、3D 片源，并可在影院模式与极黑模式间切换。",
-      "source": {
-        "name": "抖音 · 热点搜「Space Pro」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/ntonh4kuaczor5kzt9gjqb79v",
-        "original": "https://www.douyin.com/video/7714614096569683250"
-      },
-      "publishedAt": "2026-12-02T10:05:00.000Z",
-      "discoveredAt": "2026-12-03T00:09:39.248Z",
-      "category": "ai-products",
-      "score": 58,
-      "selected": true,
-      "reason": "作者用 NAS 片源实测 PICO Space Pro 的影院模式与 3D 观影，可拍成头显替代家庭影院的真实体验对比。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/ntonh4kuaczor5kzt9gjqb79v"
-      }
-    },
-    {
-      "id": "p3tcezzzhaca7vv4942npxd28",
-      "title": "ChatGPT 图像编辑的 6 个提示词：换姿势、扩图、换场景、拆穿搭",
-      "originalTitle": "Chatgpt için 6 görsel kodu Eğer chatgptye girip kendi görselini ekleyip posepolish yazarsan pozunu daha estetik bir hale getirir Frameexpand yazarsan fotoğrafın kadrajını genişleterek çevresini doğal bir şekilde tamamlar Motionfocus yazarsan seni net tutarken arka plana hareket efekti ekleyerek görseli dinamikleştirir Sceneswap yazarsan görünümünü ve pozunu koruyarak seni tamamen farklı bir mekana taşır Outfıtpop yazarsan kombininin renklerini dokularını ve detaylarını belirginleştirir Fashionscrap yazarsan kombin ve aksesuarlarını ayrı katmanlara ayırarak estetik bir moda kolajına dönüştürür Bunun gibi komutların daha fazlası için takipte kalmayı unutma #chatgpt #ai",
-      "summary": "作者整理了 6 个用于 ChatGPT 图像编辑的提示词：输入 posepolish 让姿势更美观，Frameexpand 扩展照片构图并自然补全周围，Motionfocus 保持人物清晰同时给背景加运动效果。",
-      "source": {
-        "name": "TikTok · 搜「chatgpt」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/p3tcezzzhaca7vv4942npxd28",
-        "original": "https://www.tiktok.com/@aicatalks/video/7714348425092828423"
-      },
-      "publishedAt": "2026-12-01T14:51:56.000Z",
-      "discoveredAt": "2026-12-02T09:41:39.766Z",
-      "category": "tip",
-      "score": 58,
-      "selected": true,
-      "reason": "原文给出 6 个可直接输入的图像提示词及各自效果，适合用同一张自拍逐个演示前后差异。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/p3tcezzzhaca7vv4942npxd28"
-      }
     }
   ],
   "hotTopics": [
@@ -804,31 +804,6 @@
     },
     {
       "rank": 5,
-      "id": "x57qlkk6byp5a5co81adcdyuw",
-      "title": "字节发布 Seed Audio 1.5，接入即梦、剪映等应用",
-      "source": {
-        "name": "字节 Seed 官方博客"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/x57qlkk6byp5a5co81adcdyuw",
-        "original": "https://seed.bytedance.com/zh/blog/%E4%BB%8E%E9%9F%B3%E9%A2%91%E5%88%9B%E4%BD%9C%E8%B5%B0%E5%90%91%E4%B8%93%E4%B8%9A%E7%94%9F%E4%BA%A7-seed-audio-1-5-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83",
-        "story": "https://aipick.news/story/2b8ba0b9-3c58-4e46-84a7-e03bd2b2cdc2"
-      },
-      "sourceCount": 6,
-      "signalCount": 0,
-      "participantCount": 6,
-      "sourceNames": [
-        "抖音 · 热点搜「Seed Audio 1.5」",
-        "X · 即梦 Dreamina",
-        "X · CapCut 剪映",
-        "公众号 · 智东西",
-        "公众号 · 差评X.PIN",
-        "X · Min Choi"
-      ],
-      "latestAt": "2026-12-02T10:36:28.000Z"
-    },
-    {
-      "rank": 6,
       "id": "k9txux7ijl72lwr36bh4xnz54",
       "title": "亚马逊发布首个自研开放权重模型 Ergo",
       "source": {
@@ -853,7 +828,7 @@
       "latestAt": "2026-12-02T13:40:37.000Z"
     },
     {
-      "rank": 7,
+      "rank": 6,
       "id": "f9s2lepid3i1kd71e4oyecrjw",
       "title": "OpenAI 将 Dots 智能体从 Plus 小范围测试扩至全球 Plus 用户",
       "source": {
@@ -875,6 +850,30 @@
         "OpenAI：部署安全与系统卡"
       ],
       "latestAt": "2026-12-02T22:03:41.000Z"
+    },
+    {
+      "rank": 7,
+      "id": "x57qlkk6byp5a5co81adcdyuw",
+      "title": "字节发布 Seed Audio 1.5，接入即梦、剪映等应用",
+      "source": {
+        "name": "字节 Seed 官方博客"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/x57qlkk6byp5a5co81adcdyuw",
+        "original": "https://seed.bytedance.com/zh/blog/%E4%BB%8E%E9%9F%B3%E9%A2%91%E5%88%9B%E4%BD%9C%E8%B5%B0%E5%90%91%E4%B8%93%E4%B8%9A%E7%94%9F%E4%BA%A7-seed-audio-1-5-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83",
+        "story": "https://aipick.news/story/2b8ba0b9-3c58-4e46-84a7-e03bd2b2cdc2"
+      },
+      "sourceCount": 5,
+      "signalCount": 0,
+      "participantCount": 5,
+      "sourceNames": [
+        "抖音 · 热点搜「Seed Audio 1.5」",
+        "X · 即梦 Dreamina",
+        "X · CapCut 剪映",
+        "公众号 · 智东西",
+        "公众号 · 差评X.PIN"
+      ],
+      "latestAt": "2026-12-02T10:36:28.000Z"
     },
     {
       "rank": 8,
@@ -940,8 +939,8 @@
       "latestAt": "2026-12-03T00:17:41.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-03T04:32:43+00:00",
-  "hotTopicsValidatedAt": "2026-12-03T04:32:43+00:00",
+  "itemsValidatedAt": "2026-12-03T05:17:39+00:00",
+  "hotTopicsValidatedAt": "2026-12-03T05:17:39+00:00",
   "unchanged": [],
   "errors": []
 }
