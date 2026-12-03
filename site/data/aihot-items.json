@@ -7,15 +7,44 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-03T21:02:44+00:00",
-  "etag": "W/\"v1-items-b121dea35fbc2519\"",
+  "fetchedAt": "2026-12-03T21:47:44+00:00",
+  "etag": "W/\"v1-items-97ec9f27bcfa7e28\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MTg3NTE0NTMwLCJpIjoiYWx1eGttZDRkYmVranlzZW1hczM5bWllNSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MTkzODcxMjY5LCJpIjoidGxkMWhsbndsZTZlYW5kZWdmcmpkejB0MyIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "f6a8lbw8efzb36x3cnqzbpvz5",
+      "title": "Grok Bot 工程负责人分享仓库智能体文本审计提示词",
+      "originalTitle": "here's a prompt you can try",
+      "summary": "Lauren Tan 分享一个可复用提示词，用于审计仓库中面向智能体的非结构化文本（AGENTS.md、skills、cursor rules 等），将其尽可能替换为可执行代码、类型、lint 和测试。",
+      "source": {
+        "name": "X：Lauren Tan（SpaceXSI，Grok Bot 工程负责人） (@poteto)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/f6a8lbw8efzb36x3cnqzbpvz5",
+        "original": "https://x.com/poteto/status/2128595523787431957"
+      },
+      "publishedAt": "2026-12-03T21:01:34.000Z",
+      "discoveredAt": "2026-12-03T21:19:29.240Z",
+      "category": "tip",
+      "score": 71,
+      "selected": true,
+      "reason": "原文给出完整可复用的审计提示词，把面向智能体的文本规则转化为可执行检查，并用盲测消融验证保留必要性。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/f6a8lbw8efzb36x3cnqzbpvz5"
+      },
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "grok-llm",
+          "matchedName": "Grok"
+        }
+      ]
+    },
     {
       "id": "l1hqmz7nuxxq8l3uj5v269hbx",
       "title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟",
@@ -736,30 +765,7 @@
           "matchedName": "GLM-5.4"
         }
       ]
-    },
-    {
-      "id": "aluxkmd4dbekjysemas39mie5",
-      "title": "BAIR 发布 FrontierCS 2 基准：智能体在 48 项任务中须超越论文作者代码",
-      "originalTitle": "Delete the Paper, Beat the Authors: Introducing FrontierCS 2",
-      "summary": "BAIR 团队发布 FrontierCS 2 基准，从 48 篇已发表论文的仓库中删除核心贡献，要求前沿智能体在五小时内补写并全面超越作者原代码。",
-      "source": {
-        "name": "BAIR：Berkeley AI Research Blog"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/aluxkmd4dbekjysemas39mie5",
-        "original": "http://bair.berkeley.edu/blog//2026/12/02/fcs2/"
-      },
-      "publishedAt": "2026-12-02T09:00:00.000Z",
-      "discoveredAt": "2026-12-02T04:58:34.530Z",
-      "category": "paper",
-      "score": 72,
-      "selected": true,
-      "reason": "基准把评判标准设为论文作者自己的代码而非平均分，读者可以据此理解为什么榜单头部三个模型分数接近却仍有三分之一任务无人通过。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/aluxkmd4dbekjysemas39mie5"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-03T21:02:44+00:00"
+  "itemsValidatedAt": "2026-12-03T21:47:44+00:00"
 }
