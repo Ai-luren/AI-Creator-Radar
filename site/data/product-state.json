@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-03T20:18:18+00:00",
+  "checkedAt": "2026-12-03T21:03:19+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -1123,6 +1123,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "minimax|MiniMax-M4": {
+          "product": {
+            "providerId": "minimax",
+            "productId": "MiniMax-M4",
+            "name": "MiniMax-M4",
+            "reportedReleaseDate": "2026-12-03"
+          },
+          "firstSeenAt": "2026-12-03T21:03:19+00:00",
+          "missingChecks": 0
+        },
         "moonshotai|kimi-k2.6": {
           "product": {
             "providerId": "moonshotai",
@@ -2174,12 +2184,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-03T19:33:02+00:00",
-      "lastSuccessAt": "2026-12-03T19:33:02+00:00",
+      "checkedAt": "2026-12-03T21:03:19+00:00",
+      "lastSuccessAt": "2026-12-03T21:03:19+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T20:33:02.857983+00:00",
+      "nextAttemptAt": "2026-12-03T22:03:19.715156+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5302,12 +5312,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-03T19:33:02+00:00",
-      "lastSuccessAt": "2026-12-03T19:33:02+00:00",
+      "checkedAt": "2026-12-03T21:03:19+00:00",
+      "lastSuccessAt": "2026-12-03T21:03:19+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T20:33:02.857983+00:00",
+      "nextAttemptAt": "2026-12-03T22:03:19.715156+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5660,16 +5670,39 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-03T19:33:02+00:00",
-      "lastSuccessAt": "2026-12-03T19:33:02+00:00",
+      "checkedAt": "2026-12-03T21:03:19+00:00",
+      "lastSuccessAt": "2026-12-03T21:03:19+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T20:33:02.857983+00:00",
+      "nextAttemptAt": "2026-12-03T22:03:19.715156+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "50bfff5bd30f473991194f166dd2c91e30a2366d2c405a9e0c1d6ef35aca1627",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-03T21:03:19+00:00",
+      "productKey": "minimax|MiniMax-M4",
+      "product": {
+        "providerId": "minimax",
+        "productId": "MiniMax-M4",
+        "name": "MiniMax-M4",
+        "reportedReleaseDate": "2026-12-03"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "b29b2d1fe3da9e0c5c029b9a24da49bd36327463efe4260f505de8b09c1e28e0",
       "sourceId": "openrouter-images",
@@ -7043,10 +7076,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 57,
-    "listedEntries": 541
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 58,
+    "listedEntries": 542
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }

@@ -7,15 +7,38 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-03T20:17:51+00:00",
-  "etag": "W/\"v1-items-bf5b94a33e47c242\"",
+  "fetchedAt": "2026-12-03T21:02:44+00:00",
+  "etag": "W/\"v1-items-b121dea35fbc2519\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MTcxMTM0MjU2LCJpIjoianRpaDFpdjA3c25yZ2w2ZmY4cG4zMWp3ayIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MTg3NTE0NTMwLCJpIjoiYWx1eGttZDRkYmVranlzZW1hczM5bWllNSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "l1hqmz7nuxxq8l3uj5v269hbx",
+      "title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟",
+      "originalTitle": "FastFrames: Video Generation at Interactive Latency",
+      "summary": "Apple 机器学习研究团队发布 FastFrames，一系列自回归视频扩散模型，在不牺牲质量的前提下实现交互级延迟。研究发现 VAE 解码和 KV cache 更新等常被视为固定实现的环节占端到端推理延迟一半以上，作者用轻量替代方案替换它们。",
+      "source": {
+        "name": "Apple Machine Learning Research（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/l1hqmz7nuxxq8l3uj5v269hbx",
+        "original": "https://machinelearning.apple.com/research/fastframes-video-generation"
+      },
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "discoveredAt": "2026-12-03T20:30:27.979Z",
+      "category": "paper",
+      "score": 69,
+      "selected": true,
+      "reason": "论文指出 VAE 解码和 KV cache 更新占一半以上推理延迟并给出替换方案，1.3B 版本在单卡 B200 上做到 36 ms 每帧。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/l1hqmz7nuxxq8l3uj5v269hbx"
+      }
+    },
     {
       "id": "umsqqc2wuh2pgsuzsb9xurilm",
       "title": "Linear 推出 Documents 文档功能",
@@ -106,6 +129,29 @@
       "attribution": {
         "name": "AIHOT",
         "url": "https://aihot.news/items/xvlhbknjgzhvl3zpfxr3qsa0t"
+      }
+    },
+    {
+      "id": "sa7x3ajy0luf53t3idq928zru",
+      "title": "MiniMax M4 上线 OpenRouter 并支持视频输入",
+      "originalTitle": "M4 is live on @OpenRouter with video input.",
+      "summary": "MiniMax 官方宣布 MiniMax M4 已上线 OpenRouter，并支持视频输入。作者补充说明视觉编码器每次对最多八帧采样帧做 cross-frame attention。引用的 OpenRouter 内容称该模型为旗舰开源权重多模态推理模型，总参数 2.74T、激活 66B，支持文本、图像和视频输入，上下文 1M，面向复杂软件工程、长程任务、computer use 和专业知识工作等智能体场景。",
+      "source": {
+        "name": "X：MiniMax (@MiniMax_AI)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/sa7x3ajy0luf53t3idq928zru",
+        "original": "https://x.com/MiniMax_AI/status/2128587377556013236"
+      },
+      "publishedAt": "2026-12-03T20:29:12.000Z",
+      "discoveredAt": "2026-12-03T20:56:26.930Z",
+      "category": "ai-models",
+      "score": 67,
+      "selected": true,
+      "reason": "官方说明了 M4 视频输入的技术细节，读者可以了解其视觉编码器在 OpenRouter 上的实现方式。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/sa7x3ajy0luf53t3idq928zru"
       }
     },
     {
@@ -713,53 +759,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/aluxkmd4dbekjysemas39mie5"
       }
-    },
-    {
-      "id": "rv7lgjzaibjjivjb70xxjmgju",
-      "title": "OpenRouter 实测 RAG 与 CAG 在三种文档规模下的准确率和成本",
-      "originalTitle": "RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes",
-      "summary": "OpenRouter 在 9K、66K、330K tokens 三档目录上用 40 个问题实测 RAG 与 CAG。",
-      "source": {
-        "name": "OpenRouter：Announcements（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/rv7lgjzaibjjivjb70xxjmgju",
-        "original": "https://openrouter.ai/blog/insights/rag-vs-cag/"
-      },
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "discoveredAt": "2026-12-02T00:25:34.264Z",
-      "category": "tip",
-      "score": 70,
-      "selected": true,
-      "reason": "OpenRouter 用三个规模的实测数据对比 RAG 与 CAG 的准确率和成本，并给出 session_id 固定路由等可直接复用的优化方法。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/rv7lgjzaibjjivjb70xxjmgju"
-      }
-    },
-    {
-      "id": "jtih1iv07snrgl6ff8pn31jwk",
-      "title": "OpenRouter 实测 AI token 价格：中位 $0.41/$1.93，缓存与推理设置可降本 72%",
-      "originalTitle": "How Much Does an AI Token Cost? Real Prices, Measured",
-      "summary": "OpenRouter 测算其目录中 354 个付费文本模型的价格，截至 2026 年 11 月 16 日，中位价格为每百万输入 token $0.41、输出 $1.93；按真实流量加权后降至 $0.09/$0.50。",
-      "source": {
-        "name": "OpenRouter：Announcements（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/jtih1iv07snrgl6ff8pn31jwk",
-        "original": "https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/"
-      },
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "discoveredAt": "2026-12-02T00:25:34.256Z",
-      "category": "tip",
-      "score": 70,
-      "selected": true,
-      "reason": "OpenRouter 用自家 354 个模型目录和一周真实流量实测 token 价格差异，给出分词器、缓存、推理档位和路由对实际账单的具体影响。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/jtih1iv07snrgl6ff8pn31jwk"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-03T20:17:51+00:00"
+  "itemsValidatedAt": "2026-12-03T21:02:44+00:00"
 }
