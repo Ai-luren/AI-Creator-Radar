@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-03T18:02:55+00:00",
+  "checkedAt": "2026-12-03T18:48:10+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -65,9 +65,10 @@
       "lastSuccessAt": "2026-12-03T18:02:55+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T00:02:55.688213+00:00"
+      "nextAttemptAt": "2026-12-04T00:02:55.688213+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -7828,7 +7829,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-03T18:02:55+00:00",
+    "checkedAt": "2026-12-03T18:48:10+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9074,7 +9075,7 @@
         "nextAttemptAt": "2026-12-03T18:27:55.688213+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -18266,7 +18267,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18274,12 +18275,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 20,
+      "interval-cooldown": 21,
       "navigation-only": 12,
-      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18325,13 +18325,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-03T18:03:02+00:00",
+    "checkedAt": "2026-12-03T18:48:13+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-03T17:17:35+00:00",
-        "itemsValidatedAt": "2026-12-03T18:02:34+00:00",
+        "fetchedAt": "2026-12-03T18:47:50+00:00",
+        "itemsValidatedAt": "2026-12-03T18:47:50+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18339,8 +18339,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-03T18:02:34+00:00",
-        "itemsValidatedAt": "2026-12-03T18:02:34+00:00",
+        "fetchedAt": "2026-12-03T18:47:50+00:00",
+        "itemsValidatedAt": "2026-12-03T18:47:50+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18468,7 +18468,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 14,
+        "originalCount": 13,
         "providers": [
           "AIHOT",
           "AIPick"
