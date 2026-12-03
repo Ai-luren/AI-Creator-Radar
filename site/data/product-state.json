@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-02T23:48:00+00:00",
+  "checkedAt": "2026-12-03T00:18:20+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2174,12 +2174,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T23:03:00+00:00",
-      "lastSuccessAt": "2026-12-02T23:03:00+00:00",
+      "checkedAt": "2026-12-03T00:18:20+00:00",
+      "lastSuccessAt": "2026-12-03T00:18:20+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T00:03:00.084051+00:00",
+      "nextAttemptAt": "2026-12-03T01:18:20.208458+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -2695,7 +2695,7 @@
           "product": {
             "providerId": "deepseek",
             "productId": "deepseek/deepseek-v4.1-flash-1017:tee",
-            "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (tee)",
+            "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)",
             "providerRecordCreatedAt": "2026-10-17T08:27:04+00:00"
           },
           "firstSeenAt": "2026-12-02T21:32:58+00:00",
@@ -5105,7 +5105,7 @@
           "product": {
             "providerId": "z-ai",
             "productId": "z-ai/glm-5.3-flash:tee",
-            "name": "Z.ai: GLM 5.3 Flash (tee)",
+            "name": "Z.ai: GLM 5.3 Flash (TEE)",
             "providerRecordCreatedAt": "2026-08-26T13:59:01+00:00"
           },
           "firstSeenAt": "2026-12-02T21:32:58+00:00",
@@ -5292,12 +5292,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T23:03:00+00:00",
-      "lastSuccessAt": "2026-12-02T23:03:00+00:00",
+      "checkedAt": "2026-12-03T00:18:20+00:00",
+      "lastSuccessAt": "2026-12-03T00:18:20+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T00:03:00.084051+00:00",
+      "nextAttemptAt": "2026-12-03T01:18:20.208458+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5640,16 +5640,71 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-02T23:03:00+00:00",
-      "lastSuccessAt": "2026-12-02T23:03:00+00:00",
+      "checkedAt": "2026-12-03T00:18:20+00:00",
+      "lastSuccessAt": "2026-12-03T00:18:20+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T00:03:00.084051+00:00",
+      "nextAttemptAt": "2026-12-03T01:18:20.208458+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "d74dd23b6b09c303c99b825c21f94e93043cb92dc61c872e6b4eed773df31a1e",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "catalog-metadata-changed",
+      "observedAt": "2026-12-03T00:18:20+00:00",
+      "productKey": "deepseek|deepseek/deepseek-v4.1-flash-1017:tee",
+      "product": {
+        "providerId": "deepseek",
+        "productId": "deepseek/deepseek-v4.1-flash-1017:tee",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (TEE)",
+        "providerRecordCreatedAt": "2026-10-17T08:27:04+00:00"
+      },
+      "previousProduct": {
+        "providerId": "deepseek",
+        "productId": "deepseek/deepseek-v4.1-flash-1017:tee",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1017 (tee)",
+        "providerRecordCreatedAt": "2026-10-17T08:27:04+00:00"
+      },
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "2185c78deecce2c8f827b1ae9b222a667b1c6f0da9d39f64f39d4f8b66d6f78a",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "catalog-metadata-changed",
+      "observedAt": "2026-12-03T00:18:20+00:00",
+      "productKey": "z-ai|z-ai/glm-5.3-flash:tee",
+      "product": {
+        "providerId": "z-ai",
+        "productId": "z-ai/glm-5.3-flash:tee",
+        "name": "Z.ai: GLM 5.3 Flash (TEE)",
+        "providerRecordCreatedAt": "2026-08-26T13:59:01+00:00"
+      },
+      "previousProduct": {
+        "providerId": "z-ai",
+        "productId": "z-ai/glm-5.3-flash:tee",
+        "name": "Z.ai: GLM 5.3 Flash (tee)",
+        "providerRecordCreatedAt": "2026-08-26T13:59:01+00:00"
+      },
+      "identity": {
+        "modelFamilyId": "glm",
+        "modelVersionId": "5-3-flash"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "a28b4e58a97adbbec44f32a265969a48d6fd16428c0835095683f3f2b2778a01",
       "sourceId": "openrouter-models",
@@ -6926,9 +6981,9 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 53,
+    "successfulThisRun": 3,
+    "newEvents": 2,
+    "retainedEvents": 55,
     "listedEntries": 539
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."

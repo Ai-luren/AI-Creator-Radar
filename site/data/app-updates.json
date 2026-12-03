@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-02T23:47:56+00:00",
+  "checkedAt": "2026-12-03T00:18:18+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -5281,18 +5281,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T10:18:00+00:00",
-          "lastObservedAt": "2026-12-02T11:48:22+00:00",
+          "lastObservedAt": "2026-12-03T00:18:18+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-02T11:48:22+00:00",
-      "lastSuccessAt": "2026-12-02T11:48:22+00:00",
+      "checkedAt": "2026-12-03T00:18:18+00:00",
+      "lastSuccessAt": "2026-12-03T00:18:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T23:48:22.591159+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-03T12:18:18.709762+00:00"
     },
     {
       "id": "gemini-ios-us",
@@ -5311,18 +5310,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-28T08:59:03+00:00",
-          "lastObservedAt": "2026-12-02T11:48:22+00:00",
+          "lastObservedAt": "2026-12-03T00:18:18+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-02T11:48:22+00:00",
-      "lastSuccessAt": "2026-12-02T11:48:22+00:00",
+      "checkedAt": "2026-12-03T00:18:18+00:00",
+      "lastSuccessAt": "2026-12-03T00:18:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-02T23:48:22.591159+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-03T12:18:18.709762+00:00"
     },
     {
       "id": "gemini-app-updates",
@@ -6981,9 +6979,10 @@
       "lastSuccessAt": "2026-12-02T23:47:56+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T11:47:56.674450+00:00"
+      "nextAttemptAt": "2026-12-03T11:47:56.674450+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7004,9 +7003,10 @@
       "lastSuccessAt": "2026-12-02T23:47:56+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T11:47:56.674450+00:00"
+      "nextAttemptAt": "2026-12-03T11:47:56.674450+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-plugin-releases",
@@ -7799,7 +7799,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-02T23:47:56+00:00",
+    "checkedAt": "2026-12-03T00:18:18+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8002,27 +8002,27 @@
         "term": "Higgsfield",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-12-02T11:48:22+00:00",
+        "lastAttemptAt": "2026-12-03T00:18:18+00:00",
         "counts": {
-          "items": 16,
+          "items": 7,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 16,
+          "otherOriginalLinks": 7,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 14,
+          "exactTitleMatches": 7,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-01T23:17:49+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-12-02T11:48:22+00:00",
+        "countsObservedAt": "2026-12-03T00:18:18+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-03T00:18:18+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-02T23:48:22.591159+00:00",
+        "nextAttemptAt": "2026-12-03T12:18:18.709762+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-5573d7d8664e1df6\""
+        "etag": "W/\"v1-items-69550f84d3a7033d\""
       },
       {
         "id": "higgsfield-aipick",
@@ -8908,25 +8908,25 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-02T11:48:22+00:00",
+        "lastAttemptAt": "2026-12-03T00:18:18+00:00",
         "counts": {
-          "items": 15,
+          "items": 9,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 15,
+          "otherOriginalLinks": 9,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 11,
+          "exactTitleMatches": 5,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
-          "selectedModelIntegrations": 2,
+          "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-02T11:48:22+00:00",
+        "countsObservedAt": "2026-12-03T00:18:18+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-02T11:48:22+00:00",
+        "lastSuccessAt": "2026-12-03T00:18:18+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-02T23:48:22.591159+00:00",
+        "nextAttemptAt": "2026-12-03T12:18:18.709762+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-8513bb0c3fb9e35f\""
+        "etag": "W/\"v1-items-5c0c177ebf271fb2\""
       },
       {
         "id": "model-watch-1a73c4c196735b77d021-aihot",
@@ -9028,24 +9028,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-02T23:47:56+00:00",
-      "nextAttemptAt": "2026-12-03T00:12:56.674450+00:00"
+      "lastSuccessAt": "2026-12-03T00:18:18+00:00",
+      "nextAttemptAt": "2026-12-03T00:43:18.709762+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-02T23:47:56+00:00",
-        "nextAttemptAt": "2026-12-03T00:12:56.674450+00:00"
+        "lastSuccessAt": "2026-12-03T00:18:18+00:00",
+        "nextAttemptAt": "2026-12-03T00:43:18.709762+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-02T23:02:58+00:00",
-        "nextAttemptAt": "2026-12-02T23:27:58.774255+00:00"
+        "lastSuccessAt": "2026-12-03T00:18:18+00:00",
+        "nextAttemptAt": "2026-12-03T00:43:18.709762+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -18284,13 +18284,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-02T23:48:05+00:00",
+    "checkedAt": "2026-12-03T00:18:24+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-02T21:32:34+00:00",
-        "itemsValidatedAt": "2026-12-02T23:47:33+00:00",
+        "itemsValidatedAt": "2026-12-03T00:17:49+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18298,8 +18298,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-02T23:47:33+00:00",
-        "itemsValidatedAt": "2026-12-02T23:47:33+00:00",
+        "fetchedAt": "2026-12-03T00:17:49+00:00",
+        "itemsValidatedAt": "2026-12-03T00:17:49+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18311,7 +18311,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 9,
+        "originalCount": 12,
         "providers": [
           "AIPick"
         ],
@@ -18376,12 +18376,10 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 1,
-        "providers": [
-          "AIPick"
-        ],
+        "originalCount": 0,
+        "providers": [],
         "hotSourceMentionCount": 8,
-        "status": "original-observed"
+        "status": "hot-mention-only"
       },
       {
         "id": "wechat-search",
@@ -18427,7 +18425,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 20,
+        "originalCount": 18,
         "providers": [
           "AIHOT",
           "AIPick"
@@ -18573,7 +18571,9 @@
           "AIHOT",
           "AIPick"
         ],
-        "gaps": []
+        "gaps": [
+          "no-relevant-aggregate-sample"
+        ]
       },
       {
         "brand": "Renoise",
@@ -18581,10 +18581,10 @@
         "freshOfficialReads": 2,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
         "gaps": [
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
@@ -18594,11 +18594,11 @@
         "freshOfficialReads": 0,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
-          "AIPick"
+          "AIHOT"
         ],
         "gaps": [
           "official-source-missing",
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
