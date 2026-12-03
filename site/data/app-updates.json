@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-03T15:48:22+00:00",
+  "checkedAt": "2026-12-03T16:33:07+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -6965,12 +6965,13 @@
       "lastSuccessAt": "2026-12-03T15:48:22+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-04T15:48:22.171432+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aiguanchao-featured",
@@ -7811,7 +7812,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-03T15:48:22+00:00",
+    "checkedAt": "2026-12-03T16:33:07+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8490,27 +8491,27 @@
         "term": "MiniMax",
         "provider": "AIPick",
         "priority": 20,
-        "lastAttemptAt": "2026-12-02T15:48:04+00:00",
+        "lastAttemptAt": "2026-12-03T16:33:07+00:00",
         "counts": {
-          "items": 18,
-          "wechatOriginalLinks": 3,
-          "otherOriginalLinks": 15,
+          "items": 14,
+          "wechatOriginalLinks": 5,
+          "otherOriginalLinks": 9,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 14,
+          "exactTitleMatches": 11,
           "hasNextCursor": false,
           "selectedProductFeatures": 1,
           "selectedModelIntegrations": 0,
-          "selectedCreatorSignals": 0
+          "selectedCreatorSignals": 1
         },
-        "countsObservedAt": "2026-12-02T15:48:04+00:00",
+        "countsObservedAt": "2026-12-03T16:33:07+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-02T15:48:04+00:00",
+        "lastSuccessAt": "2026-12-03T16:33:07+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-03T15:48:04.610239+00:00",
+        "nextAttemptAt": "2026-12-04T16:33:07.445982+00:00",
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-c3707e10175b2396\""
+        "etag": "W/\"v1-items-7b0cee7cea84ad39\""
       },
       {
         "id": "midjourney-aihot",
@@ -8804,14 +8805,14 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-02T15:48:04+00:00",
+        "lastAttemptAt": "2026-12-03T16:33:07+00:00",
         "status": "observed",
         "error": null,
-        "nextAttemptAt": "2026-12-03T15:48:04.610239+00:00",
+        "nextAttemptAt": "2026-12-04T16:33:07.445982+00:00",
         "counts": {
-          "items": 1,
+          "items": 2,
           "wechatOriginalLinks": 1,
-          "otherOriginalLinks": 0,
+          "otherOriginalLinks": 1,
           "missingOriginalLinks": 0,
           "exactTitleMatches": 0,
           "hasNextCursor": false,
@@ -8819,10 +8820,10 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-02T15:48:04+00:00",
+        "countsObservedAt": "2026-12-03T16:33:07+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-9eea6bdd97866cb6\"",
-        "lastSuccessAt": "2026-12-02T15:48:04+00:00"
+        "etag": "W/\"v1-items-78370f1b51b7f4bf\"",
+        "lastSuccessAt": "2026-12-03T16:33:07+00:00"
       },
       {
         "id": "pixverse-products-aihot",
@@ -9040,21 +9041,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-03T15:48:22+00:00",
-      "nextAttemptAt": "2026-12-03T16:13:22.171432+00:00"
+      "lastSuccessAt": "2026-12-03T16:33:07+00:00",
+      "nextAttemptAt": "2026-12-03T16:58:07.445982+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-03T15:48:22+00:00",
-        "nextAttemptAt": "2026-12-03T16:13:22.171432+00:00"
+        "lastSuccessAt": "2026-12-03T16:33:07+00:00",
+        "nextAttemptAt": "2026-12-03T16:58:07.445982+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-03T15:48:22+00:00",
-        "nextAttemptAt": "2026-12-03T16:13:22.171432+00:00"
+        "lastSuccessAt": "2026-12-03T16:33:07+00:00",
+        "nextAttemptAt": "2026-12-03T16:58:07.445982+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9539,32 +9540,14 @@
     }
   ],
   "semanticSummaryStatus": {
-    "attemptDay": "2026-12-03",
+    "attemptDay": "2026-12-04",
     "requested": 8,
     "accepted": 0,
     "status": "provider-unavailable",
     "errorCode": "http-server-error"
   },
   "semanticModelSummaries": {},
-  "productDesignAnalysis": {
-    "d7ea6ca3c0008bda60de8b7300b2a9d7dcbafa7b00bf33e1999fb4fb44866ba0": {
-      "version": 3,
-      "input": {
-        "id": "d7ea6ca3c0008bda60de8b7300b2a9d7dcbafa7b00bf33e1999fb4fb44866ba0",
-        "day": "2026-11-27",
-        "brand": "LibTV",
-        "title": "LibTV Codex 插件 1.1.0 · 新增 libtv-use 顶层通用创作与模型路由技能",
-        "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
-        "basis": "新增 libtv-use 通用创作入口，统一生图、生视频、音频、多模型评测、画布及资产管理，并按意图分流到导演提案、白模运镜和配乐广告 Skill。"
-      },
-      "analysis": {
-        "id": "d7ea6ca3c0008bda60de8b7300b2a9d7dcbafa7b00bf33e1999fb4fb44866ba0",
-        "pain": "创作者在多模型工作流中频繁切换工具，导致意图理解偏差与资产管理碎片化，难以实现跨模态的统一创作。",
-        "idea": "Renoise构建智能路由Agent，根据自然语言意图自动分发任务至导演提案、运镜或配乐模型，实现创作流程的自动化闭环。",
-        "test": "对比手动分发任务与Renoise自动路由的效率，测量用户在完成同一多模态项目时，手动干预模型选择的次数与任务完成时间。"
-      }
-    }
-  },
+  "productDesignAnalysis": {},
   "productAnalysisStatus": {
     "version": 3,
     "attemptDay": "2026-12-01",
@@ -9577,8 +9560,8 @@
   },
   "semanticHotDigest": {
     "version": 2,
-    "attemptDay": "2026-12-03",
-    "fingerprint": "2158a214a675d13242646d6f8117f1f36308cc752fc01daff074742432f9ec60",
+    "attemptDay": "2026-12-04",
+    "fingerprint": "346818be4b423669d68d6e1d7fc4e16560f07bb096302ce334a2b8216832e599",
     "requested": 16,
     "status": "provider-unavailable",
     "groups": [],
@@ -9656,46 +9639,6 @@
       "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
       "hash": "3263775612cd35e526022e33f5e3859ca17a6713d39ea3ceb0648b57b6565191",
       "body": "In newer projects, generate audio with lyrics or dialogue using audio and video references, or one image on its own. Pure music and sound effects are not yet supported."
-    },
-    {
-      "id": "d2ebc239d39ecf409ae7ae33be2b49285d0fdcacb8d2873ba7c7829b084bc9f3",
-      "day": "2026-11-27",
-      "title": "Choose media before signing in",
-      "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-      "hash": "89cc3b1e9a53eaed8badfd9d88d12ef854001e9e5f3688dd340eb4f83a0af81d",
-      "body": "Select media on a model page and continue after signing in. The video upscaler also restores the selected video and settings after sign-in. The video upscaler, color grading, and subtitle remover also support previewing before sign-in and restoring the video and settings afterward."
-    },
-    {
-      "id": "a91d3fcddee10c6c31474e4e918cf8ab2964beaab55caf61fe40aefccb1c879c",
-      "day": "2026-11-27",
-      "title": "Turn a sample into a 4K final",
-      "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-      "hash": "2fb41f0852a97b1f4702423840265b43bb0b40a87bd626086e28048452a5fdd5",
-      "body": "Choose 1080p or 4K for a final version of a Seedance sample when supported by the model. Options and prices depend on the model and subscription eligibility."
-    },
-    {
-      "id": "a326f1199a6bfa28800040599d252820c073b124588c15e591814833e605afb5",
-      "day": "2026-11-27",
-      "title": "Sign in with Apple",
-      "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-      "hash": "6bd1ebe1b585b2e7f55edaf82ec74a8aae5bffdbbd96c4334c5deec950fc25fe",
-      "body": "Use Apple to sign in or register on the web. An existing email conflict requires account ownership verification."
-    },
-    {
-      "id": "575de00dd8bf40b52643bc51b4b2946bfd0f68b4cee6125aa1e7f793822edb23",
-      "day": "2026-11-27",
-      "title": "Standalone video subtitle removal",
-      "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-      "hash": "b9e5f713c9d44070f290d9b8fe78fe09bcc096e25fdba74f86c09f773d6a61a3",
-      "body": "Upload a video, choose an erasing mode, review the credit quote, and download the processed result."
-    },
-    {
-      "id": "22f36fcc8fb0f594dbe2e65d396e427b5c8c78339338619a471a15f1093b47b5",
-      "day": "2026-11-27",
-      "title": "Standalone video color grading",
-      "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
-      "hash": "02c4df75b26e6fbc158893fc22d9b131dc1849212b2a3af86043522285a95515",
-      "body": "Upload a video and preview basic adjustments and presets; sign in to apply the grade."
     }
   ],
   "propagationSources": {
@@ -18288,7 +18231,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18296,12 +18239,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 20,
+      "interval-cooldown": 21,
       "navigation-only": 12,
-      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18347,13 +18289,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-03T15:48:29+00:00",
+    "checkedAt": "2026-12-03T16:33:12+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-03T15:02:50+00:00",
-        "itemsValidatedAt": "2026-12-03T15:47:44+00:00",
+        "fetchedAt": "2026-12-03T16:32:49+00:00",
+        "itemsValidatedAt": "2026-12-03T16:32:49+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18361,8 +18303,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-03T15:47:44+00:00",
-        "itemsValidatedAt": "2026-12-03T15:47:44+00:00",
+        "fetchedAt": "2026-12-03T16:32:49+00:00",
+        "itemsValidatedAt": "2026-12-03T16:32:49+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18374,7 +18316,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 11,
+        "originalCount": 15,
         "providers": [
           "AIPick"
         ],
@@ -18459,7 +18401,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 4,
+        "originalCount": 3,
         "providers": [
           "AIPick"
         ],
@@ -18490,12 +18432,12 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 18,
+        "originalCount": 14,
         "providers": [
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 12,
+        "hotSourceMentionCount": 11,
         "status": "original-observed"
       },
       {
@@ -18538,7 +18480,7 @@
     "policy": "Distinct recent selected original-link pointers in available snapshots, not direct platform access, verified update facts or exhaustive coverage. Hot source-name mentions are separate; zero is no sample observation, not an outage."
   },
   "competitorGapDiagnostics": {
-    "day": "2026-12-03",
+    "day": "2026-12-04",
     "brands": [
       {
         "brand": "Higgsfield",

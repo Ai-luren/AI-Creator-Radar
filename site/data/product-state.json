@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-03T15:48:26+00:00",
+  "checkedAt": "2026-12-03T16:33:09+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2174,12 +2174,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-03T15:03:31+00:00",
-      "lastSuccessAt": "2026-12-03T15:03:31+00:00",
+      "checkedAt": "2026-12-03T16:33:09+00:00",
+      "lastSuccessAt": "2026-12-03T16:33:09+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T16:03:31.505794+00:00",
+      "nextAttemptAt": "2026-12-03T17:33:09.047199+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -3299,6 +3299,16 @@
             "providerRecordCreatedAt": "2026-05-31T16:36:14+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
+        "minimax|minimax/minimax-m4": {
+          "product": {
+            "providerId": "minimax",
+            "productId": "minimax/minimax-m4",
+            "name": "MiniMax: MiniMax M4",
+            "providerRecordCreatedAt": "2026-12-03T15:24:49+00:00"
+          },
+          "firstSeenAt": "2026-12-03T16:33:09+00:00",
           "missingChecks": 0
         },
         "moonshotai|moonshotai/kimi-k2.5": {
@@ -5292,12 +5302,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-03T15:03:31+00:00",
-      "lastSuccessAt": "2026-12-03T15:03:31+00:00",
+      "checkedAt": "2026-12-03T16:33:09+00:00",
+      "lastSuccessAt": "2026-12-03T16:33:09+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T16:03:31.505794+00:00",
+      "nextAttemptAt": "2026-12-03T17:33:09.047199+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5640,16 +5650,37 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-03T15:03:31+00:00",
-      "lastSuccessAt": "2026-12-03T15:03:31+00:00",
+      "checkedAt": "2026-12-03T16:33:09+00:00",
+      "lastSuccessAt": "2026-12-03T16:33:09+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T16:03:31.505794+00:00",
+      "nextAttemptAt": "2026-12-03T17:33:09.047199+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "c868a83b2bd0b698034353f17f273cdcae5caf1117958f8e15fba2995d625135",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-03T16:33:09+00:00",
+      "productKey": "minimax|minimax/minimax-m4",
+      "product": {
+        "providerId": "minimax",
+        "productId": "minimax/minimax-m4",
+        "name": "MiniMax: MiniMax M4",
+        "providerRecordCreatedAt": "2026-12-03T15:24:49+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "d74dd23b6b09c303c99b825c21f94e93043cb92dc61c872e6b4eed773df31a1e",
       "sourceId": "openrouter-models",
@@ -6981,10 +7012,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 55,
-    "listedEntries": 539
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 56,
+    "listedEntries": 540
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
