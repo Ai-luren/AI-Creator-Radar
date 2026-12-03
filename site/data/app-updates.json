@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-03T17:17:55+00:00",
+  "checkedAt": "2026-12-03T18:02:55+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -57,18 +57,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T07:17:48+00:00",
-          "lastObservedAt": "2026-12-03T11:18:13+00:00",
+          "lastObservedAt": "2026-12-03T18:02:55+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-03T11:18:13+00:00",
-      "lastSuccessAt": "2026-12-03T11:18:13+00:00",
+      "checkedAt": "2026-12-03T18:02:55+00:00",
+      "lastSuccessAt": "2026-12-03T18:02:55+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-03T17:18:13.706493+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-04T00:02:55.688213+00:00"
     },
     {
       "id": "higgsfield-changelog",
@@ -7723,9 +7722,10 @@
       "lastSuccessAt": "2026-12-03T17:17:55+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T05:17:55.862701+00:00"
+      "nextAttemptAt": "2026-12-04T05:17:55.862701+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "updream-home",
@@ -7828,7 +7828,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-03T17:17:55+00:00",
+    "checkedAt": "2026-12-03T18:02:55+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8971,13 +8971,13 @@
         "publisherCalendarDay": "2026-11-30",
         "watchLead": true,
         "queuedAt": "2026-11-30T13:03:07+00:00",
-        "lastAttemptAt": "2026-12-03T05:18:09+00:00",
+        "lastAttemptAt": "2026-12-03T18:02:55+00:00",
         "counts": {
-          "items": 9,
+          "items": 10,
           "wechatOriginalLinks": 3,
-          "otherOriginalLinks": 6,
+          "otherOriginalLinks": 7,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 9,
+          "exactTitleMatches": 10,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
@@ -8996,14 +8996,14 @@
             "ShotLab": 0
           }
         },
-        "countsObservedAt": "2026-12-01T21:48:09+00:00",
+        "countsObservedAt": "2026-12-03T18:02:55+00:00",
         "queryLaneVersion": 3,
-        "status": "unchanged",
-        "lastSuccessAt": "2026-12-03T05:18:09+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-03T18:02:55+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-03T17:18:09.194759+00:00",
+        "nextAttemptAt": "2026-12-04T06:02:55.688213+00:00",
         "publisherUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
-        "etag": "W/\"v1-items-76af1ec5f47046a3\""
+        "etag": "W/\"v1-items-30ac9da0777281ff\""
       },
       {
         "id": "model-watch-1a73c4c196735b77d021-aipick",
@@ -9019,59 +9019,59 @@
         "publisherCalendarDay": "2026-11-30",
         "watchLead": true,
         "queuedAt": "2026-11-30T13:03:07+00:00",
-        "lastAttemptAt": "2026-12-03T05:18:09+00:00",
+        "lastAttemptAt": "2026-12-03T18:02:55+00:00",
         "counts": {
           "items": 30,
-          "wechatOriginalLinks": 2,
-          "otherOriginalLinks": 28,
+          "wechatOriginalLinks": 0,
+          "otherOriginalLinks": 30,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 21,
+          "exactTitleMatches": 19,
           "hasNextCursor": true,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
-          "selectedCreatorSignals": 0,
+          "selectedCreatorSignals": 1,
           "modelWatchBrandMentions": {
             "Higgsfield": 0,
             "LibTV": 0,
             "TapNow": 0,
             "OiiOii": 0,
             "Flova": 0,
-            "即梦": 2,
+            "即梦": 4,
             "Dreamina": 0,
-            "Gemini": 1,
+            "Gemini": 0,
             "Renoise": 0,
             "Updream": 0,
             "ShotLab": 0
           }
         },
-        "countsObservedAt": "2026-12-03T05:18:09+00:00",
+        "countsObservedAt": "2026-12-03T18:02:55+00:00",
         "queryLaneVersion": 3,
         "status": "observed",
-        "lastSuccessAt": "2026-12-03T05:18:09+00:00",
+        "lastSuccessAt": "2026-12-03T18:02:55+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-03T17:18:09.194759+00:00",
+        "nextAttemptAt": "2026-12-04T06:02:55.688213+00:00",
         "publisherUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
-        "etag": "W/\"v1-items-7638a778bbc82b78\""
+        "etag": "W/\"v1-items-6a257c85b711f947\""
       }
     ],
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-03T17:17:55+00:00",
-      "nextAttemptAt": "2026-12-03T17:42:55.862701+00:00"
+      "lastSuccessAt": "2026-12-03T18:02:55+00:00",
+      "nextAttemptAt": "2026-12-03T18:27:55.688213+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-03T17:17:55+00:00",
-        "nextAttemptAt": "2026-12-03T17:42:55.862701+00:00"
+        "lastSuccessAt": "2026-12-03T18:02:55+00:00",
+        "nextAttemptAt": "2026-12-03T18:27:55.688213+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-03T17:17:55+00:00",
-        "nextAttemptAt": "2026-12-03T17:42:55.862701+00:00"
+        "lastSuccessAt": "2026-12-03T18:02:55+00:00",
+        "nextAttemptAt": "2026-12-03T18:27:55.688213+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -18280,7 +18280,7 @@
       "source-circuit-open": 1
     },
     "attemptedDirectSources": 1,
-    "newObservedRecords": 1,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -18325,13 +18325,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-03T17:18:02+00:00",
+    "checkedAt": "2026-12-03T18:03:02+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-03T17:17:35+00:00",
-        "itemsValidatedAt": "2026-12-03T17:17:35+00:00",
+        "itemsValidatedAt": "2026-12-03T18:02:34+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18339,8 +18339,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-03T17:17:36+00:00",
-        "itemsValidatedAt": "2026-12-03T17:17:36+00:00",
+        "fetchedAt": "2026-12-03T18:02:34+00:00",
+        "itemsValidatedAt": "2026-12-03T18:02:34+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
