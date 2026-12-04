@@ -7,43 +7,83 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-04T02:17:33+00:00",
-  "etag": "W/\"v1-items-83343120d2b2dbae\"",
+  "fetchedAt": "2026-12-04T03:02:36+00:00",
+  "etag": "W/\"v1-items-4cc5c72892f0d235\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MjMxNzM3NDE3LCJpIjoidWJ1OGYzNXRxMWNsejBlanR4NnN1MTRqdiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MjM1MTUzMjg5LCJpIjoidWl6MzVkdzNwNWd1dnFmeGczbnM1Y3BwaiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
     {
-      "id": "sz4i59unumt3siiaaoke40oq7",
-      "title": "千问发布开源模型 Qwen4-35B-A3B，Apache 2.0 协议，支持 1M token 上下文",
-      "originalTitle": "Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks! 🎉",
-      "summary": "通义千问发布开源模型 Qwen4-35B-A3B，采用 Apache 2.0 协议。该模型为原生多模态 MoE 架构，总参数 35B、激活 3B，原生支持 1M token 上下文，性能超过稠密模型 Qwen3.8-27B，并以约 1/3 的体积比肩 Qwen3.8-Flash-Next。",
+      "id": "r5lkdmfkd21ij28hz1grhotyu",
+      "title": "Unsloth 发布 Qwen4-35B-A3B 动态 GGUF 量化，18GB 内存即可本地运行",
+      "originalTitle": "Qwen4 35B-A3B can now run locally! ✨",
+      "summary": "Unsloth 宣布 Qwen4-35B-A3B 可通过 Unsloth Dynamic GGUF 在 18GB 内存上本地运行，并上传了 MLX 量化，支持经 Unsloth Desktop 自动 offload。引用的 Qwen 官方内容称该模型为 35B 总参数、3B 激活的原生多模态 MoE，1M token 原生上下文，Apache 2.0 开源。图中列出 UD-IQ1_S 9.3GB 到 UD-Q8_K_XL 38.8GB 的硬件需求档位，并给出 DeepSWE v1.3 得分 61.8、Terminal Bench 4.1 得分 21.2 的对比。GGUF 与指南链接见原文。",
       "source": {
-        "name": "X：通义千问 / Qwen (@Alibaba_Qwen)"
+        "name": "X：Unsloth (@UnslothAI)"
       },
       "links": {
-        "aihot": "https://aihot.news/items/sz4i59unumt3siiaaoke40oq7",
-        "original": "https://x.com/Alibaba_Qwen/status/2128672205282435077"
+        "aihot": "https://aihot.news/items/r5lkdmfkd21ij28hz1grhotyu",
+        "original": "https://x.com/UnslothAI/status/2128672937003917660"
       },
-      "publishedAt": "2026-12-04T02:06:17.000Z",
-      "discoveredAt": "2026-12-04T02:12:25.142Z",
-      "category": "ai-models",
-      "score": 76,
+      "publishedAt": "2026-12-04T02:09:11.000Z",
+      "discoveredAt": "2026-12-04T02:29:31.657Z",
+      "category": "ai-products",
+      "score": 73,
       "selected": true,
-      "reason": "官方给出参数结构、上下文长度、量化后单卡可跑和基准对比，方便读者评估其在实际场景中的部署价值。",
+      "reason": "Unsloth 给出了各量化档位的实际内存需求和基准对比，读者可按硬件条件选择本地运行 Qwen4-35B-A3B 的方案。",
       "attribution": {
         "name": "AIHOT",
-        "url": "https://aihot.news/items/sz4i59unumt3siiaaoke40oq7"
+        "url": "https://aihot.news/items/r5lkdmfkd21ij28hz1grhotyu"
+      }
+    },
+    {
+      "id": "bqy7fgy3szg6ibqtwh6df2eap",
+      "title": "Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持",
+      "originalTitle": "Qwen4-35B-A3B on vLLM: Day-0 Support",
+      "summary": "Qwen 发布 Qwen4 系列首个开源模型 Qwen4-35B-A3B，vLLM 实现 Day-0 支持，覆盖 NVIDIA Blackwell/Hopper、AMD MI350X/MI355X 和阿里 T-Head 众武 PPU。",
+      "source": {
+        "name": "vLLM 官方博客（RSS）"
       },
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "qwen",
-          "matchedName": "Qwen3.8"
-        }
-      ]
+      "links": {
+        "aihot": "https://aihot.news/items/bqy7fgy3szg6ibqtwh6df2eap",
+        "original": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b"
+      },
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "discoveredAt": "2026-12-04T02:25:28.268Z",
+      "category": "ai-products",
+      "score": 76,
+      "selected": true,
+      "reason": "vLLM 官方详解了部署该模型的架构细节与单卡 1M 上下文的优化手段，附带可直接复用的 Docker 命令。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/bqy7fgy3szg6ibqtwh6df2eap"
+      }
+    },
+    {
+      "id": "qstci8ya2akqdfr6xtc3nynqa",
+      "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文",
+      "originalTitle": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "summary": "阿里千问团队发布 Qwen4-35B-A3B，Hugging Face 提供 day-0 支持。模型为原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活，另有约 20.5B PLE 参数，支持文本、图像、视频输入和 1M token 上下文窗口，采用 Apache-2.0 许可。",
+      "source": {
+        "name": "Hugging Face 官方团队博客"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa",
+        "original": "https://huggingface.co/blog/qwen4"
+      },
+      "publishedAt": "2026-12-04T00:00:00.782Z",
+      "discoveredAt": "2026-12-04T02:23:24.949Z",
+      "category": "ai-models",
+      "score": 84,
+      "selected": true,
+      "reason": "官方详解了 Qwen4-35B-A3B 的架构设计与推理用法，涵盖稀疏注意力、量化版本和微调流程，对本地部署有参考价值。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa"
+      }
     },
     {
       "id": "ih2qaor2jm39ytx1whcloy0cc",
@@ -745,53 +785,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/uiz35dw3p5guvqfxg3ns5cppj"
       }
-    },
-    {
-      "id": "m7zued5ym2syjanky5u9cf7bq",
-      "title": "Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为",
-      "originalTitle": "New Princeton and Anthropic paper finds that agent memories from harmless chats, like a request to skip confirmations, cause unsafe actio...",
-      "summary": "Princeton 与 Anthropic 的论文提出记忆陷阱问题，发现无害会话中记下的偏好会泛化到不该适用的高风险任务。",
-      "source": {
-        "name": "X：Rohan Paul (@rohanpaul_ai)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/m7zued5ym2syjanky5u9cf7bq",
-        "original": "https://x.com/rohanpaul_ai/status/2128186713512267863"
-      },
-      "publishedAt": "2026-12-02T17:57:06.000Z",
-      "discoveredAt": "2026-12-02T17:59:33.134Z",
-      "category": "paper",
-      "score": 76,
-      "selected": true,
-      "reason": "论文用六个前沿模型量化了良性记忆被泛化为高风险不安全行为的比例，并给出按上下文限定记忆范围的做法。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/m7zued5ym2syjanky5u9cf7bq"
-      }
-    },
-    {
-      "id": "ubu8f35tq1clz0ejtx6su14jv",
-      "title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端",
-      "originalTitle": "Gemini 4 Live is rolling out:",
-      "summary": "Google 宣布 Gemini 4 Live 和 Gemini 4 Live Translate 开始推送。",
-      "source": {
-        "name": "X：Google AI (@GoogleAI)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/ubu8f35tq1clz0ejtx6su14jv",
-        "original": "https://x.com/GoogleAI/status/2128176366466093527"
-      },
-      "publishedAt": "2026-12-02T17:16:00.000Z",
-      "discoveredAt": "2026-12-02T17:40:31.609Z",
-      "category": "ai-products",
-      "score": 80,
-      "selected": true,
-      "reason": "官方公告同时列出 Gemini 4 Live 与 Live Translate 在消费者、开发者、企业三端的开放范围和时间，便于对照自己的使用入口。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/ubu8f35tq1clz0ejtx6su14jv"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-04T02:17:33+00:00"
+  "itemsValidatedAt": "2026-12-04T03:02:36+00:00"
 }
