@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-04T16:18:13+00:00",
+  "checkedAt": "2026-12-04T17:03:04+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2060,7 +2060,7 @@
       "lastSuccessAt": "2026-12-04T16:18:13+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-04T22:18:13.261452+00:00",
       "role": "competitor",
@@ -2074,7 +2074,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-changelog",
@@ -3894,12 +3895,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-04T16:18:13+00:00",
       "lastSuccessAt": "2026-12-04T16:18:13+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T22:18:13.261452+00:00"
+      "nextAttemptAt": "2026-12-04T22:18:13.261452+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -4605,7 +4607,7 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-04T16:18:13+00:00",
       "lastSuccessAt": "2026-12-04T16:18:13+00:00",
       "error": null,
@@ -4613,7 +4615,8 @@
       "nextAttemptAt": "2026-12-04T22:18:13.261452+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-entry",
@@ -5232,13 +5235,14 @@
       "lastSuccessAt": "2026-12-04T16:18:13+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-04T22:18:13.261452+00:00",
       "surfaceParserVersion": 2,
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-models-entry",
@@ -5743,12 +5747,13 @@
       "lastSuccessAt": "2026-12-04T16:18:13+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-04T22:18:13.261452+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-codex-plugin",
@@ -6815,9 +6820,10 @@
       "lastSuccessAt": "2026-12-04T16:18:13+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T22:18:13.261452+00:00"
+      "nextAttemptAt": "2026-12-04T22:18:13.261452+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -6982,12 +6988,13 @@
       "lastSuccessAt": "2026-12-04T16:18:13+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-05T16:18:13.261452+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aiguanchao-featured",
@@ -7531,9 +7538,10 @@
       "lastSuccessAt": "2026-12-04T16:18:13+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T22:18:13.261452+00:00"
+      "nextAttemptAt": "2026-12-04T22:18:13.261452+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -7859,7 +7867,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-04T16:18:13+00:00",
+    "checkedAt": "2026-12-04T17:03:04+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8594,27 +8602,27 @@
         "term": "Midjourney",
         "provider": "AIPick",
         "priority": 20,
-        "lastAttemptAt": "2026-12-03T15:48:22+00:00",
+        "lastAttemptAt": "2026-12-04T17:03:04+00:00",
         "counts": {
-          "items": 11,
+          "items": 13,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 11,
+          "otherOriginalLinks": 13,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 10,
+          "exactTitleMatches": 11,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-03T15:48:22+00:00",
+        "countsObservedAt": "2026-12-04T17:03:04+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-03T15:48:22+00:00",
+        "lastSuccessAt": "2026-12-04T17:03:04+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-04T15:48:22.171432+00:00",
+        "nextAttemptAt": "2026-12-05T17:03:04.355704+00:00",
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-ac91375f807ed059\""
+        "etag": "W/\"v1-items-26d9db08b2fa8387\""
       },
       {
         "id": "elevenlabs-aihot",
@@ -8763,7 +8771,7 @@
         "term": "SeedAudio",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-04T04:32:50+00:00",
+        "lastAttemptAt": "2026-12-04T17:03:04+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -8777,9 +8785,9 @@
         },
         "countsObservedAt": "2026-12-01T14:03:12+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-04T04:32:50+00:00",
+        "lastSuccessAt": "2026-12-04T17:03:04+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-04T16:32:50.971794+00:00",
+        "nextAttemptAt": "2026-12-05T05:03:04.355704+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9088,21 +9096,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-04T16:18:13+00:00",
-      "nextAttemptAt": "2026-12-04T16:43:13.261452+00:00"
+      "lastSuccessAt": "2026-12-04T17:03:04+00:00",
+      "nextAttemptAt": "2026-12-04T17:28:04.355704+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-04T16:18:13+00:00",
-        "nextAttemptAt": "2026-12-04T16:43:13.261452+00:00"
+        "lastSuccessAt": "2026-12-04T17:03:04+00:00",
+        "nextAttemptAt": "2026-12-04T17:28:04.355704+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-04T16:18:13+00:00",
-        "nextAttemptAt": "2026-12-04T16:43:13.261452+00:00"
+        "lastSuccessAt": "2026-12-04T17:03:04+00:00",
+        "nextAttemptAt": "2026-12-04T17:28:04.355704+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9630,27 +9638,6 @@
             "timestamp": "2026-12-04T15:00:35.000Z",
             "story": false,
             "description": "ElevenLabs 发布 Image & Video API，开发者可从自己的应用一次调用跑完整条创作流水线并拿回成片，语音、音乐和音效内置在同一流程中。创意团队可在 Flows 中可视化搭建流水线，开发者则能用新输入从应用触发。Flows 还新增 Studio 节点即 Studio 视频编辑器，可在 Flow 内直接编辑时间线、旁白和音乐。"
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "字节跳动发布 Seed Audio 1.5 并接入即梦与剪映",
-          "summary": "据报道，字节跳动正式发布 Seed Audio 1.5 模型，该模型已接入即梦 AI 及剪映平台，进一步丰富了其创作工具的音频生成能力。",
-          "members": [
-            "AIPick:x57qlkk6byp5a5co81adcdyuw"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:x57qlkk6byp5a5co81adcdyuw",
-            "provider": "AIPick",
-            "itemId": "x57qlkk6byp5a5co81adcdyuw",
-            "title": "字节发布 Seed Audio 1.5，接入即梦、剪映",
-            "url": "https://aipick.news/story/2b8ba0b9-3c58-4e46-84a7-e03bd2b2cdc2",
-            "timestamp": "2026-12-04T08:00:00.000Z",
-            "story": true,
-            "description": ""
           }
         ]
       },
@@ -18388,7 +18375,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 8,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18396,13 +18383,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 12,
+      "interval-cooldown": 20,
       "navigation-only": 12,
-      "read-success": 8,
       "source-circuit-open": 2
     },
-    "attemptedDirectSources": 8,
-    "newObservedRecords": 1,
+    "attemptedDirectSources": 0,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -18424,18 +18410,6 @@
     {
       "modelFamilyId": "seed-audio",
       "modelName": "Seed Audio 1.5",
-      "brand": "即梦",
-      "title": "实测即梦 Seed Audio 1.5：无声视频一键识别配音与音效",
-      "url": "https://www.douyin.com/video/7715062625243393122",
-      "reportPublishedAt": "2026-12-03T13:03:17.000Z",
-      "providers": [
-        "AIPick"
-      ],
-      "claimType": "aggregate-model-watch-lead"
-    },
-    {
-      "modelFamilyId": "seed-audio",
-      "modelName": "Seed Audio 1.5",
       "brand": "OiiOii",
       "title": "Seed Audio 1.5 登陆 OiiOii，可看画面生成对白、音效与配乐",
       "url": "https://www.douyin.com/video/7715052225302629695",
@@ -18447,13 +18421,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-04T16:18:33+00:00",
+    "checkedAt": "2026-12-04T17:03:09+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-04T12:47:40+00:00",
-        "itemsValidatedAt": "2026-12-04T16:17:51+00:00",
+        "fetchedAt": "2026-12-04T17:02:46+00:00",
+        "itemsValidatedAt": "2026-12-04T17:02:46+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18461,8 +18435,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-04T16:17:51+00:00",
-        "itemsValidatedAt": "2026-12-04T16:17:51+00:00",
+        "fetchedAt": "2026-12-04T17:02:46+00:00",
+        "itemsValidatedAt": "2026-12-04T17:02:46+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18474,7 +18448,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 17,
+        "originalCount": 16,
         "providers": [
           "AIPick"
         ],
@@ -18560,7 +18534,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 2,
+        "originalCount": 1,
         "providers": [
           "AIPick"
         ],
@@ -18589,7 +18563,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 14,
+        "originalCount": 15,
         "providers": [
           "AIHOT",
           "AIPick"
