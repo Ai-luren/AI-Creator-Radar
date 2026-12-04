@@ -6,13 +6,36 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-04T20:47:44+00:00",
-  "checkedAt": "2026-12-04T20:47:44+00:00",
+  "fetchedAt": "2026-12-04T21:32:35+00:00",
+  "checkedAt": "2026-12-04T21:32:35+00:00",
   "etags": {
-    "items": "W/\"v1-items-649d8f5e58e944bf\"",
-    "hotTopics": "W/\"v1-hot-018813616a0e4c2d\""
+    "items": "W/\"v1-items-d1a61dbebb596a0b\"",
+    "hotTopics": "W/\"v1-hot-5c19b870d8466283\""
   },
   "items": [
+    {
+      "id": "zgvvti84klhpjocn6ekqmr3ka",
+      "title": "Salesforce 发布开源语音理解与推理模型 SOV-Omni-1-Mini",
+      "originalTitle": "Voice is becoming the way people work with AI. Real conversations are messy. People interrupt, correct themselves mid-sentence, add a constraint three turns later, and talk over background noise. A model has to follow all of that from speech alone. We just released SOV-Omni-1-Mini, an open-weight (Apache 2.0) speech understanding and reasoning model. It understands what people say, reasons over the conversation in real time, and acts on it. One model does both the speech recognition and the reasoning (a speech encoder paired with a Gemma 4 31B backbone), so nothing gets lost in a handoff between separate systems. Developers can use it two ways: 1. Speech-to-action: a person states a request, and the model works out the steps and calls the tools, like updating a CRM record by voice. 2. Speech-to-speech: the model interprets each turn and writes the reply, and the text-to-speech model of your choice speaks it. On Scale AI’s Audio MultiChallenge, which tests multi-turn conversations with",
+      "summary": "Salesforce 发布开源权重（Apache 2.0）语音理解与推理模型 SOV-Omni-1-Mini，由语音编码器搭配 Gemma 4 31B 骨干，在同一模型内完成语音识别与实时推理。",
+      "source": {
+        "name": "X · Salesforce AI Research"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/zgvvti84klhpjocn6ekqmr3ka",
+        "original": "https://x.com/salesforce/status/2128945306309988731"
+      },
+      "publishedAt": "2026-12-04T20:11:29.000Z",
+      "discoveredAt": "2026-12-04T21:10:12.246Z",
+      "category": "ai-models",
+      "score": 58,
+      "selected": true,
+      "reason": "官方放出开源语音推理模型，可实测嘈杂多轮对话下的语音转操作，并对比它与独立 ASR 加 LLM 串联的差异。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/zgvvti84klhpjocn6ekqmr3ka"
+      }
+    },
     {
       "id": "sndwcvbhmjgvv2gc4mkfknort",
       "title": "即梦 Seed Audio 1.5 实测：情绪控制提升有限，音轨分离最实用",
@@ -679,36 +702,13 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/gom6z5qpqpe097bsfpgoh86p0"
       }
-    },
-    {
-      "id": "me5irdp3a237pfg0vrigjylrz",
-      "title": "SandBase 实测 MiniMax M4：1000+ 沙箱跑完 3,100+ 任务，3D 盲评胜过 Opus 5.5 与 Gemini 4",
-      "originalTitle": "MiniMax M4 最全实测：1000+ 沙箱并发跑完 3,100+ 任务，3D 表现不输 Opus 5.5、Gemini 4",
-      "summary": "SandBase 用 1,000 多台沙箱在 24 小时内跑完 3,100 多个真实任务，评测 12 月 3 日发布的 MiniMax M4。10 个 3D 交互任务盲评中，M4 对 Claude Opus 5.5 是 24 票对 9 票，对 Gemini 4 Argon 是 18 票对 13 票，每个任务平均花费 0.29 美元，约为 Opus 的 1/11。",
-      "source": {
-        "name": "公众号 · 硅星人Pro"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/me5irdp3a237pfg0vrigjylrz",
-        "original": "http://mp.weixin.qq.com/s?__biz=MzkyNjU2ODM2NQ==&mid=2247636253&idx=1&sn=9a20c23f670e840810ccd2c94bfb2e0d&chksm=c3ec4c5bf762c2b87fa569a23aa7a6f5fd1be2054e0afe09f12f202a7c99e1e6565724ccd04d&scene=126&sessionid=0#rd"
-      },
-      "publishedAt": "2026-12-04T05:54:11.000Z",
-      "discoveredAt": "2026-12-04T10:14:12.834Z",
-      "category": "tip",
-      "score": 78,
-      "selected": true,
-      "reason": "用上千台沙箱跑 3,100 多个真实任务，把 M4 与 Opus 5.5、Gemini 4 的 3D 作品和单件成本摆在一起对比。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/me5irdp3a237pfg0vrigjylrz"
-      }
     }
   ],
   "hotTopics": [
     {
       "rank": 1,
       "id": "m31wp40u6il5wvtk12v0fqng6",
-      "title": "MiniMax 发布 M4 旗舰模型，权重尚未开源",
+      "title": "MiniMax 发布 M4 旗舰模型，权重仍未放出",
       "source": {
         "name": "发布页 · MiniMax"
       },
@@ -717,18 +717,18 @@
         "original": "https://www.minimax.io/blog/m4",
         "story": "https://aipick.news/story/2aa55f2a-9cd3-4348-b6b8-f2bbcc39f946"
       },
-      "sourceCount": 13,
+      "sourceCount": 14,
       "signalCount": 0,
-      "participantCount": 13,
+      "participantCount": 14,
       "sourceNames": [
         "抖音 · 热点搜「MiniMax 发布 M4 旗舰模型」",
         "发布页 · MiniMax",
+        "量子位",
         "公众号 · 智东西",
         "公众号 · 差评X.PIN",
         "公众号 · 硅星人Pro",
         "公众号 · 夕小瑶科技说",
-        "X · 歸藏",
-        "公众号 · 数字生命卡兹克"
+        "X · 歸藏"
       ],
       "latestAt": "2026-12-04T12:11:01.000Z"
     },
@@ -943,8 +943,8 @@
       "latestAt": "2026-12-04T16:00:11.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-04T20:47:44+00:00",
-  "hotTopicsValidatedAt": "2026-12-04T20:47:44+00:00",
+  "itemsValidatedAt": "2026-12-04T21:32:35+00:00",
+  "hotTopicsValidatedAt": "2026-12-04T21:32:35+00:00",
   "unchanged": [],
   "errors": []
 }
