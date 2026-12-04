@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-04T19:17:56+00:00",
+  "checkedAt": "2026-12-04T20:03:01+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -57,18 +57,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T07:17:48+00:00",
-          "lastObservedAt": "2026-12-04T13:32:53+00:00",
+          "lastObservedAt": "2026-12-04T20:03:01+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-04T13:32:53+00:00",
-      "lastSuccessAt": "2026-12-04T13:32:53+00:00",
+      "checkedAt": "2026-12-04T20:03:01+00:00",
+      "lastSuccessAt": "2026-12-04T20:03:01+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T19:32:53.830987+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-05T02:03:01.089112+00:00"
     },
     {
       "id": "higgsfield-changelog",
@@ -7867,7 +7866,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-04T19:17:56+00:00",
+    "checkedAt": "2026-12-04T20:03:01+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9113,7 +9112,7 @@
         "nextAttemptAt": "2026-12-04T19:42:56.317401+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -9636,27 +9635,6 @@
             "title": "阿里开源Qwen4-35B-A3B，多框架首日支持",
             "url": "https://aipick.news/story/d9967592-12e0-4ad8-9bff-9e48e731ab09",
             "timestamp": "2026-12-04T13:13:39.000Z",
-            "story": true,
-            "description": ""
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "黄仁勋国会作证：回应芯片对华策略及转运问题",
-          "summary": "据报道，英伟达 CEO 黄仁勋在国会作证时，就对华芯片出口策略进行辩护，并承认存在部分芯片被转运至受限地区的情况。",
-          "members": [
-            "AIPick:k7c7xekz8te79gl24rvcj7l7f"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:k7c7xekz8te79gl24rvcj7l7f",
-            "provider": "AIPick",
-            "itemId": "k7c7xekz8te79gl24rvcj7l7f",
-            "title": "黄仁勋国会作证：为对华芯片策略辩护，承认部分芯片转运",
-            "url": "https://aipick.news/story/f55e163c-5d91-41f9-b459-a30e6e3e4147",
-            "timestamp": "2026-12-04T15:39:20.000Z",
             "story": true,
             "description": ""
           }
@@ -18354,7 +18332,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 0,
+    "successfulThisRun": 1,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18362,11 +18340,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 20,
+      "interval-cooldown": 19,
       "navigation-only": 12,
+      "read-success": 1,
       "source-circuit-open": 2
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18388,13 +18367,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-04T19:18:05+00:00",
+    "checkedAt": "2026-12-04T20:03:05+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-04T19:17:32+00:00",
-        "itemsValidatedAt": "2026-12-04T19:17:32+00:00",
+        "fetchedAt": "2026-12-04T20:02:44+00:00",
+        "itemsValidatedAt": "2026-12-04T20:02:44+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18402,8 +18381,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-04T19:17:32+00:00",
-        "itemsValidatedAt": "2026-12-04T19:17:32+00:00",
+        "fetchedAt": "2026-12-04T20:02:44+00:00",
+        "itemsValidatedAt": "2026-12-04T20:02:44+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18501,7 +18480,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 1,
+        "originalCount": 2,
         "providers": [
           "AIPick"
         ],
@@ -18532,7 +18511,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 17,
+        "originalCount": 16,
         "providers": [
           "AIHOT",
           "AIPick"
