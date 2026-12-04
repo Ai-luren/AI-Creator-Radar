@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-04T14:03:11+00:00",
+  "checkedAt": "2026-12-04T14:48:06+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2184,12 +2184,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-04T13:32:56+00:00",
-      "lastSuccessAt": "2026-12-04T13:32:56+00:00",
+      "checkedAt": "2026-12-04T14:48:06+00:00",
+      "lastSuccessAt": "2026-12-04T14:48:06+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T14:32:56.483720+00:00",
+      "nextAttemptAt": "2026-12-04T15:48:06.264376+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -4811,6 +4811,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "qwen|qwen/qwen4-35b-a3b": {
+          "product": {
+            "providerId": "qwen",
+            "productId": "qwen/qwen4-35b-a3b",
+            "name": "Qwen: Qwen4 35B A3B",
+            "providerRecordCreatedAt": "2026-12-04T02:21:08+00:00"
+          },
+          "firstSeenAt": "2026-12-04T14:48:06+00:00",
+          "missingChecks": 0
+        },
         "qwen|qwen/qwen4-max": {
           "product": {
             "providerId": "qwen",
@@ -5312,12 +5322,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-04T13:32:56+00:00",
-      "lastSuccessAt": "2026-12-04T13:32:56+00:00",
+      "checkedAt": "2026-12-04T14:48:06+00:00",
+      "lastSuccessAt": "2026-12-04T14:48:06+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T14:32:56.483720+00:00",
+      "nextAttemptAt": "2026-12-04T15:48:06.264376+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5670,16 +5680,37 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-04T13:32:56+00:00",
-      "lastSuccessAt": "2026-12-04T13:32:56+00:00",
+      "checkedAt": "2026-12-04T14:48:06+00:00",
+      "lastSuccessAt": "2026-12-04T14:48:06+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T14:32:56.483720+00:00",
+      "nextAttemptAt": "2026-12-04T15:48:06.264376+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "5e70de25dc39b93043896dfc2cb62a7f30f1dba2b4029b22e318a595f9bc04cb",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-04T14:48:06+00:00",
+      "productKey": "qwen|qwen/qwen4-35b-a3b",
+      "product": {
+        "providerId": "qwen",
+        "productId": "qwen/qwen4-35b-a3b",
+        "name": "Qwen: Qwen4 35B A3B",
+        "providerRecordCreatedAt": "2026-12-04T02:21:08+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "50bfff5bd30f473991194f166dd2c91e30a2366d2c405a9e0c1d6ef35aca1627",
       "sourceId": "models-dev",
@@ -7076,10 +7107,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 58,
-    "listedEntries": 542
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 59,
+    "listedEntries": 543
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
