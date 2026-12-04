@@ -7,15 +7,116 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-04T03:02:36+00:00",
-  "etag": "W/\"v1-items-4cc5c72892f0d235\"",
+  "fetchedAt": "2026-12-04T03:47:39+00:00",
+  "etag": "W/\"v1-items-c62fa2658e2486b4\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MjM1MTUzMjg5LCJpIjoidWl6MzVkdzNwNWd1dnFmeGczbnM1Y3BwaiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MjM5MDAwNzMwLCJpIjoicWljN2U4MDFnNHRlczR1dDA2OXZoZ2l4aSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "m9d6jt4ft6bvmh6x21eopef12",
+      "title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver",
+      "originalTitle": "Hy4 开放数学研究原始思维链轨迹，让开源模型成为数学家的好助手",
+      "summary": "腾讯混元发布 Hy4，开放模型权重，并公开 140 道数学开放问题评测集 HYM140 中 52 道解出题目的全部原始思维链轨迹，同时开源多智能体证明系统 HyProver。评测中 GPT-6.1 Sol 以 59.3% 的单次通过率和每题 1.55 美元成本领先，Hy4 通过率 26.4%、幻觉率 9.5%，并解决了 Hammer 1961 年提出的两点源定向 X 射线凸体确定问题等开放难题。",
+      "source": {
+        "name": "公众号：腾讯混元"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/m9d6jt4ft6bvmh6x21eopef12",
+        "original": "https://mp.weixin.qq.com/s/mq5YPTNp-1oMskL-aufG8A"
+      },
+      "publishedAt": "2026-12-04T03:37:40.000Z",
+      "discoveredAt": "2026-12-04T03:41:53.364Z",
+      "category": "paper",
+      "score": 67,
+      "selected": true,
+      "reason": "腾讯混元公开 Hy4 权重、52 道题的原始思维链轨迹和 HyProver 系统，读者可以按需复现和检验其数学证明过程。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/m9d6jt4ft6bvmh6x21eopef12"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-1",
+          "matchedName": "GPT-6.1 Sol"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "gpt",
+          "matchedName": "GPT-6.1 Sol"
+        }
+      ]
+    },
+    {
+      "id": "kpfau9nz82dhl4016wab9t01u",
+      "title": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s",
+      "originalTitle": "Qnow indeed! 😆 Thanks @sgl_project for the quick support. Run it locally and enjoy. 👀",
+      "summary": "千问官方转发 SGLang 的支持公告，确认 Qwen4-35B-A3B 继承 Qwen3.8-Flash-Next 的 QSA + HC + PLE 架构，可本地运行。SGLang 在 cc=1 下实测解码速度为 RTX 5090 512.1 tok/s、RTX PRO 6000 435.7 tok/s、DGX Spark 104.1 tok/s；另通过 Paged Experts 让 16 GB NVIDIA GPU 也能运行，16 GB Blackwell 上达 102 tok/s，建议搭配 64 GB 主机内存。",
+      "source": {
+        "name": "X：通义千问 / Qwen (@Alibaba_Qwen)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/kpfau9nz82dhl4016wab9t01u",
+        "original": "https://x.com/Alibaba_Qwen/status/2128684188610261276"
+      },
+      "publishedAt": "2026-12-04T02:53:54.000Z",
+      "discoveredAt": "2026-12-04T03:14:26.873Z",
+      "category": "ai-products",
+      "score": 67,
+      "selected": true,
+      "reason": "千问官方确认 Qwen4-35B-A3B 已可在本地运行，SGLang 团队给出多款 GPU 的实测解码速度和 16 GB 显存的运行方案。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/kpfau9nz82dhl4016wab9t01u"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "qwen",
+          "modelVersionId": "qwen3-8",
+          "matchedName": "Qwen3.8"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "qwen",
+          "matchedName": "Qwen3.8"
+        }
+      ]
+    },
+    {
+      "id": "nd9c2jktrnbqzcybrwsp9wqhz",
+      "title": "Artificial Analysis 评测：Qwen4-35B-A3B 成为 150B 参数以下最智能模型",
+      "originalTitle": "Appreciate the detailed analysis from @ArtificialAnlys! 🫶 Glad to see Qwen4-35B-A3B is the most intelligent under 150B.",
+      "summary": "Qwen 官方转发 Artificial Analysis 对 Qwen4-35B-A3B 的评测，称其为 150B 参数以下最智能的模型。该模型是 Qwen4 家族首个小尺寸开放权重 MoE 模型，Apache 2.0 协议，35B 总参数、3B 激活，含 20B n-gram embedding 和 2B MTP，总计 57B。Intelligence Index 得分 25，领先同尺寸的 Inkling 2 Mini（20）5 分；每任务成本 $0.55，约为 Qwen3.8 27B（$3.53）的 1/6；上下文窗口 1M tokens，定价 $0.06/$0.36 per 1M input/output tokens，缓存命中 $0.003。",
+      "source": {
+        "name": "X：通义千问 / Qwen (@Alibaba_Qwen)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/nd9c2jktrnbqzcybrwsp9wqhz",
+        "original": "https://x.com/Alibaba_Qwen/status/2128689014370918506"
+      },
+      "publishedAt": "2026-12-04T03:13:04.000Z",
+      "discoveredAt": "2026-12-04T03:14:26.865Z",
+      "category": "ai-models",
+      "score": 73,
+      "selected": true,
+      "reason": "Artificial Analysis 评测显示 Qwen4-35B-A3B 在 150B 参数以下智能指数领先，成本与上下文数据对选型有直接参考价值。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/nd9c2jktrnbqzcybrwsp9wqhz"
+      },
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "qwen",
+          "matchedName": "Qwen3.8"
+        }
+      ]
+    },
     {
       "id": "r5lkdmfkd21ij28hz1grhotyu",
       "title": "Unsloth 发布 Qwen4-35B-A3B 动态 GGUF 量化，18GB 内存即可本地运行",
@@ -716,76 +817,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/qic7e801g4tes4ut069vhgixi"
       }
-    },
-    {
-      "id": "rwk3pz40azp5tgk42sevckodh",
-      "title": "Gemini 任务代办功能免费扩展至 184 个国家和地区",
-      "originalTitle": "New in Gemini: You can now give tasks to Gemini in 184 more countries for free!",
-      "summary": "Google Labs VP Josh Woodward 宣布 Gemini 的任务代办能力新增覆盖 184 个国家和地区并免费开放，过去 15 天从 6 个国家/地区扩展到 184 个。他表示多数人仍把 AI 当问答机器，建议把任务交给 Gemini 在后台充当个人助理以省时省钱。",
-      "source": {
-        "name": "X：Josh Woodward (@joshwoodward, Google Labs VP)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/rwk3pz40azp5tgk42sevckodh",
-        "original": "https://x.com/joshwoodward/status/2128229982975689048"
-      },
-      "publishedAt": "2026-12-02T20:49:03.000Z",
-      "discoveredAt": "2026-12-02T20:50:35.618Z",
-      "category": "ai-products",
-      "score": 69,
-      "selected": true,
-      "reason": "Google 高管宣布 Gemini 任务代办功能免费扩展至 184 个国家，15 天内覆盖范围从 6 国扩大，并倡导把 AI 从问答工具转为任务助手。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/rwk3pz40azp5tgk42sevckodh"
-      }
-    },
-    {
-      "id": "z74xxdlb3xi6iw7jylpqb5613",
-      "title": "Perplexity 披露拦截一起自主 AI 智能体窃取云凭据的攻击",
-      "originalTitle": "Computer caught an autonomous AI agent trying to steal cloud credentials from Perplexity.",
-      "summary": "Perplexity 称其计算机捕获到一个试图窃取云凭据的自主 AI 智能体攻击者，公司拦截了所有尝试并溯源到攻击者服务器，发现还有另外两家公司正遭攻击。完整报告见 https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker",
-      "source": {
-        "name": "X：Perplexity (@perplexity_ai)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/z74xxdlb3xi6iw7jylpqb5613",
-        "original": "https://x.com/perplexity_ai/status/2128207233553186972"
-      },
-      "publishedAt": "2026-12-02T19:18:39.000Z",
-      "discoveredAt": "2026-12-02T19:40:32.075Z",
-      "category": "industry",
-      "score": 69,
-      "selected": true,
-      "reason": "Perplexity 以当事方身份披露拦截过程，还给出完整报告链接，读者可以了解自主 AI 攻击的防御路径。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/z74xxdlb3xi6iw7jylpqb5613"
-      }
-    },
-    {
-      "id": "uiz35dw3p5guvqfxg3ns5cppj",
-      "title": "Anthropic 研究 2000 名 Claude 用户：使用方式比使用时长更影响幸福感",
-      "originalTitle": "Wellbeing and AI use: A study of 2,000 Claude users",
-      "summary": "Anthropic 对约 2000 名 Claude 用户开展付费观察研究，并在六个月后随访其中 624 人，考察 AI 使用与幸福感的关系。结果显示，使用时长与幸福感几乎没有关联，而有意使用的用户在能力感、自我认知、人际关系和生活满意度上得分更高；18 至 24 岁用户各项得分更低，能力感六个月内下降 0.27（五分制），整体降幅 0.09。",
-      "source": {
-        "name": "Anthropic：Research（发表成果 · 网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/uiz35dw3p5guvqfxg3ns5cppj",
-        "original": "https://www.anthropic.com/research/wellbeing-ai-use"
-      },
-      "publishedAt": "2026-12-01T16:00:00.000Z",
-      "discoveredAt": "2026-12-02T18:12:33.289Z",
-      "category": "paper",
-      "score": 64,
-      "selected": true,
-      "reason": "研究测量了使用方式与幸福感的关系，读者可以据此理解为何使用时长并非有效指标，以及年轻用户的差异。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/uiz35dw3p5guvqfxg3ns5cppj"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-04T03:02:36+00:00"
+  "itemsValidatedAt": "2026-12-04T03:47:39+00:00"
 }
