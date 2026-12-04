@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-04T17:03:06+00:00",
+  "checkedAt": "2026-12-04T17:48:13+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -471,6 +471,16 @@
             "reportedReleaseDate": "2026-09-17"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
+        "alibaba|qwen4-35b-a3b": {
+          "product": {
+            "providerId": "alibaba",
+            "productId": "qwen4-35b-a3b",
+            "name": "Qwen4 35B-A3B",
+            "reportedReleaseDate": "2026-12-04"
+          },
+          "firstSeenAt": "2026-12-04T17:48:13+00:00",
           "missingChecks": 0
         },
         "alibaba|qwen4-max": {
@@ -2184,12 +2194,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-04T16:18:27+00:00",
-      "lastSuccessAt": "2026-12-04T16:18:27+00:00",
+      "checkedAt": "2026-12-04T17:48:13+00:00",
+      "lastSuccessAt": "2026-12-04T17:48:13+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T17:18:27.940413+00:00",
+      "nextAttemptAt": "2026-12-04T18:48:13.114156+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5322,12 +5332,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-04T16:18:27+00:00",
-      "lastSuccessAt": "2026-12-04T16:18:27+00:00",
+      "checkedAt": "2026-12-04T17:48:13+00:00",
+      "lastSuccessAt": "2026-12-04T17:48:13+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T17:18:27.940413+00:00",
+      "nextAttemptAt": "2026-12-04T18:48:13.114156+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5680,16 +5690,39 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-04T16:18:27+00:00",
-      "lastSuccessAt": "2026-12-04T16:18:27+00:00",
+      "checkedAt": "2026-12-04T17:48:13+00:00",
+      "lastSuccessAt": "2026-12-04T17:48:13+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T17:18:27.940413+00:00",
+      "nextAttemptAt": "2026-12-04T18:48:13.114156+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "14fa9e9b8d45f8f05e2567f1235eae1032c8c5762600b63916e4d7c8bcf8d946",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-04T17:48:13+00:00",
+      "productKey": "alibaba|qwen4-35b-a3b",
+      "product": {
+        "providerId": "alibaba",
+        "productId": "qwen4-35b-a3b",
+        "name": "Qwen4 35B-A3B",
+        "reportedReleaseDate": "2026-12-04"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "5e70de25dc39b93043896dfc2cb62a7f30f1dba2b4029b22e318a595f9bc04cb",
       "sourceId": "openrouter-models",
@@ -7107,10 +7140,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 59,
-    "listedEntries": 543
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 60,
+    "listedEntries": 544
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
