@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-04T03:48:10+00:00",
+  "checkedAt": "2026-12-04T04:32:50+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2060,7 +2060,7 @@
       "lastSuccessAt": "2026-12-04T03:48:10+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-04T09:48:10.742010+00:00",
       "role": "competitor",
@@ -2074,7 +2074,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-changelog",
@@ -3894,12 +3895,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-04T03:48:10+00:00",
       "lastSuccessAt": "2026-12-04T03:48:10+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T09:48:10.742010+00:00"
+      "nextAttemptAt": "2026-12-04T09:48:10.742010+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -4605,7 +4607,7 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-04T03:48:10+00:00",
       "lastSuccessAt": "2026-12-04T03:48:10+00:00",
       "error": null,
@@ -4613,7 +4615,8 @@
       "nextAttemptAt": "2026-12-04T09:48:10.742010+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-entry",
@@ -5006,10 +5009,11 @@
       "lastSuccessAt": "2026-12-04T03:48:10+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-04T09:48:10.742010+00:00",
-      "surfaceParserVersion": 2
+      "surfaceParserVersion": 2,
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-home",
@@ -5731,12 +5735,13 @@
       "lastSuccessAt": "2026-12-04T03:48:10+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-04T09:48:10.742010+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-codex-plugin",
@@ -6803,9 +6808,10 @@
       "lastSuccessAt": "2026-12-04T03:48:10+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T09:48:10.742010+00:00"
+      "nextAttemptAt": "2026-12-04T09:48:10.742010+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -7834,7 +7840,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-04T03:48:10+00:00",
+    "checkedAt": "2026-12-04T04:32:50+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7896,11 +7902,11 @@
         "label": "可灵",
         "term": "可灵",
         "category": "ai-products",
-        "lastAttemptAt": "2026-12-03T03:03:10+00:00",
+        "lastAttemptAt": "2026-12-04T04:32:50+00:00",
         "counts": {
-          "items": 14,
+          "items": 13,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 14,
+          "otherOriginalLinks": 13,
           "missingOriginalLinks": 0,
           "exactTitleMatches": 11,
           "hasNextCursor": false,
@@ -7908,16 +7914,16 @@
           "selectedModelIntegrations": 1,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-03T03:03:10+00:00",
+        "countsObservedAt": "2026-12-04T04:32:50+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-03T03:03:10+00:00",
+        "lastSuccessAt": "2026-12-04T04:32:50+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-04T03:03:10.857012+00:00",
+        "nextAttemptAt": "2026-12-05T04:32:50.971794+00:00",
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-977a6025d09f63c5\""
+        "etag": "W/\"v1-items-7ec3bdd954ce795f\""
       },
       {
         "id": "hailuo-products",
@@ -8738,7 +8744,7 @@
         "term": "SeedAudio",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-03T15:48:22+00:00",
+        "lastAttemptAt": "2026-12-04T04:32:50+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -8752,9 +8758,9 @@
         },
         "countsObservedAt": "2026-12-01T14:03:12+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-03T15:48:22+00:00",
+        "lastSuccessAt": "2026-12-04T04:32:50+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-04T03:48:22.171432+00:00",
+        "nextAttemptAt": "2026-12-04T16:32:50.971794+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9063,21 +9069,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-04T03:48:10+00:00",
-      "nextAttemptAt": "2026-12-04T04:13:10.742010+00:00"
+      "lastSuccessAt": "2026-12-04T04:32:50+00:00",
+      "nextAttemptAt": "2026-12-04T04:57:50.971794+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-04T03:48:10+00:00",
-        "nextAttemptAt": "2026-12-04T04:13:10.742010+00:00"
+        "lastSuccessAt": "2026-12-04T04:32:50+00:00",
+        "nextAttemptAt": "2026-12-04T04:57:50.971794+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-04T03:48:10+00:00",
-        "nextAttemptAt": "2026-12-04T04:13:10.742010+00:00"
+        "lastSuccessAt": "2026-12-04T04:32:50+00:00",
+        "nextAttemptAt": "2026-12-04T04:57:50.971794+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -18286,7 +18292,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 6,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18294,27 +18300,51 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 15,
+      "interval-cooldown": 21,
       "navigation-only": 12,
-      "read-success": 6,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 6,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
-  "modelWatchSharedLeads": [],
+  "modelWatchSharedLeads": [
+    {
+      "modelFamilyId": "seed-audio",
+      "modelName": "Seed Audio 1.5",
+      "brand": "即梦",
+      "title": "实测即梦 Seed Audio 1.5：无声视频一键识别配音与音效",
+      "url": "https://www.douyin.com/video/7715062625243393122",
+      "reportPublishedAt": "2026-12-03T13:03:17.000Z",
+      "providers": [
+        "AIPick"
+      ],
+      "claimType": "aggregate-model-watch-lead"
+    },
+    {
+      "modelFamilyId": "seed-audio",
+      "modelName": "Seed Audio 1.5",
+      "brand": "OiiOii",
+      "title": "Seed Audio 1.5 登陆 OiiOii，可看画面生成对白、音效与配乐",
+      "url": "https://www.douyin.com/video/7715052225302629695",
+      "reportPublishedAt": "2026-12-03T12:23:10.000Z",
+      "providers": [
+        "AIPick"
+      ],
+      "claimType": "aggregate-model-watch-lead"
+    }
+  ],
   "platformCoverage": {
-    "checkedAt": "2026-12-04T03:48:25+00:00",
+    "checkedAt": "2026-12-04T04:32:56+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-04T03:47:39+00:00",
-        "itemsValidatedAt": "2026-12-04T03:47:39+00:00",
+        "itemsValidatedAt": "2026-12-04T04:32:32+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18322,8 +18352,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-04T03:47:39+00:00",
-        "itemsValidatedAt": "2026-12-04T03:47:39+00:00",
+        "fetchedAt": "2026-12-04T04:32:32+00:00",
+        "itemsValidatedAt": "2026-12-04T04:32:32+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18335,11 +18365,11 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 11,
+        "originalCount": 13,
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 5,
+        "hotSourceMentionCount": 4,
         "status": "original-observed"
       },
       {
@@ -18421,7 +18451,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 3,
+        "originalCount": 4,
         "providers": [
           "AIPick"
         ],
@@ -18450,12 +18480,12 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 15,
+        "originalCount": 12,
         "providers": [
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 11,
+        "hotSourceMentionCount": 12,
         "status": "original-observed"
       },
       {
