@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-04T05:17:57+00:00",
+  "checkedAt": "2026-12-04T06:02:58+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -7734,9 +7734,10 @@
       "lastSuccessAt": "2026-12-04T05:17:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T17:17:57.777548+00:00"
+      "nextAttemptAt": "2026-12-04T17:17:57.777548+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "updream-home",
@@ -7839,7 +7840,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-04T05:17:57+00:00",
+    "checkedAt": "2026-12-04T06:02:58+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8982,7 +8983,7 @@
         "publisherCalendarDay": "2026-11-30",
         "watchLead": true,
         "queuedAt": "2026-11-30T13:03:07+00:00",
-        "lastAttemptAt": "2026-12-03T18:02:55+00:00",
+        "lastAttemptAt": "2026-12-04T06:02:58+00:00",
         "counts": {
           "items": 10,
           "wechatOriginalLinks": 3,
@@ -9009,10 +9010,10 @@
         },
         "countsObservedAt": "2026-12-03T18:02:55+00:00",
         "queryLaneVersion": 3,
-        "status": "observed",
-        "lastSuccessAt": "2026-12-03T18:02:55+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-04T06:02:58+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-04T06:02:55.688213+00:00",
+        "nextAttemptAt": "2026-12-04T18:02:58.213713+00:00",
         "publisherUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
         "etag": "W/\"v1-items-30ac9da0777281ff\""
       },
@@ -9030,13 +9031,13 @@
         "publisherCalendarDay": "2026-11-30",
         "watchLead": true,
         "queuedAt": "2026-11-30T13:03:07+00:00",
-        "lastAttemptAt": "2026-12-03T18:02:55+00:00",
+        "lastAttemptAt": "2026-12-04T06:02:58+00:00",
         "counts": {
           "items": 30,
-          "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 30,
+          "wechatOriginalLinks": 1,
+          "otherOriginalLinks": 29,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 19,
+          "exactTitleMatches": 21,
           "hasNextCursor": true,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
@@ -9045,7 +9046,7 @@
             "Higgsfield": 0,
             "LibTV": 0,
             "TapNow": 0,
-            "OiiOii": 0,
+            "OiiOii": 1,
             "Flova": 0,
             "即梦": 4,
             "Dreamina": 0,
@@ -9055,34 +9056,34 @@
             "ShotLab": 0
           }
         },
-        "countsObservedAt": "2026-12-03T18:02:55+00:00",
+        "countsObservedAt": "2026-12-04T06:02:58+00:00",
         "queryLaneVersion": 3,
         "status": "observed",
-        "lastSuccessAt": "2026-12-03T18:02:55+00:00",
+        "lastSuccessAt": "2026-12-04T06:02:58+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-04T06:02:55.688213+00:00",
+        "nextAttemptAt": "2026-12-04T18:02:58.213713+00:00",
         "publisherUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
-        "etag": "W/\"v1-items-6a257c85b711f947\""
+        "etag": "W/\"v1-items-0ee44191f20c1c15\""
       }
     ],
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-04T05:17:57+00:00",
-      "nextAttemptAt": "2026-12-04T05:42:57.777548+00:00"
+      "lastSuccessAt": "2026-12-04T06:02:58+00:00",
+      "nextAttemptAt": "2026-12-04T06:27:58.213713+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-04T05:17:57+00:00",
-        "nextAttemptAt": "2026-12-04T05:42:57.777548+00:00"
+        "lastSuccessAt": "2026-12-04T06:02:58+00:00",
+        "nextAttemptAt": "2026-12-04T06:27:58.213713+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-04T05:17:57+00:00",
-        "nextAttemptAt": "2026-12-04T05:42:57.777548+00:00"
+        "lastSuccessAt": "2026-12-04T06:02:58+00:00",
+        "nextAttemptAt": "2026-12-04T06:27:58.213713+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -18291,7 +18292,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18299,12 +18300,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 20,
+      "interval-cooldown": 21,
       "navigation-only": 12,
-      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18338,13 +18338,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-04T05:18:04+00:00",
+    "checkedAt": "2026-12-04T06:03:04+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-04T03:47:39+00:00",
-        "itemsValidatedAt": "2026-12-04T05:17:33+00:00",
+        "itemsValidatedAt": "2026-12-04T06:02:41+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18352,8 +18352,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-04T05:17:33+00:00",
-        "itemsValidatedAt": "2026-12-04T05:17:33+00:00",
+        "fetchedAt": "2026-12-04T06:02:41+00:00",
+        "itemsValidatedAt": "2026-12-04T06:02:41+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18480,7 +18480,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 13,
+        "originalCount": 14,
         "providers": [
           "AIHOT",
           "AIPick"
@@ -18661,10 +18661,10 @@
         "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
         "gaps": [
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       }
