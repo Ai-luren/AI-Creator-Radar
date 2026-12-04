@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-04T11:18:14+00:00",
+  "checkedAt": "2026-12-04T12:03:03+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -5009,10 +5009,11 @@
       "lastSuccessAt": "2026-12-04T03:48:10+00:00",
       "status": "probe-unavailable",
       "error": "ValueError: Higgsfield public product surface not readable",
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 2,
       "nextAttemptAt": "2026-12-11T11:18:14.123920+00:00",
-      "surfaceParserVersion": 2
+      "surfaceParserVersion": 2,
+      "skipReason": "source-circuit-open"
     },
     {
       "id": "libtv-home",
@@ -7851,7 +7852,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-04T11:18:14+00:00",
+    "checkedAt": "2026-12-04T12:03:03+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7969,7 +7970,7 @@
         "label": "Vidu",
         "term": "Vidu",
         "category": "ai-products",
-        "lastAttemptAt": "2026-12-03T11:18:13+00:00",
+        "lastAttemptAt": "2026-12-04T12:03:03+00:00",
         "counts": {
           "items": 4,
           "wechatOriginalLinks": 0,
@@ -7981,16 +7982,16 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-03T11:18:13+00:00",
+        "countsObservedAt": "2026-12-04T12:03:03+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-03T11:18:13+00:00",
+        "lastSuccessAt": "2026-12-04T12:03:03+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-04T11:18:13.706493+00:00",
+        "nextAttemptAt": "2026-12-05T12:03:03.790305+00:00",
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-a9e5253814c4c235\""
+        "etag": "W/\"v1-items-277e4791307bf6c8\""
       },
       {
         "id": "pixverse-products",
@@ -8813,7 +8814,7 @@
         "category": "ai-products",
         "provider": "AIHOT",
         "priority": 20,
-        "lastAttemptAt": "2026-12-03T11:18:13+00:00",
+        "lastAttemptAt": "2026-12-04T12:03:03+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8827,9 +8828,9 @@
         },
         "countsObservedAt": "2026-11-30T08:03:37+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-03T11:18:13+00:00",
+        "lastSuccessAt": "2026-12-04T12:03:03+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-04T11:18:13.706493+00:00",
+        "nextAttemptAt": "2026-12-05T12:03:03.790305+00:00",
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9080,21 +9081,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-04T11:18:14+00:00",
-      "nextAttemptAt": "2026-12-04T11:43:14.123920+00:00"
+      "lastSuccessAt": "2026-12-04T12:03:03+00:00",
+      "nextAttemptAt": "2026-12-04T12:28:03.790305+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-04T11:18:14+00:00",
-        "nextAttemptAt": "2026-12-04T11:43:14.123920+00:00"
+        "lastSuccessAt": "2026-12-04T12:03:03+00:00",
+        "nextAttemptAt": "2026-12-04T12:28:03.790305+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-04T11:18:14+00:00",
-        "nextAttemptAt": "2026-12-04T11:43:14.123920+00:00"
+        "lastSuccessAt": "2026-12-04T12:03:03+00:00",
+        "nextAttemptAt": "2026-12-04T12:28:03.790305+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -18328,10 +18329,9 @@
     "sourceDispositions": {
       "interval-cooldown": 20,
       "navigation-only": 12,
-      "read-failed": 1,
-      "source-circuit-open": 1
+      "source-circuit-open": 2
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18365,13 +18365,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-04T11:33:02+00:00",
+    "checkedAt": "2026-12-04T12:03:09+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-04T11:17:45+00:00",
-        "itemsValidatedAt": "2026-12-04T11:17:45+00:00",
+        "itemsValidatedAt": "2026-12-04T12:02:42+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18379,8 +18379,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-04T11:17:45+00:00",
-        "itemsValidatedAt": "2026-12-04T11:17:45+00:00",
+        "fetchedAt": "2026-12-04T12:02:42+00:00",
+        "itemsValidatedAt": "2026-12-04T12:02:42+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18396,7 +18396,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 3,
+        "hotSourceMentionCount": 4,
         "status": "original-observed"
       },
       {
@@ -18462,7 +18462,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 5,
+        "hotSourceMentionCount": 7,
         "status": "original-observed"
       },
       {
@@ -18507,12 +18507,12 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 14,
+        "originalCount": 15,
         "providers": [
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 11,
+        "hotSourceMentionCount": 10,
         "status": "original-observed"
       },
       {
