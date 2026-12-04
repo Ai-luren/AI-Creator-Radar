@@ -2,9 +2,9 @@
   "schema": "model-release-digest/v2",
   "sourceOfTruth": "site/data/models.json",
   "windowDays": 30,
-  "windowStart": "2026-11-04",
-  "windowEnd": "2026-12-03",
-  "updatedAt": "2026-12-03T23:17:58Z",
+  "windowStart": "2026-11-05",
+  "windowEnd": "2026-12-04",
+  "updatedAt": "2026-12-04T00:03:11Z",
   "categories": [
     "video",
     "image",
@@ -526,51 +526,6 @@
       "modelVersionId": "gemini-omni-flash-1-2",
       "evidenceType": "official-release",
       "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "gpt-image-gpt-image-2-6-sunburst-20261104",
-      "publishedAt": "2026-11-04",
-      "category": "image",
-      "vendor": "OpenAI",
-      "modelName": "GPT-Image-2.6 Sunburst",
-      "summary": "面向更细致的图像生成和精确编辑，可输出动图。",
-      "access": "OpenAI 图像 API 可用，官方未提供公开权重",
-      "url": "https://openai.com/index/introducing-images-2-6/",
-      "sourceName": "OpenAI 官方公告",
-      "modelFamilyId": "gpt-image",
-      "modelVersionId": "gpt-image-2-6-sunburst",
-      "evidenceType": "official-release",
-      "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "gpt-image-gpt-image-2-6-flare-20261104",
-      "publishedAt": "2026-11-04",
-      "category": "image",
-      "vendor": "OpenAI",
-      "modelName": "GPT-Image-2.6 Flare",
-      "summary": "面向快速迭代的图像生成与编辑，可输出动图。",
-      "access": "OpenAI 图像 API 可用，官方未提供公开权重",
-      "url": "https://openai.com/index/introducing-images-2-6/",
-      "sourceName": "OpenAI 官方公告",
-      "modelFamilyId": "gpt-image",
-      "modelVersionId": "gpt-image-2-6-flare",
-      "evidenceType": "official-release",
-      "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "cognition-swe-swe-2-flash-20261104",
-      "publishedAt": "2026-11-04",
-      "category": "llm",
-      "vendor": "Cognition",
-      "modelName": "SWE-2 Flash",
-      "summary": "面向低延迟、低成本软件工程任务的编码语言模型，区别于 SWE-2.1 及其推理速度档位。",
-      "access": "Devin Desktop 与 CLI 可用；权重未确认公开下载",
-      "url": "https://cognition.com/blog/swe-2-flash",
-      "sourceName": "Cognition 官方公告",
-      "modelFamilyId": "cognition-swe",
-      "modelVersionId": "swe-2-flash",
-      "evidenceType": "official-release",
-      "verifiedAt": "2026-11-27"
     }
   ],
   "verifiedStages": [
@@ -646,17 +601,8 @@
     }
   ],
   "researchFocus": {
-    "asOf": "2026-12-03",
-    "competitorUpdates": [
-      {
-        "id": "d7ea6ca3c0008bda60de8b7300b2a9d7dcbafa7b00bf33e1999fb4fb44866ba0",
-        "day": "2026-11-27",
-        "brand": "LibTV",
-        "title": "LibTV Codex 插件 1.1.0 · 新增 libtv-use 顶层通用创作与模型路由技能",
-        "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
-        "basis": "新增 libtv-use 通用创作入口，统一生图、生视频、音频、多模型评测、画布及资产管理，并按意图分流到导演提案、白模运镜和配乐广告 Skill。"
-      }
-    ]
+    "asOf": "2026-12-04",
+    "competitorUpdates": []
   },
   "pending": [
     {
@@ -882,20 +828,6 @@
       "publishedAt": "2026-11-10T12:00:00Z",
       "discoveredAt": "2026-11-26T17:14:35Z",
       "modelFamilyId": "eleven-scribe",
-      "updateType": "release",
-      "verificationStatus": "pending"
-    },
-    {
-      "id": "df1dc5e77547959fa1",
-      "category": "llm",
-      "vendor": "OpenAI",
-      "title": "Daybreak Red is now available in AWS GovCloud (US-East)",
-      "summary": "Daybreak Red brings GPT-5.6 Cyber to approved customers in AWS GovCloud (US-East) through Amazon Bedrock for authorized cybersecurity work.",
-      "url": "https://openai.com/index/daybreak-red-aws-govcloud",
-      "sourceName": "OpenAI 官方新闻 RSS",
-      "publishedAt": "2026-11-04T07:00:00Z",
-      "discoveredAt": "2026-11-26T12:21:41Z",
-      "modelFamilyId": "gpt",
       "updateType": "release",
       "verificationStatus": "pending"
     }
