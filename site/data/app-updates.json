@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-04T20:03:01+00:00",
+  "checkedAt": "2026-12-04T20:48:19+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -65,9 +65,10 @@
       "lastSuccessAt": "2026-12-04T20:03:01+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-05T02:03:01.089112+00:00"
+      "nextAttemptAt": "2026-12-05T02:03:01.089112+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -7866,7 +7867,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-04T20:03:01+00:00",
+    "checkedAt": "2026-12-04T20:48:19+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8097,7 +8098,7 @@
         "term": "Higgsfield",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-04T08:17:53+00:00",
+        "lastAttemptAt": "2026-12-04T20:48:19+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -8109,15 +8110,15 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-04T08:17:53+00:00",
+        "countsObservedAt": "2026-12-04T20:48:19+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-04T08:17:53+00:00",
+        "lastSuccessAt": "2026-12-04T20:48:19+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-04T20:17:53.088066+00:00",
+        "nextAttemptAt": "2026-12-05T08:48:19.280328+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-888a697eff7c892d\""
+        "etag": "W/\"v1-items-94c7c57c4321c570\""
       },
       {
         "id": "flova-aihot",
@@ -8946,7 +8947,7 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-04T08:17:53+00:00",
+        "lastAttemptAt": "2026-12-04T20:48:19+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -8958,13 +8959,13 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-04T08:17:53+00:00",
+        "countsObservedAt": "2026-12-04T20:48:19+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-04T08:17:53+00:00",
+        "lastSuccessAt": "2026-12-04T20:48:19+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-04T20:17:53.088066+00:00",
+        "nextAttemptAt": "2026-12-05T08:48:19.280328+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-c78123ef57808238\""
+        "etag": "W/\"v1-items-ad3a8e19e299c165\""
       },
       {
         "id": "gemini-app-aipick",
@@ -9095,24 +9096,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-04T19:17:56+00:00",
-      "nextAttemptAt": "2026-12-04T19:42:56.317401+00:00"
+      "lastSuccessAt": "2026-12-04T20:48:19+00:00",
+      "nextAttemptAt": "2026-12-04T21:13:19.280328+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-04T19:17:56+00:00",
-        "nextAttemptAt": "2026-12-04T19:42:56.317401+00:00"
+        "lastSuccessAt": "2026-12-04T20:48:19+00:00",
+        "nextAttemptAt": "2026-12-04T21:13:19.280328+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-04T19:17:56+00:00",
-        "nextAttemptAt": "2026-12-04T19:42:56.317401+00:00"
+        "lastSuccessAt": "2026-12-04T20:48:19+00:00",
+        "nextAttemptAt": "2026-12-04T21:13:19.280328+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -9600,17 +9601,51 @@
     "status": "generated"
   },
   "semanticModelSummaries": {},
-  "productDesignAnalysis": {},
+  "productDesignAnalysis": {
+    "ebae7be3fa826e25aea0e6ba0f37c21a0f1fa7967028adf053a0acf2afab0668": {
+      "version": 3,
+      "input": {
+        "id": "ebae7be3fa826e25aea0e6ba0f37c21a0f1fa7967028adf053a0acf2afab0668",
+        "day": "2026-12-01",
+        "brand": "Flova",
+        "title": "Edit subtitles and text in an edit",
+        "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
+        "basis": "在新的编辑器中，用户可以调整字幕时间轴、批量编辑字幕、应用样式以及直接在预览中编辑文本。"
+      },
+      "analysis": {
+        "id": "ebae7be3fa826e25aea0e6ba0f37c21a0f1fa7967028adf053a0acf2afab0668",
+        "pain": "在多模态视频创作中，手动调整AI生成的字幕时间轴与画面同步极其耗时，且缺乏批量修改样式和文本的统一界面。",
+        "idea": "开发Renoise智能字幕编辑器，支持基于语义的自动对齐，并提供全局样式模板与实时预览编辑功能，提升视频后期效率。",
+        "test": "对比手动调整与Renoise智能对齐的耗时，测量用户在10分钟视频中完成字幕校准的平均时间，基准为手动调整时长。"
+      }
+    },
+    "8aa6f39b5ae7d95ea17d3449523b26120492bf78a85b4a4951b7e121172b0071": {
+      "version": 3,
+      "input": {
+        "id": "8aa6f39b5ae7d95ea17d3449523b26120492bf78a85b4a4951b7e121172b0071",
+        "day": "2026-12-01",
+        "brand": "Flova",
+        "title": "Download files from project chat",
+        "sourceUrl": "https://www.flova.ai/en/docs/changelog/",
+        "basis": "在新版本中，用户可以在项目聊天中向 Agent 请求文件，预览并选择后进行保存或下载 ZIP 包。"
+      },
+      "analysis": {
+        "id": "8aa6f39b5ae7d95ea17d3449523b26120492bf78a85b4a4951b7e121172b0071",
+        "pain": "创作者在与AI Agent协作时，生成的素材散落在聊天记录中，缺乏结构化的文件管理与批量导出机制，导致素材检索困难。",
+        "idea": "构建Renoise项目资产库，自动抓取聊天中的生成结果并分类存储，支持一键预览、多选下载及ZIP打包导出功能。",
+        "test": "对比传统聊天记录查找与Renoise资产库检索，测量用户定位并下载5个特定生成素材所需的平均点击次数与时间。"
+      }
+    }
+  },
   "productAnalysisStatus": {
     "version": 3,
     "attemptDay": "2026-12-05",
-    "attemptCount": 1,
-    "attemptedAt": "2026-12-04T16:18:34.034058+00:00",
-    "requested": 5,
-    "accepted": 0,
-    "status": "provider-unavailable",
-    "errorCode": "http-server-error",
-    "retryAt": "2026-12-04T20:18:34.034058+00:00"
+    "attemptCount": 2,
+    "attemptedAt": "2026-12-04T20:48:25.208876+00:00",
+    "requested": 2,
+    "accepted": 2,
+    "status": "generated",
+    "rejectedByReason": {}
   },
   "semanticHotDigest": {
     "version": 2,
@@ -9618,29 +9653,7 @@
     "fingerprint": "b5c3816197c0fa04988453e449d1f811a165886e9a8f55d57e061b6d4d1e77f4",
     "requested": 16,
     "status": "generated",
-    "groups": [
-      {
-        "result": {
-          "title": "阿里开源 Qwen4-35B-A3B 模型，获多框架支持",
-          "summary": "据报道，阿里巴巴宣布开源 Qwen4-35B-A3B 模型，该模型在发布首日即获得了多个主流 AI 框架的适配与支持。",
-          "members": [
-            "AIPick:kn9g8hfguoyl54kh128namo8u"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:kn9g8hfguoyl54kh128namo8u",
-            "provider": "AIPick",
-            "itemId": "kn9g8hfguoyl54kh128namo8u",
-            "title": "阿里开源Qwen4-35B-A3B，多框架首日支持",
-            "url": "https://aipick.news/story/d9967592-12e0-4ad8-9bff-9e48e731ab09",
-            "timestamp": "2026-12-04T13:13:39.000Z",
-            "story": true,
-            "description": ""
-          }
-        ]
-      }
-    ]
+    "groups": []
   },
   "semanticPendingEvidence": [
     {
@@ -18332,7 +18345,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18340,12 +18353,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 19,
+      "interval-cooldown": 20,
       "navigation-only": 12,
-      "read-success": 1,
       "source-circuit-open": 2
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18353,6 +18365,18 @@
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "modelWatchSharedLeads": [
+    {
+      "modelFamilyId": "seed-audio",
+      "modelName": "Seed Audio 1.5",
+      "brand": "即梦",
+      "title": "即梦 Seed Audio 1.5 实测：情绪控制提升有限，音轨分离最实用",
+      "url": "https://www.douyin.com/video/7715407862851226931",
+      "reportPublishedAt": "2026-12-04T11:23:15.000Z",
+      "providers": [
+        "AIPick"
+      ],
+      "claimType": "aggregate-model-watch-lead"
+    },
     {
       "modelFamilyId": "seed-audio",
       "modelName": "Seed Audio 1.5",
@@ -18367,13 +18391,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-04T20:18:33+00:00",
+    "checkedAt": "2026-12-04T20:48:25+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-04T20:02:44+00:00",
-        "itemsValidatedAt": "2026-12-04T20:02:44+00:00",
+        "fetchedAt": "2026-12-04T20:47:44+00:00",
+        "itemsValidatedAt": "2026-12-04T20:47:44+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18381,8 +18405,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-04T20:02:44+00:00",
-        "itemsValidatedAt": "2026-12-04T20:02:44+00:00",
+        "fetchedAt": "2026-12-04T20:47:44+00:00",
+        "itemsValidatedAt": "2026-12-04T20:47:44+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18394,11 +18418,11 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 14,
+        "originalCount": 16,
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 4,
+        "hotSourceMentionCount": 5,
         "status": "original-observed"
       },
       {
@@ -18511,7 +18535,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 16,
+        "originalCount": 15,
         "providers": [
           "AIHOT",
           "AIPick"

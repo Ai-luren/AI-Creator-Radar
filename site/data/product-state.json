@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-04T20:03:01+00:00",
+  "checkedAt": "2026-12-04T20:48:20+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2194,12 +2194,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-04T19:17:59+00:00",
-      "lastSuccessAt": "2026-12-04T19:17:59+00:00",
+      "checkedAt": "2026-12-04T20:48:20+00:00",
+      "lastSuccessAt": "2026-12-04T20:48:20+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T20:17:59.051754+00:00",
+      "nextAttemptAt": "2026-12-04T21:48:20.794385+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -2309,6 +2309,36 @@
             "providerRecordCreatedAt": "2026-10-07T18:31:23+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
+        "anthropic|anthropic/claude-mythos-5": {
+          "product": {
+            "providerId": "anthropic",
+            "productId": "anthropic/claude-mythos-5",
+            "name": "Anthropic: Claude Mythos 5",
+            "providerRecordCreatedAt": "2026-10-29T15:20:54+00:00"
+          },
+          "firstSeenAt": "2026-12-04T20:48:20+00:00",
+          "missingChecks": 0
+        },
+        "anthropic|anthropic/claude-mythos-5.1": {
+          "product": {
+            "providerId": "anthropic",
+            "productId": "anthropic/claude-mythos-5.1",
+            "name": "Anthropic: Claude Mythos 5.1",
+            "providerRecordCreatedAt": "2026-10-29T15:20:52+00:00"
+          },
+          "firstSeenAt": "2026-12-04T20:48:20+00:00",
+          "missingChecks": 0
+        },
+        "anthropic|anthropic/claude-mythos-5.2": {
+          "product": {
+            "providerId": "anthropic",
+            "productId": "anthropic/claude-mythos-5.2",
+            "name": "Anthropic: Claude Mythos 5.2",
+            "providerRecordCreatedAt": "2026-11-09T01:56:55+00:00"
+          },
+          "firstSeenAt": "2026-12-04T20:48:20+00:00",
           "missingChecks": 0
         },
         "anthropic|anthropic/claude-opus-4.1": {
@@ -3891,6 +3921,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "openai|openai/gpt-5.6-cyber": {
+          "product": {
+            "providerId": "openai",
+            "productId": "openai/gpt-5.6-cyber",
+            "name": "OpenAI: GPT-5.6 Cyber",
+            "providerRecordCreatedAt": "2026-10-29T15:20:56+00:00"
+          },
+          "firstSeenAt": "2026-12-04T20:48:20+00:00",
+          "missingChecks": 0
+        },
         "openai|openai/gpt-5.6-luna": {
           "product": {
             "providerId": "openai",
@@ -5332,12 +5372,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-04T19:17:59+00:00",
-      "lastSuccessAt": "2026-12-04T19:17:59+00:00",
+      "checkedAt": "2026-12-04T20:48:20+00:00",
+      "lastSuccessAt": "2026-12-04T20:48:20+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T20:17:59.051754+00:00",
+      "nextAttemptAt": "2026-12-04T21:48:20.794385+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5690,16 +5730,106 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-04T19:17:59+00:00",
-      "lastSuccessAt": "2026-12-04T19:17:59+00:00",
+      "checkedAt": "2026-12-04T20:48:20+00:00",
+      "lastSuccessAt": "2026-12-04T20:48:20+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T20:17:59.051754+00:00",
+      "nextAttemptAt": "2026-12-04T21:48:20.794385+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "dda613c7125c8c9e711efea367e2aa3a5be535f038fa841bc630498fcabce4a6",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-04T20:48:20+00:00",
+      "productKey": "anthropic|anthropic/claude-mythos-5.2",
+      "product": {
+        "providerId": "anthropic",
+        "productId": "anthropic/claude-mythos-5.2",
+        "name": "Anthropic: Claude Mythos 5.2",
+        "providerRecordCreatedAt": "2026-11-09T01:56:55+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "claude",
+        "modelVersionId": "claude-mythos-5-2"
+      },
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "ca7e6ba71b3f70605085ed67e72462d7de2b107c4cc83ef82010f85953af8489",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-04T20:48:20+00:00",
+      "productKey": "anthropic|anthropic/claude-mythos-5.1",
+      "product": {
+        "providerId": "anthropic",
+        "productId": "anthropic/claude-mythos-5.1",
+        "name": "Anthropic: Claude Mythos 5.1",
+        "providerRecordCreatedAt": "2026-10-29T15:20:52+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "b3082f302931a08634340cfd6485ac4eca331461ad54b684f14fae3a35204906",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-04T20:48:20+00:00",
+      "productKey": "openai|openai/gpt-5.6-cyber",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/gpt-5.6-cyber",
+        "name": "OpenAI: GPT-5.6 Cyber",
+        "providerRecordCreatedAt": "2026-10-29T15:20:56+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "9ee98b4d36502e426eef22f870db9201339e24935cd3e61c2708c91af717e5f2",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-04T20:48:20+00:00",
+      "productKey": "anthropic|anthropic/claude-mythos-5",
+      "product": {
+        "providerId": "anthropic",
+        "productId": "anthropic/claude-mythos-5",
+        "name": "Anthropic: Claude Mythos 5",
+        "providerRecordCreatedAt": "2026-10-29T15:20:54+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "claude",
+        "modelVersionId": "claude-mythos-5"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "14fa9e9b8d45f8f05e2567f1235eae1032c8c5762600b63916e4d7c8bcf8d946",
       "sourceId": "models-dev",
@@ -7140,10 +7270,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 60,
-    "listedEntries": 544
+    "successfulThisRun": 3,
+    "newEvents": 4,
+    "retainedEvents": 64,
+    "listedEntries": 548
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
