@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-04T00:03:11+00:00",
+  "checkedAt": "2026-12-04T00:17:53+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -65,9 +65,10 @@
       "lastSuccessAt": "2026-12-04T00:03:11+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T06:03:11.873502+00:00"
+      "nextAttemptAt": "2026-12-04T06:03:11.873502+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -5781,9 +5782,10 @@
       "lastSuccessAt": "2026-12-04T00:03:11+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T12:03:11.873502+00:00"
+      "nextAttemptAt": "2026-12-04T12:03:11.873502+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-skills-features",
@@ -5833,9 +5835,10 @@
       "lastSuccessAt": "2026-12-04T00:03:11+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T12:03:11.873502+00:00"
+      "nextAttemptAt": "2026-12-04T12:03:11.873502+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-agent-docs",
@@ -6989,9 +6992,10 @@
       "lastSuccessAt": "2026-12-04T00:03:11+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T12:03:11.873502+00:00"
+      "nextAttemptAt": "2026-12-04T12:03:11.873502+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7012,9 +7016,10 @@
       "lastSuccessAt": "2026-12-04T00:03:11+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T12:03:11.873502+00:00"
+      "nextAttemptAt": "2026-12-04T12:03:11.873502+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-plugin-releases",
@@ -7824,7 +7829,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-04T00:03:11+00:00",
+    "checkedAt": "2026-12-04T00:17:53+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9070,7 +9075,7 @@
         "nextAttemptAt": "2026-12-04T00:28:11.873502+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -18262,7 +18267,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 5,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18270,12 +18275,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 16,
+      "interval-cooldown": 21,
       "navigation-only": 12,
-      "read-success": 5,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 5,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18309,7 +18313,7 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-04T00:03:21+00:00",
+    "checkedAt": "2026-12-04T00:17:57+00:00",
     "window": "7d",
     "sources": [
       {
