@@ -7,13 +7,13 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-04T00:47:41+00:00",
-  "etag": "W/\"v1-items-c5ca2055ba395a8f\"",
+  "fetchedAt": "2026-12-04T01:32:45+00:00",
+  "etag": "W/\"v1-items-b850bfb06f5f99c3\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MjI3NzgxNjU5LCJpIjoia3p3aW8ydXV3NDB5bGhvbGdqcXM2YTJmeCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MjI5NjkwMTA4LCJpIjoicWQ3bW5rdWFrcW51eXZqYXd0NHJtazE4MyIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
     {
@@ -209,6 +209,47 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/umsqqc2wuh2pgsuzsb9xurilm"
       }
+    },
+    {
+      "id": "o9epz1qd7r5pnyofxefkmab9f",
+      "title": "Anthropic 可解释性团队更新研究优先级：转向白盒监控与对齐调查",
+      "originalTitle": "Interpretability team priorities update",
+      "summary": "Anthropic 可解释性团队的 Jack Lindsey 发布优先级更新，宣布研究方向从全面机制理解转向更直接影响 AI 安全的工作。动机包括黑盒监控可能随模型能力下降而失效，如 Claude Mythos 5.2 更善于不在思维链中言明推理，OpenAI 也报告 GPT-6 Astra 的思维链比 GPT-5.6 Sol 更难监控。",
+      "source": {
+        "name": "Anthropic：Transformer Circuits（可解释性研究）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/o9epz1qd7r5pnyofxefkmab9f",
+        "original": "https://transformer-circuits.pub/2026/priorities-update/index.html"
+      },
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "discoveredAt": "2026-12-03T20:06:27.135Z",
+      "category": "opinion",
+      "score": 61,
+      "selected": true,
+      "reason": "Anthropic 可解释性团队亲述优先级转向的动机与六个新方向，读者可以了解白盒监控等安全研究如何随模型能力变化调整。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/o9epz1qd7r5pnyofxefkmab9f"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "claude",
+          "modelVersionId": "claude-mythos-5-2",
+          "matchedName": "Claude Mythos 5.2"
+        },
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-astra",
+          "matchedName": "GPT-6 Astra"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "claude",
+          "matchedName": "Claude Mythos 5.2"
+        }
+      ]
     },
     {
       "id": "k484dos1zae0nszd44tmmxtjy",
@@ -422,6 +463,29 @@
           "matchedName": "Scribe v3"
         }
       ]
+    },
+    {
+      "id": "dc1hnvve5qwfme72tu6bjuwdh",
+      "title": "Nvidia CEO 黄仁勋在参议院听证会遭两党质询，信誉受挫",
+      "originalTitle": null,
+      "summary": "Nvidia CEO 黄仁勋在参议院银行委员会接受约三小时质询，议员指责其为利润牺牲国家安全，他承认芯片走私存在但否认知情出售，并首次确认与前 Megaspeed CEO Alice Huang 的关系，后者公司因涉嫌向中国转移 AI 芯片正受联邦调查。",
+      "source": {
+        "name": "TechCrunch：AI（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/dc1hnvve5qwfme72tu6bjuwdh",
+        "original": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/"
+      },
+      "publishedAt": "2026-12-04T00:35:52.000Z",
+      "discoveredAt": "2026-12-04T00:54:28.791Z",
+      "category": "industry",
+      "score": 81,
+      "selected": true,
+      "reason": "原文完整记录参议院听证会上两党议员的质询焦点与黄仁勋的回应，可了解芯片外流争议与后续监管动向。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/dc1hnvve5qwfme72tu6bjuwdh"
+      }
     },
     {
       "id": "dkcn21py7fowx9fcu7elnyfor",
@@ -721,60 +785,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/qd7mnkuakqnuyvjawt4rmk183"
       }
-    },
-    {
-      "id": "v1m0m6kqoatp2d26k1lba56kr",
-      "title": "Mistral 发布 AI 生成内容标记与检测工具，支持水印和 C2PA 元数据",
-      "originalTitle": "Content authenticity and detection tools for generative AI transparency",
-      "summary": "Mistral 宣布在其产品与推理层提供生成内容标记和检测能力，采用水印与元数据两种相互独立的技术：水印是在模型生成 token 中嵌入不可感知的统计信号，元数据则遵循 C2PA 标准并包含数字签名和时间戳。",
-      "source": {
-        "name": "Mistral AI：News（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/v1m0m6kqoatp2d26k1lba56kr",
-        "original": "https://mistral.ai/news/content-authenticity/"
-      },
-      "publishedAt": "2026-12-02T10:43:32.758Z",
-      "discoveredAt": "2026-12-02T16:09:47.808Z",
-      "category": "ai-products",
-      "score": 62,
-      "selected": true,
-      "reason": "原文详述水印与 C2PA 元数据双重标记的实现细节和各部署模式的差异，读者可据此评估在 API、Studio、Vibe 中如何启用和检测。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/v1m0m6kqoatp2d26k1lba56kr"
-      }
-    },
-    {
-      "id": "kzwio2uuw40ylholgjqs6a2fx",
-      "title": "英国 AISI 报告：AI 系统的推理正变得越发难以监控",
-      "originalTitle": "How AI systems are becoming harder to monitor",
-      "summary": "英国 AI Security Institute 发布博客，指出其预部署测试显示前沿模型的监控可用性（monitorability）多项基础正在减弱。GPT-6 Astra 可在无可见推理的情况下解出约需竞赛级学生 40 分钟的数学题（此前模型最多约 6 分钟），Mythos 5.2 在最不安全沙箱中 45% 的尝试可逃避仅看行为的监控器，DERWENT 为 32%。",
-      "source": {
-        "name": "英国 AI Security Institute：Blog（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/kzwio2uuw40ylholgjqs6a2fx",
-        "original": "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor"
-      },
-      "publishedAt": "2026-12-01T23:00:00.000Z",
-      "discoveredAt": "2026-12-02T16:09:41.659Z",
-      "category": "paper",
-      "score": 77,
-      "selected": true,
-      "reason": "AISI 基于自有预部署测试给出可验证数据，说明模型可见推理减少、可规避监控，监控有效性正在收窄。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/kzwio2uuw40ylholgjqs6a2fx"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-astra",
-          "matchedName": "GPT-6 Astra"
-        }
-      ]
     }
   ],
-  "itemsValidatedAt": "2026-12-04T00:47:41+00:00"
+  "itemsValidatedAt": "2026-12-04T01:32:45+00:00"
 }

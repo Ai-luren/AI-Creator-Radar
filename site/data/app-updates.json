@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-04T00:48:03+00:00",
+  "checkedAt": "2026-12-04T01:33:01+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -5300,9 +5300,10 @@
       "lastSuccessAt": "2026-12-04T00:48:03+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T12:48:03.967989+00:00"
+      "nextAttemptAt": "2026-12-04T12:48:03.967989+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "gemini-ios-us",
@@ -5340,9 +5341,10 @@
       "lastSuccessAt": "2026-12-04T00:48:03+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-04T12:48:03.967989+00:00"
+      "nextAttemptAt": "2026-12-04T12:48:03.967989+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "gemini-app-updates",
@@ -7838,7 +7840,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-04T00:48:03+00:00",
+    "checkedAt": "2026-12-04T01:33:01+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8407,7 +8409,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-02T23:02:58+00:00",
+        "lastAttemptAt": "2026-12-04T01:33:01+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -8421,9 +8423,9 @@
         },
         "countsObservedAt": "2026-11-30T18:47:56+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-02T23:02:58+00:00",
+        "lastSuccessAt": "2026-12-04T01:33:01+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-03T23:02:58.774255+00:00",
+        "nextAttemptAt": "2026-12-05T01:33:01.627796+00:00",
         "queryLaneVersion": 2,
         "etag": "W/\"v1-items-30dfb72670f637ff\""
       },
@@ -9067,8 +9069,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-04T00:48:03+00:00",
-      "nextAttemptAt": "2026-12-04T01:13:03.967989+00:00"
+      "lastSuccessAt": "2026-12-04T01:33:01+00:00",
+      "nextAttemptAt": "2026-12-04T01:58:01.627796+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -9080,11 +9082,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-04T00:48:03+00:00",
-        "nextAttemptAt": "2026-12-04T01:13:03.967989+00:00"
+        "lastSuccessAt": "2026-12-04T01:33:01+00:00",
+        "nextAttemptAt": "2026-12-04T01:58:01.627796+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -18290,7 +18292,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18298,13 +18300,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 19,
+      "interval-cooldown": 21,
       "navigation-only": 12,
-      "read-success": 2,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 2,
-    "newObservedRecords": 1,
+    "attemptedDirectSources": 0,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -18312,13 +18313,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-04T00:48:11+00:00",
+    "checkedAt": "2026-12-04T01:33:06+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-04T00:47:41+00:00",
-        "itemsValidatedAt": "2026-12-04T00:47:41+00:00",
+        "fetchedAt": "2026-12-04T01:32:45+00:00",
+        "itemsValidatedAt": "2026-12-04T01:32:45+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18326,8 +18327,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-04T00:47:41+00:00",
-        "itemsValidatedAt": "2026-12-04T00:47:41+00:00",
+        "fetchedAt": "2026-12-04T01:32:45+00:00",
+        "itemsValidatedAt": "2026-12-04T01:32:45+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18429,7 +18430,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 0,
+        "hotSourceMentionCount": 1,
         "status": "original-observed"
       },
       {
@@ -18461,7 +18462,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 10,
+        "hotSourceMentionCount": 11,
         "status": "original-observed"
       },
       {
@@ -18610,10 +18611,10 @@
         "freshOfficialReads": 2,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
         "gaps": [
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
@@ -18623,11 +18624,11 @@
         "freshOfficialReads": 0,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
-          "AIPick"
+          "AIHOT"
         ],
         "gaps": [
           "official-source-missing",
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
@@ -18637,10 +18638,10 @@
         "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT"
+          "AIHOT",
+          "AIPick"
         ],
         "gaps": [
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       }
