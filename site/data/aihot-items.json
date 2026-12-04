@@ -7,15 +7,111 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-03T23:17:44+00:00",
-  "etag": "W/\"v1-items-8bc45b487a3c1d6c\"",
+  "fetchedAt": "2026-12-04T00:47:41+00:00",
+  "etag": "W/\"v1-items-c5ca2055ba395a8f\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MTk2MjIwMjI0LCJpIjoiYmo4ZHlhNWhkY3Yzd3NqMGhwd3lzaDl4ZSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MjI3NzgxNjU5LCJpIjoia3p3aW8ydXV3NDB5bGhvbGdqcXM2YTJmeCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "ih2qaor2jm39ytx1whcloy0cc",
+      "title": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省",
+      "originalTitle": "AI Coding Agents Ranked by Real Usage and Cost",
+      "summary": "OpenRouter 依据 2026 年 10 月 4 日至 11 月 2 日的 token 用量排名其平台上的 CLI 编码智能体，Claude Code 以 44.69T token（占 22.3%，环比 +74%）居专用编码智能体首位，通用智能体 Hermes Agent 以 52.54T 总量最多。",
+      "source": {
+        "name": "OpenRouter：Announcements（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/ih2qaor2jm39ytx1whcloy0cc",
+        "original": "https://openrouter.ai/blog/insights/ai-coding-agents/"
+      },
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "discoveredAt": "2026-12-04T00:35:37.886Z",
+      "category": "paper",
+      "score": 71,
+      "selected": true,
+      "reason": "OpenRouter 用 30 天真实 token 用量和同模型会话成本给 CLI 编码智能体排序，数据显示换模型对成本的影响远大于换智能体。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/ih2qaor2jm39ytx1whcloy0cc"
+      }
+    },
+    {
+      "id": "g7wvhko57mnad1e9ywaio0he8",
+      "title": "OpenRouter 实测 4 种 Agent 跨会话记忆设计：摘要笔记以不到 1% 的 token 追平全量历史",
+      "originalTitle": "Agent Memory: 4 Designs Tested Across 12 Sessions",
+      "summary": "OpenRouter 用 12 个合成会话、8 个精确问答和 Claude Haiku 5.5、GPT-6 Luna、DeepSeek V4.1 Flash 三款模型，对比全量历史、摘要笔记、检索、笔记加检索四种记忆设计。",
+      "source": {
+        "name": "OpenRouter：Announcements（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/g7wvhko57mnad1e9ywaio0he8",
+        "original": "https://openrouter.ai/blog/tutorials/agent-memory/"
+      },
+      "publishedAt": "2026-12-04T00:00:00.000Z",
+      "discoveredAt": "2026-12-04T00:35:37.877Z",
+      "category": "tip",
+      "score": 70,
+      "selected": true,
+      "reason": "原文实测四种跨会话记忆设计，给出回忆得分、token 开销和成本对比，读者可以据此选择先落地哪种方案。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/g7wvhko57mnad1e9ywaio0he8"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "claude",
+          "modelVersionId": "claude-haiku-5-5",
+          "matchedName": "Claude Haiku 5.5"
+        },
+        {
+          "modelFamilyId": "deepseek",
+          "modelVersionId": "deepseek-v4-1-flash",
+          "matchedName": "DeepSeek V4.1 Flash"
+        },
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-luna",
+          "matchedName": "GPT-6 Luna"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "claude",
+          "matchedName": "Claude Haiku 5.5"
+        },
+        {
+          "modelFamilyId": "deepseek",
+          "matchedName": "DeepSeek V4.1 Flash"
+        }
+      ]
+    },
+    {
+      "id": "uepa6z2ds4czrd90eom9kg1c1",
+      "title": "实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现",
+      "originalTitle": "实测MiniMax的2.7万亿大模型M4 - 至暗之后，终见曙光。",
+      "summary": "作者实测 MiniMax 新发布的旗舰大模型 M4，总参数 2.74T、激活参数 66B、上下文 100 万 Token，并将开源。其技术报告《MiniMax M4: 算力约束下的智能前沿》披露用华为昇腾 950DT 跑 2.74T 模型实现单芯片每秒 1589 Token 吞吐，依赖 MSA2 稀疏注意力和 MFlashKV 把部分显存需求转化为 SSD 存储。",
+      "source": {
+        "name": "公众号：数字生命卡兹克"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1",
+        "original": "https://mp.weixin.qq.com/s/qhlHNcKoivcWHxsMpLOyzA"
+      },
+      "publishedAt": "2026-12-03T23:54:13.000Z",
+      "discoveredAt": "2026-12-04T00:02:39.217Z",
+      "category": "ai-models",
+      "score": 78,
+      "selected": true,
+      "reason": "作者通宵实测并对比海外旗舰，读者可以了解 M4 在国产算力上的推理创新和各场景真实表现。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1"
+      }
+    },
     {
       "id": "rqewu49razhy8anz26keaq4s8",
       "title": "Factory 开源 migrate-post-quantum 技能，用 AI Agent 审计并迁移到后量子密码",
@@ -678,77 +774,7 @@
           "matchedName": "GPT-6 Astra"
         }
       ]
-    },
-    {
-      "id": "kgvvkphh87ei8sz8ucd2dfiap",
-      "title": "Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力",
-      "originalTitle": "Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning",
-      "summary": "Ai2 发布 MolmoWeb 2 视觉网页智能体系列，提供 4B 到 27B 三种规模的模型权重、训练数据、训练代码和数据生成管线。",
-      "source": {
-        "name": "Ai2 / Allen Institute for AI（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/kgvvkphh87ei8sz8ucd2dfiap",
-        "original": "https://allenai.org/blog/molmoweb2"
-      },
-      "publishedAt": "2026-12-02T08:00:00.000Z",
-      "discoveredAt": "2026-12-02T15:59:37.752Z",
-      "category": "ai-models",
-      "score": 74,
-      "selected": true,
-      "reason": "开源视觉网页智能体给出完整权重、数据和训练配方，并用数字展示 RL 与少量安全训练带来的性能与拒答提升。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/kgvvkphh87ei8sz8ucd2dfiap"
-      }
-    },
-    {
-      "id": "lk1pi512d2ghitztfsmmmzd4g",
-      "title": "OpenAI 将 ChatGPT Dots 扩展至全球 Plus 用户并上线登录与支付能力",
-      "originalTitle": "Bringing dots to more people in ChatGPT",
-      "summary": "OpenAI 宣布将主动式个人助理 Dots 扩展到全球 ChatGPT Plus、Pro、Business Standard 和 Business Premium 计划，并在 Enterprise 默认开启，同时覆盖 EEA、英国和瑞士。",
-      "source": {
-        "name": "OpenAI 官网动态"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/lk1pi512d2ghitztfsmmmzd4g",
-        "original": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"
-      },
-      "publishedAt": "2026-12-02T00:00:00.000Z",
-      "discoveredAt": "2026-12-02T15:06:34.091Z",
-      "category": "ai-products",
-      "score": 79,
-      "selected": true,
-      "reason": "原文给出 dots 的全球开放范围、新登录与支付能力及企业免费试用截止日期，读者可据此评估是否纳入个人或团队工作流。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/lk1pi512d2ghitztfsmmmzd4g"
-      }
-    },
-    {
-      "id": "bj8dya5hdcv3wsj0hpwysh9xe",
-      "title": "Addy Osmani：你的雄心才是 AI Agent 的真正瓶颈",
-      "originalTitle": null,
-      "summary": "Addy Osmani 发表长文，认为当下模型能力足以支撑比大多数人设定高 10 到 100 倍的目标，限制往往来自人和模型自身的保守预估。",
-      "source": {
-        "name": "X：Addy Osmani (@addyosmani)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/bj8dya5hdcv3wsj0hpwysh9xe",
-        "original": "https://x.com/addyosmani/status/2128026328871952420"
-      },
-      "publishedAt": "2026-12-02T07:19:48.000Z",
-      "discoveredAt": "2026-12-02T07:23:40.224Z",
-      "category": "opinion",
-      "score": 67,
-      "selected": true,
-      "reason": "作者用工厂换电动机的历史类比指出瓶颈已从构建转向验证与取舍，并给出倍数阶梯和可操作的验证方法。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/bj8dya5hdcv3wsj0hpwysh9xe"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-04T00:02:43+00:00",
-  "checkedAt": "2026-12-04T00:02:43+00:00"
+  "itemsValidatedAt": "2026-12-04T00:47:41+00:00"
 }
