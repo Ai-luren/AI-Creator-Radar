@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-05T04:02:58+00:00",
+  "checkedAt": "2026-12-05T04:47:56+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -23,12 +23,11 @@
       "lastSuccessAt": null,
       "error": "ValueError: Expected app navigation absent; login, client-rendered shell or changed template",
       "status": "probe-unavailable",
-      "checkedAt": "2026-11-28T04:28:30+00:00",
-      "deferred": true,
-      "consecutiveFailures": 6,
-      "nextAttemptAt": "2026-12-05T04:28:30+00:00",
-      "type": "visible-model-labels",
-      "skipReason": "source-circuit-open"
+      "checkedAt": "2026-12-05T04:47:56+00:00",
+      "deferred": false,
+      "consecutiveFailures": 7,
+      "nextAttemptAt": "2026-12-12T04:47:56.069571+00:00",
+      "type": "visible-model-labels"
     },
     {
       "id": "jimeng-ios-cn",
@@ -7882,7 +7881,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-05T04:02:58+00:00",
+    "checkedAt": "2026-12-05T04:47:56+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -7916,7 +7915,7 @@
         "id": "jimeng-seedaudio",
         "label": "SeedAudio",
         "term": "SeedAudio",
-        "lastAttemptAt": "2026-12-04T16:18:13+00:00",
+        "lastAttemptAt": "2026-12-05T04:47:56+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -7928,16 +7927,16 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-04T16:18:13+00:00",
+        "countsObservedAt": "2026-12-05T04:47:56+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-04T16:18:13+00:00",
+        "lastSuccessAt": "2026-12-05T04:47:56+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-05T04:18:13.261452+00:00",
+        "nextAttemptAt": "2026-12-05T16:47:56.069571+00:00",
         "priority": 4,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-02b7845c9a464f84\""
+        "etag": "W/\"v1-items-da999f786563ade5\""
       },
       {
         "id": "kling-products",
@@ -8758,7 +8757,7 @@
         "category": "ai-products",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-04T16:18:13+00:00",
+        "lastAttemptAt": "2026-12-05T04:47:56+00:00",
         "counts": {
           "items": 2,
           "wechatOriginalLinks": 0,
@@ -8772,9 +8771,9 @@
         },
         "countsObservedAt": "2026-12-03T15:03:18+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-04T16:18:13+00:00",
+        "lastSuccessAt": "2026-12-05T04:47:56+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-05T04:18:13.261452+00:00",
+        "nextAttemptAt": "2026-12-05T16:47:56.069571+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9111,21 +9110,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-05T04:02:58+00:00",
-      "nextAttemptAt": "2026-12-05T04:27:58.950735+00:00"
+      "lastSuccessAt": "2026-12-05T04:47:56+00:00",
+      "nextAttemptAt": "2026-12-05T05:12:56.069571+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-05T04:02:58+00:00",
-        "nextAttemptAt": "2026-12-05T04:27:58.950735+00:00"
+        "lastSuccessAt": "2026-12-05T04:47:56+00:00",
+        "nextAttemptAt": "2026-12-05T05:12:56.069571+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-05T04:02:58+00:00",
-        "nextAttemptAt": "2026-12-05T04:27:58.950735+00:00"
+        "lastSuccessAt": "2026-12-05T04:47:56+00:00",
+        "nextAttemptAt": "2026-12-05T05:12:56.069571+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -18396,9 +18395,10 @@
     "sourceDispositions": {
       "interval-cooldown": 20,
       "navigation-only": 12,
-      "source-circuit-open": 2
+      "read-failed": 1,
+      "source-circuit-open": 1
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18422,9 +18422,9 @@
       "modelFamilyId": "seed-audio",
       "modelName": "Seed Audio 1.5",
       "brand": "即梦",
-      "title": "即梦 Seed Audio 1.5 实测：一句话生成 6 分钟短剧音频",
-      "url": "https://www.douyin.com/video/7715102527141772658",
-      "reportPublishedAt": "2026-12-03T15:38:07.000Z",
+      "title": "即梦 Seed Audio 1.5 实测：用提示词把对白、音效和配乐写进同一条时间线",
+      "url": "https://www.douyin.com/video/7715334868271369510",
+      "reportPublishedAt": "2026-12-04T06:39:53.000Z",
       "providers": [
         "AIPick"
       ],
@@ -18432,13 +18432,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-05T04:03:04+00:00",
+    "checkedAt": "2026-12-05T04:48:06+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-05T02:32:45+00:00",
-        "itemsValidatedAt": "2026-12-05T04:02:40+00:00",
+        "itemsValidatedAt": "2026-12-05T04:47:34+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18446,8 +18446,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-05T04:02:40+00:00",
-        "itemsValidatedAt": "2026-12-05T04:02:40+00:00",
+        "fetchedAt": "2026-12-05T04:47:34+00:00",
+        "itemsValidatedAt": "2026-12-05T04:47:34+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18459,7 +18459,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 14,
+        "originalCount": 15,
         "providers": [
           "AIPick"
         ],
@@ -18528,7 +18528,7 @@
         "providers": [
           "AIHOT"
         ],
-        "hotSourceMentionCount": 5,
+        "hotSourceMentionCount": 7,
         "status": "original-observed"
       },
       {
@@ -18575,7 +18575,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 16,
+        "originalCount": 15,
         "providers": [
           "AIHOT",
           "AIPick"
