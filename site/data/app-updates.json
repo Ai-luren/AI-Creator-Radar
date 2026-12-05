@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-05T18:47:59+00:00",
+  "checkedAt": "2026-12-05T19:33:02+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2072,7 +2072,7 @@
       "lastSuccessAt": "2026-12-05T18:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-06T00:47:59.544707+00:00",
       "role": "competitor",
@@ -2086,7 +2086,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-changelog",
@@ -3906,12 +3907,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-05T18:47:59+00:00",
       "lastSuccessAt": "2026-12-05T18:47:59+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T00:47:59.544707+00:00"
+      "nextAttemptAt": "2026-12-06T00:47:59.544707+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -4630,7 +4632,7 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-05T18:47:59+00:00",
       "lastSuccessAt": "2026-12-05T18:47:59+00:00",
       "error": null,
@@ -4638,7 +4640,8 @@
       "nextAttemptAt": "2026-12-06T00:47:59.544707+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-entry",
@@ -5257,13 +5260,14 @@
       "lastSuccessAt": "2026-12-05T18:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-06T00:47:59.544707+00:00",
       "surfaceParserVersion": 2,
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-models-entry",
@@ -5768,12 +5772,13 @@
       "lastSuccessAt": "2026-12-05T18:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-06T00:47:59.544707+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-codex-plugin",
@@ -6840,9 +6845,10 @@
       "lastSuccessAt": "2026-12-05T18:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T00:47:59.544707+00:00"
+      "nextAttemptAt": "2026-12-06T00:47:59.544707+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -7572,9 +7578,10 @@
       "lastSuccessAt": "2026-12-05T18:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T00:47:59.544707+00:00"
+      "nextAttemptAt": "2026-12-06T00:47:59.544707+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -7794,9 +7801,10 @@
       "lastSuccessAt": "2026-12-05T18:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T06:47:59.544707+00:00"
+      "nextAttemptAt": "2026-12-06T06:47:59.544707+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "updream-home",
@@ -7899,7 +7907,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-05T18:47:59+00:00",
+    "checkedAt": "2026-12-05T19:33:02+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9042,7 +9050,7 @@
         "publisherCalendarDay": "2026-11-30",
         "watchLead": true,
         "queuedAt": "2026-11-30T13:03:07+00:00",
-        "lastAttemptAt": "2026-12-05T07:02:54+00:00",
+        "lastAttemptAt": "2026-12-05T19:33:02+00:00",
         "counts": {
           "items": 11,
           "wechatOriginalLinks": 3,
@@ -9069,10 +9077,10 @@
         },
         "countsObservedAt": "2026-12-05T07:02:54+00:00",
         "queryLaneVersion": 3,
-        "status": "observed",
-        "lastSuccessAt": "2026-12-05T07:02:54+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-05T19:33:02+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-05T19:02:54.586933+00:00",
+        "nextAttemptAt": "2026-12-06T07:33:02.801451+00:00",
         "publisherUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
         "etag": "W/\"v1-items-00d5449560fb6a75\""
       },
@@ -9090,24 +9098,24 @@
         "publisherCalendarDay": "2026-11-30",
         "watchLead": true,
         "queuedAt": "2026-11-30T13:03:07+00:00",
-        "lastAttemptAt": "2026-12-05T07:02:54+00:00",
+        "lastAttemptAt": "2026-12-05T19:33:02+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 1,
           "otherOriginalLinks": 29,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 23,
+          "exactTitleMatches": 24,
           "hasNextCursor": true,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
-          "selectedCreatorSignals": 1,
+          "selectedCreatorSignals": 0,
           "modelWatchBrandMentions": {
             "Higgsfield": 0,
             "LibTV": 0,
             "TapNow": 0,
             "OiiOii": 0,
             "Flova": 0,
-            "即梦": 3,
+            "即梦": 2,
             "Dreamina": 0,
             "Gemini": 0,
             "Renoise": 0,
@@ -9115,34 +9123,34 @@
             "ShotLab": 0
           }
         },
-        "countsObservedAt": "2026-12-05T07:02:54+00:00",
+        "countsObservedAt": "2026-12-05T19:33:02+00:00",
         "queryLaneVersion": 3,
         "status": "observed",
-        "lastSuccessAt": "2026-12-05T07:02:54+00:00",
+        "lastSuccessAt": "2026-12-05T19:33:02+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-05T19:02:54.586933+00:00",
+        "nextAttemptAt": "2026-12-06T07:33:02.801451+00:00",
         "publisherUrl": "https://seed.bytedance.com/zh/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production",
-        "etag": "W/\"v1-items-50fedea679a89f3d\""
+        "etag": "W/\"v1-items-f2fff949a1bedf61\""
       }
     ],
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-05T18:47:59+00:00",
-      "nextAttemptAt": "2026-12-05T19:12:59.544707+00:00"
+      "lastSuccessAt": "2026-12-05T19:33:02+00:00",
+      "nextAttemptAt": "2026-12-05T19:58:02.801451+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-05T18:47:59+00:00",
-        "nextAttemptAt": "2026-12-05T19:12:59.544707+00:00"
+        "lastSuccessAt": "2026-12-05T19:33:02+00:00",
+        "nextAttemptAt": "2026-12-05T19:58:02.801451+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-05T18:47:59+00:00",
-        "nextAttemptAt": "2026-12-05T19:12:59.544707+00:00"
+        "lastSuccessAt": "2026-12-05T19:33:02+00:00",
+        "nextAttemptAt": "2026-12-05T19:58:02.801451+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9802,6 +9810,16 @@
       }
     ]
   },
+  "semanticPendingEvidence": [
+    {
+      "id": "0460aa14d55fc987dfb45c8c3559d601eaf9bf9ea8edbee35b358ca4b03c85b3",
+      "day": "2026-12-02",
+      "title": "GLM-5.4",
+      "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
+      "hash": "db123029927b093d619dc86f010f7a3e1c717e67c013e1ff0a142e4a981b9179",
+      "body": "Z.ai's new flagship language model is now in Supercomputer on Higgsfield. It's a good pick for complex code and long tasks with many steps. Responses can take a while, because the model reasons through a task and checks its own work before answering; for quick edits, GLM-5.3 Flash is faster. Per Z.ai: Code: builds sites, apps, and full games, and uses code for 3D scenes, CAD models, and video editing. Reasoning:"
+    }
+  ],
   "propagationSources": {
     "windowDays": 30,
     "observations": [
@@ -18531,7 +18549,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 8,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18539,30 +18557,17 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 11,
+      "interval-cooldown": 19,
       "navigation-only": 12,
-      "read-success": 8,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 8,
-    "newObservedRecords": 1,
-    "newRecentDatedProductRecords": 1,
-    "newRecentDatedProductRecordIds": [
-      "0460aa14d55fc987dfb45c8c3559d601eaf9bf9ea8edbee35b358ca4b03c85b3"
-    ],
+    "attemptedDirectSources": 0,
+    "newObservedRecords": 0,
+    "newRecentDatedProductRecords": 0,
+    "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
-  "semanticPendingEvidence": [
-    {
-      "id": "0460aa14d55fc987dfb45c8c3559d601eaf9bf9ea8edbee35b358ca4b03c85b3",
-      "day": "2026-12-02",
-      "title": "GLM-5.4",
-      "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-      "hash": "db123029927b093d619dc86f010f7a3e1c717e67c013e1ff0a142e4a981b9179",
-      "body": "Z.ai's new flagship language model is now in Supercomputer on Higgsfield. It's a good pick for complex code and long tasks with many steps. Responses can take a while, because the model reasons through a task and checks its own work before answering; for quick edits, GLM-5.3 Flash is faster. Per Z.ai: Code: builds sites, apps, and full games, and uses code for 3D scenes, CAD models, and video editing. Reasoning:"
-    }
-  ],
   "modelWatchSharedLeads": [
     {
       "modelFamilyId": "seed-audio",
@@ -18578,13 +18583,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-05T18:48:19+00:00",
+    "checkedAt": "2026-12-05T19:33:08+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-05T18:02:32+00:00",
-        "itemsValidatedAt": "2026-12-05T18:47:36+00:00",
+        "itemsValidatedAt": "2026-12-05T19:32:43+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18592,8 +18597,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-05T18:47:36+00:00",
-        "itemsValidatedAt": "2026-12-05T18:47:36+00:00",
+        "fetchedAt": "2026-12-05T19:32:43+00:00",
+        "itemsValidatedAt": "2026-12-05T19:32:43+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
