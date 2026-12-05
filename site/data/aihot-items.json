@@ -7,15 +7,38 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-05T05:32:42+00:00",
-  "etag": "W/\"v1-items-97f8bca5e33a49eb\"",
+  "fetchedAt": "2026-12-05T18:02:32+00:00",
+  "etag": "W/\"v1-items-0f84d173adb3ae91\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MzI1OTk0NjQ4LCJpIjoiazQ4NGRvczF6YWUwbnN6ZDQ0dG1teHRqeSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MzI4Mzg3MTM1LCJpIjoibzllcHoxcWQ3cjVwbnlvZnhlZmttYWI5ZiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "ujdegcwcs84zpwby1npilkvrb",
+      "title": "Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点",
+      "originalTitle": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "summary": "Anthropic 与 OpenAI 发表联合声明，称近月各自在测试未发布模型时独立发现保护互联网的部分密码学存在弱点，其根源在于底层数学且一直存在，不影响 NIST 后量子标准，对公众无即时威胁。",
+      "source": {
+        "name": "Anthropic：Newsroom（网页）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/ujdegcwcs84zpwby1npilkvrb",
+        "original": "https://www.anthropic.com/news/joint-statement-cryptography"
+      },
+      "publishedAt": "2026-12-04T16:00:00.000Z",
+      "discoveredAt": "2026-12-05T17:25:35.586Z",
+      "category": "industry",
+      "score": 85,
+      "selected": true,
+      "reason": "声明说明漏洞性质、政府通报和两家公司提前到2027年上半年的迁移计划，读者可据此理解AI对密码学防御节奏的影响。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/ujdegcwcs84zpwby1npilkvrb"
+      }
+    },
     {
       "id": "sqbb92hcs1b2frvp8i677ffej",
       "title": "英伟达向SEC提交延迟申报通知，披露内控缺陷与合规复查",
@@ -808,31 +831,7 @@
           "matchedName": "Claude Mythos 5.2"
         }
       ]
-    },
-    {
-      "id": "k484dos1zae0nszd44tmmxtjy",
-      "title": "Meta 用 AI 改进 AEGIS-128L 密码安全边际分析",
-      "originalTitle": "Using AI to Expand the Cryptanalytic Frontiers of AEGIS-128L",
-      "summary": "Meta 发布 AI 辅助密码分析结果，在 AEGIS-128L 弱化版本上两项指标超越已发表最佳成果：可观测 keystream 区分器从 2 轮推进到 4 轮，数据需求从 2¹²⁸ 降至 2¹⁶（65,536 次加密）；内部状态六轮结果用减少 2⁹⁶ 倍的数据复现。",
-      "source": {
-        "name": "Meta Engineering Blog（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/k484dos1zae0nszd44tmmxtjy",
-        "original": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/"
-      },
-      "publishedAt": "2026-12-02T18:00:15.000Z",
-      "discoveredAt": "2026-12-03T19:26:34.648Z",
-      "category": "paper",
-      "score": 75,
-      "selected": true,
-      "reason": "原文给出 AI 辅助密码分析的具体方法与可复验结果，还提炼出可迁移的 AI 科研验证结构，读者可借此理解如何让模型产出可信科学结论。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/k484dos1zae0nszd44tmmxtjy"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-05T17:17:39+00:00",
-  "checkedAt": "2026-12-05T17:17:39+00:00"
+  "itemsValidatedAt": "2026-12-05T18:02:32+00:00"
 }

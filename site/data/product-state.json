@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-05T17:17:58+00:00",
+  "checkedAt": "2026-12-05T18:02:48+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -61,6 +61,16 @@
             "reportedReleaseDate": "2026-08-14"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
+        "alibaba|glm-5.4": {
+          "product": {
+            "providerId": "alibaba",
+            "productId": "glm-5.4",
+            "name": "GLM-5.4",
+            "reportedReleaseDate": "2026-11-23"
+          },
+          "firstSeenAt": "2026-12-05T18:02:48+00:00",
           "missingChecks": 0
         },
         "alibaba|kimi-k3": {
@@ -2194,12 +2204,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-05T16:33:16+00:00",
-      "lastSuccessAt": "2026-12-05T16:33:16+00:00",
+      "checkedAt": "2026-12-05T18:02:48+00:00",
+      "lastSuccessAt": "2026-12-05T18:02:48+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-05T17:33:16.539250+00:00",
+      "nextAttemptAt": "2026-12-05T19:02:48.946237+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5372,12 +5382,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-05T16:33:16+00:00",
-      "lastSuccessAt": "2026-12-05T16:33:16+00:00",
+      "checkedAt": "2026-12-05T18:02:48+00:00",
+      "lastSuccessAt": "2026-12-05T18:02:48+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-05T17:33:16.539250+00:00",
+      "nextAttemptAt": "2026-12-05T19:02:48.946237+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5730,16 +5740,42 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-05T16:33:16+00:00",
-      "lastSuccessAt": "2026-12-05T16:33:16+00:00",
+      "checkedAt": "2026-12-05T18:02:48+00:00",
+      "lastSuccessAt": "2026-12-05T18:02:48+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-05T17:33:16.539250+00:00",
+      "nextAttemptAt": "2026-12-05T19:02:48.946237+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "3ebda76614342b085b7e5003ea93b1ba2e32a357eb061cc79b44372d2d1709b1",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-05T18:02:48+00:00",
+      "productKey": "alibaba|glm-5.4",
+      "product": {
+        "providerId": "alibaba",
+        "productId": "glm-5.4",
+        "name": "GLM-5.4",
+        "reportedReleaseDate": "2026-11-23"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "glm",
+        "modelVersionId": "5-4"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "dda613c7125c8c9e711efea367e2aa3a5be535f038fa841bc630498fcabce4a6",
       "sourceId": "openrouter-models",
@@ -7270,10 +7306,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 64,
-    "listedEntries": 548
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 65,
+    "listedEntries": 549
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
