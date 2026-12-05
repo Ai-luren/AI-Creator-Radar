@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-05T13:47:49+00:00",
+  "checkedAt": "2026-12-05T14:33:06+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -57,18 +57,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T07:17:48+00:00",
-          "lastObservedAt": "2026-12-05T08:21:23+00:00",
+          "lastObservedAt": "2026-12-05T14:33:06+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-05T08:21:23+00:00",
-      "lastSuccessAt": "2026-12-05T08:21:23+00:00",
+      "checkedAt": "2026-12-05T14:33:06+00:00",
+      "lastSuccessAt": "2026-12-05T14:33:06+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-05T14:21:23.575838+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-05T20:33:06.433748+00:00"
     },
     {
       "id": "higgsfield-changelog",
@@ -5305,18 +5304,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T10:18:00+00:00",
-          "lastObservedAt": "2026-12-05T02:03:04+00:00",
+          "lastObservedAt": "2026-12-05T14:33:06+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-05T02:03:04+00:00",
-      "lastSuccessAt": "2026-12-05T02:03:04+00:00",
+      "checkedAt": "2026-12-05T14:33:06+00:00",
+      "lastSuccessAt": "2026-12-05T14:33:06+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-05T14:03:04.478408+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-06T02:33:06.433748+00:00"
     },
     {
       "id": "gemini-ios-us",
@@ -5346,18 +5344,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-12-04T00:48:03+00:00",
-          "lastObservedAt": "2026-12-05T02:03:04+00:00",
+          "lastObservedAt": "2026-12-05T14:33:06+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-05T02:03:04+00:00",
-      "lastSuccessAt": "2026-12-05T02:03:04+00:00",
+      "checkedAt": "2026-12-05T14:33:06+00:00",
+      "lastSuccessAt": "2026-12-05T14:33:06+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-05T14:03:04.478408+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-06T02:33:06.433748+00:00"
     },
     {
       "id": "gemini-app-updates",
@@ -5818,9 +5815,10 @@
       "lastSuccessAt": "2026-12-05T13:47:49+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00"
+      "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-skills-features",
@@ -5870,9 +5868,10 @@
       "lastSuccessAt": "2026-12-05T13:47:49+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00"
+      "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-agent-docs",
@@ -7026,9 +7025,10 @@
       "lastSuccessAt": "2026-12-05T13:47:49+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00"
+      "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7049,9 +7049,10 @@
       "lastSuccessAt": "2026-12-05T13:47:49+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00"
+      "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-plugin-releases",
@@ -7891,7 +7892,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-05T13:47:49+00:00",
+    "checkedAt": "2026-12-05T14:33:06+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8094,7 +8095,7 @@
         "term": "Higgsfield",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-12-05T02:03:04+00:00",
+        "lastAttemptAt": "2026-12-05T14:33:06+00:00",
         "counts": {
           "items": 7,
           "wechatOriginalLinks": 0,
@@ -8107,10 +8108,10 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-05T02:03:04+00:00",
-        "status": "observed",
-        "lastSuccessAt": "2026-12-05T02:03:04+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-05T14:33:06+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-05T14:03:04.478408+00:00",
+        "nextAttemptAt": "2026-12-06T02:33:06.433748+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9000,7 +9001,7 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-05T02:03:04+00:00",
+        "lastAttemptAt": "2026-12-05T14:33:06+00:00",
         "counts": {
           "items": 19,
           "wechatOriginalLinks": 0,
@@ -9013,10 +9014,10 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-05T02:03:04+00:00",
-        "status": "observed",
-        "lastSuccessAt": "2026-12-05T02:03:04+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-05T14:33:06+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-05T14:03:04.478408+00:00",
+        "nextAttemptAt": "2026-12-06T02:33:06.433748+00:00",
         "queryLaneVersion": 2,
         "etag": "W/\"v1-items-b314d1d570cf6fb2\""
       },
@@ -9120,21 +9121,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-05T13:47:49+00:00",
-      "nextAttemptAt": "2026-12-05T14:12:49.964568+00:00"
+      "lastSuccessAt": "2026-12-05T14:33:06+00:00",
+      "nextAttemptAt": "2026-12-05T14:58:06.433748+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-05T13:47:49+00:00",
-        "nextAttemptAt": "2026-12-05T14:12:49.964568+00:00"
+        "lastSuccessAt": "2026-12-05T14:33:06+00:00",
+        "nextAttemptAt": "2026-12-05T14:58:06.433748+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-05T13:47:49+00:00",
-        "nextAttemptAt": "2026-12-05T14:12:49.964568+00:00"
+        "lastSuccessAt": "2026-12-05T14:33:06+00:00",
+        "nextAttemptAt": "2026-12-05T14:58:06.433748+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -18412,7 +18413,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 4,
+    "successfulThisRun": 3,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18420,12 +18421,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 15,
+      "interval-cooldown": 16,
       "navigation-only": 12,
-      "read-success": 4,
+      "read-success": 3,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 4,
+    "attemptedDirectSources": 3,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18459,13 +18460,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-05T13:47:58+00:00",
+    "checkedAt": "2026-12-05T14:33:11+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-05T05:32:42+00:00",
-        "itemsValidatedAt": "2026-12-05T13:47:32+00:00",
+        "itemsValidatedAt": "2026-12-05T14:32:32+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18473,8 +18474,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-05T13:47:32+00:00",
-        "itemsValidatedAt": "2026-12-05T13:47:32+00:00",
+        "fetchedAt": "2026-12-05T14:32:32+00:00",
+        "itemsValidatedAt": "2026-12-05T14:32:32+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18486,7 +18487,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 19,
+        "originalCount": 18,
         "providers": [
           "AIPick"
         ],
@@ -18603,12 +18604,12 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 11,
+        "originalCount": 12,
         "providers": [
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 9,
+        "hotSourceMentionCount": 8,
         "status": "original-observed"
       },
       {
