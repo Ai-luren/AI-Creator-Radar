@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-05T20:17:53+00:00",
+  "checkedAt": "2026-12-05T21:03:11+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2204,12 +2204,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-05T19:33:04+00:00",
-      "lastSuccessAt": "2026-12-05T19:33:04+00:00",
+      "checkedAt": "2026-12-05T21:03:11+00:00",
+      "lastSuccessAt": "2026-12-05T21:03:11+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-05T20:33:04.856703+00:00",
+      "nextAttemptAt": "2026-12-05T22:03:11.399548+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5289,7 +5289,7 @@
             "providerRecordCreatedAt": "2024-01-25T00:00:00+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "openai|openai/gpt-3.5-turbo-16k": {
           "product": {
@@ -5299,7 +5299,7 @@
             "providerRecordCreatedAt": "2023-08-28T00:00:00+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "openai|openai/gpt-4": {
           "product": {
@@ -5309,7 +5309,7 @@
             "providerRecordCreatedAt": "2023-05-28T00:00:00+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "openai|openai/gpt-4-turbo:batch": {
           "product": {
@@ -5382,12 +5382,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-05T19:33:04+00:00",
-      "lastSuccessAt": "2026-12-05T19:33:04+00:00",
+      "checkedAt": "2026-12-05T21:03:11+00:00",
+      "lastSuccessAt": "2026-12-05T21:03:11+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-05T20:33:04.856703+00:00",
+      "nextAttemptAt": "2026-12-05T22:03:11.399548+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5740,16 +5740,82 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-05T19:33:04+00:00",
-      "lastSuccessAt": "2026-12-05T19:33:04+00:00",
+      "checkedAt": "2026-12-05T21:03:11+00:00",
+      "lastSuccessAt": "2026-12-05T21:03:11+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-05T20:33:04.856703+00:00",
+      "nextAttemptAt": "2026-12-05T22:03:11.399548+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "e0202189feeebd07259064f7f66e09155e4ff2d946e49850e378f09a98a99b4c",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-05T21:03:11+00:00",
+      "productKey": "openai|openai/gpt-3.5-turbo-0613",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/gpt-3.5-turbo-0613",
+        "name": "OpenAI: GPT-3.5 Turbo (older v0613)",
+        "providerRecordCreatedAt": "2024-01-25T00:00:00+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "0150336603fc998b2d80c4bcb9dd6bb91fa5cc2dca6b9643c9c40034d136cbc3",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-05T21:03:11+00:00",
+      "productKey": "openai|openai/gpt-3.5-turbo-16k",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/gpt-3.5-turbo-16k",
+        "name": "OpenAI: GPT-3.5 Turbo 16k",
+        "providerRecordCreatedAt": "2023-08-28T00:00:00+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "011ef64b454393e90fd9025c7ad7131513306ca01aa4e03378555ea0f247aece",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-05T21:03:11+00:00",
+      "productKey": "openai|openai/gpt-4",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/gpt-4",
+        "name": "OpenAI: GPT-4",
+        "providerRecordCreatedAt": "2023-05-28T00:00:00+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "gpt",
+        "modelVersionId": "gpt-4"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "3ebda76614342b085b7e5003ea93b1ba2e32a357eb061cc79b44372d2d1709b1",
       "sourceId": "models-dev",
@@ -7306,9 +7372,9 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 65,
+    "successfulThisRun": 3,
+    "newEvents": 3,
+    "retainedEvents": 68,
     "listedEntries": 546
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."

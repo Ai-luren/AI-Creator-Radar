@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-05T20:17:51+00:00",
+  "checkedAt": "2026-12-05T21:03:10+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -57,18 +57,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T07:17:48+00:00",
-          "lastObservedAt": "2026-12-05T14:33:06+00:00",
+          "lastObservedAt": "2026-12-05T21:03:10+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-05T14:33:06+00:00",
-      "lastSuccessAt": "2026-12-05T14:33:06+00:00",
+      "checkedAt": "2026-12-05T21:03:10+00:00",
+      "lastSuccessAt": "2026-12-05T21:03:10+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-05T20:33:06.433748+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-06T03:03:10.793668+00:00"
     },
     {
       "id": "higgsfield-changelog",
@@ -7907,7 +7906,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-05T20:17:51+00:00",
+    "checkedAt": "2026-12-05T21:03:10+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9153,7 +9152,7 @@
         "nextAttemptAt": "2026-12-05T20:42:51.661375+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -9763,27 +9762,6 @@
             "timestamp": "2026-12-05T16:00:02.000Z",
             "story": false,
             "description": "即梦 Dreamina 上线 Relight 功能，提供适配不同场景氛围的电影级光照预设，并支持用 3D 球体预览调节光线颜色和亮度。该功能还支持智能重打光，可即时查看前后对比效果，用户现可在 Dreamina 中直接使用。"
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "生数Vidu推出S2数字人，强调实时交互体验",
-          "summary": "据报道，生数科技发布了Vidu S2数字人产品，官方称其重点在于细微表情、自然口型以及角色对用户的实时响应能力，旨在提供更强的临场感。",
-          "members": [
-            "AIPick:ujvz5cfjv10qigi714p8nfu5g"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:ujvz5cfjv10qigi714p8nfu5g",
-            "provider": "AIPick",
-            "itemId": "ujvz5cfjv10qigi714p8nfu5g",
-            "title": "生数 Vidu 推出 Vidu S2 数字人，强调实时表情与口型响应",
-            "url": "https://x.com/ViduAI_official/status/2129189795205128495",
-            "timestamp": "2026-12-05T12:23:00.000Z",
-            "story": false,
-            "description": "生数 Vidu 发布 Vidu S2 数字人产品，官方称其重点在细微表情、自然口型，以及角色能实时回应用户。官方给出体验入口 https://t.co/BHyKUL69kg，并称 Vidu S2 不只是视频，而是带来临场感。"
           }
         ]
       },
@@ -18549,7 +18527,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 0,
+    "successfulThisRun": 1,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18557,11 +18535,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 19,
+      "interval-cooldown": 18,
       "navigation-only": 12,
+      "read-success": 1,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18569,6 +18548,30 @@
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "modelWatchSharedLeads": [
+    {
+      "modelFamilyId": "seed-audio",
+      "modelName": "Seed Audio 1.5",
+      "brand": "即梦",
+      "title": "用即梦 Seed Audio 1.5 给 GTA6 静音片头一句话生成中文配音",
+      "url": "https://www.douyin.com/video/7715786120612695332",
+      "reportPublishedAt": "2026-12-05T11:51:07.000Z",
+      "providers": [
+        "AIPick"
+      ],
+      "claimType": "aggregate-model-watch-lead"
+    },
+    {
+      "modelFamilyId": "seed-audio",
+      "modelName": "Seed Audio 1.5",
+      "brand": "即梦",
+      "title": "用即梦 Seed Audio 1.5 三步解决 AI 视频配音出戏",
+      "url": "https://www.douyin.com/video/7715686735073561897",
+      "reportPublishedAt": "2026-12-05T11:50:00.000Z",
+      "providers": [
+        "AIPick"
+      ],
+      "claimType": "aggregate-model-watch-lead"
+    },
     {
       "modelFamilyId": "seed-audio",
       "modelName": "Seed Audio 1.5",
@@ -18583,13 +18586,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-05T20:17:59+00:00",
+    "checkedAt": "2026-12-05T21:03:16+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-05T18:02:32+00:00",
-        "itemsValidatedAt": "2026-12-05T20:17:32+00:00",
+        "itemsValidatedAt": "2026-12-05T21:02:36+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18597,8 +18600,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-05T20:17:32+00:00",
-        "itemsValidatedAt": "2026-12-05T20:17:32+00:00",
+        "fetchedAt": "2026-12-05T21:02:36+00:00",
+        "itemsValidatedAt": "2026-12-05T21:02:36+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18610,7 +18613,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 18,
+        "originalCount": 19,
         "providers": [
           "AIPick"
         ],
@@ -18732,7 +18735,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 7,
+        "hotSourceMentionCount": 6,
         "status": "original-observed"
       },
       {
