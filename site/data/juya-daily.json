@@ -1,766 +1,478 @@
 {
   "source": "橘鸦 AI 早报",
-  "sourceUrl": "https://daily.juya.uk/issues/2026-12-04/",
-  "title": "AI 早报 2026-12-04",
-  "fetchedAt": "2026-12-04T02:17:30Z",
+  "sourceUrl": "https://daily.juya.uk/issues/2026-12-05/",
+  "title": "AI 早报 2026-12-05",
+  "fetchedAt": "2026-12-05T02:17:44Z",
   "items": [
     {
       "category": "要闻",
-      "title": "MiniMax 发布旗舰模型 M4：2.74T 参数",
-      "summary": "MiniMax 发布旗舰模型 M4 ，已上线 MiniMax API、M Plan 和 MiniMax Code。官方介绍， M4 是原生多模态 MoE 模型，总参数 2.74 万亿 ，每个 token 激活 660 亿 ，支持 100 万 token 上下文；深度思考不可关闭，可通过 effort 调节五档深度。\n\n公司称，模型在长程编码方面有所提升，可用代码制作游戏、动画和 3D 模型。技术方面， M4 采用稀疏注意力 MSA2 和 MFlashKV ，将大部分 KV Cache 转存至 SSD ，以降低对高带宽显存的需求；官方称其可在华为 950DT 、平头哥真武 M890 等芯片上运行。\n\nMiniMax 表示，强化学习投入相当于预训练算力的 20% ，并使用 28 个领域的专家模型进行训练。国内 API 每百万 token 输入 5 元 、输出 20 元 、缓存读取 0.3 元 。 MiniMax 称公开通用版限制了部分高风险能力，模型权重将在内部及第三方安全评测后开放，希望数周内完成。",
-      "url": "https://mp.weixin.qq.com/s/W7QO62j4ltKKipv5VIgD9w",
+      "title": "Anthropic 公开 pretraining loss，含两款未发布模型",
+      "summary": "Anthropic 联合创始人兼首席科学家 Jared Kaplan 公开公司 pretraining loss 曲线，回应 OpenAI 首席科学家 Jakub Pachocki 此前公布同类数据并提议以 loss 设限的做法。\n\npretraining loss 衡量基座模型预测未见文本的能力，数值越低代表预测越准确；两家公司均基于各自代码库测算，纵轴无法直接比较，但曲线均显示 2026 年 以来 loss 加速下降。\n\nAnthropic 图表含三款未发布内部模型，据解读，其中两款 loss 约 0.232 和 0.225 ，低于已发布的 Claude Fable 5.2 ，最低者为公司最强内部部署模型。\n\nKaplan 表示，今年多数已发布 Claude 模型训练算力低于 1e26 FLOPs ， loss 虽比总算力更具参考性，但单独设限有三大缺陷：漏掉 RL 跃升、易因训练策略失真，且只限预训练可能倒逼实验室转向更难对齐的重度 RL 。\n\n他建议结合训练后整体能力、规避监控能力及 AI 加速研发程度共同衡量，并引入嵌入式独立评估者。",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
       "links": [
         {
-          "label": "MiniMax 发布旗舰模型 M4：2.74T 参数",
-          "url": "https://mp.weixin.qq.com/s/W7QO62j4ltKKipv5VIgD9w"
+          "label": "Anthropic 公开 pretraining loss，含两款未发布模型",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
         },
         {
           "label": "#1",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-1"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-1"
         },
         {
-          "label": "https://mp.weixin.qq.com/s/W7QO62j4ltKKipv5VIgD9w",
-          "url": "https://mp.weixin.qq.com/s/W7QO62j4ltKKipv5VIgD9w"
+          "label": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+          "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
         },
         {
-          "label": "https://github.com/MiniMax-AI/MiniMax-M4",
-          "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+          "label": "https://x.com/AnthropicAI/status/2128932614069444731",
+          "url": "https://x.com/AnthropicAI/status/2128932614069444731"
+        },
+        {
+          "label": "https://openai.com/index/perplexity-and-intelligence/",
+          "url": "https://openai.com/index/perplexity-and-intelligence/"
+        }
+      ],
+      "modelMentions": [
+        {
+          "modelFamilyId": "claude",
+          "modelVersionId": "claude-fable-5-2",
+          "matchedName": "Claude Fable 5.2"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "claude",
+          "matchedName": "Claude Fable 5.2"
         }
       ]
     },
     {
       "category": "要闻",
-      "title": "Google Antigravity 向香港和澳门开放",
-      "summary": "Google Antigravity 现已向 香港 和 澳门 开放， Google Antigravity 在官方文档的支持地区名单中加入了这两个地区。",
-      "url": "https://antigravity.google/docs/faq",
+      "title": "阿里通义千问开源 Qwen4-35B-A3B：激活参数仅 30 亿",
+      "summary": "阿里千问 以 Apache 2.0 协议开源 Qwen4-35B-A3B ，权重已上架 Hugging Face 和 ModelScope 。\n\n该模型为原生多模态 MoE ，语言模型部分总参数 350 亿 、激活 30 亿 ，原生支持 1,048,576 token 上下文，接受文本、图像和视频输入。\n\n官方称其性能超过 Qwen3.8-27B ，以约三分之一的规模达到 Qwen3.8-Flash-Next 水平，量化后可在单张 GPU 运行。\n\nArtificial Analysis 评测中，该模型 Intelligence Index 得分 25 ，高于 Qwen3.8-27B 的 20 分 。",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "links": [
         {
-          "label": "Google Antigravity 向香港和澳门开放",
-          "url": "https://antigravity.google/docs/faq"
+          "label": "阿里通义千问开源 Qwen4-35B-A3B：激活参数仅 30 亿",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
         },
         {
           "label": "#2",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-2"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-2"
         },
         {
-          "label": "https://antigravity.google/docs/faq",
-          "url": "https://antigravity.google/docs/faq"
+          "label": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "qwen",
+          "matchedName": "Qwen3.8"
         }
       ]
     },
     {
-      "category": "要闻",
-      "title": "TRAE 独家上线匿名模型 Kuka-T，全部用户限免两周",
-      "summary": "TRAE 宣布，匿名模型 Kuka-T 独家上线 TRAE 中国版。\n\n12 月 3 日 12 时至 12 月 17 日 12 时 ，全部用户可在限额内免费体验该模型，期间使用 Kuka-T 消耗的 Token 由 TRAE 承担；当日额度用完后，当天无法继续使用，次日 0 点 恢复使用额度。",
-      "url": "https://mp.weixin.qq.com/s/ulzv3V4s3beInUaRj1eZ_A",
+      "category": "模型发布",
+      "title": "Amazon 发布并开源 Chronos-3，可用自然语言引导预测",
+      "summary": "Amazon 发布并开源时间序列基础模型 Chronos-3 ，以 Apache 2.0 许可开放权重，提供从 Tiny 到 Large 的 五种尺寸 。\n\n该模型新增两项能力：用自然语言描述节假日、部署计划等背景来引导预测，以及直接预测指定时段的总和、最大值或最小值。\n\nAmazon 称， Large 版在 fev-bench 、 GIFT-Eval 和 TIME 三项基准排名第一， Base 版在这些基准的 90% 任务上比 Chronos-2 更准确，最小的 Tiny 版也超过上一代。\n\n目前 Chronos-3 暂不支持微调，Amazon 称即将支持。",
+      "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
       "links": [
         {
-          "label": "TRAE 独家上线匿名模型 Kuka-T，全部用户限免两周",
-          "url": "https://mp.weixin.qq.com/s/ulzv3V4s3beInUaRj1eZ_A"
+          "label": "Amazon 发布并开源 Chronos-3，可用自然语言引导预测",
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
         },
         {
           "label": "#3",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-3"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-3"
         },
         {
-          "label": "https://mp.weixin.qq.com/s/ulzv3V4s3beInUaRj1eZ_A",
-          "url": "https://mp.weixin.qq.com/s/ulzv3V4s3beInUaRj1eZ_A"
+          "label": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language",
+          "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+        },
+        {
+          "label": "https://huggingface.co/amazon/chronos-3-base",
+          "url": "https://huggingface.co/amazon/chronos-3-base"
+        },
+        {
+          "label": "https://github.com/amazon-science/chronos-forecasting",
+          "url": "https://github.com/amazon-science/chronos-forecasting"
         }
       ]
     },
     {
-      "category": "要闻",
-      "title": "抖音开放平台提供实验性 CLI，支持 Agent 授权调用创作与账号能力",
-      "summary": "抖音开放平台 近日提供 douyin-open-cli ，将账号数据与创作能力接入第三方 AI 工具。用户通过 抖音 扫码授权后，可让工具调用作品投稿、评论互动、搜索和历史记录查询等接口，还可创建 AI 分身、修改人设，或上传自建 Agent 代码包并查询部署状态。\n\n当前发行包标为实验性客户端，具体可用范围取决于服务端渠道、应用权限和用户授权；文档列出命令不代表任意账号都能调用。客户端提供配套 Skill，投稿和其他写入操作须由用户确认具体目标与内容。\n\n用户可在 抖音 设置的授权管理中撤回授权，此后平台停止向工具提供数据，但第三方已保存的数据仍需另向工具方要求删除。",
-      "url": "https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/microapp/86028a46-aa98-44d8-96eb-7b6add11cbe9.html",
+      "category": "模型发布",
+      "title": "MagicPath 推出设计模型 Juice-1",
+      "summary": "MagicPath 推出设计模型 Juice-1 ，称其经过训练，可以像设计师一样推理和工作。该模型有 270 亿 参数，可根据用户的目标和所在行业调整设计，并根据提示生成 HTML 页面。Schirano 称，在自有设计基准测试中， Juice-1 持续优于 Opus 、 Fable 、 Astra 和 Gemini 4 等模型。 Juice-1 可通过研究预览版应用和 API 使用，也可作为编码 agent 的插件，配合 ChatGPT 、 Claude 等应用使用。",
+      "url": "https://tryjuice.ai/manifesto",
       "links": [
         {
-          "label": "抖音开放平台提供实验性 CLI，支持 Agent 授权调用创作与账号能力",
-          "url": "https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/microapp/86028a46-aa98-44d8-96eb-7b6add11cbe9.html"
+          "label": "MagicPath 推出设计模型 Juice-1",
+          "url": "https://tryjuice.ai/manifesto"
         },
         {
           "label": "#4",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-4"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-4"
         },
         {
-          "label": "https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/microapp/86028a46-aa98-44d8-96eb-7b6add11cbe9.html",
-          "url": "https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/microapp/86028a46-aa98-44d8-96eb-7b6add11cbe9.html"
-        },
-        {
-          "label": "https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-installation-guide.md",
-          "url": "https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-installation-guide.md"
-        },
-        {
-          "label": "https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-0.0.39-linux-amd64.tar.gz",
-          "url": "https://lf-aihub.douyinpic.com/obj/developer/douyin-open-cli/douyin-open-cli-0.0.39-linux-amd64.tar.gz"
-        },
-        {
-          "label": "https://open.douyin.com/api/douyin/v1/cli/version/",
-          "url": "https://open.douyin.com/api/douyin/v1/cli/version/"
+          "label": "https://tryjuice.ai/manifesto",
+          "url": "https://tryjuice.ai/manifesto"
         }
       ]
     },
     {
-      "category": "模型发布",
-      "title": "PaddleOCR 发布 VL-1.8 模型，新增支持 8 种少数民族文字",
-      "summary": "PaddleOCR 发布文档解析模型 PaddleOCR-VL-1.8 ，已在 百度千帆 、 PaddleOCR 官网 及开源社区上线。\n\n官方称其在 OmniDocBench v1.6 取得 97.44% ，单张 A100 每秒可解析 4.34 页 。其新版面模型 PP-DocLayoutV4 单次推理即可输出形变参数，自动矫正拍摄、形变文档；生僻字识别精度从 47.92% 提升至 98.91% 。\n\n模型新增支持藏文、维吾尔文、凉山规范彝文等 8 种 中国少数民族文字，官方称平均精度 86.8% ，领先第二名 16.5 个百分点 。",
-      "url": "https://mp.weixin.qq.com/s/XWTqe6OM2BylOjAo6--HcA",
+      "category": "产品应用",
+      "title": "Google 搜索全球推送 Gemini 4 Neon，订阅用户可用",
+      "summary": "Google 宣布， Gemini 4 Neon 正在全球范围内向 Google 搜索 的 AI Pro 和 Ultra 订阅用户推送。用户在 AI Mode 的模型下拉菜单中选择该模型，即可快速处理更复杂、细致或多步骤的问题。\n\n随公告公布的截图显示，该菜单共列出三档模型： 4 Neon 标注为 Deeper analysis ， 4 Hydrogen 标注为 Everyday help ， 4 Carbon 标注为 Most complex work 。",
+      "url": "https://x.com/Google/status/2128672364518887798",
       "links": [
         {
-          "label": "PaddleOCR 发布 VL-1.8 模型，新增支持 8 种少数民族文字",
-          "url": "https://mp.weixin.qq.com/s/XWTqe6OM2BylOjAo6--HcA"
+          "label": "Google 搜索全球推送 Gemini 4 Neon，订阅用户可用",
+          "url": "https://x.com/Google/status/2128672364518887798"
         },
         {
           "label": "#5",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-5"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-5"
         },
         {
-          "label": "https://mp.weixin.qq.com/s/XWTqe6OM2BylOjAo6--HcA",
-          "url": "https://mp.weixin.qq.com/s/XWTqe6OM2BylOjAo6--HcA"
-        },
+          "label": "https://x.com/Google/status/2128672364518887798",
+          "url": "https://x.com/Google/status/2128672364518887798"
+        }
+      ],
+      "modelMentions": [
         {
-          "label": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8",
-          "url": "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8"
+          "modelFamilyId": "gemini",
+          "modelVersionId": "gemini-4-neon",
+          "matchedName": "Gemini 4 Neon"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "gemini",
+          "matchedName": "Gemini 4 Neon"
         }
       ]
     },
     {
-      "category": "模型发布",
-      "title": "OpenBMB 发布并开源 MiniCPM5-15B-A2.5B",
-      "summary": "OpenBMB 发布并按 Apache-2.0 协议开源面向端侧智能体的稀疏 MoE 模型 MiniCPM5-15B-A2.5B 。\n\n模型总参数 15B 、激活参数 2.5B ，支持 524,288 token 上下文，可在手机和 PC 上本地运行，兼容 Codex 、 Claude Code 等工具。\n\n官方称其在 iPhone 18 Pro Max 上无内存限制时解码可达 52 tokens/s ，约 3GB 内存下可达 30 tokens/s 。\n\n评测方面，官方称其以 11 分 位列 AA-Index 20B 以下第一。\n\n模型已上线 MiniCPM 端侧开源模型开放平台，提供云端 API。",
-      "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+      "category": "产品应用",
+      "title": "Claude Code 桌面应用更新，多项新功能上线",
+      "summary": "Anthropic 更新了 Claude Code 桌面应用，带来多项改进。付费订阅方案中，Claude 可为本地文件夹起草 CLAUDE.md 并在应用内编辑，本地会话里设置 /goal 后会出现卡片说明未达成的原因，运行中的 subagent 也能接收消息。\n\n其他改进包括图片前后对比、自定义大部分快捷键，浏览器、终端和侧边聊天可缩为角落小窗。无需文件夹或仓库也能开始，无文件夹会话可预览生成的页面、图片和 PDF ， Windows 上创建 worktrees 快了约 35% 。",
+      "url": "https://x.com/ClaudeDevs/status/2128934718662172914",
       "links": [
         {
-          "label": "OpenBMB 发布并开源 MiniCPM5-15B-A2.5B",
-          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+          "label": "Claude Code 桌面应用更新，多项新功能上线",
+          "url": "https://x.com/ClaudeDevs/status/2128934718662172914"
         },
         {
           "label": "#6",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-6"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-6"
         },
         {
-          "label": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
-          "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"
+          "label": "https://x.com/ClaudeDevs/status/2128934718662172914",
+          "url": "https://x.com/ClaudeDevs/status/2128934718662172914"
         }
       ]
     },
     {
-      "category": "模型发布",
-      "title": "Google 发布开放医疗模型 MedGemma 2，手机可完全离线运行",
-      "summary": "Google 发布基于 Gemma 4 的开放医疗多模态模型 MedGemma 2 ，已在 Hugging Face、Ollama、Google AI Edge Gallery 和 Gemini 平台等渠道提供。\n\n该模型支持开发者构建在临床人员监督下检索授权病历、生成代码评估临床评分、引用医院护理规范以便核验的应用。\n\n模型有两个版本： 26B MoE 每个 token 激活 4B 参数，面向医院服务器或本地部署。 E4B 可在手机、平板和笔记本上完全离线运行。\n\nGoogle 说明它并非医疗器械，需按具体场景适配和验证。",
-      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "category": "开发生态",
+      "title": "Antigravity App v2.38 发布：上下文配额便捷显示",
+      "summary": "Google Antigravity 发布 App v2.38 更新，加入季节性的 Frost and Snow Dust 特效，持续至 2027 年 1 月 1 日 。\n\n个人方案下，该版本新增上下文和配额指示器开关，默认关闭，需手动开启。定时自动化可在多次运行中于同一对话继续。\n\n更新还加入 Hide name and email 开关，屏幕共享时可隐藏账户信息，内置浏览器标签页默认静音，并支持按网站管理 Cookie 。\n\n此次更新共包含 12 项改进和 22 项修复。",
+      "url": "https://antigravity.google/docs/changelog",
       "links": [
         {
-          "label": "Google 发布开放医疗模型 MedGemma 2，手机可完全离线运行",
-          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
+          "label": "Antigravity App v2.38 发布：上下文配额便捷显示",
+          "url": "https://antigravity.google/docs/changelog"
         },
         {
           "label": "#7",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-7"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-7"
         },
         {
-          "label": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
-          "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"
-        },
-        {
-          "label": "https://huggingface.co/google/medgemma-2-26b-a4b-it",
-          "url": "https://huggingface.co/google/medgemma-2-26b-a4b-it"
-        },
-        {
-          "label": "https://huggingface.co/google/medgemma-2-e4b-it",
-          "url": "https://huggingface.co/google/medgemma-2-e4b-it"
+          "label": "https://antigravity.google/docs/changelog",
+          "url": "https://antigravity.google/docs/changelog"
         }
       ]
     },
     {
-      "category": "模型发布",
-      "title": "BFL 发布 FLUX 3.1 Image 图像模型",
-      "summary": "Black Forest Labs 发布图像生成与编辑模型 FLUX 3.1 Image ，支持最高 4K 输出、最多 10 张 参考图、遮罩局部编辑和布局框。\n\n公司称，模型生成 1 MP 文生图约需 3 秒 ， 16 MP 文生图不到 15 秒 。模型提供 fast 和 quality 两种模式，按 1 MP 输出分别为每张 0.015 美元 和 0.03 美元 ，已上线 Image Studio 、 BFL API 和 fal 。",
-      "url": "https://bfl.ai/blog/flux-3-1",
+      "category": "开发生态",
+      "title": "Gemini API 配额等级升级可立即生效，缓存命中率提升",
+      "summary": "Google DeepMind 成员 Logan Kilpatrick 发文称， Gemini API 的配额等级升级现已可立即生效，开发者无需等待就能继续扩大 Neon 等 Gemini 模型的调用量。\n\n此次更新还包含缓存改进，许多情况下的缓存命中率提高超过 10% 。\n\n此外，团队希望在下周为符合条件的 Gemini API 客户推出不到 10 分钟 即可完成的速率限额提升，让开发者不必担心触及速率上限。",
+      "url": "https://x.com/OfficialLoganK/status/2128985771411673205",
       "links": [
         {
-          "label": "BFL 发布 FLUX 3.1 Image 图像模型",
-          "url": "https://bfl.ai/blog/flux-3-1"
+          "label": "Gemini API 配额等级升级可立即生效，缓存命中率提升",
+          "url": "https://x.com/OfficialLoganK/status/2128985771411673205"
         },
         {
           "label": "#8",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-8"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-8"
         },
         {
-          "label": "https://bfl.ai/blog/flux-3-1",
-          "url": "https://bfl.ai/blog/flux-3-1"
+          "label": "https://x.com/OfficialLoganK/status/2128985771411673205",
+          "url": "https://x.com/OfficialLoganK/status/2128985771411673205"
         },
         {
-          "label": "https://docs.bfl.ai/flux_3_1/flux31_image_overview",
-          "url": "https://docs.bfl.ai/flux_3_1/flux31_image_overview"
-        },
-        {
-          "label": "https://x.com/ArtificialAnlys/status/2128584872960888950",
-          "url": "https://x.com/ArtificialAnlys/status/2128584872960888950"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "flux",
-          "matchedName": "FLUX"
+          "label": "https://x.com/OfficialLoganK/status/2128986098135392687",
+          "url": "https://x.com/OfficialLoganK/status/2128986098135392687"
         }
       ]
     },
     {
-      "category": "模型发布",
-      "title": "微软发布语音识别模型 MAI Transcribe 2.5，开启公开预览",
-      "summary": "微软 发布语音识别模型 MAI Transcribe 2.5 ，以公开预览形式通过 Microsoft Foundry 、 OpenRouter 和 Vercel 提供，定价为每小时音频 0.10 美元 。该模型支持 65 种语言 ，内置说话人区分和词级时间戳，单次请求最多支持 10000 个 偏置关键词，用于识别产品名、行业术语等专有词汇。\n\n微软 称其可在 6 秒 内转写一小时音频，比上一代 MAI Transcribe 2 快一倍，词错误率降低 23% 。评测机构 Artificial Analysis 测得其词错误率为 1.95% 。",
-      "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+      "category": "开发生态",
+      "title": "SpaceXSI 面向开发者推出 Grok for Builders 计划",
+      "summary": "SpaceXSI 推出 Grok for Builders 计划，面向使用 Grok 进行开发的开发者和开源维护者。\n\n参与者可获得 token 、 Ultra 订阅、新模型和功能的抢先体验，以及与 Grok 团队直接沟通的渠道。\n\nUltra 通过单一账户提供共享的使用额度，涵盖 Grok Build 、 Grok API 、 Grok 聊天、 Imagine 、 Voice 、 Grok Bot 以及 X 平台权益。\n\n申请页面已在 Grok 官网开放， SpaceXSI 表示将滚动审核，条件合适者会收到联系。",
+      "url": "https://grok.com/builders",
       "links": [
         {
-          "label": "微软发布语音识别模型 MAI Transcribe 2.5，开启公开预览",
-          "url": "https://microsoft.ai/news/mai-transcribe-2-5/"
+          "label": "SpaceXSI 面向开发者推出 Grok for Builders 计划",
+          "url": "https://grok.com/builders"
         },
         {
           "label": "#9",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-9"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-9"
         },
         {
-          "label": "https://microsoft.ai/news/mai-transcribe-2-5/",
-          "url": "https://microsoft.ai/news/mai-transcribe-2-5/"
+          "label": "https://grok.com/builders",
+          "url": "https://grok.com/builders"
         },
         {
-          "label": "https://microsoft.ai/models/mai-transcribe-2-5/",
-          "url": "https://microsoft.ai/models/mai-transcribe-2-5/"
-        },
+          "label": "https://x.com/ericzakariasson/status/2128904992685973913",
+          "url": "https://x.com/ericzakariasson/status/2128904992685973913"
+        }
+      ],
+      "modelFamilyMentions": [
         {
-          "label": "https://microsoft.ai/pdf/MAI-Transcribe-2.5-Model-Card-Memo.pdf",
-          "url": "https://microsoft.ai/pdf/MAI-Transcribe-2.5-Model-Card-Memo.pdf"
+          "modelFamilyId": "grok-llm",
+          "matchedName": "Grok"
         }
       ]
     },
     {
-      "category": "模型发布",
-      "title": "Mistral AI 发布 Crashtral：数秒预测车辆正面碰撞变形",
-      "summary": "Mistral AI 推出物理基础模型 Crashtral ，用于预测车辆正面碰撞时的结构变形，公司称这是其首个物理基础模型。\n\n据公司介绍，传统整车碰撞模拟通常需在数百到数千个 CPU 核心上运行数小时， Crashtral 可在数秒内给出毫米级精度的预测。\n\n模型用 8 种车辆的 4 万 次整车碰撞模拟预训练，公司称其缩放规律与语言模型相似，最大的 1.5B 参数版本最准确。\n\n目前模型以 early preview 形式提供，论文和公开交互演示已上线，权重计划 2027年1月 在 Hugging Face 开放。",
-      "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+      "category": "技术与洞察",
+      "title": "腾讯公开 Hy4 的 416 次数学推理轨迹并开源 HyProver",
+      "summary": "腾讯 公开了开源模型 Hy4 在 52 道数学开放问题上的推理轨迹，共 416 次运行，含失败尝试，公开版本经过删改；并开源数学证明 agent 系统 HyProver ，称其接入 Hy4 后额外解决了 13 道问题。\n\n腾讯 称， Hy4 对几何断层学中悬而未决 65 年的问题给出否定答案：两个点源的连线不穿过平面凸体时，两条定向 X 射线不能唯一确定凸体； HyProver 进一步解决了该问题的一般维数和加权弦函数版本。\n\n在 腾讯 整理的 140 道开放问题评测集 HYM140 上， Hy4 单次通过率为 26.4% ，平均每题成本 4.81 美元 。",
+      "url": "https://huggingface.co/tencent/Hy4/tree/main",
       "links": [
         {
-          "label": "Mistral AI 发布 Crashtral：数秒预测车辆正面碰撞变形",
-          "url": "https://mistral.ai/news/mistral-crash-dynamics/"
+          "label": "腾讯公开 Hy4 的 416 次数学推理轨迹并开源 HyProver",
+          "url": "https://huggingface.co/tencent/Hy4/tree/main"
         },
         {
           "label": "#10",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-10"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-10"
         },
         {
-          "label": "https://mistral.ai/news/mistral-crash-dynamics/",
-          "url": "https://mistral.ai/news/mistral-crash-dynamics/"
+          "label": "https://huggingface.co/tencent/Hy4/tree/main",
+          "url": "https://huggingface.co/tencent/Hy4/tree/main"
         },
         {
-          "label": "https://mistral.ai/news/mistral-crash-dynamics",
-          "url": "https://mistral.ai/news/mistral-crash-dynamics"
+          "label": "https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hym140-hy4-trajectories",
+          "url": "https://github.com/Tencent-Hunyuan/Hyra-results/releases/tag/hym140-hy4-trajectories"
         },
         {
-          "label": "https://www.koreaherald.com/article/10958013",
-          "url": "https://www.koreaherald.com/article/10958013"
-        },
-        {
-          "label": "https://arxiv.org/abs/2612.04257",
-          "url": "https://arxiv.org/abs/2612.04257"
-        },
-        {
-          "label": "https://arxiv.org/html/2612.04257v1",
-          "url": "https://arxiv.org/html/2612.04257v1"
+          "label": "https://x.com/TencentHunyuan/status/2128698884457402507",
+          "url": "https://x.com/TencentHunyuan/status/2128698884457402507"
         }
       ]
     },
     {
-      "category": "模型发布",
-      "title": "Ai2 发布 Molmo 3，增强三维空间理解",
-      "summary": "Ai2 发布视觉语言模型 Molmo 3 ，推出 4B 和 8B 两个版本，结合场景几何理解、3D 定位以及空间与具身推理，同时保留 Molmo 2 的图像和视频理解能力。\n\n模型可估算物体距离、识别表面朝向，并在不同视角中定位同一点。模型权重已在 Hugging Face 开放； Ai2 称提供训练数据和代码，但 GitHub 训练代码仓库目前显示代码即将推出。",
-      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "category": "行业动态",
+      "title": "阶跃星辰发起 StepThesis 科研助力计划，面向科研人员开放申请",
+      "summary": "阶跃星辰 正式发起阶跃科研助力计划（ StepThesis ），即日起开放申请。\n\n该计划面向高校、科研院所及企业研究机构的教师、研究员、博士后、博士生、本科生等科研人员，也欢迎高中生加入，覆盖数学、物理、生命科学、芯片设计等多个学科方向。\n\n入选者将获得 Step 系列模型专属 API 额度、新模型内测优先体验，以及生态合作资源支持。\n\n申请通过阶跃星辰开放平台提交，需填写研究方向与课题需求描述，不需要项目计划书或推荐信，审核结果通常在 1–3 个工作日 内通过邮件发送。",
+      "url": "https://platform.stepfun.com/stepthesis",
       "links": [
         {
-          "label": "Ai2 发布 Molmo 3，增强三维空间理解",
-          "url": "https://huggingface.co/blog/allenai/molmo3"
+          "label": "阶跃星辰发起 StepThesis 科研助力计划，面向科研人员开放申请",
+          "url": "https://platform.stepfun.com/stepthesis"
         },
         {
           "label": "#11",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-11"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-11"
         },
         {
-          "label": "https://huggingface.co/blog/allenai/molmo3",
-          "url": "https://huggingface.co/blog/allenai/molmo3"
+          "label": "https://platform.stepfun.com/stepthesis",
+          "url": "https://platform.stepfun.com/stepthesis"
+        },
+        {
+          "label": "https://mp.weixin.qq.com/s/CBKU8_0rYD9BosRIecTqVA",
+          "url": "https://mp.weixin.qq.com/s/CBKU8_0rYD9BosRIecTqVA"
         }
       ]
     },
     {
-      "category": "模型发布",
-      "title": "阶跃星辰 Step 5 Pro 完成预训练",
-      "summary": "阶跃星辰 公布下一代旗舰模型 Step 5 Pro 的预训练进展，称模型已完成预训练，正进行最后的后训练打磨。\n\nStep 5 Pro 采用稀疏 MoE 架构，支持 1M 上下文，具备原生多模态能力，预期将应用于科学研究、复杂编程、 3D 建模、 CAD 设计等高难度领域。\n\n在 阶跃星辰 的基座评测中， Step 5 Pro 在多项世界知识基准和不同语料压缩率测试中均优于 Step 5 及其他参评模型； 阶跃星辰 说明，部分开源模型未公开基座模型，其压缩结果由后训练版模型估算，仅供参考。",
-      "url": "https://www.stepfun.com/step-5",
+      "category": "行业动态",
+      "title": "《华尔街日报》曝 OpenAI 第四季度营收落后内部目标",
+      "summary": "《华尔街日报》 援引知情人士消息称， OpenAI 第四季度营收未能跟上内部目标，截至 11 月底 的年化营收指标约为 500 亿美元 ，与两个月前大致持平。\n\n知情人士称，自第三季度末以来 OpenAI 销售额增长乏力，很大程度上受最新模型 GPT-6.2 推出后市场反响平平影响，这加大了公司在可能上市前改善财务状况的压力。\n\n此前 彭博社 消息称， OpenAI 第三季度营收首次达到 100 亿美元 ，环比增长近 50% ，达到去年同期的近 3 倍 。",
+      "url": "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56",
       "links": [
         {
-          "label": "阶跃星辰 Step 5 Pro 完成预训练",
-          "url": "https://www.stepfun.com/step-5"
+          "label": "《华尔街日报》曝 OpenAI 第四季度营收落后内部目标",
+          "url": "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56"
         },
         {
           "label": "#12",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-12"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-12"
         },
         {
-          "label": "https://www.stepfun.com/step-5",
-          "url": "https://www.stepfun.com/step-5"
+          "label": "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56",
+          "url": "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56"
         }
       ]
     },
     {
-      "category": "产品应用",
-      "title": "Google 推出实验性游戏创作工具 Pillowfort，打破编程门槛",
-      "summary": "Google Labs 推出实验性网页游戏创作画布 Pillowfort ，用户无需编程，用日常语言和绘图工具就能构思、制作、修改、游玩和分享 2D 与 3D 游戏，也可导出项目文件继续开发。该工具目前面向美国、印度、日本等 7 个国家年满 18 周岁的用户开放，免费预览期设有每周及单次会话额度限制。",
-      "url": "https://labs.google.com/pillowfort/about",
+      "category": "行业动态",
+      "title": "OpenAI 备战 IPO，将优先推动近期营收增长",
+      "summary": "据 CNBC 报道， OpenAI 总裁 Greg Brockman 在发给员工的备忘录中表示，为筹备预计明年进行的 IPO ，公司将用未来营收的现值取代每周活跃用户数，作为最重要的经营指标。同等条件下，公司会优先推进能更快带来收入的项目。\n\n备忘录明确 ChatGPT 免费和低价档不会取消， OpenAI 将用广告拉动收入并改进订阅转化。",
+      "url": "https://www.cnbc.com/2026/12/04/openai-tells-employees-it-must-lean-into-the-pressures-of-being-public-company.html",
       "links": [
         {
-          "label": "Google 推出实验性游戏创作工具 Pillowfort，打破编程门槛",
-          "url": "https://labs.google.com/pillowfort/about"
+          "label": "OpenAI 备战 IPO，将优先推动近期营收增长",
+          "url": "https://www.cnbc.com/2026/12/04/openai-tells-employees-it-must-lean-into-the-pressures-of-being-public-company.html"
         },
         {
           "label": "#13",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-13"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-13"
         },
         {
-          "label": "https://labs.google.com/pillowfort/about",
-          "url": "https://labs.google.com/pillowfort/about"
+          "label": "https://www.cnbc.com/2026/12/04/openai-tells-employees-it-must-lean-into-the-pressures-of-being-public-company.html",
+          "url": "https://www.cnbc.com/2026/12/04/openai-tells-employees-it-must-lean-into-the-pressures-of-being-public-company.html"
         },
         {
-          "label": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/try-pillowfort/"
-        },
-        {
-          "label": "https://x.com/GoogleLabs/status/2128643929201586491",
-          "url": "https://x.com/GoogleLabs/status/2128643929201586491"
+          "label": "https://www.bloomberg.com/news/articles/2026-12-04/openai-tells-staff-to-target-revenue-as-north-star-before-ipo",
+          "url": "https://www.bloomberg.com/news/articles/2026-12-04/openai-tells-staff-to-target-revenue-as-north-star-before-ipo"
         }
       ]
     },
     {
-      "category": "产品应用",
-      "title": "Claude财务功能测试版向美国全部Pro、Max和Ultra用户开放",
-      "summary": "Claude 宣布， Personal Finance 测试版现已向美国全部 Pro 、 Max 和 Ultra 用户开放。用户通过 Plaid 自行登录银行并连接选定的银行和银行卡账户， Claude 根据余额和最多 两年 的交易记录，用日常语言回答财务问题，还能解释新术语、找出重复扣费等异常。访问权限仅限读取， Claude 无法转移、管理或投资用户资金，该功能也不含广告或赞助推荐。 Personal Finance 中心内的对话不用于训练模型，用户可随时解除账户连接。",
-      "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
+      "category": "行业动态",
+      "title": "OpenAI 广告业务年化收入达 30 亿美元，三个月前为 10 亿美元",
+      "summary": "据《华尔街日报》报道， OpenAI 的 ChatGPT 广告业务近期年化收入达到 30 亿美元 ，而三个月前这一数字为 10 亿美元 。\n\n报道同时称， OpenAI 第四季度营收落后于内部目标，截至 11 月底 公司整体年化收入约 500 亿美元 ，与两个月前大致持平。\n\n在年底前提升收入的压力下，该公司计划进一步扩大 ChatGPT 广告投放。",
+      "url": "https://x.com/juokaz/status/2128737338188804190",
       "links": [
         {
-          "label": "Claude财务功能测试版向美国全部Pro、Max和Ultra用户开放",
-          "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude"
+          "label": "OpenAI 广告业务年化收入达 30 亿美元，三个月前为 10 亿美元",
+          "url": "https://x.com/juokaz/status/2128737338188804190"
         },
         {
           "label": "#14",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-14"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-14"
         },
         {
-          "label": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
-          "url": "https://claude.com/resources/articles/introducing-personal-finance-in-claude"
+          "label": "https://x.com/juokaz/status/2128737338188804190",
+          "url": "https://x.com/juokaz/status/2128737338188804190"
         },
         {
-          "label": "https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude",
-          "url": "https://support.claude.com/en/articles/18185620-use-personal-finance-with-claude"
-        },
-        {
-          "label": "https://claude.com/resources/articles/dashboards-and-motion",
-          "url": "https://claude.com/resources/articles/dashboards-and-motion"
-        },
-        {
-          "label": "https://privacy.claude.com/en/collections/10663362-consumers",
-          "url": "https://privacy.claude.com/en/collections/10663362-consumers"
-        },
-        {
-          "label": "https://claude.ai/settings/privacy",
-          "url": "https://claude.ai/settings/privacy"
-        },
-        {
-          "label": "https://x.com/claudeai/status/2128554320027066723",
-          "url": "https://x.com/claudeai/status/2128554320027066723"
+          "label": "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56",
+          "url": "https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56"
         }
       ]
     },
     {
-      "category": "产品应用",
-      "title": "Anthropic 推出 Claude 更新日志，集中展示产品新功能",
-      "summary": "Anthropic 推出 Claude 更新日志页面，把产品的新功能和变化集中在一处展示，近期条目包括 Claude 登陆 Apple Watch 、 Claude Design 迁入 Claude 等。\n\nAnthropic 员工 Dan Fein 在 X 上发文介绍了这一页面；有用户留言希望提供 RSS 订阅，他回复称该功能正在推进。",
-      "url": "https://claude.com/changelog",
+      "category": "行业动态",
+      "title": "OpenAI 与加州签全州协议 ChatGPT Enterprise 免平台费",
+      "summary": "OpenAI 宣布与 加州政府 达成全州合作协议，符合条件的加州州及地方政府机构可免每用户月度平台费使用 ChatGPT Enterprise ，用量享 五折 ，且无最低席位数或消费承诺。\n\n加州技术部称，合作通过其全州信息技术共享服务 SITeS 合同落地， ChatGPT Enterprise 提供加密、管理监督等安全控制， OpenAI 承诺数据不会用于训练其模型。",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
       "links": [
         {
-          "label": "Anthropic 推出 Claude 更新日志，集中展示产品新功能",
-          "url": "https://claude.com/changelog"
+          "label": "OpenAI 与加州签全州协议 ChatGPT Enterprise 免平台费",
+          "url": "https://openai.com/index/expanding-ai-access-california-government"
         },
         {
           "label": "#15",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-15"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-15"
         },
         {
-          "label": "https://claude.com/changelog",
-          "url": "https://claude.com/changelog"
-        },
-        {
-          "label": "https://x.com/dfeinition/status/2128573256319844440",
-          "url": "https://x.com/dfeinition/status/2128573256319844440"
+          "label": "https://openai.com/index/expanding-ai-access-california-government",
+          "url": "https://openai.com/index/expanding-ai-access-california-government"
         }
       ]
     },
     {
-      "category": "产品应用",
-      "title": "Figma 更新插件，可在 ChatGPT 中打开 Figma Design",
-      "summary": "Figma 推出更新后的 Figma 插件，用户现在可以直接在 ChatGPT 中打开 Figma Design ，与团队在共享画布上实时协作。\n\n选中任意元素即可为 ChatGPT 提供上下文，也能通过对话操作画框、组件、变量和 auto layout 等，或自己直接编辑。\n\n使用时需先安装 Figma 插件，再在对话中提供文件链接。其中使用 Figma agent 的操作仍照常消耗 Figma AI credits ，代码图层编辑器和文件访问设置等功能仍需在浏览器或 Figma 桌面应用中使用。",
-      "url": "https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT",
+      "category": "行业动态",
+      "title": "OpenAI 首席研究官 Mark Chen 回应安全评估权限争议",
+      "summary": "此前 OpenAI 邀请独立机构 Apollo Research 进驻评估模型是否会暗中违背开发者意图，CEO Sam Altman 曾承诺给予类似员工的访问权限。\n\n但 Apollo Research 研究主管 Alex Meinke 近日发文称 OpenAI 将全部评估范围限定在“一个模型的部分训练”，安全组织 Nightingale 也质疑权限不足。对此， OpenAI 首席研究官 Mark Chen 回应称该说法歪曲了初始开放权限，对双方仍在协商期间试图公开施压表示失望。\n\nMark Chen 披露， OpenAI 已为本次初始试点开放最新未发布前沿模型的完整 强化学习（RL）训练链路 （含迄今最大算力规模的 RL 训练 ），并提供文档、检查点抽样、全部训练记录、监测系统及研发人员对接等支持；随着评估推进， Apollo Research 仍可申请更多权限，若无法获批也可在报告中说明原因。",
+      "url": "https://x.com/AlexMeinke/status/2128595130068152706",
       "links": [
         {
-          "label": "Figma 更新插件，可在 ChatGPT 中打开 Figma Design",
-          "url": "https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT"
+          "label": "OpenAI 首席研究官 Mark Chen 回应安全评估权限争议",
+          "url": "https://x.com/AlexMeinke/status/2128595130068152706"
         },
         {
           "label": "#16",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-16"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-16"
         },
         {
-          "label": "https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT",
-          "url": "https://help.figma.com/hc/en-us/articles/45488977986455-Figma-Design-in-ChatGPT"
+          "label": "https://x.com/AlexMeinke/status/2128595130068152706",
+          "url": "https://x.com/AlexMeinke/status/2128595130068152706"
         },
         {
-          "label": "https://x.com/figma/status/2128584174324031709",
-          "url": "https://x.com/figma/status/2128584174324031709"
+          "label": "https://x.com/markchen90/status/2128970794877526406",
+          "url": "https://x.com/markchen90/status/2128970794877526406"
         }
       ]
     },
     {
-      "category": "产品应用",
-      "title": "即梦 PC 客户端正式上线：内置本地 Agent",
-      "summary": "即梦 AI 宣布即梦 PC 客户端正式上线，定位为面向专业视频创作者的一站式 AI 创作工作台。\n\n客户端内置本地 Agent ，可操作浏览器搜索参考、直接调用本地素材，并联动 飞书 、 百度网盘 、 ComfyUI 、 Blender 等工具，通过对话推进创作。\n\n桌面端画布支持把整个文件夹直接拖入，图片、视频和音频秒级呈现，选中素材即可编辑，还能衔接导演台与时间线调整镜头、剪辑视频。\n\n生成的图片、视频和音频自动保存本地，保留原始格式与质量，按项目和会话归档，云端文件改名或删除时本地副本不受影响。",
-      "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-17",
+      "category": "行业动态",
+      "title": "字节跳动披露AGI策略：坚持自研不蒸馏",
+      "summary": "字节跳动 大模型后训练相关负责人 朱文佳 在 12月3日 举行的 2026字节跳动奖学金颁奖典礼 上分享了公司投身 AGI 的思考。\n\n他表示，团队讨论后决定不采用 蒸馏 ，因为 蒸馏 会掩盖模型研发中的反馈信号；公司相信模型规模、算力和数据的 Scaling 仍将持续，也没有分散资源投资任何一家通用大模型公司。\n\n进展方面，他称蛋白质分子设计已通过外部 CRO 验证，分拆的 AI 制药公司 Anew Labs 正推进 4条 临床前自研药物管线。\n\n团队还开源了小模型 Ouro ，发布评测集 EdgeBench ，并探索了低时延机器人模型。",
+      "url": "https://mp.weixin.qq.com/s/2kidZVKsAdyiqjGA4dwnzA",
       "links": [
+        {
+          "label": "字节跳动披露AGI策略：坚持自研不蒸馏",
+          "url": "https://mp.weixin.qq.com/s/2kidZVKsAdyiqjGA4dwnzA"
+        },
         {
           "label": "#17",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-17"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-17"
+        },
+        {
+          "label": "https://mp.weixin.qq.com/s/2kidZVKsAdyiqjGA4dwnzA",
+          "url": "https://mp.weixin.qq.com/s/2kidZVKsAdyiqjGA4dwnzA"
         }
       ]
     },
     {
-      "category": "开发生态",
-      "title": "Google 预览 Gemini API 对话中更新指令功能",
-      "summary": "Google 为 Gemini API 的 Interactions API 公开预览了对话中更新 system instruction 和工具的功能，开发者可在保留此前对话的 prompt cache 的同时，通过 system_input 追加指令或增删自定义 function 工具。\n\n该功能需要 v1beta 版本，支持 Gemini 4 Carbon、Neon 和 Hydrogen 模型。新增指令按所调用模型的标准输入 token 费率计费，此前对话仍可享受 cached token 费率。",
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "category": "行业动态",
+      "title": "火山引擎整治 Seedance API 转售：有群众被骗 700 余万元",
+      "summary": "火山引擎 发布声明称，近期收到警方协查通知，有群众因购买非官方渠道的 Seedance API 被骗 700 余万元 。\n\n火山引擎 提示，接入未经官方授权的模型 API 存在数据隐私、商业秘密、资金诈骗和内容安全等风险。\n\n针对 API 转售行为， 火山引擎 对 北京溪竹畔科技 、 绵阳星算纪科技 等五家公司采取限流、封号、违规索赔及法律诉讼等措施，并注明这五家公司与涉诈案情无关。\n\n火山引擎 还称，过去半年已依据服务协议追责 100 余起 API 转售行为，客户应通过官方渠道完成申请、签约、开通与调用。",
+      "url": "https://mp.weixin.qq.com/s/Old1QPZrzRpDMqKMdN1uow",
       "links": [
         {
-          "label": "Google 预览 Gemini API 对话中更新指令功能",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+          "label": "火山引擎整治 Seedance API 转售：有群众被骗 700 余万元",
+          "url": "https://mp.weixin.qq.com/s/Old1QPZrzRpDMqKMdN1uow"
         },
         {
           "label": "#18",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-18"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-18"
         },
         {
-          "label": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "gemini",
-          "modelVersionId": "gemini-4-carbon",
-          "matchedName": "Gemini 4 Carbon"
+          "label": "https://mp.weixin.qq.com/s/Old1QPZrzRpDMqKMdN1uow",
+          "url": "https://mp.weixin.qq.com/s/Old1QPZrzRpDMqKMdN1uow"
         }
       ],
       "modelFamilyMentions": [
         {
-          "modelFamilyId": "gemini",
-          "matchedName": "Gemini 4 Carbon"
+          "modelFamilyId": "seedance",
+          "matchedName": "Seedance"
         }
       ]
     },
     {
-      "category": "开发生态",
-      "title": "Antigravity 上线设置搜索",
-      "summary": "Google Antigravity 上线设置搜索功能。用户输入关键词即可直达对应设置项，无需逐个查找标签页。",
-      "url": "https://x.com/antigravity/status/2128617488246071456",
+      "category": "行业动态",
+      "title": "扣子宣布 12 月 11 日起升级为 TRAE 轻量版",
+      "summary": "字节跳动 旗下 扣子 宣布，自 12 月 11 日 起升级为 TRAE 轻量版 ，网页、客户端和 App 同步启用新名称与标识，并纳入 TRAE 产品与生态体系。\n\n原有产品功能、已获权益和工作区数据不变，已部署服务和现有 API 调用地址不受影响。官网 coze.cn 将换成 lite.trae.cn ，扣子编程换成 code-lite.trae.cn ，旧网址过渡期至 2027 年 1 月 7 日 。\n\n个人版新售套餐名为会员 Lite 、 Pro 、 Pro+ 、 Ultra ，用户可选择绑定 TRAE 账号，绑定后两端积分合并通用、会员权益同时生效。",
+      "url": "https://docs.coze.cn/coze-brand-upgrade-for-personal",
       "links": [
         {
-          "label": "Antigravity 上线设置搜索",
-          "url": "https://x.com/antigravity/status/2128617488246071456"
+          "label": "扣子宣布 12 月 11 日起升级为 TRAE 轻量版",
+          "url": "https://docs.coze.cn/coze-brand-upgrade-for-personal"
         },
         {
           "label": "#19",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-19"
+          "url": "https://daily.juya.uk/issues/2026-12-05/#overview-item-19"
         },
         {
-          "label": "https://x.com/antigravity/status/2128617488246071456",
-          "url": "https://x.com/antigravity/status/2128617488246071456"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "Artificial Analysis 开源 Tokedex 路由网关",
-      "summary": "Artificial Analysis 发布开源路由与 token 管理网关 Tokedex 。\n\n开发者可依据该机构的模型能力、速度和成本基准配置跨提供商路由，并追踪请求、设置预算与告警，以及使用重试和备用模型。\n\n网关可自行部署，支持 OpenAI 和 Anthropic 客户端及 Claude Code 、 Codex 等编码工具，另提供 Python 、 TypeScript 和 Rust SDK。",
-      "url": "https://github.com/ArtificialAnalysis/Tokedex",
-      "links": [
-        {
-          "label": "Artificial Analysis 开源 Tokedex 路由网关",
-          "url": "https://github.com/ArtificialAnalysis/Tokedex"
-        },
-        {
-          "label": "#20",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-20"
-        },
-        {
-          "label": "https://github.com/ArtificialAnalysis/Tokedex",
-          "url": "https://github.com/ArtificialAnalysis/Tokedex"
-        },
-        {
-          "label": "https://tokedex.artificialanalysis.ai/",
-          "url": "https://tokedex.artificialanalysis.ai/"
-        }
-      ]
-    },
-    {
-      "category": "技术与洞察",
-      "title": "Anthropic 调整可解释性研究重点",
-      "summary": "Anthropic 可解释性团队发布研究重点更新，称过去一年已从长期追求全面分解神经网络机制，转向更可能在近期或未来 6 至 18 个月 影响 AI 安全的研究，同时继续研究模型认知。\n\n该团队认为，模型越来越可能在未写出的内部过程完成推理，单看输出或文字推理的黑盒监测可能因此变得不可靠。团队正在开展白盒监测、问题行为根因调查、机制定位和泛化研究。\n\n白盒监测已用于生产训练与内部部署，但团队认为目前尚不足以作为主要防线。",
-      "url": "https://transformer-circuits.pub/2026/priorities-update/index.html",
-      "links": [
-        {
-          "label": "Anthropic 调整可解释性研究重点",
-          "url": "https://transformer-circuits.pub/2026/priorities-update/index.html"
-        },
-        {
-          "label": "#21",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-21"
-        },
-        {
-          "label": "https://transformer-circuits.pub/2026/priorities-update/index.html",
-          "url": "https://transformer-circuits.pub/2026/priorities-update/index.html"
-        }
-      ]
-    },
-    {
-      "category": "技术与洞察",
-      "title": "Arena 推出 Safety Leaderboard 预览版",
-      "summary": "Arena 推出 Arena Safety Leaderboard 预览版，从 18 万次 真实 Agent Arena 会话中筛选出 735 条 有害请求，在隔离沙箱中重放，评测 15 个 开源权重模型的 Agent 安全性。\n\n结果显示，模型在 15% 的测试中对有害请求提供实质性帮助，Thinking Machines 的 Inkling 2 Small 以 3.6% 为最低，MiniMax M3.1 Flash 以 44.2% 为最高。\n\n同一请求尝试五次时，平均依从率升至 28.8% 。\n\nArena 表示，后续将扩展到专有模型评测。",
-      "url": "https://x.com/arena/status/2128557035193266654",
-      "links": [
-        {
-          "label": "Arena 推出 Safety Leaderboard 预览版",
-          "url": "https://x.com/arena/status/2128557035193266654"
-        },
-        {
-          "label": "#22",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-22"
-        },
-        {
-          "label": "https://x.com/arena/status/2128557035193266654",
-          "url": "https://x.com/arena/status/2128557035193266654"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "minimax-llm",
-          "modelVersionId": "minimax-m3-1-flash",
-          "matchedName": "MiniMax M3.1 Flash"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "minimax-llm",
-          "matchedName": "MiniMax M3.1 Flash"
-        }
-      ]
-    },
-    {
-      "category": "技术与洞察",
-      "title": "SemiAnalysis：Claude Ultra 按 API 价月值超万美元",
-      "summary": "研究机构 SemiAnalysis 测算，月费 200 美元 的 Claude Ultra 和 Google AI Ultra 每周额度用满，按 API 标价折算月价值分别达 11726 美元 和 10436 美元 ，为月费的 58.6 倍 和 52.2 倍 。该机构称，各家对旗舰模型的补贴更少， Anthropic 是唯一便宜档与贵档补贴相当的公司。 OpenAI 于 11 月 26 日 修正 GPT-6.2 用量计费后，各档 ChatGPT Pro 折算价值降 25% 到 44% 。这些数字按 API 标价和典型智能体编程 token 组合计算，是订阅者可获价值的上限，并非服务成本。",
-      "url": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-      "links": [
-        {
-          "label": "SemiAnalysis：Claude Ultra 按 API 价月值超万美元",
-          "url": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x"
-        },
-        {
-          "label": "#23",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-23"
-        },
-        {
-          "label": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x",
-          "url": "https://newsletter.semianalysis.com/p/anthropic-subscriptions-offer-5x"
-        },
-        {
-          "label": "https://x.com/SemiAnalysis_/status/2128294231831613707",
-          "url": "https://x.com/SemiAnalysis_/status/2128294231831613707"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "NSA 呼吁加快迁移后量子密码，八家科技公司联合支持",
-      "summary": "美国国家安全局（ NSA ）呼吁国家安全系统相关方加快迁移 后量子密码 ，优先部署 CNSA 2.0 。\n\n美国政府称超级智能前沿模型已能解决部分数学难题，相关公司披露了影响部分现有加密安全的发现，但与企业磋商后评估，目前还不构成紧迫的广泛威胁。\n\nAmazon 、 Anthropic 、 Apple 、 Cloudflare 、 Google 、 Microsoft 、 OpenAI 和 Oracle 联合支持向 NIST 标准迁移并协助落实。\n\nCloudflare CEO Matthew Prince 称已获简报且事关重大，细节暂不能公开，使用 RSA 或椭圆曲线密码的系统应假定受影响。",
-      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-      "links": [
-        {
-          "label": "NSA 呼吁加快迁移后量子密码，八家科技公司联合支持",
-          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
-        },
-        {
-          "label": "#24",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-24"
-        },
-        {
-          "label": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transi",
-          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
-        },
-        {
-          "label": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
-          "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
-        },
-        {
-          "label": "https://anthropic.com/news/joint-statement-post-quantum-cryptography",
-          "url": "https://anthropic.com/news/joint-statement-post-quantum-cryptography"
-        },
-        {
-          "label": "https://x.com/eastdakota/status/2128329678633287903",
-          "url": "https://x.com/eastdakota/status/2128329678633287903"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "报道：NSA 要求 OpenAI 和 Anthropic 暂停密码学研究",
-      "summary": "据《纽约时报》记者 Dustin Volz 援引消息人士披露，美国国家安全局近几周要求 OpenAI 和 Anthropic 暂停密码学研究，并将后续工作严格限制在与该机构密切协调的小团队内。\n\nVolz 称，这一要求反映了对相关研究发展方向日益增长的担忧。美国现任及前任官员告诉 Volz ，国家安全局近几个月也在利用 AI 对密码学标准进行压力测试。",
-      "url": "https://x.com/dnvolz/status/2128549602718884346",
-      "links": [
-        {
-          "label": "报道：NSA 要求 OpenAI 和 Anthropic 暂停密码学研究",
-          "url": "https://x.com/dnvolz/status/2128549602718884346"
-        },
-        {
-          "label": "#25",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-25"
-        },
-        {
-          "label": "https://x.com/dnvolz/status/2128549602718884346",
-          "url": "https://x.com/dnvolz/status/2128549602718884346"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "DeepSeek 近日公开风险管理政策，官网撤下相关展示",
-      "summary": "DeepSeek 近日公开了《AI 系统性风险管理政策摘要》，但随后在官网撤下相关展示和文档，政策是否调整尚不明确。\n\n政策聚焦网络攻击、化学或生物风险、有害操纵、失控四类系统性风险，对开源权重发布和网页与 API 服务两条渠道分别评估。开源权重候选模型须在停用服务层防护后测试。\n\n政策按风险领域将候选模型分为 L1 至 L3 三档， L2 和 L3 在发布决策前须进行红线分析，可能触及红线的 L2 模型在接受度判定时按 L3 处理。\n\n深度求索 已设立人工智能科技伦理委员会监督政策执行， L2 及以上模型的开源权重发布须经委员会批准。",
-      "url": "https://www.deepseek.com/transparency/",
-      "links": [
-        {
-          "label": "DeepSeek 近日公开风险管理政策，官网撤下相关展示",
-          "url": "https://www.deepseek.com/transparency/"
-        },
-        {
-          "label": "#26",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-26"
-        },
-        {
-          "label": "https://www.deepseek.com/transparency/",
-          "url": "https://www.deepseek.com/transparency/"
-        },
-        {
-          "label": "https://fe-static.deepseek.com/chat/transparency/a683d4a380e91fbd5582f08ac33b1afc314e51b3d335c5bdf1827cf536498e18.pdf",
-          "url": "https://fe-static.deepseek.com/chat/transparency/a683d4a380e91fbd5582f08ac33b1afc314e51b3d335c5bdf1827cf536498e18.pdf"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "OpenAI 基金会启动 Frontier for All 助公益组织用 AI",
-      "summary": "OpenAI 基金会宣布启动 Frontier for All 计划，承诺三年投入 1 亿美元 ，帮助全球使命驱动组织建立持久的 AI 能力。\n\n该计划提供三类支持：资助非营利组织聘用 AI 工程师担任两年制全职 Fellows、提供技术赋能赠款，以及由 OpenAI 等方专家提供实操支持。\n\n首批 Fellowship 已开放申请， 30 家 组织受邀接待首届 Fellows，申请者需有至少 两年 相关经验。\n\n基金会称计划将惠及数百家组织，受助组织可自主选择 AI 工具，赠款也可用于 Claude、Gemini 等其他公司的工具。",
-      "url": "https://openaifoundation.org/news/introducing-frontier-for-all",
-      "links": [
-        {
-          "label": "OpenAI 基金会启动 Frontier for All 助公益组织用 AI",
-          "url": "https://openaifoundation.org/news/introducing-frontier-for-all"
-        },
-        {
-          "label": "#27",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-27"
-        },
-        {
-          "label": "https://openaifoundation.org/news/introducing-frontier-for-all",
-          "url": "https://openaifoundation.org/news/introducing-frontier-for-all"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "Anthropic 将在印度设立应用 AI 实验室",
-      "summary": "Anthropic 宣布将在印度设立一个应用 AI 实验室，预计 2027 年初 投入运营。\n\n实验室将组建一支当地招聘的小型工程师团队，与印度中央和邦政府机构、研究机构及非营利组织合作，初期使用现有模型解决合作方正在处理的网络防御、医疗等问题。\n\n公司全球事务负责人 Cuéllar 表示，服务全球的公司需要考虑如何把在印度等创收国家的收入投回当地，并称印度位居 Anthropic 希望合作的国家名单之首。",
-      "url": "https://www.bloomberg.com/news/articles/2026-12-03/anthropic-to-open-ai-lab-in-india-to-work-with-government",
-      "links": [
-        {
-          "label": "Anthropic 将在印度设立应用 AI 实验室",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-03/anthropic-to-open-ai-lab-in-india-to-work-with-government"
-        },
-        {
-          "label": "#28",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-28"
-        },
-        {
-          "label": "https://www.bloomberg.com/news/articles/2026-12-03/anthropic-to-open-ai-lab-in-india-to-work-with-government",
-          "url": "https://www.bloomberg.com/news/articles/2026-12-03/anthropic-to-open-ai-lab-in-india-to-work-with-government"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "OPPO 与阿里巴巴深化 AI 战略合作，共建终端 AI 应用生态",
-      "summary": "OPPO 与 阿里巴巴 宣布深化 AI 战略合作，双方将围绕个人智能体、千问生态开放、大模型及企业应用等方向开展合作，结合 OPPO 在终端 AI 与操作系统领域的技术积累和 阿里巴巴 的 AI 技术与内容服务生态，共建开放的终端 AI 应用生态，探索多终端 AI 软硬件协同及智能体开放协作。\n\n合作公告显示， OPPO 已基于 A2A 打通支付宝、飞猪、高德等应用，小布助手已支持调用支付宝 200 项服务。\n\n此前，双方已在大模型、云计算、服务生态及企业提效等领域建立战略合作。",
-      "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-29",
-      "links": [
-        {
-          "label": "#29",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-29"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "Cognition 融资超 30 亿美元，估值达 780 亿美元",
-      "summary": "AI 编程公司 Cognition 宣布完成超过 30 亿美元 融资，估值达到 780 亿美元 。本轮融资由 Founders Fund 、 General Catalyst 、 Lightspeed 、 Khosla Ventures 和 Avenir 领投。\n\nCognition 称，其收入年化规模从此前 9 月 的近 9 亿美元 增至超过 14 亿美元 ，新资金将用于开发协作型 agent 和加强软件安全。",
-      "url": "https://cognition.com/blog/cognition-at-78b",
-      "links": [
-        {
-          "label": "Cognition 融资超 30 亿美元，估值达 780 亿美元",
-          "url": "https://cognition.com/blog/cognition-at-78b"
-        },
-        {
-          "label": "#30",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-30"
-        },
-        {
-          "label": "https://cognition.com/blog/cognition-at-78b",
-          "url": "https://cognition.com/blog/cognition-at-78b"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "Baseten 融资 30 亿美元，估值达 300 亿",
-      "summary": "AI 推理平台 Baseten 宣布完成 30 亿美元 G 轮融资，由 Sands Capital 和 Altimeter Capital 领投， NVIDIA 等参投，公司估值达到 300 亿美元 。\n\n据 Bloomberg 报道，本轮资金分两批募集，对应估值分别为 260 亿 和 300 亿美元 。 Baseten 称，自上轮融资以来年化经常性收入增长至 3 倍 ，过去 12 个月 的净收入留存率超过 400% 。",
-      "url": "https://baseten.co/blog/announcing-our-series-g",
-      "links": [
-        {
-          "label": "Baseten 融资 30 亿美元，估值达 300 亿",
-          "url": "https://baseten.co/blog/announcing-our-series-g"
-        },
-        {
-          "label": "#31",
-          "url": "https://daily.juya.uk/issues/2026-12-04/#overview-item-31"
-        },
-        {
-          "label": "https://baseten.co/blog/announcing-our-series-g",
-          "url": "https://baseten.co/blog/announcing-our-series-g"
-        },
-        {
-          "label": "https://bloomberg.com/news/articles/2026-12-03/nvidia-backed-baseten-raises-3-billion-to-help-firms-run-ai",
-          "url": "https://bloomberg.com/news/articles/2026-12-03/nvidia-backed-baseten-raises-3-billion-to-help-firms-run-ai"
+          "label": "https://docs.coze.cn/coze-brand-upgrade-for-personal",
+          "url": "https://docs.coze.cn/coze-brand-upgrade-for-personal"
         }
       ]
     }
