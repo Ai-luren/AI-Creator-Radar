@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-05T07:48:06+00:00",
+  "checkedAt": "2026-12-05T08:21:23+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -57,18 +57,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T07:17:48+00:00",
-          "lastObservedAt": "2026-12-05T02:03:04+00:00",
+          "lastObservedAt": "2026-12-05T08:21:23+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-05T02:03:04+00:00",
-      "lastSuccessAt": "2026-12-05T02:03:04+00:00",
+      "checkedAt": "2026-12-05T08:21:23+00:00",
+      "lastSuccessAt": "2026-12-05T08:21:23+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-05T08:03:04.478408+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-05T14:21:23.575838+00:00"
     },
     {
       "id": "higgsfield-changelog",
@@ -7895,7 +7894,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-05T07:48:06+00:00",
+    "checkedAt": "2026-12-05T08:21:23+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8069,7 +8068,7 @@
         "label": "Sand.ai",
         "term": "Sand.ai",
         "category": "ai-models",
-        "lastAttemptAt": "2026-12-04T07:32:58+00:00",
+        "lastAttemptAt": "2026-12-05T08:21:23+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8082,10 +8081,10 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-04T07:32:58+00:00",
-        "status": "observed",
-        "lastSuccessAt": "2026-12-04T07:32:58+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-05T08:21:23+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-05T07:32:58.832003+00:00",
+        "nextAttemptAt": "2026-12-06T08:21:23.575838+00:00",
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
@@ -8436,7 +8435,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-04T07:32:58+00:00",
+        "lastAttemptAt": "2026-12-05T08:21:23+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8450,9 +8449,9 @@
         },
         "countsObservedAt": "2026-11-30T21:02:57+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-04T07:32:58+00:00",
+        "lastSuccessAt": "2026-12-05T08:21:23+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-05T07:32:58.832003+00:00",
+        "nextAttemptAt": "2026-12-06T08:21:23.575838+00:00",
         "queryLaneVersion": 2,
         "etag": "W/\"v1-items-7adecd3b4fbe7696\""
       },
@@ -9124,21 +9123,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-05T07:48:06+00:00",
-      "nextAttemptAt": "2026-12-05T08:13:06.022174+00:00"
+      "lastSuccessAt": "2026-12-05T08:21:23+00:00",
+      "nextAttemptAt": "2026-12-05T08:46:23.575838+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-05T07:48:06+00:00",
-        "nextAttemptAt": "2026-12-05T08:13:06.022174+00:00"
+        "lastSuccessAt": "2026-12-05T08:21:23+00:00",
+        "nextAttemptAt": "2026-12-05T08:46:23.575838+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-05T07:48:06+00:00",
-        "nextAttemptAt": "2026-12-05T08:13:06.022174+00:00"
+        "lastSuccessAt": "2026-12-05T08:21:23+00:00",
+        "nextAttemptAt": "2026-12-05T08:46:23.575838+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -18416,7 +18415,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 0,
+    "successfulThisRun": 1,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18424,11 +18423,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 20,
+      "interval-cooldown": 19,
       "navigation-only": 12,
+      "read-success": 1,
       "source-circuit-open": 2
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18462,13 +18462,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-05T07:48:12+00:00",
+    "checkedAt": "2026-12-05T08:21:29+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-05T05:32:42+00:00",
-        "itemsValidatedAt": "2026-12-05T07:47:41+00:00",
+        "itemsValidatedAt": "2026-12-05T08:21:03+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18476,8 +18476,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-05T07:47:41+00:00",
-        "itemsValidatedAt": "2026-12-05T07:47:41+00:00",
+        "fetchedAt": "2026-12-05T08:21:03+00:00",
+        "itemsValidatedAt": "2026-12-05T08:21:03+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18489,7 +18489,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 15,
+        "originalCount": 17,
         "providers": [
           "AIPick"
         ],
@@ -18605,7 +18605,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 15,
+        "originalCount": 13,
         "providers": [
           "AIHOT",
           "AIPick"
@@ -18786,10 +18786,10 @@
         "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [
+          "AIHOT",
           "AIPick"
         ],
         "gaps": [
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       }
