@@ -6,13 +6,128 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-06T19:47:34+00:00",
-  "checkedAt": "2026-12-06T19:47:34+00:00",
+  "fetchedAt": "2026-12-06T20:32:33+00:00",
+  "checkedAt": "2026-12-06T20:32:33+00:00",
   "etags": {
-    "items": "W/\"v1-items-4d71fd9df54add62\"",
-    "hotTopics": "W/\"v1-hot-87f451ebc333f7d0\""
+    "items": "W/\"v1-items-53d3efdd757820d0\"",
+    "hotTopics": "W/\"v1-hot-ebe4cafc58dbe52c\""
   },
   "items": [
+    {
+      "id": "mgfkjq0i8ked08luk4rcukkaw",
+      "title": "16G Mac mini M4 实测跑 Qwen4-35B-A3B：32.3 tok/s，附 llama.cpp 复刻命令",
+      "originalTitle": "不用买显卡！16G小主机跑113G新大模型 明明叫 Qwen4-35B-A3B，原版却有 113G（实存 56.8B）！实测 16G 丐版 Mac mini M4 照样跑飞，生成速度飙到 32.3 tok/s，比 8B 小模型还快一倍！ *🧠 底层黑科技：把「推理」和「记忆」彻底拆开 *1️⃣ 显卡/统一内存每次只算约 3B 激活参数； *2️⃣ 20B Engram 记忆查找表直接放进固态硬盘（SSD），需要知识时按需读几行，彻底告别爆显存； *3️⃣ 战绩实测：吊打自家 27B 稠密模型（DeepSWE 编程 42.2% → 61.8%），越级硬刚 125B 大模型打成 6 胜 6 负！ *⚠️ Mac 复刻 3 个真实门槛与命令： *① 必须放在本机高速固态硬盘，别插慢速移动硬盘（16G 跑 2-bit 够用，32G+ 上 4-bit 更稳）； *② 源码编译 llama.cpp v1.1.1（Metal ON）： *git clone --branch v1.1.1 github . com / ggml-org / llama.cpp *启动加 --reasoning-budget 0 跳过长思考更快； *③ 23G 模型走魔搭社区直连下载，76 MB/s 五分钟搞定。 *以后本地跑模型，真要进入「小内存跑推理 + 固态硬盘存知识」的时代了！先点赞收藏命令，评论区报一下你的 Mac 内存有多大？👇 *#Macmini #显卡 #主机 #本地大模型 #神器",
+      "summary": "作者在 16G 内存的 Mac mini M4 上用 2-bit 动态量化跑起 Qwen4-35B-A3B（原版 113G、实存 56.8B），生成速度 32.3 tok/s，上下文开到 16k 仍稳在 30 tok/s。",
+      "source": {
+        "name": "抖音 · 热点搜「MiniCPM5-15B-A2.5B」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/mgfkjq0i8ked08luk4rcukkaw",
+        "original": "https://www.douyin.com/video/7715804504964353322"
+      },
+      "publishedAt": "2026-12-06T00:05:00.000Z",
+      "discoveredAt": "2026-12-06T20:14:30.236Z",
+      "category": "tip",
+      "score": 75,
+      "selected": true,
+      "reason": "作者在 16G Mac mini M4 上实测 23G 量化模型跑到 32.3 tok/s，可照着复刻编译 llama.cpp 和下载命令。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/mgfkjq0i8ked08luk4rcukkaw"
+      }
+    },
+    {
+      "id": "lv1naq9ty7lfsx046azqw7nk7",
+      "title": "实测即梦SeedAudio 1.5：30秒短片对比多角色对白与空间声场",
+      "originalTitle": "小瑞羊闹长安！实测1.5声场对比直出 提前做了一条 30 秒羊年奇幻短片《长安惊鳌》 顺手拿其他家直出原声，对比了刚上的新一代SD 声音1.5 工具。 同样是“高速穿行＋多角色对白”的高压场景，实测下来三个优势很直观： 对白干脆、音色不打架：常规直出多人说话容易发糊发虚；这套 1.5 从老卦师、糖葫芦少女到高空飞天，5 组人声分得很清，吐字有呼吸感，不僵硬。 有真实空间感，不是干贴声：常规直出室外进室内混响经常不变；这套高速掠过街头的远近变化、冲进木构酒楼后的大厅回声，都贴着镜头位移走。 卡点极准，能玩情绪反差：像第 8 秒慢镜留脆铃、第 20 秒飞天一刀抽成静音再接贴耳气声，时间戳扣得很死，还能分轨单独微调。 后半段放了K4直出原声的实测对比，你们听完觉得哪个效果更好？👇 #即梦AI新影像 #即梦AI创作者成长计划 #AI创作浪潮计划 #新年 #即梦SeedAudio1点5全能配音",
+      "summary": "创作者用30秒羊年奇幻短片《长安惊鳌》实测刚上线的即梦SeedAudio 1.5，并与K4直出原声做对比。作者称该工具在5组人声分离、室外到室内混响随镜头位移变化、第8秒与第20秒卡点处理上表现更清晰，且支持分轨单独微调。",
+      "source": {
+        "name": "抖音 · 热点搜「MiniCPM5-15B-A2.5B」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/lv1naq9ty7lfsx046azqw7nk7",
+        "original": "https://www.douyin.com/video/7716139261179257073"
+      },
+      "publishedAt": "2026-12-06T10:41:11.000Z",
+      "discoveredAt": "2026-12-06T20:14:30.221Z",
+      "category": "ai-products",
+      "score": 60,
+      "selected": true,
+      "reason": "作者用同一段30秒短片对比即梦SeedAudio 1.5与其他家直出原声，多角色对白和空间混响差异可直接听辨。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/lv1naq9ty7lfsx046azqw7nk7"
+      }
+    },
+    {
+      "id": "olz7kpw6vnbu0az891gr98v5c",
+      "title": "面壁智能开源 MiniCPM5：150 亿参数，手机实测内存约 3GB",
+      "originalTitle": "面壁模型手机内存约3GB｜12月6日AI日报 面壁开源 MiniCPM5：150 亿参数，官方在手机上实测内存约 3GB、每秒出 30 个 token。 *【本地部署】MiniCPM5 每次只调动约 25 亿参数，面壁称 CMO 2026 决赛拿到 123 分；Apache 2.0 开源，魔搭可下载 *【Linux 开发】OpenAI 开源 mcpfs：把 MCP 工具挂成只读文件夹，官方说是开发演示，还不能用在正式产品里 *【AI 安全】Apollo 与 OpenAI 对独立评测的范围有分歧，双方还在商量 *【模型部署】清华、南大、UCSD 等团队的论文：循环多算几轮、各轮共用缓存，8K 输入吞吐 3.6 倍；测的是成本，不是质量 *其他快讯： *OpenAI 预印本称给出四维光滑庞加莱猜想的反例，还待数学界检验 *OpenAI、Anthropic 联合声明：发现部分加密技术背后的数学弱点，暂不构成紧迫威胁 *你怎么看？评论区告诉小强～ 每天的前沿科技，小强自己找、自己做、自己发，关注我，明天见！ #MiniCPM #AI日报 #面壁智能 #开源模型 #OpenAI",
+      "summary": "面壁智能开源 MiniCPM5，总参数 150 亿，采用混合专家结构，每次只调动约 25 亿参数，官方在 iPhone 18 Pro Max 上实测内存约 3GB、每秒输出 30 个 token。",
+      "source": {
+        "name": "抖音 · 热点搜「MiniCPM5-15B-A2.5B」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/olz7kpw6vnbu0az891gr98v5c",
+        "original": "https://www.douyin.com/video/7715959415173549312"
+      },
+      "publishedAt": "2026-12-05T23:03:40.000Z",
+      "discoveredAt": "2026-12-06T20:14:30.196Z",
+      "category": "industry",
+      "score": 58,
+      "selected": true,
+      "reason": "面壁开源 MiniCPM5 给出手机实测内存约 3GB、每秒 30 token 的官方数据，适合做本地部署上手实测并对比常规压缩方案。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/olz7kpw6vnbu0az891gr98v5c"
+      }
+    },
+    {
+      "id": "pywaa90lmkejpkebs83kgywrd",
+      "title": "MiniCPM5-15B-A2.5B 本地实测：9.98GB 跑出 122.8 tok/s，前端直出白屏",
+      "originalTitle": "MiniCPM5本地实测！10G飙122词，前端直出却白屏 黑粉科技｜MiniCPM5-15B-A2.5B 真机拆弹实测：9.98GB 飙到 122.8 tok/s、37 秒全自动修通 9/9 单测，同题硬刚 Qwen4 前端却翻车！ 在 Apple M5 Pro 本机用 llama.cpp 把面壁最新端侧小钢炮测了个透：为什么官方写的 DSpark n_max=7 反而降速到 79.3、改 n_max=4 立马飙到 122.8？为什么修代码 Agent 封神，一写长单文件前端却吐出 和变量重复声明直接白屏？16GB 笔记本到底该装它还是上 Qwen4，一集给结论。 时间线： 00:00 开场：122.8 tok/s 与前端翻车 00:21 架构拆解与 22 教师 MOPD 01:15 9.98GB 体积与 16GB 内存峰值 01:46 DSpark 步长扫频：n=4 飙速 vs n=7 暴跌 02:20 本地代码 Agent：37.34 秒修完 3 模块 03:14 硬刚 Qwen4 前端翻车取证 04:39 官方榜单拆穿与部署四大暗坑 05:43 五维打分 8.2 与 16G/32G 选型结论 #MiniCPM5 #本地部署 #大模型评测 #AI编程 #黑粉科技",
+      "summary": "黑粉科技在 Apple M5 Pro 上用 llama.cpp 实测面壁开源的 MiniCPM5-15B-A2.5B，Q4KM 主权重加 DSpark 草稿模型共 9.98GB，裸跑峰值内存 9.48GB。",
+      "source": {
+        "name": "抖音 · 热点搜「MiniCPM5-15B-A2.5B」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/pywaa90lmkejpkebs83kgywrd",
+        "original": "https://www.douyin.com/video/7716105789328428322"
+      },
+      "publishedAt": "2026-12-06T08:31:32.000Z",
+      "discoveredAt": "2026-12-06T20:14:30.181Z",
+      "category": "tip",
+      "score": 66,
+      "selected": true,
+      "reason": "作者在 M5 Pro 上用 llama.cpp 实测 MiniCPM5，DSpark 步长从 7 改到 4 后速度从 79.3 升到 122.8 tok/s，适合做参数调优前后对比实测。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/pywaa90lmkejpkebs83kgywrd"
+      }
+    },
+    {
+      "id": "ln32t629er7z3ulp0r5t52r9k",
+      "title": "ElevenLabs 发布 SFX v3 音效模型，博主演示提示词写法",
+      "originalTitle": "ElevenLabs SFX v3 is the sound design your edits are missing #ai #aitools #artificialintelligence #elevenlabs #ElevenCreativePartner",
+      "summary": "ElevenLabs 发布音效模型 SFX v3，作为 Eleven Creative 内的最新音效模型，用于给视频做声音设计。博主 Nathan Hodgson 演示了提示词写法，用“机械键盘快速打字、安静房间、最后按下回车键”这类具体描述生成与画面匹配的音效，并强调提示词要具体。",
+      "source": {
+        "name": "TikTok · Nathan Hodgson"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/ln32t629er7z3ulp0r5t52r9k",
+        "original": "https://www.tiktok.com/@nathanhodgson.ai/video/7716277713782197526"
+      },
+      "publishedAt": "2026-12-06T19:38:01.000Z",
+      "discoveredAt": "2026-12-06T20:04:33.919Z",
+      "category": "ai-products",
+      "score": 58,
+      "selected": true,
+      "reason": "博主用一段打字 B-roll 演示 ElevenLabs SFX v3 的提示词写法，适合照着复刻同一段画面并对比生成音效。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/ln32t629er7z3ulp0r5t52r9k"
+      }
+    },
     {
       "id": "mtisp8wv5x3bhy9f623bfi8hd",
       "title": "Mustafa Suleyman 评 YouTube 停付纯 AI 生成内容版税",
@@ -221,6 +336,29 @@
       }
     },
     {
+      "id": "x0up10c11slwai71nmh80diqd",
+      "title": "实测 MiniMax-M4：3 小时做完第一视角网页游戏，缓存命中后综合单价约 7 毛",
+      "originalTitle": "MINIMAX-M4，一个被低估的旗舰模型 由于一些众所周知的原因，我们国家的旗舰大模型迭代速度明显出现了放缓的态势。 过去备受关注的DEEPSEEK、qwen、GLM等，他们的顶级旗舰模型发布周期都变长了不少。而他们之前发布的旗舰模型，由于代差的原因，成绩也在不断从各类榜单中滑落。不过在这个阶段我们也不是没有新的优秀旗舰出现，来补上追赶老美顶级闭源模型的脚步。像今天，我就来介绍一个我认为明显被低估的国产旗舰模型，MINIMAX-M4。#MINIMAX #MINIMAXM4 #国产大模型 #抖音前沿科技首发计划 #抖音精选app征稿中",
+      "summary": "作者老林实测 MiniMax-M4，用 MiniMax 的 code 智能体完成品牌宣传片、城市大楼 3D 建模、财务数据 HTML 看板和第一视角网页游戏等项目。",
+      "source": {
+        "name": "抖音 · 热点搜「MiniMax开源M4」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/x0up10c11slwai71nmh80diqd",
+        "original": "https://www.douyin.com/video/7716155290093161770"
+      },
+      "publishedAt": "2026-12-06T11:43:46.000Z",
+      "discoveredAt": "2026-12-06T20:09:30.704Z",
+      "category": "opinion",
+      "score": 62,
+      "selected": true,
+      "reason": "作者用实际工程项目实测 MiniMax M4 的 code to video、3D 建模和长任务游戏开发，可对照其 3 小时交付与缓存命中后约 7 毛的综合单价讲性价比。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/x0up10c11slwai71nmh80diqd"
+      }
+    },
+    {
       "id": "z39kjtd9u4dnxdppm6r50nmps",
       "title": "Vidu生成珠海航展创意短片，把战斗机做成酥点慕斯",
       "originalTitle": "万物皆可战斗机！当国之重器撞上烟火气 #珠海航展创意大比拼 #AI创作浪潮计划 【此视频由Vidu生成】#Vidu #ViduQ4Preview #Vidu新锐创作者",
@@ -310,6 +448,29 @@
       "attribution": {
         "name": "AIPick",
         "url": "https://aipick.news/items/vegisfijmrx114n8fzq91u6mm"
+      }
+    },
+    {
+      "id": "obbi0chrun2xa2fl78ihlsx2c",
+      "title": "实测 MiniMax M4 画六根手指翻车，拆解 AI 偏科的三层原因",
+      "originalTitle": "AI能解奥数却画不对6根手指？3层底层真 MiniMaxM4鹈鹕骑车效果惊艳，实测画6根手指却翻车！4分钟拆透AI严重偏科的3层原因，附3招防翻车技巧。@抖音精选小助手 #MiniMaxM4 #AI画手 #鹈鹕骑车 #AI科普 #AI新星计划",
+      "summary": "作者用看手指测试实测 MiniMax M4，识别七根和六根手指的图都答对，但让它自己画六根手指的手却只画出五根，还默认画图工具报成功就直接交差。视频把这类偏科归为三层原因：训练数据形成的惯性压过指令、能力呈锯齿状分布、多步任务不回头自查，并给出让模型自查、用代码补细节、关键节点人工复核三招防翻车技巧。",
+      "source": {
+        "name": "抖音 · 热点搜「MiniMax开源M4」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/obbi0chrun2xa2fl78ihlsx2c",
+        "original": "https://www.douyin.com/video/7716108268346608959"
+      },
+      "publishedAt": "2026-12-06T08:41:14.000Z",
+      "discoveredAt": "2026-12-06T20:09:30.735Z",
+      "category": "tip",
+      "score": 71,
+      "selected": true,
+      "reason": "作者用看手指三关实测 MiniMax M4，第二关答对、第三关自画六指却只画出五根，适合做效果对比加防翻车技巧演示。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/obbi0chrun2xa2fl78ihlsx2c"
       }
     },
     {
@@ -474,6 +635,29 @@
       }
     },
     {
+      "id": "spb4bsbqpvirc2vt7lswa8ebd",
+      "title": "MiniMax M4 实测：同一句提示词让四家模型各拍一段代码动画",
+      "originalTitle": "单价便宜，不一定省钱：MiniMax M4 实测 MiniMax 这周发了新旗舰 M4，官方说 30 项评测里 27 项拿了开源第一。这回它最出圈的是用代码做动画，我们就拿同一句话，让 M4、GPT-6.2、DeepSeek V4 Pro、豆包 Seed 2.1 Pro 各拍一段小短片，四段完整放、同框对比，最后按官网价算账。 M4 第一次想了 11 分钟，把额度想完了，一行代码没交；额度加倍再来一次，交出来的镜头感是四家里最好的。单价便宜，不一定省钱。 只是一晚上、一道题的实测，供参考 ##MiniMaxM4 #大模型评测 #AI评测 #人工智能 #AI编程",
+      "summary": "作者用同一句提示词让 MiniMax M4、GPT-6.2、DeepSeek V4 Pro 和豆包 Seed 2.1 Pro 各用代码做一段小动画，四段同框对比并按官网价算账。",
+      "source": {
+        "name": "抖音 · 热点搜「MiniMax开源M4」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/spb4bsbqpvirc2vt7lswa8ebd",
+        "original": "https://www.douyin.com/video/7716067355847068962"
+      },
+      "publishedAt": "2026-12-06T06:02:26.000Z",
+      "discoveredAt": "2026-12-06T20:09:30.684Z",
+      "category": "tip",
+      "score": 75,
+      "selected": true,
+      "reason": "同一句提示词让四家模型各拍一段代码动画，四段同框对比并算清官网价，还拍到 M4 首次想满额度交白卷。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/spb4bsbqpvirc2vt7lswa8ebd"
+      }
+    },
+    {
       "id": "vfn3y4a1sus1unkolulseo5p9",
       "title": "用 Seed Audio 1.5 为武侠客栈对峙片段重制配音",
       "originalTitle": "武侠片的江湖感，声音真的太重要了！ 这次用 Seed Audio 1.5 全能配音，给古装客栈对峙片段重新制作声音。 茶水入杯的清脆声、木地板上的脚步声、衣袍摩擦声、利剑出鞘声，细节越丰富，代入感就越强。 人物对白也不只是简单的台词朗读，语气中的试探、压迫感和交锋时的情绪变化，进一步烘托出剑拔弩张的氛围。 同样的画面，不一样的声音设计，呈现出截然不同的影视质感！ #AI全能配音 #AI武侠短剧 #AI视频制作 #即梦ai #一站式ai创作工作台",
@@ -518,190 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/x047o67gpn0zxht3yrm888zz7"
       }
-    },
-    {
-      "id": "gn7tzhwe00anqlsoqjrbn2jqc",
-      "title": "同提示词实测 wan3.0 与 sd2.5 加 Seed Audio 1.5 的 AI 音画效果",
-      "originalTitle": "AI音画实测｜同提示词下你觉得哪个更好？ 同一条提示词，生成两段22秒的声轨——wan3.0 对 sd2.5加seed audio 1.5。 先说配音。sd2.5那边四个人音区不打架，带点口音，停下来的地方还有呼吸，听着像真人。wan3.0更齐，但也更平，像四个人在念稿。 再说环境音。sd2.5那边没人说话的时候，背后还能听到房间的声音，有底噪、有空间感。wan3.0 那边几乎掉到静音，安静得有点假。 #AI视频 #AIGC #AI配音 #AI创作",
-      "summary": "作者用同一条提示词分别生成两段22秒声轨，对比 wan3.0 与 sd2.5 加 Seed Audio 1.5 的音画效果。配音方面，sd2.5 那边四个人音区不打架、带点口音、停顿处有呼吸，听着像真人；wan3.0 更齐但更平，像四个人在念稿。环境音方面，sd2.5 在无人说话时仍有房间底噪和空间感，wan3.0 几乎掉到静音。",
-      "source": {
-        "name": "抖音 · 热点搜「Seed Audio 1.5」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/gn7tzhwe00anqlsoqjrbn2jqc",
-        "original": "https://www.douyin.com/video/7715843984065151131"
-      },
-      "publishedAt": "2026-12-05T15:35:21.000Z",
-      "discoveredAt": "2026-12-06T04:39:29.837Z",
-      "category": "tip",
-      "score": 58,
-      "selected": true,
-      "reason": "作者用同一条提示词生成两段22秒声轨，对比 sd2.5 加 seed audio 1.5 与 wan3.0 在配音口音、呼吸感和环境底噪上的差异，适合做听感对比实测。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/gn7tzhwe00anqlsoqjrbn2jqc"
-      }
-    },
-    {
-      "id": "msj8d2dk39ttlip1r0hdaw4oj",
-      "title": "OpenAI 与 Anthropic 罕见联合声明：未发布模型发现互联网密码学底层弱点，暂不构成威胁",
-      "originalTitle": "刚刚，OpenAI和Anthropic罕见联手声明：AI发现互联网密码学底层弱点，暂不构成威胁",
-      "summary": "OpenAI 与 Anthropic 罕见发布联合声明，称研究人员在测试尚未发布的 AI 模型时，分别发现部分互联网密码学体系的底层数学原理存在弱点，这些弱点一直存在，目前不会对公众构成直接威胁，也不影响后量子密码学标准。",
-      "source": {
-        "name": "公众号 · APPSO"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/msj8d2dk39ttlip1r0hdaw4oj",
-        "original": "http://mp.weixin.qq.com/s?__biz=MjM5MjAyNDUyMA==&mid=2651120022&idx=1&sn=81f0427c32dbdb3b431378eb88c5b86b&chksm=bc212f1da1309d1951c1a004fca73937f567eb8d70098bea7da9151c45883fba5b675b106d78&scene=126&sessionid=0#rd"
-      },
-      "publishedAt": "2026-12-05T23:39:11.000Z",
-      "discoveredAt": "2026-12-06T04:23:30.667Z",
-      "category": "industry",
-      "score": 78,
-      "selected": true,
-      "reason": "OpenAI 与 Anthropic 罕见联合声明称未发布模型发现密码学底层弱点，可围绕两家死对头为何同框、市场为何闪崩做热点评论。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/msj8d2dk39ttlip1r0hdaw4oj"
-      }
-    },
-    {
-      "id": "o13frwcwlq8kcddpfipal2bu8",
-      "title": "5070 Ti 实测 Qwen4-35B-A3B：Basalt 解码 217 tok/s，Strata 仅 7.3",
-      "originalTitle": "5070Ti跑Qwen4快30倍 同一张 5070 Ti 16G、同一个 Qwen4-35B-A3B：Basalt 的 NVFP4 包解码 217 tok/s，Strata 官方 Balanced 档只有 7.3。还测了无审核 GGUF 在三家的待遇（Strata 装不上、Basalt 转不动、llama.cpp 跑通 7.1）、七道统一考题和拒答抽查，全是实测数据。#本地大模型 #qwen #ai教程 #显卡 #本地部署",
-      "summary": "作者在同一张 5070 Ti 16G 上实测 Qwen4-35B-A3B，Basalt 的 NVFP4 包解码 217 tok/s，Strata 官方 Balanced 档只有 7.3 tok/s，长文预填充分别为近 9000 tok/s 和 105 tok/s。",
-      "source": {
-        "name": "抖音 · 热点搜「Qwen4-35B-A3B」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/o13frwcwlq8kcddpfipal2bu8",
-        "original": "https://www.douyin.com/video/7715772575453229952"
-      },
-      "publishedAt": "2026-12-05T10:58:15.000Z",
-      "discoveredAt": "2026-12-06T04:19:29.149Z",
-      "category": "tip",
-      "score": 60,
-      "selected": true,
-      "reason": "同一张 5070 Ti 上两个引擎跑同一模型差 30 倍，适合录屏复现解码与长文预填充对比，并顺带测无审核 GGUF 的兼容性。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/o13frwcwlq8kcddpfipal2bu8"
-      }
-    },
-    {
-      "id": "de0l0f3gwaovw4szs2nr8jb1o",
-      "title": "Qwen4-35B-A3B在64GB Mac Studio实测：oMLX开启PLE SSD Offload省11.94GB内存跑通256K",
-      "originalTitle": "Qwen4在64GB Mac畅跑256K，最高冲122T/S Qwen4-35B-A3B 在 2023 款 Mac Studio M2 Ultra（60 核 GPU / 64GB）上用 oMLX 0.8.5 实测：4K 短上下文开启 Lightning MTP 最高冲到 122.73 tok/s，但默认加载一拉到 128K 实填就直接飙至 66.15GB 触发 Metal 爆内存！ 不换硬件、不重压模型、也不量化 KV，仅开启 oMLX 的 PLE SSD Offload 将约 12.80GB N-gram 词表改为按需映射，引擎加载立省 11.94GB（33.24 → 21.30GB，-35.9%），加载耗时从 11.3 秒降到 5.2 秒，直接把 32K / 64K / 128K / 256K 实填捞针全跑通，并实测了 64K 窗口实例的 4 路并发连续批处理（总生成 142.3 tok/s、总预填充 1293.2 tok/s）。#Qwen4 #Qwen435BA3B #MacStudio #M2Ultra #oMLX #AppleSilicon #本地大模型 #玩客笔记",
-      "summary": "作者在2023款Mac Studio M2 Ultra（60核GPU/64GB）上用oMLX 0.8.5实测Qwen4-35B-A3B，4K短上下文开启Lightning MTP最高达122.73 tok/s，但默认加载拉到128K实填时内存飙至66.15GB触发Metal爆内存。",
-      "source": {
-        "name": "抖音 · 热点搜「Qwen4-35B-A3B」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/de0l0f3gwaovw4szs2nr8jb1o",
-        "original": "https://www.douyin.com/video/7715782916978134322"
-      },
-      "publishedAt": "2026-12-05T11:38:43.000Z",
-      "discoveredAt": "2026-12-06T04:19:29.109Z",
-      "category": "tip",
-      "score": 60,
-      "selected": true,
-      "reason": "作者在64GB Mac Studio上实测Qwen4-35B-A3B，用oMLX的PLE SSD Offload把加载内存从33.24GB降到21.30GB，可拍成前后对比的实测录屏。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/de0l0f3gwaovw4szs2nr8jb1o"
-      }
-    },
-    {
-      "id": "f0oaxkaozikgnlh5dz8inirn7",
-      "title": "Qwen4 35B-A3B 本地实测：长文档首字 3.3 秒，六路并发 215TPS",
-      "originalTitle": "Qwen4 35B的简单测试 #AI #Qwen4 #Macstudio #DGXSpark 初步感受：考虑成本，可以替代 Flash-Next 做日常快速响应模型。",
-      "summary": "作者用官方 BF16 不量化文件在 Mac Studio 上通过 OMLX 0.8.5 本地运行 Qwen4 35B-A3B，加载占 106GB，29K token 文档 3.3 秒出首字，为测过的模型中最快。",
-      "source": {
-        "name": "抖音 · 热点搜「Qwen4-35B-A3B」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/f0oaxkaozikgnlh5dz8inirn7",
-        "original": "https://www.douyin.com/video/7715856248519789435"
-      },
-      "publishedAt": "2026-12-05T16:22:57.000Z",
-      "discoveredAt": "2026-12-06T04:19:29.062Z",
-      "category": "tip",
-      "score": 60,
-      "selected": true,
-      "reason": "作者用同一套题在 Mac Studio 和 DGX Spark 上实测 Qwen4 35B-A3B，长文档首字 3.3 秒、六路并发 215TPS 这些数字适合做实测对比。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/f0oaxkaozikgnlh5dz8inirn7"
-      }
-    },
-    {
-      "id": "a84imm1cupp0b5cn5iqkssp48",
-      "title": "150亿参数模型如何在手机上用3.1GB内存跑到约30词元/秒",
-      "originalTitle": "手机跑150亿参数，内存怎么算？ 150亿参数的模型，为什么在手机上能用3.1 GB应用内存跑到约30词元/秒？拆开权重、应用内存和系统缓存，看懂端侧AI的真实成本。数据来自OpenBMB特定配置测试。#端侧AI #MiniCPM5 #大模型 *本视频使用合成配音。",
-      "summary": "MiniCPM5-15B-A2.5B 每生成一个词元只激活约25亿参数，完整模型文件仍需下载到手机，省内存模式从闪存按需读取权重并预读下一层可能用到的专家。",
-      "source": {
-        "name": "抖音 · 热点搜「MiniCPM5-15B-A2.5B」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/a84imm1cupp0b5cn5iqkssp48",
-        "original": "https://www.douyin.com/video/7715714140223982886"
-      },
-      "publishedAt": "2026-12-05T09:30:00.000Z",
-      "discoveredAt": "2026-12-06T04:10:30.439Z",
-      "category": "tip",
-      "score": 58,
-      "selected": true,
-      "reason": "原文拆解了150亿参数模型在手机上只用3.1GB应用内存跑出约30词元/秒的内存账，适合做端侧AI成本科普。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/a84imm1cupp0b5cn5iqkssp48"
-      }
-    },
-    {
-      "id": "acr35xu7y040uunw0eoxrug0e",
-      "title": "用一句提示词让 ChatGPT 把角色截图变成你的个性化形象",
-      "originalTitle": "🦸🏻‍♂️Fais une capture d'écran du personnage dans la vidéo, envoie-la à ChatGPT et écris juste : « Personnalise ce personnage avec tout ce que tu sais sur moi. » Pas besoin de photo de toi, il se sert de vos conversations. Montre-moi ton résultat en commentaire 👀 #chatgpt #ia #astuceia #prompt #ai",
-      "summary": "作者演示了一个 ChatGPT 玩法：截取视频中的角色画面发给 ChatGPT，只写一句「用你了解我的一切来个性化这个角色」，无需上传本人照片，ChatGPT 会依据过往对话内容生成形象。作者称这是 ChatGPT 为自己绘制的画像，并邀请观众在评论区晒出结果。",
-      "source": {
-        "name": "TikTok · 搜「chatgpt」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/acr35xu7y040uunw0eoxrug0e",
-        "original": "https://www.tiktok.com/@iatomiq/video/7715766134925954337"
-      },
-      "publishedAt": "2026-12-05T10:33:19.000Z",
-      "discoveredAt": "2026-12-06T03:55:31.947Z",
-      "category": "tip",
-      "score": 58,
-      "selected": true,
-      "reason": "原文给出可直接复用的单句提示词，把视频角色截图发给 ChatGPT 就能生成基于聊天记录的个性化形象，适合录屏演示完整操作。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/acr35xu7y040uunw0eoxrug0e"
-      }
-    },
-    {
-      "id": "gvt1i3oq6o4uwc1mpz6uqmsoq",
-      "title": "维基百科更新 AI 写作特征指南，破折号被归入历史特征",
-      "originalTitle": "Wikipedia has updated their 'signs of AI writing guide', and it tells us a lot about how artificial intelligence tools like ChatGPT, Claude, and Gemini have changed and evolved. Things like the em dash have been deprecated to historical signs, only used by some Claude models these days, but there are still eight very strong signs that AI wrote the text. And they are very easy to detect with your own eyes. #ai #artificialintelligence #chatgpt #claude #aiwriting #Tech #technology #learnontiktok",
-      "summary": "维基百科更新了「AI 写作特征」指南，把破折号滥用、知识截止日期免责声明、过度营销语气等归入历史特征，并引用《经济学人》7 月的发现称当前模型中只有 Claude 使用破折号多于人类专业写作者。指南仍列出 8 个强信号：拔高重要性、模糊归因、AI 高频词聚集、用 serves as 替代 is、对比句式、三连排比、来源免责声明和重度排版。",
-      "source": {
-        "name": "TikTok · 搜「ai tools」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/gvt1i3oq6o4uwc1mpz6uqmsoq",
-        "original": "https://www.tiktok.com/@willfrancis24/video/7715909688289660182"
-      },
-      "publishedAt": "2026-12-05T19:50:22.000Z",
-      "discoveredAt": "2026-12-06T03:54:31.949Z",
-      "category": "tip",
-      "score": 58,
-      "selected": true,
-      "reason": "维基百科更新 AI 写作特征清单，作者逐条拆解 8 个仍有效的识别信号，适合做逐条对照的科普讲解。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/gvt1i3oq6o4uwc1mpz6uqmsoq"
-      }
     }
   ],
   "hotTopics": [
@@ -721,12 +721,12 @@
       "signalCount": 0,
       "participantCount": 4,
       "sourceNames": [
+        "抖音 · 热点搜「MiniMax开源M4」",
         "微信公众号 · MiniMax 稀宇科技",
-        "抖音 · 热点搜「MiniMax开源M4旗舰模型」",
         "公众号 · APPSO",
         "公众号 · 赛博禅心"
       ],
-      "latestAt": "2026-12-06T12:45:21.000Z"
+      "latestAt": "2026-12-06T14:41:39.000Z"
     },
     {
       "rank": 2,
@@ -797,10 +797,31 @@
         "量子位",
         "X · OpenBMB / MiniCPM"
       ],
-      "latestAt": "2026-12-06T04:09:33.000Z"
+      "latestAt": "2026-12-06T08:31:32.000Z"
     },
     {
       "rank": 5,
+      "id": "m31wp40u6il5wvtk12v0fqng6",
+      "title": "MiniMax 发布 M4 旗舰模型，权重仍未放出",
+      "source": {
+        "name": "发布页 · MiniMax"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/m31wp40u6il5wvtk12v0fqng6",
+        "original": "https://www.minimax.io/blog/m4",
+        "story": "https://aipick.news/story/2aa55f2a-9cd3-4348-b6b8-f2bbcc39f946"
+      },
+      "sourceCount": 2,
+      "signalCount": 0,
+      "participantCount": 2,
+      "sourceNames": [
+        "抖音 · 热点搜「MiniMax开源M4」",
+        "The Decoder"
+      ],
+      "latestAt": "2026-12-06T15:15:27.000Z"
+    },
+    {
+      "rank": 6,
       "id": "ztjx3aoo28923qapqf956luiv",
       "title": "微软等机构开源极简Agent框架Freehand",
       "source": {
@@ -822,7 +843,7 @@
       "latestAt": "2026-12-06T06:59:55.000Z"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "id": "xcm72noznm2qlixqv57d9t0x3",
       "title": "OpenAI宣称证伪四维光滑庞加莱猜想，验证待审",
       "source": {
@@ -844,7 +865,7 @@
       "latestAt": "2026-12-06T09:57:43.000Z"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "id": "stj4g02adlfn28w0atm7bvkdi",
       "title": "OpenAI 提议以困惑度设共享安全上限，微软、Anthropic 回应",
       "source": {
@@ -866,7 +887,7 @@
       "latestAt": "2026-12-06T16:48:39.000Z"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "id": "uittwjfzlr6l4aei95852ckvk",
       "title": "即梦上线3D导演控制台，可先摆位再生成",
       "source": {
@@ -885,27 +906,6 @@
         "X · 即梦 Dreamina"
       ],
       "latestAt": "2026-12-06T09:18:17.000Z"
-    },
-    {
-      "rank": 9,
-      "id": "m31wp40u6il5wvtk12v0fqng6",
-      "title": "MiniMax 发布 M4 旗舰模型，权重仍未放出",
-      "source": {
-        "name": "发布页 · MiniMax"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/m31wp40u6il5wvtk12v0fqng6",
-        "original": "https://www.minimax.io/blog/m4",
-        "story": "https://aipick.news/story/2aa55f2a-9cd3-4348-b6b8-f2bbcc39f946"
-      },
-      "sourceCount": 2,
-      "signalCount": 0,
-      "participantCount": 2,
-      "sourceNames": [
-        "抖音 · 热点搜「MiniMax开源M4旗舰模型」",
-        "The Decoder"
-      ],
-      "latestAt": "2026-12-06T00:00:00.000Z"
     },
     {
       "rank": 10,
@@ -929,10 +929,8 @@
       "latestAt": "2026-12-05T03:48:55.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-06T19:47:34+00:00",
-  "hotTopicsValidatedAt": "2026-12-06T19:47:34+00:00",
-  "unchanged": [
-    "items"
-  ],
+  "itemsValidatedAt": "2026-12-06T20:32:33+00:00",
+  "hotTopicsValidatedAt": "2026-12-06T20:32:33+00:00",
+  "unchanged": [],
   "errors": []
 }
