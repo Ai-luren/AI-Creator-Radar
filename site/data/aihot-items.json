@@ -7,15 +7,38 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-06T18:17:43+00:00",
-  "etag": "W/\"v1-items-377391cf22922e25\"",
+  "fetchedAt": "2026-12-06T19:47:33+00:00",
+  "etag": "W/\"v1-items-0a6f334c7910fc11\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MzM3MjczNDU5LCJpIjoicnFld3U0OXJhemh5OGFuejI2a2VhcTRzOCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MzQyNTU5MjE3LCJpIjoidWVwYTZ6MmRzNGN6cmQ5MGVvbTlrZzFjMSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "esdmdcb323qh4itvayb0zzlpp",
+      "title": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成",
+      "originalTitle": "Under the hood it's a session-scoped prompt hook on Stop. The checker reads your condition plus the conversation, and every \"not yet\" com...",
+      "summary": "Ado Kukic 演示 Claude Code 的 /goal 底层是会话级 Stop prompt hook，检查器读取目标和对话，每次拒绝继续都附带引导下一轮的理由。",
+      "source": {
+        "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/esdmdcb323qh4itvayb0zzlpp",
+        "original": "https://x.com/adocomplete/status/2129653467438624817"
+      },
+      "publishedAt": "2026-12-06T19:05:28.000Z",
+      "discoveredAt": "2026-12-06T19:22:16.003Z",
+      "category": "tip",
+      "score": 68,
+      "selected": true,
+      "reason": "作者以第一手实测说明 /goal 的 Stop hook 机制，并给出可被对话记录验证的目标写法，便于迁移到自己的 Claude Code 用法。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/esdmdcb323qh4itvayb0zzlpp"
+      }
+    },
     {
       "id": "xxoh229389ls5p4v77o8sx32a",
       "title": "Hugging Face CEO Clément Delangue 分享 CBS Face the Nation 采访视频",
@@ -784,31 +807,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/uepa6z2ds4czrd90eom9kg1c1"
       }
-    },
-    {
-      "id": "rqewu49razhy8anz26keaq4s8",
-      "title": "Factory 开源 migrate-post-quantum 技能，用 AI Agent 审计并迁移到后量子密码",
-      "originalTitle": "How to audit and migrate your systems to post-quantum cryptography with Factory",
-      "summary": "Factory 发布开源技能 migrate-post-quantum，指导 AI Agent 盘点系统中使用 RSA、椭圆曲线密码和 Diffie-Hellman 的位置，按紧迫度排序并提交修复 pull request，兼容 Factory Droid 及任何支持 Agent Skills 格式的智能体。",
-      "source": {
-        "name": "Factory 研究 / 产品（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/rqewu49razhy8anz26keaq4s8",
-        "original": "https://factory.com/news/migrate-post-quantum"
-      },
-      "publishedAt": "2026-12-03T00:00:00.000Z",
-      "discoveredAt": "2026-12-03T22:34:33.459Z",
-      "category": "tip",
-      "score": 74,
-      "selected": true,
-      "reason": "Factory 开源了 migrate-post-quantum 技能并给出实测数据，想用 Agent 做密码学库存盘点与迁移的团队可以直接上手复用。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/rqewu49razhy8anz26keaq4s8"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-06T19:02:34+00:00",
-  "checkedAt": "2026-12-06T19:02:34+00:00"
+  "itemsValidatedAt": "2026-12-06T19:47:33+00:00"
 }
