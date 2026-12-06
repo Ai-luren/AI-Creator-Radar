@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-06T04:15:56+00:00",
+  "checkedAt": "2026-12-06T04:47:54+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -7718,12 +7718,13 @@
       "lastSuccessAt": "2026-12-06T04:15:56+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-06T16:15:56.129128+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-plugin-docs",
@@ -7930,7 +7931,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-06T04:15:56+00:00",
+    "checkedAt": "2026-12-06T04:47:54+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8443,7 +8444,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-05T04:02:58+00:00",
+        "lastAttemptAt": "2026-12-06T04:47:54+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8457,9 +8458,9 @@
         },
         "countsObservedAt": "2026-11-30T21:02:57+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-05T04:02:58+00:00",
+        "lastSuccessAt": "2026-12-06T04:47:54+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-06T04:02:58.950735+00:00",
+        "nextAttemptAt": "2026-12-07T04:47:54.973923+00:00",
         "queryLaneVersion": 2,
         "etag": "W/\"v1-items-80b2b7548bcf5ef5\""
       },
@@ -8527,7 +8528,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-05T04:02:58+00:00",
+        "lastAttemptAt": "2026-12-06T04:47:54+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8541,9 +8542,9 @@
         },
         "countsObservedAt": "2026-11-30T18:18:09+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-05T04:02:58+00:00",
+        "lastSuccessAt": "2026-12-06T04:47:54+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-06T04:02:58.950735+00:00",
+        "nextAttemptAt": "2026-12-07T04:47:54.973923+00:00",
         "queryLaneVersion": 2,
         "etag": "W/\"v1-items-0031750a0cf2f4d4\""
       },
@@ -9159,21 +9160,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-06T04:15:56+00:00",
-      "nextAttemptAt": "2026-12-06T04:40:56.129128+00:00"
+      "lastSuccessAt": "2026-12-06T04:47:54+00:00",
+      "nextAttemptAt": "2026-12-06T05:12:54.973923+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-06T04:15:56+00:00",
-        "nextAttemptAt": "2026-12-06T04:40:56.129128+00:00"
+        "lastSuccessAt": "2026-12-06T04:47:54+00:00",
+        "nextAttemptAt": "2026-12-06T05:12:54.973923+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-06T04:15:56+00:00",
-        "nextAttemptAt": "2026-12-06T04:40:56.129128+00:00"
+        "lastSuccessAt": "2026-12-06T04:47:54+00:00",
+        "nextAttemptAt": "2026-12-06T05:12:54.973923+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9767,29 +9768,7 @@
     "fingerprint": "4587c6bd696fec30d3eee7fb789e39f79f55b9185f610d9b6b5a5060b3cd33b9",
     "requested": 16,
     "status": "generated",
-    "groups": [
-      {
-        "result": {
-          "title": "字节即梦Dreamina上线Relight智能打光功能",
-          "summary": "据报道，字节跳动旗下即梦Dreamina上线了Relight智能打光功能，支持电影级光照预设及3D球体预览调节，旨在提升AI创作的视觉表现力。",
-          "members": [
-            "AIPick:xd6rco8nrh2yrx1ef0f52lboz"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:xd6rco8nrh2yrx1ef0f52lboz",
-            "provider": "AIPick",
-            "itemId": "xd6rco8nrh2yrx1ef0f52lboz",
-            "title": "即梦 Dreamina 上线 Relight 智能打光功能",
-            "url": "https://x.com/dreamina_ai/status/2129244415994851785",
-            "timestamp": "2026-12-05T16:00:02.000Z",
-            "story": false,
-            "description": "即梦 Dreamina 上线 Relight 功能，提供适配不同场景氛围的电影级光照预设，并支持用 3D 球体预览调节光线颜色和亮度。该功能还支持智能重打光，可即时查看前后对比效果，用户现可在 Dreamina 中直接使用。"
-          }
-        ]
-      }
-    ]
+    "groups": []
   },
   "semanticPendingEvidence": [
     {
@@ -18578,7 +18557,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18586,12 +18565,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 18,
+      "interval-cooldown": 19,
       "navigation-only": 12,
-      "read-success": 1,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18625,13 +18603,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-06T04:16:02+00:00",
+    "checkedAt": "2026-12-06T04:48:03+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-06T00:47:34+00:00",
-        "itemsValidatedAt": "2026-12-06T04:15:26+00:00",
+        "itemsValidatedAt": "2026-12-06T04:47:32+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18639,8 +18617,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-06T04:15:26+00:00",
-        "itemsValidatedAt": "2026-12-06T04:15:26+00:00",
+        "fetchedAt": "2026-12-06T04:47:32+00:00",
+        "itemsValidatedAt": "2026-12-06T04:47:32+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18652,7 +18630,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 18,
+        "originalCount": 20,
         "providers": [
           "AIPick"
         ],
@@ -18921,10 +18899,10 @@
         "freshOfficialReads": 2,
         "configuredQueries": 2,
         "freshAggregateProviders": [
+          "AIHOT",
           "AIPick"
         ],
         "gaps": [
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
@@ -18934,11 +18912,11 @@
         "freshOfficialReads": 0,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT"
+          "AIHOT",
+          "AIPick"
         ],
         "gaps": [
           "official-source-missing",
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
