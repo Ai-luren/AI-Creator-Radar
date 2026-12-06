@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-06T03:47:59+00:00",
+  "checkedAt": "2026-12-06T04:15:56+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -65,9 +65,10 @@
       "lastSuccessAt": "2026-12-06T03:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T09:47:59.776508+00:00"
+      "nextAttemptAt": "2026-12-06T09:47:59.776508+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -7625,7 +7626,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-05T15:48:03+00:00",
+          "lastObservedAt": "2026-12-06T04:15:56+00:00",
           "visibleInLatestRead": true
         },
         "431c48247ba698f32ef5cbfaa4e6c60803d3ee0b30ca1a972be81eb199d882ac": {
@@ -7637,7 +7638,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-05T15:48:03+00:00",
+          "lastObservedAt": "2026-12-06T04:15:56+00:00",
           "visibleInLatestRead": true
         },
         "15fa52386a6e23d5fd2dc20625d372f758da45a661eb4ffc5722536e9f2d117a": {
@@ -7649,7 +7650,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-05T15:48:03+00:00",
+          "lastObservedAt": "2026-12-06T04:15:56+00:00",
           "visibleInLatestRead": true
         },
         "164ed9fdd85c3561600615fbdbf46a4396563bc475e748daf80019f8348edf6f": {
@@ -7661,7 +7662,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-05T15:48:03+00:00",
+          "lastObservedAt": "2026-12-06T04:15:56+00:00",
           "visibleInLatestRead": true
         },
         "9e2594a2a64bc247072b57c3623f0ea86c732bbc14385c048f49ffaf1c12f2bc": {
@@ -7673,7 +7674,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-05T15:48:03+00:00",
+          "lastObservedAt": "2026-12-06T04:15:56+00:00",
           "visibleInLatestRead": true
         },
         "376b77c35b9dbab4668f85bdf6a2be79d697a73748577ca364771d43fea21a68": {
@@ -7685,7 +7686,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-05T15:48:03+00:00",
+          "lastObservedAt": "2026-12-06T04:15:56+00:00",
           "visibleInLatestRead": true
         },
         "487d60eb1f6b21230f4330ef68a9bdea5dfdd5edb5c91f32dbc3768ee70da1ce": {
@@ -7697,7 +7698,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-05T15:48:03+00:00",
+          "lastObservedAt": "2026-12-06T04:15:56+00:00",
           "visibleInLatestRead": true
         },
         "fe5a4340d719728dd8701fd7dc26d563877ead885f6b2f2aecef20182da174af": {
@@ -7709,21 +7710,20 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-05T15:48:03+00:00",
+          "lastObservedAt": "2026-12-06T04:15:56+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-05T15:48:03+00:00",
-      "lastSuccessAt": "2026-12-05T15:48:03+00:00",
+      "checkedAt": "2026-12-06T04:15:56+00:00",
+      "lastSuccessAt": "2026-12-06T04:15:56+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T03:48:03.833432+00:00",
+      "nextAttemptAt": "2026-12-06T16:15:56.129128+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ],
-      "skipReason": "interval-cooldown"
+      ]
     },
     {
       "id": "renoise-plugin-docs",
@@ -7930,14 +7930,14 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-06T03:47:59+00:00",
+    "checkedAt": "2026-12-06T04:15:56+00:00",
     "queries": [
       {
         "id": "jimeng-products",
         "label": "即梦",
         "term": "即梦",
         "category": "ai-products",
-        "lastAttemptAt": "2026-12-05T15:48:03+00:00",
+        "lastAttemptAt": "2026-12-06T04:15:56+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -7945,20 +7945,20 @@
           "missingOriginalLinks": 0,
           "exactTitleMatches": 29,
           "hasNextCursor": true,
-          "selectedProductFeatures": 1,
+          "selectedProductFeatures": 3,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-05T15:48:03+00:00",
+        "countsObservedAt": "2026-12-06T04:15:56+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-05T15:48:03+00:00",
+        "lastSuccessAt": "2026-12-06T04:15:56+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-06T03:48:03.833432+00:00",
+        "nextAttemptAt": "2026-12-06T16:15:56.129128+00:00",
         "priority": 4,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-87bef0121e715388\""
+        "etag": "W/\"v1-items-8c4d151914862fba\""
       },
       {
         "id": "jimeng-seedaudio",
@@ -8357,7 +8357,7 @@
         "term": "OiiOii",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-12-05T15:48:03+00:00",
+        "lastAttemptAt": "2026-12-06T04:15:56+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8371,9 +8371,9 @@
         },
         "countsObservedAt": "2026-12-01T12:33:13+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-05T15:48:03+00:00",
+        "lastSuccessAt": "2026-12-06T04:15:56+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-06T03:48:03.833432+00:00",
+        "nextAttemptAt": "2026-12-06T16:15:56.129128+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9159,24 +9159,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-06T03:47:59+00:00",
-      "nextAttemptAt": "2026-12-06T04:12:59.776508+00:00"
+      "lastSuccessAt": "2026-12-06T04:15:56+00:00",
+      "nextAttemptAt": "2026-12-06T04:40:56.129128+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-06T03:02:57+00:00",
-        "nextAttemptAt": "2026-12-06T03:27:57.606691+00:00"
+        "lastSuccessAt": "2026-12-06T04:15:56+00:00",
+        "nextAttemptAt": "2026-12-06T04:40:56.129128+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-06T03:47:59+00:00",
-        "nextAttemptAt": "2026-12-06T04:12:59.776508+00:00"
+        "lastSuccessAt": "2026-12-06T04:15:56+00:00",
+        "nextAttemptAt": "2026-12-06T04:40:56.129128+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -9786,27 +9786,6 @@
             "timestamp": "2026-12-05T16:00:02.000Z",
             "story": false,
             "description": "即梦 Dreamina 上线 Relight 功能，提供适配不同场景氛围的电影级光照预设，并支持用 3D 球体预览调节光线颜色和亮度。该功能还支持智能重打光，可即时查看前后对比效果，用户现可在 Dreamina 中直接使用。"
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "Wes Roth利用Manus 2.0构建完整游戏及预告片",
-          "summary": "据报道，创作者Wes Roth使用Manus 2.0从零构建了城镇经营游戏Guildhaven，并利用AI生成了游戏预告片，展示了该工具在游戏开发流程中的应用潜力。",
-          "members": [
-            "AIPick:oj4l9cx0un5lm6z9euo8tf9ox"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:oj4l9cx0un5lm6z9euo8tf9ox",
-            "provider": "AIPick",
-            "itemId": "oj4l9cx0un5lm6z9euo8tf9ox",
-            "title": "Wes Roth 用 Manus 2.0 做出完整游戏 Guildhaven 及预告片",
-            "url": "https://www.youtube.com/watch?v=JPbv050mJhQ",
-            "timestamp": "2026-12-05T14:30:08.000Z",
-            "story": false,
-            "description": "Wes Roth 用 Manus 2.0 从零构建了城镇经营游戏 Guildhaven，玩家经营冒险者归来的城镇、给队伍配装并派他们出战。他还让 Manus 提供直接跳到龙的入口，用来拍摄游戏预告片，视频按建游戏、预告脚本、Boss 展示、动画预告等章节展开。Manus 2.0 提供 1,000 免费 credits 的领取链接。"
           }
         ]
       }
@@ -18646,13 +18625,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-06T03:48:04+00:00",
+    "checkedAt": "2026-12-06T04:16:02+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-06T00:47:34+00:00",
-        "itemsValidatedAt": "2026-12-06T03:47:39+00:00",
+        "itemsValidatedAt": "2026-12-06T04:15:26+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18660,8 +18639,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-06T03:47:39+00:00",
-        "itemsValidatedAt": "2026-12-06T03:47:39+00:00",
+        "fetchedAt": "2026-12-06T04:15:26+00:00",
+        "itemsValidatedAt": "2026-12-06T04:15:26+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18673,7 +18652,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 20,
+        "originalCount": 18,
         "providers": [
           "AIPick"
         ],
@@ -18759,10 +18738,12 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 0,
-        "providers": [],
+        "originalCount": 2,
+        "providers": [
+          "AIPick"
+        ],
         "hotSourceMentionCount": 0,
-        "status": "not-observed"
+        "status": "original-observed"
       },
       {
         "id": "instagram",
@@ -18940,10 +18921,10 @@
         "freshOfficialReads": 2,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
         "gaps": [
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
@@ -18953,11 +18934,11 @@
         "freshOfficialReads": 0,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
-          "AIPick"
+          "AIHOT"
         ],
         "gaps": [
           "official-source-missing",
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
