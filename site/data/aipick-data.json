@@ -6,13 +6,82 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-06T00:02:31+00:00",
-  "checkedAt": "2026-12-06T00:02:31+00:00",
+  "fetchedAt": "2026-12-06T00:47:34+00:00",
+  "checkedAt": "2026-12-06T00:47:34+00:00",
   "etags": {
-    "items": "W/\"v1-items-a69838cd1ad8d9a8\"",
-    "hotTopics": "W/\"v1-hot-5475e5d7894adb84\""
+    "items": "W/\"v1-items-7f8e308eac07d865\"",
+    "hotTopics": "W/\"v1-hot-9dbe183c5e77eb64\""
   },
   "items": [
+    {
+      "id": "pc9dqfj66f6e653jukhiryx1y",
+      "title": "sd 2.5 加 sd audio 1.5 实测：与 Wan3 直出声音对比",
+      "originalTitle": "sd2.5+sd audio 1.5实测 sd audio迎来史诗级加强。同一张首帧、同一段 16 秒雨夜咖啡店对白，测试两种视频生成方式的声音表现。 A 版：Wan3 直接生成，保留模型直出声音。 B 版：sd 2.5 生成画面，再用 sd audio 1.5 重新配音，并制作环境音与动作音效。 这段画面里放了几个很考验声音的细节：窗外持续的雨声、男女对白、杯子在桌面滑动、落座时的衣料声，以及结尾由远及近的脚步和门铃。 建议戴耳机，重点听这几个地方： ① 人声有没有情绪，台词和口型能不能对上 ② 雨声有没有室内外的空间层次，会不会盖住人声 ③ 推杯、滑动、停杯三个声音点是否同步 ④ 门铃和脚步能不能对上推门进入的人 ⑤ 对白间隙是否仍有自然的环境声，而不是突然死寂 再次说明制作方式： A 版是 Wan3 模型直出； B 版是 sd 2.5＋sd audio 1.5，声音经过重新生成与优化。 两种制作方式不同，这次主要听声音，不只看画面，也不预设哪版一定更好。 你会选 A 版还是 B 版？#seedance2.5 #seedaudio1.5 #wan3 #测评",
+      "summary": "作者用同一张首帧和同一段 16 秒雨夜咖啡店对白，对比两种视频生成方式的声音表现。A 版由 Wan3 直接生成并保留模型直出声音，B 版用 sd 2.5 生成画面后再用 sd audio 1.5 重新配音并制作环境音与动作音效。测试重点包括人声情绪与口型对位、雨声的室内外空间层次、推杯滑动停杯三个声音点的同步、门铃脚步与推门动作的对应，以及对白间隙的环境声是否自然。",
+      "source": {
+        "name": "抖音 · 热点搜「Seed Audio 1.5」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/pc9dqfj66f6e653jukhiryx1y",
+        "original": "https://www.douyin.com/video/7715668119599537129"
+      },
+      "publishedAt": "2026-12-05T04:12:55.000Z",
+      "discoveredAt": "2026-12-06T00:38:29.092Z",
+      "category": "ai-products",
+      "score": 58,
+      "selected": true,
+      "reason": "同一首帧和16秒雨夜咖啡店对白，对比Wan3直出声音与sd 2.5加sd audio 1.5重配音，逐项听雨声层次、口型对位和音效同步。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/pc9dqfj66f6e653jukhiryx1y"
+      }
+    },
+    {
+      "id": "czmchlezwqik7luclsfkft1jm",
+      "title": "千问4-35B-A3B双卡3090实测：自编译引擎跑出160 token/s",
+      "originalTitle": "qwen3.5-35b-a3b双卡实测 刚发布的Qwen4-35B-A3B，被我塞进两张3090：1M上下文、解码每秒160个token、60题对58。 现在它给我本地的主力模型 flash-next（自家 RTX PRO 6000 上跑的 Qwen3.6-27B）当备份观察员，并行跑一段看效果再定。官方引擎不支持双卡，就自己编译源码跑。llama.cpp 14 token/s → 自编译双卡引擎 160+ token/s，10倍提速全程实测。 #qwen4 #大模型 #本地部署 #经验分享 #3090",
+      "summary": "作者把刚发布的千问4-35B-A3B部署在两张3090上，实现1M上下文、解码160+ token/s，60题答对58道。官方预编译引擎不支持双卡，作者自行编译源码完成双卡分层，速度从llama.cpp的14-15 token/s提升到160-173 token/s。短板是冷启动prefill只有380上下，同一模型在llama.cpp上60题全对、换引擎后为58题。",
+      "source": {
+        "name": "抖音 · 热点搜「Qwen4-35B-A3B」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/czmchlezwqik7luclsfkft1jm",
+        "original": "https://www.douyin.com/video/7715796400252246227"
+      },
+      "publishedAt": "2026-12-05T12:30:42.000Z",
+      "discoveredAt": "2026-12-06T00:18:29.990Z",
+      "category": "tip",
+      "score": 67,
+      "selected": true,
+      "reason": "作者把刚发布的千问4塞进两张3090自编译引擎跑通百万上下文，适合拍本地部署实测，重点看双卡分层和10倍提速的前后对比。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/czmchlezwqik7luclsfkft1jm"
+      }
+    },
+    {
+      "id": "t4289e74dqc3pfbvs2wwz7j90",
+      "title": "24G AMD 显卡实测 Qwen4-35B-A3B：256K 上下文峰值 160 tok/s，比裸跑快 54%",
+      "originalTitle": "Qwen4 开源 AMD首发实测 24G 消费级 AMD 显卡实测 Qwen4-35B-A3B：256K 上下文、峰值 160 tok/s、比裸跑快 54%，含踩坑复盘。你手上的卡能不能跑？评论区报型号，我帮你看看 #Qwen4 #本地部署 #AMD #开源大模型",
+      "summary": "作者在 7900XTX 24G、64G 内存的 AMD 平台上部署刚开源的 Qwen4-35B-A3B，用自编译的 STRATA 跑 256K 上下文、KV cache INT8 量化加 MTP 预测，中文 110 tok/s、代码 143 tok/s、数学推理 160 tok/s，平均 138 tok/s，比关掉 MTP 的 89.5 tok/s 快约 54%。",
+      "source": {
+        "name": "抖音 · 热点搜「Qwen4-35B-A3B」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/t4289e74dqc3pfbvs2wwz7j90",
+        "original": "https://www.douyin.com/video/7715726970952109348"
+      },
+      "publishedAt": "2026-12-05T08:01:27.000Z",
+      "discoveredAt": "2026-12-06T00:18:29.951Z",
+      "category": "tip",
+      "score": 60,
+      "selected": true,
+      "reason": "作者在 7900XTX 24G 上实测 Qwen4-35B-A3B，给出 MTP 深度扫描和 256K 上下文下的速度数据，适合做本地部署踩坑复盘。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/t4289e74dqc3pfbvs2wwz7j90"
+      }
+    },
     {
       "id": "ao8py69jrkw23fhyl4t1tdivj",
       "title": "即梦Seedance2.5 4K实测：AI视频画质能否上大荧幕",
@@ -497,6 +566,29 @@
       }
     },
     {
+      "id": "dwydx1d40wopqxtvykuebkfj9",
+      "title": "面壁智能开源 MiniCPM5-15B-A2.5B，iPhone 可本地离线运行",
+      "originalTitle": "iPhone断网也能用AI！教你3步装面壁MiniCPM5 面壁智能12月3日开源了MiniCPM5-15B-A2.5B，专门为手机和电脑本地运行设计，总参数15B、每次只激活2.5B，聊天内容全程留在手机上。目前iPhone可以通过官方Demo App安装，省内存模式只占约3G内存；安卓和鸿蒙暂时还不支持。你最想在断网时让AI帮你干啥？ #AI #人工智能 #大模型 #iPhone #AI教程",
+      "summary": "面壁智能于12月3日开源 MiniCPM5-15B-A2.5B，专为手机和电脑本地运行设计，总参数15B、每次只激活2.5B，聊天内容全程留在本地。目前 iPhone 可通过官方 TestFlight 的 MiniCPM Demo App 安装，模型下载约6.8G，省内存模式约占3G内存，8G 内存 iPhone 用默认模式、12G 可切最快模式，每秒输出50多字。",
+      "source": {
+        "name": "抖音 · 热点搜「MiniCPM5-15B-A2.5B」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/dwydx1d40wopqxtvykuebkfj9",
+        "original": "https://www.douyin.com/video/7715764096553078043"
+      },
+      "publishedAt": "2026-12-05T10:25:49.000Z",
+      "discoveredAt": "2026-12-06T00:09:30.153Z",
+      "category": "tip",
+      "score": 65,
+      "selected": true,
+      "reason": "原文给出了 TestFlight 入口和分步安装流程，适合录屏演示 iPhone 断网装 MiniCPM5 后离线对话的实际效果。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/dwydx1d40wopqxtvykuebkfj9"
+      }
+    },
+    {
       "id": "w3thu8ax3ro75armiua42mrhl",
       "title": "谷歌内部版Gemini 4证明Cohen–Lenstra 5-挠猜想，261页论文通过Lean验证",
       "originalTitle": "刚刚，谷歌隐藏版Gemini 4 攻破菲奖级数论难题！261页论文通过Lean验证",
@@ -610,98 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/xa9euoaynsgdh6vum6cngblu6"
       }
-    },
-    {
-      "id": "fr333ylfbyb4x9tnnopzsbfpq",
-      "title": "Qwen4-35B-A3B 本地实测：单张 5090 跑出 260 Token/s，对比 Qwen3.8-Flash",
-      "originalTitle": "Qwen4-35B-A3B 本地实测！没想到原形毕露 只有 3B 激活参数，解码速度竟然跑到了 260 Token/s！通过分层加载，甚至可以在 8GB 显存的机器上运行，而且原生支持 100 万上下文。 官方评测中，它的表现甚至能与大几倍的 Qwen3.8-Flash 不相上下。 但实际用起来究竟怎么样？ 这次我用相同的提示词，让 Qwen4-35B-A3B 和 Qwen3.8-Flash 正面较量，同时测试满血版和 Q4 量化版，看看它们在实际编程、3D 场景生成和复杂任务执行中的表现究竟有什么区别。 本期主要看点： Qwen4-35B-A3B 本地部署，单张5090实测 260 Token/s 100 万上下文与 Engram 记忆表 满血版与 Q4 量化版效果对比 Qwen4-35B-A3B 正面对决 Qwen3.8-Flash 官方评分接近，实际任务表现究竟如何？ 究竟是小模型逆袭，还是大模型依然有优势？看完实测再下结论！ 我是 ZZ，感谢观看！#qwen4 #本地部署 #本地AI",
-      "summary": "作者在本地部署 Qwen4-35B-A3B 实测，单张 5090 上解码速度达 260 Token/s，靠分层加载可在 8GB 显存机器上运行，原生支持 100 万上下文。",
-      "source": {
-        "name": "抖音 · 热点搜「Qwen4-35B-A3B」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/fr333ylfbyb4x9tnnopzsbfpq",
-        "original": "https://www.douyin.com/video/7715640657309748507"
-      },
-      "publishedAt": "2026-12-05T02:26:28.000Z",
-      "discoveredAt": "2026-12-05T08:14:26.821Z",
-      "category": "tip",
-      "score": 72,
-      "selected": true,
-      "reason": "作者用同一套提示词在本地跑满血版、Q4 量化版和 Qwen3.8-Flash，对比编程与 3D 场景生成效果，可拍成同任务三方实测对比。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/fr333ylfbyb4x9tnnopzsbfpq"
-      }
-    },
-    {
-      "id": "yky0l2mgtcecodt4b44yfu7i7",
-      "title": "即梦 Seed Audio 1.5 实测：用提示词把对白、音效和配乐写进同一条时间线",
-      "originalTitle": "SeedAudio1.5测评 一个什么都懂的配音之神 【本篇音频由即梦SeedAudio1.5制作】 这段时间把 SeedAudio 1.5 用下来，最深的感受是它跟普通配音工具完全不是一个逻辑——你不是在单纯“生成干声”，而是在像导演一样，用提示词把人声、环境音、音效和纯器乐配乐写进同一条时间线里。实操中也有几个容易踩的坑：给视频配音时，模型只看画面、不听原片声音，所以想保留原音色必须另外传参考音频，还得标明画面字幕“无需朗读”，并删掉“8K、推镜”这类纯视觉词，否则它真会把推镜脑补成呼啸的风声；卡时间轴时语速最好按每秒 3 到 5 个字算，短窗口硬塞长句很容易吞字抢拍；写音色提示词也别用“好听、高级”这种虚词，把年龄感、声线厚度、情绪和语速拆开写，再让 BGM 垫在人声底下，听感才自然。另外用声音分离时，记住要正向写每轨“保留什么”而不是“去掉什么”，且只描述声音特征、别写“穿蓝衣服的人”这种画面线索。把这些门道摸顺之后，再去做广播剧、30 种语言视频翻译或者重塑视频氛围，确实比以前自己一轨轨找素材拼贴顺手太多了。 #即梦SeedAudio1点5全能配音 #即梦AI创作者成长计划 #AI配音 #SeedAudio #AI教程",
-      "summary": "作者实测即梦 Seed Audio 1.5，认为它把配音从单纯生成干声变成用提示词在同一条时间线上安排人声、环境音、音效和纯器乐配乐。实操中给视频配音时模型只看画面不听原片声音，想保留原音色要另传参考音频，并标注字幕无需朗读、删掉纯视觉词；卡时间轴按每秒 3 到 5 个字估算语速，音色提示词要拆开写年龄感、声线厚度、情绪和语速。",
-      "source": {
-        "name": "抖音 · 热点搜「Seed Audio 1.5」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/yky0l2mgtcecodt4b44yfu7i7",
-        "original": "https://www.douyin.com/video/7715334868271369510"
-      },
-      "publishedAt": "2026-12-04T06:39:53.000Z",
-      "discoveredAt": "2026-12-05T04:33:28.051Z",
-      "category": "tip",
-      "score": 71,
-      "selected": true,
-      "reason": "作者实测即梦 Seed Audio 1.5，总结出参考音频、语速换算、音色提示词等踩坑点，适合按这些坑做上手教程。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/yky0l2mgtcecodt4b44yfu7i7"
-      }
-    },
-    {
-      "id": "jqylfb247dqxfmoqmhn5qdqbr",
-      "title": "MiniMax M4 编程实测：对比 GPT-6.2 Astra、Claude 与 Gemini 4 Neon",
-      "originalTitle": "MiniMax M4编程实测！国产旗舰硬刚海外三大巨头！ MiniMax 正式发布原生多模态旗舰 M4，2.74 万亿总参数、支持百万级上下文，官方已开放 API 接入与体验入口。本期拿它早期同题实测正面对比 GPT-6.2 Astra、Claude 与 Gemini 4 Neon，覆盖像素沙滩排球、花池网页、艺术史动画、B300 芯片三维封装、万花筒与雪景球，把画面细节、账单花费和耗时摆一块，看看它能不能跟海外三大旗舰掰手腕？ 素材来源：Devanshu Goyal #抖音前沿科技首发计划 #抖音精选app征稿中 #MiniMaxM4 #AI编程 #AI实测",
-      "summary": "MiniMax 正式发布原生多模态旗舰 M4，2.74 万亿总参数、支持百万级上下文，官方已开放 API 接入与 MiniMax Code 体验入口。作者用像素沙滩排球、花池网页、艺术史动画、B300 芯片三维封装、万花筒与雪景球等题目，把 M4 与 GPT-6.2 Astra、Claude、Gemini 4 Neon 同题对比，并列出画面细节、账单花费和耗时。",
-      "source": {
-        "name": "抖音 · 热点搜「MiniMax 发布 M4 旗舰模型」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/jqylfb247dqxfmoqmhn5qdqbr",
-        "original": "https://www.douyin.com/video/7715606150149967104"
-      },
-      "publishedAt": "2026-12-05T00:12:48.000Z",
-      "discoveredAt": "2026-12-05T04:15:28.123Z",
-      "category": "ai-models",
-      "score": 71,
-      "selected": true,
-      "reason": "作者用多组同题实测把 MiniMax M4 与海外旗舰的花费、耗时和画面摆在一起，适合做省钱与慢工的对比实测。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/jqylfb247dqxfmoqmhn5qdqbr"
-      }
-    },
-    {
-      "id": "murdvbwa07s1wvyx6ohdbujdj",
-      "title": "7大场景实测MiniMax M4：2.74万亿参数开源旗舰模型",
-      "originalTitle": "7大场景实测“国产最强”MiniMax M4！ 🎉MiniMax M4强势来袭，大家目前测评后的口径都比较一致，价格，前端表现，视频生成等等都让我们很惊喜，但其实有另一个事情更需要我们关注： 按照MiniMax披露的数据来看昇腾950DT的HBM容量约为GB300的一半，FP4理论峰值算力仅为后者的13%，但是，在指定测试条件下，昇腾运行M4的推理吞吐量达到GB300运行Kimi K3.1的约3倍，因运行模型的差异，并不能直接说昇腾的硬件性能已经赶超 NVIDIA ，但是，说明了理论算力的差距，并不一定能限制生产效率的差距，国产算力的差距，也可以通过模型厂商的工程创新来拉升！💪💪💪 #抖音精选app知识充电站 #抖音精选app征稿中 #minimaxm4 #AI新星计划 #minimax",
-      "summary": "MiniMax 于12月4日发布并开源旗舰模型 M4，总参数2.74万亿，支持100万上下文和文字、图片、视频混合输入，提供5档思考强度调节。作者在7个场景实测：动态绘图、代码生成视频、3D场景和前端页面表现较好，30项评测拿下27项开源第一；但在10道真实项目编程题中仅赢1题，出错率高于Gemini 4。",
-      "source": {
-        "name": "抖音 · 热点搜「MiniMax 发布 M4 旗舰模型」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/murdvbwa07s1wvyx6ohdbujdj",
-        "original": "https://www.douyin.com/video/7715639614563716371"
-      },
-      "publishedAt": "2026-12-05T02:22:28.000Z",
-      "discoveredAt": "2026-12-05T04:15:28.010Z",
-      "category": "ai-models",
-      "score": 75,
-      "selected": true,
-      "reason": "作者用7个场景实测MiniMax M4，并与Gemini 4同台跑1830帧对比画面完成度，适合做效果对比类视频。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/murdvbwa07s1wvyx6ohdbujdj"
-      }
     }
   ],
   "hotTopics": [
@@ -735,7 +735,7 @@
     {
       "rank": 2,
       "id": "m31wp40u6il5wvtk12v0fqng6",
-      "title": "MiniMax 发布 M4 旗舰模型，权重尚未放出",
+      "title": "MiniMax 发布 M4 旗舰模型，权重仍未放出",
       "source": {
         "name": "发布页 · MiniMax"
       },
@@ -748,8 +748,8 @@
       "signalCount": 0,
       "participantCount": 9,
       "sourceNames": [
-        "The Decoder",
         "抖音 · 热点搜「MiniMax 发布 M4 旗舰模型」",
+        "The Decoder",
         "发布页 · MiniMax",
         "量子位",
         "公众号 · 智东西",
@@ -757,7 +757,7 @@
         "公众号 · 硅星人Pro",
         "公众号 · 夕小瑶科技说"
       ],
-      "latestAt": "2026-12-05T13:10:04.000Z"
+      "latestAt": "2026-12-05T13:50:44.000Z"
     },
     {
       "rank": 3,
@@ -786,7 +786,7 @@
     {
       "rank": 4,
       "id": "x57qlkk6byp5a5co81adcdyuw",
-      "title": "字节发布 Seed Audio 1.5，接入即梦、剪映",
+      "title": "字节发布 Seed Audio 1.5，接入即梦、剪映并上线 API",
       "source": {
         "name": "字节 Seed 官方博客"
       },
@@ -803,7 +803,7 @@
         "X · 即梦 Dreamina",
         "公众号 · APPSO"
       ],
-      "latestAt": "2026-12-05T06:00:37.000Z"
+      "latestAt": "2026-12-05T13:44:19.000Z"
     },
     {
       "rank": 5,
@@ -829,6 +829,28 @@
     },
     {
       "rank": 6,
+      "id": "m223w9lo0u81w6w9veaf8jz2x",
+      "title": "面壁智能开源端侧模型 MiniCPM5-15B-A2.5B",
+      "source": {
+        "name": "抖音 · 热点搜「MiniCPM5-15B-A2.5B」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/m223w9lo0u81w6w9veaf8jz2x",
+        "original": "https://www.douyin.com/video/7715655516319485238",
+        "story": "https://aipick.news/story/c042c08c-709b-41a9-a8b5-dce5ce90b70b"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "量子位",
+        "抖音 · 热点搜「MiniCPM5-15B-A2.5B」",
+        "X · OpenBMB / MiniCPM"
+      ],
+      "latestAt": "2026-12-05T07:43:14.000Z"
+    },
+    {
+      "rank": 7,
       "id": "k7c7xekz8te79gl24rvcj7l7f",
       "title": "黄仁勋国会作证：承认芯片转运，遭沃伦指伪证",
       "source": {
@@ -850,7 +872,7 @@
       "latestAt": "2026-12-04T18:52:15.000Z"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "id": "pxivoh7s9920bg0tngepcp96j",
       "title": "YouTube将完全AI歌曲排除出音乐订阅分成",
       "source": {
@@ -871,7 +893,7 @@
       "latestAt": "2026-12-05T18:51:03.000Z"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "id": "ufcialae1qzaqtub5e3yl9r5i",
       "title": "ElevenLabs 推出图像视频 API 与 Studio 节点",
       "source": {
@@ -890,27 +912,6 @@
         "ElevenLabs Blog"
       ],
       "latestAt": "2026-12-04T16:16:10.000Z"
-    },
-    {
-      "rank": 9,
-      "id": "pml2uanv72rh5htv40v2lmp3i",
-      "title": "面壁智能发布MiniCPM5-15B-A2.5B端侧模型",
-      "source": {
-        "name": "量子位"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/pml2uanv72rh5htv40v2lmp3i",
-        "original": "https://www.qbitai.com/2026/12/515458.html",
-        "story": "https://aipick.news/story/c042c08c-709b-41a9-a8b5-dce5ce90b70b"
-      },
-      "sourceCount": 2,
-      "signalCount": 0,
-      "participantCount": 2,
-      "sourceNames": [
-        "量子位",
-        "X · OpenBMB / MiniCPM"
-      ],
-      "latestAt": "2026-12-05T07:43:14.000Z"
     },
     {
       "rank": 10,
@@ -934,8 +935,8 @@
       "latestAt": "2026-12-05T09:05:18.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-06T00:02:31+00:00",
-  "hotTopicsValidatedAt": "2026-12-06T00:02:31+00:00",
+  "itemsValidatedAt": "2026-12-06T00:47:34+00:00",
+  "hotTopicsValidatedAt": "2026-12-06T00:47:34+00:00",
   "unchanged": [],
   "errors": []
 }

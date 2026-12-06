@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-06T00:17:38+00:00",
+  "checkedAt": "2026-12-06T00:47:54+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -7907,7 +7907,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-06T00:17:38+00:00",
+    "checkedAt": "2026-12-06T00:47:54+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8560,25 +8560,25 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-04T23:47:58+00:00",
+        "lastAttemptAt": "2026-12-06T00:47:54+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 3,
           "otherOriginalLinks": 27,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 19,
+          "exactTitleMatches": 18,
           "hasNextCursor": true,
           "selectedProductFeatures": 2,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 1
         },
-        "countsObservedAt": "2026-12-04T23:47:58+00:00",
+        "countsObservedAt": "2026-12-06T00:47:54+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-04T23:47:58+00:00",
+        "lastSuccessAt": "2026-12-06T00:47:54+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-05T23:47:58.619932+00:00",
+        "nextAttemptAt": "2026-12-07T00:47:54.990879+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-e87bf539b5a89d09\""
+        "etag": "W/\"v1-items-01e4d634a7f7d978\""
       },
       {
         "id": "minimax-aipick",
@@ -8754,27 +8754,27 @@
         "term": "Dreamina",
         "provider": "AIPick",
         "priority": 4,
-        "lastAttemptAt": "2026-12-05T12:18:01+00:00",
+        "lastAttemptAt": "2026-12-06T00:47:54+00:00",
         "counts": {
-          "items": 18,
+          "items": 21,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 18,
+          "otherOriginalLinks": 21,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 18,
+          "exactTitleMatches": 21,
           "hasNextCursor": false,
-          "selectedProductFeatures": 0,
+          "selectedProductFeatures": 1,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-05T12:18:01+00:00",
+        "countsObservedAt": "2026-12-06T00:47:54+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-05T12:18:01+00:00",
+        "lastSuccessAt": "2026-12-06T00:47:54+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-06T00:18:01.878982+00:00",
+        "nextAttemptAt": "2026-12-06T12:47:54.990879+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-62d628c5412f942a\""
+        "etag": "W/\"v1-items-387cf470cdfbdf1a\""
       },
       {
         "id": "jimeng-products-aihot",
@@ -9136,24 +9136,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-06T00:02:51+00:00",
-      "nextAttemptAt": "2026-12-06T00:27:51.607253+00:00"
+      "lastSuccessAt": "2026-12-06T00:47:54+00:00",
+      "nextAttemptAt": "2026-12-06T01:12:54.990879+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-06T00:02:51+00:00",
-        "nextAttemptAt": "2026-12-06T00:27:51.607253+00:00"
+        "lastSuccessAt": "2026-12-06T00:47:54+00:00",
+        "nextAttemptAt": "2026-12-06T01:12:54.990879+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-06T00:02:51+00:00",
-        "nextAttemptAt": "2026-12-06T00:27:51.607253+00:00"
+        "lastSuccessAt": "2026-12-06T00:47:54+00:00",
+        "nextAttemptAt": "2026-12-06T01:12:54.990879+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -18571,28 +18571,16 @@
         "AIPick"
       ],
       "claimType": "aggregate-model-watch-lead"
-    },
-    {
-      "modelFamilyId": "seed-audio",
-      "modelName": "Seed Audio 1.5",
-      "brand": "即梦",
-      "title": "即梦 Seed Audio 1.5 实测：用提示词把对白、音效和配乐写进同一条时间线",
-      "url": "https://www.douyin.com/video/7715334868271369510",
-      "reportPublishedAt": "2026-12-04T06:39:53.000Z",
-      "providers": [
-        "AIPick"
-      ],
-      "claimType": "aggregate-model-watch-lead"
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-06T00:17:42+00:00",
+    "checkedAt": "2026-12-06T00:48:02+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-05T18:02:32+00:00",
-        "itemsValidatedAt": "2026-12-06T00:02:31+00:00",
+        "fetchedAt": "2026-12-06T00:47:34+00:00",
+        "itemsValidatedAt": "2026-12-06T00:47:34+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18600,8 +18588,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-06T00:02:31+00:00",
-        "itemsValidatedAt": "2026-12-06T00:02:31+00:00",
+        "fetchedAt": "2026-12-06T00:47:34+00:00",
+        "itemsValidatedAt": "2026-12-06T00:47:34+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18617,7 +18605,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 3,
+        "hotSourceMentionCount": 4,
         "status": "original-observed"
       },
       {
@@ -18728,7 +18716,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 13,
+        "originalCount": 15,
         "providers": [
           "AIHOT",
           "AIPick"
@@ -18861,9 +18849,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "gaps": [
-          "no-relevant-aggregate-sample"
-        ]
+        "gaps": []
       },
       {
         "brand": "Gemini",
@@ -18882,10 +18868,10 @@
         "freshOfficialReads": 2,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
-          "AIPick"
+          "AIHOT"
         ],
         "gaps": [
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
