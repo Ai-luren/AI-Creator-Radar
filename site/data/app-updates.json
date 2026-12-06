@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-06T01:33:00+00:00",
+  "checkedAt": "2026-12-06T02:17:59+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2096,7 +2096,7 @@
       "lastSuccessAt": "2026-12-06T01:33:00+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-06T07:33:00.586338+00:00",
       "role": "competitor",
@@ -2110,7 +2110,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-changelog",
@@ -3930,12 +3931,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-06T01:33:00+00:00",
       "lastSuccessAt": "2026-12-06T01:33:00+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T07:33:00.586338+00:00"
+      "nextAttemptAt": "2026-12-06T07:33:00.586338+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -4654,7 +4656,7 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-06T01:33:00+00:00",
       "lastSuccessAt": "2026-12-06T01:33:00+00:00",
       "error": null,
@@ -4662,7 +4664,8 @@
       "nextAttemptAt": "2026-12-06T07:33:00.586338+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-entry",
@@ -5281,13 +5284,14 @@
       "lastSuccessAt": "2026-12-06T01:33:00+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-06T07:33:00.586338+00:00",
       "surfaceParserVersion": 2,
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-models-entry",
@@ -5792,12 +5796,13 @@
       "lastSuccessAt": "2026-12-06T01:33:00+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-06T07:33:00.586338+00:00",
       "modelWatchGap": [
         "Seed Audio 1.5"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-codex-plugin",
@@ -5826,7 +5831,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-12-05T13:47:49+00:00",
+          "lastObservedAt": "2026-12-06T02:17:59+00:00",
           "visibleInLatestRead": true
         },
         "1fb937d1ca38df4cb11ab64aa4aa12d8dd67f1b08eb1ad242943de3293ac18b7": {
@@ -5841,18 +5846,17 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/4ac581c3cbdaa53d0d42df85c6bf62e45600bc5f",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-12-05T13:47:49+00:00",
+          "lastObservedAt": "2026-12-06T02:17:59+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-05T13:47:49+00:00",
-      "lastSuccessAt": "2026-12-05T13:47:49+00:00",
+      "checkedAt": "2026-12-06T02:17:59+00:00",
+      "lastSuccessAt": "2026-12-06T02:17:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-06T14:17:59.345710+00:00"
     },
     {
       "id": "higgsfield-skills-features",
@@ -5880,7 +5884,7 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/17",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-12-05T13:47:49+00:00",
+          "lastObservedAt": "2026-12-06T02:17:59+00:00",
           "visibleInLatestRead": true
         },
         "e94edc22bd4c58b595cce1519dffeb4dacdbc6dbfa6824f483caa1ac0284f7e2": {
@@ -5894,18 +5898,17 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/15",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-12-05T13:47:49+00:00",
+          "lastObservedAt": "2026-12-06T02:17:59+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-05T13:47:49+00:00",
-      "lastSuccessAt": "2026-12-05T13:47:49+00:00",
+      "checkedAt": "2026-12-06T02:17:59+00:00",
+      "lastSuccessAt": "2026-12-06T02:17:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-06T14:17:59.345710+00:00"
     },
     {
       "id": "tapnow-agent-docs",
@@ -6864,9 +6867,10 @@
       "lastSuccessAt": "2026-12-06T01:33:00+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T07:33:00.586338+00:00"
+      "nextAttemptAt": "2026-12-06T07:33:00.586338+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -7054,14 +7058,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-05T13:47:49+00:00",
-      "lastSuccessAt": "2026-12-05T13:47:49+00:00",
+      "checkedAt": "2026-12-06T02:17:59+00:00",
+      "lastSuccessAt": "2026-12-06T02:17:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-06T14:17:59.345710+00:00"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7078,14 +7081,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-05T13:47:49+00:00",
-      "lastSuccessAt": "2026-12-05T13:47:49+00:00",
+      "checkedAt": "2026-12-06T02:17:59+00:00",
+      "lastSuccessAt": "2026-12-06T02:17:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-06T14:17:59.345710+00:00"
     },
     {
       "id": "renoise-plugin-releases",
@@ -7596,9 +7598,10 @@
       "lastSuccessAt": "2026-12-06T01:33:00+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-06T07:33:00.586338+00:00"
+      "nextAttemptAt": "2026-12-06T07:33:00.586338+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -7924,7 +7927,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-06T01:33:00+00:00",
+    "checkedAt": "2026-12-06T02:17:59+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8743,7 +8746,7 @@
         "term": "Dreamina",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-05T13:47:49+00:00",
+        "lastAttemptAt": "2026-12-06T02:17:59+00:00",
         "counts": {
           "items": 2,
           "wechatOriginalLinks": 0,
@@ -8757,9 +8760,9 @@
         },
         "countsObservedAt": "2026-12-04T12:48:02+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-05T13:47:49+00:00",
+        "lastSuccessAt": "2026-12-06T02:17:59+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-06T01:47:49.964568+00:00",
+        "nextAttemptAt": "2026-12-06T14:17:59.345710+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9153,15 +9156,15 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-06T01:33:00+00:00",
-      "nextAttemptAt": "2026-12-06T01:58:00.586338+00:00"
+      "lastSuccessAt": "2026-12-06T02:17:59+00:00",
+      "nextAttemptAt": "2026-12-06T02:42:59.345710+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-06T01:33:00+00:00",
-        "nextAttemptAt": "2026-12-06T01:58:00.586338+00:00"
+        "lastSuccessAt": "2026-12-06T02:17:59+00:00",
+        "nextAttemptAt": "2026-12-06T02:42:59.345710+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
@@ -9170,7 +9173,7 @@
         "nextAttemptAt": "2026-12-06T01:58:00.586338+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -18593,7 +18596,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 7,
+    "successfulThisRun": 4,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18601,17 +18604,15 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 12,
+      "interval-cooldown": 15,
       "navigation-only": 12,
-      "read-success": 7,
+      "read-success": 4,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 7,
-    "newObservedRecords": 2,
-    "newRecentDatedProductRecords": 1,
-    "newRecentDatedProductRecordIds": [
-      "470ff29badfc96388fee0ab277c16a7ea5f9cfa8fd535e425a580016fd35621e"
-    ],
+    "attemptedDirectSources": 4,
+    "newObservedRecords": 0,
+    "newRecentDatedProductRecords": 0,
+    "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
@@ -18642,13 +18643,13 @@
     }
   ],
   "platformCoverage": {
-    "checkedAt": "2026-12-06T01:33:17+00:00",
+    "checkedAt": "2026-12-06T02:18:07+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-06T00:47:34+00:00",
-        "itemsValidatedAt": "2026-12-06T01:32:41+00:00",
+        "itemsValidatedAt": "2026-12-06T02:17:42+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18656,8 +18657,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-06T01:32:41+00:00",
-        "itemsValidatedAt": "2026-12-06T01:32:41+00:00",
+        "fetchedAt": "2026-12-06T02:17:42+00:00",
+        "itemsValidatedAt": "2026-12-06T02:17:42+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18739,7 +18740,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 6,
+        "hotSourceMentionCount": 5,
         "status": "original-observed"
       },
       {
