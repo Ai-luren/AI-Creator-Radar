@@ -1,447 +1,134 @@
 {
   "source": "橘鸦 AI 早报",
-  "sourceUrl": "https://daily.juya.uk/issues/2026-12-06/",
-  "title": "AI 早报 2026-12-06",
-  "fetchedAt": "2026-12-06T02:17:38Z",
+  "sourceUrl": "https://daily.juya.uk/issues/2026-12-07/",
+  "title": "AI 早报 2026-12-07",
+  "fetchedAt": "2026-12-07T02:17:40Z",
   "items": [
     {
-      "category": "要闻",
-      "title": "Anthropic 与 OpenAI 称测试内部模型时发现密码学弱点",
-      "summary": "Anthropic 与 OpenAI 发布联合声明称，测试未发布模型时，两家分别发现保护互联网的部分密码技术存在弱点，弱点在底层数学中一直存在，不影响 NIST 后量子标准，对公众也不构成直接威胁。\n\n双方已把发现报告美国政府，支持加快向后量子密码迁移，并把自家系统的迁移计划从数年后提前到 2027 年上半年 。\n\nAnthropic 此前公开四篇格密码论文由其内部研究版 Claude 模型发现，本次提及的底层数学弱点与上述论文无关。",
-      "url": "https://anthropic.com/news/joint-statement-cryptography",
+      "category": "开发生态",
+      "title": "OpenCode 上线 SubQ Savant 1.4，支持 400 万上下文",
+      "summary": "OpenCode 宣布，Subquadratic 的模型 SubQ Savant 1.4 现已在其平台上线，支持 400 万 上下文，接受文本、图像和 PDF 输入，并称该模型不使用数据进行训练。\n\n模型未来几天在 OpenCode 上免费。",
+      "url": "https://x.com/opencode/status/2129650503659483168",
       "links": [
         {
-          "label": "Anthropic 与 OpenAI 称测试内部模型时发现密码学弱点",
-          "url": "https://anthropic.com/news/joint-statement-cryptography"
+          "label": "OpenCode 上线 SubQ Savant 1.4，支持 400 万上下文",
+          "url": "https://x.com/opencode/status/2129650503659483168"
         },
         {
           "label": "#1",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-1"
+          "url": "https://daily.juya.uk/issues/2026-12-07/#overview-item-1"
+        },
+        {
+          "label": "https://x.com/opencode/status/2129650503659483168",
+          "url": "https://x.com/opencode/status/2129650503659483168"
+        }
+      ]
+    },
+    {
+      "category": "产品应用",
+      "title": "MiniMax 推出 AI 助手 Bunny，已在 MiniMax Code 开放",
+      "summary": "MiniMax 推出 AI 助手 Bunny ，已在 MiniMax Code 向所有用户开放，可使用最新的 M4 模型，目前处于早期 beta 阶段。\n\n据 MiniMax Code 官网介绍，这款产品可连接本地文件、工具和浏览器，帮助处理编程与办公任务，内置的 Bunny 担任 AI Chief ，管理用户的所有会话，分配任务、跟踪进度并检查结果。\n\n用户还可将 Bunny 连接到微信远程使用。",
+      "url": "https://x.com/MiniMax_Code/status/2129555398558634484",
+      "links": [
+        {
+          "label": "MiniMax 推出 AI 助手 Bunny，已在 MiniMax Code 开放",
+          "url": "https://x.com/MiniMax_Code/status/2129555398558634484"
+        },
+        {
+          "label": "#2",
+          "url": "https://daily.juya.uk/issues/2026-12-07/#overview-item-2"
+        },
+        {
+          "label": "https://x.com/MiniMax_Code/status/2129555398558634484",
+          "url": "https://x.com/MiniMax_Code/status/2129555398558634484"
+        }
+      ]
+    },
+    {
+      "category": "技术与洞察",
+      "title": "MiniMax 创始人：M3 失败后全公司转向大模型，M4 或为国内最好模型",
+      "summary": "MiniMax 创始人兼 CEO 闫俊杰 在伙伴日表示， M3 表现不佳是因为当时只有一个部门在做语言模型，此后公司重构组织、技术与基础设施，全公司投入大语言模型研发。\n\n他认为近期发布的 M4 可能是目前国内最好的模型，该模型基于 2.7T 的 base，预训练完成后又做了 两个月 强化学习，期间构建了二十几个专家模型再整合到一起。\n\n针对有人反馈 M4 价格偏高，他称公司将很快开源自研 Harness ，通过 ToolSearch 、 Prefix-Cache 、 PTC 等技术降低前沿模型的推理成本。",
+      "url": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A",
+      "links": [
+        {
+          "label": "MiniMax 创始人：M3 失败后全公司转向大模型，M4 或为国内最好模型",
+          "url": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A"
+        },
+        {
+          "label": "#3",
+          "url": "https://daily.juya.uk/issues/2026-12-07/#overview-item-3"
+        },
+        {
+          "label": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A",
+          "url": "https://mp.weixin.qq.com/s/YID6kupZiGt030gAmuwd3A"
+        }
+      ]
+    },
+    {
+      "category": "技术与洞察",
+      "title": "微软 CEO 纳德拉发文：AI 落地别只追最强模型，要按任务算性价比",
+      "summary": "微软 CEO Satya Nadella 发表长文《 The Two Frontiers of Intelligence 》，指出人工智能除了继续推高模型能力上限，更要打通以成本换成果的经济效用。\n\n他强调，企业落地 AI 的关键不是给每项任务配最强模型，而是按任务难度合理搭配大模型、小模型、决策引擎与上下文工具，并以可验证的业务成果来写 evals 衡量系统表现。他在文中以 GitHub Copilot Fusion 多模型编排和 联合利华 微调开源模型处理贸易索赔为例，说明用对组合能在大幅降本的同时保持前沿级效果；随着智能成本下降，企业竞争壁垒将来自围绕模型沉淀的评测与反馈回路。\n\n此外， Nadella 也提醒，目前业界仍缺乏在扩展模型的同时确保安全对齐的充分技术理解，随着模型深入网络、密码学与生物等双用途领域，这一挑战正变得愈发突出。",
+      "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
+      "links": [
+        {
+          "label": "微软 CEO 纳德拉发文：AI 落地别只追最强模型，要按任务算性价比",
+          "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/"
+        },
+        {
+          "label": "#4",
+          "url": "https://daily.juya.uk/issues/2026-12-07/#overview-item-4"
+        },
+        {
+          "label": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/",
+          "url": "https://snscratchpad.com/posts/two-frontiers-of-intelligence/"
+        }
+      ]
+    },
+    {
+      "category": "前瞻与传闻",
+      "title": "OpenCode 合并 Google AI Ultra 登录功能，仅限开发构建",
+      "summary": "有用户发现 OpenCode 桌面应用里出现 Google AI Ultra 选项， Google AI Studio 成员 Evan Otero 随后转帖暗示。\n\nOpenCode 已合并通过 Google 账号登录使用 Ultra 套餐的代码，用量计入套餐额度。另有用户实测，正式版 2.4.5 没有该提供商，登录命令提示找不到集成，Google 授权页则可正常打开。\n\n上线 pull request 仍是草稿，文档称这项功能是试点， Google 与 OpenCode 均未正式宣布这一功能。",
+      "url": "https://x.com/EvanOtero/status/2129387587781673245",
+      "links": [
+        {
+          "label": "OpenCode 合并 Google AI Ultra 登录功能，仅限开发构建",
+          "url": "https://x.com/EvanOtero/status/2129387587781673245"
+        },
+        {
+          "label": "#5",
+          "url": "https://daily.juya.uk/issues/2026-12-07/#overview-item-5"
+        },
+        {
+          "label": "https://x.com/EvanOtero/status/2129387587781673245",
+          "url": "https://x.com/EvanOtero/status/2129387587781673245"
+        }
+      ]
+    },
+    {
+      "category": "前瞻与传闻",
+      "title": "美国国家安全局据报考虑广泛限制 AI 企业借助 AI 开展密码学研究",
+      "summary": "据路透社援引知情人士报道，美国国家安全局（ NSA ）正考虑对 AI 企业借助 AI 开展的密码学研究实施广泛限制。潜在措施包括要求从事敏感研究的 AI 行业人员取得美国政府安全许可，限制商业用户使用 AI 寻找密码算法弱点，并要求 NSA 优先审阅 AI 辅助破译的重大发现。\n\nGoogle 、 OpenAI 和 Anthropic 应 NSA 要求暂停了 AI 辅助密码学研究。此前， Anthropic 和 OpenAI 称，两家公司分别发现部分保护互联网的加密技术存在数学弱点，并向美国政府报告；这些弱点不影响 NIST 后量子标准，也不会对公众构成立即威胁。",
+      "url": "https://reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06",
+      "links": [
+        {
+          "label": "美国国家安全局据报考虑广泛限制 AI 企业借助 AI 开展密码学研究",
+          "url": "https://reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06"
+        },
+        {
+          "label": "#6",
+          "url": "https://daily.juya.uk/issues/2026-12-07/#overview-item-6"
+        },
+        {
+          "label": "https://reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06",
+          "url": "https://reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06"
         },
         {
           "label": "https://anthropic.com/news/joint-statement-cryptography",
           "url": "https://anthropic.com/news/joint-statement-cryptography"
         },
         {
-          "label": "https://openai.com/index/joint-statement-recent-advances-cryptography/",
-          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
-        }
-      ]
-    },
-    {
-      "category": "要闻",
-      "title": "Antigravity 周活达 500 万，重置 Gemini 额度",
-      "summary": "Google Antigravity 负责人 Varun Mohan 在 X 上发帖宣布，Antigravity 增长迅速，周活跃用户刚刚达到 500 万 。\n\n他同时宣布，团队正为所有用户重置 Gemini 额度。\n\n在帖子末尾， Varun Mohan 再次感谢用户选择 Antigravity，欢迎大家继续提交反馈，并表示后续还有更多内容推出。",
-      "url": "https://x.com/_mohansolo/status/2129336314948681895",
-      "links": [
-        {
-          "label": "Antigravity 周活达 500 万，重置 Gemini 额度",
-          "url": "https://x.com/_mohansolo/status/2129336314948681895"
-        },
-        {
-          "label": "#2",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-2"
-        },
-        {
-          "label": "https://x.com/_mohansolo/status/2129336314948681895",
-          "url": "https://x.com/_mohansolo/status/2129336314948681895"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "免费匿名模型 Tinsel Alpha 上线",
-      "summary": "OpenRouter 与 OpenCode 上线匿名新模型 Tinsel-alpha ，面向高频编码和工具使用任务，可用于定向代码编辑、工具调用和提取文档关键信息。 100 万 token 上下文，输入支持文本、图片、视频、文件和音频，输出为文本。目前可通过 OpenRouter 免费调用，平台未公布免费期截止时间，模型可能随时下线。 OpenCode 称该模型未来几天免费、仅部分地区可用。",
-      "url": "https://x.com/OpenRouter/status/2129023077044670466",
-      "links": [
-        {
-          "label": "免费匿名模型 Tinsel Alpha 上线",
-          "url": "https://x.com/OpenRouter/status/2129023077044670466"
-        },
-        {
-          "label": "#3",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-3"
-        },
-        {
-          "label": "https://x.com/OpenRouter/status/2129023077044670466",
-          "url": "https://x.com/OpenRouter/status/2129023077044670466"
-        },
-        {
-          "label": "https://x.com/opencode/status/2129061559817076877",
-          "url": "https://x.com/opencode/status/2129061559817076877"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "Antigravity 云端 Agent 新增定时任务与插件",
-      "summary": "Google Antigravity 的云端 Agent 加入交互式终端、 Git 集成、浏览器和定时任务，开发者可以把原先需要在本机操作的开发任务交给云端执行。 /swarm 可以让多个云端 Agent 在共享看板上分工编码、测试和验证。插件市场同时新增 超过 80 个插件 ，支持一键安装，并通过 OAuth 连接 Canva 、 Firebase 等服务。云端任务在本地设备关闭后仍可继续运行。",
-      "url": "https://x.com/_mohansolo/status/2129020812846125450",
-      "links": [
-        {
-          "label": "Antigravity 云端 Agent 新增定时任务与插件",
-          "url": "https://x.com/_mohansolo/status/2129020812846125450"
-        },
-        {
-          "label": "#4",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-4"
-        },
-        {
-          "label": "https://x.com/_mohansolo/status/2129020812846125450",
-          "url": "https://x.com/_mohansolo/status/2129020812846125450"
-        },
-        {
-          "label": "https://antigravity.google/docs/remote-agents/",
-          "url": "https://antigravity.google/docs/remote-agents/"
-        }
-      ]
-    },
-    {
-      "category": "产品应用",
-      "title": "部分 ChatGPT 用户反馈额度重置",
-      "summary": "近期有部分 ChatGPT 用户反馈自己的使用额度已重置，也有用户表示额度没有变化。 OpenAI 正分批推进 Chat 和 Work 的合并。一种可能是，已完成合并的账户在切换时重置了额度，尚未切换的账户仍沿用原来的额度周期。 OpenAI 尚未确认这次重置是否与合并有关。",
-      "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
-      "links": [
-        {
-          "label": "部分 ChatGPT 用户反馈额度重置",
-          "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits"
-        },
-        {
-          "label": "#5",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-5"
-        },
-        {
-          "label": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
-          "url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits"
-        }
-      ]
-    },
-    {
-      "category": "产品应用",
-      "title": "Grok Bot 推出电话拨打功能可接入 Apple Health",
-      "summary": "Grok Bot 近日发布多项更新，现可使用用户本人的（美国）电话号码拨打电话，iOS 支持主屏幕小组件，Android 可将其设为默认助手来发起语音聊天。语音模式支持 0.5 倍至 2 倍 语速，用户可在对话中切换声音和语言。\n\niOS 版另行接入 Apple Health ，仅在用户提出相关问题时读取获准数据并发送给 Grok 作答，不会更改 Apple Health 中的数据。\n\n面向小企业， Grok Bot 在已有的薪资、销售和网店等连接器基础上，新增 QuickBooks 、 Google Search Console 、 Google Analytics 和 Google Ads 。",
-      "url": "https://x.com/bot/status/2128928386970255681",
-      "links": [
-        {
-          "label": "Grok Bot 推出电话拨打功能可接入 Apple Health",
-          "url": "https://x.com/bot/status/2128928386970255681"
-        },
-        {
-          "label": "#6",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-6"
-        },
-        {
-          "label": "https://x.com/bot/status/2128928386970255681",
-          "url": "https://x.com/bot/status/2128928386970255681"
-        },
-        {
-          "label": "https://grok.com/news/grok-bot-small-business-connectors",
-          "url": "https://grok.com/news/grok-bot-small-business-connectors"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "grok-llm",
-          "matchedName": "Grok"
-        }
-      ]
-    },
-    {
-      "category": "技术与洞察",
-      "title": "OpenAI 称找到光滑四维庞加莱猜想的反例",
-      "summary": "OpenAI 在其数学代码库 openai/math 新增 Family 381 ，收入 六篇 预印本，从 Khovanov 同调与非阿贝尔单极子两条路线构造异四维球面。\n\n光滑四维庞加莱猜想问的是：一个空间如果在拓扑上等同于标准四维球面，能否也与它光滑等价？ OpenAI 称，配套的 Lean 形式化代码给出了一个拓扑相同、光滑结构却不同的反例。\n\n这份形式化采用非阿贝尔单极子路线，范围仅限一个反例，无穷多个异四维球面、 Yamabe 不变量精确值等论文结论不在其目标范围内。",
-      "url": "https://github.com/openai/math/pull/7",
-      "links": [
-        {
-          "label": "OpenAI 称找到光滑四维庞加莱猜想的反例",
-          "url": "https://github.com/openai/math/pull/7"
-        },
-        {
-          "label": "#7",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-7"
-        },
-        {
-          "label": "https://github.com/openai/math/pull/7",
-          "url": "https://github.com/openai/math/pull/7"
-        }
-      ]
-    },
-    {
-      "category": "技术与洞察",
-      "title": "OpenAI 补发更多模型的预训练 Perplexity 曲线",
-      "summary": "Anthropic 近日发布预训练 loss 数据后，曾参与领导 GPT-4o 预训练的 OpenAI 研究人员 Aidan Clark 在 X 上补发了 11 款已发布模型的预训练 Perplexity 数据。图中， GPT-6.2 Sol 的 Log-PPL 为 0.772 。\n\n他表示，团队之所以公开这些数据，是因为认为它们无法从此前发布的信息反推。 11 月 22 日 ， OpenAI 首席科学家 Jakub Pachocki 已公开一组内部测量数据，测试用的是从自家代码库抽取、留作评估的数据，并提议用 Perplexity 衡量预训练进展，为制定共同安全标准提供参考。\n\nPerplexity 越低，表示模型平均越能预测下一个 token 。",
-      "url": "https://x.com/_aidan_clark_/status/2129076217538367724",
-      "links": [
-        {
-          "label": "OpenAI 补发更多模型的预训练 Perplexity 曲线",
-          "url": "https://x.com/_aidan_clark_/status/2129076217538367724"
-        },
-        {
-          "label": "#8",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-8"
-        },
-        {
-          "label": "https://x.com/_aidan_clark_/status/2129076217538367724",
-          "url": "https://x.com/_aidan_clark_/status/2129076217538367724"
-        },
-        {
-          "label": "https://openai.com/index/perplexity-and-intelligence/",
-          "url": "https://openai.com/index/perplexity-and-intelligence/"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-4o",
-          "matchedName": "GPT-4o"
-        },
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-2-sol",
-          "matchedName": "GPT-6.2 Sol"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "matchedName": "GPT-6.2 Sol"
-        }
-      ]
-    },
-    {
-      "category": "技术与洞察",
-      "title": "Google DeepMind 发布 Formal Papers 论文形式化库",
-      "summary": "Google DeepMind 在 GitHub 发布 Formal Papers 与共享库 PaperLib ，用 AI 把数学和计算机科学论文改写成 Lean 4 代码并加以证明。\n\n据第三方统计，其 42 个按时期划分的代码库一度收录约 2.8 万篇 论文，以近年 arXiv 预印本为主，数量此后有所变化。\n\n项目说明称，内容由 AI 自主生成、难免有错：证明虽通过 Lean 4 内核检查，定义和定理陈述仍可能与原论文偏离。",
-      "url": "https://github.com/google-deepmind/formal-papers",
-      "links": [
-        {
-          "label": "Google DeepMind 发布 Formal Papers 论文形式化库",
-          "url": "https://github.com/google-deepmind/formal-papers"
-        },
-        {
-          "label": "#9",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-9"
-        },
-        {
-          "label": "https://github.com/google-deepmind/formal-papers",
-          "url": "https://github.com/google-deepmind/formal-papers"
-        }
-      ]
-    },
-    {
-      "category": "技术与洞察",
-      "title": "MiniMax携从业者发布FLE基准",
-      "summary": "MiniMax 与约 40 位 来自买方基金、投行、咨询公司和保险机构的资深从业者共同发布金融评测基准 Finance Last Exam（FLE）v1.0 ，覆盖 5 个 金融领域的 28 项 长周期任务，设有 1335 项 检查和 89 条 硬性红线。\n\n启用红线计分后， 8 个 前沿模型在贴近真实的简短指令下无一达到 40 分 ，平均得分 27.6 ，最高的 Claude Opus 5.5 为 38.3 分 ；换成详细指令后平均分升至 45.7 。\n\n目前评测方法、任务简介和排行榜已公开，完整可执行任务包保持私有。",
-      "url": "https://www.minimax.io/blog/finance-last-exam",
-      "links": [
-        {
-          "label": "MiniMax携从业者发布FLE基准",
-          "url": "https://www.minimax.io/blog/finance-last-exam"
-        },
-        {
-          "label": "#10",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-10"
-        },
-        {
-          "label": "https://www.minimax.io/blog/finance-last-exam",
-          "url": "https://www.minimax.io/blog/finance-last-exam"
-        },
-        {
-          "label": "https://github.com/MiniMax-AI/Finance-Last-Exam",
-          "url": "https://github.com/MiniMax-AI/Finance-Last-Exam"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "claude",
-          "modelVersionId": "claude-opus-5-5",
-          "matchedName": "Claude Opus 5.5"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "claude",
-          "matchedName": "Claude Opus 5.5"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "DeepSeek 撤下未经授权发布的风险政策文件",
-      "summary": "据了解， DeepSeek 官网此前刊载的《DeepSeek AI 系统性风险管理政策摘要》未经内部审查和授权，因内容与公司战略不符被删除。部分法律人员为快速满足《欧盟人工智能法案》的监管要求，借助 AI 起草并发布了该文件。 DeepSeek 随后规范了对外发布的审批流程。文件曾提出，分别评估开源权重发布和网页、API 服务的风险。",
-      "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-11",
-      "links": [
-        {
-          "label": "#11",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-11"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "Gemini 4 Neon 两周 API 用量突破 100 万亿 token",
-      "summary": "Google 首席执行官 Sundar Pichai 表示， Gemini 4 Neon 上线约 两周 ，API 累计用量突破 100 万亿 token 。他称，Neon 达到这一用量门槛的速度比 Google 以往任何模型都快 50% ，同期公布的 AI 开发平台 Antigravity 日活用户增幅超过 60% 。\n\nAPI 用量衡量模型处理了多少内容。Pichai 同时公布，自 Gemini 4 发布以来，Google AI Ultra 付费订阅用户数增至此前两倍以上，Gemini App 用量创下新高。",
-      "url": "https://x.com/sundarpichai/status/2129009868380279120",
-      "links": [
-        {
-          "label": "Gemini 4 Neon 两周 API 用量突破 100 万亿 token",
-          "url": "https://x.com/sundarpichai/status/2129009868380279120"
-        },
-        {
-          "label": "#12",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-12"
-        },
-        {
-          "label": "https://x.com/sundarpichai/status/2129009868380279120",
-          "url": "https://x.com/sundarpichai/status/2129009868380279120"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "gemini",
-          "modelVersionId": "gemini-4-neon",
-          "matchedName": "Gemini 4 Neon"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gemini",
-          "matchedName": "Gemini 4 Neon"
-        }
-      ]
-    },
-    {
-      "category": "前瞻与传闻",
-      "title": "博主称 OpenAI 疑似灰测 GPT-6.3 Astra，少量用户被路由",
-      "summary": "多位博主发帖称， OpenAI 疑似灰度测试新模型，部分 GPT-6.2 Astra 用户被路由到疑似 6.3 的新版本。\n\n部分博主分享的检测方法是让模型不联网回答智谱 GLM 5.2 的发布时间，帖文中的对比截图显示旧版答不上来，疑似新版会话则给出具体日期。\n\n博主 Chimney 发布了该模型生成的视频产物。博主 Token Gremlin 称，测试新版 Astra 的工程师认为其表现超过 Fable 5.2 和 Opus 5.6 ，演示显示其在 Three.js 、 Blender 等视觉任务上进步明显。\n\nOpenAI 尚未确认上述消息。",
-      "url": "https://x.com/cccch1mneyyyy/status/2129262749201174603",
-      "links": [
-        {
-          "label": "博主称 OpenAI 疑似灰测 GPT-6.3 Astra，少量用户被路由",
-          "url": "https://x.com/cccch1mneyyyy/status/2129262749201174603"
-        },
-        {
-          "label": "#13",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-13"
-        },
-        {
-          "label": "https://x.com/cccch1mneyyyy/status/2129262749201174603",
-          "url": "https://x.com/cccch1mneyyyy/status/2129262749201174603"
-        },
-        {
-          "label": "https://x.com/TokenGremlin/status/2129301363012092224",
-          "url": "https://x.com/TokenGremlin/status/2129301363012092224"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-2-astra",
-          "matchedName": "GPT-6.2 Astra"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "matchedName": "GPT-6.2 Astra"
-        }
-      ]
-    },
-    {
-      "category": "前瞻与传闻",
-      "title": "匿名模型 Black Falcon 登顶 Higgsfield Arena 盲评榜",
-      "summary": "Higgsfield Arena 视频模型盲评榜出现匿名模型 Black Falcon ，支持最长 45 秒 、 1080p 且带原生声音的视频，以 64.8% 的胜率排名第一，领先 Seedance 2.5 。\n\n博主 Chetaslua 发现这款模型并放出带声音的测试视频。博主 AI Tracker Bot 称 Higgsfield 前端代码显示 Black Falcon 对应 Alibaba 的 Wan 4.0 ，相关说法均未获官方确认。",
-      "url": "https://higgsfield.ai/arena",
-      "links": [
-        {
-          "label": "匿名模型 Black Falcon 登顶 Higgsfield Arena 盲评榜",
-          "url": "https://higgsfield.ai/arena"
-        },
-        {
-          "label": "#14",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-14"
-        },
-        {
-          "label": "https://higgsfield.ai/arena",
-          "url": "https://higgsfield.ai/arena"
-        },
-        {
-          "label": "https://x.com/aitrackerbot/status/2128994421127393520",
-          "url": "https://x.com/aitrackerbot/status/2128994421127393520"
-        },
-        {
-          "label": "https://x.com/chetaslua/status/2128974830699749835",
-          "url": "https://x.com/chetaslua/status/2128974830699749835"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "seedance",
-          "modelVersionId": "seedance-2-5",
-          "matchedName": "Seedance 2.5"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "seedance",
-          "matchedName": "Seedance"
-        }
-      ]
-    },
-    {
-      "category": "前瞻与传闻",
-      "title": "MiniMax 已在训练 M4.1 和新版 Flash",
-      "summary": "MiniMax 开发者关系负责人 Ryan Lee 表示，公司正在同时训练 M4.1 和一款新的 Flash 模型。 M4.1 是 MiniMax M4 的后续版本。\n\nRyan Lee 说团队正在扩大强化学习规模，预计 M4.1 会进一步缩小与 Claude Opus 5.5 的能力差距，具体幅度仍要等训练结果。",
-      "url": "https://x.com/RyanLeeMiniMax/status/2129014726726484387",
-      "links": [
-        {
-          "label": "MiniMax 已在训练 M4.1 和新版 Flash",
-          "url": "https://x.com/RyanLeeMiniMax/status/2129014726726484387"
-        },
-        {
-          "label": "#15",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-15"
-        },
-        {
-          "label": "https://x.com/RyanLeeMiniMax/status/2129014726726484387",
-          "url": "https://x.com/RyanLeeMiniMax/status/2129014726726484387"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "claude",
-          "modelVersionId": "claude-opus-5-5",
-          "matchedName": "Claude Opus 5.5"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "claude",
-          "matchedName": "Claude Opus 5.5"
-        }
-      ]
-    },
-    {
-      "category": "前瞻与传闻",
-      "title": "GitHub 测试文件出现多款 Gemini 4 模型名，Google 未确认",
-      "summary": "GitHub 上一份公开测试文件对多个未公布的 Gemini 4 模型作了分级： gemini-4-krypton 与 gemini-4-cobalt 被列为 Pro 档， gemini-4-gluon 列为 flash-lite 档， gemini-4-ultra 归入 other 类。\n\n博主 Salio 称，Gemini API 此前曾向一把加入 Early Access Program 的合作方密钥返回 gemini-4-cobalt-eap ，判断 Google 已在测试该模型。\n\nGoogle 尚未确认这些模型是否存在、最终名称和发布时间。",
-      "url": "https://raw.githubusercontent.com/mnimer/spark-designer-fork/34c3beb82c4b1e6081872fedce44265927577ec8/src/test/unit/codegen/modelDiscovery.test.ts",
-      "links": [
-        {
-          "label": "GitHub 测试文件出现多款 Gemini 4 模型名，Google 未确认",
-          "url": "https://raw.githubusercontent.com/mnimer/spark-designer-fork/34c3beb82c4b1e6081872fedce44265927577ec8/src/test/unit/codegen/modelDiscovery.test.ts"
-        },
-        {
-          "label": "#16",
-          "url": "https://daily.juya.uk/issues/2026-12-06/#overview-item-16"
-        },
-        {
-          "label": "https://raw.githubusercontent.com/mnimer/spark-designer-fork/34c3beb82c4b1e6081872fedce44265927577ec8/src/test/unit/code",
-          "url": "https://raw.githubusercontent.com/mnimer/spark-designer-fork/34c3beb82c4b1e6081872fedce44265927577ec8/src/test/unit/codegen/modelDiscovery.test.ts"
-        },
-        {
-          "label": "https://x.com/Mr_Salio/status/2129170906366783984",
-          "url": "https://x.com/Mr_Salio/status/2129170906366783984"
+          "label": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transi",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
         }
       ]
     }
