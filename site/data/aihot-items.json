@@ -7,15 +7,107 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-07T17:02:48+00:00",
-  "etag": "W/\"v1-items-81239e83cd540219\"",
+  "fetchedAt": "2026-12-07T17:47:34+00:00",
+  "etag": "W/\"v1-items-8082890d1e5e73c9\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MzU0MDY2ODczLCJpIjoia3BmYXU5bno4MmRobDQwMTZ3YWI5dDAxdSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2NDAyNTA5NTIzLCJpIjoieHQ3M3g0ajBrb2k3M2g3aDB6YTFpNHJhaCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "kxef0jx6pfcpc567rswg6ftfh",
+      "title": "Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议",
+      "originalTitle": "You pick the advisor, Claude picks the moment: before choosing an approach, when the same error keeps coming back, before saying \"done\". ...",
+      "summary": "Anthropic 的 Ado Kukic 介绍 Claude Code 新的 advisor 功能：用户指定顾问模型，Claude 在选择方案前、同一错误反复出现时、说 done 之前等时机调用它，顾问能看到完整对话和工具调用结果并返回建议；若建议与证据冲突，Claude 会说明而不盲从。",
+      "source": {
+        "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh",
+        "original": "https://x.com/adocomplete/status/2129993310014222790"
+      },
+      "publishedAt": "2026-12-07T17:35:53.000Z",
+      "discoveredAt": "2026-12-07T17:42:32.971Z",
+      "category": "tip",
+      "score": 65,
+      "selected": true,
+      "reason": "作者以第一手身份介绍 Claude Code 的 advisor 功能，给出了触发时机、缓存细节和具体命令用法，可迁移到日常编码流程。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh"
+      }
+    },
+    {
+      "id": "hn1zhutmbcpt8d4me3s1155nh",
+      "title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一",
+      "originalTitle": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "summary": "GitHub 宣布 Copilot Fusion 正式可用，面向所有 Copilot 计划开放，提供 Standard、High、Max 三档努力等级。",
+      "source": {
+        "name": "GitHub Blog"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh",
+        "original": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+      },
+      "publishedAt": "2026-12-07T16:54:29.000Z",
+      "discoveredAt": "2026-12-07T17:13:36.646Z",
+      "category": "ai-products",
+      "score": 78,
+      "selected": true,
+      "reason": "原文给出多模型路由的三种工作流、缓存成本约束和独立榜单数据，读者可以据此评估这套按轮次选模型的编排方法。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh"
+      }
+    },
+    {
+      "id": "eekcf18ngib653b02wbk1r3me",
+      "title": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率",
+      "originalTitle": "Introducing Vernier, our new model that learns how the land shapes surface weather at high resolutions",
+      "summary": "Ai2 开源发布 AI 模型 Vernier，把 NOAA 未来两天预报细化 30 倍至 100 米网格，覆盖美国本土及加拿大、墨西哥部分地区，输出风速、温度和露点地图及置信区间。",
+      "source": {
+        "name": "Ai2 / Allen Institute for AI（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me",
+        "original": "https://allenai.org/blog/weather-downscaling"
+      },
+      "publishedAt": "2026-12-07T08:00:00.000Z",
+      "discoveredAt": "2026-12-07T17:00:33.683Z",
+      "category": "ai-models",
+      "score": 60,
+      "selected": true,
+      "reason": "原文给出 Vernier 的开放权重、100 米分辨率指标和与 HRRR、WeatherNext3 的对比，读者可评估其在极端天气预警中的实际作用。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me"
+      }
+    },
+    {
+      "id": "z2t73byvtylpl830uom6uk14p",
+      "title": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型",
+      "originalTitle": "We're open-sourcing Ling-3.2-flash, a native multimodal MoE with 560B total parameters, 25B active per token, and a 1M-token context window.",
+      "summary": "蚂蚁百灵开源 Ling-3.2-flash，原生多模态 MoE 模型，总参数 560B，每 token 激活 25B，支持 1M token 上下文窗口。该模型在 Artificial Analysis Intelligence Index v5.0.2 得分 33，较 Ling-3.1-flash-1019 的 30 分提升 3 分。",
+      "source": {
+        "name": "X：蚂蚁百灵 (@AntLingAGI)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p",
+        "original": "https://x.com/AntLingAGI/status/2129983905034100982"
+      },
+      "publishedAt": "2026-12-07T16:58:30.000Z",
+      "discoveredAt": "2026-12-07T17:33:31.260Z",
+      "category": "ai-models",
+      "score": 71,
+      "selected": true,
+      "reason": "官方开源原生多模态 MoE 模型，给出参数结构、上下文窗口和基准提升幅度，便于评估端侧与长文本部署选择。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p"
+      }
+    },
     {
       "id": "q9azxqxg4bpkm5w589ez7ow13",
       "title": "法官拒绝封存 ChatGPT 对话记录后，OpenAI 申请驳回校园枪击相关诉讼",
@@ -683,125 +775,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/xt73x4j0koi73h7h0za1i4rah"
       }
-    },
-    {
-      "id": "o8y09hlmr0s8g7j8bce9lnqhg",
-      "title": "OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise",
-      "originalTitle": "Expanding AI access for California’s public servants",
-      "summary": "OpenAI for Government 宣布与加州州政府达成全州协议，向州和地方政府的约 4000 万居民服务机构开放 AI 工具。符合条件的机构可免每用户月度平台费使用 ChatGPT Enterprise，用量享 50% 折扣，无最低席位数或消费承诺，接入需通过加州的 OpenAI 清单提交 Form 20A；该合作属于 OneGov 2.0 计划的一部分。",
-      "source": {
-        "name": "OpenAI 官网动态"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/o8y09hlmr0s8g7j8bce9lnqhg",
-        "original": "https://openai.com/index/expanding-ai-access-california-government"
-      },
-      "publishedAt": "2026-12-04T16:00:00.000Z",
-      "discoveredAt": "2026-12-04T16:24:05.761Z",
-      "category": "industry",
-      "score": 60,
-      "selected": true,
-      "reason": "原文来自合作方官方公告，给出了定价条款和接入方式，读者可以据此了解政府侧的部署成本与流程。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/o8y09hlmr0s8g7j8bce9lnqhg"
-      }
-    },
-    {
-      "id": "m9d6jt4ft6bvmh6x21eopef12",
-      "title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver",
-      "originalTitle": "Hy4 开放数学研究原始思维链轨迹，让开源模型成为数学家的好助手",
-      "summary": "腾讯混元发布 Hy4，开放模型权重，并公开 140 道数学开放问题评测集 HYM140 中 52 道解出题目的全部原始思维链轨迹，同时开源多智能体证明系统 HyProver。评测中 GPT-6.1 Sol 以 59.3% 的单次通过率和每题 1.55 美元成本领先，Hy4 通过率 26.4%、幻觉率 9.5%，并解决了 Hammer 1961 年提出的两点源定向 X 射线凸体确定问题等开放难题。",
-      "source": {
-        "name": "公众号：腾讯混元"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/m9d6jt4ft6bvmh6x21eopef12",
-        "original": "https://mp.weixin.qq.com/s/mq5YPTNp-1oMskL-aufG8A"
-      },
-      "publishedAt": "2026-12-04T03:37:40.000Z",
-      "discoveredAt": "2026-12-04T03:41:53.364Z",
-      "category": "paper",
-      "score": 67,
-      "selected": true,
-      "reason": "腾讯混元公开 Hy4 权重、52 道题的原始思维链轨迹和 HyProver 系统，读者可以按需复现和检验其数学证明过程。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/m9d6jt4ft6bvmh6x21eopef12"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-1",
-          "matchedName": "GPT-6.1 Sol"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "matchedName": "GPT-6.1 Sol"
-        }
-      ]
-    },
-    {
-      "id": "ba11d27bcgmgsm9xksm1x4zhm",
-      "title": "据 WSJ 报道 OpenAI 年化收入 500 亿美元，较内部预测低近 20%",
-      "originalTitle": "OpenAI falls nearly 20 percent short of its own revenue forecast ahead of potential IPO, report says",
-      "summary": "据《华尔街日报》援引知情人士报道，OpenAI 截至 11 月底的年化收入为 500 亿美元，与两个月前基本持平，比内部季度预测低近 20%，主因 GPT-6.2 推出反响平淡，而 9 月发布的 GPT-6 反响良好。",
-      "source": {
-        "name": "The Decoder：AI News（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/ba11d27bcgmgsm9xksm1x4zhm",
-        "original": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/"
-      },
-      "publishedAt": "2026-12-04T11:23:35.000Z",
-      "discoveredAt": "2026-12-04T12:03:44.594Z",
-      "category": "industry",
-      "score": 79,
-      "selected": true,
-      "reason": "原文给出 OpenAI 收入缺口的具体数字和原因，读者可对照其 IPO 进展与 Anthropic 的竞争差距。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/ba11d27bcgmgsm9xksm1x4zhm"
-      }
-    },
-    {
-      "id": "kpfau9nz82dhl4016wab9t01u",
-      "title": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s",
-      "originalTitle": "Qnow indeed! 😆 Thanks @sgl_project for the quick support. Run it locally and enjoy. 👀",
-      "summary": "千问官方转发 SGLang 的支持公告，确认 Qwen4-35B-A3B 继承 Qwen3.8-Flash-Next 的 QSA + HC + PLE 架构，可本地运行。SGLang 在 cc=1 下实测解码速度为 RTX 5090 512.1 tok/s、RTX PRO 6000 435.7 tok/s、DGX Spark 104.1 tok/s；另通过 Paged Experts 让 16 GB NVIDIA GPU 也能运行，16 GB Blackwell 上达 102 tok/s，建议搭配 64 GB 主机内存。",
-      "source": {
-        "name": "X：通义千问 / Qwen (@Alibaba_Qwen)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/kpfau9nz82dhl4016wab9t01u",
-        "original": "https://x.com/Alibaba_Qwen/status/2128684188610261276"
-      },
-      "publishedAt": "2026-12-04T02:53:54.000Z",
-      "discoveredAt": "2026-12-04T03:14:26.873Z",
-      "category": "ai-products",
-      "score": 67,
-      "selected": true,
-      "reason": "千问官方确认 Qwen4-35B-A3B 已可在本地运行，SGLang 团队给出多款 GPU 的实测解码速度和 16 GB 显存的运行方案。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/kpfau9nz82dhl4016wab9t01u"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "qwen",
-          "modelVersionId": "qwen3-8",
-          "matchedName": "Qwen3.8"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "qwen",
-          "matchedName": "Qwen3.8"
-        }
-      ]
     }
   ],
-  "itemsValidatedAt": "2026-12-07T17:02:48+00:00"
+  "itemsValidatedAt": "2026-12-07T17:47:34+00:00"
 }
