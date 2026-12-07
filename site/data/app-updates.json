@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-07T11:03:02+00:00",
+  "checkedAt": "2026-12-07T11:48:00+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -65,9 +65,10 @@
       "lastSuccessAt": "2026-12-07T11:03:02+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-07T17:03:02.317004+00:00"
+      "nextAttemptAt": "2026-12-07T17:03:02.317004+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -5080,9 +5081,7 @@
           "selectedProductFeatures",
           "selectedModelIntegrations"
         ],
-        "queryLanes": [
-          "selectedModelIntegrations"
-        ],
+        "queryLanes": [],
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
@@ -5496,10 +5495,11 @@
       },
       "lastSuccessAt": "2026-12-07T11:03:02+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-07T11:03:02+00:00",
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-08T11:03:02.317004+00:00"
+      "nextAttemptAt": "2026-12-08T11:03:02.317004+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-model-directory",
@@ -5981,9 +5981,10 @@
       "lastSuccessAt": "2026-12-07T11:03:02+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-08T11:03:02.317004+00:00"
+      "nextAttemptAt": "2026-12-08T11:03:02.317004+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-model-directory",
@@ -7931,7 +7932,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-07T11:03:02+00:00",
+    "checkedAt": "2026-12-07T11:48:00+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8246,11 +8247,11 @@
         "term": "TapNow",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-12-06T23:17:56+00:00",
+        "lastAttemptAt": "2026-12-07T11:48:00+00:00",
         "counts": {
-          "items": 2,
+          "items": 1,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 2,
+          "otherOriginalLinks": 1,
           "missingOriginalLinks": 0,
           "exactTitleMatches": 0,
           "hasNextCursor": false,
@@ -8258,15 +8259,15 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-01T07:17:51+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-12-06T23:17:56+00:00",
+        "countsObservedAt": "2026-12-07T11:48:00+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-07T11:48:00+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-07T11:17:56.063483+00:00",
+        "nextAttemptAt": "2026-12-07T23:48:00.745294+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-1f02e098fadc231a\""
+        "etag": "W/\"v1-items-6a40412fc5996e63\""
       },
       {
         "id": "tapnow-aipick",
@@ -8330,27 +8331,27 @@
         "term": "LibTV",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-06T23:17:56+00:00",
+        "lastAttemptAt": "2026-12-07T11:48:00+00:00",
         "counts": {
-          "items": 8,
-          "wechatOriginalLinks": 3,
-          "otherOriginalLinks": 5,
+          "items": 5,
+          "wechatOriginalLinks": 2,
+          "otherOriginalLinks": 3,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 5,
+          "exactTitleMatches": 3,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
-          "selectedModelIntegrations": 1,
+          "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-06T10:48:08+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-12-06T23:17:56+00:00",
+        "countsObservedAt": "2026-12-07T11:48:00+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-07T11:48:00+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-07T11:17:56.063483+00:00",
+        "nextAttemptAt": "2026-12-07T23:48:00.745294+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-0813f95babcf77c5\""
+        "etag": "W/\"v1-items-052f46ccc75d12fb\""
       },
       {
         "id": "oiioii-aihot",
@@ -9064,21 +9065,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-07T11:03:02+00:00",
-      "nextAttemptAt": "2026-12-07T11:28:02.317004+00:00"
+      "lastSuccessAt": "2026-12-07T11:48:00+00:00",
+      "nextAttemptAt": "2026-12-07T12:13:00.745294+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-07T11:03:02+00:00",
-        "nextAttemptAt": "2026-12-07T11:28:02.317004+00:00"
+        "lastSuccessAt": "2026-12-07T11:48:00+00:00",
+        "nextAttemptAt": "2026-12-07T12:13:00.745294+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-07T11:03:02+00:00",
-        "nextAttemptAt": "2026-12-07T11:28:02.317004+00:00"
+        "lastSuccessAt": "2026-12-07T11:48:00+00:00",
+        "nextAttemptAt": "2026-12-07T12:13:00.745294+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -18510,7 +18511,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 3,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18518,12 +18519,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 16,
+      "interval-cooldown": 19,
       "navigation-only": 12,
-      "read-success": 3,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 3,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18532,13 +18532,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-07T11:03:11+00:00",
+    "checkedAt": "2026-12-07T11:48:06+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-07T03:02:31+00:00",
-        "itemsValidatedAt": "2026-12-07T11:02:45+00:00",
+        "itemsValidatedAt": "2026-12-07T11:47:40+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18546,8 +18546,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-07T11:02:45+00:00",
-        "itemsValidatedAt": "2026-12-07T11:02:45+00:00",
+        "fetchedAt": "2026-12-07T11:47:41+00:00",
+        "itemsValidatedAt": "2026-12-07T11:47:41+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18746,7 +18746,9 @@
           "AIHOT",
           "AIPick"
         ],
-        "gaps": []
+        "gaps": [
+          "no-relevant-aggregate-sample"
+        ]
       },
       {
         "brand": "TapNow",
@@ -18839,11 +18841,11 @@
         "freshOfficialReads": 0,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
         "gaps": [
           "official-source-missing",
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
