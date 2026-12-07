@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-07T09:32:58+00:00",
+  "checkedAt": "2026-12-07T10:18:03+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2096,7 +2096,7 @@
       "lastSuccessAt": "2026-12-07T09:32:58+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-07T15:32:58.728489+00:00",
       "role": "competitor",
@@ -2110,7 +2110,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-changelog",
@@ -3930,12 +3931,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-07T09:32:58+00:00",
       "lastSuccessAt": "2026-12-07T09:32:58+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-07T15:32:58.728489+00:00"
+      "nextAttemptAt": "2026-12-07T15:32:58.728489+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -4654,12 +4656,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-07T09:32:58+00:00",
       "lastSuccessAt": "2026-12-07T09:32:58+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-07T15:32:58.728489+00:00"
+      "nextAttemptAt": "2026-12-07T15:32:58.728489+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-entry",
@@ -5278,10 +5281,11 @@
       "lastSuccessAt": "2026-12-07T09:32:58+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-07T15:32:58.728489+00:00",
-      "surfaceParserVersion": 2
+      "surfaceParserVersion": 2,
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-models-entry",
@@ -5807,9 +5811,10 @@
       "lastSuccessAt": "2026-12-07T09:32:58+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-07T15:32:58.728489+00:00"
+      "nextAttemptAt": "2026-12-07T15:32:58.728489+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-codex-plugin",
@@ -6873,9 +6878,10 @@
       "lastSuccessAt": "2026-12-07T09:32:58+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-07T15:32:58.728489+00:00"
+      "nextAttemptAt": "2026-12-07T15:32:58.728489+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -7602,9 +7608,10 @@
       "lastSuccessAt": "2026-12-07T09:32:58+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-07T15:32:58.728489+00:00"
+      "nextAttemptAt": "2026-12-07T15:32:58.728489+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -7927,7 +7934,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-07T09:32:58+00:00",
+    "checkedAt": "2026-12-07T10:18:03+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9077,7 +9084,7 @@
         "nextAttemptAt": "2026-12-07T09:57:58.728489+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -18506,7 +18513,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 7,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18514,13 +18521,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 12,
+      "interval-cooldown": 19,
       "navigation-only": 12,
-      "read-success": 7,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 7,
-    "newObservedRecords": 2,
+    "attemptedDirectSources": 0,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -18528,13 +18534,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-07T09:48:42+00:00",
+    "checkedAt": "2026-12-07T10:18:08+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-07T03:02:31+00:00",
-        "itemsValidatedAt": "2026-12-07T09:32:39+00:00",
+        "itemsValidatedAt": "2026-12-07T10:17:32+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18542,8 +18548,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-07T09:32:39+00:00",
-        "itemsValidatedAt": "2026-12-07T09:32:39+00:00",
+        "fetchedAt": "2026-12-07T10:17:32+00:00",
+        "itemsValidatedAt": "2026-12-07T10:17:32+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18555,7 +18561,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 21,
+        "originalCount": 20,
         "providers": [
           "AIPick"
         ],
@@ -18641,7 +18647,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 1,
+        "originalCount": 2,
         "providers": [
           "AIPick"
         ],
