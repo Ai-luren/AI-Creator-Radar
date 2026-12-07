@@ -7,15 +7,65 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-07T00:02:32+00:00",
-  "etag": "W/\"v1-items-7f43f17c0e16a3da\"",
+  "fetchedAt": "2026-12-07T00:47:39+00:00",
+  "etag": "W/\"v1-items-626a97fe85c6f847\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk2MzUwMzQ1MTQyLCJpIjoicXN0Y2k4eWEyYWtxZGZyNnh0YzNueW5xYSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk2MzUxMTI4MjY4LCJpIjoiYnF5N2ZneTNzemc2aWJxdHdoNmRmMmVhcCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "xia13y0ms9jadbm3mq2zyy0rp",
+      "title": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量",
+      "originalTitle": "DeepSeek vs Claude: Price, Quality and Real Usage Compared",
+      "summary": "OpenRouter 基于 Claude Code 真实会话和一项账本编码任务对比 DeepSeek 与 Claude。10 到 49 轮会话的中位成本为 DeepSeek V4.1 Flash 1017 $0.027、Claude Haiku 5.5 $0.043、Sonnet 5.5 $0.53、Opus 5.5 $1.33；五个模型均通过全部 10 个隐藏测试。",
+      "source": {
+        "name": "OpenRouter：Announcements（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/xia13y0ms9jadbm3mq2zyy0rp",
+        "original": "https://openrouter.ai/blog/insights/deepseek-vs-claude/"
+      },
+      "publishedAt": "2026-12-07T00:00:00.000Z",
+      "discoveredAt": "2026-12-07T00:29:16.450Z",
+      "category": "tip",
+      "score": 75,
+      "selected": true,
+      "reason": "原文用真实会话成本、基准分数和同一任务实测对比 DeepSeek 与 Claude，并给出按任务难度选型的具体建议。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/xia13y0ms9jadbm3mq2zyy0rp"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "claude",
+          "modelVersionId": "claude-haiku-5-5",
+          "matchedName": "Claude Haiku 5.5"
+        },
+        {
+          "modelFamilyId": "deepseek",
+          "modelVersionId": "deepseek-v4-1-flash",
+          "matchedName": "DeepSeek V4.1 Flash"
+        },
+        {
+          "modelFamilyId": "deepseek",
+          "modelVersionId": "deepseek-v4-1-flash-1017",
+          "matchedName": "DeepSeek V4.1 Flash 1017"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "claude",
+          "matchedName": "Claude Haiku 5.5"
+        },
+        {
+          "modelFamilyId": "deepseek",
+          "matchedName": "DeepSeek V4.1 Flash"
+        }
+      ]
+    },
     {
       "id": "wovuxsvxusao5jzlb1zsfb4r5",
       "title": "AI与密码学危机始末梳理：OpenAI与Anthropic发布联合声明，比特币跌破42000美元",
@@ -757,30 +807,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/bqy7fgy3szg6ibqtwh6df2eap"
       }
-    },
-    {
-      "id": "qstci8ya2akqdfr6xtc3nynqa",
-      "title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文",
-      "originalTitle": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-      "summary": "阿里千问团队发布 Qwen4-35B-A3B，Hugging Face 提供 day-0 支持。模型为原生多模态 MoE，约 35B 主参数、每 token 约 3.8B 激活，另有约 20.5B PLE 参数，支持文本、图像、视频输入和 1M token 上下文窗口，采用 Apache-2.0 许可。",
-      "source": {
-        "name": "Hugging Face 官方团队博客"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa",
-        "original": "https://huggingface.co/blog/qwen4"
-      },
-      "publishedAt": "2026-12-04T00:00:00.782Z",
-      "discoveredAt": "2026-12-04T02:23:24.949Z",
-      "category": "ai-models",
-      "score": 84,
-      "selected": true,
-      "reason": "官方详解了 Qwen4-35B-A3B 的架构设计与推理用法，涵盖稀疏注意力、量化版本和微调流程，对本地部署有参考价值。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/qstci8ya2akqdfr6xtc3nynqa"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-07T00:02:32+00:00"
+  "itemsValidatedAt": "2026-12-07T00:47:39+00:00"
 }
