@@ -1,49 +1,49 @@
 {
   "schema": "scheduler-health/v1",
-  "generatedAt": "2026-12-07T18:33:36.655238+00:00",
-  "nextDueAt": "2026-12-07T18:57:36.655238+00:00",
+  "generatedAt": "2026-12-08T03:46:43.852901+00:00",
+  "nextDueAt": "2026-12-08T03:46:43.852901+00:00",
   "trigger": {
-    "event": "workflow_dispatch",
-    "runId": "47891816675",
+    "event": "schedule",
+    "runId": "47981287563",
     "attempt": "1",
-    "schedule": "",
-    "scope": "due"
+    "schedule": "5,35 * * * *",
+    "scope": ""
   },
   "groups": {
     "models": {
-      "oldestSnapshotAt": "2026-12-07T18:32:36+00:00",
+      "oldestSnapshotAt": "2026-12-08T03:45:39+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "selected": {
-      "oldestSnapshotAt": "2026-12-07T18:32:33+00:00",
+      "oldestSnapshotAt": "2026-12-08T03:45:39+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "aipick": {
-      "oldestSnapshotAt": "2026-12-07T18:32:33+00:00",
+      "oldestSnapshotAt": "2026-12-08T03:45:39+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "aihot_daily": {
-      "oldestSnapshotAt": "2026-12-07T00:17:41+00:00",
+      "oldestSnapshotAt": "2026-12-08T03:45:37+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "juya_daily": {
-      "oldestSnapshotAt": "2026-12-07T02:17:40+00:00",
+      "oldestSnapshotAt": "2026-12-08T03:45:37+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "resources": {
       "oldestSnapshotAt": "2026-12-07T15:47:32+00:00",
-      "due": false,
-      "eligible": false,
+      "due": true,
+      "eligible": true,
       "retryAfter": null
     },
     "maintenance": {
@@ -53,6 +53,8 @@
       "retryAfter": null
     }
   },
-  "deferredSlowGroups": [],
+  "deferredSlowGroups": [
+    "resources"
+  ],
   "policy": "Validated snapshot freshness; due is raw staleness, eligible applies bounded retry backoff. Heartbeat is not proof every source succeeded."
 }
