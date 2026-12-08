@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-08T03:46:21+00:00",
+  "checkedAt": "2026-12-08T15:24:31+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2204,12 +2204,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-08T03:46:21+00:00",
-      "lastSuccessAt": "2026-12-08T03:46:21+00:00",
+      "checkedAt": "2026-12-08T15:24:31+00:00",
+      "lastSuccessAt": "2026-12-08T15:24:31+00:00",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-08T04:46:21.499118+00:00",
+      "nextAttemptAt": "2026-12-08T16:24:31.487509+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -2881,6 +2881,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "google|google/gemini-3.1-flash-lite-image:batch": {
+          "product": {
+            "providerId": "google",
+            "productId": "google/gemini-3.1-flash-lite-image:batch",
+            "name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) (batch)",
+            "providerRecordCreatedAt": "2026-06-30T16:33:45+00:00"
+          },
+          "firstSeenAt": "2026-12-08T15:24:31+00:00",
+          "missingChecks": 0
+        },
         "google|google/gemini-3.1-flash-lite-preview": {
           "product": {
             "providerId": "google",
@@ -3119,6 +3129,16 @@
             "providerRecordCreatedAt": "2026-10-06T15:33:45+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
+        "google|google/gemini-nano-banana-2.1:batch": {
+          "product": {
+            "providerId": "google",
+            "productId": "google/gemini-nano-banana-2.1:batch",
+            "name": "Google: Nano Banana 2.1 (batch)",
+            "providerRecordCreatedAt": "2026-10-06T15:33:45+00:00"
+          },
+          "firstSeenAt": "2026-12-08T15:24:31+00:00",
           "missingChecks": 0
         },
         "google|google/gemini-omni-1.1-flash": {
@@ -5161,16 +5181,6 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
-        "z-ai|z-ai/glm-5.2:tee": {
-          "product": {
-            "providerId": "z-ai",
-            "productId": "z-ai/glm-5.2:tee",
-            "name": "Z.ai: GLM 5.2 (TEE)",
-            "providerRecordCreatedAt": "2026-06-16T17:45:30+00:00"
-          },
-          "firstSeenAt": "2026-12-08T03:46:21+00:00",
-          "missingChecks": 0
-        },
         "z-ai|z-ai/glm-5.3": {
           "product": {
             "providerId": "z-ai",
@@ -5420,14 +5430,24 @@
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 2
+        },
+        "z-ai|z-ai/glm-5.2:tee": {
+          "product": {
+            "providerId": "z-ai",
+            "productId": "z-ai/glm-5.2:tee",
+            "name": "Z.ai: GLM 5.2 (TEE)",
+            "providerRecordCreatedAt": "2026-06-16T17:45:30+00:00"
+          },
+          "firstSeenAt": "2026-12-08T03:46:21+00:00",
+          "missingChecks": 1
         }
       },
-      "checkedAt": "2026-12-08T03:46:21+00:00",
-      "lastSuccessAt": "2026-12-08T03:46:21+00:00",
+      "checkedAt": "2026-12-08T15:24:31+00:00",
+      "lastSuccessAt": "2026-12-08T15:24:31+00:00",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-08T04:46:21.499118+00:00",
+      "nextAttemptAt": "2026-12-08T16:24:31.487509+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5780,16 +5800,64 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-08T03:46:21+00:00",
-      "lastSuccessAt": "2026-12-08T03:46:21+00:00",
+      "checkedAt": "2026-12-08T15:24:31+00:00",
+      "lastSuccessAt": "2026-12-08T15:24:31+00:00",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-08T04:46:21.499118+00:00",
+      "nextAttemptAt": "2026-12-08T16:24:31.487509+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "7416dcde94d35789a162531e981f15171d524a82f19fea831e762febf7432f60",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-08T15:24:31+00:00",
+      "productKey": "google|google/gemini-nano-banana-2.1:batch",
+      "product": {
+        "providerId": "google",
+        "productId": "google/gemini-nano-banana-2.1:batch",
+        "name": "Google: Nano Banana 2.1 (batch)",
+        "providerRecordCreatedAt": "2026-10-06T15:33:45+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "nano-banana",
+        "modelVersionId": "nano-banana-2-1"
+      },
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "07fb5fbc1d64f61607fda03ab2b1286df34b50fb5ee9ff4f3bb5120313f8887e",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-08T15:24:31+00:00",
+      "productKey": "google|google/gemini-3.1-flash-lite-image:batch",
+      "product": {
+        "providerId": "google",
+        "productId": "google/gemini-3.1-flash-lite-image:batch",
+        "name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) (batch)",
+        "providerRecordCreatedAt": "2026-06-30T16:33:45+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "nano-banana",
+        "modelVersionId": "nano-banana-2-lite"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "cc782bc4fbd3dbfbc00e74228f29fd4545973fa2873c6e4d5d760d7a433fce72",
       "sourceId": "openrouter-models",
@@ -7503,9 +7571,9 @@
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
     "successfulThisRun": 3,
-    "newEvents": 4,
-    "retainedEvents": 72,
-    "listedEntries": 550
+    "newEvents": 2,
+    "retainedEvents": 74,
+    "listedEntries": 551
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
