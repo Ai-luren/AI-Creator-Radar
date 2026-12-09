@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-09T01:26:36+00:00",
+  "checkedAt": "2026-12-09T11:29:38+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -68,17 +68,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-12-08T03:46:12+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-09T01:26:36+00:00",
-      "lastSuccessAt": "2026-12-09T01:26:36+00:00",
+      "checkedAt": "2026-12-09T11:29:38+00:00",
+      "lastSuccessAt": "2026-12-09T11:29:38+00:00",
       "status": "observed",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T07:26:36.265725+00:00"
+      "nextAttemptAt": "2026-12-09T17:29:38.747281+00:00"
     },
     {
       "id": "higgsfield-changelog",
@@ -2106,7 +2106,7 @@
       "lastSuccessAt": "2026-12-09T01:26:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-09T07:26:36.265725+00:00",
       "role": "competitor",
@@ -2114,7 +2114,7 @@
         "status": "awaiting-aggregate",
         "missingLanes": []
       },
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-changelog",
@@ -4645,13 +4645,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-09T01:26:36+00:00",
       "lastSuccessAt": "2026-12-09T01:26:36+00:00",
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-09T07:26:36.265725+00:00",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "libtv-entry",
@@ -5255,11 +5255,11 @@
       "lastSuccessAt": "2026-12-09T01:26:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-09T07:26:36.265725+00:00",
       "surfaceParserVersion": 2,
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "renoise-models-entry",
@@ -5309,17 +5309,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T10:18:00+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-09T01:26:36+00:00",
-      "lastSuccessAt": "2026-12-08T03:46:12+00:00",
-      "status": "probe-unavailable",
-      "error": "HTTPError: HTTP Error 502: Bad Gateway",
+      "checkedAt": "2026-12-09T11:29:38+00:00",
+      "lastSuccessAt": "2026-12-09T11:29:38+00:00",
+      "status": "observed",
+      "error": null,
       "deferred": false,
-      "consecutiveFailures": 1,
-      "nextAttemptAt": "2026-12-09T02:26:36.265725+00:00"
+      "consecutiveFailures": 0,
+      "nextAttemptAt": "2026-12-09T23:29:38.747281+00:00"
     },
     {
       "id": "gemini-ios-us",
@@ -5357,9 +5357,10 @@
       "lastSuccessAt": "2026-12-09T01:26:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00"
+      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "gemini-app-updates",
@@ -5504,7 +5505,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "3250aa1fef34abd5b215879798ca7c8701b69aaaedc52c17fd5a6c2ae38421b1": {
@@ -5516,7 +5517,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "bd2e136ec356ced97838a64433bce1db80dbc3ad2767fab672397b2b004dd930": {
@@ -5528,7 +5529,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "35e9081b23c9746a801162246f62b9ffb3659184d26453aacaa57313065aaf25": {
@@ -5540,7 +5541,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "7754eba6a93cfc13916e76acf8b77da74956d9c24e3ec0eb762d284ff1664f77": {
@@ -5552,7 +5553,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "5c6fc5f9c3579394a61b28dd91242de1493c95d1aabfa8b94f090849bb6a6d27": {
@@ -5564,7 +5565,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "b6732e2148ce8880ea571df52e9c2fbc1a5d641a5ce52eb60af0981587de495b": {
@@ -5576,7 +5577,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "c63d939ba7465fed23196c7f802942b46e6556db4a761002388c8540bc23935c": {
@@ -5588,7 +5589,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "9e00d299087b0ac8f8008aa7fe58938721bd64ffe6b7d96138f8f8065662495a": {
@@ -5600,7 +5601,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "2e5130082770076309d52c63d37f8cfb71456431c3228b786bf4dccdb21ac246": {
@@ -5612,7 +5613,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "e96c994db19525c23d36f2e7ef3eb48c2c30e4155e6886819f79db0c55f16373": {
@@ -5624,7 +5625,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "9b31b3226e136d019244dc709fe2c5a204eb8b729ddfd7bfb4e39ad1331e4d46": {
@@ -5636,7 +5637,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "a73d2b5299e9293fdd12f80d7f458b745f695c9d75701cce02bc4f1a1389c332": {
@@ -5648,7 +5649,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "5c433fc1d4583d1f3d7494cbbb132b9c946b6a5c028ffabea65cdacb7eda99e4": {
@@ -5660,7 +5661,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "d280be0a64865e8cf0b621a458e827bb5fa8dc670f01fa023462ba52c37e034f": {
@@ -5672,7 +5673,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "6808516f8000fdada50169cdbb99fc6ba560799a18b55934f50f70aa439b52d4": {
@@ -5684,7 +5685,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "c4aa94d42ac8b7fa4cd0956c586f2ad58b946f267fee8dd685d9818ebbb50910": {
@@ -5696,7 +5697,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "39ae910b139df23a4f0dbb41aea3ce596d486f820d1c8215c8dfbd633073037a": {
@@ -5708,7 +5709,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "2c123a7d2c456905b5d23428f902288f3d6c1715e53bbbedd5f254aaeb12f783": {
@@ -5721,18 +5722,18 @@
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
           "lastObservedAt": "2026-12-08T03:46:12+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         },
         "ff2a75fa6ccd0e4cb2ccc551ba999fab16856c57e7165b630c7833a17b853363": {
           "featureName": "MiniMax H3",
           "productArea": "官方模型目录",
-          "featureUrl": "https://www.oiioii.ai/zh/minimax-h3",
+          "featureUrl": "https://www.oiioii.ai/zh/minimax-h3-image",
           "category": "app",
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "d28b75ece17e44d1b3f85cecf3b06760274afe6347b3e99d034cbdcb4d13f3b4": {
@@ -5744,7 +5745,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-04T09:48:11+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "2c4e7e0b0b0e4440b085820b45acb68b493fe5318af3a479a6eb8a77bcab3f19": {
@@ -5756,7 +5757,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-07T09:32:58+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "36d941b8a3f9783eee3128785b2a4e62de40bc390a99b1fb22914a51d9226426": {
@@ -5768,18 +5769,42 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-07T09:32:58+00:00",
-          "lastObservedAt": "2026-12-08T03:46:12+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "visibleInLatestRead": true
+        },
+        "68252deed5139ef489b35c0644fa164b31a0549f35954915c41c7ff1b062efed": {
+          "featureName": "Nano Banana 2.1",
+          "productArea": "官方模型目录",
+          "featureUrl": "https://www.oiioii.ai/zh/nano-banana-2-1",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "surfaceStage": "catalog-listed",
+          "firstObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "visibleInLatestRead": true
+        },
+        "ace34236dc34d2a2b751fac991d83058da872b823b9160e18963e2cef1069241": {
+          "featureName": "Wan 3.0",
+          "productArea": "官方模型目录",
+          "featureUrl": "https://www.oiioii.ai/zh/wan-3-0",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "surfaceStage": "catalog-listed",
+          "firstObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-08T03:46:12+00:00",
-      "lastSuccessAt": "2026-12-08T03:46:12+00:00",
+      "checkedAt": "2026-12-09T11:29:38+00:00",
+      "lastSuccessAt": "2026-12-09T11:29:38+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-08T09:46:12.298410+00:00",
-      "skipReason": "awaiting-aggregate"
+      "nextAttemptAt": "2026-12-09T17:29:38.747281+00:00",
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
     },
     {
       "id": "libtv-codex-plugin",
@@ -5831,9 +5856,10 @@
       "lastSuccessAt": "2026-12-09T01:26:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00"
+      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-skills-features",
@@ -5883,9 +5909,10 @@
       "lastSuccessAt": "2026-12-09T01:26:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00"
+      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-agent-docs",
@@ -6982,10 +7009,10 @@
       "lastSuccessAt": "2026-12-09T01:26:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-10T01:26:36.265725+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "aiguanchao-featured",
@@ -7006,9 +7033,10 @@
       "lastSuccessAt": "2026-12-09T01:26:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00"
+      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7029,9 +7057,10 @@
       "lastSuccessAt": "2026-12-09T01:26:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00"
+      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-plugin-releases",
@@ -7054,7 +7083,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.3",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "9abe2c853cfc51607d6df0fb561d3e771a5d5d44410f2b9575fe624ff767ef3d": {
@@ -7069,7 +7098,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.2",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "1ee6209798e29325c576735a0f586d301c39e5e7abe425a3c71b1a1542c9c0be": {
@@ -7084,7 +7113,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.1",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "c969a5d3b2a135ab215a3a0dc9c6c8f88ec63970fc47be204891ac4df16ec547": {
@@ -7099,7 +7128,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "b144e24628763370b4ad781edc2e48371034de557639fb53cb939960901f99dd": {
@@ -7114,7 +7143,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.32.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "02437bf523e5c88c580251a8deb9c38bbaa89ade11b5d7e8542ad4c10017ac6a": {
@@ -7129,7 +7158,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.1",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "1466e3c73799327a2af0c9cc40e90a4e4c603ba65f60f5f210792d9caaf1513d": {
@@ -7144,7 +7173,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "7f36d50f9e4b1e3ae24bf4817331f8a0df424400d701d18a36994f765af097b1": {
@@ -7159,7 +7188,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.30.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "54078b01c924633d165fc2c90716f8a15512ec439baa2aa685a5a29aa15aa3ff": {
@@ -7174,7 +7203,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.29.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "5d3a3683755721ec126b552cdab15d9fd171c793f9a8a5d3576d06702efa24a9": {
@@ -7189,7 +7218,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.28.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "a330b40ea36316fed704f31d7e4e99d66c01ff4e6ff1ddd687f395c9f5775724": {
@@ -7204,7 +7233,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.27.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "cb724d4c17066ba85ae2bb9a0f86ef817cd0c5a7ba1a52f5459e221b4b21b00a": {
@@ -7219,7 +7248,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.26.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "1feae4e16a6107725390b16ff00288244ded2103a0610ea20cf10cdb0d575606": {
@@ -7234,7 +7263,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.25.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "7a66bd940afee5f551bf547c662b4102d5055628f8c89718356510f8d04e3caa": {
@@ -7249,7 +7278,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.24.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "28f16d27f8f44f7f252c35ee3a17396a9f3407c407d214b5eb91f26603b3f42b": {
@@ -7264,7 +7293,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.23.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "72009abfc683ceb91a75fd559a2a760ce7d6d1c3273e04a21d958099ee89a40e": {
@@ -7279,7 +7308,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.22.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "ebe19f45601182d6433b0a3045d15f43891b7a0d5141262223023111b87dabf6": {
@@ -7294,7 +7323,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.21.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "03db1dba4c983432c1559af5bc7c42465acfcfbb5a209d21de4a895112ee3163": {
@@ -7309,7 +7338,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.20.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "e854cac9bfe5b61dbd141b6981c611fda4ef75271184e57d59dfcc1ee1eac10b": {
@@ -7324,7 +7353,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.19.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "a78027d9a4653716390df647b9379d3a3ddc9796c73fafccd63aaaa268f703a9": {
@@ -7444,7 +7473,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.1",
           "firstObservedAt": "2026-11-30T15:48:33+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "8f8058e45854b6f02dc92175874247bc81a095b346515004722f5046037fc800": {
@@ -7459,7 +7488,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.0",
           "firstObservedAt": "2026-11-30T15:48:33+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "084354da3c760bb62668ef2a748eb852f5701e21c34d00f2f4ce440f5124292a": {
@@ -7474,7 +7503,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
           "firstObservedAt": "2026-11-30T15:48:33+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "77733779091fdd1a55de304b547e3f368a21c19ed59a5578d2909e6a295c6ebc": {
@@ -7489,7 +7518,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.34.0",
           "firstObservedAt": "2026-11-30T15:48:33+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "0e2d3e121fbfd07504a16b48e4235ce7739de83167401f6181e7c80fb6d4677e": {
@@ -7504,7 +7533,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.37.0",
           "firstObservedAt": "2026-12-01T17:18:18+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "05e262b8ae85c49fdf10700b669e32b1235abed876c8ec05aa877e77a527064a": {
@@ -7519,7 +7548,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.37.1",
           "firstObservedAt": "2026-12-04T16:18:13+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "e2c5b0652a009e036c10f844df9708092b9739609e1d50827b13f78a7c5445ca": {
@@ -7534,17 +7563,17 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.38.0",
           "firstObservedAt": "2026-12-04T23:03:17+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-09T01:26:36+00:00",
-      "lastSuccessAt": "2026-12-09T01:26:36+00:00",
+      "checkedAt": "2026-12-09T11:29:38+00:00",
+      "lastSuccessAt": "2026-12-09T11:29:38+00:00",
       "status": "observed",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T07:26:36.265725+00:00"
+      "nextAttemptAt": "2026-12-09T17:29:38.747281+00:00"
     },
     {
       "id": "renoise-features",
@@ -7565,7 +7594,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-08T15:24:06+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "431c48247ba698f32ef5cbfaa4e6c60803d3ee0b30ca1a972be81eb199d882ac": {
@@ -7577,7 +7606,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-08T15:24:06+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "15fa52386a6e23d5fd2dc20625d372f758da45a661eb4ffc5722536e9f2d117a": {
@@ -7589,7 +7618,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-08T15:24:06+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "164ed9fdd85c3561600615fbdbf46a4396563bc475e748daf80019f8348edf6f": {
@@ -7601,7 +7630,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-08T15:24:06+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "9e2594a2a64bc247072b57c3623f0ea86c732bbc14385c048f49ffaf1c12f2bc": {
@@ -7613,7 +7642,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-08T15:24:06+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "376b77c35b9dbab4668f85bdf6a2be79d697a73748577ca364771d43fea21a68": {
@@ -7625,7 +7654,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-08T15:24:06+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "487d60eb1f6b21230f4330ef68a9bdea5dfdd5edb5c91f32dbc3768ee70da1ce": {
@@ -7637,7 +7666,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-08T15:24:06+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         },
         "fe5a4340d719728dd8701fd7dc26d563877ead885f6b2f2aecef20182da174af": {
@@ -7649,18 +7678,17 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-08T15:24:06+00:00",
+          "lastObservedAt": "2026-12-09T11:29:38+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-08T15:24:06+00:00",
-      "lastSuccessAt": "2026-12-08T15:24:06+00:00",
+      "checkedAt": "2026-12-09T11:29:38+00:00",
+      "lastSuccessAt": "2026-12-09T11:29:38+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T03:24:06.787277+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-09T23:29:38.747281+00:00"
     },
     {
       "id": "renoise-plugin-docs",
@@ -7761,9 +7789,10 @@
       "lastSuccessAt": "2026-12-09T01:26:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00"
+      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "updream-home",
@@ -7866,7 +7895,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-09T01:26:36+00:00",
+    "checkedAt": "2026-12-09T11:29:38+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8601,27 +8630,27 @@
         "term": "Midjourney",
         "provider": "AIPick",
         "priority": 20,
-        "lastAttemptAt": "2026-12-06T19:02:51+00:00",
+        "lastAttemptAt": "2026-12-09T11:29:38+00:00",
         "counts": {
-          "items": 15,
+          "items": 18,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 15,
+          "otherOriginalLinks": 18,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 11,
+          "exactTitleMatches": 14,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-06T19:02:51+00:00",
+        "countsObservedAt": "2026-12-09T11:29:38+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-06T19:02:51+00:00",
+        "lastSuccessAt": "2026-12-09T11:29:38+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-07T19:02:51.103704+00:00",
+        "nextAttemptAt": "2026-12-10T11:29:38.747281+00:00",
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-67db1e69fabccf2c\""
+        "etag": "W/\"v1-items-7766e4e0a245db05\""
       },
       {
         "id": "elevenlabs-aihot",
@@ -8770,7 +8799,7 @@
         "term": "SeedAudio",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-07T07:18:00+00:00",
+        "lastAttemptAt": "2026-12-09T11:29:38+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8784,9 +8813,9 @@
         },
         "countsObservedAt": "2026-12-06T19:02:51+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-07T07:18:00+00:00",
+        "lastSuccessAt": "2026-12-09T11:29:38+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-07T19:18:00.049520+00:00",
+        "nextAttemptAt": "2026-12-09T23:29:38.747281+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -8999,21 +9028,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-09T01:26:36+00:00",
-      "nextAttemptAt": "2026-12-09T01:51:36.265725+00:00"
+      "lastSuccessAt": "2026-12-09T11:29:38+00:00",
+      "nextAttemptAt": "2026-12-09T11:54:38.747281+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-09T01:26:36+00:00",
-        "nextAttemptAt": "2026-12-09T01:51:36.265725+00:00"
+        "lastSuccessAt": "2026-12-09T11:29:38+00:00",
+        "nextAttemptAt": "2026-12-09T11:54:38.747281+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-09T01:26:36+00:00",
-        "nextAttemptAt": "2026-12-09T01:51:36.265725+00:00"
+        "lastSuccessAt": "2026-12-09T11:29:38+00:00",
+        "nextAttemptAt": "2026-12-09T11:54:38.747281+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9635,6 +9664,36 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
+    {
+      "id": "e0bdde7585522c30cc97b6beb1ae93af849d8fafa83e29260492f7876afb760f",
+      "sourceId": "oiioii-model-directory",
+      "sourceUrl": "https://www.oiioii.ai/zh/explore/models",
+      "kind": "new-product-surface",
+      "observedAt": "2026-12-09T11:29:38+00:00",
+      "releaseDate": null,
+      "featureName": "Wan 3.0",
+      "productArea": "官方模型目录",
+      "featureUrl": "https://www.oiioii.ai/zh/wan-3-0",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation",
+      "surfaceStage": "catalog-listed"
+    },
+    {
+      "id": "37d82242cc9deeb9a6fded25e01fa21c8155b5a0e1f72400b034c42f5c2593a1",
+      "sourceId": "oiioii-model-directory",
+      "sourceUrl": "https://www.oiioii.ai/zh/explore/models",
+      "kind": "new-product-surface",
+      "observedAt": "2026-12-09T11:29:38+00:00",
+      "releaseDate": null,
+      "featureName": "Nano Banana 2.1",
+      "productArea": "官方模型目录",
+      "featureUrl": "https://www.oiioii.ai/zh/nano-banana-2-1",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation",
+      "surfaceStage": "catalog-listed"
+    },
     {
       "id": "4f4e70d9bee4bf9b0ddf8d422beb02df34c7ee34ab9f5a68e78f5945389363d5",
       "sourceId": "jimeng-ios-cn",
@@ -18412,7 +18471,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 12,
+    "successfulThisRun": 5,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18420,15 +18479,14 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "awaiting-aggregate": 4,
-      "interval-cooldown": 2,
+      "awaiting-aggregate": 7,
+      "interval-cooldown": 7,
       "navigation-only": 12,
-      "read-failed": 1,
-      "read-success": 12,
+      "read-success": 5,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 13,
-    "newObservedRecords": 0,
+    "attemptedDirectSources": 5,
+    "newObservedRecords": 2,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -18436,7 +18494,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-09T01:27:04+00:00",
+    "checkedAt": "2026-12-09T11:29:52+00:00",
     "window": "7d",
     "sources": [
       {
@@ -18679,12 +18737,9 @@
         "readableOfficialSources": 3,
         "freshOfficialReads": 2,
         "configuredQueries": 2,
-        "freshAggregateProviders": [
-          "AIHOT",
-          "AIPick"
-        ],
+        "freshAggregateProviders": [],
         "gaps": [
-          "no-relevant-aggregate-sample"
+          "aggregate-query-incomplete"
         ]
       },
       {
@@ -18700,11 +18755,10 @@
       {
         "brand": "Dreamina",
         "readableOfficialSources": 1,
-        "freshOfficialReads": 0,
+        "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [],
         "gaps": [
-          "official-read-stale-or-unavailable",
           "aggregate-query-incomplete"
         ]
       },
