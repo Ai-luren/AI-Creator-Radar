@@ -2,9 +2,9 @@
   "schema": "model-release-digest/v2",
   "sourceOfTruth": "site/data/models.json",
   "windowDays": 30,
-  "windowStart": "2026-11-09",
-  "windowEnd": "2026-12-08",
-  "updatedAt": "2026-12-08T15:24:06Z",
+  "windowStart": "2026-11-10",
+  "windowEnd": "2026-12-09",
+  "updatedAt": "2026-12-09T01:26:35Z",
   "categories": [
     "video",
     "image",
@@ -434,83 +434,6 @@
       "modelVersionId": "gemini-4-carbon",
       "evidenceType": "official-release",
       "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "bytedance-seedream-55-20261109-seedream-5-5",
-      "publishedAt": "2026-11-09",
-      "category": "image",
-      "vendor": "字节跳动 Seed",
-      "modelName": "Seedream 5.5",
-      "summary": "提升图像真实感和多轮编辑稳定性，官方称未编辑区域可保持像素级稳定，支持连续精修。",
-      "access": "官方产品渠道提供",
-      "url": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
-      "sourceName": "Seed 官方公告",
-      "modelFamilyId": "seedream",
-      "modelVersionId": "seedream-5-5",
-      "evidenceType": "official-release",
-      "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "official-eleven-scribe-v3-live-20261109",
-      "publishedAt": "2026-11-09",
-      "category": "audio",
-      "vendor": "ElevenLabs",
-      "modelName": "Scribe v3 Live",
-      "summary": "实时语音转写，支持轮次预测及多语言切换；与 Scribe v3 同批上线。",
-      "access": "发布时官方产品或 API 提供",
-      "url": "https://elevenlabs.io/docs/changelog/2026/11/9",
-      "sourceName": "ElevenLabs 官方发布 / 更新日志",
-      "modelFamilyId": "eleven-scribe",
-      "modelVersionId": "scribe-v3-live",
-      "evidenceType": "official-release",
-      "verifiedAt": "2026-11-26",
-      "audioSubtype": "语音识别 ASR"
-    },
-    {
-      "id": "official-eleven-scribe-v3-20261109",
-      "publishedAt": "2026-11-09",
-      "category": "audio",
-      "vendor": "ElevenLabs",
-      "modelName": "Scribe v3",
-      "summary": "录制音频转写与说话人识别；11月9日官方 API 日志确认可用，11月10日博客正式介绍。",
-      "access": "发布时官方产品或 API 提供",
-      "url": "https://elevenlabs.io/docs/changelog/2026/11/9",
-      "sourceName": "ElevenLabs 官方发布 / 更新日志",
-      "modelFamilyId": "eleven-scribe",
-      "modelVersionId": "scribe-v3",
-      "evidenceType": "official-release",
-      "verifiedAt": "2026-11-26",
-      "audioSubtype": "语音识别 ASR"
-    },
-    {
-      "id": "anthropic-fable-mythos-52-20261109-claude-mythos-5-2",
-      "publishedAt": "2026-11-09",
-      "category": "llm",
-      "vendor": "Anthropic",
-      "modelName": "Claude Mythos 5.2",
-      "summary": "同一底层模型的两个版本，面向高难度技术工作；Fable 面向广泛使用，Mythos 通过网络安全与生命科学验证项目提供。",
-      "access": "受限提供；Mythos 需申请",
-      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-      "sourceName": "Anthropic 官方公告",
-      "modelFamilyId": "claude",
-      "modelVersionId": "claude-mythos-5-2",
-      "evidenceType": "official-release",
-      "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "anthropic-fable-mythos-52-20261109-claude-fable-5-2",
-      "publishedAt": "2026-11-09",
-      "category": "llm",
-      "vendor": "Anthropic",
-      "modelName": "Claude Fable 5.2",
-      "summary": "同一底层模型的两个版本，面向高难度技术工作；Fable 面向广泛使用，Mythos 通过网络安全与生命科学验证项目提供。",
-      "access": "受限提供；Mythos 需申请",
-      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-      "sourceName": "Anthropic 官方公告",
-      "modelFamilyId": "claude",
-      "modelVersionId": "claude-fable-5-2",
-      "evidenceType": "official-release",
-      "verifiedAt": "2026-11-25"
     }
   ],
   "verifiedStages": [
@@ -586,7 +509,7 @@
     }
   ],
   "researchFocus": {
-    "asOf": "2026-12-08",
+    "asOf": "2026-12-09",
     "competitorUpdates": [
       {
         "id": "a0f302ab47439fe3b276f21fc4a6bf90627a159cefaf8d3c14d242875a43fe98",
@@ -603,14 +526,6 @@
         "title": "FLUX 3.1 Image",
         "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
         "basis": "FLUX 3.1 Image是Black Forest Labs推出的图像生成与编辑模型，支持区域编辑、对象移动及多参考图一致性保持。"
-      },
-      {
-        "id": "0460aa14d55fc987dfb45c8c3559d601eaf9bf9ea8edbee35b358ca4b03c85b3",
-        "day": "2026-12-02",
-        "brand": "Higgsfield",
-        "title": "GLM-5.4",
-        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "GLM-5.4是Z.ai推出的旗舰语言模型，擅长处理复杂代码编写及多步骤长任务，现已集成至Higgsfield的Supercomputer中。"
       }
     ]
   },
