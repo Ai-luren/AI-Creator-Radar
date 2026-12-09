@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-09T11:29:38+00:00",
+  "checkedAt": "2026-12-09T13:33:32+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -76,9 +76,10 @@
       "lastSuccessAt": "2026-12-09T11:29:38+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T17:29:38.747281+00:00"
+      "nextAttemptAt": "2026-12-09T17:29:38.747281+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -5317,9 +5318,10 @@
       "lastSuccessAt": "2026-12-09T11:29:38+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T23:29:38.747281+00:00"
+      "nextAttemptAt": "2026-12-09T23:29:38.747281+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "gemini-ios-us",
@@ -5349,18 +5351,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-12-04T00:48:03+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T13:33:32+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-09T01:26:36+00:00",
-      "lastSuccessAt": "2026-12-09T01:26:36+00:00",
+      "checkedAt": "2026-12-09T13:33:32+00:00",
+      "lastSuccessAt": "2026-12-09T13:33:32+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-10T01:33:32.297996+00:00"
     },
     {
       "id": "gemini-app-updates",
@@ -5801,10 +5802,10 @@
       "lastSuccessAt": "2026-12-09T11:29:38+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-09T17:29:38.747281+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "libtv-codex-plugin",
@@ -5833,7 +5834,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T13:33:32+00:00",
           "visibleInLatestRead": true
         },
         "1fb937d1ca38df4cb11ab64aa4aa12d8dd67f1b08eb1ad242943de3293ac18b7": {
@@ -5848,18 +5849,17 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/4ac581c3cbdaa53d0d42df85c6bf62e45600bc5f",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T13:33:32+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-09T01:26:36+00:00",
-      "lastSuccessAt": "2026-12-09T01:26:36+00:00",
+      "checkedAt": "2026-12-09T13:33:32+00:00",
+      "lastSuccessAt": "2026-12-09T13:33:32+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-10T01:33:32.297996+00:00"
     },
     {
       "id": "higgsfield-skills-features",
@@ -5887,7 +5887,7 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/17",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T13:33:32+00:00",
           "visibleInLatestRead": true
         },
         "e94edc22bd4c58b595cce1519dffeb4dacdbc6dbfa6824f483caa1ac0284f7e2": {
@@ -5901,18 +5901,17 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/15",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T13:33:32+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-09T01:26:36+00:00",
-      "lastSuccessAt": "2026-12-09T01:26:36+00:00",
+      "checkedAt": "2026-12-09T13:33:32+00:00",
+      "lastSuccessAt": "2026-12-09T13:33:32+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-10T01:33:32.297996+00:00"
     },
     {
       "id": "tapnow-agent-docs",
@@ -7029,14 +7028,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-09T01:26:36+00:00",
-      "lastSuccessAt": "2026-12-09T01:26:36+00:00",
+      "checkedAt": "2026-12-09T13:33:32+00:00",
+      "lastSuccessAt": "2026-12-09T13:33:32+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-10T01:33:32.297996+00:00"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7053,14 +7051,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-09T01:26:36+00:00",
-      "lastSuccessAt": "2026-12-09T01:26:36+00:00",
+      "checkedAt": "2026-12-09T13:33:32+00:00",
+      "lastSuccessAt": "2026-12-09T13:33:32+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-10T01:33:32.297996+00:00"
     },
     {
       "id": "renoise-plugin-releases",
@@ -7571,9 +7568,10 @@
       "lastSuccessAt": "2026-12-09T11:29:38+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T17:29:38.747281+00:00"
+      "nextAttemptAt": "2026-12-09T17:29:38.747281+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -7686,9 +7684,10 @@
       "lastSuccessAt": "2026-12-09T11:29:38+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T23:29:38.747281+00:00"
+      "nextAttemptAt": "2026-12-09T23:29:38.747281+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-plugin-docs",
@@ -7747,7 +7746,7 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.15；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T13:33:32+00:00",
           "visibleInLatestRead": true
         },
         "8d597a75760be307a6e9a6e4a8b0d551145790a6d2a5c940343dc78603442265": {
@@ -7764,7 +7763,7 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.12；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T13:33:32+00:00",
           "visibleInLatestRead": true
         },
         "40a5650f95de60e6612cc048c623417c70493ba62a5678c48b6c98e368e8add8": {
@@ -7781,18 +7780,17 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.17；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-12-03T17:17:55+00:00",
-          "lastObservedAt": "2026-12-09T01:26:36+00:00",
+          "lastObservedAt": "2026-12-09T13:33:32+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-09T01:26:36+00:00",
-      "lastSuccessAt": "2026-12-09T01:26:36+00:00",
+      "checkedAt": "2026-12-09T13:33:32+00:00",
+      "lastSuccessAt": "2026-12-09T13:33:32+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T13:26:36.265725+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-10T01:33:32.297996+00:00"
     },
     {
       "id": "updream-home",
@@ -7895,7 +7893,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-09T11:29:38+00:00",
+    "checkedAt": "2026-12-09T13:33:32+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8574,27 +8572,27 @@
         "term": "MiniMax",
         "provider": "AIPick",
         "priority": 20,
-        "lastAttemptAt": "2026-12-06T20:33:03+00:00",
+        "lastAttemptAt": "2026-12-09T13:33:32+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 4,
           "otherOriginalLinks": 26,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 30,
+          "exactTitleMatches": 27,
           "hasNextCursor": true,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
-          "selectedCreatorSignals": 1
+          "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-06T20:33:03+00:00",
+        "countsObservedAt": "2026-12-09T13:33:32+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-06T20:33:03+00:00",
+        "lastSuccessAt": "2026-12-09T13:33:32+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-07T20:33:03.222334+00:00",
+        "nextAttemptAt": "2026-12-10T13:33:32.297996+00:00",
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-1631a0985baf4f7a\""
+        "etag": "W/\"v1-items-db4e397a20cff928\""
       },
       {
         "id": "midjourney-aihot",
@@ -8888,25 +8886,25 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-06T20:33:03+00:00",
-        "status": "unchanged",
+        "lastAttemptAt": "2026-12-09T13:33:32+00:00",
+        "status": "observed",
         "error": null,
-        "nextAttemptAt": "2026-12-07T20:33:03.222334+00:00",
+        "nextAttemptAt": "2026-12-10T13:33:32.297996+00:00",
         "counts": {
-          "items": 3,
-          "wechatOriginalLinks": 2,
-          "otherOriginalLinks": 1,
+          "items": 8,
+          "wechatOriginalLinks": 1,
+          "otherOriginalLinks": 7,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 1,
+          "exactTitleMatches": 2,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-05T20:17:51+00:00",
+        "countsObservedAt": "2026-12-09T13:33:32+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-6539ec921a97590d\"",
-        "lastSuccessAt": "2026-12-06T20:33:03+00:00"
+        "etag": "W/\"v1-items-a75e5db682eca62f\"",
+        "lastSuccessAt": "2026-12-09T13:33:32+00:00"
       },
       {
         "id": "pixverse-products-aihot",
@@ -9028,21 +9026,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-09T11:29:38+00:00",
-      "nextAttemptAt": "2026-12-09T11:54:38.747281+00:00"
+      "lastSuccessAt": "2026-12-09T13:33:32+00:00",
+      "nextAttemptAt": "2026-12-09T13:58:32.297996+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-09T11:29:38+00:00",
-        "nextAttemptAt": "2026-12-09T11:54:38.747281+00:00"
+        "lastSuccessAt": "2026-12-09T13:33:32+00:00",
+        "nextAttemptAt": "2026-12-09T13:58:32.297996+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-09T11:29:38+00:00",
-        "nextAttemptAt": "2026-12-09T11:54:38.747281+00:00"
+        "lastSuccessAt": "2026-12-09T13:33:32+00:00",
+        "nextAttemptAt": "2026-12-09T13:58:32.297996+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9586,27 +9584,6 @@
     "requested": 16,
     "status": "generated",
     "groups": [
-      {
-        "result": {
-          "title": "奥特曼称人类已站在奇点前夜，OpenAI考虑给AI智能设上限",
-          "summary": "据报道，奥特曼表示人类正处于人工智能奇点的前夜，OpenAI目前正在考虑为AI智能水平设定上限，以应对潜在的风险。",
-          "members": [
-            "AIPick:w93t58j623eu67ppyrsmgfe4z"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:w93t58j623eu67ppyrsmgfe4z",
-            "provider": "AIPick",
-            "itemId": "w93t58j623eu67ppyrsmgfe4z",
-            "title": "奥特曼称人类已站在奇点前夜，OpenAI考虑给AI智能设上限",
-            "url": "https://aipick.news/story/115240da-e554-428a-aa8a-05b90bd1478e",
-            "timestamp": "2026-12-09T00:00:39.000Z",
-            "story": true,
-            "description": ""
-          }
-        ]
-      },
       {
         "result": {
           "title": "特斯拉与SpaceX因估值分歧终止合并谈判",
@@ -18471,7 +18448,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 5,
+    "successfulThisRun": 6,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18479,14 +18456,14 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "awaiting-aggregate": 7,
-      "interval-cooldown": 7,
+      "awaiting-aggregate": 8,
+      "interval-cooldown": 5,
       "navigation-only": 12,
-      "read-success": 5,
+      "read-success": 6,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 5,
-    "newObservedRecords": 2,
+    "attemptedDirectSources": 6,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -18494,13 +18471,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-09T11:29:52+00:00",
+    "checkedAt": "2026-12-09T13:34:33+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-09T01:26:07+00:00",
-        "itemsValidatedAt": "2026-12-09T01:26:07+00:00",
+        "fetchedAt": "2026-12-09T13:32:58+00:00",
+        "itemsValidatedAt": "2026-12-09T13:32:58+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18508,8 +18485,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-09T01:26:07+00:00",
-        "itemsValidatedAt": "2026-12-09T01:26:07+00:00",
+        "fetchedAt": "2026-12-09T13:32:58+00:00",
+        "itemsValidatedAt": "2026-12-09T13:32:58+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18521,11 +18498,11 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 18,
+        "originalCount": 14,
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 5,
+        "hotSourceMentionCount": 4,
         "status": "original-observed"
       },
       {
@@ -18586,12 +18563,12 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 4,
+        "originalCount": 6,
         "providers": [
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 7,
+        "hotSourceMentionCount": 9,
         "status": "original-observed"
       },
       {
@@ -18607,7 +18584,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 2,
+        "originalCount": 5,
         "providers": [
           "AIPick"
         ],
@@ -18642,7 +18619,7 @@
         "providers": [
           "AIHOT"
         ],
-        "hotSourceMentionCount": 4,
+        "hotSourceMentionCount": 2,
         "status": "original-observed"
       },
       {
