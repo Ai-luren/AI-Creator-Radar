@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-10T04:32:23+00:00",
+  "checkedAt": "2026-12-10T20:06:58+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -68,17 +68,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-12-08T03:46:12+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-10T04:32:23+00:00",
-      "lastSuccessAt": "2026-12-10T04:32:23+00:00",
+      "checkedAt": "2026-12-10T20:06:58+00:00",
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
       "status": "observed",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-10T10:32:23.995495+00:00"
+      "nextAttemptAt": "2026-12-11T02:06:58.301742+00:00"
     },
     {
       "id": "higgsfield-changelog",
@@ -2106,7 +2106,7 @@
       "lastSuccessAt": "2026-12-10T04:32:23+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-10T10:32:23.995495+00:00",
       "role": "competitor",
@@ -2114,7 +2114,7 @@
         "status": "awaiting-aggregate",
         "missingLanes": []
       },
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-changelog",
@@ -3927,13 +3927,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-10T04:32:23+00:00",
       "lastSuccessAt": "2026-12-10T04:32:23+00:00",
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-10T10:32:23.995495+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "tapnow-changelog",
@@ -3964,7 +3964,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.20.10",
           "firstObservedAt": "2026-11-28T02:33:06+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "4ed251122e8cd614d6d2051c88c51e19110424b0c02e84673401f840e4e9aedc": {
@@ -3977,7 +3977,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.19.10",
           "firstObservedAt": "2026-11-28T02:33:06+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "7a4eac4dfc4eb52018a71ec0b11876417fc5ca8e4fb211c7af3a09647b20432f": {
@@ -3990,7 +3990,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.19.8",
           "firstObservedAt": "2026-11-28T02:33:06+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "76042072bb29011d61d57ef1c6502b85857bf309c07b5cd3b2a258e757622fdc": {
@@ -4003,7 +4003,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.19.6",
           "firstObservedAt": "2026-11-28T02:33:06+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "8cbeb8adb30c53598040be629637e2c13dd3ca433ef5a2cea72029f48d5e16d3": {
@@ -4016,7 +4016,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.19.6",
           "firstObservedAt": "2026-11-28T02:33:06+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "b7c4531a6f1d468c1cbbe94992c87436611a8286ee57526899d694f139f886af": {
@@ -4029,7 +4029,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.19.4",
           "firstObservedAt": "2026-11-28T02:33:06+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "a990d85cbf7ff6e2b207edf5dd497f37b24ef1db9419af29001124fa353ac831": {
@@ -4042,7 +4042,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.19.0",
           "firstObservedAt": "2026-11-28T02:33:06+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "a4f6ae64d26044c909296cd5135161ca964c8cbf1c2a85cf5c102aa52a66a9ff": {
@@ -4055,7 +4055,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.18.13",
           "firstObservedAt": "2026-11-28T02:33:06+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "afbf07bdbc33e60407346737e3af898fd9f5776993c23cdcee296c05f5fec5b1": {
@@ -4068,7 +4068,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.18.13",
           "firstObservedAt": "2026-11-28T02:33:06+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "8be16666aa1b0eb5a22097767c177cab19c11784875d3ed283ecb9d8a44181f5": {
@@ -4081,7 +4081,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.18.13",
           "firstObservedAt": "2026-11-28T02:33:06+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "78f86c906a62b8df932ee69c326167a4be50bbf7e48af0f573beb04b6364b6d9": {
@@ -4094,7 +4094,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.17.0",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "be42647b2d32398f207c63c1afc901087b8745346d9dd17405ec9828fe08bdde": {
@@ -4107,7 +4107,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.17.0",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "72694174d46fb8814d6ad1d0a6355a130c83e75a6995baa947dc12dfc071d7c7": {
@@ -4120,7 +4120,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.17.0",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "7cd163ec7e95080e8f7967dc6fb7668a4dc1b2c030b42ef0864772f660e1b025": {
@@ -4133,7 +4133,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.16.1",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "66d80450a936b6e648217a9e0f3c773b853974a2cdf073cd3e5120ad4f656496": {
@@ -4146,7 +4146,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.15.14",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "89458751f00903d91a307f5956f7cd54fedc7a2e0c26de3c6c056b438dab9fdc": {
@@ -4172,7 +4172,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.15.10",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "a2d2673458520aecd4e0fd30aa85f17e175abd09f64ec87cceb77e468aba8505": {
@@ -4185,7 +4185,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.15.3",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "0913b64e6db6b63dc744925c7f3de1160e8a6f2a2d9f38d9c660eaa79e0fbffa": {
@@ -4198,7 +4198,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.15.0",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "fd9d8770cdc2dbaaed0407798205c4253eb4e188bd55256f1671f3eca8d18c8b": {
@@ -4211,7 +4211,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.33",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "7bddd7aa7db28ded5692bf09ead0f648d146dacac265e1fd4da3a6be8fb1ee0f": {
@@ -4224,7 +4224,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.23",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "cc0e7261751f172c69597ea50a4b26f40082336a8b26b1628f47fdf2309bff55": {
@@ -4237,7 +4237,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.18",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "e7e297c36bd8920bc8e1a60601fb04e9bfa44aa78f520ec663481fd6275bf147": {
@@ -4250,7 +4250,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.18",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "243d0c96b1893b3b10778b92ba5a13757897f02a1a3b31a304fe1fc4a2c83881": {
@@ -4263,7 +4263,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.18",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "18877c33f6f09e63e06808d52ee4893eda57c8865408602b95153eefa999fc5b": {
@@ -4276,7 +4276,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.17",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "1ba8c98f24d7b33b2201da644b1edb8bba8f47bd43d892740d10080f7971bd4f": {
@@ -4289,7 +4289,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.17",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "4cd9a726fde3d1c222e98120769af1d53e84a8e77163f8d7aebb02c68745891e": {
@@ -4302,7 +4302,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.16",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "99ac8ec3a0944fdecb3775a1d42a19f692aa97483b9e346b9d84a83468a4b2a9": {
@@ -4315,7 +4315,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.15",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "a5b39bce2161c64182e70827a5f07ab57b3823e959e87a85606f2c422b6fc38f": {
@@ -4328,7 +4328,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.14",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "eab6c71bb38fdae1bf6b73184e28c8e4bd57917b0bbb1a6ffbf8b01f09cbabd7": {
@@ -4341,7 +4341,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.12",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "22671b7bbb09ba9f9229737bb5111fd87eab4705be441f4a1fa98e9e76f129b0": {
@@ -4354,7 +4354,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.12",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "af6f937eab4842a6636298071e2fd0bb7f4253d05366c793a00f1c7cb67a1235": {
@@ -4367,7 +4367,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.11",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "19d3ad4dce86bb851238ed0b3088fb0dfbd7b30c873348099395b9a05612fdd3": {
@@ -4380,7 +4380,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.11",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "bdaa42a1d13dc64d8d4996f54398256e4b3f73c94c7b5c778f9a95bad28d06f6": {
@@ -4393,7 +4393,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.9",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "0bfe69231731c9abcd69ae551e0b5b8725f638d41bc44dea6469e469a36b5e7a": {
@@ -4406,7 +4406,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.8",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "e104b5d7e01b9124593c9e99828453c21da78c2224c25bdd579b4f4cc1cd3f04": {
@@ -4419,7 +4419,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.7",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "a2187f60f929503c75da48b7b245934e7953bda6bcb36069bf135a94bd5b595f": {
@@ -4432,7 +4432,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.6",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "65da6cd1a9908acb4b2de3b5e46661a0ebc5ce05d0e2b94a0ef7fa5a68b784ec": {
@@ -4445,7 +4445,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.5",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "ff44bc5c409b071c116627a3609350b823b0cc9975592e03c628ce86bda9f221": {
@@ -4458,7 +4458,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.4",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "5a7f24f0ee959200ce89475e14e2d4baf7efdfd777b244500ed535ff503834e6": {
@@ -4471,7 +4471,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.4",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "1cf3b94fc0ee2384b8876160405386a1599fe60ef41c0564731c5ee198edde55": {
@@ -4484,7 +4484,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.3",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "20e412a8beda585b33448e66980d1e0d814bb7c8d1b88567d4dc22f4f3839562": {
@@ -4497,7 +4497,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.13.1",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "3d34de32fc5e1fbf6bd32ac917e75a37b6dfad05a128598bcb7008ed4d4acada": {
@@ -4510,7 +4510,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.12.29",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "2a01690dc76259b1c83c6dcc70ec5716fc3007655885f4335204422dfc803b3f": {
@@ -4523,7 +4523,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.12.29",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "d0ab3e692ef4c8599de8bd4bdf50fe0bee849476f09b104ab35d134898fe1f3a": {
@@ -4536,7 +4536,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.12.28",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "eb8ed6112e62d4e9aa3a4a0e4ea74cc49340da14bfe77e3817ba9fa69e954a89": {
@@ -4549,7 +4549,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.12.19",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "c5d73395fe54cc2244f8bb98554dd94d9adf027cf4ab7d4ac5f379ba496a2c52": {
@@ -4562,7 +4562,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.12.18",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "043e07b8da544bac08b068ef5c8a8692d8b5b57e9f4b5a7bb9b79dad64533342": {
@@ -4575,7 +4575,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.12.18",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "c9292a50e4024433345b924af3e5986f2471aedd66227b66091077f3880ea595": {
@@ -4588,7 +4588,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.12.13",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "017e613f197d893fd5450cf06c8de670f7bf559ec60ee78ff3e7e789f59c1e4e": {
@@ -4601,7 +4601,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.12.10",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "6b5693c4b8199784048b21b7154bd9088a5e5f1d7ae27b782d6d2ec45d52ecc5": {
@@ -4614,7 +4614,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.12.9",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "9fdf8718cc9af49b94978d8bfbefd4b1688cd3d9a47b6c8beb1eb4a5e6ca4372": {
@@ -4627,7 +4627,7 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.12.5",
           "firstObservedAt": "2026-11-28T08:40:59+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "d586b155d176975b776a30906e659f8e09cb8444bfa5bd94fe5b46c9bce68ed6": {
@@ -4640,18 +4640,18 @@
           "claimType": "first-party-product-changelog",
           "productVersion": "v2.15.11",
           "firstObservedAt": "2026-12-05T05:33:15+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         }
       },
       "status": "observed",
       "deferred": false,
-      "checkedAt": "2026-12-10T04:32:23+00:00",
-      "lastSuccessAt": "2026-12-10T04:32:23+00:00",
+      "checkedAt": "2026-12-10T20:06:58+00:00",
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-10T10:32:23.995495+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "nextAttemptAt": "2026-12-11T02:06:58.301742+00:00",
+      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
     },
     {
       "id": "libtv-entry",
@@ -5255,12 +5255,11 @@
       "lastSuccessAt": "2026-12-10T04:32:23+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-10T10:32:23.995495+00:00",
       "surfaceParserVersion": 2,
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "renoise-models-entry",
@@ -5310,17 +5309,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T10:18:00+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-10T04:32:23+00:00",
-      "lastSuccessAt": "2026-12-10T04:32:23+00:00",
+      "checkedAt": "2026-12-10T20:06:58+00:00",
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
       "status": "observed",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-10T16:32:23.995495+00:00"
+      "nextAttemptAt": "2026-12-11T08:06:58.301742+00:00"
     },
     {
       "id": "gemini-ios-us",
@@ -5361,17 +5360,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-12-10T04:32:23+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-10T04:32:23+00:00",
-      "lastSuccessAt": "2026-12-10T04:32:23+00:00",
+      "checkedAt": "2026-12-10T20:06:58+00:00",
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
       "status": "observed",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-10T16:32:23.995495+00:00"
+      "nextAttemptAt": "2026-12-11T08:06:58.301742+00:00"
     },
     {
       "id": "gemini-app-updates",
@@ -5481,10 +5480,11 @@
       },
       "lastSuccessAt": "2026-12-10T04:32:23+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-10T04:32:23+00:00",
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T04:32:23.995495+00:00"
+      "nextAttemptAt": "2026-12-11T04:32:23.995495+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-model-directory",
@@ -5515,7 +5515,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "3250aa1fef34abd5b215879798ca7c8701b69aaaedc52c17fd5a6c2ae38421b1": {
@@ -5527,7 +5527,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "bd2e136ec356ced97838a64433bce1db80dbc3ad2767fab672397b2b004dd930": {
@@ -5539,7 +5539,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "35e9081b23c9746a801162246f62b9ffb3659184d26453aacaa57313065aaf25": {
@@ -5551,7 +5551,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "7754eba6a93cfc13916e76acf8b77da74956d9c24e3ec0eb762d284ff1664f77": {
@@ -5563,7 +5563,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "5c6fc5f9c3579394a61b28dd91242de1493c95d1aabfa8b94f090849bb6a6d27": {
@@ -5575,7 +5575,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "b6732e2148ce8880ea571df52e9c2fbc1a5d641a5ce52eb60af0981587de495b": {
@@ -5587,7 +5587,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "c63d939ba7465fed23196c7f802942b46e6556db4a761002388c8540bc23935c": {
@@ -5599,7 +5599,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "9e00d299087b0ac8f8008aa7fe58938721bd64ffe6b7d96138f8f8065662495a": {
@@ -5611,7 +5611,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "2e5130082770076309d52c63d37f8cfb71456431c3228b786bf4dccdb21ac246": {
@@ -5623,7 +5623,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "e96c994db19525c23d36f2e7ef3eb48c2c30e4155e6886819f79db0c55f16373": {
@@ -5635,7 +5635,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "9b31b3226e136d019244dc709fe2c5a204eb8b729ddfd7bfb4e39ad1331e4d46": {
@@ -5647,7 +5647,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "a73d2b5299e9293fdd12f80d7f458b745f695c9d75701cce02bc4f1a1389c332": {
@@ -5659,7 +5659,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "5c433fc1d4583d1f3d7494cbbb132b9c946b6a5c028ffabea65cdacb7eda99e4": {
@@ -5671,7 +5671,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "d280be0a64865e8cf0b621a458e827bb5fa8dc670f01fa023462ba52c37e034f": {
@@ -5683,7 +5683,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "6808516f8000fdada50169cdbb99fc6ba560799a18b55934f50f70aa439b52d4": {
@@ -5695,7 +5695,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "c4aa94d42ac8b7fa4cd0956c586f2ad58b946f267fee8dd685d9818ebbb50910": {
@@ -5707,7 +5707,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "39ae910b139df23a4f0dbb41aea3ce596d486f820d1c8215c8dfbd633073037a": {
@@ -5719,7 +5719,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "2c123a7d2c456905b5d23428f902288f3d6c1715e53bbbedd5f254aaeb12f783": {
@@ -5743,7 +5743,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "d28b75ece17e44d1b3f85cecf3b06760274afe6347b3e99d034cbdcb4d13f3b4": {
@@ -5755,7 +5755,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-04T09:48:11+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "2c4e7e0b0b0e4440b085820b45acb68b493fe5318af3a479a6eb8a77bcab3f19": {
@@ -5767,7 +5767,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-07T09:32:58+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "36d941b8a3f9783eee3128785b2a4e62de40bc390a99b1fb22914a51d9226426": {
@@ -5779,7 +5779,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-07T09:32:58+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "68252deed5139ef489b35c0644fa164b31a0549f35954915c41c7ff1b062efed": {
@@ -5791,7 +5791,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-09T11:29:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "ace34236dc34d2a2b751fac991d83058da872b823b9160e18963e2cef1069241": {
@@ -5803,18 +5803,18 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-09T11:29:38+00:00",
-          "lastObservedAt": "2026-12-09T11:29:38+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-09T11:29:38+00:00",
-      "lastSuccessAt": "2026-12-09T11:29:38+00:00",
+      "checkedAt": "2026-12-10T20:06:58+00:00",
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-09T17:29:38.747281+00:00",
-      "skipReason": "awaiting-aggregate"
+      "nextAttemptAt": "2026-12-11T02:06:58.301742+00:00",
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
     },
     {
       "id": "libtv-codex-plugin",
@@ -5843,7 +5843,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "1fb937d1ca38df4cb11ab64aa4aa12d8dd67f1b08eb1ad242943de3293ac18b7": {
@@ -5858,17 +5858,17 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/4ac581c3cbdaa53d0d42df85c6bf62e45600bc5f",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-10T04:32:23+00:00",
-      "lastSuccessAt": "2026-12-10T04:32:23+00:00",
+      "checkedAt": "2026-12-10T20:06:58+00:00",
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
       "status": "observed",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-10T16:32:23.995495+00:00"
+      "nextAttemptAt": "2026-12-11T08:06:58.301742+00:00"
     },
     {
       "id": "higgsfield-skills-features",
@@ -5896,7 +5896,7 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/17",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "e94edc22bd4c58b595cce1519dffeb4dacdbc6dbfa6824f483caa1ac0284f7e2": {
@@ -5910,17 +5910,17 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/15",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-10T04:32:23+00:00",
-      "lastSuccessAt": "2026-12-10T04:32:23+00:00",
+      "checkedAt": "2026-12-10T20:06:58+00:00",
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
       "status": "observed",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-10T16:32:23.995495+00:00"
+      "nextAttemptAt": "2026-12-11T08:06:58.301742+00:00"
     },
     {
       "id": "tapnow-agent-docs",
@@ -5974,10 +5974,10 @@
       "lastSuccessAt": "2026-12-10T04:32:23+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-11T04:32:23.995495+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-model-directory",
@@ -6859,10 +6859,10 @@
       "lastSuccessAt": "2026-12-10T04:32:23+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-10T10:32:23.995495+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-agent-docs",
@@ -7014,10 +7014,10 @@
       "lastSuccessAt": "2026-12-10T04:32:23+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-11T04:32:23.995495+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "aiguanchao-featured",
@@ -7034,13 +7034,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-10T04:32:23+00:00",
-      "lastSuccessAt": "2026-12-10T04:32:23+00:00",
+      "checkedAt": "2026-12-10T20:06:58+00:00",
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
       "status": "observed",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-10T16:32:23.995495+00:00"
+      "nextAttemptAt": "2026-12-11T08:06:58.301742+00:00"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7057,13 +7057,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-10T04:32:23+00:00",
-      "lastSuccessAt": "2026-12-10T04:32:23+00:00",
+      "checkedAt": "2026-12-10T20:06:58+00:00",
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
       "status": "observed",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-10T16:32:23.995495+00:00"
+      "nextAttemptAt": "2026-12-11T08:06:58.301742+00:00"
     },
     {
       "id": "renoise-plugin-releases",
@@ -7086,7 +7086,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.3",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "9abe2c853cfc51607d6df0fb561d3e771a5d5d44410f2b9575fe624ff767ef3d": {
@@ -7101,7 +7101,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.2",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "1ee6209798e29325c576735a0f586d301c39e5e7abe425a3c71b1a1542c9c0be": {
@@ -7116,7 +7116,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.1",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "c969a5d3b2a135ab215a3a0dc9c6c8f88ec63970fc47be204891ac4df16ec547": {
@@ -7131,7 +7131,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.33.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "b144e24628763370b4ad781edc2e48371034de557639fb53cb939960901f99dd": {
@@ -7146,7 +7146,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.32.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "02437bf523e5c88c580251a8deb9c38bbaa89ade11b5d7e8542ad4c10017ac6a": {
@@ -7161,7 +7161,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.1",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "1466e3c73799327a2af0c9cc40e90a4e4c603ba65f60f5f210792d9caaf1513d": {
@@ -7176,7 +7176,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "7f36d50f9e4b1e3ae24bf4817331f8a0df424400d701d18a36994f765af097b1": {
@@ -7191,7 +7191,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.30.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "54078b01c924633d165fc2c90716f8a15512ec439baa2aa685a5a29aa15aa3ff": {
@@ -7206,7 +7206,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.29.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "5d3a3683755721ec126b552cdab15d9fd171c793f9a8a5d3576d06702efa24a9": {
@@ -7221,7 +7221,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.28.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "a330b40ea36316fed704f31d7e4e99d66c01ff4e6ff1ddd687f395c9f5775724": {
@@ -7236,7 +7236,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.27.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "cb724d4c17066ba85ae2bb9a0f86ef817cd0c5a7ba1a52f5459e221b4b21b00a": {
@@ -7251,7 +7251,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.26.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "1feae4e16a6107725390b16ff00288244ded2103a0610ea20cf10cdb0d575606": {
@@ -7266,7 +7266,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.25.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "7a66bd940afee5f551bf547c662b4102d5055628f8c89718356510f8d04e3caa": {
@@ -7281,7 +7281,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.24.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "28f16d27f8f44f7f252c35ee3a17396a9f3407c407d214b5eb91f26603b3f42b": {
@@ -7296,7 +7296,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.23.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "72009abfc683ceb91a75fd559a2a760ce7d6d1c3273e04a21d958099ee89a40e": {
@@ -7311,7 +7311,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.22.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "ebe19f45601182d6433b0a3045d15f43891b7a0d5141262223023111b87dabf6": {
@@ -7326,7 +7326,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.21.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "03db1dba4c983432c1559af5bc7c42465acfcfbb5a209d21de4a895112ee3163": {
@@ -7341,7 +7341,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.20.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "e854cac9bfe5b61dbd141b6981c611fda4ef75271184e57d59dfcc1ee1eac10b": {
@@ -7356,7 +7356,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.19.0",
           "firstObservedAt": "2026-11-28T19:38:39+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "a78027d9a4653716390df647b9379d3a3ddc9796c73fafccd63aaaa268f703a9": {
@@ -7476,7 +7476,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.1",
           "firstObservedAt": "2026-11-30T15:48:33+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "8f8058e45854b6f02dc92175874247bc81a095b346515004722f5046037fc800": {
@@ -7491,7 +7491,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.36.0",
           "firstObservedAt": "2026-11-30T15:48:33+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "084354da3c760bb62668ef2a748eb852f5701e21c34d00f2f4ce440f5124292a": {
@@ -7506,7 +7506,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
           "firstObservedAt": "2026-11-30T15:48:33+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "77733779091fdd1a55de304b547e3f368a21c19ed59a5578d2909e6a295c6ebc": {
@@ -7521,7 +7521,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.34.0",
           "firstObservedAt": "2026-11-30T15:48:33+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "0e2d3e121fbfd07504a16b48e4235ce7739de83167401f6181e7c80fb6d4677e": {
@@ -7536,7 +7536,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.37.0",
           "firstObservedAt": "2026-12-01T17:18:18+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "05e262b8ae85c49fdf10700b669e32b1235abed876c8ec05aa877e77a527064a": {
@@ -7551,7 +7551,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.37.1",
           "firstObservedAt": "2026-12-04T16:18:13+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "e2c5b0652a009e036c10f844df9708092b9739609e1d50827b13f78a7c5445ca": {
@@ -7566,17 +7566,17 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.38.0",
           "firstObservedAt": "2026-12-04T23:03:17+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-10T04:32:23+00:00",
-      "lastSuccessAt": "2026-12-10T04:32:23+00:00",
+      "checkedAt": "2026-12-10T20:06:58+00:00",
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
       "status": "observed",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-10T10:32:23.995495+00:00"
+      "nextAttemptAt": "2026-12-11T02:06:58.301742+00:00"
     },
     {
       "id": "renoise-features",
@@ -7597,7 +7597,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "431c48247ba698f32ef5cbfaa4e6c60803d3ee0b30ca1a972be81eb199d882ac": {
@@ -7609,7 +7609,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "15fa52386a6e23d5fd2dc20625d372f758da45a661eb4ffc5722536e9f2d117a": {
@@ -7621,7 +7621,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "164ed9fdd85c3561600615fbdbf46a4396563bc475e748daf80019f8348edf6f": {
@@ -7633,7 +7633,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "9e2594a2a64bc247072b57c3623f0ea86c732bbc14385c048f49ffaf1c12f2bc": {
@@ -7645,7 +7645,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "376b77c35b9dbab4668f85bdf6a2be79d697a73748577ca364771d43fea21a68": {
@@ -7657,7 +7657,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "487d60eb1f6b21230f4330ef68a9bdea5dfdd5edb5c91f32dbc3768ee70da1ce": {
@@ -7669,7 +7669,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "fe5a4340d719728dd8701fd7dc26d563877ead885f6b2f2aecef20182da174af": {
@@ -7681,17 +7681,17 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-10T04:32:23+00:00",
-      "lastSuccessAt": "2026-12-10T04:32:23+00:00",
+      "checkedAt": "2026-12-10T20:06:58+00:00",
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
       "status": "observed",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-10T16:32:23.995495+00:00"
+      "nextAttemptAt": "2026-12-11T08:06:58.301742+00:00"
     },
     {
       "id": "renoise-plugin-docs",
@@ -7750,7 +7750,7 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.15；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "8d597a75760be307a6e9a6e4a8b0d551145790a6d2a5c940343dc78603442265": {
@@ -7767,7 +7767,7 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.12；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         },
         "40a5650f95de60e6612cc048c623417c70493ba62a5678c48b6c98e368e8add8": {
@@ -7784,17 +7784,17 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.17；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-12-03T17:17:55+00:00",
-          "lastObservedAt": "2026-12-10T04:32:23+00:00",
+          "lastObservedAt": "2026-12-10T20:06:58+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-10T04:32:23+00:00",
-      "lastSuccessAt": "2026-12-10T04:32:23+00:00",
+      "checkedAt": "2026-12-10T20:06:58+00:00",
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
       "status": "observed",
       "error": null,
       "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-10T16:32:23.995495+00:00"
+      "nextAttemptAt": "2026-12-11T08:06:58.301742+00:00"
     },
     {
       "id": "updream-home",
@@ -7897,7 +7897,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-10T04:32:23+00:00",
+    "checkedAt": "2026-12-10T20:06:58+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8240,27 +8240,27 @@
         "term": "TapNow",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-07T12:33:03+00:00",
+        "lastAttemptAt": "2026-12-10T20:06:58+00:00",
         "counts": {
-          "items": 1,
+          "items": 0,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 1,
+          "otherOriginalLinks": 0,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 1,
+          "exactTitleMatches": 0,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-07T12:33:03+00:00",
+        "countsObservedAt": "2026-12-10T20:06:58+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-07T12:33:03+00:00",
+        "lastSuccessAt": "2026-12-10T20:06:58+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-08T00:33:03.312654+00:00",
+        "nextAttemptAt": "2026-12-11T08:06:58.301742+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-1417910635a3c3a9\""
+        "etag": "W/\"v1-items-06210453074a4040\""
       },
       {
         "id": "libtv-aihot",
@@ -8606,25 +8606,25 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-07T00:03:03+00:00",
+        "lastAttemptAt": "2026-12-10T20:06:58+00:00",
         "counts": {
-          "items": 2,
+          "items": 6,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 2,
+          "otherOriginalLinks": 6,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 1,
+          "exactTitleMatches": 6,
           "hasNextCursor": false,
-          "selectedProductFeatures": 0,
+          "selectedProductFeatures": 1,
           "selectedModelIntegrations": 0,
-          "selectedCreatorSignals": 0
+          "selectedCreatorSignals": 1
         },
-        "countsObservedAt": "2026-12-05T23:18:14+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-12-07T00:03:03+00:00",
+        "countsObservedAt": "2026-12-10T20:06:58+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-10T20:06:58+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-08T00:03:03.280235+00:00",
+        "nextAttemptAt": "2026-12-11T20:06:58.301742+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-fe49f23411b1fd88\""
+        "etag": "W/\"v1-items-6427cd8625fe51e1\""
       },
       {
         "id": "midjourney-aipick",
@@ -9030,21 +9030,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-10T04:32:23+00:00",
-      "nextAttemptAt": "2026-12-10T04:57:23.995495+00:00"
+      "lastSuccessAt": "2026-12-10T20:06:58+00:00",
+      "nextAttemptAt": "2026-12-10T20:31:58.301742+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-10T04:32:23+00:00",
-        "nextAttemptAt": "2026-12-10T04:57:23.995495+00:00"
+        "lastSuccessAt": "2026-12-10T20:06:58+00:00",
+        "nextAttemptAt": "2026-12-10T20:31:58.301742+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-10T04:32:23+00:00",
-        "nextAttemptAt": "2026-12-10T04:57:23.995495+00:00"
+        "lastSuccessAt": "2026-12-10T20:06:58+00:00",
+        "nextAttemptAt": "2026-12-10T20:31:58.301742+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9566,113 +9566,92 @@
   },
   "semanticHotDigest": {
     "version": 2,
-    "attemptDay": "2026-12-10",
-    "fingerprint": "248abd4826af7123202807c51a32f12b4b4fc943ae22688a9a8d7e5bef9a57de",
+    "attemptDay": "2026-12-11",
+    "fingerprint": "759d2f4ff8c6d556b47027afc324bae2c7337f543d12ef9633c04e94bd1f9a3d",
     "requested": 16,
     "status": "generated",
     "groups": [
       {
         "result": {
-          "title": "Anthropic 推出 Claude 电子表格编辑 Beta 功能",
-          "summary": "据报道，Anthropic 发布了 Claude 电子表格编辑功能的 Beta 版，支持 250 多种函数，并允许用户核查数据来源及撤销修改。",
+          "title": "Google全球上线办公Gemini智能体并推Minis",
+          "summary": "据报道，Google已在全球范围内正式上线办公场景下的Gemini智能体，并同步推出了轻量化的Minis系列产品，旨在提升用户生产力。",
           "members": [
-            "AIHOT:f0cqclcxeaqzrww0s0sucjdc6"
+            "AIPick:ga8tjrrkpuaxj5zv7x4kfuwsa"
           ]
         },
         "inputs": [
           {
-            "id": "AIHOT:f0cqclcxeaqzrww0s0sucjdc6",
-            "provider": "AIHOT",
-            "itemId": "f0cqclcxeaqzrww0s0sucjdc6",
-            "title": "Anthropic 推出 Claude 电子表格编辑 Beta 功能，支持 250+ 函数",
-            "url": "https://x.com/adocomplete/status/2130825320840434089",
-            "timestamp": "2026-12-10T00:41:59.000Z",
-            "story": false,
-            "description": "Anthropic 推出 Claude 电子表格编辑功能的 Beta 版，公式保留在单元格中可核查每个数字的来源，Claude 每次改动会以轮廓高亮并支持单独撤销。右键单元格可查看修改历史，支持 250+ 函数和 Excel、CSV、Google Sheets 导入，不含宏、VBA 或实时连接数据，面向 Pro、Max、Ultra、Team 和 Enterprise 用户开放。"
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "CMU 发布 Safety Nudges 浏览器扩展以监测 AI 对话风险",
-          "summary": "据报道，CMU 团队推出 Safety Nudges 扩展，通过外部模型实时审查 ChatGPT 和 Claude 对话，提供 14 类风险的上下文警告。",
-          "members": [
-            "AIHOT:mf66px38din3f2j8w1tv5zjpx"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIHOT:mf66px38din3f2j8w1tv5zjpx",
-            "provider": "AIHOT",
-            "itemId": "mf66px38din3f2j8w1tv5zjpx",
-            "title": "CMU 推出 Safety Nudges 浏览器扩展，在 ChatGPT 和 Claude 对话中实时提示潜在风险",
-            "url": "https://blog.ml.cmu.edu/2026/12/09/safety-nudges-supporting-user-judgment-in-the-age-of-ai-chatbots/",
-            "timestamp": "2026-12-10T00:07:59.000Z",
-            "story": false,
-            "description": "CMU 团队发布 Safety Nudges，一款 Chrome 扩展，用另一个提供商的外部 LLM 审查 ChatGPT 和 Claude 的对话，按 14 类风险（含过度自信、潜在幻觉、谄媚、拟人化语言、隐私风险）给出上下文警告、风险等级和证据片段。"
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "卡兹克开源 Agent Cast 技能实现多模型协同",
-          "summary": "据报道，开发者开源了 Agent Cast 技能，允许用户在 Claude Code 等客户端中直接调用不同 Agent 进行协同，无需切换窗口。",
-          "members": [
-            "AIHOT:h0vjq2ogi3wrfrya4jbqn58gp"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIHOT:h0vjq2ogi3wrfrya4jbqn58gp",
-            "provider": "AIHOT",
-            "itemId": "h0vjq2ogi3wrfrya4jbqn58gp",
-            "title": "卡兹克开源 Agent Cast Skill，让 Claude、GPT 和 Gemini 在原客户端里互相派活协同",
-            "url": "https://mp.weixin.qq.com/s/DJbTeSLYLn3qVMPA2O_5_g",
-            "timestamp": "2026-12-09T23:56:00.000Z",
-            "story": false,
-            "description": "作者开源了名为 Agent Cast 的 Skill（MIT 协议，地址 https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast），让用户在 Claude Code、Codex、Antigravity 等原有 Agent 客户端中用一句话调用其他 Agent 协同，无需切换窗口复制粘贴。"
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "OpenClaw 12.6+ 版本支持直连 Gemini 4 模型",
-          "summary": "据报道，OpenClaw 宣布其 12.6 及以上版本支持通过 Google AI Ultra 订阅直连 Gemini 4 模型，无需额外配置 API Key。",
-          "members": [
-            "AIHOT:sn59cjcw6fhpxaeobr1owdcxy"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIHOT:sn59cjcw6fhpxaeobr1owdcxy",
-            "provider": "AIHOT",
-            "itemId": "sn59cjcw6fhpxaeobr1owdcxy",
-            "title": "OpenClaw 12.6+ 支持 Google AI Ultra 订阅直连 Gemini 4 模型",
-            "url": "https://x.com/openclaw/status/2130793311766233305",
-            "timestamp": "2026-12-09T22:34:48.000Z",
-            "story": false,
-            "description": "OpenClaw 宣布 12.6+ 版本正式支持在产品内直接使用 Google AI Ultra 订阅，并获得 GoogleDeepMind 官方支持。用户可直接用 Gemini 4 模型，无需 API key，目前以 pilot 形式提供，采用独立用量额度，只需 Sign in with Google 登录。"
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "MiniMax 开源 MFlashKV 成本降幅争议分析",
-          "summary": "据上游摘要，有分析指出 MiniMax 开源的 MFlashKV 论文中 99.4% 的成本降幅并非直接结论，而是基于存储单价差异的推算。",
-          "members": [
-            "AIPick:uekivbfb7vr0iq63kwfuc8tw5"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:uekivbfb7vr0iq63kwfuc8tw5",
+            "id": "AIPick:ga8tjrrkpuaxj5zv7x4kfuwsa",
             "provider": "AIPick",
-            "itemId": "uekivbfb7vr0iq63kwfuc8tw5",
-            "title": "拆解MiniMax开源MFlashKV：99.4%成本降幅从哪来",
-            "url": "https://www.douyin.com/video/7717488653580688866",
-            "timestamp": "2026-12-10T01:57:32.000Z",
+            "itemId": "ga8tjrrkpuaxj5zv7x4kfuwsa",
+            "title": "Google全球上线办公Gemini智能体并推Minis",
+            "url": "https://aipick.news/story/798d1ad7-e9fb-4d80-addf-18d646baffd4",
+            "timestamp": "2026-12-10T18:49:39.000Z",
+            "story": true,
+            "description": ""
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "英国上诉法院裁定Stability AI模型权重不构成侵权",
+          "summary": "据上游摘要，英国上诉法院驳回了Getty Images的上诉，裁定Stable Diffusion的模型权重本身不属于侵权副本，因其不含受版权保护作品的实质部分。",
+          "members": [
+            "AIHOT:qptzuzx8wen36lzz4u79w4n72"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIHOT:qptzuzx8wen36lzz4u79w4n72",
+            "provider": "AIHOT",
+            "itemId": "qptzuzx8wen36lzz4u79w4n72",
+            "title": "英国上诉法院裁定 Getty 诉 Stability AI 败诉，模型权重本身不构成侵权副本",
+            "url": "https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/",
+            "timestamp": "2026-12-10T19:01:31.000Z",
             "story": false,
-            "description": "作者核查MiniMax开源的MFlashKV论文与仓库，指出网传99.4%成本降幅并非论文结论，而是用显存与固态硬盘单价相除得出的存储单价差。论文实测显示，显存压满时该方案比最强内存方案多跑两成吞吐，而全放显存的方案吞吐掉到原来的十几分之一；不做重训直接套用，性能掉一半还多。"
+            "description": "英国英格兰及威尔士上诉法院一致驳回 Getty Images 的上诉，认定 Stable Diffusion 导入英国的模型权重不属于侵权副本。理由是英国 1988 年版权法的进口与分发条款一般只适用于实体物，且模型本身既不含完整照片也不含其实质性部分。法院同时强调，若模型被证明存储了受版权作品，或预装在设备上进口，结果可能不同。"
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "Google发布Gemini Transcribe语音转写模型",
+          "summary": "据报道，Google发布了Gemini Transcribe Live 1和Gemini Transcribe 1两款语音转写模型，标志着其采用了全新的Gemini Audio命名体系。",
+          "members": [
+            "AIHOT:nzxyrbu2dkgzh74kwba92j9f6"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIHOT:nzxyrbu2dkgzh74kwba92j9f6",
+            "provider": "AIHOT",
+            "itemId": "nzxyrbu2dkgzh74kwba92j9f6",
+            "title": "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转写模型",
+            "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+            "timestamp": "2026-12-10T17:00:00.000Z",
+            "story": false,
+            "description": "Google 发布 Gemini Transcribe Live 1 和 Gemini Transcribe 1 两款语音转写模型，是其首个采用新命名体系的 Gemini Audio 模型。"
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "Ai2与Google Cloud合作预训练下一代Olmo模型",
+          "summary": "据报道，Ai2正与Google Cloud展开合作，利用TPU算力资源进行下一代Olmo模型的预训练工作，以推动开源大模型的发展。",
+          "members": [
+            "AIPick:efkjk4a879bypcrfaswgsy2a3"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIPick:efkjk4a879bypcrfaswgsy2a3",
+            "provider": "AIPick",
+            "itemId": "efkjk4a879bypcrfaswgsy2a3",
+            "title": "Ai2与Google Cloud用TPU预训练下一代Olmo",
+            "url": "https://aipick.news/story/420604df-66bd-4ca7-ba5e-8e4704af345f",
+            "timestamp": "2026-12-10T15:05:52.000Z",
+            "story": true,
+            "description": ""
           }
         ]
       }
@@ -18533,7 +18512,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 18,
+    "successfulThisRun": 12,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18541,13 +18520,14 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "awaiting-aggregate": 1,
+      "awaiting-aggregate": 6,
+      "interval-cooldown": 1,
       "navigation-only": 12,
-      "read-success": 18,
+      "read-success": 12,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 18,
-    "newObservedRecords": 1,
+    "attemptedDirectSources": 12,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -18555,13 +18535,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-10T04:32:52+00:00",
+    "checkedAt": "2026-12-10T20:08:31+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-10T04:31:55+00:00",
-        "itemsValidatedAt": "2026-12-10T04:31:55+00:00",
+        "fetchedAt": "2026-12-10T20:06:30+00:00",
+        "itemsValidatedAt": "2026-12-10T20:06:30+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18569,8 +18549,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-10T04:31:55+00:00",
-        "itemsValidatedAt": "2026-12-10T04:31:55+00:00",
+        "fetchedAt": "2026-12-10T20:06:30+00:00",
+        "itemsValidatedAt": "2026-12-10T20:06:30+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18582,11 +18562,11 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 21,
+        "originalCount": 19,
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 3,
+        "hotSourceMentionCount": 2,
         "status": "original-observed"
       },
       {
@@ -18652,7 +18632,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 9,
+        "hotSourceMentionCount": 8,
         "status": "original-observed"
       },
       {
@@ -18668,11 +18648,11 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 4,
+        "originalCount": 3,
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 1,
+        "hotSourceMentionCount": 0,
         "status": "original-observed"
       },
       {
@@ -18688,7 +18668,7 @@
         "id": "youtube",
         "label": "YouTube",
         "role": "social",
-        "originalCount": 2,
+        "originalCount": 3,
         "providers": [
           "AIPick"
         ],
@@ -18746,7 +18726,7 @@
     "policy": "Distinct recent selected original-link pointers in available snapshots, not direct platform access, verified update facts or exhaustive coverage. Hot source-name mentions are separate; zero is no sample observation, not an outage."
   },
   "competitorGapDiagnostics": {
-    "day": "2026-12-10",
+    "day": "2026-12-11",
     "brands": [
       {
         "brand": "Higgsfield",
@@ -18775,9 +18755,12 @@
         "readableOfficialSources": 2,
         "freshOfficialReads": 2,
         "configuredQueries": 2,
-        "freshAggregateProviders": [],
+        "freshAggregateProviders": [
+          "AIPick"
+        ],
         "gaps": [
-          "aggregate-query-incomplete"
+          "aggregate-query-incomplete",
+          "no-relevant-aggregate-sample"
         ]
       },
       {
