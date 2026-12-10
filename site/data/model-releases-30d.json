@@ -2,9 +2,9 @@
   "schema": "model-release-digest/v2",
   "sourceOfTruth": "site/data/models.json",
   "windowDays": 30,
-  "windowStart": "2026-11-10",
-  "windowEnd": "2026-12-09",
-  "updatedAt": "2026-12-09T13:33:31Z",
+  "windowStart": "2026-11-11",
+  "windowEnd": "2026-12-10",
+  "updatedAt": "2026-12-10T04:32:23Z",
   "categories": [
     "video",
     "image",
@@ -404,36 +404,6 @@
       "modelVersionId": "gemini-4-hydrogen",
       "evidenceType": "official-release",
       "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "minimax-h3-image-20261111-minimax-h3-image",
-      "publishedAt": "2026-11-10",
-      "category": "image",
-      "vendor": "MiniMax",
-      "modelName": "MiniMax H3-Image",
-      "summary": "开源权重图像模型，支持文生图、参考图生成和图像编辑；官方介绍支持 4K 生成。",
-      "access": "开放权重，可通过 MiniMax API、MiniMax Code 和海螺使用",
-      "url": "https://minimax.cn/blog/minimax-h3-image",
-      "sourceName": "MiniMax 中文首发公告",
-      "modelFamilyId": "minimax-h3-image",
-      "modelVersionId": "minimax-h3-image",
-      "evidenceType": "official-release",
-      "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "gemini-gemini-4-carbon-20261110",
-      "publishedAt": "2026-11-10",
-      "category": "llm",
-      "vendor": "Google",
-      "modelName": "Gemini 4 Carbon",
-      "summary": "长程推理型号，11 月 10 日面向更广泛的开发者与企业正式开放。",
-      "access": "付费 Gemini API 可用，Google AI Ultra 按渠道开放，官方未提供公开权重",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
-      "sourceName": "Google 官方公告",
-      "modelFamilyId": "gemini",
-      "modelVersionId": "gemini-4-carbon",
-      "evidenceType": "official-release",
-      "verifiedAt": "2026-11-25"
     }
   ],
   "verifiedStages": [
@@ -509,7 +479,7 @@
     }
   ],
   "researchFocus": {
-    "asOf": "2026-12-09",
+    "asOf": "2026-12-10",
     "competitorUpdates": [
       {
         "id": "a0f302ab47439fe3b276f21fc4a6bf90627a159cefaf8d3c14d242875a43fe98",
@@ -518,18 +488,24 @@
         "title": "Higgsfield Arena",
         "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
         "basis": "Higgsfield Arena是一个基于盲测对比的视频模型公开排名平台，由专业评审团对模型生成的视频进行评分。"
-      },
-      {
-        "id": "470ff29badfc96388fee0ab277c16a7ea5f9cfa8fd535e425a580016fd35621e",
-        "day": "2026-12-03",
-        "brand": "Higgsfield",
-        "title": "FLUX 3.1 Image",
-        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "FLUX 3.1 Image是Black Forest Labs推出的图像生成与编辑模型，支持区域编辑、对象移动及多参考图一致性保持。"
       }
     ]
   },
   "pending": [
+    {
+      "id": "cc8f6b1eca4a2689ab",
+      "category": "image",
+      "vendor": "Midjourney",
+      "title": "V9",
+      "summary": "官方版本文档记载的发布或开放阶段；不是自动确认首发。",
+      "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+      "sourceName": "Midjourney 官方更新目录",
+      "publishedAt": "2026-12-09T00:00:00Z",
+      "discoveredAt": "2026-12-10T04:31:56Z",
+      "modelFamilyId": "midjourney",
+      "updateType": "model-card",
+      "verificationStatus": "pending"
+    },
     {
       "id": "9fccf412d3d725eece",
       "category": "image",
@@ -825,20 +801,6 @@
       "discoveredAt": "2026-11-26T12:21:41Z",
       "modelFamilyId": "qwen",
       "updateType": "model-card",
-      "verificationStatus": "pending"
-    },
-    {
-      "id": "ef456e7b07534100f9",
-      "category": "audio",
-      "vendor": "ElevenLabs",
-      "title": "Introducing Scribe v3 and v3 Live, our most accurate speech to text models",
-      "summary": "Scribe v3 and Scribe v3 Live are our most accurate speech to text models for recorded and realtime audio, with 27% fewer word errors than Scribe v2.",
-      "url": "https://elevenlabs.io/blog/scribe-v3",
-      "sourceName": "ElevenLabs 官方 RSS",
-      "publishedAt": "2026-11-10T12:00:00Z",
-      "discoveredAt": "2026-11-26T17:14:35Z",
-      "modelFamilyId": "eleven-scribe",
-      "updateType": "release",
       "verificationStatus": "pending"
     }
   ]

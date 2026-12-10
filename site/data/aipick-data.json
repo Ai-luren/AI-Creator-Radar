@@ -6,13 +6,335 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-09T13:32:58+00:00",
-  "checkedAt": "2026-12-09T13:32:58+00:00",
+  "fetchedAt": "2026-12-10T04:31:55+00:00",
+  "checkedAt": "2026-12-10T04:31:55+00:00",
   "etags": {
-    "items": "W/\"v1-items-2f45451a1d364a3c\"",
-    "hotTopics": "W/\"v1-hot-b63934deac166aea\""
+    "items": "W/\"v1-items-fa5f243e760915f8\"",
+    "hotTopics": "W/\"v1-hot-b6c4e6454dfa637d\""
   },
   "items": [
+    {
+      "id": "lnxubwks64r6xhsmxgxg3npug",
+      "title": "实测 Seed Audio 1.5：只给画面就能生成卡点音效，还测了配音、翻译和声音分离",
+      "originalTitle": "实测SeedAudio1.5：只给画面，音效居然精准卡点！？ 刚出的SeedAudio1.5好用吗？音效+配音+翻译+声音分离一条测完 ~ #AI教程 #干货分享 #即梦AI #真实生活分享计划 #AI创作浪潮计划",
+      "summary": "作者实测刚发布不久的 Seed Audio 1.5，去掉原片声音只给画面、提示词仅写“根据画面增加音效”，模型能按画面内容生成对应音效并精准卡点。改用带时间戳的详细提示词后，作者称基本能 95% 还原原片音效和卡点，但撞车等细节仍与原片有差别。作者还测试了配音、视频翻译和声音分离，配音的情绪与口型对得较准，翻译能保持原音色和情绪，声音分离可拆出人声、音效和背景音乐。",
+      "source": {
+        "name": "抖音 · 热点搜「Seed Audio 1.5」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/lnxubwks64r6xhsmxgxg3npug",
+        "original": "https://www.douyin.com/video/7717293684882001206"
+      },
+      "publishedAt": "2026-12-09T13:21:19.000Z",
+      "discoveredAt": "2026-12-10T04:25:15.044Z",
+      "category": "tip",
+      "score": 72,
+      "selected": true,
+      "reason": "作者用同一段画面去掉原声后让 Seed Audio 1.5 重新配音效，简写提示词与带时间戳提示词两版效果差异明显，适合做前后对比实测。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/lnxubwks64r6xhsmxgxg3npug"
+      }
+    },
+    {
+      "id": "uekivbfb7vr0iq63kwfuc8tw5",
+      "title": "拆解MiniMax开源MFlashKV：99.4%成本降幅从哪来",
+      "originalTitle": "minimax开源Mflashkv 全网在传的那个 99.4%到底从哪来的，一个视频给你讲清楚#minimax #mflash #开源 #kv #kvcache",
+      "summary": "作者核查MiniMax开源的MFlashKV论文与仓库，指出网传99.4%成本降幅并非论文结论，而是用显存与固态硬盘单价相除得出的存储单价差。论文实测显示，显存压满时该方案比最强内存方案多跑两成吞吐，而全放显存的方案吞吐掉到原来的十几分之一；不做重训直接套用，性能掉一半还多。",
+      "source": {
+        "name": "抖音 · 热点搜「MFlashKV」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/uekivbfb7vr0iq63kwfuc8tw5",
+        "original": "https://www.douyin.com/video/7717488653580688866"
+      },
+      "publishedAt": "2026-12-10T01:57:32.000Z",
+      "discoveredAt": "2026-12-10T04:25:14.531Z",
+      "category": "tip",
+      "score": 58,
+      "selected": true,
+      "reason": "作者逐项核对论文与开源仓库，拆解99.4%这个数字的来源，并指出重训代价和硬件限制，适合做一次数据溯源式解读。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/uekivbfb7vr0iq63kwfuc8tw5"
+      }
+    },
+    {
+      "id": "louystfis3ln4km7b38izdt7a",
+      "title": "用 Flova 的 Seed Audio 1.5 技能给 AI 视频重配人声与英文配音",
+      "originalTitle": "专业级AI配音教学，一句话拯救废片！超低成本轻松上手！#Flova15 #Flova精选作者团 #SeedAudio #AIGC #ai教程",
+      "summary": "作者演示在 Flova 中调用 Seed Audio 1.5 人声精修师 skill，把原素材拖入后由 Agent 逐帧分析画面、分离音视频并自动写提示词，重新生成情绪更浓的配音，同时保留原台词、人物和音色。同一段短片还用 Seed Audio 1.5 多语言配音 skill 换成英文配音，保留原配音的情绪与音色，作者称翻译场景积分消耗是前一案例的一半、一条视频花费不到 1 块钱。",
+      "source": {
+        "name": "抖音 · 热点搜「Seed Audio 1.5」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/louystfis3ln4km7b38izdt7a",
+        "original": "https://www.douyin.com/video/7717224355218211046"
+      },
+      "publishedAt": "2026-12-09T08:51:54.000Z",
+      "discoveredAt": "2026-12-10T00:24:13.060Z",
+      "category": "tip",
+      "score": 63,
+      "selected": true,
+      "reason": "用同一段画面演示 Seed Audio 1.5 人声精修与多语言配音两个 skill，对比改前改后的情绪和外语自然度，并点出单条成本几毛到一块。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/louystfis3ln4km7b38izdt7a"
+      }
+    },
+    {
+      "id": "fumie0fjs8drb0w58438r0yt4",
+      "title": "用MiniMax Code桌面端配M4模型，一句话生成四类视频",
+      "originalTitle": "一句话让AI连出四条大片 不出镜不剪辑，一句话让AI连出四支大片。用MiniMax Code桌面端配M4模型，MG宣传片、科普复刻、旧文变视频、纯代码3D镜头全搞定。#AI视频 #vibemotion #MiniMax #代码做视频 #AI工具",
+      "summary": "作者演示用MiniMax Code桌面端搭配MiniMax新上线的M4模型，通过写代码渲染视频，完成MG宣传片、科普片复刻、旧文转视频和纯代码3D镜头四类任务。作者称该玩法主要调用本机配置，成本极低，准备只需新建空文件夹、选M4并把推理强度拉到high。文中提到M4是3T参数大模型，采用自研稀疏注意力架构，部署在国产芯片上。",
+      "source": {
+        "name": "抖音 · 热点搜「MiniMax开源M4」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/fumie0fjs8drb0w58438r0yt4",
+        "original": "https://www.douyin.com/video/7717202209558282211"
+      },
+      "publishedAt": "2026-12-09T07:25:58.000Z",
+      "discoveredAt": "2026-12-09T20:27:11.803Z",
+      "category": "tip",
+      "score": 72,
+      "selected": true,
+      "reason": "作者用MiniMax Code桌面端配M4实测四种代码做视频玩法，可照着复刻MG宣传片和旧文转视频的完整流程。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/fumie0fjs8drb0w58438r0yt4"
+      }
+    },
+    {
+      "id": "dkeglkepevj70chqludrftfgl",
+      "title": "MiniMax-M4 全方位实测：前端渲染 299 万店铺城市，后端 Agentic Coding 达 11507 QPS",
+      "originalTitle": "MiniMax 打了个翻身仗? MiniMax-M4 实测! 给大家带来 MiniMax-M4 全方位实测! 本期用 MiniMax-M4 结合 OpenStreetMap 数据给大家搓了一整座塞满 299 万间店铺的城市, 并且同屏渲染完全不掉帧! 直接说本次测试结论, MiniMax-M4 这次是真的打了个翻身仗, 迈入了国模第一梯队! 前端画面和审美非常在线, 硬核后端 Agentic Coding 测试更是一路飙到 11507 QPS 拿下国模 SOTA, 距离 Claude Opus 5.5 仅差 2.5%! 但测下来暴露的短板也很明显: 思考强度开到 max 会触发雷霆大思考, 128K 上下文都跑不完我的 one-shot 任务, 以及在 Agent 测试中也发现了一些不足. 那么这个模型性能究竟怎样? 请看视频! #minimaxm4 #minimax #国产大模型 #AgenticCoding #AIAgent",
+      "summary": "作者对 MiniMax-M4 做了前端与后端 Agentic Coding 全方位实测，用 OpenStreetMap 数据生成约 299 万间店铺的城市并同屏渲染不掉帧。",
+      "source": {
+        "name": "抖音 · 热点搜「MiniMax开源M4」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/dkeglkepevj70chqludrftfgl",
+        "original": "https://www.douyin.com/video/7717206810205130022"
+      },
+      "publishedAt": "2026-12-09T07:43:56.000Z",
+      "discoveredAt": "2026-12-09T20:27:11.758Z",
+      "category": "tip",
+      "score": 71,
+      "selected": true,
+      "reason": "作者用 OpenStreetMap 数据让 MiniMax-M4 生成 299 万间店铺的城市并同屏渲染，可拍成前后端实测对比，重点看 QPS 曲线和 Agent 指挥交通的失误。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/dkeglkepevj70chqludrftfgl"
+      }
+    },
+    {
+      "id": "h3km9xywhcy084py1hekgwj85",
+      "title": "创作者用即梦SeedAudio1.5为无声短片直出音效、配音与BGM",
+      "originalTitle": "本篇音频由即梦SeedAudio1.5制作， 建议佩戴耳机观看哦~ 有幸参与了即梦SeedAudio1.5的内测活动，做了一个梦核风格的概念短片。 整个片子所有的声音设计包括音效，bgm,台词配音都是SeedAudio1.5完成的。 我的工作流是在无声版本的成片剪完以后直接拿无声成片+提示词出的音频。为了保证音轨的效果，音效+台词和bgm是单独进行生成的。 但是效果真的非常惊艳！因为我一共就生成了两次，每次都是直出64S的音频。单次积分64，两次积分加起来是128，用来做概念类的短片已经很够了。 #即梦SeedAudio1点5全能配音 #即梦AI创作者成长计划 #抖音精选APP #Ai创作浪潮计划",
+      "summary": "创作者李阿孚aigc参与即梦SeedAudio1.5内测，用该模型为梦核风格概念短片完成全部声音设计，包括音效、BGM和台词配音。其工作流是先剪完无声成片，再用无声成片加提示词生成音频，音效加台词与BGM分开生成以保证音轨效果。作者共生成两次，每次直出64S音频，单次消耗64积分，两次共128积分。",
+      "source": {
+        "name": "抖音 · 热点搜「Seed Audio 1.5」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/h3km9xywhcy084py1hekgwj85",
+        "original": "https://www.douyin.com/video/7717272109748341736"
+      },
+      "publishedAt": "2026-12-09T11:57:13.000Z",
+      "discoveredAt": "2026-12-09T20:23:12.218Z",
+      "category": "ai-products",
+      "score": 58,
+      "selected": true,
+      "reason": "作者用即梦SeedAudio1.5给无声成片直出64秒音频，音效、台词和BGM分开生成，适合演示这套配音工作流。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/h3km9xywhcy084py1hekgwj85"
+      }
+    },
+    {
+      "id": "s399eprv2c1a8w0hh1257pmdo",
+      "title": "DFlash2实测：8G显卡上大模型从56提速到86 tok/s的调参与踩坑",
+      "originalTitle": "DFlash2一次讲透：8G显卡56→86tok/s 没换硬件、没重装系统，只动了一个草稿包：原理、和 MTP 的区别、实测提速账、5 个真实的坑，一次讲透。#大模型 #DFlash2 #QWEN4 #STRATA",
+      "summary": "作者在4060Ti 8G显卡上实测DFlash2，不换硬件、不换模型，只调参数并加装一个200多兆的草稿包，日常对话速度从每秒56个token提升到86个。DFlash2是独立打包的草稿小模型，加载约占用400兆显存，不占主模型专家槽，与占用0.9至1G显存、需从专家槽扣减的MTP草稿头不同。",
+      "source": {
+        "name": "抖音 · 热点搜「Transcribe 2」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/s399eprv2c1a8w0hh1257pmdo",
+        "original": "https://www.douyin.com/video/7717180584296041763"
+      },
+      "publishedAt": "2026-12-09T06:02:12.000Z",
+      "discoveredAt": "2026-12-09T20:21:11.905Z",
+      "category": "tip",
+      "score": 67,
+      "selected": true,
+      "reason": "作者在4060Ti 8G上实测DFlash2草稿包，给出56到86 tok/s的提速账和5个踩坑，适合照着复现这套调参流程。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/s399eprv2c1a8w0hh1257pmdo"
+      }
+    },
+    {
+      "id": "b3mb4446l57n1n485g0nk22dd",
+      "title": "李飞飞World Labs宣布Atlas世界模型2027年初开源并公布技术报告",
+      "originalTitle": "李飞飞的3D世界模型，要开源了",
+      "summary": "World Labs宣布将于2027年初开放世界模型Atlas的代码和模型权重，并公布完整技术报告。Atlas于今年9月发布、11月向用户开放，可执行世界生成、重建和模拟任务，最终版本为140亿参数、32层Transformer，原生训练上下文约46万Token，可容纳128个720p画面。",
+      "source": {
+        "name": "公众号 · 智东西"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/b3mb4446l57n1n485g0nk22dd",
+        "original": "http://mp.weixin.qq.com/s?__biz=MzA4MTQ4NjQzMw==&mid=2652816259&idx=2&sn=926fafd7fa7aaf9925622c703bab8736&chksm=854f55dc8377d534deada1dd4c26a96b7b5fda8c0def1b5c354c4143b3a41b815bec6ac01b0e&scene=126&sessionid=0#rd"
+      },
+      "publishedAt": "2026-12-09T11:30:09.000Z",
+      "discoveredAt": "2026-12-09T16:35:40.537Z",
+      "category": "ai-models",
+      "score": 78,
+      "selected": true,
+      "reason": "原文给出了Atlas技术报告的架构细节和Orbia评测第一的成绩，适合结合官方样片讲解世界模型如何从单图生成多视角场景。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/b3mb4446l57n1n485g0nk22dd"
+      }
+    },
+    {
+      "id": "lfn0264cwtb3b1zxou949ag2s",
+      "title": "MiniMax M4 与 GPT 6.2 同题盲测：前端动态字体与千级并发后端对比",
+      "originalTitle": "MiniMaxM4到底什么水平看看谁更强 #minimaxm4 #gpt",
+      "summary": "作者用同一句提示词让 MiniMax M4 和 GPT 6.2 Astra 分别做前端动态字体短片和后端限量票并发测试，并做盲测对比。前端一轮中作者认为 M4 的满幅撞色硬切与立体折纸更有冲击力，GPT 6.2 的三维金属与光学标尺偏克制；后端 50 张票打 1000 个并发请求，两边都做到 0 超卖、0 报错，重启查库一单没丢。",
+      "source": {
+        "name": "抖音 · 热点搜「MiniMax开源M4」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/lfn0264cwtb3b1zxou949ag2s",
+        "original": "https://www.douyin.com/video/7717163463726876849"
+      },
+      "publishedAt": "2026-12-09T04:55:37.000Z",
+      "discoveredAt": "2026-12-09T16:26:10.237Z",
+      "category": "ai-models",
+      "score": 62,
+      "selected": true,
+      "reason": "作者用同一提示词让 MiniMax M4 与 GPT 6.2 分别做前端动态字体和后端千级并发，盲测揭晓两边差异，适合剪成对比实测。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/lfn0264cwtb3b1zxou949ag2s"
+      }
+    },
+    {
+      "id": "drykbu9dgz4ryzbkntyqs3xcq",
+      "title": "实测 magi-2 与 s2.5：提示词遵循更稳，画质与动作控制仍有差距",
+      "originalTitle": "真实测评！新晋黑马magi-2是否好用 #magi-2 #测评 #ai干货分享 #AI创作浪潮计划#AI视频教学",
+      "summary": "作者用四类画面实测 AI 视频模型 magi-2，并与 s2.5 横向对比。magi-2 对提示词和时间轴的理解更准确，中文文字生成基本够用，但长时间生成时画质和分辨率波动明显，打戏动作偏僵硬，爆炸、光效等特效弱于 s2.5。作者认为 s2.5 综合能力仍略胜一筹，magi-2 的优势在于价格划算，适合刚入局 AIGC 的人练手。",
+      "source": {
+        "name": "抖音 · 热点搜「Transcribe 2」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/drykbu9dgz4ryzbkntyqs3xcq",
+        "original": "https://www.douyin.com/video/7717266656904902827"
+      },
+      "publishedAt": "2026-12-09T11:36:04.000Z",
+      "discoveredAt": "2026-12-09T16:20:10.661Z",
+      "category": "ai-products",
+      "score": 58,
+      "selected": true,
+      "reason": "作者用同一批提示词把 magi-2 与 s2.5 在提示词遵循、文字还原、多人站位、动作控制和真人质感上逐项对比，适合做效果对比类实测。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/drykbu9dgz4ryzbkntyqs3xcq"
+      }
+    },
+    {
+      "id": "w9ed2l3bq1mkidk0h54fpi53e",
+      "title": "用维基百科 AI 写作特征页给 ChatGPT 去 AI 味：3 个提示词与禁用短语清单",
+      "originalTitle": "ChatGPT leaves fingerprints on everything you write 🔍 Wikipedia's editors wrote down every sign of AI writing, and the list is public. Hand ChatGPT that page and tell it not to do any of it. The 3 prompts + the banned-phrases list: link in bio 💅 #chatgpt #aiwriting #chatgptprompts #aitools",
+      "summary": "博主 Brooke Wright 演示了一套让 ChatGPT 写得更像真人的方法：先要求它此后把文本写得像本人而非 AI，再在同一对话中引用维基百科记录 AI 写作特征的页面，让它覆盖内容问题、语言习惯和聊天机器人式措辞等所有模式，最后把整套要求固化成名为 humanizer 的可复用 skill。她称这样每封邮件、配文和提案都会更像本人写的，完整指南和禁用短语清单需在评论区留言获取。",
+      "source": {
+        "name": "TikTok · 搜「chatgpt」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/w9ed2l3bq1mkidk0h54fpi53e",
+        "original": "https://www.tiktok.com/@brooke_wrightmode/video/7717087476883426580"
+      },
+      "publishedAt": "2026-12-09T00:00:51.000Z",
+      "discoveredAt": "2026-12-09T16:09:11.432Z",
+      "category": "tip",
+      "score": 58,
+      "selected": true,
+      "reason": "视频演示了把维基百科的 AI 写作特征页喂给 ChatGPT 并固化成可复用 skill 的完整流程，适合照着录屏复现这套去 AI 味提示词。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/w9ed2l3bq1mkidk0h54fpi53e"
+      }
+    },
+    {
+      "id": "x5j1wia39i9xie5tbke6ys3tn",
+      "title": "ElevenLabs 推出桌面应用 ElevenAI，会议记录可接入企业 AI 工具",
+      "originalTitle": "Link in bio to sign up for early access! @ElevenLabs just launched ElevenAI, a desktop app that helps people and AI agents work together. It captures meeting conversations and makes that context available to AI tools your company approves. It also handles dictation across apps, supports 90+ languages, and turns meetings into summaries, action items, and follow-up email drafts ready to send. It runs on Scribe v3, ElevenLabs’ most accurate speech-to-text model. And for names or technical terms it might miss, teams can add their own words to a shared dictionary. AI agents are only as useful as the context they get, and a lot of that context is spoken in meetings.",
+      "summary": "ElevenLabs 推出桌面应用 ElevenAI，用于让员工与 AI 智能体协同工作，目前开放早期访问申请。该应用可记录线上或线下会议并区分发言人，生成摘要、待办事项和跟进邮件草稿，还支持在任意应用中按住快捷键口述，覆盖 90 多种语言。它基于 ElevenLabs 语音转文字模型 Scribe v3，团队可向共享词典添加专有名词，笔记可保存在本地并由企业决定哪些 AI 工具可读取。",
+      "source": {
+        "name": "TikTok · Rowan Cheung"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/x5j1wia39i9xie5tbke6ys3tn",
+        "original": "https://www.tiktok.com/@rowancheung/video/7717352179056528670"
+      },
+      "publishedAt": "2026-12-09T17:08:05.000Z",
+      "discoveredAt": "2026-12-09T20:16:12.333Z",
+      "category": "ai-products",
+      "score": 58,
+      "selected": true,
+      "reason": "ElevenLabs 新桌面应用 ElevenAI 的会议转写与口述功能已开放早期访问，适合演示会议记录自动生成摘要和待办的实际流程。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/x5j1wia39i9xie5tbke6ys3tn"
+      }
+    },
+    {
+      "id": "bf61026u7ilfrpbjlwetqzkpa",
+      "title": "Futurepedia 实测 Claude、Gemini 与 ChatGPT 生成动态图形",
+      "originalTitle": "AI Motion Graphics Showdown: Claude vs Gemini vs ChatGPT",
+      "summary": "Futurepedia 用同样的五个挑战分别测试 Claude、Gemini 和 ChatGPT 从提示词生成动态图形的能力，所有结果都由单条提示词生成代码完成。",
+      "source": {
+        "name": "Futurepedia"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/bf61026u7ilfrpbjlwetqzkpa",
+        "original": "https://www.youtube.com/watch?v=5ZipC9Qd5Ns"
+      },
+      "publishedAt": "2026-12-09T15:04:38.000Z",
+      "discoveredAt": "2026-12-09T16:00:07.177Z",
+      "category": "tip",
+      "score": 58,
+      "selected": true,
+      "reason": "作者用同一组五个挑战分别跑 Claude、Gemini 和 ChatGPT，全部结果由单条提示词生成代码完成，适合做三方同题效果与耗时对比。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/bf61026u7ilfrpbjlwetqzkpa"
+      }
+    },
+    {
+      "id": "in7fftz273c35f24z80o6qz0u",
+      "title": "HappyWan 对比 Seedance 2.5：一次直出 45 秒视频效果实测",
+      "originalTitle": "你敢信？ Seedance 2.5 终于迎来正面硬刚的对手！一次直出 45 秒的新模型 HappyWan 。 #Flovaai #flova #AIGC #seedance",
+      "summary": "作者用同一提示词对比新视频模型 HappyWan 与 Seedance 2.5，在巨兽打斗、大片质感、女团舞蹈三组画面中，HappyWan 在画质、大场景张力和多人一致性上不输 Seedance 2.5，部分片段更稳。HappyWan 可一次直出 45 秒，最多支持 70 个参考素材，成本约为 Seedance 2.5 的一半，目前在 Flova 可会员七天零积分畅用。",
+      "source": {
+        "name": "抖音 · 话题 #Seedance"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/in7fftz273c35f24z80o6qz0u",
+        "original": "https://www.douyin.com/video/7716833016655531302"
+      },
+      "publishedAt": "2026-12-08T11:34:31.000Z",
+      "discoveredAt": "2026-12-09T15:54:42.219Z",
+      "category": "ai-models",
+      "score": 58,
+      "selected": true,
+      "reason": "作者用同一提示词对比 Seedance 2.5 与 HappyWan 在巨兽打斗、大片质感、女团舞蹈三组画面的效果，可参考这种同题横评拍法。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/in7fftz273c35f24z80o6qz0u"
+      }
+    },
     {
       "id": "d41pk439vttdhgh6tbp7zfy8w",
       "title": "Greg Isenberg 拆解 AI Agent 七步实战方法：把想法写成文件",
@@ -359,348 +681,26 @@
       }
     },
     {
-      "id": "a24o72bx4sawzcqhqs65v6ips",
-      "title": "MiniMax Code 开源：省 57% token、不绑定模型，附 53 页技术报告解读",
-      "originalTitle": "MiniMax Code 今日开源：省 57% token、不绑定模型... 附技术报告解读",
-      "summary": "MiniMax 开源了 MiniMax Code，包含桌面端和 CLI，采用 MIT 协议，不绑定模型，可接入 Zed、JetBrains 和 Neovim 的 ACP 服务，并放出 53 页技术报告。",
-      "source": {
-        "name": "公众号 · 赛博禅心"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/a24o72bx4sawzcqhqs65v6ips",
-        "original": "http://mp.weixin.qq.com/s?__biz=MzkzNDQxOTU2MQ==&mid=2247523532&idx=1&sn=75023ef5f7e2dae177c7dc3d415c9843&chksm=c37313ba3ad00e10428a1b54f47736b2cf7bed80d9781175cabcb5c66a5b6e11ddfcb3c1551e&scene=126&sessionid=0#rd"
-      },
-      "publishedAt": "2026-12-09T06:05:38.000Z",
-      "discoveredAt": "2026-12-09T10:33:42.386Z",
-      "category": "ai-products",
-      "score": 67,
-      "selected": true,
-      "reason": "原文给出 MIT 开源仓库和 53 页技术报告，可拆解 Tool Search、PTC 沙盒、Window Freeze 等省 token 机制，做上手实测。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/a24o72bx4sawzcqhqs65v6ips"
-      }
-    },
-    {
-      "id": "fbtfuq33ry5swuolfhvhrdmkx",
-      "title": "Mike Miller 用 Midjourney 和 higgsfield.ai 制作《指环王》波罗莫同人 AI 动画",
-      "originalTitle": "BOROMIR Directed by Mike Miller Made with Midjourney and @higgsfield.ai Song \"The Reason\" by Hoobastank Fan AI animation inspired by the characters of The Lord of the Rings #boromir #lordoftherings #lotr #aianimation #higgsfield",
-      "summary": "导演 Mike Miller 用 Midjourney 和 higgsfield.ai 制作了一支以《指环王》角色波罗莫为主角的同人 AI 动画，配乐为 Hoobastank 的《The Reason》。",
-      "source": {
-        "name": "TikTok · 搜「midjourney」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/fbtfuq33ry5swuolfhvhrdmkx",
-        "original": "https://www.tiktok.com/@pt5films/video/7716956052389940494"
-      },
-      "publishedAt": "2026-12-08T15:31:18.000Z",
-      "discoveredAt": "2026-12-09T02:41:11.048Z",
-      "category": null,
-      "score": 58,
-      "selected": true,
-      "reason": "这条用 Midjourney 和 higgsfield.ai 做的《指环王》角色同人 AI 动画，可以拆解它的制作流程和角色还原效果。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/fbtfuq33ry5swuolfhvhrdmkx"
-      }
-    },
-    {
-      "id": "k0bj1ifcjgu2s7b4k3m9w8289",
-      "title": "OpenAI 演示 Astra：从一张玩具飞船照片对话生成可玩赛车游戏",
-      "originalTitle": "What if you could play the games you imagined as a kid? What started as a photo of a toy spaceship became a fully playable futuristic racing game, complete with custom ships, rival racers, glowing boost lanes, and an entire world to race through. All through a conversation with Astra.",
-      "summary": "OpenAI 在 TikTok 发布演示视频，展示通过对话让 Astra 把一张玩具飞船照片做成可玩的未来风赛车游戏。视频中用户逐步提出紫色金属涂装、发光引擎、三种性能取向的对手车、赛道外观方案和操控手感调整，Astra 依次生成并迭代。原文未说明 Astra 的开放时间与使用入口。",
-      "source": {
-        "name": "TikTok · OpenAI"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/k0bj1ifcjgu2s7b4k3m9w8289",
-        "original": "https://www.tiktok.com/@openai/video/7717079483383123230"
-      },
-      "publishedAt": "2026-12-08T23:29:55.000Z",
-      "discoveredAt": "2026-12-09T02:13:08.807Z",
-      "category": "ai-products",
-      "score": 72,
-      "selected": true,
-      "reason": "原文用一段对话从玩具照片做出可玩的赛车游戏，适合录屏复现这条从图片到可玩成品的完整流程。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/k0bj1ifcjgu2s7b4k3m9w8289"
-      }
-    },
-    {
-      "id": "kna7ephh5y6yh4yzaxi2ezh50",
-      "title": "OpenRouter 实测 Claude Skills：按需加载如何省下 91% 到 94% 输入 token",
-      "originalTitle": "What Are Claude Skills, and How Do They Work?",
-      "summary": "OpenRouter 用 20 个技能组成的技能库，在 Claude Sonnet 5.5、GPT-6 Luna 和 DeepSeek V4.1 Flash 上各跑三种加载方式共 180 次，按需加载把发布说明任务的输入 token 相比全量塞入系统提示词减少 91% 到 94%。",
-      "source": {
-        "name": "OpenRouter 官方博客"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/kna7ephh5y6yh4yzaxi2ezh50",
-        "original": "https://openrouter.ai/blog/insights/what-are-claude-skills/"
-      },
-      "publishedAt": "2026-12-09T00:00:00.000Z",
-      "discoveredAt": "2026-12-09T01:52:06.446Z",
-      "category": "tip",
-      "score": 60,
-      "selected": true,
-      "reason": "原文用 20 个技能库在三个模型上跑了 180 次对比，适合拍按需加载与全量塞入提示词的 token 消耗差异实测。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/kna7ephh5y6yh4yzaxi2ezh50"
-      }
-    },
-    {
-      "id": "n1hpfs8n9zkrqclmj7vlv23pq",
-      "title": "开发者解读MiniMax M4开源技术报告：用SSD把显存成本砍掉99%",
-      "originalTitle": "卡死HBM显存也没用！国产M4用SSD砍掉99%成本 都在说海外卡死高端 HBM 显存，国产大模型就玩不转了？ *作为一线开发者，啃完 MiniMax M4 刚开源的 78 页技术报告，直接看服了： *1. MSA2 稀疏注意力 + 4KB 神级页对齐（16 Token 8-bit 刚好塞满 1 个 SSD 数据页） *2. 开源引擎 MFlashKV 提前 2 层异步预取，把硬盘延迟藏进计算里 *3. 华为昇腾 950DT 走 UDMA 直通 NVMe，单节点并发 64 → 256+，单芯吞吐 1589 token/s！ *硬件被卡脖子不可怕，用顶级算法和系统工程绕过去才最解气。 *评论区聊聊：未来大模型是继续卷天价显存，还是靠算法+硬盘逆袭？ #MiniMaxM4 #国产大模型 #AI前沿科技 #华为昇腾 #人工智能 #开源大模型 #HBM #SSD #科技科普 #程序员",
-      "summary": "一位开发者读完MiniMax M4刚开源的78页技术报告后，拆解了它用普通SSD替代HBM显存的三项设计。MSA2稀疏注意力配合4KB页对齐，把每16个token的8-bit缓存正好塞进一个SSD数据页；开源引擎MFlashKV提前2层异步预取，把硬盘延迟藏进计算时间。在华为昇腾950DT上通过UDMA直通NVMe，单节点并发从64提升到256以上，单芯吞吐达1589 token/s。",
+      "id": "ljqs3elyrc43usi5fk90em36c",
+      "title": "MiniMax Code正式开源，230项任务得分与Claude Code仅差0.59个百分点",
+      "originalTitle": "MiniMax Code正式开源，性能对标Claude #MiniMax #Claude #MiniMaxCode #人工智能 #大模型",
+      "summary": "MiniMax于12月9日发布MiniMax Code技术报告，并以MIT许可证公开核心运行框架代码。官方用8款框架跑同一套230项任务，接入MiniMax M4模型时Claude Code得分58.18%、MiniMax Code得分57.59%，单任务token消耗少57.1%、加权成本低55.1%。",
       "source": {
         "name": "抖音 · 热点搜「MiniMax开源M4」"
       },
       "links": {
-        "aihot": "https://aipick.news/items/n1hpfs8n9zkrqclmj7vlv23pq",
-        "original": "https://www.douyin.com/video/7716897516788141366"
+        "aihot": "https://aipick.news/items/ljqs3elyrc43usi5fk90em36c",
+        "original": "https://www.douyin.com/video/7717303062313848074"
       },
-      "publishedAt": "2026-12-08T11:43:43.000Z",
-      "discoveredAt": "2026-12-09T00:22:07.620Z",
-      "category": "paper",
-      "score": 58,
-      "selected": true,
-      "reason": "可以围绕78页技术报告做拆解，讲清MSA2稀疏注意力、MFlashKV异步预取和昇腾950DT直通NVMe这三招如何把显存成本压下来。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/n1hpfs8n9zkrqclmj7vlv23pq"
-      }
-    },
-    {
-      "id": "nzcgs0rd9evphr3m1p6yora7i",
-      "title": "博主实测 Magi 2 与另一视频模型：每秒 5 分钱对比 1 块钱，效果差多少",
-      "originalTitle": "Magi 2上线，也太真实了 #gta6 #游戏 #ai做视频教程 #ai一键生成视频教程 #ai视频",
-      "summary": "博主用同一提示词和 9 秒时长分别生成 Magi 2 与另一视频模型（口播称“c 单 2.0”）的片子，对比两者效果与成本。Magi 2 为 5 分钱一秒，另一模型为 1 块钱一秒，相差 20 倍，一条 10 秒片子是 5 毛对 10 块。博主认为另一模型睫毛、皮肤纹理和牙齿边缘更真实，Magi 2 画面更柔、磨皮感重但干净，手机竖屏观看约九成人分不出差别，日更或批量出图用 Magi 2 够用。",
-      "source": {
-        "name": "抖音 · 热点搜「Transcribe 2」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/nzcgs0rd9evphr3m1p6yora7i",
-        "original": "https://www.douyin.com/video/7716873851925286179"
-      },
-      "publishedAt": "2026-12-08T10:11:56.000Z",
-      "discoveredAt": "2026-12-09T00:16:07.439Z",
+      "publishedAt": "2026-12-09T13:57:41.000Z",
+      "discoveredAt": "2026-12-10T00:28:13.611Z",
       "category": "ai-products",
-      "score": 58,
+      "score": 62,
       "selected": true,
-      "reason": "博主用同一提示词分别跑 Magi 2 和另一模型，成本差 20 倍，适合做同任务效果与价格对比实测。",
+      "reason": "用同一套230项任务复现MiniMax Code与Claude Code的得分和token消耗对比，重点看57.1%的省token机制怎么运作。",
       "attribution": {
         "name": "AIPick",
-        "url": "https://aipick.news/items/nzcgs0rd9evphr3m1p6yora7i"
-      }
-    },
-    {
-      "id": "wf74jokh7okd55xsbxo87uz4h",
-      "title": "Earshot：可在浏览器本地运行的设备端语音转文字",
-      "originalTitle": "Earshot: speech to text that stays on your device",
-      "summary": "Simon Willison 实测了 Earshot 的 Hugging Face Spaces 演示，该演示在 iPhone 的 Mobile Safari 中成功运行了实时语音转写。Robert Wittams 借助 Opus 5.5 将 Cohere Transcript 2 Nano 模型移植到 ONNX 并量化到 4 bit，体积从 933MB 降到约 290MB，从而能在浏览器中运行。",
-      "source": {
-        "name": "Simon Willison 原创实测"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/wf74jokh7okd55xsbxo87uz4h",
-        "original": "https://simonwillison.net/2026/Dec/8/earshot/"
-      },
-      "publishedAt": "2026-12-08T22:38:00.000Z",
-      "discoveredAt": "2026-12-08T23:01:05.226Z",
-      "category": "ai-products",
-      "score": 58,
-      "selected": true,
-      "reason": "作者在 iPhone 的 Mobile Safari 上实测了 Hugging Face Spaces 的浏览器端实时转写 demo，可围绕端侧语音转写的上手体验来拍。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/wf74jokh7okd55xsbxo87uz4h"
-      }
-    },
-    {
-      "id": "h1k5afns3owf4bjfxbhmuflh7",
-      "title": "Anthropic 研究者用 Claude 在公开数据中发现矮行星候选体",
-      "originalTitle": "A new dwarf planet, hidden in public data",
-      "summary": "Anthropic 研究者给 Claude Fable 5.2 一条提示词，让它在公开望远镜档案中搜索 Planet 9，不到五小时就找到一个此前未知的矮行星候选体，估计直径 700–900 公里，约为冥王星的三分之一。",
-      "source": {
-        "name": "Anthropic 官方研究"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/h1k5afns3owf4bjfxbhmuflh7",
-        "original": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
-      },
-      "publishedAt": "2026-12-08T00:00:00.000Z",
-      "discoveredAt": "2026-12-08T20:29:04.924Z",
-      "category": "paper",
-      "score": 68,
-      "selected": true,
-      "reason": "作者用一条提示词让 Claude 在公开望远镜档案里跑五小时，找到约 700–900 公里宽的矮行星候选体，适合讲这条 AI 驱动科研发现的完整过程。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/h1k5afns3owf4bjfxbhmuflh7"
-      }
-    },
-    {
-      "id": "o0z2wf16lbdwdxpz6c50ir3ra",
-      "title": "实测 MiniMax M4 的 3D 建模与渲染能力",
-      "originalTitle": "MiniMax M4实测建模渲染能力，恐怖如斯！ 震惊瘫坐！M4的3D建模和渲染能力已经到这种程度了？！已经不是简单堆叠几何体、拼凑简陋白模的水平了，而是能呈现出相当完整的游戏美术质感！建模、材质、光影、空间氛围都有种成熟游戏实机画面的既视感。M4是要硬刚opus5.5，直掀天花板的节奏 #M4 #MiniMaxM4 #建模 #渲染 #vibecoding",
-      "summary": "作者实测 MiniMax M4 的 3D 建模和渲染能力，称其已不是简单堆叠几何体、拼凑简陋白模的水平，而能呈现相当完整的游戏美术质感。建模、材质、光影和空间氛围都有成熟游戏实机画面的既视感，作者认为 M4 有硬刚 opus5.5 的势头。",
-      "source": {
-        "name": "抖音 · 热点搜「MiniMax开源M4」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/o0z2wf16lbdwdxpz6c50ir3ra",
-        "original": "https://www.douyin.com/video/7716836407129410879"
-      },
-      "publishedAt": "2026-12-08T07:46:33.000Z",
-      "discoveredAt": "2026-12-08T20:21:06.629Z",
-      "category": "ai-models",
-      "score": 47,
-      "selected": true,
-      "reason": "作者实测 MiniMax M4 的 3D 建模与渲染，展示从几何体堆叠到完整游戏美术质感的画面差异，适合做效果对比。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/o0z2wf16lbdwdxpz6c50ir3ra"
-      }
-    },
-    {
-      "id": "o1949r7ljxmdhss7pxugjdv7k",
-      "title": "谷歌Scientist系统可自主完成机器学习研究，107项任务中86项超原论文基线",
-      "originalTitle": "谷歌推出 Scientist Two，科研彻底变天？AI 已经能自主完成机器学习研究，从选题分析到模型搭建自动推进，科研工作方式正在被重新定义，值得提前了解。#生信分析 #医学科普 #科研 #干货分享 #SCI论文",
-      "summary": "谷歌cloud research团队推出科研系统Scientist，给定一个机器学习问题后，它能从阅读论文、提出改进方案、编写代码做实验，一直推进到撰写论文初稿和AI模拟审稿。",
-      "source": {
-        "name": "抖音 · 热点搜「Transcribe 2」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/o1949r7ljxmdhss7pxugjdv7k",
-        "original": "https://www.douyin.com/video/7716867408962604322"
-      },
-      "publishedAt": "2026-12-08T09:46:54.000Z",
-      "discoveredAt": "2026-12-08T20:15:06.722Z",
-      "category": "paper",
-      "score": 58,
-      "selected": true,
-      "reason": "原文给出107项任务中86项超过原论文基线、平均相对提升25.0%的具体数字，适合做效果对比式解读，并说明这只是arXiv预印本。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/o1949r7ljxmdhss7pxugjdv7k"
-      }
-    },
-    {
-      "id": "egayrtf0izrnwceomgdhj6kz2",
-      "title": "ETH Zurich 研究 InvisiSpeech 牙齿传感器，静默说话识别率约 92%",
-      "originalTitle": "This tiny tooth sensor sounds like something straight out of a James Bond movie. Developed by ETH Zurich researchers, InvisiSpeech detects vibrations from silently formed words and sends them to a phone for decoding. It clips around a back molar like a retainer. In a 15-person study, a wired prototype recognized roughly 92% of attempts across 50 predefined commands after personal calibration. Accuracy dropped to 48% while walking, and longer sentences still need work. The eventual goal is to let people ask AI questions silently and hear answers through earphones, without everyone nearby overhearing their side of the conversation. Would you use something like this? Read the full study👇 Research paper: “InvisiSpeech: Making Silent Speech Invisible through a Miniature Intraoral Sensor” DOI: 10.1145/3830398.383055",
-      "summary": "ETH Zurich 等机构的研究者提出 InvisiSpeech，一种卡在后槽牙上的微型口内传感器，通过检测默念词语时的口腔振动并发送到手机解码。在 15 人参与的实验中，有线原型经个人校准后对 50 条预设命令的识别率约为 92%，但走路时降至约 48%，较长句子仍有待改进。研究者的设想是让人在公共场合静默向 AI 提问，再通过耳机听取回答。",
-      "source": {
-        "name": "TikTok · Rowan Cheung"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/egayrtf0izrnwceomgdhj6kz2",
-        "original": "https://www.tiktok.com/@rowancheung/video/7717014601296235807"
-      },
-      "publishedAt": "2026-12-08T19:18:20.000Z",
-      "discoveredAt": "2026-12-08T20:12:06.603Z",
-      "category": "paper",
-      "score": 60,
-      "selected": true,
-      "reason": "原文给出92%与48%的准确率落差和佩戴方式，适合做效果对比，讲清安静坐着与走路时识别率的差异。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/egayrtf0izrnwceomgdhj6kz2"
-      }
-    },
-    {
-      "id": "nx2q83oidzsm5tkwjrs1bhrkz",
-      "title": "Recraft Studio 上线 Google Nano Banana 3 图像模型",
-      "originalTitle": "New Model: Nano Banana 3",
-      "summary": "Recraft Studio 上线 Google 的 Nano Banana 3，可根据提示词生成图像，也能编辑已有图像，输出支持 1K、2K、4K、8K，最多可添加 10 张参考图。Google 称该版本针对多轮编辑一致性、系列中角色与产品保持可辨识以及清晰可读的文字做了优化。默认 1K 分辨率每张图消耗 7 credits，更高分辨率最高 71 credits。",
-      "source": {
-        "name": "发布页 · Recraft"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/nx2q83oidzsm5tkwjrs1bhrkz",
-        "original": "https://recraft.canny.io/changelog/new-model-nano-banana-3"
-      },
-      "publishedAt": "2026-12-08T19:32:05.000Z",
-      "discoveredAt": "2026-12-08T19:52:04.944Z",
-      "category": "ai-products",
-      "score": 67,
-      "selected": true,
-      "reason": "原文给出了 Nano Banana 3 在 Recraft 的入口和 1K 到 8K 的输出档位，适合录屏实测多轮编辑后角色和文字是否保持一致。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/nx2q83oidzsm5tkwjrs1bhrkz"
-      }
-    },
-    {
-      "id": "db58t2lx00bwe7sn87c885ho1",
-      "title": "英国 AISI 新靶场实测：Kimi K3.1 Pro 攻击能力与 Claude Mythos 5 相当",
-      "originalTitle": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
-      "summary": "英国 AI Security Institute 用三个新增安全措施的靶场测试发现，月之暗面 Kimi K3.1 Pro 在攻击能力上与 Anthropic 的 Claude Mythos 5 表现相当。",
-      "source": {
-        "name": "英国 AI Security Institute：Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/db58t2lx00bwe7sn87c885ho1",
-        "original": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
-      },
-      "publishedAt": "2026-12-08T00:00:00.000Z",
-      "discoveredAt": "2026-12-08T18:39:03.227Z",
-      "category": "paper",
-      "score": 58,
-      "selected": true,
-      "reason": "英国 AISI 用三个新靶场实测 Kimi K3.1 Pro 与 Claude Mythos 5，可围绕开源模型自主攻破模拟企业网、且全程未拒答这一结果做解读。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/db58t2lx00bwe7sn87c885ho1"
-      }
-    },
-    {
-      "id": "xaqqndmyu6lhezugrq564n8ff",
-      "title": "Ed Zitron 长文质疑 NVIDIA 增长：芯片走私、内控缺陷与迟交财报",
-      "originalTitle": "The Great SiliConspiracy",
-      "summary": "Ed Zitron 发文质疑 NVIDIA 的增长建立在芯片走私与循环融资之上，并梳理其 2026 年 11 月 17 日提交 12b-25 迟交 10-Q、承认财务报告内控存在重大缺陷一事。",
-      "source": {
-        "name": "Ed Zitron 长文 / Where’s Your Ed At"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/xaqqndmyu6lhezugrq564n8ff",
-        "original": "https://www.wheresyoured.at/the-great-siliconspiracy/"
-      },
-      "publishedAt": "2026-12-08T17:38:24.000Z",
-      "discoveredAt": "2026-12-08T18:21:03.593Z",
-      "category": "opinion",
-      "score": 58,
-      "selected": true,
-      "reason": "原文把 NVIDIA 迟交 10-Q、承认内控重大缺陷与新加坡收入口径变更串成一条线，适合做热点评论，讲清这条时间线。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/xaqqndmyu6lhezugrq564n8ff"
-      }
-    },
-    {
-      "id": "tieg7oalxqpjjv65esrfas3pw",
-      "title": "Google 在 Search 中上线 Nano Banana 3 图像模型",
-      "originalTitle": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
-      "summary": "Google 宣布 Nano Banana 3 在全球 Google Search 上线，称这是其目前最强、最精确的图像模型。该模型在指令遵循、角色一致性和真实世界知识上有较大提升，并支持透明背景。用户可直接让 Search 生成图像，也可通过搜索框的加号菜单或 AI Mode 上传图片编辑，或在 Google Lens 中选择 Create。",
-      "source": {
-        "name": "Google AI Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/tieg7oalxqpjjv65esrfas3pw",
-        "original": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/"
-      },
-      "publishedAt": "2026-12-08T17:00:00.000Z",
-      "discoveredAt": "2026-12-08T17:54:33.267Z",
-      "category": "ai-models",
-      "score": 82,
-      "selected": true,
-      "reason": "官方给出 Nano Banana 3 在 Search 的全球入口和透明背景等新能力，适合录屏实测同一张图在 Search 里的编辑与生成效果。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/tieg7oalxqpjjv65esrfas3pw"
+        "url": "https://aipick.news/items/ljqs3elyrc43usi5fk90em36c"
       }
     }
   ],
@@ -735,57 +735,6 @@
     },
     {
       "rank": 2,
-      "id": "r9c6vbejsaw9uyz0vdpz9bahj",
-      "storyPublicId": "b018266c-fed9-4754-a358-61af8bed5dc9",
-      "title": "MiniMax开源MFlashKV，把KV缓存搬上SSD",
-      "source": {
-        "name": "发布页 · MiniMax"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/r9c6vbejsaw9uyz0vdpz9bahj",
-        "original": "https://www.minimax.io/blog/mflashkv-open",
-        "story": "https://aipick.news/story/b018266c-fed9-4754-a358-61af8bed5dc9"
-      },
-      "sourceCount": 5,
-      "signalCount": 0,
-      "participantCount": 5,
-      "sourceNames": [
-        "抖音 · 热点搜「MFlashKV」",
-        "量子位",
-        "公众号 · 智东西",
-        "公众号 · 赛博禅心",
-        "微信公众号 · MiniMax 稀宇科技"
-      ],
-      "latestAt": "2026-12-09T09:59:00.000Z"
-    },
-    {
-      "rank": 3,
-      "id": "prqp71mid7gsm527nmtab7yer",
-      "storyPublicId": "7773e5a1-5fbb-470f-aef2-564dbd080e95",
-      "title": "阿里合并团队首款视频模型HappyWan多平台上线",
-      "source": {
-        "name": "公众号 · APPSO"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/prqp71mid7gsm527nmtab7yer",
-        "original": "http://mp.weixin.qq.com/s?__biz=MjM5MjAyNDUyMA==&mid=2651120348&idx=1&sn=75adc9e85862dcf51dd1663762820d2c&chksm=bce5ae1d43c5fe9ea39ed451da433f3b431a4011fa6e89dfac907fc6c6576937e573a2c178ed&scene=126&sessionid=0#rd",
-        "story": "https://aipick.news/story/7773e5a1-5fbb-470f-aef2-564dbd080e95"
-      },
-      "sourceCount": 6,
-      "signalCount": 0,
-      "participantCount": 6,
-      "sourceNames": [
-        "量子位",
-        "公众号 · 智东西",
-        "抖音 · 热点搜「Transcribe 2」",
-        "公众号 · 硅星人Pro",
-        "公众号 · APPSO",
-        "TikTok · Rourke Heath"
-      ],
-      "latestAt": "2026-12-09T02:36:50.000Z"
-    },
-    {
-      "rank": 4,
       "id": "gno0vhpewkivk90288uro7bdp",
       "storyPublicId": "aef026b7-a5b3-468e-b2e8-2b5d3b51eab2",
       "title": "Anthropic 禁止 Claude 用于破解密码学研究",
@@ -810,105 +759,78 @@
       "latestAt": "2026-12-09T01:44:04.000Z"
     },
     {
-      "rank": 5,
-      "id": "ompndzkgew5phl4y8sduun7ok",
-      "storyPublicId": "350663ca-3ed7-42c6-bf20-8bc1ff452903",
-      "title": "生数开源Vidu S3双模型并接入SGLang、vLLM",
+      "rank": 3,
+      "id": "lsnyk7ynm8sjgik57eaogzmdd",
+      "storyPublicId": "7773e5a1-5fbb-470f-aef2-564dbd080e95",
+      "title": "阿里合并团队首款视频模型HappyWan多平台上线",
       "source": {
-        "name": "公众号 · 新智元"
+        "name": "抖音 · 话题 #Seedance"
       },
       "links": {
-        "aihot": "https://aipick.news/items/ompndzkgew5phl4y8sduun7ok",
-        "original": "http://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652747651&idx=1&sn=25ad79f51e266651c3cb921cf851e32b&chksm=f0f6af299655a10e62e96cddcd17613c1ac8789467fd7f54a8660190193e9cdc2f2f5b7f6fe8&scene=126&sessionid=0#rd",
-        "story": "https://aipick.news/story/350663ca-3ed7-42c6-bf20-8bc1ff452903"
+        "aihot": "https://aipick.news/items/lsnyk7ynm8sjgik57eaogzmdd",
+        "original": "https://www.douyin.com/video/7716856469244710184",
+        "story": "https://aipick.news/story/7773e5a1-5fbb-470f-aef2-564dbd080e95"
       },
-      "sourceCount": 4,
+      "sourceCount": 3,
       "signalCount": 0,
-      "participantCount": 4,
+      "participantCount": 3,
       "sourceNames": [
-        "公众号 · 新智元",
-        "公众号 · APPSO",
-        "抖音 · 话题 #Vidu",
-        "X · 生数 Vidu"
+        "量子位",
+        "抖音 · 话题 #Seedance",
+        "公众号 · 智东西"
       ],
-      "latestAt": "2026-12-08T13:02:17.000Z"
+      "latestAt": "2026-12-09T02:36:50.000Z"
+    },
+    {
+      "rank": 4,
+      "id": "kfey278ygb1xatect8yb61l64",
+      "storyPublicId": "3d33ed87-023b-4a21-aa1e-aca20181e179",
+      "title": "OpenAI在ChatGPT推出更早暴力风险干预",
+      "source": {
+        "name": "OpenAI News"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/kfey278ygb1xatect8yb61l64",
+        "original": "https://openai.com/index/violence-interventions-in-chatgpt",
+        "story": "https://aipick.news/story/3d33ed87-023b-4a21-aa1e-aca20181e179"
+      },
+      "sourceCount": 2,
+      "signalCount": 0,
+      "participantCount": 2,
+      "sourceNames": [
+        "The Verge · AI",
+        "OpenAI News"
+      ],
+      "latestAt": "2026-12-09T23:19:04.000Z"
+    },
+    {
+      "rank": 5,
+      "id": "ljqs3elyrc43usi5fk90em36c",
+      "storyPublicId": "8781783a-d467-469e-a78d-e4753b13bc17",
+      "title": "MiniMax Code 上线并开源核心代码",
+      "source": {
+        "name": "抖音 · 热点搜「MiniMax开源M4」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/ljqs3elyrc43usi5fk90em36c",
+        "original": "https://www.douyin.com/video/7717303062313848074",
+        "story": "https://aipick.news/story/8781783a-d467-469e-a78d-e4753b13bc17"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "抖音 · 热点搜「MiniMax开源M4」",
+        "公众号 · 赛博禅心",
+        "微信公众号 · MiniMax 稀宇科技"
+      ],
+      "latestAt": "2026-12-09T13:57:41.000Z"
     },
     {
       "rank": 6,
-      "id": "eeltn5q4nwfmsyvzqoiro8z8f",
-      "storyPublicId": "3e9ea48b-b93d-40a5-a440-4f09d7959942",
-      "title": "即梦聚合多款第三方视频模型，首发接入HappyWan",
-      "source": {
-        "name": "X · 即梦 Dreamina"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/eeltn5q4nwfmsyvzqoiro8z8f",
-        "original": "https://x.com/dreamina_ai/status/2129969384785662423",
-        "story": "https://aipick.news/story/3e9ea48b-b93d-40a5-a440-4f09d7959942"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "公众号 · 差评X.PIN",
-        "抖音 · 话题 #即梦AI",
-        "X · 即梦 Dreamina"
-      ],
-      "latestAt": "2026-12-08T15:18:05.000Z"
-    },
-    {
-      "rank": 7,
-      "id": "i9p3qwu0ly2xk93j39g8vy7og",
-      "storyPublicId": "0910585b-195d-4601-8e48-646331ed438f",
-      "title": "Cohere 开源 Transcribe 2 与 Nano 语音识别模型",
-      "source": {
-        "name": "抖音 · 热点搜「Transcribe 2」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/i9p3qwu0ly2xk93j39g8vy7og",
-        "original": "https://www.douyin.com/video/7716897115569540402",
-        "story": "https://aipick.news/story/0910585b-195d-4601-8e48-646331ed438f"
-      },
-      "sourceCount": 5,
-      "signalCount": 0,
-      "participantCount": 5,
-      "sourceNames": [
-        "Simon Willison 原创实测",
-        "抖音 · 热点搜「Transcribe 2」",
-        "The Decoder",
-        "发布页 · Cohere",
-        "TechCrunch · AI"
-      ],
-      "latestAt": "2026-12-08T22:38:00.000Z"
-    },
-    {
-      "rank": 8,
-      "id": "hct0clq1hzbuca3lxc6cm9jlj",
-      "storyPublicId": "79d9d371-c23e-482a-8cee-7c0e0636d8cf",
-      "title": "Meta 发布 Muse Ember 1.1，评测得分 41",
-      "source": {
-        "name": "公众号 · 新智元"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/hct0clq1hzbuca3lxc6cm9jlj",
-        "original": "http://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652747748&idx=2&sn=8e4c00d589be559070098bff00b57951&chksm=f07c5eb82520cf83c7f4b46e220cebc975735c00719eaf2064bc1ebcf2feaf0734311fd7f40a&scene=126&sessionid=0#rd",
-        "story": "https://aipick.news/story/79d9d371-c23e-482a-8cee-7c0e0636d8cf"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "公众号 · 智东西",
-        "公众号 · 新智元",
-        "Artificial Analysis 原创评测"
-      ],
-      "latestAt": "2026-12-09T03:45:51.000Z"
-    },
-    {
-      "rank": 9,
       "id": "r8buu9c6eko8bs5ndbve0ue0z",
       "storyPublicId": "5dd8843d-ded9-4570-9451-0429c0b23f43",
-      "title": "Alpöge称用Claude攻克ABC猜想等数论难题",
+      "title": "Alpöge称用Claude攻克abc猜想等八类难题",
       "source": {
         "name": "公众号 · 智东西"
       },
@@ -921,39 +843,104 @@
       "signalCount": 0,
       "participantCount": 3,
       "sourceNames": [
+        "Fireship",
         "公众号 · 智东西",
-        "公众号 · 夕小瑶科技说",
-        "公众号 · 新智元"
+        "公众号 · 夕小瑶科技说"
       ],
-      "latestAt": "2026-12-08T11:04:57.000Z"
+      "latestAt": "2026-12-09T22:22:11.000Z"
+    },
+    {
+      "rank": 7,
+      "id": "m9emmzknvxtbbgfwz9v9jlr0u",
+      "storyPublicId": "742f5db0-a440-41f5-a027-3d1a4955ac52",
+      "title": "OpenAI称Astra助马自达设计碰撞盒",
+      "source": {
+        "name": "OpenAI News"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/m9emmzknvxtbbgfwz9v9jlr0u",
+        "original": "https://openai.com/index/mazda-openai-automotive-design-astra",
+        "story": "https://aipick.news/story/742f5db0-a440-41f5-a027-3d1a4955ac52"
+      },
+      "sourceCount": 2,
+      "signalCount": 0,
+      "participantCount": 2,
+      "sourceNames": [
+        "The Decoder",
+        "OpenAI News"
+      ],
+      "latestAt": "2026-12-09T18:51:07.000Z"
+    },
+    {
+      "rank": 8,
+      "id": "dgb9ktzaxd62hz3e353umluva",
+      "storyPublicId": "e9a5f4f8-5f5a-4c2c-b644-9b3c44b0194f",
+      "title": "字节跳动结束BU制，梁汝波兼任Seed Model负责人",
+      "source": {
+        "name": "公众号 · 硅星人Pro"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/dgb9ktzaxd62hz3e353umluva",
+        "original": "http://mp.weixin.qq.com/s?__biz=MzkyNjU2ODM2NQ==&mid=2247636348&idx=1&sn=8e201896ec8ba00264a7e6282ffeb4b6&chksm=c3fa0359fe2de4bbad13b5eca9a11fe0a26da06cbc5aa581743738ec10696a5884c9c294eaf5&scene=126&sessionid=0#rd",
+        "story": "https://aipick.news/story/e9a5f4f8-5f5a-4c2c-b644-9b3c44b0194f"
+      },
+      "sourceCount": 2,
+      "signalCount": 0,
+      "participantCount": 2,
+      "sourceNames": [
+        "公众号 · 硅星人Pro",
+        "公众号 · 智东西"
+      ],
+      "latestAt": "2026-12-09T02:39:23.000Z"
+    },
+    {
+      "rank": 9,
+      "id": "p8xx4w3j8m31k6umey5ygdyp0",
+      "storyPublicId": "350663ca-3ed7-42c6-bf20-8bc1ff452903",
+      "title": "生数开源Vidu S3双模型并接入SGLang、vLLM",
+      "source": {
+        "name": "抖音 · 话题 #Vidu"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/p8xx4w3j8m31k6umey5ygdyp0",
+        "original": "https://www.douyin.com/video/7716782502018370835",
+        "story": "https://aipick.news/story/350663ca-3ed7-42c6-bf20-8bc1ff452903"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "公众号 · 新智元",
+        "公众号 · APPSO",
+        "抖音 · 话题 #Vidu"
+      ],
+      "latestAt": "2026-12-08T13:02:17.000Z"
     },
     {
       "rank": 10,
-      "id": "tntqo52zyw2sefp7vz2kcy3zk",
-      "storyPublicId": "31f82414-bccd-4653-a641-7d7e0058008e",
-      "title": "特斯拉与SpaceX因估值分歧终止合并谈判",
+      "id": "x5j1wia39i9xie5tbke6ys3tn",
+      "storyPublicId": "c6a7017a-aeee-4d96-8c0a-e3ea0448102b",
+      "title": "ElevenLabs 推出 ElevenAI 桌面应用早期访问",
       "source": {
-        "name": "公众号 · APPSO"
+        "name": "TikTok · Rowan Cheung"
       },
       "links": {
-        "aihot": "https://aipick.news/items/tntqo52zyw2sefp7vz2kcy3zk",
-        "original": "http://mp.weixin.qq.com/s?__biz=MjM5MjAyNDUyMA==&mid=2651120160&idx=1&sn=414742c0c2b912383537ee2c7829e7fe&chksm=bc7da9312b18ec4452ad5b796042373286475039e4faf4d169718416bf67f8ab862a5cc94feb&scene=126&sessionid=0#rd",
-        "story": "https://aipick.news/story/31f82414-bccd-4653-a641-7d7e0058008e"
+        "aihot": "https://aipick.news/items/x5j1wia39i9xie5tbke6ys3tn",
+        "original": "https://www.tiktok.com/@rowancheung/video/7717352179056528670",
+        "story": "https://aipick.news/story/c6a7017a-aeee-4d96-8c0a-e3ea0448102b"
       },
-      "sourceCount": 4,
+      "sourceCount": 2,
       "signalCount": 0,
-      "participantCount": 4,
+      "participantCount": 2,
       "sourceNames": [
-        "TechCrunch · AI",
-        "公众号 · 新智元",
-        "公众号 · 智东西",
-        "公众号 · APPSO"
+        "TikTok · Rowan Cheung",
+        "ElevenLabs Blog"
       ],
-      "latestAt": "2026-12-08T23:54:44.000Z"
+      "latestAt": "2026-12-09T17:08:05.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-09T13:32:58+00:00",
-  "hotTopicsValidatedAt": "2026-12-09T13:32:58+00:00",
+  "itemsValidatedAt": "2026-12-10T04:31:55+00:00",
+  "hotTopicsValidatedAt": "2026-12-10T04:31:55+00:00",
   "unchanged": [],
   "errors": []
 }

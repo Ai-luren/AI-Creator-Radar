@@ -1,58 +1,61 @@
 {
   "schema": "scheduler-health/v1",
-  "generatedAt": "2026-12-09T13:34:48.949524+00:00",
-  "nextDueAt": "2026-12-09T13:58:48.949524+00:00",
+  "generatedAt": "2026-12-10T04:33:23.185814+00:00",
+  "nextDueAt": "2026-12-10T04:33:23.185814+00:00",
   "trigger": {
     "event": "schedule",
-    "runId": "48313484281",
+    "runId": "48472625976",
     "attempt": "1",
     "schedule": "5,35 * * * *",
     "scope": ""
   },
   "groups": {
     "models": {
-      "oldestSnapshotAt": "2026-12-09T13:32:59+00:00",
+      "oldestSnapshotAt": "2026-12-10T04:31:56+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "selected": {
-      "oldestSnapshotAt": "2026-12-09T13:32:58+00:00",
+      "oldestSnapshotAt": "2026-12-10T04:31:55+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "aipick": {
-      "oldestSnapshotAt": "2026-12-09T13:32:58+00:00",
+      "oldestSnapshotAt": "2026-12-10T04:31:55+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "aihot_daily": {
-      "oldestSnapshotAt": "2026-12-09T01:26:04+00:00",
+      "oldestSnapshotAt": "2026-12-10T04:31:51+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "juya_daily": {
-      "oldestSnapshotAt": "2026-12-09T11:29:20+00:00",
+      "oldestSnapshotAt": "2026-12-10T04:31:52+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "resources": {
       "oldestSnapshotAt": "2026-12-09T13:33:41+00:00",
-      "due": false,
-      "eligible": false,
+      "due": true,
+      "eligible": true,
       "retryAfter": null
     },
     "maintenance": {
       "oldestSnapshotAt": "2026-12-08T15:25:43+00:00",
-      "due": false,
-      "eligible": false,
+      "due": true,
+      "eligible": true,
       "retryAfter": null
     }
   },
-  "deferredSlowGroups": [],
+  "deferredSlowGroups": [
+    "maintenance",
+    "resources"
+  ],
   "policy": "Validated snapshot freshness; due is raw staleness, eligible applies bounded retry backoff. Heartbeat is not proof every source succeeded."
 }
