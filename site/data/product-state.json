@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-11T18:48:02+00:00",
+  "checkedAt": "2026-12-11T19:33:23+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -1563,6 +1563,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "openai|gpt-6.3-astra": {
+          "product": {
+            "providerId": "openai",
+            "productId": "gpt-6.3-astra",
+            "name": "GPT-6.3 Astra",
+            "reportedReleaseDate": "2026-12-11"
+          },
+          "firstSeenAt": "2026-12-11T19:33:23+00:00",
+          "missingChecks": 0
+        },
         "openai|gpt-daybreak-blue-latest": {
           "product": {
             "providerId": "openai",
@@ -2204,12 +2214,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-11T18:03:03+00:00",
-      "lastSuccessAt": "2026-12-11T18:03:03+00:00",
+      "checkedAt": "2026-12-11T19:33:23+00:00",
+      "lastSuccessAt": "2026-12-11T19:33:23+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T19:03:03.674039+00:00",
+      "nextAttemptAt": "2026-12-11T20:33:23.942472+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -4311,6 +4321,26 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "openai|openai/gpt-6.3-astra": {
+          "product": {
+            "providerId": "openai",
+            "productId": "openai/gpt-6.3-astra",
+            "name": "OpenAI: GPT-6.3 Astra",
+            "providerRecordCreatedAt": "2026-12-11T13:42:30+00:00"
+          },
+          "firstSeenAt": "2026-12-11T19:33:23+00:00",
+          "missingChecks": 0
+        },
+        "openai|openai/gpt-6.3-astra:batch": {
+          "product": {
+            "providerId": "openai",
+            "productId": "openai/gpt-6.3-astra:batch",
+            "name": "OpenAI: GPT-6.3 Astra (batch)",
+            "providerRecordCreatedAt": "2026-12-11T13:42:30+00:00"
+          },
+          "firstSeenAt": "2026-12-11T19:33:23+00:00",
+          "missingChecks": 0
+        },
         "openai|openai/gpt-audio": {
           "product": {
             "providerId": "openai",
@@ -5492,12 +5522,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-11T18:03:03+00:00",
-      "lastSuccessAt": "2026-12-11T18:03:03+00:00",
+      "checkedAt": "2026-12-11T19:33:23+00:00",
+      "lastSuccessAt": "2026-12-11T19:33:23+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T19:03:03.674039+00:00",
+      "nextAttemptAt": "2026-12-11T20:33:23.942472+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5860,16 +5890,81 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-11T18:03:03+00:00",
-      "lastSuccessAt": "2026-12-11T18:03:03+00:00",
+      "checkedAt": "2026-12-11T19:33:23+00:00",
+      "lastSuccessAt": "2026-12-11T19:33:23+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T19:03:03.674039+00:00",
+      "nextAttemptAt": "2026-12-11T20:33:23.942472+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "ff23fb31e2cdb0ab73f20e9f7b9bdad6cc358a721fb1cd0f59b381b03bff04d1",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-11T19:33:23+00:00",
+      "productKey": "openai|gpt-6.3-astra",
+      "product": {
+        "providerId": "openai",
+        "productId": "gpt-6.3-astra",
+        "name": "GPT-6.3 Astra",
+        "reportedReleaseDate": "2026-12-11"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "b86b79c6db9e3f8b3068ed3e974f04e3423bff1fc827a263f3a5ef18f188ba74",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-11T19:33:23+00:00",
+      "productKey": "openai|openai/gpt-6.3-astra",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/gpt-6.3-astra",
+        "name": "OpenAI: GPT-6.3 Astra",
+        "providerRecordCreatedAt": "2026-12-11T13:42:30+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "237b71d4265431c78accb8001fae2a900800ad4ce0b38caa0de4aaf89a106557",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-11T19:33:23+00:00",
+      "productKey": "openai|openai/gpt-6.3-astra:batch",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/gpt-6.3-astra:batch",
+        "name": "OpenAI: GPT-6.3 Astra (batch)",
+        "providerRecordCreatedAt": "2026-12-11T13:42:30+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "f85266a00ac508376b38397b47b25aac343ec90619ef5f5c51e9d042093ec7d9",
       "sourceId": "openrouter-models",
@@ -8258,10 +8353,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 100,
-    "listedEntries": 545
+    "successfulThisRun": 3,
+    "newEvents": 3,
+    "retainedEvents": 103,
+    "listedEntries": 548
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
