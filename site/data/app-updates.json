@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-11T10:35:41+00:00",
+  "checkedAt": "2026-12-11T11:18:06+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -76,9 +76,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T16:35:41.218706+00:00"
+      "nextAttemptAt": "2026-12-11T16:35:41.218706+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -2154,7 +2155,7 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-11T16:35:41.218706+00:00",
       "role": "competitor",
@@ -2162,7 +2163,7 @@
         "status": "awaiting-aggregate",
         "missingLanes": []
       },
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-changelog",
@@ -3975,13 +3976,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-11T10:35:41+00:00",
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-11T16:35:41.218706+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "tapnow-changelog",
@@ -5303,12 +5304,12 @@
       "lastSuccessAt": "2026-12-10T04:32:23+00:00",
       "status": "probe-unavailable",
       "error": "HTTPError: HTTP Error 308: Cross-host article redirect rejected",
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 1,
       "nextAttemptAt": "2026-12-11T11:35:41.218706+00:00",
       "surfaceParserVersion": 2,
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-models-entry",
@@ -5366,9 +5367,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00"
+      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "gemini-ios-us",
@@ -5417,9 +5419,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00"
+      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "gemini-app-updates",
@@ -5529,10 +5532,11 @@
       },
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-11T10:35:41+00:00",
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-12T10:35:41.218706+00:00"
+      "nextAttemptAt": "2026-12-12T10:35:41.218706+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-model-directory",
@@ -5883,10 +5887,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-11T16:35:41.218706+00:00",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "libtv-codex-plugin",
@@ -5938,9 +5942,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00"
+      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-skills-features",
@@ -5990,9 +5995,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00"
+      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-agent-docs",
@@ -6046,10 +6052,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-12T10:35:41.218706+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-model-directory",
@@ -6931,10 +6937,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-11T16:35:41.218706+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-agent-docs",
@@ -7086,10 +7092,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-12T10:35:41.218706+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "aiguanchao-featured",
@@ -7110,9 +7116,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00"
+      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7133,9 +7140,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00"
+      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-plugin-releases",
@@ -7646,9 +7654,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T16:35:41.218706+00:00"
+      "nextAttemptAt": "2026-12-11T16:35:41.218706+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -7761,9 +7770,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00"
+      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-plugin-docs",
@@ -7864,9 +7874,10 @@
       "lastSuccessAt": "2026-12-11T10:35:41+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00"
+      "nextAttemptAt": "2026-12-11T22:35:41.218706+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "updream-home",
@@ -7969,7 +7980,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-11T10:35:41+00:00",
+    "checkedAt": "2026-12-11T11:18:06+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8622,25 +8633,25 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-07T01:33:08+00:00",
+        "lastAttemptAt": "2026-12-11T11:18:06+00:00",
         "counts": {
           "items": 30,
-          "wechatOriginalLinks": 4,
-          "otherOriginalLinks": 26,
+          "wechatOriginalLinks": 2,
+          "otherOriginalLinks": 28,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 22,
+          "exactTitleMatches": 18,
           "hasNextCursor": true,
           "selectedProductFeatures": 1,
           "selectedModelIntegrations": 0,
-          "selectedCreatorSignals": 1
+          "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-07T01:33:08+00:00",
+        "countsObservedAt": "2026-12-11T11:18:06+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-07T01:33:08+00:00",
+        "lastSuccessAt": "2026-12-11T11:18:06+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-08T01:33:08.452997+00:00",
+        "nextAttemptAt": "2026-12-12T11:18:06.432122+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-bdec8b808ddd927f\""
+        "etag": "W/\"v1-items-d256353599ef77f6\""
       },
       {
         "id": "minimax-aipick",
@@ -8816,27 +8827,27 @@
         "term": "Dreamina",
         "provider": "AIPick",
         "priority": 4,
-        "lastAttemptAt": "2026-12-07T14:03:02+00:00",
+        "lastAttemptAt": "2026-12-11T11:18:06+00:00",
         "counts": {
-          "items": 21,
+          "items": 11,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 21,
+          "otherOriginalLinks": 11,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 21,
+          "exactTitleMatches": 11,
           "hasNextCursor": false,
-          "selectedProductFeatures": 1,
+          "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-07T14:03:02+00:00",
+        "countsObservedAt": "2026-12-11T11:18:06+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-07T14:03:02+00:00",
+        "lastSuccessAt": "2026-12-11T11:18:06+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-08T02:03:02.434744+00:00",
+        "nextAttemptAt": "2026-12-11T23:18:06.432122+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-a2f9743046032bdb\""
+        "etag": "W/\"v1-items-8dc061ded74a367d\""
       },
       {
         "id": "jimeng-products-aihot",
@@ -9102,21 +9113,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-11T10:35:41+00:00",
-      "nextAttemptAt": "2026-12-11T11:00:41.218706+00:00"
+      "lastSuccessAt": "2026-12-11T11:18:06+00:00",
+      "nextAttemptAt": "2026-12-11T11:43:06.432122+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-11T10:35:41+00:00",
-        "nextAttemptAt": "2026-12-11T11:00:41.218706+00:00"
+        "lastSuccessAt": "2026-12-11T11:18:06+00:00",
+        "nextAttemptAt": "2026-12-11T11:43:06.432122+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-11T10:35:41+00:00",
-        "nextAttemptAt": "2026-12-11T11:00:41.218706+00:00"
+        "lastSuccessAt": "2026-12-11T11:18:06+00:00",
+        "nextAttemptAt": "2026-12-11T11:43:06.432122+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9646,27 +9657,6 @@
     "groups": [
       {
         "result": {
-          "title": "Google全球上线办公Gemini智能体并推Minis",
-          "summary": "据报道，Google已在全球范围内正式上线办公场景下的Gemini智能体，并同步推出了轻量化的Minis系列产品，旨在提升用户生产力。",
-          "members": [
-            "AIPick:ga8tjrrkpuaxj5zv7x4kfuwsa"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:ga8tjrrkpuaxj5zv7x4kfuwsa",
-            "provider": "AIPick",
-            "itemId": "ga8tjrrkpuaxj5zv7x4kfuwsa",
-            "title": "Google全球上线办公Gemini智能体并推Minis",
-            "url": "https://aipick.news/story/798d1ad7-e9fb-4d80-addf-18d646baffd4",
-            "timestamp": "2026-12-10T18:49:39.000Z",
-            "story": true,
-            "description": ""
-          }
-        ]
-      },
-      {
-        "result": {
           "title": "Ai2与Google Cloud合作预训练下一代Olmo模型",
           "summary": "据报道，Ai2正与Google Cloud展开合作，利用TPU算力资源进行下一代Olmo模型的预训练工作，以推动开源大模型的发展。",
           "members": [
@@ -9688,6 +9678,24 @@
       }
     ]
   },
+  "semanticPendingEvidence": [
+    {
+      "id": "68785d758decc71224cd3d79a2e9fc6ac3bbb71cbd5afc8a0fe34646445b8422",
+      "day": "2026-12-10",
+      "title": "Musical Cards",
+      "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
+      "hash": "d48bc58a8c6f1baa8d006f97d4265391726f7b7c6b480c18464842ec8d6a716e",
+      "body": "A short cartoon video card with an original song about someone close to you, written from their name and a few facts. The cost is estimated before generation: credits are reserved up front, the final amount is calculated afterward, and anything unused returns to your balance. Music: a range of genres, including swing, ballad, rap, K-pop, and Afrobeats, each with a preview. Surprise me chooses the genre for you. Occasion: a roast, a birthday, a holiday, and other themes. The step is optional."
+    },
+    {
+      "id": "f1255984f5aa27658f455593b96fe2c70e0e509acd13f3affc1eb6387abf4315",
+      "day": "2026-12-09",
+      "title": "FLUX 3.1 Video",
+      "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
+      "hash": "d4452fa503333ac5e1ebd8cf2c3a4583a7af77ce5c81846a42ea4a9b256dfad6",
+      "body": "Black Forest Labs' new video model is now on Higgsfield, generating from text, a start frame, or references, with sound in every clip. It can also edit a finished video by prompt. Generations with references are priced at a higher rate than text-only ones. References: up to 8 images, videos, and audio clips in any mix, mentioned in the prompt with @. Edit video: one source video plus up to 7 images and audio clips."
+    }
+  ],
   "propagationSources": {
     "windowDays": 30,
     "observations": [
@@ -18641,7 +18649,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 17,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18649,50 +18657,27 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "awaiting-aggregate": 1,
+      "awaiting-aggregate": 7,
+      "interval-cooldown": 12,
       "navigation-only": 12,
-      "read-failed": 1,
-      "read-success": 17,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 18,
-    "newObservedRecords": 6,
-    "newRecentDatedProductRecords": 3,
-    "newRecentDatedProductRecordIds": [
-      "1367234e28744c0ceb1abd961f9836b3bcf4c94faf0231f71d4ea61e093d060a",
-      "f1255984f5aa27658f455593b96fe2c70e0e509acd13f3affc1eb6387abf4315",
-      "f3521ab14feb189df23a3f28582eb02affa7e5f8b1fe94abb73272d21f6c029e"
-    ],
+    "attemptedDirectSources": 0,
+    "newObservedRecords": 0,
+    "newRecentDatedProductRecords": 0,
+    "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
-  "semanticPendingEvidence": [
-    {
-      "id": "68785d758decc71224cd3d79a2e9fc6ac3bbb71cbd5afc8a0fe34646445b8422",
-      "day": "2026-12-10",
-      "title": "Musical Cards",
-      "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-      "hash": "d48bc58a8c6f1baa8d006f97d4265391726f7b7c6b480c18464842ec8d6a716e",
-      "body": "A short cartoon video card with an original song about someone close to you, written from their name and a few facts. The cost is estimated before generation: credits are reserved up front, the final amount is calculated afterward, and anything unused returns to your balance. Music: a range of genres, including swing, ballad, rap, K-pop, and Afrobeats, each with a preview. Surprise me chooses the genre for you. Occasion: a roast, a birthday, a holiday, and other themes. The step is optional."
-    },
-    {
-      "id": "f1255984f5aa27658f455593b96fe2c70e0e509acd13f3affc1eb6387abf4315",
-      "day": "2026-12-09",
-      "title": "FLUX 3.1 Video",
-      "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-      "hash": "d4452fa503333ac5e1ebd8cf2c3a4583a7af77ce5c81846a42ea4a9b256dfad6",
-      "body": "Black Forest Labs' new video model is now on Higgsfield, generating from text, a start frame, or references, with sound in every clip. It can also edit a finished video by prompt. Generations with references are priced at a higher rate than text-only ones. References: up to 8 images, videos, and audio clips in any mix, mentioned in the prompt with @. Edit video: one source video plus up to 7 images and audio clips."
-    }
-  ],
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-11T10:48:27+00:00",
+    "checkedAt": "2026-12-11T11:18:12+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-11T10:35:15+00:00",
-        "itemsValidatedAt": "2026-12-11T10:35:15+00:00",
+        "itemsValidatedAt": "2026-12-11T11:17:45+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18700,8 +18685,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-11T10:35:15+00:00",
-        "itemsValidatedAt": "2026-12-11T10:35:15+00:00",
+        "fetchedAt": "2026-12-11T11:17:45+00:00",
+        "itemsValidatedAt": "2026-12-11T11:17:45+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18717,7 +18702,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 1,
+        "hotSourceMentionCount": 0,
         "status": "original-observed"
       },
       {
@@ -18783,7 +18768,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 3,
+        "hotSourceMentionCount": 4,
         "status": "original-observed"
       },
       {
@@ -18819,7 +18804,7 @@
         "id": "youtube",
         "label": "YouTube",
         "role": "social",
-        "originalCount": 2,
+        "originalCount": 1,
         "providers": [
           "AIPick"
         ],
@@ -18953,9 +18938,12 @@
         "readableOfficialSources": 1,
         "freshOfficialReads": 1,
         "configuredQueries": 2,
-        "freshAggregateProviders": [],
+        "freshAggregateProviders": [
+          "AIPick"
+        ],
         "gaps": [
-          "aggregate-query-incomplete"
+          "aggregate-query-incomplete",
+          "no-relevant-aggregate-sample"
         ]
       },
       {
