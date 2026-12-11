@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-11T11:18:08+00:00",
+  "checkedAt": "2026-12-11T12:02:57+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2204,12 +2204,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-11T10:36:00+00:00",
-      "lastSuccessAt": "2026-12-11T10:36:00+00:00",
+      "checkedAt": "2026-12-11T12:02:57+00:00",
+      "lastSuccessAt": "2026-12-11T12:02:57+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T11:36:00.184233+00:00",
+      "nextAttemptAt": "2026-12-11T13:02:57.976741+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5459,7 +5459,7 @@
             "providerRecordCreatedAt": "2026-07-06T13:20:48+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "tencent|tencent/hy4-preview": {
           "product": {
@@ -5492,12 +5492,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-11T10:36:00+00:00",
-      "lastSuccessAt": "2026-12-11T10:36:00+00:00",
+      "checkedAt": "2026-12-11T12:02:57+00:00",
+      "lastSuccessAt": "2026-12-11T12:02:57+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T11:36:00.184233+00:00",
+      "nextAttemptAt": "2026-12-11T13:02:57.976741+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5860,16 +5860,37 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-11T10:36:00+00:00",
-      "lastSuccessAt": "2026-12-11T10:36:00+00:00",
+      "checkedAt": "2026-12-11T12:02:57+00:00",
+      "lastSuccessAt": "2026-12-11T12:02:57+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T11:36:00.184233+00:00",
+      "nextAttemptAt": "2026-12-11T13:02:57.976741+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "40603aff0e726c34f27be2fdcaec537caeaaad2684640ada2ba155432e463f2d",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-11T12:02:57+00:00",
+      "productKey": "tencent|tencent/hy3",
+      "product": {
+        "providerId": "tencent",
+        "productId": "tencent/hy3",
+        "name": "Tencent: Hy3",
+        "providerRecordCreatedAt": "2026-07-06T13:20:48+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "fd424f733623b54e06bb29e1231525b996b7adcd1f10d27267751062208f2260",
       "sourceId": "models-dev",
@@ -8015,9 +8036,9 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 89,
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 90,
     "listedEntries": 555
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."

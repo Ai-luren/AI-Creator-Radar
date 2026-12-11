@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-11T11:18:06+00:00",
+  "checkedAt": "2026-12-11T12:02:53+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -5082,16 +5082,15 @@
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-04T11:18:14+00:00",
+      "checkedAt": "2026-12-11T12:02:53+00:00",
       "lastSuccessAt": "2026-12-04T03:48:10+00:00",
       "status": "probe-unavailable",
       "error": "ValueError: Higgsfield public product surface not readable",
-      "deferred": true,
-      "consecutiveFailures": 2,
-      "nextAttemptAt": "2026-12-11T11:18:14.123920+00:00",
+      "deferred": false,
+      "consecutiveFailures": 3,
+      "nextAttemptAt": "2026-12-18T12:02:53.048121+00:00",
       "surfaceParserVersion": 2,
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "skipReason": "source-circuit-open"
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read"
     },
     {
       "id": "libtv-home",
@@ -5300,16 +5299,16 @@
           "visibleInLatestRead": false
         }
       },
-      "checkedAt": "2026-12-11T10:35:41+00:00",
+      "checkedAt": "2026-12-11T12:02:53+00:00",
       "lastSuccessAt": "2026-12-10T04:32:23+00:00",
       "status": "probe-unavailable",
       "error": "HTTPError: HTTP Error 308: Cross-host article redirect rejected",
-      "deferred": true,
-      "consecutiveFailures": 1,
-      "nextAttemptAt": "2026-12-11T11:35:41.218706+00:00",
+      "deferred": false,
+      "consecutiveFailures": 2,
+      "nextAttemptAt": "2026-12-18T12:02:53.048121+00:00",
       "surfaceParserVersion": 2,
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "skipReason": "interval-cooldown"
+      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
     },
     {
       "id": "renoise-models-entry",
@@ -7980,7 +7979,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-11T11:18:06+00:00",
+    "checkedAt": "2026-12-11T12:02:53+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8603,7 +8602,7 @@
         "term": "Renoise",
         "provider": "AIPick",
         "priority": 20,
-        "lastAttemptAt": "2026-12-07T02:18:02+00:00",
+        "lastAttemptAt": "2026-12-11T12:02:53+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8617,9 +8616,9 @@
         },
         "countsObservedAt": "2026-12-04T00:03:11+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-07T02:18:02+00:00",
+        "lastSuccessAt": "2026-12-11T12:02:53+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-08T02:18:02.555526+00:00",
+        "nextAttemptAt": "2026-12-12T12:02:53.048121+00:00",
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9002,25 +9001,25 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-07T02:18:02+00:00",
+        "lastAttemptAt": "2026-12-11T12:02:53+00:00",
         "counts": {
-          "items": 8,
+          "items": 20,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 8,
+          "otherOriginalLinks": 20,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 8,
+          "exactTitleMatches": 20,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-06T01:33:00+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-12-07T02:18:02+00:00",
+        "countsObservedAt": "2026-12-11T12:02:53+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-11T12:02:53+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-08T02:18:02.555526+00:00",
+        "nextAttemptAt": "2026-12-12T12:02:53.048121+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-ee7710c51cccc0c5\""
+        "etag": "W/\"v1-items-6a1ad8f30f74edd3\""
       },
       {
         "id": "sand-models-aihot",
@@ -9113,21 +9112,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-11T11:18:06+00:00",
-      "nextAttemptAt": "2026-12-11T11:43:06.432122+00:00"
+      "lastSuccessAt": "2026-12-11T12:02:53+00:00",
+      "nextAttemptAt": "2026-12-11T12:27:53.048121+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-11T11:18:06+00:00",
-        "nextAttemptAt": "2026-12-11T11:43:06.432122+00:00"
+        "lastSuccessAt": "2026-12-11T12:02:53+00:00",
+        "nextAttemptAt": "2026-12-11T12:27:53.048121+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-11T11:18:06+00:00",
-        "nextAttemptAt": "2026-12-11T11:43:06.432122+00:00"
+        "lastSuccessAt": "2026-12-11T12:02:53+00:00",
+        "nextAttemptAt": "2026-12-11T12:27:53.048121+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -18658,11 +18657,12 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "awaiting-aggregate": 7,
-      "interval-cooldown": 12,
+      "interval-cooldown": 11,
       "navigation-only": 12,
-      "source-circuit-open": 3
+      "read-failed": 2,
+      "source-circuit-open": 2
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 2,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18671,13 +18671,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-11T11:18:12+00:00",
+    "checkedAt": "2026-12-11T12:03:01+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-11T10:35:15+00:00",
-        "itemsValidatedAt": "2026-12-11T11:17:45+00:00",
+        "itemsValidatedAt": "2026-12-11T12:02:33+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18685,8 +18685,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-11T11:17:45+00:00",
-        "itemsValidatedAt": "2026-12-11T11:17:45+00:00",
+        "fetchedAt": "2026-12-11T12:02:33+00:00",
+        "itemsValidatedAt": "2026-12-11T12:02:33+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18961,9 +18961,12 @@
         "readableOfficialSources": 2,
         "freshOfficialReads": 2,
         "configuredQueries": 2,
-        "freshAggregateProviders": [],
+        "freshAggregateProviders": [
+          "AIPick"
+        ],
         "gaps": [
-          "aggregate-query-incomplete"
+          "aggregate-query-incomplete",
+          "no-relevant-aggregate-sample"
         ]
       },
       {
