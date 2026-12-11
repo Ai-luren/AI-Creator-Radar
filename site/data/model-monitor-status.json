@@ -1,7 +1,7 @@
 {
-  "lastSuccessfulCheckAt": "2026-12-10T20:06:31Z",
+  "lastSuccessfulCheckAt": "2026-12-11T10:35:16Z",
   "lastCompleteCheckAt": "2026-12-06T11:32:44Z",
-  "zeroMatchSources": 9,
+  "zeroMatchSources": 7,
   "coverage": {
     "catalogFamilies": 94,
     "configuredFamilies": 66,
@@ -39,11 +39,11 @@
   },
   "effectiveCoverage": {
     "reachableSources": 45,
-    "matchingModelSources": 36,
-    "recentDatedModelSources": 13,
-    "distinctMatchingEndpoints": 35,
-    "matchedFamilies": 43,
-    "recentDatedFamilies": 14,
+    "matchingModelSources": 38,
+    "recentDatedModelSources": 14,
+    "distinctMatchingEndpoints": 37,
+    "matchedFamilies": 49,
+    "recentDatedFamilies": 16,
     "unmatchedFamilies": [
       "agnes-image-25-flash",
       "agnes-llm",
@@ -58,9 +58,6 @@
       "flux",
       "flux3-video",
       "gaga-1",
-      "gemini",
-      "gemini-omni-flash",
-      "gemini-tts",
       "gpt-image",
       "grok-imagine-image",
       "grok-imagine-video",
@@ -75,7 +72,6 @@
       "kling-image",
       "llama",
       "ltx",
-      "lyria",
       "magi-1",
       "mai-code",
       "mai-image",
@@ -83,7 +79,6 @@
       "mimo",
       "minimax-h3",
       "muse-video",
-      "nano-banana",
       "ovhcloud-olala",
       "prismml-bonsai",
       "recraft",
@@ -94,21 +89,20 @@
       "skyreels-v4",
       "step-5",
       "stepaudio-3-tts",
-      "veo",
       "workbuddy"
     ],
     "fallbackSources": 5
   },
-  "checkedAt": "2026-12-10T20:06:31Z",
+  "checkedAt": "2026-12-11T10:35:16Z",
   "totalSources": 46,
   "successSources": 45,
   "failedSources": 1,
   "deferredSources": 0,
   "attemptedFailedSources": 1,
   "newUpdates": 17,
-  "newRecentDated": 7,
+  "newRecentDated": 6,
   "newUndated": 0,
-  "newHistorical": 10,
+  "newHistorical": 11,
   "newFutureDated": 0,
   "sources": [
     {
@@ -147,7 +141,7 @@
           "url": "https://www.anthropic.com/news",
           "error": null,
           "itemCount": 7,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -155,12 +149,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 7,
       "latestItemAt": "2026-11-09T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -187,7 +181,7 @@
           "url": "https://www.anthropic.com/news/models",
           "error": null,
           "itemCount": 38,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -195,12 +189,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 38,
       "latestItemAt": "2026-11-09T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -211,6 +205,12 @@
         "claude-code"
       ],
       "publicationObservations": [
+        {
+          "modelId": "claude-code",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345",
+          "title": "v2.1.345",
+          "publishedAt": "2026-12-10T22:04:55Z"
+        },
         {
           "modelId": "claude-code",
           "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.341",
@@ -264,12 +264,6 @@
           "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332",
           "title": "v2.1.332",
           "publishedAt": "2026-11-25T01:32:14Z"
-        },
-        {
-          "modelId": "claude-code",
-          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.331",
-          "title": "v2.1.331",
-          "publishedAt": "2026-11-23T21:34:41Z"
         }
       ],
       "primaryDegraded": false,
@@ -283,21 +277,21 @@
           "url": "https://github.com/anthropics/claude-code/releases.atom",
           "error": null,
           "itemCount": 10,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false,
-          "representationFetchedAt": "2026-12-10T20:06:31+00:00"
+          "representationFetchedAt": "2026-12-11T10:35:16+00:00"
         }
       ],
       "sourceConfigHash": "515f1f10e355c3f5b9912e5328b19c7b597f3430d423a35b2ecd77c3fc74ec10",
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 10,
-      "latestItemAt": "2026-12-09T20:25:55Z",
+      "latestItemAt": "2026-12-10T22:04:55Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -317,7 +311,7 @@
           "url": "https://api-docs.deepseek.com/updates/",
           "error": null,
           "itemCount": 2,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -325,12 +319,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 2,
       "latestItemAt": null,
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -348,7 +342,7 @@
           "url": "https://elevenlabs.io/blog/rss.xml",
           "error": null,
           "itemCount": 0,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -356,8 +350,8 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 0,
       "latestItemAt": "2026-11-10T12:00:00Z",
       "resultStatus": "zero-match",
@@ -388,7 +382,7 @@
           "url": "https://elevenlabs.io/blog/category/product",
           "error": null,
           "itemCount": 1,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -396,12 +390,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 1,
       "latestItemAt": "2026-11-10T12:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -436,14 +430,14 @@
           "url": "https://elevenlabs.io/docs/changelog",
           "error": null,
           "itemCount": 0,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         },
         {
           "url": "https://elevenlabs.io/docs/changelog.md",
           "error": null,
           "itemCount": 3,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -451,16 +445,18 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 3,
       "latestItemAt": "2026-11-09T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
-      "matchedModelFamilyIds": [],
+      "matchedModelFamilyIds": [
+        "gemini"
+      ],
       "recentDatedModelFamilyIds": [],
       "publicationObservations": [],
       "primaryDegraded": false,
@@ -473,8 +469,8 @@
         {
           "url": "https://deepmind.google/blog/",
           "error": null,
-          "itemCount": 0,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "itemCount": 4,
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -482,18 +478,59 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
-      "itemCount": 0,
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
+      "itemCount": 4,
       "latestItemAt": null,
-      "resultStatus": "zero-match",
-      "lastMatchAt": "2026-12-10T04:31:56Z",
+      "resultStatus": "matched",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
-      "matchedModelFamilyIds": [],
-      "recentDatedModelFamilyIds": [],
-      "publicationObservations": [],
+      "matchedModelFamilyIds": [
+        "gemini",
+        "gemini-omni-flash",
+        "gemini-tts",
+        "lyria",
+        "nano-banana",
+        "veo"
+      ],
+      "recentDatedModelFamilyIds": [
+        "gemini",
+        "nano-banana"
+      ],
+      "publicationObservations": [
+        {
+          "modelId": "nano-banana",
+          "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
+          "title": "Nano Banana 3",
+          "publishedAt": "2026-12-08T00:00:00Z"
+        },
+        {
+          "modelId": "gemini",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-audio/",
+          "title": "Gemini 4 Audio (Live, Live Translate)",
+          "publishedAt": "2026-12-02T00:00:00Z"
+        },
+        {
+          "modelId": "gemini",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+          "title": "Gemini 4 Neon",
+          "publishedAt": "2026-11-18T00:00:00Z"
+        },
+        {
+          "modelId": "gemini",
+          "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
+          "title": "Gemini 4 Carbon",
+          "publishedAt": "2026-11-10T00:00:00Z"
+        },
+        {
+          "modelId": "gemini-omni-flash",
+          "url": "https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/",
+          "title": "Gemini Omni 1.2 Flash",
+          "publishedAt": "2026-11-05T00:00:00Z"
+        }
+      ],
       "primaryDegraded": false,
       "id": "deepmind-blog",
       "name": "Google DeepMind 官方模型卡",
@@ -504,8 +541,8 @@
         {
           "url": "https://deepmind.google/models/model-cards/",
           "error": null,
-          "itemCount": 0,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "itemCount": 34,
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -513,12 +550,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
-      "itemCount": 0,
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
+      "itemCount": 34,
       "latestItemAt": "2026-12-08T00:00:00Z",
-      "resultStatus": "zero-match",
-      "lastMatchAt": "2026-12-10T04:31:56Z",
+      "resultStatus": "matched",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -536,7 +573,7 @@
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/",
           "error": null,
           "itemCount": 0,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -544,8 +581,8 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 0,
       "latestItemAt": null,
       "resultStatus": "zero-match",
@@ -567,7 +604,7 @@
           "url": "https://blog.google/innovation-and-ai/technology/ai/rss/",
           "error": null,
           "itemCount": 0,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -575,8 +612,8 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 0,
       "latestItemAt": "2026-11-05T17:00:00Z",
       "resultStatus": "zero-match",
@@ -600,7 +637,7 @@
           "url": "https://forum.moonshot.ai/c/announcement/5",
           "error": null,
           "itemCount": 2,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -608,12 +645,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 2,
       "latestItemAt": "2026-10-23T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -631,7 +668,7 @@
           "url": "https://kling.ai/blog",
           "error": null,
           "itemCount": 0,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -639,8 +676,8 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 0,
       "latestItemAt": "2026-11-20T00:00:00Z",
       "resultStatus": "zero-match",
@@ -665,7 +702,7 @@
           "url": "https://ai.meta.com/blog/",
           "error": null,
           "itemCount": 3,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -673,12 +710,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 3,
       "latestItemAt": "2026-07-09T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -698,7 +735,7 @@
           "url": "https://ai.meta.com/research/",
           "error": null,
           "itemCount": 4,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -706,12 +743,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 4,
       "latestItemAt": "2026-10-12T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -740,23 +777,23 @@
           "url": "https://updates.midjourney.com/",
           "error": null,
           "itemCount": 0,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         },
         {
           "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
           "error": "HTTPError: HTTP Error 403: Forbidden",
           "itemCount": null,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false,
-          "hardFailures": 40,
-          "nextAttemptAt": "2026-12-11T04:06:31+00:00"
+          "hardFailures": 41,
+          "nextAttemptAt": "2026-12-11T18:35:16+00:00"
         },
         {
           "url": "https://docs.midjourney.com/api/v2/help_center/en-us/articles/32199405667853.json",
           "error": null,
           "itemCount": 3,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -764,12 +801,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 3,
       "latestItemAt": "2026-12-09T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -817,7 +854,7 @@
           "url": "https://ir.minimax.io/zh/news-events/new-releases",
           "error": null,
           "itemCount": 4,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -825,12 +862,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 4,
       "latestItemAt": "2026-12-07T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -860,7 +897,7 @@
           "url": "https://www.minimax.io/blog",
           "error": null,
           "itemCount": 2,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -868,12 +905,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 2,
       "latestItemAt": "2026-12-04T10:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -908,7 +945,7 @@
           "url": "https://platform.mureka.ai/docs/en/changelog.html",
           "error": null,
           "itemCount": 10,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -916,12 +953,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 10,
       "latestItemAt": "2026-11-17T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -950,10 +987,10 @@
           "url": "https://nijijourney.com/blog",
           "error": "HTTPError: HTTP Error 403: Forbidden",
           "itemCount": null,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false,
-          "hardFailures": 40,
-          "nextAttemptAt": "2026-12-11T04:06:31+00:00"
+          "hardFailures": 41,
+          "nextAttemptAt": "2026-12-11T18:35:16+00:00"
         },
         {
           "url": "https://nijijourney.com/en/blog",
@@ -963,7 +1000,7 @@
           "checkedAt": "2026-11-27T11:17:47+00:00",
           "itemCount": null,
           "error": "HTTPError: HTTP Error 403: Forbidden",
-          "nextAttemptAt": "2026-12-11T04:06:31+00:00"
+          "nextAttemptAt": "2026-12-11T18:35:16+00:00"
         },
         {
           "url": "https://nijijourney.com/zh/blog",
@@ -973,22 +1010,22 @@
           "checkedAt": "2026-11-27T11:17:47+00:00",
           "itemCount": null,
           "error": "HTTPError: HTTP Error 403: Forbidden",
-          "nextAttemptAt": "2026-12-11T04:06:31+00:00"
+          "nextAttemptAt": "2026-12-11T18:35:16+00:00"
         },
         {
           "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
           "error": "HTTPError: HTTP Error 403: Forbidden",
           "itemCount": null,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false,
-          "hardFailures": 40,
-          "nextAttemptAt": "2026-12-11T04:06:31+00:00"
+          "hardFailures": 41,
+          "nextAttemptAt": "2026-12-11T18:35:16+00:00"
         },
         {
           "url": "https://docs.midjourney.com/api/v2/help_center/en-us/articles/32199405667853.json",
           "error": null,
           "itemCount": 1,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -996,12 +1033,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 1,
       "latestItemAt": "2026-11-24T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1014,15 +1051,45 @@
       "publicationObservations": [
         {
           "modelId": "codex",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.3",
+          "title": "0.178.0-alpha.3",
+          "publishedAt": "2026-12-11T03:26:11Z"
+        },
+        {
+          "modelId": "codex",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.1",
+          "title": "0.177.1",
+          "publishedAt": "2026-12-11T05:55:21Z"
+        },
+        {
+          "modelId": "codex",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.1",
+          "title": "0.176.1",
+          "publishedAt": "2026-12-11T04:48:01Z"
+        },
+        {
+          "modelId": "codex",
           "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0-alpha.1",
           "title": "rust-v0.179.0-alpha.1",
           "publishedAt": "2026-12-10T15:27:07Z"
         },
         {
           "modelId": "codex",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.2",
+          "title": "0.178.0-alpha.2",
+          "publishedAt": "2026-12-11T00:03:17Z"
+        },
+        {
+          "modelId": "codex",
           "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0-alpha.1",
           "title": "0.178.0-alpha.1",
           "publishedAt": "2026-12-10T17:37:29Z"
+        },
+        {
+          "modelId": "codex",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0",
+          "title": "0.177.0",
+          "publishedAt": "2026-12-11T00:33:58Z"
         },
         {
           "modelId": "codex",
@@ -1041,36 +1108,6 @@
           "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.5",
           "title": "0.177.0-alpha.5",
           "publishedAt": "2026-12-10T05:22:29Z"
-        },
-        {
-          "modelId": "codex",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.4",
-          "title": "0.177.0-alpha.4",
-          "publishedAt": "2026-12-10T02:44:29Z"
-        },
-        {
-          "modelId": "codex",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.2.1",
-          "title": "0.177.0-alpha.2.1",
-          "publishedAt": "2026-12-10T05:34:54Z"
-        },
-        {
-          "modelId": "codex",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0",
-          "title": "0.176.0",
-          "publishedAt": "2026-12-10T19:55:03Z"
-        },
-        {
-          "modelId": "codex",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.3",
-          "title": "0.177.0-alpha.3",
-          "publishedAt": "2026-12-09T20:19:12Z"
-        },
-        {
-          "modelId": "codex",
-          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0-alpha.2",
-          "title": "0.177.0-alpha.2",
-          "publishedAt": "2026-12-09T12:09:32Z"
         }
       ],
       "primaryDegraded": false,
@@ -1084,21 +1121,21 @@
           "url": "https://github.com/openai/codex/releases.atom",
           "error": null,
           "itemCount": 10,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false,
-          "representationFetchedAt": "2026-12-10T20:06:31+00:00"
+          "representationFetchedAt": "2026-12-11T10:35:16+00:00"
         }
       ],
       "sourceConfigHash": "23e9eca23fd7d9b2faff3ecf04ffac5fd89bc366d3a61148d9fb6ba09c943ef0",
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 10,
-      "latestItemAt": "2026-12-10T19:55:03Z",
+      "latestItemAt": "2026-12-11T05:55:21Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1127,7 +1164,7 @@
           "url": "https://openai.com/news/rss.xml",
           "error": null,
           "itemCount": 10,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1135,12 +1172,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 10,
       "latestItemAt": "2026-12-08T05:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1169,7 +1206,7 @@
           "url": "https://community.openai.com/c/announcements/6.rss",
           "error": null,
           "itemCount": 3,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1177,12 +1214,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 3,
       "latestItemAt": "2026-11-20T04:12:19Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1204,7 +1241,7 @@
           "url": "https://pixverse.ai/zh/blog",
           "error": null,
           "itemCount": 5,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1212,12 +1249,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 5,
       "latestItemAt": "2026-09-22T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1238,7 +1275,7 @@
           "url": "https://pixverse.ai/en/blog",
           "error": null,
           "itemCount": 3,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1246,12 +1283,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 3,
       "latestItemAt": "2026-03-30T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1272,7 +1309,7 @@
           "url": "https://raw.githubusercontent.com/QwenLM/Qwen-Image/main/README.md",
           "error": null,
           "itemCount": 22,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1280,12 +1317,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 22,
       "latestItemAt": "2026-02-10T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1305,21 +1342,21 @@
           "url": "https://qwenlm.github.io/blog/index.xml",
           "error": null,
           "itemCount": 3,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false,
-          "representationFetchedAt": "2026-12-10T20:06:31+00:00"
+          "representationFetchedAt": "2026-12-11T10:35:16+00:00"
         }
       ],
       "sourceConfigHash": "fb547eb5c655d986de32fe1eeaf1678fd77930eddfa680b06f53857dbcfa3f7a",
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 3,
       "latestItemAt": "2024-09-18T16:00:01Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1339,14 +1376,14 @@
           "url": "https://qwen.ai/home",
           "error": null,
           "itemCount": 0,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         },
         {
           "url": "https://raw.githubusercontent.com/QwenLM/Qwen3.8/main/README.md",
           "error": null,
           "itemCount": 8,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1354,12 +1391,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 8,
       "latestItemAt": "2026-08-14T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1379,21 +1416,21 @@
           "url": "https://github.com/QwenLM/Qwen-Agent/releases.atom",
           "error": null,
           "itemCount": 10,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false,
-          "representationFetchedAt": "2026-12-10T20:06:31+00:00"
+          "representationFetchedAt": "2026-12-11T10:35:16+00:00"
         }
       ],
       "sourceConfigHash": "06b4822253d24c45d86e030c7732b0f9e49c4b3cab1a4478fed553f20e8487cd",
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 10,
       "latestItemAt": "2025-05-29T09:36:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1413,7 +1450,7 @@
           "url": "https://raw.githubusercontent.com/QwenLM/Qwen3-TTS/main/README.md",
           "error": null,
           "itemCount": 1,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1421,12 +1458,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 1,
       "latestItemAt": "2026-01-22T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1444,7 +1481,7 @@
           "url": "https://docs.qwencloud.com/changelog/models",
           "error": null,
           "itemCount": 0,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1452,8 +1489,8 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 0,
       "latestItemAt": null,
       "resultStatus": "zero-match",
@@ -1486,7 +1523,7 @@
           "url": "https://sand.ai/research/",
           "error": null,
           "itemCount": 2,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1494,12 +1531,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 2,
       "latestItemAt": "2026-11-24T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1519,7 +1556,7 @@
           "url": "https://suno.com/release-notes",
           "error": null,
           "itemCount": 12,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1527,12 +1564,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 12,
       "latestItemAt": "2026-09-09T15:10:20Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1553,7 +1590,7 @@
           "url": "https://platform.vidu.com/docs/api-reference/updates",
           "error": null,
           "itemCount": 12,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1561,12 +1598,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 12,
       "latestItemAt": "2026-10-07T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1584,7 +1621,7 @@
           "url": "https://docs.x.ai/developers/release-notes",
           "error": null,
           "itemCount": 0,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1592,8 +1629,8 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 0,
       "latestItemAt": null,
       "resultStatus": "zero-match",
@@ -1617,7 +1654,7 @@
           "url": "https://x.ai/news",
           "error": null,
           "itemCount": 1,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1625,12 +1662,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 1,
       "latestItemAt": "2026-10-22T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1674,7 +1711,7 @@
           "url": "https://seed.bytedance.com/zh/",
           "error": null,
           "itemCount": 5,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1682,12 +1719,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 5,
       "latestItemAt": "2026-11-30T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1701,17 +1738,17 @@
           "url": "https://ir.kuaishou.com/news-events/company-news/",
           "error": "HTTPError: HTTP Error 403: Forbidden",
           "itemCount": null,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false,
-          "hardFailures": 9,
-          "nextAttemptAt": "2026-12-11T04:06:31+00:00"
+          "hardFailures": 10,
+          "nextAttemptAt": "2026-12-11T18:35:16+00:00"
         }
       ],
       "sourceConfigHash": "5c375ccaeadd033d16f5ebe7c938186736bf546652ee8fac61e65dde8b017d30",
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
       "lastSuccessAt": "2026-12-07T13:17:46Z",
       "itemCount": 1,
       "latestItemAt": "2026-08-19T00:00:00Z",
@@ -1763,16 +1800,16 @@
           "url": "https://z.ai/blog",
           "error": "HTTPError: HTTP Error 404: Not Found",
           "itemCount": null,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false,
-          "hardFailures": 40,
-          "nextAttemptAt": "2026-12-11T04:06:31+00:00"
+          "hardFailures": 41,
+          "nextAttemptAt": "2026-12-11T18:35:16+00:00"
         },
         {
           "url": "https://autoclaw.z.ai/en/blog/model/",
           "error": null,
           "itemCount": 4,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1780,12 +1817,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 4,
       "latestItemAt": "2026-12-03T03:14:02Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1805,7 +1842,7 @@
           "url": "https://docs.z.ai/release-notes/new-released.md",
           "error": null,
           "itemCount": 7,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1813,12 +1850,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 7,
       "latestItemAt": "2026-08-26T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1838,7 +1875,7 @@
           "url": "https://www.zhipuai.cn/en/research",
           "error": null,
           "itemCount": 2,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1846,12 +1883,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 2,
       "latestItemAt": null,
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1871,7 +1908,7 @@
           "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hy-MT3/main/README.md",
           "error": null,
           "itemCount": 1,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1879,12 +1916,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 1,
       "latestItemAt": "2025-09-01T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1902,7 +1939,7 @@
           "url": "https://cloud.tencent.com/document/product/1729/97765",
           "error": null,
           "itemCount": 0,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1910,8 +1947,8 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 0,
       "latestItemAt": null,
       "resultStatus": "zero-match",
@@ -1935,7 +1972,7 @@
           "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanImage-3.0/main/README.md",
           "error": null,
           "itemCount": 5,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1943,12 +1980,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 5,
       "latestItemAt": "2026-01-26T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -1968,7 +2005,7 @@
           "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/README.md",
           "error": null,
           "itemCount": 7,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -1976,12 +2013,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 7,
       "latestItemAt": "2025-11-21T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     },
     {
@@ -2097,7 +2134,7 @@
           "url": "https://www.alibabacloud.com/help/zh/model-studio/newly-released-models",
           "error": null,
           "itemCount": 80,
-          "checkedAt": "2026-12-10T20:06:31+00:00",
+          "checkedAt": "2026-12-11T10:35:16+00:00",
           "deferred": false
         }
       ],
@@ -2105,12 +2142,12 @@
       "deferred": false,
       "active": true,
       "official": true,
-      "checkedAt": "2026-12-10T20:06:31Z",
-      "lastSuccessAt": "2026-12-10T20:06:31Z",
+      "checkedAt": "2026-12-11T10:35:16Z",
+      "lastSuccessAt": "2026-12-11T10:35:16Z",
       "itemCount": 80,
       "latestItemAt": "2026-12-08T00:00:00Z",
       "resultStatus": "matched",
-      "lastMatchAt": "2026-12-10T20:06:31Z",
+      "lastMatchAt": "2026-12-11T10:35:16Z",
       "error": null
     }
   ]
