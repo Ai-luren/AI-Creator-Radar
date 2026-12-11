@@ -6,13 +6,59 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-11T16:32:47+00:00",
-  "checkedAt": "2026-12-11T16:32:47+00:00",
+  "fetchedAt": "2026-12-11T17:17:43+00:00",
+  "checkedAt": "2026-12-11T17:17:43+00:00",
   "etags": {
-    "items": "W/\"v1-items-457f39e397936688\"",
+    "items": "W/\"v1-items-6fb44f771f77704e\"",
     "hotTopics": "W/\"v1-hot-d588bd0e0fae2456\""
   },
   "items": [
+    {
+      "id": "nsfx0ocsr0e035kmsi2j41kw2",
+      "title": "OpenRouter 用 MCP 串联 Gemini 4 Neon、Nano Banana 3 与 Claude Fable 5.2 生成落地页",
+      "originalTitle": "Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages",
+      "summary": "OpenRouter 发布教程，通过 OpenRouter MCP 和 OpenDesign MCP 让现有 Agent 编排三个模型分工完成落地页：google/gemini-4-neon:online 做竞品调研和文案，google/gemini-nano-banana-3 生成透明背景产品图，anthropic/claude-fable-5.2 负责视觉设计与前端搭建。",
+      "source": {
+        "name": "OpenRouter 官方博客"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/nsfx0ocsr0e035kmsi2j41kw2",
+        "original": "https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/"
+      },
+      "publishedAt": "2026-12-10T00:00:00.000Z",
+      "discoveredAt": "2026-12-11T17:02:55.982Z",
+      "category": "tip",
+      "score": 60,
+      "selected": true,
+      "reason": "原文给出可直接粘贴的多模型编排 Prompt 和三个模型单独跑与组合跑的对比入口，适合照着复现并对比同一落地页 brief 的产出差异。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/nsfx0ocsr0e035kmsi2j41kw2"
+      }
+    },
+    {
+      "id": "e48njp7bzvo91anpgsoe6f0m5",
+      "title": "解读 MiniMax Code 技术报告：同一 M4 模型如何比 Claude Code 省 57% token",
+      "originalTitle": "读完MiniMax Code技术报告我懂了Agent 效率 今天给大家详细解读MiniMax Code技术报告里提到的Agent效率 #vibe知识大赏 #抖音精选App知识充电站 #Token效率 #minimaxm4 #minimaxcode",
+      "summary": "作者解读 MiniMax Code 技术报告，报告把 Agent 效率拆成 token 效率、注意力效率、杠杆效率三层。同一 M4 模型在 8 个主流框架跑 230 道题，前六名得分只差 1.3 分，但每题 token 消耗差两倍多，Claude Code 平均每题约 4800 万 token，MiniMax Code 约 2060 万，省掉 57%。",
+      "source": {
+        "name": "抖音 · 热点搜「MiniMax开源M4」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/e48njp7bzvo91anpgsoe6f0m5",
+        "original": "https://www.douyin.com/video/7717581950113860891"
+      },
+      "publishedAt": "2026-12-11T04:00:00.000Z",
+      "discoveredAt": "2026-12-11T16:38:27.999Z",
+      "category": "tip",
+      "score": 58,
+      "selected": true,
+      "reason": "作者参加内测后实测，用同一 M4 在 8 个框架跑 230 道题的 token 消耗差异，拆解 MiniMax Code 省 token 的三层设计。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/e48njp7bzvo91anpgsoe6f0m5"
+      }
+    },
     {
       "id": "g6dillqtlka8w6y0n78xsdxrk",
       "title": "作者用 Claude 的 replica 技能实测克隆 CapCut",
@@ -61,9 +107,9 @@
     },
     {
       "id": "tf8e4qzco0xduvy095e57omdu",
-      "title": "如何用 AI 做出真正的像素风游戏：八条规则与 Agent 提示词",
+      "title": "如何用 AI 做出真正的像素风游戏：八条规则与 Agent Skill 实践指南",
       "originalTitle": "How to Make Real Pixel Art Games with AI",
-      "summary": "Mopan 发布一篇教程，总结让 AI 生成的像素风游戏不再粗糙的八条规则：统一网格、整数倍缩放、单一调色板、单一光源、分层景深、整像素动画、生成图对齐网格、把规则写成数字。",
+      "summary": "Mopan 发布一篇指南，讲如何让 AI 做出真正的像素风游戏，核心是把像素艺术的规则用数字写清楚交给 Agent。文章指出 AI 生成的像素画面常见问题是像素尺寸不一、颜色上千、边缘发虚，并给出八条原则：统一 640×360 网格、整数倍缩放、单一调色板、单一光源、分层做景深、逐帧整像素动画、把生成图吸附回网格、用数字而非形容词写需求。",
       "source": {
         "name": "Hacker News · AI 高分帖"
       },
@@ -76,7 +122,7 @@
       "category": "tip",
       "score": 78,
       "selected": true,
-      "reason": "原文把像素画八条规则拆成可直接粘给 Agent 的提示词，并给出同一场景改前改后的对比图，适合照着规则现场改一版 AI 像素游戏。",
+      "reason": "原文用同一场景的失败与修正对比图，拆解 AI 像素游戏八条规则，适合做前后对比演示并讲清每条规则怎么写给 Agent。",
       "attribution": {
         "name": "AIPick",
         "url": "https://aipick.news/items/tf8e4qzco0xduvy095e57omdu"
@@ -656,52 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/ug2pbqaz3g5fqnrzqtey9iry4"
       }
-    },
-    {
-      "id": "abvb2d60m6034zoix1qwp7ecf",
-      "title": "用 Neon、Nano Banana 3 与 Seedaudio 1.5 一键生成 Live 2D 游戏对话动画",
-      "originalTitle": "Neon + Nano Banana 3 + Seedaudio 1.5 一键直出Live 2D 游戏对话动画 由于 Nano Banana 3 具备自动的深度图和法线贴图功能，甚至能对周围 3D 场景的光源做出实时反应 #Vibecoding大赏",
-      "summary": "歸藏演示了用 Neon、Nano Banana 3 和 Seedaudio 1.5 一键直出 Live 2D 游戏对话动画的工作流。其中 Nano Banana 3 具备自动生成深度图和法线贴图的能力，能让角色对周围 3D 场景的光源做出实时反应。视频口播展示了这段对话动画的成片效果。",
-      "source": {
-        "name": "抖音 · 热点搜「Seed Audio 1.5」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/abvb2d60m6034zoix1qwp7ecf",
-        "original": "https://www.douyin.com/video/7717521314612858139"
-      },
-      "publishedAt": "2026-12-10T04:04:22.000Z",
-      "discoveredAt": "2026-12-10T16:28:18.225Z",
-      "category": "tip",
-      "score": 58,
-      "selected": true,
-      "reason": "作者用 Neon、Nano Banana 3 和 Seedaudio 1.5 串起一条工作流，一键生成 Live 2D 游戏对话动画，适合拆解这套组合的搭建步骤和成片效果。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/abvb2d60m6034zoix1qwp7ecf"
-      }
-    },
-    {
-      "id": "d2h9v1w4xjcw6f93lxcew69n6",
-      "title": "即梦SeedAudio 1.5实测：四步提示词写出带情绪的影视级配音",
-      "originalTitle": "即梦SeedAudio 1.5读信实测：四步写出影视级配音 一句话生成影视级音频作品 #一站式AI创作工作台 #即梦AI #AI配音 #SeedAudio",
-      "summary": "作者实测即梦SeedAudio 1.5的全能配音功能，用同一封信对比普通AI朗读与带情绪配音的差别。提示词按剧本思路分四块写：场景与环境音、人物年龄和音色、每句台词前的语气停顿与换气位置、引号包裹的台词并注明只说引号里的内容。换场景和语气后同一段台词效果不同，两条音频实际分别扣4积分和7积分。",
-      "source": {
-        "name": "抖音 · 热点搜「Seed Audio 1.5」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/d2h9v1w4xjcw6f93lxcew69n6",
-        "original": "https://www.douyin.com/video/7717346887321406758"
-      },
-      "publishedAt": "2026-12-10T12:37:43.000Z",
-      "discoveredAt": "2026-12-10T16:28:18.214Z",
-      "category": "tip",
-      "score": 68,
-      "selected": true,
-      "reason": "作者用同一封信对比普通AI朗读与带情绪配音，并拆出场景、人物、停顿、台词四块提示词写法，适合照着复现。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/d2h9v1w4xjcw6f93lxcew69n6"
-      }
     }
   ],
   "hotTopics": [
@@ -928,8 +928,8 @@
       "latestAt": "2026-12-10T11:58:48.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-11T16:32:47+00:00",
-  "hotTopicsValidatedAt": "2026-12-11T16:32:47+00:00",
+  "itemsValidatedAt": "2026-12-11T17:17:43+00:00",
+  "hotTopicsValidatedAt": "2026-12-11T17:17:43+00:00",
   "unchanged": [
     "hotTopics"
   ],
