@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-11T17:18:03+00:00",
+  "checkedAt": "2026-12-11T18:03:02+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -76,9 +76,10 @@
       "lastSuccessAt": "2026-12-11T17:18:03+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T23:18:03.679999+00:00"
+      "nextAttemptAt": "2026-12-11T23:18:03.679999+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -2154,7 +2155,7 @@
       "lastSuccessAt": "2026-12-11T17:18:03+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-11T23:18:03.679999+00:00",
       "role": "competitor",
@@ -2162,7 +2163,7 @@
         "status": "awaiting-aggregate",
         "missingLanes": []
       },
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-changelog",
@@ -5893,9 +5894,10 @@
       "lastSuccessAt": "2026-12-11T17:18:03+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T23:18:03.679999+00:00"
+      "nextAttemptAt": "2026-12-11T23:18:03.679999+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-codex-plugin",
@@ -7666,9 +7668,10 @@
       "lastSuccessAt": "2026-12-11T17:18:03+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-11T23:18:03.679999+00:00"
+      "nextAttemptAt": "2026-12-11T23:18:03.679999+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -7991,7 +7994,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-11T17:18:03+00:00",
+    "checkedAt": "2026-12-11T18:03:02+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8165,7 +8168,7 @@
         "label": "Sand.ai",
         "term": "Sand.ai",
         "category": "ai-models",
-        "lastAttemptAt": "2026-12-07T09:32:58+00:00",
+        "lastAttemptAt": "2026-12-11T18:03:02+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8179,9 +8182,9 @@
         },
         "countsObservedAt": "2026-12-04T07:32:58+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-07T09:32:58+00:00",
+        "lastSuccessAt": "2026-12-11T18:03:02+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-08T09:32:58.728489+00:00",
+        "nextAttemptAt": "2026-12-12T18:03:02.446362+00:00",
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
@@ -8476,7 +8479,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-07T12:33:03+00:00",
+        "lastAttemptAt": "2026-12-11T18:03:02+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8490,9 +8493,9 @@
         },
         "countsObservedAt": "2026-11-30T23:18:39+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-07T12:33:03+00:00",
+        "lastSuccessAt": "2026-12-11T18:03:02+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-08T12:33:03.312654+00:00",
+        "nextAttemptAt": "2026-12-12T18:03:02.446362+00:00",
         "queryLaneVersion": 2,
         "etag": "W/\"v1-items-80b2b7548bcf5ef5\""
       },
@@ -9124,21 +9127,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-11T17:18:03+00:00",
-      "nextAttemptAt": "2026-12-11T17:43:03.679999+00:00"
+      "lastSuccessAt": "2026-12-11T18:03:02+00:00",
+      "nextAttemptAt": "2026-12-11T18:28:02.446362+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-11T17:18:03+00:00",
-        "nextAttemptAt": "2026-12-11T17:43:03.679999+00:00"
+        "lastSuccessAt": "2026-12-11T18:03:02+00:00",
+        "nextAttemptAt": "2026-12-11T18:28:02.446362+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-11T17:18:03+00:00",
-        "nextAttemptAt": "2026-12-11T17:43:03.679999+00:00"
+        "lastSuccessAt": "2026-12-11T18:03:02+00:00",
+        "nextAttemptAt": "2026-12-11T18:28:02.446362+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -9761,27 +9764,6 @@
             "title": "Meta FAIR发布通用大脑模型并开源代码",
             "url": "https://aipick.news/story/679d0b67-1dad-409d-a495-e0cd720804b7",
             "timestamp": "2026-12-11T04:21:42.000Z",
-            "story": true,
-            "description": ""
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "MiniMax开放内部模型MIM小范围内测",
-          "summary": "据报道，MiniMax已开始对其内部模型MIM进行小范围的内测，目前该模型处于测试阶段，尚未向公众全面开放。",
-          "members": [
-            "AIPick:fmzfpxkfs4frpr0e9ufdq2wp1"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:fmzfpxkfs4frpr0e9ufdq2wp1",
-            "provider": "AIPick",
-            "itemId": "fmzfpxkfs4frpr0e9ufdq2wp1",
-            "title": "MiniMax 开放内部模型 MIM 小范围内测",
-            "url": "https://aipick.news/story/182ded59-738c-44ff-9a12-8c8a001e92aa",
-            "timestamp": "2026-12-11T09:50:11.000Z",
             "story": true,
             "description": ""
           }
@@ -18760,7 +18742,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 4,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18768,13 +18750,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "awaiting-aggregate": 4,
-      "interval-cooldown": 10,
+      "awaiting-aggregate": 5,
+      "interval-cooldown": 13,
       "navigation-only": 12,
-      "read-success": 4,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 4,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18783,13 +18764,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-11T17:18:19+00:00",
+    "checkedAt": "2026-12-11T18:03:08+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-11T17:17:43+00:00",
-        "itemsValidatedAt": "2026-12-11T17:17:43+00:00",
+        "fetchedAt": "2026-12-11T18:02:45+00:00",
+        "itemsValidatedAt": "2026-12-11T18:02:45+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18797,8 +18778,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-11T17:17:43+00:00",
-        "itemsValidatedAt": "2026-12-11T17:17:43+00:00",
+        "fetchedAt": "2026-12-11T18:02:45+00:00",
+        "itemsValidatedAt": "2026-12-11T18:02:45+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18900,7 +18881,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 0,
+        "hotSourceMentionCount": 1,
         "status": "original-observed"
       },
       {
@@ -18916,12 +18897,10 @@
         "id": "youtube",
         "label": "YouTube",
         "role": "social",
-        "originalCount": 1,
-        "providers": [
-          "AIPick"
-        ],
+        "originalCount": 0,
+        "providers": [],
         "hotSourceMentionCount": 0,
-        "status": "original-observed"
+        "status": "not-observed"
       },
       {
         "id": "x",
@@ -19094,11 +19073,11 @@
         "freshOfficialReads": 0,
         "configuredQueries": 2,
         "freshAggregateProviders": [
+          "AIHOT",
           "AIPick"
         ],
         "gaps": [
           "official-source-missing",
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
