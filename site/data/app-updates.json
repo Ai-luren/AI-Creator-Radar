@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-12T08:17:49+00:00",
+  "checkedAt": "2026-12-12T09:02:59+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4016,12 +4016,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-12T08:17:49+00:00",
       "lastSuccessAt": "2026-12-12T08:17:49+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-12T14:17:49.312657+00:00"
+      "nextAttemptAt": "2026-12-12T14:17:49.312657+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -4038,15 +4039,8 @@
       "type": "dated-changelog",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "entries": {
         "7749cf504651c0af364fca62be798bc0ce4450444bdf2de93789b5a7a1bf9cae": {
@@ -4746,7 +4740,7 @@
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-12T09:03:01.920874+00:00",
-      "skipReason": "interval-cooldown"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "libtv-entry",
@@ -6076,15 +6070,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -6129,7 +6116,7 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-12T10:35:41.218706+00:00",
-      "skipReason": "interval-cooldown"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-model-directory",
@@ -7018,9 +7005,10 @@
       "lastSuccessAt": "2026-12-12T08:17:49+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-12T14:17:49.312657+00:00"
+      "nextAttemptAt": "2026-12-12T14:17:49.312657+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -8073,7 +8061,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-12T08:17:49+00:00",
+    "checkedAt": "2026-12-12T09:02:59+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8304,7 +8292,7 @@
         "term": "Higgsfield",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-11T21:02:55+00:00",
+        "lastAttemptAt": "2026-12-12T09:02:59+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 1,
@@ -8316,22 +8304,22 @@
           "selectedModelIntegrations": 1,
           "selectedCreatorSignals": 1
         },
-        "countsObservedAt": "2026-12-11T21:02:55+00:00",
+        "countsObservedAt": "2026-12-12T09:02:59+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-11T21:02:55+00:00",
+        "lastSuccessAt": "2026-12-12T09:02:59+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-12T09:02:55.144016+00:00",
+        "nextAttemptAt": "2026-12-12T21:02:59.925245+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-84a7afa03d9fa772\""
+        "etag": "W/\"v1-items-2508ebf779f244ae\""
       },
       {
         "id": "flova-aihot",
         "label": "Flova",
         "term": "Flova",
         "provider": "AIHOT",
-        "lastAttemptAt": "2026-12-11T20:18:01+00:00",
+        "lastAttemptAt": "2026-12-12T09:02:59+00:00",
         "counts": {
           "items": 3,
           "wechatOriginalLinks": 0,
@@ -8344,10 +8332,10 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-11T20:18:01+00:00",
-        "status": "observed",
-        "lastSuccessAt": "2026-12-11T20:18:01+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-12T09:02:59+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-12T08:18:01.711479+00:00",
+        "nextAttemptAt": "2026-12-12T21:02:59.925245+00:00",
         "priority": 0,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
@@ -9206,24 +9194,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-12T08:17:49+00:00",
-      "nextAttemptAt": "2026-12-12T08:42:49.312657+00:00"
+      "lastSuccessAt": "2026-12-12T09:02:59+00:00",
+      "nextAttemptAt": "2026-12-12T09:27:59.925245+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-12T04:33:15+00:00",
-        "nextAttemptAt": "2026-12-12T04:58:15.913105+00:00"
+        "lastSuccessAt": "2026-12-12T09:02:59+00:00",
+        "nextAttemptAt": "2026-12-12T09:27:59.925245+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-12T08:17:49+00:00",
-        "nextAttemptAt": "2026-12-12T08:42:49.312657+00:00"
+        "lastSuccessAt": "2026-12-12T09:02:59+00:00",
+        "nextAttemptAt": "2026-12-12T09:27:59.925245+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -9763,29 +9751,7 @@
     "fingerprint": "8a1a3ff1ded897235f56cb4b424caf000ddcbc68a542a03878c7230ae8e09680",
     "requested": 16,
     "status": "generated",
-    "groups": [
-      {
-        "result": {
-          "title": "Meta FAIR发布通用大脑模型并开源代码",
-          "summary": "据报道，Meta FAIR部门正式发布了通用大脑模型，并同步开源了相关代码，旨在推动相关领域的研究与应用发展。",
-          "members": [
-            "AIPick:v0bh8v1y925xe03nx5nlj502c"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:v0bh8v1y925xe03nx5nlj502c",
-            "provider": "AIPick",
-            "itemId": "v0bh8v1y925xe03nx5nlj502c",
-            "title": "Meta FAIR发布通用大脑模型并开源代码",
-            "url": "https://aipick.news/story/679d0b67-1dad-409d-a495-e0cd720804b7",
-            "timestamp": "2026-12-11T04:21:42.000Z",
-            "story": true,
-            "description": ""
-          }
-        ]
-      }
-    ]
+    "groups": []
   },
   "semanticPendingEvidence": [
     {
@@ -18806,7 +18772,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18814,12 +18780,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
+      "awaiting-aggregate": 2,
       "interval-cooldown": 16,
       "navigation-only": 12,
-      "read-success": 2,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 2,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18828,13 +18794,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-12T08:17:54+00:00",
+    "checkedAt": "2026-12-12T09:03:05+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-12T05:17:34+00:00",
-        "itemsValidatedAt": "2026-12-12T08:17:32+00:00",
+        "fetchedAt": "2026-12-12T09:02:39+00:00",
+        "itemsValidatedAt": "2026-12-12T09:02:39+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18842,10 +18808,10 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-12T08:17:32+00:00",
-        "itemsValidatedAt": "2026-12-12T08:17:32+00:00",
+        "fetchedAt": "2026-12-12T09:02:40+00:00",
+        "itemsValidatedAt": "2026-12-12T09:02:40+00:00",
         "selectedItems": 30,
-        "hotTopics": 8,
+        "hotTopics": 7,
         "errors": [],
         "stale": false
       }
@@ -18855,7 +18821,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 12,
+        "originalCount": 13,
         "providers": [
           "AIPick"
         ],
@@ -18920,10 +18886,9 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 5,
+        "originalCount": 3,
         "providers": [
-          "AIHOT",
-          "AIPick"
+          "AIHOT"
         ],
         "hotSourceMentionCount": 4,
         "status": "original-observed"
@@ -18941,7 +18906,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 4,
+        "originalCount": 5,
         "providers": [
           "AIPick"
         ],
