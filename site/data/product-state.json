@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-12T16:03:19+00:00",
+  "checkedAt": "2026-12-12T16:47:58+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2171,7 +2171,7 @@
             "reportedReleaseDate": "2025-08-07"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "openai|gpt-5-mini": {
           "product": {
@@ -2181,7 +2181,7 @@
             "reportedReleaseDate": "2025-08-07"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "openai|gpt-5-nano": {
           "product": {
@@ -2191,7 +2191,7 @@
             "reportedReleaseDate": "2025-08-07"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "openai|gpt-5-pro": {
           "product": {
@@ -2201,7 +2201,7 @@
             "reportedReleaseDate": "2025-10-06"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "openai|gpt-image-1-mini": {
           "product": {
@@ -2231,7 +2231,7 @@
             "reportedReleaseDate": "2025-04-16"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "openai|o3-pro": {
           "product": {
@@ -2241,15 +2241,15 @@
             "reportedReleaseDate": "2025-06-10"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-12T15:18:07+00:00",
-      "lastSuccessAt": "2026-12-12T15:18:07+00:00",
+      "checkedAt": "2026-12-12T16:47:58+00:00",
+      "lastSuccessAt": "2026-12-12T16:47:58+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-12T16:18:07.150595+00:00",
+      "nextAttemptAt": "2026-12-12T17:47:58.008125+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5552,12 +5552,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-12T15:18:07+00:00",
-      "lastSuccessAt": "2026-12-12T15:18:07+00:00",
+      "checkedAt": "2026-12-12T16:47:58+00:00",
+      "lastSuccessAt": "2026-12-12T16:47:58+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-12T16:18:07.150595+00:00",
+      "nextAttemptAt": "2026-12-12T17:47:58.008125+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5920,16 +5920,160 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-12T15:18:07+00:00",
-      "lastSuccessAt": "2026-12-12T15:18:07+00:00",
+      "checkedAt": "2026-12-12T16:47:58+00:00",
+      "lastSuccessAt": "2026-12-12T16:47:58+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-12T16:18:07.150595+00:00",
+      "nextAttemptAt": "2026-12-12T17:47:58.008125+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "7f0279d4320dd81a588cb14fcee00088a8250edf4e9e7bca1861e7960ca68654",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-12T16:47:58+00:00",
+      "productKey": "openai|o3",
+      "product": {
+        "providerId": "openai",
+        "productId": "o3",
+        "name": "o3",
+        "reportedReleaseDate": "2025-04-16"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "7a6458e2b20b7fb447ae22036162424d7c3dac4d7264aa5e724897fa2958a6c0",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-12T16:47:58+00:00",
+      "productKey": "openai|gpt-5-pro",
+      "product": {
+        "providerId": "openai",
+        "productId": "gpt-5-pro",
+        "name": "GPT-5 Pro",
+        "reportedReleaseDate": "2025-10-06"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "78203ba91de523727ccc81eba8cca91341d44c25e162a32b349368f9aaeff1d9",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-12T16:47:58+00:00",
+      "productKey": "openai|o3-pro",
+      "product": {
+        "providerId": "openai",
+        "productId": "o3-pro",
+        "name": "o3-pro",
+        "reportedReleaseDate": "2025-06-10"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "45100365ada1a809f307ffbb3a0cc519ac2dedba084bf4e8145b56d48d6606ed",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-12T16:47:58+00:00",
+      "productKey": "openai|gpt-5-mini",
+      "product": {
+        "providerId": "openai",
+        "productId": "gpt-5-mini",
+        "name": "GPT-5 Mini",
+        "reportedReleaseDate": "2025-08-07"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "364585cf772b27912fb78c2f7552fc0a761ab06bfafd6dfda267151e81cfb8b2",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-12T16:47:58+00:00",
+      "productKey": "openai|gpt-5-nano",
+      "product": {
+        "providerId": "openai",
+        "productId": "gpt-5-nano",
+        "name": "GPT-5 Nano",
+        "reportedReleaseDate": "2025-08-07"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "gpt",
+        "modelVersionId": "gpt-5"
+      },
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "05f2a9a1ffe98195ec927167bcc687ea4b2641a604e2e0e8c1fae370de123d8a",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-12T16:47:58+00:00",
+      "productKey": "openai|gpt-5",
+      "product": {
+        "providerId": "openai",
+        "productId": "gpt-5",
+        "name": "GPT-5",
+        "reportedReleaseDate": "2025-08-07"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "gpt",
+        "modelVersionId": "gpt-5"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "b20951b513e2c818de269b46afb7e66058ba463ccf9d066629e959a873d20d0a",
       "sourceId": "models-dev",
@@ -8458,9 +8602,9 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 106,
+    "successfulThisRun": 3,
+    "newEvents": 6,
+    "retainedEvents": 112,
     "listedEntries": 545
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
