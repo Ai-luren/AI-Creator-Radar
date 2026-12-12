@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-12T09:47:52+00:00",
+  "checkedAt": "2026-12-12T10:33:04+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4741,12 +4741,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-12T09:47:52+00:00",
       "lastSuccessAt": "2026-12-12T09:47:52+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-12T15:47:52.187113+00:00"
+      "nextAttemptAt": "2026-12-12T15:47:52.187113+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-entry",
@@ -8074,7 +8075,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-12T09:47:52+00:00",
+    "checkedAt": "2026-12-12T10:33:04+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8978,7 +8979,7 @@
         "term": "SeedAudio",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-11T21:47:54+00:00",
+        "lastAttemptAt": "2026-12-12T10:33:04+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8992,9 +8993,9 @@
         },
         "countsObservedAt": "2026-12-06T19:02:51+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-11T21:47:54+00:00",
+        "lastSuccessAt": "2026-12-12T10:33:04+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-12T09:47:54.423551+00:00",
+        "nextAttemptAt": "2026-12-12T22:33:04.455579+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9207,15 +9208,15 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-12T09:47:52+00:00",
-      "nextAttemptAt": "2026-12-12T10:12:52.187113+00:00"
+      "lastSuccessAt": "2026-12-12T10:33:04+00:00",
+      "nextAttemptAt": "2026-12-12T10:58:04.455579+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-12T09:47:52+00:00",
-        "nextAttemptAt": "2026-12-12T10:12:52.187113+00:00"
+        "lastSuccessAt": "2026-12-12T10:33:04+00:00",
+        "nextAttemptAt": "2026-12-12T10:58:04.455579+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
@@ -18785,7 +18786,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18793,12 +18794,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 17,
+      "interval-cooldown": 18,
       "navigation-only": 12,
-      "read-success": 1,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18807,13 +18807,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-12T09:47:58+00:00",
+    "checkedAt": "2026-12-12T10:33:13+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-12T09:02:39+00:00",
-        "itemsValidatedAt": "2026-12-12T09:47:35+00:00",
+        "itemsValidatedAt": "2026-12-12T10:32:32+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18821,10 +18821,10 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-12T09:47:35+00:00",
-        "itemsValidatedAt": "2026-12-12T09:47:35+00:00",
+        "fetchedAt": "2026-12-12T10:32:32+00:00",
+        "itemsValidatedAt": "2026-12-12T10:32:32+00:00",
         "selectedItems": 30,
-        "hotTopics": 7,
+        "hotTopics": 6,
         "errors": [],
         "stale": false
       }
