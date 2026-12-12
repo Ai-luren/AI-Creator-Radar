@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-12T04:33:15+00:00",
+  "checkedAt": "2026-12-12T05:18:05+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -23,12 +23,11 @@
       "lastSuccessAt": null,
       "error": "ValueError: Expected app navigation absent; login, client-rendered shell or changed template",
       "status": "probe-unavailable",
-      "checkedAt": "2026-12-05T04:47:56+00:00",
-      "deferred": true,
-      "consecutiveFailures": 7,
-      "nextAttemptAt": "2026-12-12T04:47:56.069571+00:00",
-      "type": "visible-model-labels",
-      "skipReason": "source-circuit-open"
+      "checkedAt": "2026-12-12T05:18:05+00:00",
+      "deferred": false,
+      "consecutiveFailures": 8,
+      "nextAttemptAt": "2026-12-19T05:18:05.109143+00:00",
+      "type": "visible-model-labels"
     },
     {
       "id": "jimeng-ios-cn",
@@ -8051,7 +8050,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-12T04:33:15+00:00",
+    "checkedAt": "2026-12-12T05:18:05+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9201,7 +9200,7 @@
         "nextAttemptAt": "2026-12-12T04:58:15.913105+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -18746,9 +18745,10 @@
     "sourceDispositions": {
       "interval-cooldown": 18,
       "navigation-only": 12,
-      "source-circuit-open": 4
+      "read-failed": 1,
+      "source-circuit-open": 3
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18757,13 +18757,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-12T04:48:27+00:00",
+    "checkedAt": "2026-12-12T05:18:11+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-12T03:47:33+00:00",
-        "itemsValidatedAt": "2026-12-12T04:32:44+00:00",
+        "fetchedAt": "2026-12-12T05:17:34+00:00",
+        "itemsValidatedAt": "2026-12-12T05:17:34+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18771,8 +18771,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-12T04:32:44+00:00",
-        "itemsValidatedAt": "2026-12-12T04:32:44+00:00",
+        "fetchedAt": "2026-12-12T05:17:34+00:00",
+        "itemsValidatedAt": "2026-12-12T05:17:34+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
