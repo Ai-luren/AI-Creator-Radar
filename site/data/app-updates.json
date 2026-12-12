@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-12T01:47:59+00:00",
+  "checkedAt": "2026-12-12T02:17:55+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -3992,12 +3992,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-12T01:47:59+00:00",
       "lastSuccessAt": "2026-12-12T01:47:59+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-12T07:47:59.565291+00:00"
+      "nextAttemptAt": "2026-12-12T07:47:59.565291+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -6994,9 +6995,10 @@
       "lastSuccessAt": "2026-12-12T01:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-12T07:47:59.565291+00:00"
+      "nextAttemptAt": "2026-12-12T07:47:59.565291+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -8049,7 +8051,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-12T01:47:59+00:00",
+    "checkedAt": "2026-12-12T02:17:55+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8476,7 +8478,7 @@
         "term": "OiiOii",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-12-11T14:17:53+00:00",
+        "lastAttemptAt": "2026-12-12T02:17:55+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8490,9 +8492,9 @@
         },
         "countsObservedAt": "2026-12-01T12:33:13+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-11T14:17:53+00:00",
+        "lastSuccessAt": "2026-12-12T02:17:55+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-12T02:17:53.330472+00:00",
+        "nextAttemptAt": "2026-12-12T14:17:55.891183+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9158,45 +9160,45 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-11T12:48:10+00:00",
+        "lastAttemptAt": "2026-12-12T02:17:55+00:00",
         "counts": {
-          "items": 22,
+          "items": 21,
           "wechatOriginalLinks": 1,
-          "otherOriginalLinks": 21,
+          "otherOriginalLinks": 20,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 21,
+          "exactTitleMatches": 20,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-11T12:48:10+00:00",
+        "countsObservedAt": "2026-12-12T02:17:55+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-11T12:48:10+00:00",
+        "lastSuccessAt": "2026-12-12T02:17:55+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-12T00:48:10.191901+00:00",
+        "nextAttemptAt": "2026-12-12T14:17:55.891183+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-6b49c319eac236b2\""
+        "etag": "W/\"v1-items-ee132201cac844d3\""
       }
     ],
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-12T01:47:59+00:00",
-      "nextAttemptAt": "2026-12-12T02:12:59.565291+00:00"
+      "lastSuccessAt": "2026-12-12T02:17:55+00:00",
+      "nextAttemptAt": "2026-12-12T02:42:55.891183+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-12T01:47:59+00:00",
-        "nextAttemptAt": "2026-12-12T02:12:59.565291+00:00"
+        "lastSuccessAt": "2026-12-12T02:17:55+00:00",
+        "nextAttemptAt": "2026-12-12T02:42:55.891183+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-12T01:47:59+00:00",
-        "nextAttemptAt": "2026-12-12T02:12:59.565291+00:00"
+        "lastSuccessAt": "2026-12-12T02:17:55+00:00",
+        "nextAttemptAt": "2026-12-12T02:42:55.891183+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -18734,7 +18736,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18742,12 +18744,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 16,
+      "interval-cooldown": 18,
       "navigation-only": 12,
-      "read-success": 2,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 2,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18756,13 +18757,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-12T01:48:05+00:00",
+    "checkedAt": "2026-12-12T02:18:02+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-12T01:17:33+00:00",
-        "itemsValidatedAt": "2026-12-12T01:47:43+00:00",
+        "itemsValidatedAt": "2026-12-12T02:17:34+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18770,8 +18771,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-12T01:47:43+00:00",
-        "itemsValidatedAt": "2026-12-12T01:47:43+00:00",
+        "fetchedAt": "2026-12-12T02:17:34+00:00",
+        "itemsValidatedAt": "2026-12-12T02:17:34+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
