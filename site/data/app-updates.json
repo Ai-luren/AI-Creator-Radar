@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-12T00:03:00+00:00",
+  "checkedAt": "2026-12-12T00:17:49+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -76,9 +76,10 @@
       "lastSuccessAt": "2026-12-12T00:03:00+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-12T06:03:00.372611+00:00"
+      "nextAttemptAt": "2026-12-12T06:03:00.372611+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -2154,7 +2155,7 @@
       "lastSuccessAt": "2026-12-12T00:03:00+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-12T06:03:00.372611+00:00",
       "role": "competitor",
@@ -2170,7 +2171,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-changelog",
@@ -5909,10 +5911,10 @@
       "lastSuccessAt": "2026-12-12T00:03:00+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-12T06:03:00.372611+00:00",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "libtv-codex-plugin",
@@ -7689,9 +7691,10 @@
       "lastSuccessAt": "2026-12-12T00:03:00+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-12T06:03:00.372611+00:00"
+      "nextAttemptAt": "2026-12-12T06:03:00.372611+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -8014,7 +8017,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-12T00:03:00+00:00",
+    "checkedAt": "2026-12-12T00:17:49+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9164,7 +9167,7 @@
         "nextAttemptAt": "2026-12-12T00:28:00.372611+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -18699,7 +18702,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 4,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18707,13 +18710,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "awaiting-aggregate": 3,
-      "interval-cooldown": 11,
+      "awaiting-aggregate": 4,
+      "interval-cooldown": 14,
       "navigation-only": 12,
-      "read-success": 4,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 4,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18722,7 +18724,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-12T00:03:17+00:00",
+    "checkedAt": "2026-12-12T00:17:53+00:00",
     "window": "7d",
     "sources": [
       {
