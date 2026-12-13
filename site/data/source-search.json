@@ -1,26 +1,26 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-03T17:17:52+00:00",
+  "checkedAt": "2026-12-13T10:33:02+00:00",
   "service": {
-    "lastAttemptAt": "2026-12-03T15:03:09+00:00",
+    "lastAttemptAt": "2026-12-12T17:33:12+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-    "consecutiveFailures": 9,
-    "nextAttemptAt": "2026-12-04T15:03:09.757375+00:00",
+    "consecutiveFailures": 15,
+    "nextAttemptAt": "2026-12-13T17:33:12.081216+00:00",
     "lastSuccessAt": "2026-11-28T01:09:27+00:00"
   },
   "aihotService": {
-    "lastAttemptAt": "2026-12-03T14:17:54+00:00",
-    "lastSuccessAt": "2026-12-03T14:17:54+00:00",
+    "lastAttemptAt": "2026-12-12T21:17:46+00:00",
+    "lastSuccessAt": "2026-12-12T21:17:46+00:00",
     "error": null,
     "consecutiveFailures": 0,
-    "nextAttemptAt": "2026-12-03T14:47:54.882178+00:00"
+    "nextAttemptAt": "2026-12-12T21:47:46.598323+00:00"
   },
   "aipickService": {
-    "lastAttemptAt": "2026-12-03T15:48:18+00:00",
-    "lastSuccessAt": "2026-12-03T15:48:18+00:00",
+    "lastAttemptAt": "2026-12-12T22:02:54+00:00",
+    "lastSuccessAt": "2026-12-12T22:02:54+00:00",
     "error": null,
     "consecutiveFailures": 0,
-    "nextAttemptAt": "2026-12-03T16:18:18.098586+00:00"
+    "nextAttemptAt": "2026-12-12T22:32:54.344284+00:00"
   },
   "targets": [
     {
@@ -38,12 +38,12 @@
       "priorityDay": "2026-12-01",
       "repositoryBacked": false,
       "active": true,
-      "aihotLastAttemptAt": "2026-12-03T03:47:49+00:00",
+      "aihotLastAttemptAt": "2026-12-07T06:32:53+00:00",
       "results": [],
       "aihotETag": "W/\"v1-items-a172d6b735a18441\"",
-      "aihotLastSuccessAt": "2026-12-03T03:47:49+00:00",
+      "aihotLastSuccessAt": "2026-12-07T06:32:53+00:00",
       "aihotStatus": "unchanged",
-      "aihotNextAttemptAt": "2026-12-04T03:47:49.701108+00:00",
+      "aihotNextAttemptAt": "2026-12-08T06:32:53.189794+00:00",
       "localContext": [
         {
           "kind": "historical-api-availability",
@@ -65,11 +65,11 @@
           "provenance": "existing-discovery"
         }
       ],
-      "aipickLastAttemptAt": "2026-12-03T07:32:48+00:00",
-      "aipickETag": "W/\"v1-items-f0f3ac8f3b8bece2\"",
-      "aipickLastSuccessAt": "2026-12-03T07:32:48+00:00",
-      "aipickStatus": "unchanged",
-      "aipickNextAttemptAt": "2026-12-04T07:32:48.029558+00:00",
+      "aipickLastAttemptAt": "2026-12-07T11:47:57+00:00",
+      "aipickETag": "W/\"v1-items-236981049b79147c\"",
+      "aipickLastSuccessAt": "2026-12-07T11:47:57+00:00",
+      "aipickStatus": "no-matching-index-results",
+      "aipickNextAttemptAt": "2026-12-08T11:47:57.626237+00:00",
       "lastAttemptAt": "2026-12-01T14:03:01+00:00",
       "status": "index-unavailable",
       "nextAttemptAt": "2026-12-02T14:03:01.983820+00:00"
@@ -94,7 +94,7 @@
           "sourceRecordId": "openai|openai/gpt-image-2.6-flare",
           "sourceId": "openrouter-images",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -115,7 +115,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:50+00:00",
+          "lastObservedAt": "2026-12-13T10:32:58+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -164,7 +164,7 @@
           "sourceRecordId": "google|gemini-4-hydrogen",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2026-11-12",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -175,7 +175,7 @@
           "sourceRecordId": "google|google/gemini-4-hydrogen",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -186,7 +186,7 @@
           "sourceRecordId": "google|google/gemini-4-hydrogen:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -207,7 +207,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:37Z",
+          "lastObservedAt": "2026-12-13T10:32:36Z",
           "provenance": "existing-discovery"
         },
         {
@@ -217,7 +217,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:50+00:00",
+          "lastObservedAt": "2026-12-13T10:32:58+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -304,6 +304,20 @@
       "priorityDay": "2026-09-22"
     },
     {
+      "id": "29e539a14ae03bbe706469f73c605a89dc618cbcc7ba3d66a451704fe9163b56",
+      "query": "GPT-6.3 Astra Healthcare",
+      "identity": null,
+      "originIds": [
+        "b20951b513e2c818de269b46afb7e66058ba463ccf9d066629e959a873d20d0a",
+        "task-2f37bd1ee8cf8024e6ec23d683345e3eb68d20226b011ea321d0e46f455786d4"
+      ],
+      "firstDetectedAt": "2026-12-12T15:18:07+00:00",
+      "priorityDay": "2026-12-11",
+      "repositoryBacked": false,
+      "active": true,
+      "localContext": []
+    },
+    {
       "id": "2ebcb011dc5429bb65ce8b57bea0eeca69d29a12b96264f7fdde81e662da79d7",
       "query": "Niji 8",
       "identity": {
@@ -332,7 +346,7 @@
           "sourceId": "isitsota-releases",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T15:48:08+00:00",
+          "lastObservedAt": "2026-12-10T04:32:06+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -387,7 +401,7 @@
           "sourceRecordId": "anthropic|claude-opus-4-5",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2025-11-24",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -398,7 +412,7 @@
           "sourceRecordId": "anthropic|claude-opus-4-5-20251101",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2025-11-24",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -409,7 +423,7 @@
           "sourceRecordId": "anthropic|anthropic/claude-opus-4.5",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -420,7 +434,7 @@
           "sourceRecordId": "anthropic|anthropic/claude-opus-4.5:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -479,11 +493,10 @@
         "modelVersionId": "gpt-6-1-terra"
       },
       "originIds": [
-        "9f584387e5fef8db99c3",
         "task-fdf93d35f613aaf4ddedf7dfb43146c86fc934d5af368c992731646f9cb84201"
       ],
       "firstDetectedAt": "2026-11-26T17:14:40+00:00",
-      "active": true,
+      "active": false,
       "localContext": [
         {
           "kind": "catalog-listing-observed",
@@ -491,7 +504,7 @@
           "sourceRecordId": "openai|gpt-6.1-terra",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-10T20:07:10+00:00",
           "reportedReleaseDate": "2026-10-26",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -502,7 +515,7 @@
           "sourceRecordId": "openai|openai/gpt-6.1-terra",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-10T20:07:10+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -513,7 +526,7 @@
           "sourceRecordId": "openai|openai/gpt-6.1-terra:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-10T20:07:10+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -526,16 +539,6 @@
           "originalVerificationAt": "2026-11-26",
           "datePrecision": "day",
           "provenance": "persisted-evidence"
-        },
-        {
-          "kind": "original-url-pointer",
-          "sourceUrl": "https://openai.com/index/introducing-gpt-6-1-terra",
-          "sourceRecordId": "72359e3d5f2a94123af0",
-          "sourceId": "llm-world-json",
-          "assertedDate": null,
-          "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:50+00:00",
-          "provenance": "existing-discovery"
         }
       ],
       "aihotLastAttemptAt": "2026-11-27T21:06:05+00:00",
@@ -554,6 +557,20 @@
       "nextAttemptAt": "2026-11-28T07:46:48.626953+00:00",
       "repositoryBacked": false,
       "priorityDay": "2026-10-26"
+    },
+    {
+      "id": "3967fa1c5e6eb0f4c9733acb6a399f446aedf28ec9a53d363787502c3301028a",
+      "query": "Qwen4 35B-A3B",
+      "identity": null,
+      "originIds": [
+        "14fa9e9b8d45f8f05e2567f1235eae1032c8c5762600b63916e4d7c8bcf8d946",
+        "task-c6442a8c1a6b197be78a3d5639ab3c60aeff12ed6552ee9236bde7ce062856a5"
+      ],
+      "firstDetectedAt": "2026-12-04T17:48:13+00:00",
+      "priorityDay": "2026-12-04",
+      "repositoryBacked": false,
+      "active": true,
+      "localContext": []
     },
     {
       "id": "3bd840f49f12ec7106315b15d5b01bbd6affa6bb1d05927a7ef8650d6b68cae7",
@@ -576,7 +593,7 @@
           "sourceRecordId": "google|gemini-4-argon",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2026-10-13",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -587,7 +604,7 @@
           "sourceRecordId": "google|google/gemini-4-argon",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -598,7 +615,7 @@
           "sourceRecordId": "google|google/gemini-4-argon:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -622,19 +639,19 @@
           "provenance": "persisted-evidence"
         }
       ],
-      "aihotLastAttemptAt": "2026-12-02T18:48:05+00:00",
+      "aihotLastAttemptAt": "2026-12-06T19:47:49+00:00",
       "results": [],
-      "aihotETag": "W/\"v1-items-d56cb623f1b7653a\"",
-      "aihotLastSuccessAt": "2026-12-02T18:48:05+00:00",
+      "aihotETag": "W/\"v1-items-c1bae8671990b4bb\"",
+      "aihotLastSuccessAt": "2026-12-06T19:47:49+00:00",
       "aihotStatus": "unchanged",
-      "aihotNextAttemptAt": "2026-12-03T18:48:05.386904+00:00",
+      "aihotNextAttemptAt": "2026-12-07T19:47:49.265936+00:00",
       "priorityDay": "2026-12-01",
       "repositoryBacked": false,
-      "aipickLastAttemptAt": "2026-12-02T20:47:45+00:00",
-      "aipickETag": "W/\"v1-items-09dc0dacd8120a5f\"",
-      "aipickLastSuccessAt": "2026-12-02T20:47:45+00:00",
-      "aipickStatus": "no-matching-index-results",
-      "aipickNextAttemptAt": "2026-12-03T20:47:45.955642+00:00",
+      "aipickLastAttemptAt": "2026-12-07T00:02:59+00:00",
+      "aipickETag": "W/\"v1-items-d8589f801e5dd155\"",
+      "aipickLastSuccessAt": "2026-12-07T00:02:59+00:00",
+      "aipickStatus": "unchanged",
+      "aipickNextAttemptAt": "2026-12-08T00:02:59.074546+00:00",
       "lastAttemptAt": "2026-12-02T14:17:54+00:00",
       "status": "index-unavailable",
       "nextAttemptAt": "2026-12-03T14:17:54.638128+00:00"
@@ -659,7 +676,7 @@
           "sourceRecordId": "openai|openai/gpt-image-2.6-sunburst",
           "sourceId": "openrouter-images",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -680,7 +697,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:50+00:00",
+          "lastObservedAt": "2026-12-13T10:32:58+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -721,8 +738,10 @@
       },
       "originIds": [
         "05bd6bf9cb7100643ea5",
+        "7a8aa58a56fbf73b88ab",
         "fb5c5c5669c954f00dda",
-        "task-5572a10a6680c13cb0a1c6c57f6b15a080091c1d88f52cf750a2fe71bbc4cb4e"
+        "task-5572a10a6680c13cb0a1c6c57f6b15a080091c1d88f52cf750a2fe71bbc4cb4e",
+        "task-d369a682e364508db593f98aac1bad3be77d130b8b141f1696511d938044c47c"
       ],
       "firstDetectedAt": "2026-11-26T17:14:40+00:00",
       "active": true,
@@ -733,7 +752,7 @@
           "sourceRecordId": "openai|gpt-6.2-astra",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2026-11-17",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -744,7 +763,7 @@
           "sourceRecordId": "openai|gpt-6.2-astra-healthcare",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2026-11-24",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -755,7 +774,7 @@
           "sourceRecordId": "openai|openai/gpt-6.2-astra",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -766,7 +785,7 @@
           "sourceRecordId": "openai|openai/gpt-6.2-astra:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -787,23 +806,36 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:50+00:00",
+          "lastObservedAt": "2026-12-13T10:32:58+00:00",
+          "provenance": "existing-discovery"
+        },
+        {
+          "kind": "publisher-channel-pointer-unverified",
+          "sourceUrl": "https://x.com/MicrosoftAI/status/2131059553689280603",
+          "sourceRecordId": "7a8aa58a56fbf73b88ab",
+          "sourceId": "local-aihot-selected",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-11T19:32:47Z",
           "provenance": "existing-discovery"
         }
       ],
-      "aihotLastAttemptAt": "2026-11-27T23:17:44+00:00",
+      "aihotLastAttemptAt": "2026-12-12T20:32:47+00:00",
       "results": [],
-      "aihotETag": "W/\"v1-items-2dce4274c41da556\"",
-      "aihotLastSuccessAt": "2026-11-27T23:17:44+00:00",
+      "aihotETag": "W/\"v1-items-02a7112d72e27ae8\"",
+      "aihotLastSuccessAt": "2026-12-12T20:32:47+00:00",
       "aihotStatus": "no-matching-index-results",
-      "aihotNextAttemptAt": "2026-11-28T23:17:44.428031+00:00",
-      "aipickLastAttemptAt": "2026-11-28T02:59:30+00:00",
-      "aipickETag": "W/\"v1-items-29423ba9ce17d8a6\"",
-      "aipickLastSuccessAt": "2026-11-28T02:59:30+00:00",
+      "aihotNextAttemptAt": "2026-12-13T20:32:47.350147+00:00",
+      "aipickLastAttemptAt": "2026-12-12T13:33:06+00:00",
+      "aipickETag": "W/\"v1-items-720e074625bc4c09\"",
+      "aipickLastSuccessAt": "2026-12-12T13:33:06+00:00",
       "aipickStatus": "no-matching-index-results",
-      "aipickNextAttemptAt": "2026-11-29T02:59:30.960990+00:00",
+      "aipickNextAttemptAt": "2026-12-13T13:33:06.276350+00:00",
       "repositoryBacked": false,
-      "priorityDay": "2026-11-17"
+      "priorityDay": "2026-12-10",
+      "lastAttemptAt": "2026-12-11T16:33:02+00:00",
+      "status": "index-unavailable",
+      "nextAttemptAt": "2026-12-12T16:33:02.401641+00:00"
     },
     {
       "id": "670ef3aafeeecfdfcc7b0e373862dff769aabc5e8aac7244d2043de4b43984f1",
@@ -813,8 +845,12 @@
         "modelVersionId": "claude-fable-5-2"
       },
       "originIds": [
+        "0bd41eac4bb1c8a7061d",
+        "9eec6673492effd45868",
         "bd08b023f79f648f89da",
-        "task-d684d3dd24dcb3fa26e985245b6ae8bb3d9f423ab71cc8200f23a4ca3becbd28"
+        "task-31c8cd430433c9fab6e3e820bb9d501f26617863df503690bedb0a476cc26ca3",
+        "task-d684d3dd24dcb3fa26e985245b6ae8bb3d9f423ab71cc8200f23a4ca3becbd28",
+        "task-e49e597752744ee173a7a1d19e392998ba1ae29a9c6e13119f83ead2d4430f11"
       ],
       "firstDetectedAt": "2026-11-26T17:14:40+00:00",
       "active": true,
@@ -843,7 +879,7 @@
           "sourceRecordId": "anthropic|claude-fable-5-2",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2026-11-09",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -854,7 +890,7 @@
           "sourceRecordId": "anthropic|anthropic/claude-fable-5.2",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -865,7 +901,7 @@
           "sourceRecordId": "anthropic|anthropic/claude-fable-5.2:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -880,19 +916,22 @@
           "provenance": "persisted-evidence"
         }
       ],
-      "aihotLastAttemptAt": "2026-11-28T00:02:43+00:00",
+      "aihotLastAttemptAt": "2026-12-12T21:17:46+00:00",
       "results": [],
-      "aihotETag": "W/\"v1-items-c542b60182003641\"",
-      "aihotLastSuccessAt": "2026-11-28T00:02:43+00:00",
+      "aihotETag": "W/\"v1-items-e76ffba9dadebc9d\"",
+      "aihotLastSuccessAt": "2026-12-12T21:17:46+00:00",
       "aihotStatus": "no-matching-index-results",
-      "aihotNextAttemptAt": "2026-11-29T00:02:43.760084+00:00",
-      "aipickLastAttemptAt": "2026-11-28T03:29:50+00:00",
-      "aipickETag": "W/\"v1-items-237e94a08df51476\"",
-      "aipickLastSuccessAt": "2026-11-28T03:29:50+00:00",
+      "aihotNextAttemptAt": "2026-12-13T21:17:46.598323+00:00",
+      "aipickLastAttemptAt": "2026-12-12T22:02:54+00:00",
+      "aipickETag": "W/\"v1-items-eedcddc0f759c3b2\"",
+      "aipickLastSuccessAt": "2026-12-12T22:02:54+00:00",
       "aipickStatus": "no-matching-index-results",
-      "aipickNextAttemptAt": "2026-11-29T03:29:50.288214+00:00",
+      "aipickNextAttemptAt": "2026-12-13T22:02:54.344284+00:00",
       "repositoryBacked": false,
-      "priorityDay": "2026-11-09"
+      "priorityDay": "2026-12-12",
+      "lastAttemptAt": "2026-12-12T17:33:12+00:00",
+      "status": "index-unavailable",
+      "nextAttemptAt": "2026-12-13T17:33:12.081216+00:00"
     },
     {
       "id": "67544bb6efe73684cb14ed6c57bcd05e813d99a0a25de1f16343f7174801be50",
@@ -951,7 +990,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:37Z",
+          "lastObservedAt": "2026-12-13T10:32:36Z",
           "provenance": "existing-discovery"
         },
         {
@@ -1010,12 +1049,12 @@
       "priorityDay": "2026-12-03",
       "repositoryBacked": true,
       "active": true,
-      "aihotLastAttemptAt": "2026-12-03T02:17:57+00:00",
+      "aihotLastAttemptAt": "2026-12-07T05:02:54+00:00",
       "results": [],
-      "aihotETag": "W/\"v1-items-e6c44f7e919c25e5\"",
-      "aihotLastSuccessAt": "2026-12-03T02:17:57+00:00",
-      "aihotStatus": "no-matching-index-results",
-      "aihotNextAttemptAt": "2026-12-04T02:17:57.434299+00:00",
+      "aihotETag": "W/\"v1-items-d387aa24f6cb7555\"",
+      "aihotLastSuccessAt": "2026-12-07T05:02:54+00:00",
+      "aihotStatus": "unchanged",
+      "aihotNextAttemptAt": "2026-12-08T05:02:54.738499+00:00",
       "localContext": [
         {
           "kind": "repository-pointer-unverified",
@@ -1024,15 +1063,52 @@
           "sourceId": "hf-inclusionai",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T15:48:08+00:00",
+          "lastObservedAt": "2026-12-13T10:32:58+00:00",
           "provenance": "existing-discovery"
         }
       ],
-      "aipickLastAttemptAt": "2026-12-03T06:02:57+00:00",
-      "aipickETag": "W/\"v1-items-677b64fbca04466f\"",
-      "aipickLastSuccessAt": "2026-12-03T06:02:57+00:00",
-      "aipickStatus": "no-matching-index-results",
-      "aipickNextAttemptAt": "2026-12-04T06:02:57.255471+00:00"
+      "aipickLastAttemptAt": "2026-12-07T10:17:59+00:00",
+      "aipickETag": "W/\"v1-items-b0b441cebc04fc3e\"",
+      "aipickLastSuccessAt": "2026-12-07T10:17:59+00:00",
+      "aipickStatus": "unchanged",
+      "aipickNextAttemptAt": "2026-12-08T10:17:59.920815+00:00"
+    },
+    {
+      "id": "70686930fb6dbe9d09c1e6a8d6d9caa04ab75655b2841d323faeecb58b10fbf5",
+      "query": "Ling-3.2-flash",
+      "identity": null,
+      "originIds": [
+        "75b219df67f55154b770",
+        "c9b10056098b3ebf44b0",
+        "ccef64a33ac0b1a68afe"
+      ],
+      "firstDetectedAt": "2026-12-07T17:47:34Z",
+      "priorityDay": "2026-12-09",
+      "repositoryBacked": true,
+      "active": true,
+      "aihotLastAttemptAt": "2026-12-12T11:18:05+00:00",
+      "results": [],
+      "aihotETag": "W/\"v1-items-9298b1d9289ec72e\"",
+      "aihotLastSuccessAt": "2026-12-12T11:18:05+00:00",
+      "aihotStatus": "unchanged",
+      "aihotNextAttemptAt": "2026-12-13T11:18:05.087424+00:00",
+      "localContext": [
+        {
+          "kind": "repository-pointer-unverified",
+          "sourceUrl": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+          "sourceRecordId": "0624d73dc8ce34827d16",
+          "sourceId": "hf-inclusionai",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-13T10:32:58+00:00",
+          "provenance": "existing-discovery"
+        }
+      ],
+      "aipickLastAttemptAt": "2026-12-12T15:18:01+00:00",
+      "aipickETag": "W/\"v1-items-5a98732c6a197f93\"",
+      "aipickLastSuccessAt": "2026-12-12T15:18:01+00:00",
+      "aipickStatus": "unchanged",
+      "aipickNextAttemptAt": "2026-12-13T15:18:01.607478+00:00"
     },
     {
       "id": "72b66cae6ef7ce921df032c51c76678756637e53aa2afd84b20616026382d869",
@@ -1047,6 +1123,135 @@
       "repositoryBacked": false,
       "active": true,
       "localContext": []
+    },
+    {
+      "id": "7b93c6947ce0ee76ea42c8ca65c78c7b962f868943d084ea7befe1fb6586d16a",
+      "query": "K3.1 Pro",
+      "identity": {
+        "modelFamilyId": "kimi",
+        "modelVersionId": "k3-1-pro"
+      },
+      "originIds": [
+        "09dd5e053444eafbb6ea",
+        "a91ed2141274e24b7c1b",
+        "task-0040b88fee4e2a486bc47bf0e86492890245a66623ea3ecf95a93d0f8b0bae30",
+        "task-b6a71b6ed11d400c4028c9a8577d67f5201a19f245d4d229cc09c5c6351d3201"
+      ],
+      "firstDetectedAt": "2026-12-04T20:47:44Z",
+      "priorityDay": "2026-12-05",
+      "repositoryBacked": false,
+      "active": true,
+      "aihotLastAttemptAt": "2026-12-11T12:48:03+00:00",
+      "results": [],
+      "aihotETag": "W/\"v1-items-2b20811e4371a97f\"",
+      "aihotLastSuccessAt": "2026-12-11T12:48:03+00:00",
+      "aihotStatus": "no-matching-index-results",
+      "aihotNextAttemptAt": "2026-12-12T12:48:03.865997+00:00",
+      "localContext": [
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://models.dev/api.json",
+          "sourceRecordId": "alibaba|kimi-k3.1-pro",
+          "sourceId": "models-dev",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
+          "reportedReleaseDate": "2026-10-23",
+          "firstObservedAt": "2026-11-27T03:11:31+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://models.dev/api.json",
+          "sourceRecordId": "alibaba|kimi-k3.1-pro-prime",
+          "sourceId": "models-dev",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
+          "reportedReleaseDate": "2026-10-23",
+          "firstObservedAt": "2026-11-27T03:11:31+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://models.dev/api.json",
+          "sourceRecordId": "moonshotai|kimi-k3.1-pro",
+          "sourceId": "models-dev",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
+          "reportedReleaseDate": "2026-10-23",
+          "firstObservedAt": "2026-11-27T03:11:31+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://models.dev/api.json",
+          "sourceRecordId": "moonshotai|kimi-k3.1-pro-highspeed",
+          "sourceId": "models-dev",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
+          "reportedReleaseDate": "2026-10-23",
+          "firstObservedAt": "2026-11-27T03:11:31+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://openrouter.ai/api/v1/models",
+          "sourceRecordId": "moonshotai|moonshotai/kimi-k3.1-pro",
+          "sourceId": "openrouter-models",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
+          "reportedReleaseDate": null,
+          "firstObservedAt": "2026-11-27T03:11:31+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://openrouter.ai/api/v1/models",
+          "sourceRecordId": "moonshotai|moonshotai/kimi-k3.1-pro:batch",
+          "sourceId": "openrouter-models",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
+          "reportedReleaseDate": null,
+          "firstObservedAt": "2026-11-27T03:11:31+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://www.kimi.ai/blog/kimi-k3-1-pro",
+          "sourceRecordId": "evidence-59c84363f56fcf62d25ba0f5746f52e3b2c7f2ec9e8431a6089ff28c4512b863",
+          "assertedDate": "2026-10-24",
+          "originalVerificationAt": "2026-11-26",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        },
+        {
+          "kind": "publisher-channel-pointer-unverified",
+          "sourceUrl": "https://x.com/ArtificialAnlys/status/2128949346867843393",
+          "sourceRecordId": "09dd5e053444eafbb6ea",
+          "sourceId": "local-aihot-selected",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-07T18:32:33Z",
+          "provenance": "existing-discovery"
+        },
+        {
+          "kind": "publisher-channel-pointer-unverified",
+          "sourceUrl": "https://x.com/ArtificialAnlys/status/2128949346867843393",
+          "sourceRecordId": "a91ed2141274e24b7c1b",
+          "sourceId": "local-aihot-daily",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-05T00:07:39Z",
+          "provenance": "existing-discovery"
+        }
+      ],
+      "aipickLastAttemptAt": "2026-12-06T23:17:51+00:00",
+      "aipickETag": "W/\"v1-items-9b80d6346d6f70d4\"",
+      "aipickLastSuccessAt": "2026-12-06T23:17:51+00:00",
+      "aipickStatus": "no-matching-index-results",
+      "aipickNextAttemptAt": "2026-12-07T23:17:51.990257+00:00",
+      "lastAttemptAt": "2026-12-07T16:17:52+00:00",
+      "status": "index-unavailable",
+      "nextAttemptAt": "2026-12-08T16:17:52.529912+00:00"
     },
     {
       "id": "7dd27af5b3f6f0fe690d03a72d92d7262b9209b30d036703d8b0d73f7902cb45",
@@ -1076,10 +1281,21 @@
         {
           "kind": "catalog-listing-observed",
           "sourceUrl": "https://models.dev/api.json",
+          "sourceRecordId": "alibaba|glm-5.4",
+          "sourceId": "models-dev",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
+          "reportedReleaseDate": "2026-11-23",
+          "firstObservedAt": "2026-12-05T18:02:48+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://models.dev/api.json",
           "sourceRecordId": "zai|glm-5.4",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2026-11-23",
           "firstObservedAt": "2026-12-02T06:03:34+00:00",
           "provenance": "product-catalog"
@@ -1090,7 +1306,7 @@
           "sourceRecordId": "zhipuai|glm-5.4",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2026-11-23",
           "firstObservedAt": "2026-12-02T06:03:34+00:00",
           "provenance": "product-catalog"
@@ -1101,7 +1317,7 @@
           "sourceRecordId": "z-ai|z-ai/glm-5.4",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-12-02T06:03:34+00:00",
           "provenance": "product-catalog"
@@ -1132,7 +1348,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:37Z",
+          "lastObservedAt": "2026-12-13T09:02:34Z",
           "provenance": "existing-discovery"
         },
         {
@@ -1164,19 +1380,19 @@
           "provenance": "persisted-evidence"
         }
       ],
-      "aihotLastAttemptAt": "2026-12-03T03:03:07+00:00",
+      "aihotLastAttemptAt": "2026-12-07T05:47:56+00:00",
       "results": [],
-      "aihotETag": "W/\"v1-items-62b0fd102d84e6d2\"",
-      "aihotLastSuccessAt": "2026-12-03T03:03:07+00:00",
-      "aihotStatus": "no-matching-index-results",
-      "aihotNextAttemptAt": "2026-12-04T03:03:07.589349+00:00",
+      "aihotETag": "W/\"v1-items-d61845bc9166f036\"",
+      "aihotLastSuccessAt": "2026-12-07T05:47:56+00:00",
+      "aihotStatus": "unchanged",
+      "aihotNextAttemptAt": "2026-12-08T05:47:56.222196+00:00",
       "repositoryBacked": false,
       "priorityDay": "2026-12-03",
-      "aipickLastAttemptAt": "2026-12-03T06:48:01+00:00",
-      "aipickETag": "W/\"v1-items-30f6ff13b24d235c\"",
-      "aipickLastSuccessAt": "2026-12-03T06:48:01+00:00",
-      "aipickStatus": "no-matching-index-results",
-      "aipickNextAttemptAt": "2026-12-04T06:48:01.674545+00:00",
+      "aipickLastAttemptAt": "2026-12-07T11:02:59+00:00",
+      "aipickETag": "W/\"v1-items-3ef394d04005c393\"",
+      "aipickLastSuccessAt": "2026-12-07T11:02:59+00:00",
+      "aipickStatus": "unchanged",
+      "aipickNextAttemptAt": "2026-12-08T11:02:59.111677+00:00",
       "lastAttemptAt": "2026-12-03T15:03:09+00:00",
       "status": "index-unavailable",
       "nextAttemptAt": "2026-12-04T15:03:09.757375+00:00"
@@ -1210,7 +1426,7 @@
           "sourceRecordId": "google|gemini-4-neon",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2026-11-18",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1221,7 +1437,7 @@
           "sourceRecordId": "google|google/gemini-4-neon",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1232,7 +1448,7 @@
           "sourceRecordId": "google|google/gemini-4-neon:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1253,7 +1469,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:50+00:00",
+          "lastObservedAt": "2026-12-13T10:32:58+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -1263,7 +1479,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:37Z",
+          "lastObservedAt": "2026-12-13T10:32:36Z",
           "provenance": "existing-discovery"
         },
         {
@@ -1273,7 +1489,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:37Z",
+          "lastObservedAt": "2026-12-13T09:47:33Z",
           "provenance": "existing-discovery"
         }
       ],
@@ -1306,12 +1522,12 @@
       "priorityDay": "2026-11-30",
       "repositoryBacked": false,
       "active": true,
-      "aihotLastAttemptAt": "2026-12-03T14:17:54+00:00",
+      "aihotLastAttemptAt": "2026-12-06T15:18:00+00:00",
       "results": [],
       "aihotETag": "W/\"v1-items-9a850a23dca3b05d\"",
-      "aihotLastSuccessAt": "2026-12-03T14:17:54+00:00",
-      "aihotStatus": "no-matching-index-results",
-      "aihotNextAttemptAt": "2026-12-04T14:17:54.882178+00:00",
+      "aihotLastSuccessAt": "2026-12-06T15:18:00+00:00",
+      "aihotStatus": "unchanged",
+      "aihotNextAttemptAt": "2026-12-07T15:18:00.588708+00:00",
       "localContext": [
         {
           "kind": "catalog-listing-observed",
@@ -1319,7 +1535,7 @@
           "sourceRecordId": "anthropic|anthropic/claude-sonnet-4.5",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1337,11 +1553,126 @@
       "lastAttemptAt": "2026-11-30T13:33:00+00:00",
       "status": "index-unavailable",
       "nextAttemptAt": "2026-12-01T13:33:00.712038+00:00",
-      "aipickLastAttemptAt": "2026-12-03T15:48:18+00:00",
-      "aipickETag": "W/\"v1-items-b2e1949cd24f19dd\"",
-      "aipickLastSuccessAt": "2026-12-03T15:48:18+00:00",
+      "aipickLastAttemptAt": "2026-12-05T16:33:06+00:00",
+      "aipickETag": "W/\"v1-items-979331423cbaf8ce\"",
+      "aipickLastSuccessAt": "2026-12-05T16:33:06+00:00",
       "aipickStatus": "unchanged",
-      "aipickNextAttemptAt": "2026-12-04T15:48:18.098586+00:00"
+      "aipickNextAttemptAt": "2026-12-06T16:33:06.691396+00:00"
+    },
+    {
+      "id": "98c305f97dd5d1a35b81cdc3b9a02afec51bd1d869e910b39bf65eb890728bc9",
+      "query": "Qwen4-35B-A3B",
+      "identity": null,
+      "originIds": [
+        "12c84333e2c70de8466d",
+        "7df1114033a600fb74d8"
+      ],
+      "firstDetectedAt": "2026-12-04T02:17:33Z",
+      "priorityDay": "2026-12-04",
+      "repositoryBacked": true,
+      "active": true,
+      "localContext": [
+        {
+          "kind": "repository-pointer-unverified",
+          "sourceUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "sourceRecordId": "3a9535c7cd0aeee49653",
+          "sourceId": "hf-qwen",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-13T10:32:58+00:00",
+          "provenance": "existing-discovery"
+        }
+      ],
+      "aihotLastAttemptAt": "2026-12-07T04:17:55+00:00",
+      "results": [],
+      "aihotETag": "W/\"v1-items-16a350c8ef919b12\"",
+      "aihotLastSuccessAt": "2026-12-07T04:17:55+00:00",
+      "aihotStatus": "unchanged",
+      "aihotNextAttemptAt": "2026-12-08T04:17:55.451138+00:00",
+      "aipickLastAttemptAt": "2026-12-07T09:32:55+00:00",
+      "aipickETag": "W/\"v1-items-0088809072fc9ff7\"",
+      "aipickLastSuccessAt": "2026-12-07T09:32:55+00:00",
+      "aipickStatus": "unchanged",
+      "aipickNextAttemptAt": "2026-12-08T09:32:55.506882+00:00"
+    },
+    {
+      "id": "a2b8d70ccb4f894a0ddd3deed5908a4e060fec262cfeb90fb489c47a4e89482b",
+      "query": "Seedream 5.5",
+      "identity": {
+        "modelFamilyId": "seedream",
+        "modelVersionId": "seedream-5-5"
+      },
+      "originIds": [
+        "512822811e7df25ab35c",
+        "task-b810c9d9456f4fe09add08571a75099e3e876ed3eda8f5ad62b3df7ebf907e31"
+      ],
+      "firstDetectedAt": "2026-12-09T01:26:07Z",
+      "priorityDay": "2026-12-08",
+      "repositoryBacked": false,
+      "active": true,
+      "aihotLastAttemptAt": "2026-12-12T12:47:59+00:00",
+      "results": [],
+      "aihotETag": "W/\"v1-items-68cf42cf12ff4c5a\"",
+      "aihotLastSuccessAt": "2026-12-12T12:47:59+00:00",
+      "aihotStatus": "unchanged",
+      "aihotNextAttemptAt": "2026-12-13T12:47:59.344184+00:00",
+      "localContext": [
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://openrouter.ai/api/v1/images/models",
+          "sourceRecordId": "bytedance-seed|bytedance-seed/seedream-5-5",
+          "sourceId": "openrouter-images",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
+          "reportedReleaseDate": null,
+          "firstObservedAt": "2026-11-27T03:11:31+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://seed.bytedance.com/en/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+          "sourceRecordId": "evidence-641c574e405c43a580afb0b3fa5bf2f1419228dc9182127aab32268f948515f7",
+          "assertedDate": "2026-11-09",
+          "originalVerificationAt": "2026-11-25",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        },
+        {
+          "kind": "original-url-pointer",
+          "sourceUrl": "https://seed.bytedance.com/zh/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5",
+          "sourceRecordId": "d4e6ff026ccf64be6731",
+          "sourceId": "local-official-candidates",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-11-22T00:00:00Z",
+          "provenance": "existing-discovery"
+        },
+        {
+          "kind": "original-url-pointer",
+          "sourceUrl": "https://seed.bytedance.com/zh/blog/more-realistic-images-more-stable-editing-across-100-rounds-introducing-seedream-5-5?view_from=homepage_tab",
+          "sourceRecordId": "3c10256a5019e5be3718",
+          "sourceId": "local-official-candidates",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-11-25T08:09:46Z",
+          "provenance": "existing-discovery"
+        },
+        {
+          "kind": "publisher-channel-pointer-unverified",
+          "sourceUrl": "https://x.com/higgsfield/status/2130399455560253758",
+          "sourceRecordId": "512822811e7df25ab35c",
+          "sourceId": "local-aihot-selected",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-09T13:32:58Z",
+          "provenance": "existing-discovery"
+        }
+      ],
+      "aipickLastAttemptAt": "2026-12-12T16:47:51+00:00",
+      "aipickETag": "W/\"v1-items-396c31f3c91dbc8f\"",
+      "aipickLastSuccessAt": "2026-12-12T16:47:51+00:00",
+      "aipickStatus": "unchanged",
+      "aipickNextAttemptAt": "2026-12-13T16:47:51.259858+00:00"
     },
     {
       "id": "a3a020c6c27bd085d4e65b2e382d78cc1a07153657220bbced98411fbff7c670",
@@ -1363,7 +1694,7 @@
           "sourceRecordId": "google|google/gemini-omni-1.2-flash",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1384,7 +1715,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:37Z",
+          "lastObservedAt": "2026-12-13T09:47:33Z",
           "provenance": "existing-discovery"
         }
       ],
@@ -1411,6 +1742,17 @@
       "firstDetectedAt": "2026-11-26T17:14:40+00:00",
       "active": true,
       "localContext": [
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://openrouter.ai/api/v1/models",
+          "sourceRecordId": "anthropic|anthropic/claude-mythos-5.2",
+          "sourceId": "openrouter-models",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
+          "reportedReleaseDate": null,
+          "firstObservedAt": "2026-12-04T20:48:20+00:00",
+          "provenance": "product-catalog"
+        },
         {
           "kind": "catalog-release",
           "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
@@ -1440,6 +1782,20 @@
       ],
       "firstDetectedAt": "2026-11-30T18:18:11+00:00",
       "priorityDay": "2026-07-16",
+      "repositoryBacked": false,
+      "active": true,
+      "localContext": []
+    },
+    {
+      "id": "ae4103137a4f0a428d9e3b082286f7953ae9c274cf9c77d850bbf0e55fe00a1a",
+      "query": "GPT-6.3 Astra",
+      "identity": null,
+      "originIds": [
+        "ff23fb31e2cdb0ab73f20e9f7b9bdad6cc358a721fb1cd0f59b381b03bff04d1",
+        "task-a4155a227c353dd8c9451d47d8c24e67b20a9d55ddee79fd1ee39c5de0e9c65f"
+      ],
+      "firstDetectedAt": "2026-12-11T19:33:23+00:00",
+      "priorityDay": "2026-12-11",
       "repositoryBacked": false,
       "active": true,
       "localContext": []
@@ -1501,7 +1857,7 @@
           "sourceRecordId": "alibaba|qwen4-max",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2026-11-16",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1512,7 +1868,7 @@
           "sourceRecordId": "qwen|qwen/qwen4-max",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1537,17 +1893,17 @@
           "provenance": "existing-discovery"
         }
       ],
-      "aihotLastAttemptAt": "2026-12-03T04:33:14+00:00",
+      "aihotLastAttemptAt": "2026-12-07T07:17:54+00:00",
       "results": [],
-      "aihotETag": "W/\"v1-items-69838326bbdd96ad\"",
-      "aihotLastSuccessAt": "2026-12-03T04:33:14+00:00",
-      "aihotStatus": "no-matching-index-results",
-      "aihotNextAttemptAt": "2026-12-04T04:33:14.543069+00:00",
-      "aipickLastAttemptAt": "2026-12-03T08:18:06+00:00",
-      "aipickETag": "W/\"v1-items-95e8460c41700a95\"",
-      "aipickLastSuccessAt": "2026-12-03T08:18:06+00:00",
+      "aihotETag": "W/\"v1-items-3412cef1b654adfc\"",
+      "aihotLastSuccessAt": "2026-12-07T07:17:54+00:00",
+      "aihotStatus": "unchanged",
+      "aihotNextAttemptAt": "2026-12-08T07:17:54.048288+00:00",
+      "aipickLastAttemptAt": "2026-12-07T12:32:59+00:00",
+      "aipickETag": "W/\"v1-items-e382227b00468f66\"",
+      "aipickLastSuccessAt": "2026-12-07T12:32:59+00:00",
       "aipickStatus": "unchanged",
-      "aipickNextAttemptAt": "2026-12-04T08:18:06.191237+00:00"
+      "aipickNextAttemptAt": "2026-12-08T12:32:59.641726+00:00"
     },
     {
       "id": "c15b4a90facb49a5df97768e531f372c8ab808d88c18aa0a91a7a6d0a1cf14c1",
@@ -1595,7 +1951,7 @@
           "sourceRecordId": "openai|gpt-6.2-sol",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2026-11-17",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1606,7 +1962,7 @@
           "sourceRecordId": "openai|gpt-6.2-sol-healthcare",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2026-11-24",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1617,7 +1973,7 @@
           "sourceRecordId": "openai|openai/gpt-6.2-sol",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1628,7 +1984,7 @@
           "sourceRecordId": "openai|openai/gpt-6.2-sol:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1649,7 +2005,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:50+00:00",
+          "lastObservedAt": "2026-12-13T10:32:58+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -1682,7 +2038,7 @@
           "sourceId": "hf-inclusionai",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T15:48:08+00:00",
+          "lastObservedAt": "2026-12-13T10:32:58+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -1701,6 +2057,61 @@
       "lastAttemptAt": "2026-11-29T12:47:45+00:00",
       "status": "index-unavailable",
       "nextAttemptAt": "2026-11-30T12:47:45.588229+00:00"
+    },
+    {
+      "id": "e280d3ee925504c44a351e6adca5e171d439b21228b6da07e4735c59f89c5603",
+      "query": "MiniCPM5-15B-A2.5B",
+      "identity": null,
+      "originIds": [
+        "69a13f40a3a2f499dc1f",
+        "9bfe3b05d6889ec32db1",
+        "cee190369d4e16bbbd02",
+        "f8542611d8340466d492"
+      ],
+      "firstDetectedAt": "2026-12-03T14:17:39Z",
+      "priorityDay": "2026-12-09",
+      "repositoryBacked": true,
+      "active": true,
+      "aihotLastAttemptAt": "2026-12-12T12:02:59+00:00",
+      "results": [],
+      "aihotETag": "W/\"v1-items-49f2b60c4063866f\"",
+      "aihotLastSuccessAt": "2026-12-12T12:02:59+00:00",
+      "aihotStatus": "no-matching-index-results",
+      "aihotNextAttemptAt": "2026-12-13T12:02:59.973440+00:00",
+      "localContext": [
+        {
+          "kind": "repository-pointer-unverified",
+          "sourceUrl": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+          "sourceRecordId": "69a13f40a3a2f499dc1f",
+          "sourceId": "local-juya-daily",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-04T02:17:30Z",
+          "provenance": "existing-discovery"
+        }
+      ],
+      "aipickLastAttemptAt": "2026-12-12T16:03:11+00:00",
+      "aipickETag": "W/\"v1-items-162e96505b9adf8c\"",
+      "aipickLastSuccessAt": "2026-12-12T16:03:11+00:00",
+      "aipickStatus": "no-matching-index-results",
+      "aipickNextAttemptAt": "2026-12-13T16:03:11.466751+00:00",
+      "lastAttemptAt": "2026-12-04T15:32:58+00:00",
+      "status": "index-unavailable",
+      "nextAttemptAt": "2026-12-05T15:32:58.104659+00:00"
+    },
+    {
+      "id": "e704f9a246af2df0555aa0d0c2d90692799ca2f8e6bf41b2b6dd8aa0ed88e2bf",
+      "query": "MiniMax-M4",
+      "identity": null,
+      "originIds": [
+        "50bfff5bd30f473991194f166dd2c91e30a2366d2c405a9e0c1d6ef35aca1627",
+        "task-687c67222ba1d950887253b4cc49fce97f7f5c7e1fd9980ab2ad81a2d9ea9413"
+      ],
+      "firstDetectedAt": "2026-12-03T21:03:19+00:00",
+      "priorityDay": "2026-12-03",
+      "repositoryBacked": false,
+      "active": true,
+      "localContext": []
     },
     {
       "id": "e90d75658711add96912648ba2e9f3474d06e044ae8426500571b4015555a41b",
@@ -1725,8 +2136,6 @@
       },
       "originIds": [
         "2f476e6c3958d605d85e",
-        "ec8dc4ffcda4b2fa9cc1",
-        "f63b232f46bebf4159f8",
         "task-9b72193cd8e07ac7159e601e322b3ca41f479b8abb60d8b9d0f6bddae17bc7fa"
       ],
       "firstDetectedAt": "2026-11-26T17:14:40+00:00",
@@ -1747,7 +2156,7 @@
           "sourceRecordId": "google|gemini-4-carbon",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": "2026-11-10",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1758,7 +2167,7 @@
           "sourceRecordId": "google|google/gemini-4-carbon",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1769,7 +2178,7 @@
           "sourceRecordId": "google|google/gemini-4-carbon:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-03T16:33:09+00:00",
+          "originalVerificationAt": "2026-12-13T09:48:04+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1790,17 +2199,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:37Z",
-          "provenance": "existing-discovery"
-        },
-        {
-          "kind": "original-url-pointer",
-          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
-          "sourceRecordId": "f6f1c9902b71cf51798f",
-          "sourceId": "llm-world-json",
-          "assertedDate": null,
-          "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:50+00:00",
+          "lastObservedAt": "2026-12-13T10:32:36Z",
           "provenance": "existing-discovery"
         },
         {
@@ -1810,55 +2209,55 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-03T17:17:37Z",
+          "lastObservedAt": "2026-12-13T09:47:33Z",
           "provenance": "existing-discovery"
         }
       ],
-      "aihotLastAttemptAt": "2026-12-02T20:02:51+00:00",
+      "aihotLastAttemptAt": "2026-12-06T22:33:09+00:00",
       "results": [],
-      "aihotETag": "W/\"v1-items-433dfb9ba7baabda\"",
-      "aihotLastSuccessAt": "2026-12-02T20:02:51+00:00",
-      "aihotStatus": "no-matching-index-results",
-      "aihotNextAttemptAt": "2026-12-03T20:02:51.466399+00:00",
+      "aihotETag": "W/\"v1-items-e6c97a2a85978fc9\"",
+      "aihotLastSuccessAt": "2026-12-06T22:33:09+00:00",
+      "aihotStatus": "unchanged",
+      "aihotNextAttemptAt": "2026-12-07T22:33:09.299156+00:00",
       "repositoryBacked": false,
       "priorityDay": "2026-12-01",
-      "aipickLastAttemptAt": "2026-12-02T21:32:51+00:00",
-      "aipickETag": "W/\"v1-items-3988a4ef4d0104e3\"",
-      "aipickLastSuccessAt": "2026-12-02T21:32:51+00:00",
-      "aipickStatus": "no-matching-index-results",
-      "aipickNextAttemptAt": "2026-12-03T21:32:51.982888+00:00"
+      "aipickLastAttemptAt": "2026-12-07T00:47:55+00:00",
+      "aipickETag": "W/\"v1-items-68e582a821508d79\"",
+      "aipickLastSuccessAt": "2026-12-07T00:47:55+00:00",
+      "aipickStatus": "unchanged",
+      "aipickNextAttemptAt": "2026-12-08T00:47:55.954421+00:00"
     }
   ],
   "summary": {
-    "activeTargets": 32,
+    "activeTargets": 40,
     "attemptedThisRun": 0,
     "targetStates": {
-      "awaiting-search": 22,
-      "index-unavailable": 9,
+      "awaiting-search": 27,
+      "index-unavailable": 12,
       "no-matching-index-results": 1
     },
     "priorityTargetCounts": {
-      "latestThreeDays": 2,
-      "remainingSevenDays": 5,
-      "outsideHotWindowOrUnknown": 25
+      "latestThreeDays": 3,
+      "remainingSevenDays": 4,
+      "outsideHotWindowOrUnknown": 33
     },
     "broadDeferredForAggregators": 0,
     "broadDeadlineSeconds": 8,
-    "targetsWithLocalContext": 23,
-    "localContextRecords": 98,
+    "targetsWithLocalContext": 27,
+    "localContextRecords": 112,
     "officialCandidates": 0,
     "indexReports": 0,
     "aipickAttemptedThisRun": 0,
-    "aipickLastSuccessAt": "2026-12-03T15:48:18+00:00",
+    "aipickLastSuccessAt": "2026-12-12T22:02:54+00:00",
     "aipickError": null,
     "aipickPointers": 0,
     "aihotAttemptedThisRun": 0,
-    "aihotLastSuccessAt": "2026-12-03T14:17:54+00:00",
+    "aihotLastSuccessAt": "2026-12-12T21:17:46+00:00",
     "aihotError": null,
     "aihotPointers": 0,
     "indexLastSuccessAt": "2026-11-28T01:09:27+00:00",
     "indexError": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-    "nextIndexAttemptAt": "2026-12-04T15:03:09.757375+00:00"
+    "nextIndexAttemptAt": "2026-12-13T17:33:12.081216+00:00"
   },
   "policy": "Search only unresolved observed names. Search hits and index observation times are not release facts, and mirrors are not independent official sources."
 }

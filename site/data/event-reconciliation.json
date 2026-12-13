@@ -1,9 +1,9 @@
 {
   "schema": "event-reconciliation/v1",
-  "checkedAt": "2026-12-03T17:17:59+00:00",
+  "checkedAt": "2026-12-13T10:33:10+00:00",
   "inputObservations": {
-    "discovery": "2026-12-03T17:17:50+00:00",
-    "resolution": "2026-12-03T17:17:54+00:00"
+    "discovery": "2026-12-13T10:32:58+00:00",
+    "resolution": "2026-12-13T10:33:05+00:00"
   },
   "evidence": [
     {
@@ -4030,6 +4030,100 @@
   "historicalReleaseDateDifferences": [],
   "tasks": [
     {
+      "id": "task-0040b88fee4e2a486bc47bf0e86492890245a66623ea3ecf95a93d0f8b0bae30",
+      "firstDetectedAt": "2026-12-05T00:07:48+00:00",
+      "taskType": "lead-review",
+      "identity": {
+        "modelFamilyId": "kimi",
+        "modelVersionId": "k3-1-pro"
+      },
+      "reportedDay": "2026-12-05",
+      "state": "needs-source",
+      "leadIds": [
+        "a91ed2141274e24b7c1b"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半"
+      ],
+      "lastSourceObservationAt": "2026-12-05T00:07:39Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "7b93c6947ce0ee76ea42c8ca65c78c7b962f868943d084ea7befe1fb6586d16a",
+        "status": "index-unavailable",
+        "nextAttemptAt": "2026-12-08T16:17:52.529912+00:00",
+        "localContextKinds": {
+          "catalog-listing-observed": 6,
+          "catalog-release": 1,
+          "publisher-channel-pointer-unverified": 2
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
+    },
+    {
+      "id": "task-010dd708dd82a9d050e6cb2f9a919501cbfd69eb87fc95de324bb7688618c719",
+      "firstDetectedAt": "2026-12-04T02:18:08+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "7df1114033a600fb74d8"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "千问发布开源模型 Qwen4-35B-A3B，Apache 2.0 协议，支持 1M token 上下文"
+      ],
+      "lastSourceObservationAt": "2026-12-04T02:17:33Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "98c305f97dd5d1a35b81cdc3b9a02afec51bd1d869e910b39bf65eb890728bc9",
+        "status": "awaiting-search",
+        "nextAttemptAt": null,
+        "localContextKinds": {
+          "repository-pointer-unverified": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
+    },
+    {
+      "id": "task-05719d7a5550566d142855aea1adcad23c9c735460c664d28e7c0c8c558fc768",
+      "firstDetectedAt": "2026-12-11T10:36:15+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "26a5b1180664a3b409e0"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Google DeepMind 发布 AlphaFold Kinome"
+      ],
+      "lastSourceObservationAt": "2026-12-11T10:35:12Z",
+      "originalUrls": [
+        "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+      ],
+      "probeStates": {
+        "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell": [
+          "identity-unresolved"
+        ]
+      },
+      "nextAttemptAt": "2026-12-13T17:33:20+00:00"
+    },
+    {
       "id": "task-06028ec5905dd099cbf52be561dd11b2a7dbb4c769fdeff901ebbc7b93e13120",
       "firstDetectedAt": "2026-11-27T03:33:27+00:00",
       "taskType": "independent-repository",
@@ -4086,6 +4180,41 @@
       }
     },
     {
+      "id": "task-0808cd3be67a5521970dc828e3fd1f61d7b3e4f47176706eaaffce2fc094e8c0",
+      "firstDetectedAt": "2026-12-09T01:27:00+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-09",
+      "state": "needs-source",
+      "leadIds": [
+        "fd6c541fe46e29fe1c00"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "实测Nano Banana 3：长板极长的偏科生图模型"
+      ],
+      "lastSourceObservationAt": "2026-12-09T13:32:58Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-086c66f0ab8b5f0bd8d3b423a86e8a57ed0e7ed070fbbec5e44cfdc9d9a43dd3",
+      "firstDetectedAt": "2026-12-04T20:48:22+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "Anthropic: Claude Mythos 5.1",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "productId": "anthropic/claude-mythos-5.1",
+      "observedAt": "2026-12-04T20:48:20+00:00",
+      "reportedReleaseDate": null,
+      "claimType": "catalog-observation",
+      "sourceEventId": "ca7e6ba71b3f70605085ed67e72462d7de2b107c4cc83ef82010f85953af8489"
+    },
+    {
       "id": "task-0904ad420ba241e9cb12e10ff4d90e4cda3467913071b1a69d5b9af3b0bb0fc8",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "lead-review",
@@ -4117,6 +4246,27 @@
       }
     },
     {
+      "id": "task-0a923413e59b5db5ac511ffc6049a6d8faa39cda9353145cd99866f37fceaedf",
+      "firstDetectedAt": "2026-12-13T00:18:25+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-13",
+      "state": "needs-source",
+      "leadIds": [
+        "2db1f71bc438f1454daf"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "https://x.com/OpenAI/status/2131466959531442389?a=YeSr2t86SCoYYs1Q-3M&s=20"
+      ],
+      "lastSourceObservationAt": "2026-12-13T00:17:41Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-0e345fda02aa80ece3b1344a13c5591876d02fcd3e90a2ffc3e67e4d00873a45",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "release-gap",
@@ -4135,6 +4285,20 @@
         "repositoryEvidenceIds": [],
         "nextAttemptAt": "2026-12-04T03:46:18.188869+00:00"
       }
+    },
+    {
+      "id": "task-0f091dbf51510ab1e138b8610ec004a4ef0e52a2b0cafd40e73466d332fa4e80",
+      "firstDetectedAt": "2026-12-09T01:27:00+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "Google: Nano Banana 3",
+      "sourceUrl": "https://openrouter.ai/api/v1/images/models",
+      "productId": "google/gemini-nano-banana-3",
+      "observedAt": "2026-12-09T01:26:56+00:00",
+      "reportedReleaseDate": null,
+      "claimType": "catalog-observation",
+      "sourceEventId": "629f3f5249758f7f18fcfdd8a5003af2911946a5501b9c3accc09d1924410aab"
     },
     {
       "id": "task-0f633081b7c3d58a7410a93dc0b160ad49f2d0c31ed0f492806979b047f8fb6f",
@@ -4157,6 +4321,27 @@
       }
     },
     {
+      "id": "task-0fe83e9ea19d92aa0650eef1ea99da754f35c03cc8c2f1f4ae6bca19f48e202d",
+      "firstDetectedAt": "2026-12-12T02:17:59+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "893e5d9d5bdb7e896e41"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "ACE-Music-V1-Flash 发布，代码开源、权重开放下载"
+      ],
+      "lastSourceObservationAt": "2026-12-12T02:17:32Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-0fef734572e780ee7d42b44b22a177d2a9fed5a76abd5a8d60c4e5c97b0f9ab0",
       "firstDetectedAt": "2026-12-03T17:17:59+00:00",
       "taskType": "lead-review",
@@ -4172,7 +4357,7 @@
       "titles": [
         "Google 发布 MedGemma 2 开源医疗模型，基于 Gemma 4 原生支持工具调用"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:35Z",
+      "lastSourceObservationAt": "2026-12-04T22:17:38Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -4218,6 +4403,27 @@
       }
     },
     {
+      "id": "task-12bf8e8a83d70daf37fd04b37e533fac5dd3b7b411d254ed1b1d6f30db1eb02b",
+      "firstDetectedAt": "2026-12-10T04:32:49+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-10",
+      "state": "needs-source",
+      "leadIds": [
+        "bb369bbf1bf7e42b7be5"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "南北阁实验室发布并开源 Nanbeige4.3-3B"
+      ],
+      "lastSourceObservationAt": "2026-12-10T04:31:52Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-1459ee55d73f0385a184326ff7f2e674b97522dc0ea1df493c36d333cd2ec105",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "release-gap",
@@ -4236,6 +4442,111 @@
         "repositoryEvidenceIds": [],
         "nextAttemptAt": null
       }
+    },
+    {
+      "id": "task-15bfd7046c1f15324ff25555cf6f56613537676c00d71c40020c414a0162356c",
+      "firstDetectedAt": "2026-12-12T02:17:59+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "e2c72420bfa64536fd2c"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "GPT-6.3 Astra 上架 Arena，Agent Arena 测试与评分即将推出"
+      ],
+      "lastSourceObservationAt": "2026-12-12T02:17:30Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-16d861e7a000effea01c0718027e6c909d0460b53f4dd256015b993e096142d7",
+      "firstDetectedAt": "2026-12-10T04:32:49+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-10",
+      "state": "needs-source",
+      "leadIds": [
+        "9df8e353d16ce1d9c89d"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Ideogram 发布 Ideogram 4.6 Dev 并开放权重"
+      ],
+      "lastSourceObservationAt": "2026-12-10T04:31:52Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-1755832b4a902036ea420b40768f1249c4f31080cf64f5d762ec134f087f8c44",
+      "firstDetectedAt": "2026-12-09T11:29:50+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-09",
+      "state": "needs-source",
+      "leadIds": [
+        "38fe1bf9e92037ad7409"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Weight Space Labs 发布并开源 Theta"
+      ],
+      "lastSourceObservationAt": "2026-12-09T11:29:20Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-192ce49504b7c32829a53e84c1e1c6f9a601901bf9c4be876c5bbbcb8820112a",
+      "firstDetectedAt": "2026-12-04T00:17:55+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "fc2aeab180a19f2a0cd2"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "Google 发布 MedGemma 2 开源医疗模型，基于 Gemma 4 原生支持工具调用"
+      ],
+      "lastSourceObservationAt": "2026-12-04T00:17:46Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-19f00561f7793666d69d05f109150791896f695f4fe472ae20c202230a449aef",
+      "firstDetectedAt": "2026-12-10T04:32:49+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-10",
+      "state": "needs-source",
+      "leadIds": [
+        "88bbfea98879da66bf4c"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Midjourney 发布 V9 图像模型并更新网站"
+      ],
+      "lastSourceObservationAt": "2026-12-10T04:31:52Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
     },
     {
       "id": "task-1a4b2813147989525c30ae7ac0cfa50521c6aae4b86eae7bbbb75f680bc8d716",
@@ -4280,7 +4591,7 @@
       "titles": [
         "OpenAI announces GPT-6.2 Cyber"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -4301,7 +4612,7 @@
       "titles": [
         "Introducing Claude Fable 5.2 and Claude Mythos 5.2"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [
         "https://www.anthropic.com/claude-fable-and-mythos-5-2"
       ],
@@ -4318,7 +4629,7 @@
       "taskType": "lead-review",
       "identity": null,
       "reportedDay": "2026-10-27",
-      "state": "articles-excluded",
+      "state": "no-longer-in-current-input",
       "leadIds": [
         "c69166643fbc30c82eff"
       ],
@@ -4328,7 +4639,7 @@
       "titles": [
         "Expanding our partnership with GSA to bring Claude to all levels of government"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-11T23:17:44+00:00",
       "originalUrls": [
         "https://www.anthropic.com/news/expanding-partnership-gsa"
       ],
@@ -4337,6 +4648,27 @@
           "not-model-announcement"
         ]
       },
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-1c7c654971b8f295d13c3f70bdb4dd721c97c85f853f631df8033e74790fdc38",
+      "firstDetectedAt": "2026-12-04T02:18:08+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "be3b2f0b22a1afa2de06"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Mistral AI 发布 Crashtral：数秒预测车辆正面碰撞变形"
+      ],
+      "lastSourceObservationAt": "2026-12-04T02:17:30Z",
+      "originalUrls": [],
+      "probeStates": {},
       "nextAttemptAt": null
     },
     {
@@ -4355,7 +4687,28 @@
       "titles": [
         "MiniMax 发布开源多模态 MoE 模型 MiniMax-M4，2.74T 总参数、1M token 上下文"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:35Z",
+      "lastSourceObservationAt": "2026-12-04T03:47:39Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-1eed2c584e7c6112ba446cc08e26d00817d43103bc1d7ba82899030fb19758f3",
+      "firstDetectedAt": "2026-12-12T14:17:52+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "58bd11fb966133c5e3ff"
+      ],
+      "sourceIds": [
+        "llm-releases-feed"
+      ],
+      "titles": [
+        "OpenAI releases GPT-6.3 Astra"
+      ],
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -4523,6 +4876,27 @@
       }
     },
     {
+      "id": "task-269b11a8337f90c6b051cbca87044051ff758760335a95c4be9df0f272d1807a",
+      "firstDetectedAt": "2026-12-04T02:18:08+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "d7453fdbfd4f4142eecc"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "阶跃星辰 Step 5 Pro 完成预训练"
+      ],
+      "lastSourceObservationAt": "2026-12-04T02:17:30Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-2739d24d673ff7890b90cac08aa61e46e6be9d601abf847e12d64c17e1699038",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "release-gap",
@@ -4579,6 +4953,27 @@
       "sourceEventId": "5a3cc807fc5d5ae94ef6525517c115fc6f19bdc597d398e0ad4a93283babd7a5"
     },
     {
+      "id": "task-2aa136f17146d90d5db0a615e815668374dc26e1bc40825958abf5771525d1be",
+      "firstDetectedAt": "2026-12-09T11:29:50+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-09",
+      "state": "needs-source",
+      "leadIds": [
+        "9f72ba121be564e243b1"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "蚂蚁数科发布并开源 LingDT-Decision-Fast-1.0"
+      ],
+      "lastSourceObservationAt": "2026-12-09T11:29:20Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-2c655ec7ba0fac5e35e9d7bd2a49ab9b4e9c9e0178cf5f0397c3bb8b71cf95a6",
       "firstDetectedAt": "2026-12-02T16:33:19+00:00",
       "taskType": "lead-review",
@@ -4594,7 +4989,7 @@
       "titles": [
         "Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:35Z",
+      "lastSourceObservationAt": "2026-12-03T23:17:44Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -4651,6 +5046,27 @@
       }
     },
     {
+      "id": "task-2db7b58c74c8dcb84f73511728ce2711191d75aaa67f3967fcda6abb892866c6",
+      "firstDetectedAt": "2026-12-05T00:07:48+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-05",
+      "state": "needs-source",
+      "leadIds": [
+        "302ab60095cc0e373c3b"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现"
+      ],
+      "lastSourceObservationAt": "2026-12-05T00:07:39Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-2e4460cc11f950b0d4508ed78ea4121967ab34dfcec93e7c6e37d68eecbb8246",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "release-gap",
@@ -4692,7 +5108,7 @@
         "Gemini 4 Hydrogen",
         "Gemini 4 Hydrogen — Google DeepMind"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
       ],
@@ -4717,6 +5133,28 @@
       }
     },
     {
+      "id": "task-2f37bd1ee8cf8024e6ec23d683345e3eb68d20226b011ea321d0e46f455786d4",
+      "firstDetectedAt": "2026-12-12T15:18:08+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "GPT-6.3 Astra Healthcare",
+      "sourceUrl": "https://models.dev/api.json",
+      "productId": "gpt-6.3-astra-healthcare",
+      "observedAt": "2026-12-12T15:18:07+00:00",
+      "reportedReleaseDate": "2026-12-11",
+      "claimType": "catalog-observation",
+      "sourceEventId": "b20951b513e2c818de269b46afb7e66058ba463ccf9d066629e959a873d20d0a",
+      "sourceSearch": {
+        "targetId": "29e539a14ae03bbe706469f73c605a89dc618cbcc7ba3d66a451704fe9163b56",
+        "status": "awaiting-search",
+        "nextAttemptAt": null,
+        "localContextKinds": {},
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
+    },
+    {
       "id": "task-2f6e31182c6002d39b7434745d2d7951ac53eb4667b615a77870aab56ff90ef3",
       "firstDetectedAt": "2026-11-27T03:33:27+00:00",
       "taskType": "independent-repository",
@@ -4734,6 +5172,47 @@
         "modelFamilyId": "minimax-h3-image",
         "modelVersionId": "minimax-h3-image"
       }
+    },
+    {
+      "id": "task-2f78039c982ec6ccb2732701500178830c669056d1ace207afded044fbda11ae",
+      "firstDetectedAt": "2026-12-11T20:18:04+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "0bc74f11429c85d7cf64"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "OpenAI 发布旗舰模型 GPT-6.3 Astra"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [
+        "https://openai.com/index/introducing-gpt-6-3-astra/"
+      ],
+      "probeStates": {
+        "https://openai.com/index/introducing-gpt-6-3-astra": [
+          "date-unresolved"
+        ]
+      },
+      "nextAttemptAt": "2026-12-14T04:32:50+00:00"
+    },
+    {
+      "id": "task-306951fdde27cd2c63e34421389be7005f23b0f30c2ca96760b00c2d4f8869bd",
+      "firstDetectedAt": "2026-12-11T19:33:25+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "OpenAI: GPT-6.3 Astra",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "productId": "openai/gpt-6.3-astra",
+      "observedAt": "2026-12-11T19:33:23+00:00",
+      "reportedReleaseDate": null,
+      "claimType": "catalog-observation",
+      "sourceEventId": "b86b79c6db9e3f8b3068ed3e974f04e3423bff1fc827a263f3a5ef18f188ba74"
     },
     {
       "id": "task-3069ee0a7be7b46dcc02b3334d6990c5c71c664fb60c8969e766f09aae8a0c59",
@@ -4796,7 +5275,7 @@
       "titles": [
         "GPT-Live-1.1 — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -4807,6 +5286,42 @@
         "localContextKinds": {
           "catalog-release": 1,
           "historical-api-availability": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
+    },
+    {
+      "id": "task-31c8cd430433c9fab6e3e820bb9d501f26617863df503690bedb0a476cc26ca3",
+      "firstDetectedAt": "2026-12-11T21:02:58+00:00",
+      "taskType": "lead-review",
+      "identity": {
+        "modelFamilyId": "claude",
+        "modelVersionId": "claude-fable-5-2"
+      },
+      "reportedDay": "2026-12-10",
+      "state": "needs-source",
+      "leadIds": [
+        "9eec6673492effd45868"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Artificial Analysis 评测 GPT-6.3 Astra：智能指数仅次于 Claude Fable 5.2，单任务成本约低 4 倍"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "670ef3aafeeecfdfcc7b0e373862dff769aabc5e8aac7244d2043de4b43984f1",
+        "status": "index-unavailable",
+        "nextAttemptAt": "2026-12-13T17:33:12.081216+00:00",
+        "localContextKinds": {
+          "article-publication": 2,
+          "catalog-listing-observed": 3,
+          "catalog-release": 1
         },
         "indexCandidates": 0,
         "indexReports": 0
@@ -4882,7 +5397,7 @@
         "nextAttemptAt": "2026-12-04T15:03:09.757375+00:00",
         "localContextKinds": {
           "article-publication": 1,
-          "catalog-listing-observed": 3,
+          "catalog-listing-observed": 4,
           "catalog-release": 1,
           "original-url-pointer": 3,
           "publisher-announcement-statement": 1,
@@ -4898,7 +5413,7 @@
       "taskType": "lead-review",
       "identity": null,
       "reportedDay": "2026-10-19",
-      "state": "needs-source",
+      "state": "no-longer-in-current-input",
       "leadIds": [
         "e5e0f767ea91754f11d4"
       ],
@@ -4949,7 +5464,7 @@
       "titles": [
         "Gemini 4 Live"
       ],
-      "lastSourceObservationAt": "2026-12-03T15:48:08+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
         "https://deepmind.google/models/model-cards/gemini-4-audio/"
@@ -4962,7 +5477,7 @@
           "date-unresolved"
         ]
       },
-      "nextAttemptAt": "2026-12-04T01:48:14+00:00"
+      "nextAttemptAt": "2026-12-09T03:45:56+00:00"
     },
     {
       "id": "task-3c7283eee560007523f00ed1cc2e0fcab4911e1ce51041f4e517d3dfb1ce015e",
@@ -4981,6 +5496,27 @@
         "Subquadratic 发布超长上下文推理模型 SubQ Savant"
       ],
       "lastSourceObservationAt": "2026-12-03T02:17:33Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-3d172a49f27c573a44e11015a3afafaed695413957d62b014054b0cd6b7da122",
+      "firstDetectedAt": "2026-12-10T04:32:49+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-08",
+      "state": "needs-source",
+      "leadIds": [
+        "2e80881e1fad6d4a540f"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Zyphra 开源 ZAYA1.5-8B-Diffusion 自投机扩散语言模型"
+      ],
+      "lastSourceObservationAt": "2026-12-10T20:06:30Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -5042,6 +5578,27 @@
       }
     },
     {
+      "id": "task-40781d84f7df076b5fab31b962e81ba30b7567c0093d8a90189ce85a0e7f552b",
+      "firstDetectedAt": "2026-12-09T01:27:00+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-09",
+      "state": "needs-source",
+      "leadIds": [
+        "7273cdda44042837ef6e"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半"
+      ],
+      "lastSourceObservationAt": "2026-12-09T01:26:04Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-40ed5efcb5c8a45df2d9552e081f945f45f95e780bada32ad3dc189deaf5f1b2",
       "firstDetectedAt": "2026-12-02T02:17:59+00:00",
       "taskType": "lead-review",
@@ -5058,6 +5615,48 @@
         "火山引擎推出豆包语音合成模型 Seed TTS 3.0"
       ],
       "lastSourceObservationAt": "2026-12-02T02:17:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-41a1eb4e7a030e251cbd4f38c459ac5103e14df798d470152beb1156264a8210",
+      "firstDetectedAt": "2026-12-04T02:18:08+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "e92329499bdfa16ffd7d"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Ai2 发布 Molmo 3，增强三维空间理解"
+      ],
+      "lastSourceObservationAt": "2026-12-04T02:17:30Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-41d1fb9fddf17f7a4a6e9f1cc84e601e09e07c9297b8849dbb0bc501e70e0ff7",
+      "firstDetectedAt": "2026-12-10T04:32:49+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-10",
+      "state": "needs-source",
+      "leadIds": [
+        "4d66e172a9e6ca0ec152"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "腾讯混元 3D 发布 Hy3D PolyGen 3.0"
+      ],
+      "lastSourceObservationAt": "2026-12-10T04:31:52Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -5104,6 +5703,27 @@
       "nextAttemptAt": null
     },
     {
+      "id": "task-43ab5376d930040f03b869cff8ef53c07789571fdab7f19098d7ce6bdc424c63",
+      "firstDetectedAt": "2026-12-11T19:33:25+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "6ccfb417280ba353ab70"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "OpenAI 发布 GPT-6.3 Astra，Plus、Pro 和 Business 计划用量提升 3 倍"
+      ],
+      "lastSourceObservationAt": "2026-12-11T19:32:47Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-45880bd254099a6431013628ccab882a3aeea7b61f1196292c108ab93ea3bb7f",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "release-gap",
@@ -5124,6 +5744,58 @@
       }
     },
     {
+      "id": "task-45faa57b3c871435bf2ba2b9c2c443ee8d27f72475e9bbf1c857096668116ec4",
+      "firstDetectedAt": "2026-12-12T09:03:02+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "e9b4f18fc8fdae32d593"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "OpenAI 高管演示 GPT-6.3 Astra 可按时间要求调整回答节奏"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-4641209bd1b04118961f4fdf5ddadc82645990415f90e59e1fc0d0840b607a89",
+      "firstDetectedAt": "2026-12-07T17:47:51+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-07",
+      "state": "needs-source",
+      "leadIds": [
+        "ccef64a33ac0b1a68afe"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型"
+      ],
+      "lastSourceObservationAt": "2026-12-08T15:23:38Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "70686930fb6dbe9d09c1e6a8d6d9caa04ab75655b2841d323faeecb58b10fbf5",
+        "status": "awaiting-search",
+        "nextAttemptAt": null,
+        "localContextKinds": {
+          "repository-pointer-unverified": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
+    },
+    {
       "id": "task-464d264966447f60ad2cb8993b92684f2a6422096374aca43195bade9b7bcaa0",
       "firstDetectedAt": "2026-12-03T17:17:59+00:00",
       "taskType": "lead-review",
@@ -5139,10 +5811,41 @@
       "titles": [
         "Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:35Z",
+      "lastSourceObservationAt": "2026-12-04T20:47:44Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
+    },
+    {
+      "id": "task-4682d5d5fd0f2c18907ebdcbeeb36650850940d96374163832974ee079f5ed1c",
+      "firstDetectedAt": "2026-12-04T03:03:20+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "12c84333e2c70de8466d"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文"
+      ],
+      "lastSourceObservationAt": "2026-12-07T00:02:32Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "98c305f97dd5d1a35b81cdc3b9a02afec51bd1d869e910b39bf65eb890728bc9",
+        "status": "awaiting-search",
+        "nextAttemptAt": null,
+        "localContextKinds": {
+          "repository-pointer-unverified": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
     },
     {
       "id": "task-49517d092c56cd2d6229c8a01a17c7c2d6a7ba9530184577aaba79d6fc12f53e",
@@ -5150,7 +5853,7 @@
       "taskType": "lead-review",
       "identity": null,
       "reportedDay": "2026-10-27",
-      "state": "articles-excluded",
+      "state": "no-longer-in-current-input",
       "leadIds": [
         "17beaffacb91f706b08c"
       ],
@@ -5160,7 +5863,7 @@
       "titles": [
         "Expanding our partnership with GSA to bring Claude to all levels of government"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-11T23:17:44+00:00",
       "originalUrls": [
         "https://www.anthropic.com/news/expanding-partnership-gsa"
       ],
@@ -5218,7 +5921,7 @@
       "taskType": "lead-review",
       "identity": null,
       "reportedDay": "2026-10-23",
-      "state": "needs-source",
+      "state": "no-longer-in-current-input",
       "leadIds": [
         "9e7b4033d0a288961628"
       ],
@@ -5276,6 +5979,48 @@
       "nextAttemptAt": null
     },
     {
+      "id": "task-4bc724f21decfc4c1abc7d851372940f86d20b09001be66d842206f146cef43f",
+      "firstDetectedAt": "2026-12-10T04:32:49+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-09",
+      "state": "needs-source",
+      "leadIds": [
+        "249b4e207be65b9ffdb3"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Midjourney 发布 V9 图像模型，新增 4K 放大、实时预览与 thinking mode"
+      ],
+      "lastSourceObservationAt": "2026-12-10T04:31:55Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-4c876b00b4b1e8eb4aa2e5ae2e697c1b1873458cbaae7d80ba42342c54727728",
+      "firstDetectedAt": "2026-12-03T21:03:22+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-03",
+      "state": "needs-source",
+      "leadIds": [
+        "6c73f2d4aafdeafbf781"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "MiniMax M4 上线 OpenRouter 并支持视频输入"
+      ],
+      "lastSourceObservationAt": "2026-12-04T23:02:44Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-4e16c384aa3675462396feabca1b10e50802dc9d7afb2f89e8c9188fef2e9305",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "lead-review",
@@ -5291,7 +6036,7 @@
       "titles": [
         "Gemini Decision 1 — Google DeepMind"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -5322,7 +6067,7 @@
       "taskType": "lead-review",
       "identity": null,
       "reportedDay": "2026-10-27",
-      "state": "needs-source",
+      "state": "no-longer-in-current-input",
       "leadIds": [
         "37cb53638933c17aa6ae"
       ],
@@ -5332,7 +6077,28 @@
       "titles": [
         "Early progress on accelerating drug development with Claude"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-11T23:17:44+00:00",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-54be16866ae4afc62c9459d2fe88a565344fce640e8d1ffc8c4cfa8406425df7",
+      "firstDetectedAt": "2026-12-09T01:27:00+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-08",
+      "state": "needs-source",
+      "leadIds": [
+        "23f5c5b575ec262894ae"
+      ],
+      "sourceIds": [
+        "isitsota-releases"
+      ],
+      "titles": [
+        "Muse Ember 1.1"
+      ],
+      "lastSourceObservationAt": "2026-12-09T01:26:19+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -5362,7 +6128,7 @@
         "GPT-6.2 Astra — OpenAI",
         "OpenAI releases GPT-6.2 Astra"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-gpt-6-2-astra-sol"
       ],
@@ -5374,12 +6140,13 @@
       "nextAttemptAt": "2026-11-28T17:21:30+00:00",
       "sourceSearch": {
         "targetId": "5fca3baf448a3ee37022bb084d0b1d73153c6a00a790a91cc7220d6aca0e6193",
-        "status": "awaiting-search",
-        "nextAttemptAt": null,
+        "status": "index-unavailable",
+        "nextAttemptAt": "2026-12-12T16:33:02.401641+00:00",
         "localContextKinds": {
           "catalog-listing-observed": 4,
           "catalog-release": 1,
-          "original-url-pointer": 1
+          "original-url-pointer": 1,
+          "publisher-channel-pointer-unverified": 1
         },
         "indexCandidates": 0,
         "indexReports": 0
@@ -5428,6 +6195,27 @@
       }
     },
     {
+      "id": "task-58bbdd01930fa4d2bf27d57c1f1aafb4682e2c09e86111e294aaa2684adab6dc",
+      "firstDetectedAt": "2026-12-09T13:33:41+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-08",
+      "state": "needs-source",
+      "leadIds": [
+        "a8e9cf27bc02162bed40"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Upstage 发布 Solar Mini 4.5 智能体模型，34B 总参数激活 3B"
+      ],
+      "lastSourceObservationAt": "2026-12-09T13:32:58Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-5a4cc51745455631cecff15fecd6bdd1deaf8e7b60af15fa3b39a078671f4292",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "lead-review",
@@ -5446,7 +6234,7 @@
       "titles": [
         "Gemini Omni 1.2 Flash — Google DeepMind"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -5462,6 +6250,41 @@
         "indexCandidates": 0,
         "indexReports": 0
       }
+    },
+    {
+      "id": "task-5beccfdb7126a78f1e5a50ddc08c73d339cdd367a60bac1ece7a2824c5e2f4ff",
+      "firstDetectedAt": "2026-12-12T02:17:59+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "16e867de7c739c257919"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "MiniMax 内部模型 MIM 开启小范围内测"
+      ],
+      "lastSourceObservationAt": "2026-12-12T02:17:32Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-5bed85078c6c595952b7aec0a2d5699b390df86a7784df2fabb95384dadd777e",
+      "firstDetectedAt": "2026-12-11T19:33:25+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "OpenAI: GPT-6.3 Astra (batch)",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "productId": "openai/gpt-6.3-astra:batch",
+      "observedAt": "2026-12-11T19:33:23+00:00",
+      "reportedReleaseDate": null,
+      "claimType": "catalog-observation",
+      "sourceEventId": "237b71d4265431c78accb8001fae2a900800ad4ce0b38caa0de4aaf89a106557"
     },
     {
       "id": "task-5c8e053593b9fde5249edf6298d8cb97474825096a7d1f649342d911559a2e0d",
@@ -5496,7 +6319,7 @@
         "nextAttemptAt": "2026-12-04T15:03:09.757375+00:00",
         "localContextKinds": {
           "article-publication": 1,
-          "catalog-listing-observed": 3,
+          "catalog-listing-observed": 4,
           "catalog-release": 1,
           "original-url-pointer": 3,
           "publisher-announcement-statement": 1,
@@ -5527,6 +6350,62 @@
         "indexCandidates": 0,
         "indexReports": 0
       }
+    },
+    {
+      "id": "task-5ce959d1e42535b09091ae15541015bc1007d01fcf6eedf71e0f2ae9d72b6ca1",
+      "firstDetectedAt": "2026-12-13T03:47:52+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-13",
+      "state": "needs-source",
+      "leadIds": [
+        "c9c886c02e87fa2a9edf"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "OpenAI 发布 GPT-6.3 Astra：Terminal-Bench 4.1 得 67.3%，价格不变"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-60040d1f5391c28cb02f30805382d7bd16a2319583fab7f1053408fe934eab29",
+      "firstDetectedAt": "2026-12-09T01:27:00+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "Google: Nano Banana 3",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "productId": "google/gemini-nano-banana-3",
+      "observedAt": "2026-12-09T01:26:56+00:00",
+      "reportedReleaseDate": null,
+      "claimType": "catalog-observation",
+      "sourceEventId": "f3453077c69460948a9109d0f052e95657f4a6c070e1bf69d3845ebffb3ef3e3"
+    },
+    {
+      "id": "task-60afe7315a79a173b1933c314e5cd934c5232cf9b9d73eb78dbf696467a73821",
+      "firstDetectedAt": "2026-12-10T20:07:18+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-08",
+      "state": "needs-source",
+      "leadIds": [
+        "34123eaf7045f51ce928"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Qwen 发布 Qwen-SVG：用纯代码统一生成视觉、语言与音频"
+      ],
+      "lastSourceObservationAt": "2026-12-11T18:02:45Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
     },
     {
       "id": "task-62519d9e518780400ef572e23dc869e97c9f221fc392dca6bc4b853e7bd8a529",
@@ -5593,6 +6472,83 @@
         "indexCandidates": 0,
         "indexReports": 0
       }
+    },
+    {
+      "id": "task-643e46be49c79c77e8bdefbf66d9a095fe80bc326ca228a6bd2ebca8a62eb651",
+      "firstDetectedAt": "2026-12-11T16:33:15+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "700b991d6a2176d479cb"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "商汤开源流式音视频模型 SenseNova-Realita"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-6489656e5dc90e7b4aad6c9b297174717bf04eebb02df959b994df1ecfcee0bd",
+      "firstDetectedAt": "2026-12-04T00:17:55+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "221acccb2a09875a083d"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑模型"
+      ],
+      "lastSourceObservationAt": "2026-12-04T00:17:46Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-650e9515a4ffc480a4c78b447ab1413615541f51066a26e7a5b73b8032c6279c",
+      "firstDetectedAt": "2026-12-09T11:29:50+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-09",
+      "state": "needs-source",
+      "leadIds": [
+        "c38b16fbfc512febb4ce"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "上海创智学院发布并开源 Nex N3-266B-Base"
+      ],
+      "lastSourceObservationAt": "2026-12-09T11:29:20Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-657057689c1fbb839c44443f27dba91727c163089363dd26108e27acd79ee2db",
+      "firstDetectedAt": "2026-12-09T01:27:00+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "Qwen: Qwen3.5-27B (TEE)",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "productId": "qwen/qwen3.5-27b:tee",
+      "observedAt": "2026-12-09T01:26:56+00:00",
+      "reportedReleaseDate": null,
+      "claimType": "catalog-observation",
+      "sourceEventId": "c9429b084a51014be0734950a32be608461326df814b305dd3d9bde379fed69d"
     },
     {
       "id": "task-6628979144bbe04927b57904563052c6c2a45b2fdd26fbd521f81912aa9aa608",
@@ -5676,6 +6632,55 @@
       "nextAttemptAt": null
     },
     {
+      "id": "task-67eeb255e3735eed034ccc9d0e5f2b4c038cb19091ef8125534369a842998d41",
+      "firstDetectedAt": "2026-12-10T20:07:18+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-10",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "cfba66131ecbe46148a9"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Google DeepMind 发布 AlphaFold Kinome 预测细胞激酶信号网络"
+      ],
+      "lastSourceObservationAt": "2026-12-11T18:02:45Z",
+      "originalUrls": [
+        "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+      ],
+      "probeStates": {
+        "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell": [
+          "identity-unresolved"
+        ]
+      },
+      "nextAttemptAt": "2026-12-13T17:33:20+00:00"
+    },
+    {
+      "id": "task-687c67222ba1d950887253b4cc49fce97f7f5c7e1fd9980ab2ad81a2d9ea9413",
+      "firstDetectedAt": "2026-12-03T21:03:22+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "MiniMax-M4",
+      "sourceUrl": "https://models.dev/api.json",
+      "productId": "MiniMax-M4",
+      "observedAt": "2026-12-03T21:03:19+00:00",
+      "reportedReleaseDate": "2026-12-03",
+      "claimType": "catalog-observation",
+      "sourceEventId": "50bfff5bd30f473991194f166dd2c91e30a2366d2c405a9e0c1d6ef35aca1627",
+      "sourceSearch": {
+        "targetId": "e704f9a246af2df0555aa0d0c2d90692799ca2f8e6bf41b2b6dd8aa0ed88e2bf",
+        "status": "awaiting-search",
+        "nextAttemptAt": null,
+        "localContextKinds": {},
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
+    },
+    {
       "id": "task-69ff394ad2d5645c1e571943e19534dfea316358d5cafd6d21b6c235731059f7",
       "firstDetectedAt": "2026-11-30T18:18:14+00:00",
       "taskType": "product-observation",
@@ -5714,7 +6719,7 @@
           "fetch-failed"
         ]
       },
-      "nextAttemptAt": "2026-12-04T02:18:01+00:00"
+      "nextAttemptAt": "2026-12-09T03:45:56+00:00"
     },
     {
       "id": "task-6b24bf0a943d1df77df170b492c00c1afe471f0c7890b4001b614d60d045dc44",
@@ -5773,6 +6778,27 @@
         "腾讯混元发布 3D 大模型 Hy3D 3.6"
       ],
       "lastSourceObservationAt": "2026-11-28T11:00:01Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-6f3440ad8f6d6be486aa6dfc9a2ce6f90c05926ae4d74c4b9dc4dde906817eb9",
+      "firstDetectedAt": "2026-12-11T10:36:15+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "34ab2890049a5d99e4b0"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "微信视觉团队发布并开源 WeMM-Embedding-Omni"
+      ],
+      "lastSourceObservationAt": "2026-12-11T10:35:12Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -5838,6 +6864,37 @@
           "catalog-release": 1,
           "original-url-pointer": 2,
           "publisher-channel-pointer-unverified": 2
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
+    },
+    {
+      "id": "task-7208f4ecca495a635e260079d730c6e2453753df1b651c26f23dbc1d1c971cbe",
+      "firstDetectedAt": "2026-12-09T01:27:00+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-09",
+      "state": "needs-source",
+      "leadIds": [
+        "9bfe3b05d6889ec32db1"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "面壁智能 MiniCPM5-15B-A2.5B 以 123 分获 CMO 2026 金牌，分享端侧高阶推理实践"
+      ],
+      "lastSourceObservationAt": "2026-12-09T13:32:58Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "e280d3ee925504c44a351e6adca5e171d439b21228b6da07e4735c59f89c5603",
+        "status": "index-unavailable",
+        "nextAttemptAt": "2026-12-05T15:32:58.104659+00:00",
+        "localContextKinds": {
+          "repository-pointer-unverified": 1
         },
         "indexCandidates": 0,
         "indexReports": 0
@@ -5923,7 +6980,7 @@
       "titles": [
         "Gemini 4 Live Translate"
       ],
-      "lastSourceObservationAt": "2026-12-03T15:48:08+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
         "https://deepmind.google/models/model-cards/gemini-4-audio/"
@@ -5936,7 +6993,7 @@
           "date-unresolved"
         ]
       },
-      "nextAttemptAt": "2026-12-04T01:48:14+00:00"
+      "nextAttemptAt": "2026-12-09T03:45:56+00:00"
     },
     {
       "id": "task-76887e45bda27bdc8a7a90ef8458b50761a2431f1de9eb351dd2b0c1d5989b4a",
@@ -5959,6 +7016,33 @@
       }
     },
     {
+      "id": "task-769c4c816dee830c43c3087ff0a9502277efea6c32718c7a783bb04c1dfe6d13",
+      "firstDetectedAt": "2026-12-11T10:36:15+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "49702410d2d7f6d9b43b"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Google 推出两款 Gemini 语音转写模型"
+      ],
+      "lastSourceObservationAt": "2026-12-11T10:35:12Z",
+      "originalUrls": [
+        "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio"
+      ],
+      "probeStates": {
+        "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio": [
+          "fetch-failed"
+        ]
+      },
+      "nextAttemptAt": "2026-12-13T19:47:51+00:00"
+    },
+    {
       "id": "task-77ebc27b6af40a1bfab26ef336b2282b156462c86e887e3a85e18c4dcf6310f7",
       "firstDetectedAt": "2026-12-02T00:17:43+00:00",
       "taskType": "lead-review",
@@ -5978,6 +7062,37 @@
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
+    },
+    {
+      "id": "task-78176b5d1ca2d3a671443a7bbde3aff328e323ca40d825b3207891b773990bd8",
+      "firstDetectedAt": "2026-12-04T02:18:08+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "69a13f40a3a2f499dc1f"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "OpenBMB 发布并开源 MiniCPM5-15B-A2.5B"
+      ],
+      "lastSourceObservationAt": "2026-12-04T02:17:30Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "e280d3ee925504c44a351e6adca5e171d439b21228b6da07e4735c59f89c5603",
+        "status": "index-unavailable",
+        "nextAttemptAt": "2026-12-05T15:32:58.104659+00:00",
+        "localContextKinds": {
+          "repository-pointer-unverified": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
     },
     {
       "id": "task-784e3c310edbcfff69bb2548053ee429af4e1ccaa5de454b1db0febe897547fa",
@@ -6043,6 +7158,20 @@
       }
     },
     {
+      "id": "task-7ee48e680f7640154bf48fee950cba9002bf7624882e842593ef9eb6b3e97e73",
+      "firstDetectedAt": "2026-12-09T01:27:00+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "Google: Gemma 4 31B (TEE)",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "productId": "google/gemma-4-31b-it:tee",
+      "observedAt": "2026-12-09T01:26:56+00:00",
+      "reportedReleaseDate": null,
+      "claimType": "catalog-observation",
+      "sourceEventId": "0bea49da3904477571114d2d3f34c8d421701e29fbe72ceb0fa0af3e7359c0d4"
+    },
+    {
       "id": "task-7f297eb1602b130bc98c21500536183cf8ae496f07a0a05a88d559603dd9025c",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "release-gap",
@@ -6061,6 +7190,27 @@
         "repositoryEvidenceIds": [],
         "nextAttemptAt": null
       }
+    },
+    {
+      "id": "task-8069ab5ab6234bda6ee9dae845cf6b73f55e0ada37bb3b04535dfe95b5156da1",
+      "firstDetectedAt": "2026-12-12T00:48:18+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "fe8ca8dd10aa76510bea"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "OpenAI 发布 GPT-6.3 Astra，实测原生音视频感知与24小时持续模式"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
     },
     {
       "id": "task-818d17aac2db5abc08f3234617d30a995edf4980166ab628fa424db654923d9c",
@@ -6119,7 +7269,7 @@
       "titles": [
         "MiniMax M4"
       ],
-      "lastSourceObservationAt": "2026-12-03T15:48:08+00:00",
+      "lastSourceObservationAt": "2026-12-03T22:32:50+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -6133,7 +7283,7 @@
         "modelVersionId": "gemini-4-carbon"
       },
       "reportedDay": "2026-10-28",
-      "state": "articles-excluded",
+      "state": "no-longer-in-current-input",
       "leadIds": [
         "ec8dc4ffcda4b2fa9cc1",
         "f63b232f46bebf4159f8",
@@ -6149,7 +7299,7 @@
         "Gemini 4 Carbon — Google DeepMind",
         "Google announces Gemini 4 Carbon"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-12T23:32:43+00:00",
       "originalUrls": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/"
       ],
@@ -6167,7 +7317,7 @@
           "article-publication": 1,
           "catalog-listing-observed": 3,
           "catalog-release": 1,
-          "original-url-pointer": 3
+          "original-url-pointer": 2
         },
         "indexCandidates": 0,
         "indexReports": 0
@@ -6235,6 +7385,27 @@
       }
     },
     {
+      "id": "task-88b640592a0887e0dddce4a038eaa3cedd821c69279c4bb332943362bd23792a",
+      "firstDetectedAt": "2026-12-10T04:32:49+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-10",
+      "state": "needs-source",
+      "leadIds": [
+        "6a9fa153af454e87a6c3"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Black Forest Labs 发布 FLUX 3.1 Video"
+      ],
+      "lastSourceObservationAt": "2026-12-10T04:31:52Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-8914e50ec60373e3efb47268652bcb48c9d2614be970adee668d5aac00e0df43",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "lead-review",
@@ -6253,7 +7424,7 @@
       "titles": [
         "Niji V8"
       ],
-      "lastSourceObservationAt": "2026-12-03T15:48:08+00:00",
+      "lastSourceObservationAt": "2026-12-10T04:32:06+00:00",
       "originalUrls": [
         "https://nijijourney.com/blog/niji-8"
       ],
@@ -6298,6 +7469,27 @@
         "repositoryEvidenceIds": [],
         "nextAttemptAt": "2026-12-04T03:46:18.188869+00:00"
       }
+    },
+    {
+      "id": "task-8a32b45f71d4982ad42b9805a6f3b0f4340edf28b443c68541372b1a2efdacdf",
+      "firstDetectedAt": "2026-12-12T23:32:58+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "d8d85a2f57c3c8a9f1ca"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "GPT-6.3 Astra 登顶 Agent Arena Index 第 2 名，$200 订阅可用任务量升至 2,650 个"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
     },
     {
       "id": "task-8b168c5a898f6f024360cdf4979a4cdf88fd98d3df41ddf75a73122c21cede81",
@@ -6349,6 +7541,27 @@
         "repositoryEvidenceIds": [],
         "nextAttemptAt": null
       }
+    },
+    {
+      "id": "task-8ca731f69ba99e0fe110878a4a0fc8a897221ef12eedb45929590576e095a851",
+      "firstDetectedAt": "2026-12-04T02:18:08+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "a7a41f603e8641d08bea"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "微软发布语音识别模型 MAI Transcribe 2.5，开启公开预览"
+      ],
+      "lastSourceObservationAt": "2026-12-04T02:17:30Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
     },
     {
       "id": "task-8f3289cdb239cd8778790d4f933f6b5b05fa16895ce02171a1b0fba966bcde4b",
@@ -6416,7 +7629,7 @@
       "titles": [
         "Seed Audio 1.5"
       ],
-      "lastSourceObservationAt": "2026-12-03T15:48:08+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [
         "https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production"
       ],
@@ -6443,7 +7656,7 @@
       "titles": [
         "GPT-6-Cyber — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -6490,6 +7703,48 @@
       }
     },
     {
+      "id": "task-984f69f1a7357cc9a1bc453476c0fb8791b73c6b1036b0567f3185045e809d6d",
+      "firstDetectedAt": "2026-12-11T20:18:04+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "2f97468ae286d294adb4"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "OpenAI 发布 GPT-6.3 Astra，可直接感知动态画面与声音"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-98b990dba3ad26909716c58242474e1798ad8ccae736041a5e5502c48461c678",
+      "firstDetectedAt": "2026-12-12T02:17:59+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "d40ed9cea9d6e3768df6"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "商汤科技发布并开源 SenseNova-Realita"
+      ],
+      "lastSourceObservationAt": "2026-12-12T02:17:32Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-9b07620ca475304e506a80301ffb76ea090338594d8edb31080083bc1e5429c4",
       "firstDetectedAt": "2026-11-28T14:33:01+00:00",
       "taskType": "lead-review",
@@ -6508,7 +7763,7 @@
       "titles": [
         "Anthropic deprecates Claude Opus 4.5"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-05T13:02:56+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -6543,7 +7798,7 @@
       "titles": [
         "Gemini 4 Carbon introductory pricing ends"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -6555,7 +7810,7 @@
           "article-publication": 1,
           "catalog-listing-observed": 3,
           "catalog-release": 1,
-          "original-url-pointer": 3
+          "original-url-pointer": 2
         },
         "indexCandidates": 0,
         "indexReports": 0
@@ -6583,7 +7838,7 @@
         "GPT-Image-2.6 Sunburst",
         "GPT-Image-2.6 Sunburst — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-images-2-6"
       ],
@@ -6605,6 +7860,27 @@
         "indexCandidates": 0,
         "indexReports": 0
       }
+    },
+    {
+      "id": "task-9c599d2be6e539554497ca8679da064a34c5d2326506310089d7676e194dbf0c",
+      "firstDetectedAt": "2026-12-11T10:36:15+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "ef698bba8fb17c9194e3"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Meta 发布大脑感知解码器 Brain Perception Decoder"
+      ],
+      "lastSourceObservationAt": "2026-12-11T10:35:12Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
     },
     {
       "id": "task-9e12efa59ffda4e8b0ffb793c7d603bb371baacf33d4b009b2a580ce3c4d7fe6",
@@ -6688,6 +7964,27 @@
       }
     },
     {
+      "id": "task-a25eef22dc288dde2680532ef37d50fbd2acd21be1a6eb104bae8d9a39f2bce3",
+      "firstDetectedAt": "2026-12-09T11:29:50+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-09",
+      "state": "needs-source",
+      "leadIds": [
+        "821658a092e21ea310d7"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Meta 发布 Muse Ember 1.1，API 限时免费"
+      ],
+      "lastSourceObservationAt": "2026-12-09T11:29:20Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-a28230b65e7eb0077300b7d2e963c025769e1132b087d4ccb4c9035a253f456d",
       "firstDetectedAt": "2026-12-02T02:17:59+00:00",
       "taskType": "lead-review",
@@ -6712,7 +8009,29 @@
           "fetch-failed"
         ]
       },
-      "nextAttemptAt": "2026-12-04T02:18:01+00:00"
+      "nextAttemptAt": "2026-12-09T03:45:56+00:00"
+    },
+    {
+      "id": "task-a4155a227c353dd8c9451d47d8c24e67b20a9d55ddee79fd1ee39c5de0e9c65f",
+      "firstDetectedAt": "2026-12-11T19:33:25+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "GPT-6.3 Astra",
+      "sourceUrl": "https://models.dev/api.json",
+      "productId": "gpt-6.3-astra",
+      "observedAt": "2026-12-11T19:33:23+00:00",
+      "reportedReleaseDate": "2026-12-11",
+      "claimType": "catalog-observation",
+      "sourceEventId": "ff23fb31e2cdb0ab73f20e9f7b9bdad6cc358a721fb1cd0f59b381b03bff04d1",
+      "sourceSearch": {
+        "targetId": "ae4103137a4f0a428d9e3b082286f7953ae9c274cf9c77d850bbf0e55fe00a1a",
+        "status": "awaiting-search",
+        "nextAttemptAt": null,
+        "localContextKinds": {},
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
     },
     {
       "id": "task-a44dac21861e7d68f16df3cf4f6b51cc19d71538d88432551e7e0dee96fd1c2c",
@@ -6758,6 +8077,33 @@
       }
     },
     {
+      "id": "task-a50cace95bcddbe5ab99ace6766514e4c4731c1a9d8cf0738397f8bad618b860",
+      "firstDetectedAt": "2026-12-10T20:07:18+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-10",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "2c4f3fc430aa4b67c97e"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转写模型"
+      ],
+      "lastSourceObservationAt": "2026-12-11T19:32:47Z",
+      "originalUrls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+      ],
+      "probeStates": {
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1": [
+          "family-unresolved"
+        ]
+      },
+      "nextAttemptAt": "2026-12-13T17:33:20+00:00"
+    },
+    {
       "id": "task-a5a6e81179832da78ed45a67df65fff226039f515a3e42c062749e5c5a81a8d6",
       "firstDetectedAt": "2026-12-02T00:17:43+00:00",
       "taskType": "lead-review",
@@ -6782,7 +8128,49 @@
           "fetch-failed"
         ]
       },
-      "nextAttemptAt": "2026-12-04T02:18:01+00:00"
+      "nextAttemptAt": "2026-12-09T03:45:56+00:00"
+    },
+    {
+      "id": "task-a5c6bb79d3134930e43344fe955d31de19eb9e646aa79f3f7dab02771eebe8af",
+      "firstDetectedAt": "2026-12-09T01:27:00+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-08",
+      "state": "needs-source",
+      "leadIds": [
+        "cf325a5523ff0730301d"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Meta 发布 Muse Ember 1.1，能力提升且每任务成本降至约一半"
+      ],
+      "lastSourceObservationAt": "2026-12-09T01:26:07Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-a5d65d44af1c9a6afad0104343a7c5d66b8784b02338e56afcbddc81aadeb4d8",
+      "firstDetectedAt": "2026-12-07T17:47:51+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-07",
+      "state": "needs-source",
+      "leadIds": [
+        "582aa25e9bd1d8aa083c"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率"
+      ],
+      "lastSourceObservationAt": "2026-12-08T15:23:38Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
     },
     {
       "id": "task-a61fe2439bb10016fc4af60a99b1d6567f00a4a815180f19d491c05f5fc19a2c",
@@ -6801,6 +8189,27 @@
         "Ai2 发布开源深度研究智能体 DR Tulu 2 及模拟训练框架 DR-Anything"
       ],
       "lastSourceObservationAt": "2026-12-02T20:02:36Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-a670cfc5c1caf06275ad6bdb81f7df9919905a263b0454286644a4735b77f538",
+      "firstDetectedAt": "2026-12-11T20:18:04+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "a62611fae7403c150eb2"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -6827,6 +8236,54 @@
         ],
         "nextAttemptAt": null
       }
+    },
+    {
+      "id": "task-a872530d3c19a65917f50e53fdb9391b27cae52a890bae98a81e043610493a2f",
+      "firstDetectedAt": "2026-12-04T11:18:17+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "articles-excluded",
+      "leadIds": [
+        "430e698d54aa5abf4ad3"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "MiniMax 发布 M4：2.74T 总参数、66B 激活、100 万 token 上下文"
+      ],
+      "lastSourceObservationAt": "2026-12-04T19:17:32Z",
+      "originalUrls": [
+        "https://www.minimax.io/blog/m4"
+      ],
+      "probeStates": {
+        "https://www.minimax.io/blog/m4": [
+          "not-model-announcement"
+        ]
+      },
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-a92ec6d4fb4f2539890f052f607e4acbbc2d05dbfd9ab4fb51b468ea853eeb66",
+      "firstDetectedAt": "2026-12-10T04:32:49+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-10",
+      "state": "needs-source",
+      "leadIds": [
+        "3d2dd909965a8585042b"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "Black Forest Labs 发布 FLUX 3.1 Video 参考图生视频模型"
+      ],
+      "lastSourceObservationAt": "2026-12-10T04:31:51Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
     },
     {
       "id": "task-a9b58c39ce3cb2044f41ec74a54a934a8ecd4dc4014f075d09f0dfbd3f2b32a2",
@@ -6894,6 +8351,131 @@
       "nextAttemptAt": null
     },
     {
+      "id": "task-ac1f2b7e34efd7b84cea881684986ab1ca6ffd07e57cfc5b2d4f0f37166ce5cc",
+      "firstDetectedAt": "2026-12-08T03:46:25+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-08",
+      "state": "needs-source",
+      "leadIds": [
+        "3a3ca8a6ccef2693bef1"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Mistral 发布并开源 Mistral Multimodal Embed"
+      ],
+      "lastSourceObservationAt": "2026-12-08T03:45:37Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-ac2b9a6b9a13338748f1a68ecac03e03e8cc4663d45101e3712ef48ecb87842f",
+      "firstDetectedAt": "2026-12-11T10:36:15+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "377a3115e2ed38bdaf55"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "Google DeepMind 发布 AlphaFold Kinome 预测细胞激酶信号网络"
+      ],
+      "lastSourceObservationAt": "2026-12-12T01:47:41Z",
+      "originalUrls": [
+        "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+      ],
+      "probeStates": {
+        "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell": [
+          "identity-unresolved"
+        ]
+      },
+      "nextAttemptAt": "2026-12-13T17:33:20+00:00"
+    },
+    {
+      "id": "task-ac45b6cd26ea8074a336e202571efbe2000e6a3e01f860a979451a809980753e",
+      "firstDetectedAt": "2026-12-09T13:33:41+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-07",
+      "state": "needs-source",
+      "leadIds": [
+        "5e0f874b2232cefdab23"
+      ],
+      "sourceIds": [
+        "llm-releases-feed"
+      ],
+      "titles": [
+        "Meta releases Muse Ember 1.1"
+      ],
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-afcb5618406e6a3c6b704247a11271ec8a62b191ea706bf92af7175a9e3f004c",
+      "firstDetectedAt": "2026-12-11T22:33:18+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "2ca4f850e9dd2c7cdbe9"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-b1377e47111c7bd82fdab84fe0e31196d1cd18f6251a0c5936d5f2d864142af0",
+      "firstDetectedAt": "2026-12-03T19:33:05+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "Black Forest Labs: FLUX 3.1 Image",
+      "sourceUrl": "https://openrouter.ai/api/v1/images/models",
+      "productId": "black-forest-labs/flux-3-1-image",
+      "observedAt": "2026-12-03T19:33:02+00:00",
+      "reportedReleaseDate": null,
+      "claimType": "catalog-observation",
+      "sourceEventId": "b29b2d1fe3da9e0c5c029b9a24da49bd36327463efe4260f505de8b09c1e28e0"
+    },
+    {
+      "id": "task-b17091865a5462cb1245b66b97a7aa081c704ddd281cc632c6160979b4a4bdf3",
+      "firstDetectedAt": "2026-12-11T19:33:25+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "d9ebc1daa566837385d7"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "GPT-6.3 Astra 上架 Arena，Agent Arena 测试与评分即将推出"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-b27cfe172db7afa2ca0de57f306d043194ea54862bb3835bc15c1af3baf2909f",
       "firstDetectedAt": "2026-12-01T02:03:07+00:00",
       "taskType": "lead-review",
@@ -6910,6 +8492,27 @@
         "阶跃星辰发布 Step 5 旗舰模型，智能体任务性能超越 Step 5 Preview"
       ],
       "lastSourceObservationAt": "2026-12-01T02:02:41Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-b381662cbf332a3b6c6922206a93b7fbf7cd2d1eaa25430f53c0abd6014a938d",
+      "firstDetectedAt": "2026-12-04T02:18:08+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "94700e890241c78b1af1"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "BFL 发布 FLUX 3.1 Image 图像模型"
+      ],
+      "lastSourceObservationAt": "2026-12-04T02:17:30Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -6956,7 +8559,7 @@
         "GPT-Image-2.6 Flare",
         "GPT-Image-2.6 Flare — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-images-2-6"
       ],
@@ -6974,6 +8577,42 @@
           "catalog-listing-observed": 1,
           "catalog-release": 1,
           "original-url-pointer": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
+    },
+    {
+      "id": "task-b6a71b6ed11d400c4028c9a8577d67f5201a19f245d4d229cc09c5c6351d3201",
+      "firstDetectedAt": "2026-12-04T20:48:22+00:00",
+      "taskType": "lead-review",
+      "identity": {
+        "modelFamilyId": "kimi",
+        "modelVersionId": "k3-1-pro"
+      },
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "09dd5e053444eafbb6ea"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半"
+      ],
+      "lastSourceObservationAt": "2026-12-07T18:32:33Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "7b93c6947ce0ee76ea42c8ca65c78c7b962f868943d084ea7befe1fb6586d16a",
+        "status": "index-unavailable",
+        "nextAttemptAt": "2026-12-08T16:17:52.529912+00:00",
+        "localContextKinds": {
+          "catalog-listing-observed": 6,
+          "catalog-release": 1,
+          "publisher-channel-pointer-unverified": 2
         },
         "indexCandidates": 0,
         "indexReports": 0
@@ -7029,10 +8668,61 @@
       "titles": [
         "Muse Ember — Meta AI"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
+    },
+    {
+      "id": "task-b7e916ddc2846d24c19e47de4547506abcfba9c0340813b071d98904ee88ee1b",
+      "firstDetectedAt": "2026-12-04T14:48:07+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "Qwen: Qwen4 35B A3B",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "productId": "qwen/qwen4-35b-a3b",
+      "observedAt": "2026-12-04T14:48:06+00:00",
+      "reportedReleaseDate": null,
+      "claimType": "catalog-observation",
+      "sourceEventId": "5e70de25dc39b93043896dfc2cb62a7f30f1dba2b4029b22e318a595f9bc04cb"
+    },
+    {
+      "id": "task-b810c9d9456f4fe09add08571a75099e3e876ed3eda8f5ad62b3df7ebf907e31",
+      "firstDetectedAt": "2026-12-09T01:27:00+00:00",
+      "taskType": "lead-review",
+      "identity": {
+        "modelFamilyId": "seedream",
+        "modelVersionId": "seedream-5-5"
+      },
+      "reportedDay": "2026-12-08",
+      "state": "needs-source",
+      "leadIds": [
+        "512822811e7df25ab35c"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Nano Banana 3 首次登顶 Higgsfield Arena 图像排行榜，与 Seedream 5.5 并列第一"
+      ],
+      "lastSourceObservationAt": "2026-12-09T13:32:58Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "a2b8d70ccb4f894a0ddd3deed5908a4e060fec262cfeb90fb489c47a4e89482b",
+        "status": "awaiting-search",
+        "nextAttemptAt": null,
+        "localContextKinds": {
+          "catalog-listing-observed": 1,
+          "catalog-release": 1,
+          "original-url-pointer": 2,
+          "publisher-channel-pointer-unverified": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
     },
     {
       "id": "task-b8580b3d7c761786e91c6edcc5e3c6921149449fa27f022b3ec680a1ccb8fc4e",
@@ -7144,7 +8834,7 @@
       "titles": [
         "Claude Sonnet 4.5 retired"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-11T13:32:54+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -7203,6 +8893,79 @@
       "nextAttemptAt": null
     },
     {
+      "id": "task-beeda517596f9a05ba5734643e87aeb6c1a7e7c767be882034577d4bb3e4e034",
+      "firstDetectedAt": "2026-12-09T11:29:50+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-09",
+      "state": "needs-source",
+      "leadIds": [
+        "75b219df67f55154b770"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "蚂蚁百灵发布并开源 Ling-3.2-flash"
+      ],
+      "lastSourceObservationAt": "2026-12-09T11:29:20Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "70686930fb6dbe9d09c1e6a8d6d9caa04ab75655b2841d323faeecb58b10fbf5",
+        "status": "awaiting-search",
+        "nextAttemptAt": null,
+        "localContextKinds": {
+          "repository-pointer-unverified": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
+    },
+    {
+      "id": "task-bf18aba789ea052543b3f24e18a8e53b0546039e468a6c9db4f303072c770848",
+      "firstDetectedAt": "2026-12-11T20:18:04+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "94fb7f21636f2e9600a8"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "OpenAI 发布 GPT-6.3 Astra，称 Terminal-Bench 4.1 上以更低单任务成本领先"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-bf3561bef94597f5b563a6de54914a88de9761465d36edfb351a21ce4cac4c25",
+      "firstDetectedAt": "2026-12-11T10:36:15+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "5f8bba5a3b292cd9d7f7"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Zyphra 发布并开源 ZAYA1.5-8B-Diffusion"
+      ],
+      "lastSourceObservationAt": "2026-12-11T10:35:12Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-bfeeeba52a33733d93e4bb4972c12e6b7dcfb9e464ea4a7d9c2ce4ce147462a7",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "release-gap",
@@ -7220,6 +8983,37 @@
         "platformEvidenceIds": [],
         "repositoryEvidenceIds": [],
         "nextAttemptAt": null
+      }
+    },
+    {
+      "id": "task-c13b07e18fa0dead39bf55d50158d78ea8faf1b80168f5ca12b414d6b972f639",
+      "firstDetectedAt": "2026-12-08T03:46:25+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-08",
+      "state": "needs-source",
+      "leadIds": [
+        "c9b10056098b3ebf44b0"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型"
+      ],
+      "lastSourceObservationAt": "2026-12-08T03:45:37Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "70686930fb6dbe9d09c1e6a8d6d9caa04ab75655b2841d323faeecb58b10fbf5",
+        "status": "awaiting-search",
+        "nextAttemptAt": null,
+        "localContextKinds": {
+          "repository-pointer-unverified": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
       }
     },
     {
@@ -7245,6 +9039,48 @@
         "repositoryEvidenceIds": [],
         "nextAttemptAt": null
       }
+    },
+    {
+      "id": "task-c2cb2c36c2355ca1caaf51cc9771e1da85e33b6f1159b0b458c021870c4ca137",
+      "firstDetectedAt": "2026-12-12T02:17:59+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "8631656428c9d0cce53c"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "OpenAI 开始向多档用户推送 GPT-6.3 Astra"
+      ],
+      "lastSourceObservationAt": "2026-12-12T02:17:30Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-c2f0ec50e988cad20be83f9d9bec5b3456fb1fab219c4506489e718fbc335f87",
+      "firstDetectedAt": "2026-12-04T18:33:19+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "63e610cd44fd096cf3af"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "纳德拉宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数"
+      ],
+      "lastSourceObservationAt": "2026-12-07T18:32:33Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
     },
     {
       "id": "task-c3d9ca122af7589075ba9da9772717248b4f74e5c4dcaad3093084f7097c6f72",
@@ -7329,6 +9165,55 @@
       "nextAttemptAt": null
     },
     {
+      "id": "task-c6442a8c1a6b197be78a3d5639ab3c60aeff12ed6552ee9236bde7ce062856a5",
+      "firstDetectedAt": "2026-12-04T17:48:14+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "Qwen4 35B-A3B",
+      "sourceUrl": "https://models.dev/api.json",
+      "productId": "qwen4-35b-a3b",
+      "observedAt": "2026-12-04T17:48:13+00:00",
+      "reportedReleaseDate": "2026-12-04",
+      "claimType": "catalog-observation",
+      "sourceEventId": "14fa9e9b8d45f8f05e2567f1235eae1032c8c5762600b63916e4d7c8bcf8d946",
+      "sourceSearch": {
+        "targetId": "3967fa1c5e6eb0f4c9733acb6a399f446aedf28ec9a53d363787502c3301028a",
+        "status": "awaiting-search",
+        "nextAttemptAt": null,
+        "localContextKinds": {},
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
+    },
+    {
+      "id": "task-c656562112e9ffb139039d70494b772bafe9e1b26a40906f93396543a2cae480",
+      "firstDetectedAt": "2026-12-11T19:33:25+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "981bb8e028436f632794"
+      ],
+      "sourceIds": [
+        "isitsota-releases"
+      ],
+      "titles": [
+        "GPT-6.3 Astra"
+      ],
+      "lastSourceObservationAt": "2026-12-12T00:02:48+00:00",
+      "originalUrls": [
+        "https://openai.com/index/introducing-gpt-6-3-astra/"
+      ],
+      "probeStates": {
+        "https://openai.com/index/introducing-gpt-6-3-astra": [
+          "date-unresolved"
+        ]
+      },
+      "nextAttemptAt": "2026-12-14T04:32:50+00:00"
+    },
+    {
       "id": "task-c6ee4d300ec28228d60b565b427ed87a88afc89d05c117673c08a8582adb17a2",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "release-gap",
@@ -7364,7 +9249,7 @@
       "titles": [
         "Introducing Claude Fable 5.2 and Claude Mythos 5.2"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [
         "https://www.anthropic.com/news/claude-fable-and-mythos-5-2"
       ],
@@ -7400,7 +9285,7 @@
         "GPT-6.2 Sol — OpenAI",
         "OpenAI releases GPT-6.2 Sol"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-gpt-6-2-astra-sol"
       ],
@@ -7466,6 +9351,37 @@
       }
     },
     {
+      "id": "task-cc35485c31e33faa58d9cefa31ec28093eb23713b0166de3c847ff951fc2ce7e",
+      "firstDetectedAt": "2026-12-04T00:17:55+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "cee190369d4e16bbbd02"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型"
+      ],
+      "lastSourceObservationAt": "2026-12-04T00:17:46Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "e280d3ee925504c44a351e6adca5e171d439b21228b6da07e4735c59f89c5603",
+        "status": "index-unavailable",
+        "nextAttemptAt": "2026-12-05T15:32:58.104659+00:00",
+        "localContextKinds": {
+          "repository-pointer-unverified": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
+    },
+    {
       "id": "task-cee24776c9096d366415a59000a02690f464b5796ecb200bc19a6da7bf169456",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "release-gap",
@@ -7504,7 +9420,7 @@
       "titles": [
         "ElevenLabs: Nothing’s new Ear (note) uses ElevenLabs Scribe v3 to transcribe recordings"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-09T13:33:22+00:00",
       "originalUrls": [
         "https://elevenlabs.io/blog/nothing-ear-note"
       ],
@@ -7513,6 +9429,48 @@
           "not-model-announcement"
         ]
       },
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-d03187240533e93011b17f0928c0e421dab54cbe90c124d6e14e7bf7673424c4",
+      "firstDetectedAt": "2026-12-03T18:48:11+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-03",
+      "state": "needs-source",
+      "leadIds": [
+        "8aafd8527815cd7414f8"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑模型"
+      ],
+      "lastSourceObservationAt": "2026-12-04T23:02:44Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-d092842cb1fa671e75eff9040056de058b12d1cf3b599e6fbc2127ee38e0afaf",
+      "firstDetectedAt": "2026-12-08T03:46:25+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-08",
+      "state": "needs-source",
+      "leadIds": [
+        "7652785083aa07adbdab"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Cohere 发布并开源语音识别模型 Transcribe 2"
+      ],
+      "lastSourceObservationAt": "2026-12-08T03:45:37Z",
+      "originalUrls": [],
+      "probeStates": {},
       "nextAttemptAt": null
     },
     {
@@ -7534,6 +9492,48 @@
         "repositoryEvidenceIds": [],
         "nextAttemptAt": null
       }
+    },
+    {
+      "id": "task-d17892d58e7057085c482dfea2ad0de8311f3a60d921dd46026964e67d6df1cb",
+      "firstDetectedAt": "2026-12-05T02:17:51+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-05",
+      "state": "needs-source",
+      "leadIds": [
+        "049e7267b47438991d48"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Amazon 发布并开源 Chronos-3，可用自然语言引导预测"
+      ],
+      "lastSourceObservationAt": "2026-12-05T02:17:44Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-d2aa938ded56a583cb96a739af301d405a7fa657470adfdeafdebd27d19aa4ee",
+      "firstDetectedAt": "2026-12-11T10:36:15+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "4411c676ffbf72ca25f8"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Black Forest Labs 发布并开源 FLUNG 8B"
+      ],
+      "lastSourceObservationAt": "2026-12-11T10:35:12Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
     },
     {
       "id": "task-d2b61521aac68b0209c228fd3bd8f2401d4a66564f657153de94a73558422ca0",
@@ -7591,10 +9591,47 @@
       "titles": [
         "Artificial Analysis 评测 Amazon Ergo：38 分登顶美国开放权重模型"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:35Z",
+      "lastSourceObservationAt": "2026-12-03T18:47:50Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
+    },
+    {
+      "id": "task-d369a682e364508db593f98aac1bad3be77d130b8b141f1696511d938044c47c",
+      "firstDetectedAt": "2026-12-10T20:07:18+00:00",
+      "taskType": "lead-review",
+      "identity": {
+        "modelFamilyId": "gpt",
+        "modelVersionId": "gpt-6-2-astra"
+      },
+      "reportedDay": "2026-12-10",
+      "state": "needs-source",
+      "leadIds": [
+        "7a8aa58a56fbf73b88ab"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Microsoft MAI Code 2.1 以 1/10 成本在 AA Coding Index 达到第 6 名，与 GPT 6.2 Astra 同分"
+      ],
+      "lastSourceObservationAt": "2026-12-11T19:32:47Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "5fca3baf448a3ee37022bb084d0b1d73153c6a00a790a91cc7220d6aca0e6193",
+        "status": "index-unavailable",
+        "nextAttemptAt": "2026-12-12T16:33:02.401641+00:00",
+        "localContextKinds": {
+          "catalog-listing-observed": 4,
+          "catalog-release": 1,
+          "original-url-pointer": 1,
+          "publisher-channel-pointer-unverified": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
     },
     {
       "id": "task-d470fba5e3fa477b0bfa97c8b153fda5abc3bc724a81dfe84a197685471b1813",
@@ -7618,6 +9655,27 @@
       "nextAttemptAt": null
     },
     {
+      "id": "task-d5bf4c163d4ce793033b7be85a4e93a183cec4464af17fe629bbc08a1b170a82",
+      "firstDetectedAt": "2026-12-04T13:32:58+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-03",
+      "state": "needs-source",
+      "leadIds": [
+        "3551f3005b26ab8d2464"
+      ],
+      "sourceIds": [
+        "llm-releases-feed"
+      ],
+      "titles": [
+        "MiniMax launches M4"
+      ],
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-d684d3dd24dcb3fa26e985245b6ae8bb3d9f423ab71cc8200f23a4ca3becbd28",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "lead-review",
@@ -7636,14 +9694,14 @@
       "titles": [
         "Claude Fable 5.2 — Anthropic"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
       "sourceSearch": {
         "targetId": "670ef3aafeeecfdfcc7b0e373862dff769aabc5e8aac7244d2043de4b43984f1",
-        "status": "awaiting-search",
-        "nextAttemptAt": null,
+        "status": "index-unavailable",
+        "nextAttemptAt": "2026-12-13T17:33:12.081216+00:00",
         "localContextKinds": {
           "article-publication": 2,
           "catalog-listing-observed": 3,
@@ -7792,6 +9850,27 @@
       "sourceEventId": "c868a83b2bd0b698034353f17f273cdcae5caf1117958f8e15fba2995d625135"
     },
     {
+      "id": "task-de46159b32a9ad5732adf373208b4526576319af2a577fd5392127cf40981d7c",
+      "firstDetectedAt": "2026-12-08T03:46:25+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-08",
+      "state": "needs-source",
+      "leadIds": [
+        "1cb8afa6820f96a5ff52"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Vidu AI 团队发布并开源 Vidu S3 模型"
+      ],
+      "lastSourceObservationAt": "2026-12-08T03:45:37Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-dfdc8e63b25b1db1a8a0e8f37ed2c44cca0cb77b0dca6f79646b405b8fc5394e",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "release-gap",
@@ -7847,7 +9926,28 @@
       "titles": [
         "Ai2 发布开源视觉语言模型 Molmo 3，带来 3D 理解与空间定位能力"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:35Z",
+      "lastSourceObservationAt": "2026-12-04T19:17:32Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-e1e932b5fdd983c772fdbd361bce32daee6bde8a020a68edef5f41bf2e288734",
+      "firstDetectedAt": "2026-12-12T05:18:08+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "fcfe80a75ed66f40a089"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "OpenAI 发布 GPT-6.3 Astra：单任务成本大幅降低，新增 24 小时持久推理与原生音视频"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -7894,6 +9994,77 @@
       }
     },
     {
+      "id": "task-e3a488290189ee2557ec3998a177ea787f89c1e52ef57b834c77cc538ea53e6c",
+      "firstDetectedAt": "2026-12-11T10:36:15+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "6d4e99699e5b598ba943"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "Qwen 发布 Qwen-SVG：用纯代码统一生成视觉、语言与音频"
+      ],
+      "lastSourceObservationAt": "2026-12-12T01:47:41Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-e49e597752744ee173a7a1d19e392998ba1ae29a9c6e13119f83ead2d4430f11",
+      "firstDetectedAt": "2026-12-12T02:17:59+00:00",
+      "taskType": "lead-review",
+      "identity": {
+        "modelFamilyId": "claude",
+        "modelVersionId": "claude-fable-5-2"
+      },
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "0bd41eac4bb1c8a7061d"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "Artificial Analysis 评测 GPT-6.3 Astra：智能指数仅次于 Claude Fable 5.2，单任务成本约低 4 倍"
+      ],
+      "lastSourceObservationAt": "2026-12-12T02:17:30Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "670ef3aafeeecfdfcc7b0e373862dff769aabc5e8aac7244d2043de4b43984f1",
+        "status": "index-unavailable",
+        "nextAttemptAt": "2026-12-13T17:33:12.081216+00:00",
+        "localContextKinds": {
+          "article-publication": 2,
+          "catalog-listing-observed": 3,
+          "catalog-release": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
+    },
+    {
+      "id": "task-e4a887c667d9d326261cd8e95bde46d827be41e7a8dd2c32281287a3c9e0c6fb",
+      "firstDetectedAt": "2026-12-08T03:46:25+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "Google: Gemma 4 26B A4B  (TEE)",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "productId": "google/gemma-4-26b-a4b-it:tee",
+      "observedAt": "2026-12-08T03:46:21+00:00",
+      "reportedReleaseDate": null,
+      "claimType": "catalog-observation",
+      "sourceEventId": "5d2fe1363e804bc504dfd9b5142c522b430dc9965920a7f21c968ebcba353892"
+    },
+    {
       "id": "task-e587d5e5aee71af7c350da564c802980cf8a8ac55fef47fc5677b7acad9d111f",
       "firstDetectedAt": "2026-11-27T03:11:31+00:00",
       "taskType": "product-observation",
@@ -7916,6 +10087,27 @@
       }
     },
     {
+      "id": "task-e5f12fcc9a826f1cdc3ccb2f19036ddaf7322ce598d41750d751250aef80b301",
+      "firstDetectedAt": "2026-12-12T02:17:59+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "496944fad010d3acfeb1"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Thinking Machines 开源 Inkling 2 Mini Base"
+      ],
+      "lastSourceObservationAt": "2026-12-12T02:17:32Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-e6a9325b9e5b184633e845cbf91d4bedf503f2d291edfb01763914064f779802",
       "firstDetectedAt": "2026-12-01T18:03:10+00:00",
       "taskType": "lead-review",
@@ -7936,7 +10128,7 @@
         "Gemini 4 Argon introductory pricing ends",
         "Google deprecates Gemini 4 Argon"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -7974,6 +10166,117 @@
       }
     },
     {
+      "id": "task-eb2819e04913220f998495923a31199f9afbcd5d74c78b257315197b503b1d16",
+      "firstDetectedAt": "2026-12-11T20:18:04+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "needs-source",
+      "leadIds": [
+        "adfe10d4c23389a44761"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "OpenAI 开始向多档用户推送 GPT-6.3 Astra"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-eb2fc948c6e3926cee31e0beb02110c9da094d2c29b1db80c6b9ba29a6adeaff",
+      "firstDetectedAt": "2026-12-10T04:32:49+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-10",
+      "state": "needs-source",
+      "leadIds": [
+        "db28b68d875a1103d792"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "Midjourney 发布 V9 图像模型，新增 4K 放大、实时预览与 thinking mode"
+      ],
+      "lastSourceObservationAt": "2026-12-10T04:31:51Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-eb3f4ff99663b34534c1c30c94ebccd50bca94ad5148c8d5e0d2469ab90857e7",
+      "firstDetectedAt": "2026-12-11T10:36:15+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-11",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "f6ee4dc65fcef5f6b75a"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转写模型"
+      ],
+      "lastSourceObservationAt": "2026-12-12T01:47:41Z",
+      "originalUrls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+      ],
+      "probeStates": {
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1": [
+          "family-unresolved"
+        ]
+      },
+      "nextAttemptAt": "2026-12-13T17:33:20+00:00"
+    },
+    {
+      "id": "task-ecebb2c76bdce0b13f8c4e73babc48b02968cd99f0b364c3fc98d3114f1a64ce",
+      "firstDetectedAt": "2026-12-12T20:33:01+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "8e0f094ee1260634dc0b"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "https://x.com/OpenAI/status/2131466959531442389?a=YeSr2t86SCoYYs1Q-3M&s=20"
+      ],
+      "lastSourceObservationAt": "2026-12-13T03:47:31Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-eda00113ddfaeacaac3e31bd44d6f4949f170b59c086ec02f5e4bdee70d6f921",
+      "firstDetectedAt": "2026-12-04T02:18:08+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "2b119b1d674e6d696be6"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "Google 发布开放医疗模型 MedGemma 2，手机可完全离线运行"
+      ],
+      "lastSourceObservationAt": "2026-12-04T02:17:30Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-eea1f74be7cf8652b09378f5b1246f27679ad4883c2cf80ebc51408f57e708bf",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "lead-review",
@@ -7990,6 +10293,89 @@
         "Meta releases Muse Spark Open open-weight model"
       ],
       "lastSourceObservationAt": "2026-11-27T19:32:43+00:00",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-f0282a2b83a4553f465172d8883210f07c2ec26d67738753f37f30c9ade933a0",
+      "firstDetectedAt": "2026-12-04T20:48:22+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "OpenAI: GPT-5.6 Cyber",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "productId": "openai/gpt-5.6-cyber",
+      "observedAt": "2026-12-04T20:48:20+00:00",
+      "reportedReleaseDate": null,
+      "claimType": "catalog-observation",
+      "sourceEventId": "b3082f302931a08634340cfd6485ac4eca331461ad54b684f14fae3a35204906"
+    },
+    {
+      "id": "task-f1acd7f00af8079e3f9e99790240b7e90838fa691eeffaa4fd3b06e836b96f5a",
+      "firstDetectedAt": "2026-12-10T20:07:18+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-10",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "149dc7b0f127acd5e3c6"
+      ],
+      "sourceIds": [
+        "isitsota-releases"
+      ],
+      "titles": [
+        "Gemini Transcribe Live 1"
+      ],
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
+      "originalUrls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+      ],
+      "probeStates": {
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1": [
+          "family-unresolved"
+        ]
+      },
+      "nextAttemptAt": "2026-12-13T17:33:20+00:00"
+    },
+    {
+      "id": "task-f28f0539fc7fdc6a8352c3dce2d76a12515b1a23b4b7e0536a6e2db8fe9fb5f9",
+      "firstDetectedAt": "2026-12-04T00:48:08+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-03",
+      "state": "needs-source",
+      "leadIds": [
+        "107ce27b22ff164d96d4"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现"
+      ],
+      "lastSourceObservationAt": "2026-12-06T19:47:33Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-f296349cb3fc823a1bc9ab75c56989563e463310f9044c0db6b914ae02a5705b",
+      "firstDetectedAt": "2026-12-12T02:17:59+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-12",
+      "state": "needs-source",
+      "leadIds": [
+        "3b4681c8cc215cf6cf58"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线"
+      ],
+      "lastSourceObservationAt": "2026-12-12T02:17:30Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -8073,7 +10459,90 @@
       "titles": [
         "GPT-6 Rosalind — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-f76f6721aa6e152b940ecccaa0160587ccaddc6657f06b37519e62e0452eaa93",
+      "firstDetectedAt": "2026-12-10T04:32:49+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-08",
+      "state": "needs-source",
+      "leadIds": [
+        "d0fa4f93e405e6f13414"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Black Forest Labs 发布 FLUX 3.1 Video 参考图生视频模型"
+      ],
+      "lastSourceObservationAt": "2026-12-10T20:06:30Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
+      "id": "task-f8b215de5af93b24f48cfd5db40855486bf40db130867ab8c241c3fc02acb54d",
+      "firstDetectedAt": "2026-12-10T20:07:18+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-10",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "56fcecc97a8241b79504"
+      ],
+      "sourceIds": [
+        "isitsota-releases"
+      ],
+      "titles": [
+        "Gemini Transcribe 1"
+      ],
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
+      "originalUrls": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+      ],
+      "probeStates": {
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1": [
+          "family-unresolved"
+        ]
+      },
+      "nextAttemptAt": "2026-12-13T17:33:20+00:00"
+    },
+    {
+      "id": "task-f95cf20b9cda40785543e68572fdec6b408ae104cce35ef98fd6a58f56e8fa50",
+      "firstDetectedAt": "2026-12-08T03:46:25+00:00",
+      "taskType": "product-observation",
+      "identity": null,
+      "state": "needs-product-identity",
+      "modelName": "Qwen: Qwen4 35B A3B (TEE)",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "productId": "qwen/qwen4-35b-a3b:tee",
+      "observedAt": "2026-12-08T03:46:21+00:00",
+      "reportedReleaseDate": null,
+      "claimType": "catalog-observation",
+      "sourceEventId": "cc782bc4fbd3dbfbc00e74228f29fd4545973fa2873c6e4d5d760d7a433fce72"
+    },
+    {
+      "id": "task-fa72a0889c45469def20c9d412b8de7ff125cb2f904bd5f4e7610d9de5b46cc3",
+      "firstDetectedAt": "2026-12-04T22:18:00+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "2e7cc75c99c136c893b7"
+      ],
+      "sourceIds": [
+        "local-aihot-selected"
+      ],
+      "titles": [
+        "Amazon 发布 Chronos-3：用自然语言引导时间序列预测"
+      ],
+      "lastSourceObservationAt": "2026-12-08T03:45:39Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -8103,7 +10572,7 @@
         "Gemini 4 Neon — Google DeepMind",
         "Google releases Gemini 4 Neon"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
       ],
@@ -8128,6 +10597,27 @@
       }
     },
     {
+      "id": "task-fac59ad64fe1d6a3cdc74c45a3535f1988f1fa7a02a337f6bbfe96791e587b6d",
+      "firstDetectedAt": "2026-12-04T00:17:55+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "cabec236594923d943dc"
+      ],
+      "sourceIds": [
+        "local-aihot-daily"
+      ],
+      "titles": [
+        "Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言"
+      ],
+      "lastSourceObservationAt": "2026-12-04T00:17:46Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-fba6d6ea537a88f55147c80a88d561d8f39441cc280e1ad17c4f7eb6b390106a",
       "firstDetectedAt": "2026-12-03T14:18:05+00:00",
       "taskType": "lead-review",
@@ -8143,10 +10633,20 @@
       "titles": [
         "面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:35Z",
+      "lastSourceObservationAt": "2026-12-04T18:32:40Z",
       "originalUrls": [],
       "probeStates": {},
-      "nextAttemptAt": null
+      "nextAttemptAt": null,
+      "sourceSearch": {
+        "targetId": "e280d3ee925504c44a351e6adca5e171d439b21228b6da07e4735c59f89c5603",
+        "status": "index-unavailable",
+        "nextAttemptAt": "2026-12-05T15:32:58.104659+00:00",
+        "localContextKinds": {
+          "repository-pointer-unverified": 1
+        },
+        "indexCandidates": 0,
+        "indexReports": 0
+      }
     },
     {
       "id": "task-fca5d5ed8a95754b597d9132aff6e7f1e6d6d2727d19d655f458af2b21f7b136",
@@ -8172,6 +10672,27 @@
       }
     },
     {
+      "id": "task-fdc2a5091411488c8d10d42ad4337d19b071ad8ed1c847adfddf2cd48066f977",
+      "firstDetectedAt": "2026-12-05T02:17:51+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-05",
+      "state": "needs-source",
+      "leadIds": [
+        "d48951b7a8b2cfd34f5b"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "MagicPath 推出设计模型 Juice-1"
+      ],
+      "lastSourceObservationAt": "2026-12-05T02:17:44Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
+    },
+    {
       "id": "task-fdf93d35f613aaf4ddedf7dfb43146c86fc934d5af368c992731646f9cb84201",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "lead-review",
@@ -8180,7 +10701,7 @@
         "modelVersionId": "gpt-6-1-terra"
       },
       "reportedDay": "2026-10-26",
-      "state": "probe-unresolved",
+      "state": "no-longer-in-current-input",
       "leadIds": [
         "72359e3d5f2a94123af0",
         "9f584387e5fef8db99c3"
@@ -8193,7 +10714,7 @@
         "GPT-6.1 Terra",
         "OpenAI releases GPT-6.1 Terra"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-10T20:06:41+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-gpt-6-1-terra"
       ],
@@ -8202,19 +10723,7 @@
           "date-unresolved"
         ]
       },
-      "nextAttemptAt": "2026-11-28T17:21:30+00:00",
-      "sourceSearch": {
-        "targetId": "3843b105fc1b6fdfe30b25bcc6bec85feb6db5d9456562caf855a098e251aab1",
-        "status": "index-unavailable",
-        "nextAttemptAt": "2026-11-28T07:46:48.626953+00:00",
-        "localContextKinds": {
-          "catalog-listing-observed": 3,
-          "catalog-release": 1,
-          "original-url-pointer": 1
-        },
-        "indexCandidates": 0,
-        "indexReports": 0
-      }
+      "nextAttemptAt": "2026-11-28T17:21:30+00:00"
     },
     {
       "id": "task-fe01625a810803d76e924345f6f1e3ec75aabe4d0d3469cb7fab6d58c86dc5b4",
@@ -8229,6 +10738,27 @@
       "reportedReleaseDate": null,
       "claimType": "catalog-observation",
       "sourceEventId": "a28b4e58a97adbbec44f32a265969a48d6fd16428c0835095683f3f2b2778a01"
+    },
+    {
+      "id": "task-fe91b7aa947fd84e411ea752c3201eefe9d27453e8ebc9562875e697b4bbc311",
+      "firstDetectedAt": "2026-12-04T02:18:08+00:00",
+      "taskType": "lead-review",
+      "identity": null,
+      "reportedDay": "2026-12-04",
+      "state": "needs-source",
+      "leadIds": [
+        "08c03daea778e5ddef9f"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "PaddleOCR 发布 VL-1.8 模型，新增支持 8 种少数民族文字"
+      ],
+      "lastSourceObservationAt": "2026-12-04T02:17:30Z",
+      "originalUrls": [],
+      "probeStates": {},
+      "nextAttemptAt": null
     },
     {
       "id": "task-ffc1a176a1b2d95b6bdd150f71da6ae53e337ab5108f85be1b0d68ff671c13f9",
@@ -8249,7 +10779,7 @@
       "titles": [
         "Claude Mythos 5.2 — Anthropic"
       ],
-      "lastSourceObservationAt": "2026-12-03T17:17:50+00:00",
+      "lastSourceObservationAt": "2026-12-13T10:32:58+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -8258,6 +10788,7 @@
         "status": "awaiting-search",
         "nextAttemptAt": null,
         "localContextKinds": {
+          "catalog-listing-observed": 1,
           "catalog-release": 1
         },
         "indexCandidates": 0,
@@ -8269,18 +10800,18 @@
     "evidenceCount": 335,
     "newEvidence": 0,
     "currentlyReferencedEvidence": 333,
-    "relatedLeads": 17,
+    "relatedLeads": 14,
     "publisherStatementEvidence": 3,
     "tasksWithPublisherStatementContext": 3,
     "taskStates": {
       "article-date-observed": 8,
-      "articles-excluded": 4,
-      "needs-product-identity": 15,
+      "articles-excluded": 2,
+      "needs-product-identity": 31,
       "needs-release-evidence": 69,
       "needs-repository-identity": 2,
-      "needs-source": 60,
-      "no-longer-in-current-input": 4,
-      "probe-unresolved": 12,
+      "needs-source": 143,
+      "no-longer-in-current-input": 11,
+      "probe-unresolved": 21,
       "repository-auxiliary-classified": 1
     }
   },
