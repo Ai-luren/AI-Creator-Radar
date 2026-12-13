@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-13T09:48:02+00:00",
+  "checkedAt": "2026-12-13T10:33:06+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4014,12 +4014,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-13T09:48:02+00:00",
       "lastSuccessAt": "2026-12-13T09:48:02+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-13T15:48:02.748984+00:00"
+      "nextAttemptAt": "2026-12-13T15:48:02.748984+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -7014,9 +7015,10 @@
       "lastSuccessAt": "2026-12-13T09:48:02+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-13T15:48:02.748984+00:00"
+      "nextAttemptAt": "2026-12-13T15:48:02.748984+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -8069,7 +8071,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-13T09:48:02+00:00",
+    "checkedAt": "2026-12-13T10:33:06+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8384,7 +8386,7 @@
         "term": "TapNow",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-12-12T22:02:58+00:00",
+        "lastAttemptAt": "2026-12-13T10:33:06+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -8398,9 +8400,9 @@
         },
         "countsObservedAt": "2026-12-11T21:02:55+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-12T22:02:58+00:00",
+        "lastSuccessAt": "2026-12-13T10:33:06+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-13T10:02:58.545700+00:00",
+        "nextAttemptAt": "2026-12-13T22:33:06.744312+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9202,15 +9204,15 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-13T09:48:02+00:00",
-      "nextAttemptAt": "2026-12-13T10:13:02.748984+00:00"
+      "lastSuccessAt": "2026-12-13T10:33:06+00:00",
+      "nextAttemptAt": "2026-12-13T10:58:06.744312+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-13T09:48:02+00:00",
-        "nextAttemptAt": "2026-12-13T10:13:02.748984+00:00"
+        "lastSuccessAt": "2026-12-13T10:33:06+00:00",
+        "nextAttemptAt": "2026-12-13T10:58:06.744312+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
@@ -9219,7 +9221,7 @@
         "nextAttemptAt": "2026-12-13T10:13:02.748984+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -9793,29 +9795,7 @@
     "fingerprint": "9faa7c84fae491bbfa17a387a0b564a8e9c3b0fd45e2f075fe1d2affb0098a56",
     "requested": 16,
     "status": "generated",
-    "groups": [
-      {
-        "result": {
-          "title": "MiniMax内部模型MIM开启小范围定向内测",
-          "summary": "据报道，MiniMax公司正在对其内部模型MIM进行小范围的定向内测，以验证模型性能。",
-          "members": [
-            "AIPick:p7rydolgmmkd0cazcfjfqy0cw"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:p7rydolgmmkd0cazcfjfqy0cw",
-            "provider": "AIPick",
-            "itemId": "p7rydolgmmkd0cazcfjfqy0cw",
-            "title": "MiniMax 内部模型 MIM 定向开放小范围内测",
-            "url": "https://aipick.news/story/182ded59-738c-44ff-9a12-8c8a001e92aa",
-            "timestamp": "2026-12-11T10:59:39.000Z",
-            "story": true,
-            "description": ""
-          }
-        ]
-      }
-    ]
+    "groups": []
   },
   "semanticPendingEvidence": [
     {
@@ -18824,7 +18804,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18832,12 +18812,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 16,
+      "interval-cooldown": 18,
       "navigation-only": 12,
-      "read-success": 2,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 2,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18846,13 +18825,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-13T09:48:09+00:00",
+    "checkedAt": "2026-12-13T10:33:14+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-13T03:47:31+00:00",
-        "itemsValidatedAt": "2026-12-13T09:47:32+00:00",
+        "itemsValidatedAt": "2026-12-13T10:32:35+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18860,10 +18839,10 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-13T09:47:32+00:00",
-        "itemsValidatedAt": "2026-12-13T09:47:32+00:00",
+        "fetchedAt": "2026-12-13T10:32:35+00:00",
+        "itemsValidatedAt": "2026-12-13T10:32:35+00:00",
         "selectedItems": 30,
-        "hotTopics": 10,
+        "hotTopics": 9,
         "errors": [],
         "stale": false
       }
@@ -18877,7 +18856,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 5,
+        "hotSourceMentionCount": 4,
         "status": "original-observed"
       },
       {
