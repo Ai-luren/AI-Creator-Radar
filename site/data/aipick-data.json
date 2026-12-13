@@ -6,13 +6,36 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-13T03:47:31+00:00",
-  "checkedAt": "2026-12-13T03:47:31+00:00",
+  "fetchedAt": "2026-12-13T04:32:31+00:00",
+  "checkedAt": "2026-12-13T04:32:31+00:00",
   "etags": {
-    "items": "W/\"v1-items-37d3ec8448e62102\"",
-    "hotTopics": "W/\"v1-hot-7109ab06d938a467\""
+    "items": "W/\"v1-items-db3b9cd01ecacfa5\"",
+    "hotTopics": "W/\"v1-hot-b365d93821fd32d7\""
   },
   "items": [
+    {
+      "id": "q1n5l4qgh4mo9wra7wtierhkm",
+      "title": "65 行 CLAUDE.md 规则拆解：先问再写、改动要小、任务变测试",
+      "originalTitle": "开发者学习 #个人日常 #开发者学习 GitHub 上一个只有 65 行的 CLAUDE.md，拿了约 24 万星。网上说它是 Karpathy 写的、有 6 条规则、能让 Agent 准确率从 65% 涨到 94%——有对的，也有要纠正的。 ▍先核对 · 不是 Karpathy 本人写的：社区开发者根据他 2026 年 1 月吐槽大模型写代码毛病的帖子整理而成（仓库 multica-ai/andrej-karpathy-skills）。 · 约 24 万星（2026-12-12 查询 GitHub API：240,167）；多次上过 GitHub 每日趋势榜，第三方榜单记录的最高名次是第 3，“第 1”没找到记录。 · 文件确实 65 行，但原文是 4 条原则，流传的“6 步”是把其中两条拆开了。 · “准确率 65%→94%”是个人自称，没有公开评测。 ▍它想治的三个毛病 ① 替你做错误假设，不问就一路跑 ② 过度复杂，100 行写成 1000 行 ③ 顺手改掉没看懂的代码和注释 ▍6 步（对应 4 条原则） 1 先摆出假设：说出假设，不确定就问；多种理解就列出来再问 2 简单优先：不加没要求的功能和配置，一次性代码不抽象；200 行能 50 行就重写 3 改动要小：不顺手“优化”旁边的代码，不重构没坏的，沿用现有风格；每一行改动都能追溯到需求 4 只清理自己的孤儿：你的改动造成的未使用 import/变量/函数要删；原有死代码只提示、不删 5 任务变测试：“修 bug”→先写复现测试再让它通过；“重构”→前后测试都通过 6 验证循环：每步写“[步骤] → verify: [检查]”，失败就重来，通过才交付 ▍代价 偏向谨慎而非速度，简单任务自己判断。是否有用，看三点：diff 里多余改动变少、过度设计返工变少、澄清问题出现在动手之前。 ▍先做哪几步 1. 把规则放进 CLAUDE.md，十几行就够 2. 从“先问再写”开始 3. 评审 diff 只问：这一行跟需求有关吗？ 4. 修 bug 一律先写会失败的测试 5. 记一周返工次数，用自己的数据判断 #agent搭建 #agent开发#github开源",
+      "summary": "周正拆解 GitHub 上约 24 万星的 65 行 CLAUDE.md 规则文件，指出它并非 Karpathy 本人所写，而是社区开发者根据他今年 1 月吐槽大模型写代码毛病的帖子整理，仓库为 multica-ai/andrej-karpathy-skills。",
+      "source": {
+        "name": "抖音 · 办公搜「Claude Projects项目管理」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/q1n5l4qgh4mo9wra7wtierhkm",
+        "original": "https://www.douyin.com/video/7718632900728232050"
+      },
+      "publishedAt": "2026-12-13T03:57:47.000Z",
+      "discoveredAt": "2026-12-13T04:10:46.569Z",
+      "category": "tip",
+      "score": 62,
+      "selected": true,
+      "reason": "技术负责人可把这份 CLAUDE.md 规则放进项目，用一次修 bug 的 diff 对比演示改动行数是否都能追溯到需求。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/q1n5l4qgh4mo9wra7wtierhkm"
+      }
+    },
     {
       "id": "p9chcmjbxp615ijkbbez1unks",
       "title": "滢洁投资圈对话：算力租金涨近两倍，AI泡沫更多集中在一级市场",
@@ -679,29 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/i3r2oluy8303xx4qyldfvoa33"
       }
-    },
-    {
-      "id": "j1jtbvwreny5307absgve49ez",
-      "title": "即梦AI上线漫画工作室，一键把静态漫画转成动态影像",
-      "originalTitle": "即梦漫画工作室上线，让静态漫画生动起来 一键将漫画转化为动态影像，突破画格限制，分镜尽显电影级表现力。从静态画面到鲜活动作，让脑海中的漫画世界跃然眼前。 #即梦AI#即梦漫画工作室",
-      "summary": "即梦AI上线漫画工作室，支持一键将漫画转化为动态影像。官方称该功能可突破画格限制，分镜呈现电影级表现力，让静态画面转为鲜活动作。",
-      "source": {
-        "name": "抖音 · 话题 #即梦AI"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/j1jtbvwreny5307absgve49ez",
-        "original": "https://www.douyin.com/video/7718038918821727507"
-      },
-      "publishedAt": "2026-12-11T13:32:58.000Z",
-      "discoveredAt": "2026-12-11T18:07:01.050Z",
-      "category": "ai-products",
-      "score": 58,
-      "selected": true,
-      "reason": "官方放出即梦漫画工作室入口，主打一键把静态漫画转成动态影像，适合拿同一页漫画做前后对比演示。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/j1jtbvwreny5307absgve49ez"
-      }
     }
   ],
   "hotTopics": [
@@ -718,18 +718,18 @@
         "original": "https://openai.com/index/introducing-gpt-6-3-astra",
         "story": "https://aipick.news/story/43a41545-8789-47ee-8529-45e4936850a1"
       },
-      "sourceCount": 10,
+      "sourceCount": 11,
       "signalCount": 0,
-      "participantCount": 10,
+      "participantCount": 11,
       "sourceNames": [
         "The Decoder",
         "TikTok · Riley Brown",
+        "TikTok · 搜「ai tools」",
         "公众号 · 差评X.PIN",
         "公众号 · 硅星人Pro",
         "GitHub Copilot · 团队功能更新",
         "抖音 · 办公搜「AI财务对账」",
-        "TikTok · 搜「chatgpt」",
-        "TikTok · OpenAI"
+        "TikTok · 搜「chatgpt」"
       ],
       "latestAt": "2026-12-12T18:41:18.000Z"
     },
@@ -746,9 +746,9 @@
         "original": "https://www.douyin.com/video/7717496157236782585",
         "story": "https://aipick.news/story/ad5feef5-9a4b-4ede-b30d-c16328e9a086"
       },
-      "sourceCount": 8,
+      "sourceCount": 7,
       "signalCount": 0,
-      "participantCount": 8,
+      "participantCount": 7,
       "sourceNames": [
         "抖音 · 话题 #即梦AI"
       ],
@@ -756,30 +756,6 @@
     },
     {
       "rank": 3,
-      "id": "p7rydolgmmkd0cazcfjfqy0cw",
-      "storyPublicId": "182ded59-738c-44ff-9a12-8c8a001e92aa",
-      "title": "MiniMax 内部模型 MIM 定向开放小范围内测",
-      "source": {
-        "name": "抖音 · 热点搜「MiniMax开源M4」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/p7rydolgmmkd0cazcfjfqy0cw",
-        "original": "https://www.douyin.com/video/7717988330633889977",
-        "story": "https://aipick.news/story/182ded59-738c-44ff-9a12-8c8a001e92aa"
-      },
-      "sourceCount": 4,
-      "signalCount": 0,
-      "participantCount": 4,
-      "sourceNames": [
-        "量子位",
-        "抖音 · 热点搜「MiniMax开源M4」",
-        "公众号 · 新智元",
-        "微信公众号 · MiniMax 稀宇科技"
-      ],
-      "latestAt": "2026-12-11T10:59:39.000Z"
-    },
-    {
-      "rank": 4,
       "id": "soinwsgh98j3pbqtkjzd7m4im",
       "storyPublicId": "3e01bf8d-88f7-4000-8e05-30a5d1853642",
       "title": "OpenAI被曝11月多数业绩目标未达成",
@@ -799,6 +775,29 @@
         "The Decoder"
       ],
       "latestAt": "2026-12-12T17:27:55.000Z"
+    },
+    {
+      "rank": 4,
+      "id": "p7rydolgmmkd0cazcfjfqy0cw",
+      "storyPublicId": "182ded59-738c-44ff-9a12-8c8a001e92aa",
+      "title": "MiniMax 内部模型 MIM 定向开放小范围内测",
+      "source": {
+        "name": "抖音 · 热点搜「MiniMax开源M4」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/p7rydolgmmkd0cazcfjfqy0cw",
+        "original": "https://www.douyin.com/video/7717988330633889977",
+        "story": "https://aipick.news/story/182ded59-738c-44ff-9a12-8c8a001e92aa"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "量子位",
+        "抖音 · 热点搜「MiniMax开源M4」",
+        "公众号 · 新智元"
+      ],
+      "latestAt": "2026-12-11T10:59:39.000Z"
     },
     {
       "rank": 5,
@@ -931,10 +930,8 @@
       "latestAt": "2026-12-12T08:11:13.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-13T03:47:31+00:00",
-  "hotTopicsValidatedAt": "2026-12-13T03:47:31+00:00",
-  "unchanged": [
-    "items"
-  ],
+  "itemsValidatedAt": "2026-12-13T04:32:31+00:00",
+  "hotTopicsValidatedAt": "2026-12-13T04:32:31+00:00",
+  "unchanged": [],
   "errors": []
 }
