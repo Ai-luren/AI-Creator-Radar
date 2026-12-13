@@ -2,50 +2,50 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-11-30T16:33:45+00:00",
-      "lastSuccessAt": "2026-11-30T16:33:45+00:00",
+      "lastAttemptAt": "2026-12-13T10:33:14+00:00",
+      "lastSuccessAt": "2026-12-13T10:33:14+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
     "aihot-daily": {
-      "lastAttemptAt": "2026-11-30T12:30:38+00:00",
-      "lastSuccessAt": "2026-11-30T12:30:38+00:00",
+      "lastAttemptAt": "2026-12-13T00:18:28+00:00",
+      "lastSuccessAt": "2026-12-13T00:18:28+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
     "juya-daily": {
-      "lastAttemptAt": "2026-11-30T02:18:49+00:00",
-      "lastSuccessAt": "2026-11-30T02:18:49+00:00",
+      "lastAttemptAt": "2026-12-13T02:17:52+00:00",
+      "lastSuccessAt": "2026-12-13T02:17:52+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
     "models-batch": {
-      "lastAttemptAt": "2026-11-30T17:17:24+00:00",
-      "lastSuccessAt": "2026-11-30T17:17:24+00:00",
+      "lastAttemptAt": "2026-12-13T10:33:14+00:00",
+      "lastSuccessAt": "2026-12-13T10:33:14+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
     "resources-batch": {
-      "lastAttemptAt": "2026-11-30T12:03:24+00:00",
-      "lastSuccessAt": "2026-11-30T12:03:24+00:00",
+      "lastAttemptAt": "2026-12-13T05:18:25+00:00",
+      "lastSuccessAt": "2026-12-13T05:18:25+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
     "recovery-batch": {
-      "lastAttemptAt": "2026-11-30T12:47:41+00:00",
-      "lastSuccessAt": "2026-11-30T12:47:41+00:00",
+      "lastAttemptAt": "2026-12-12T00:17:53+00:00",
+      "lastSuccessAt": "2026-12-12T00:17:53+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
     "maintenance-batch": {
-      "lastAttemptAt": "2026-11-30T11:17:55+00:00",
-      "lastSuccessAt": "2026-11-30T11:17:55+00:00",
+      "lastAttemptAt": "2026-12-12T20:47:54+00:00",
+      "lastSuccessAt": "2026-12-12T20:47:54+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
     "aipick-selected": {
-      "lastAttemptAt": "2026-11-30T17:17:24+00:00",
-      "lastSuccessAt": "2026-11-30T17:17:24+00:00",
+      "lastAttemptAt": "2026-12-13T10:33:14+00:00",
+      "lastSuccessAt": "2026-12-13T10:33:14+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     }
@@ -299,18 +299,41 @@
       "recoveryRunId": "46389102711",
       "recoveryRunAttempt": "1",
       "recoveryTrigger": "workflow_dispatch"
+    },
+    {
+      "id": "incident-933cb800243ece2d48535495d83f9e28bf684bfe7a49142d3d99f84aa4dad476",
+      "source": "aipick-selected",
+      "openedAt": "2026-12-02T13:48:50+00:00",
+      "origin": "observed-failure",
+      "firstObservedRunId": "46895262495",
+      "firstObservedTrigger": "workflow_dispatch",
+      "failedRunIds": [
+        "46895262495"
+      ],
+      "failedAttempts": [
+        {
+          "runId": "46895262495",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
+        }
+      ],
+      "closedAt": "2026-12-02T14:18:15+00:00",
+      "lastFailedAt": "2026-12-02T13:48:50+00:00",
+      "recoveryRunId": "46900859639",
+      "recoveryRunAttempt": "1",
+      "recoveryTrigger": "workflow_dispatch"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
   "incidentSummary": {
-    "observedIncidents": 3,
+    "observedIncidents": 4,
     "openIncidents": 0,
-    "closedIncidents": 3,
+    "closedIncidents": 4,
     "scheduledRecoveries": 0,
-    "otherOrUnknownTriggerRecoveries": 3,
+    "otherOrUnknownTriggerRecoveries": 4,
     "leftCensoredIncidents": 0,
     "scheduledRecoveryShareOfClosed": 0.0,
-    "durationMeasured": 3,
+    "durationMeasured": 4,
     "maxRecoverySeconds": 43962.0,
     "policy": "Observed workflow-level failure episodes only. A scheduled successful run proves scheduled recovery, not that the root cause was repaired without human intervention. Dispatch/push excluded from scheduled numerator; no denominator of independently adjudicated recoverable failures. Empty cohort is not 100%."
   }
