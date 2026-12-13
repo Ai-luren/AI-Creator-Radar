@@ -119,12 +119,20 @@ def assess(benchmark, updates, status, digest, today, recovery=None):
                            and (not case.get("dateConflict") or str(p.get("publishedAt"))[:10] == case["dateConflict"][-1])]
         negatives.append({"id": case["id"], "note": case["note"], "pendingIds": pending,
                           "incorrectConfirmedIds": false_confirmed})
-    return {"sampleReviewedAt": benchmark["reviewedAt"], "sampleScope": benchmark["scope"],
+    result = {"sampleReviewedAt": benchmark["reviewedAt"], "sampleScope": benchmark["scope"],
             "collectorCheckedAt": checked, "directObservationMethod": "raw-source-observations" if any("publicationObservations" in s for s in source_states.values()) else "legacy-merged-observation",
             "allSample": counts(rows),
             "recoveryCheckedAt": recovery.get("checkedAt"), "recoverySummary": recovery.get("summary", {}),
             "activeWindow": counts([r for r in rows if r["within30Days"]]),
             "events": rows, "negativeControls": negatives}
+    if benchmark.get("supplementalEvents"):
+        # Preserve the fixed eight-event historical comparison. New misses
+        # are evaluated separately and never inflate its denominator.
+        extra = assess({**benchmark, "events": benchmark["supplementalEvents"],
+                        "supplementalEvents": [], "negativeControls": []},
+                       updates, status, digest, today, recovery)
+        result["supplemental"] = {k: extra[k] for k in ("allSample", "activeWindow", "events")}
+    return result
 
 
 def main():
