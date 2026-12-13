@@ -385,6 +385,20 @@ test('latest briefing date is shared across sources and fixed before search or c
  assert.equal(run('latestBriefingDay()'),'2026-11-26');const events=JSON.parse(run('JSON.stringify(combinedNews(latestBriefingDay()))'));assert.equal(events.length,2);assert.ok(events.every(e=>e.day==='2026-11-26'&&e.rows.every(r=>r.day==='2026-11-26')));assert.equal(run('latestDigest(state.aihotDaily,latestBriefingDay()).items.length'),0);assert.equal(run('latestSelectedNews(latestBriefingDay()).length'),1);run("state.query='昨日旧报道'");assert.equal(run('latestBriefingDay()'),'2026-11-26');assert.equal(run('combinedNews(latestBriefingDay()).filter(newsMatches).length'),0);
 });
 
+test('daily headline-only follow-ups render and link-only cards do not coalesce by placeholder',async()=>{
+ const {run,node}=setup({query:'?view=feeds',now:'2026-12-13T18:00:00+08:00'});
+ await run('loadAllForTests()');
+ const title='来源平台展示链接但没有上游标题';const rows=[
+  {title,contentStatus:'link-only',links:[{label:'资讯条目',url:'https://aihot.news/items/one'}]},
+  {title,contentStatus:'link-only',links:[{label:'资讯条目',url:'https://aihot.news/items/two'}]},
+  {title:'具有明确标题的快讯',contentStatus:'headline-only',category:'快讯',links:[{label:'资讯条目',url:'https://aihot.news/items/flash'}]}
+ ];
+ run("state.aihotDaily="+JSON.stringify({title:'AI 日报 2026-12-13',fetchedAt:'2026-12-13T00:17:00Z',items:rows})+";state.aihot.items=[];state.juyaDaily={items:[]};setView('feeds',{briefingTab:'aihot'});render()");
+ assert.equal(run("combinedNews('2026-12-13').length"),3);
+ assert.match(node('content').innerHTML,/具有明确标题的快讯/);
+ assert.match(node('content').innerHTML,/href="https:\/\/aihot\.news\/items\/flash"/);
+});
+
 test('model dynamics merges reading while keeping service stages out of formal counts',async()=>{const {run,node}=setup();await run('loadAllForTests()');assert.doesNotMatch(node('content').innerHTML,/overview-stage-count|overview-count-track/);run("setView('today',{releaseMode:'confirmed',releaseCategory:'all',releaseWindow:'30'})");assert.match(node('content').innerHTML,/模型动态/);assert.doesNotMatch(node('content').innerHTML,/data-release-mode="announcements"/);if(run("(state.modelReleaseData.verifiedStages||[]).some(x=>withinDays(x.stageDate,30,new Date()))"))assert.match(node('content').innerHTML,/服务上线|公开预览/);});
 
 test('V3.5 model library defaults to strict latest dated family order and unknowns last',async()=>{

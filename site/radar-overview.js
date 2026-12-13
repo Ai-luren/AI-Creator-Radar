@@ -17,7 +17,7 @@ function briefArticleLinks(item){
  function add(url,label){if(safeUrl(url)==='#'||out.some(function(x){return x.url===url}))return;out.push({url:url,label:label})}
  if(item.url)add(item.url,'条目来源');
  entries.filter(function(x){return /^(原文|原始来源|官方原文|original)$/i.test(String(x.label||'').trim())}).forEach(function(x){add(x.url,'原文')});
- entries.filter(function(x){return x.label===item.title}).slice(0,1).forEach(function(x){add(x.url,'资讯条目')});
+ entries.filter(function(x){return x.label===item.title||x.label==='资讯条目'}).slice(0,1).forEach(function(x){add(x.url,'资讯条目')});
  return out.slice(0,2);
 }
 // News identity is conservative: explicit primary article URLs, exact titles,
@@ -40,11 +40,11 @@ function newsUrlKey(value){
 function newsTitleKey(value){return String(value||'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]/gu,'')}
 function newsIdentityKeys(item,selected){
  var links=selected?item.links||{}:null;
- var urls=selected?[links.original,links.aihot]:[item.url].concat((item.links||[]).filter(function(l){return /^(原文|原始来源|官方原文|original)$/i.test(String(l.label||'').trim())||l.label===item.title}).map(function(l){return l.url}));
+ var urls=selected?[links.original,links.aihot]:[item.url].concat((item.links||[]).filter(function(l){return /^(原文|原始来源|官方原文|original)$/i.test(String(l.label||'').trim())||l.label===item.title||l.label==='资讯条目'}).map(function(l){return l.url}));
  var keys=urls.map(newsUrlKey).filter(function(k){return k&&!/^(?:aihot\.news\/(?:daily|topics|leaderboard)|daily\.juya\.uk\/issues\/)/.test(k)});
  var out=keys.map(function(k){return 'url:'+k});
  NEWS_EQUIVALENT_URLS.forEach(function(group,i){if(group.map(newsUrlKey).some(function(k){return keys.includes(k)}))out.push('reviewed:'+i)});
- var title=newsTitleKey(item.title);if(title.length>=12)out.push('title:'+title);
+ var title=newsTitleKey(item.title);if(item.contentStatus!=='link-only'&&title.length>=12)out.push('title:'+title);
  return Array.from(new Set(out))
 }
 function newsCategory(item){
