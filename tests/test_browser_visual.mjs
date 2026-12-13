@@ -76,7 +76,7 @@ try{
    if(view==='models'&&viewport.width>=1200){const fit=await page.locator('.model-table').evaluate(el=>({width:el.scrollWidth,container:el.parentElement.clientWidth}));assert.ok(fit.width<=fit.container+2,'model table horizontal overflow '+JSON.stringify(fit));}
    if(view==='platforms'){const fav=page.locator('.platform-favorite').first();if(await fav.count()){const checkCenter=async()=>{const delta=await fav.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.querySelector('svg').getBoundingClientRect();return {x:Math.abs(a.x+a.width/2-b.x-b.width/2),y:Math.abs(a.y+a.height/2-b.y-b.height/2)}});assert.ok(delta.x<=1&&delta.y<=1,'favorite star not centered '+JSON.stringify(delta));};await checkCenter();await fav.click();await checkCenter();await fav.click();}}
    if(viewport.width>=1440&&['practice','platforms'].includes(view)){const grid=page.locator(view==='practice'?'.practice-grid':'.platform-grid').first();if(await grid.count())assert.equal(await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),4);}
-   if(view==='today'){const expected=await page.evaluate(()=>releaseEvents((state.modelReleases||[]).filter(x=>releaseCategoryOrder(x.category)<99&&withinDays(x.publishedAt,Number(state.releaseWindow),new Date()))).length+(state.modelReleaseData.verifiedStages||[]).filter(x=>withinDays(x.stageDate,Number(state.releaseWindow),new Date())).length);if(expected)assert.ok(await page.locator('.release-main').count()>0);else{assert.equal(await page.locator('.release-main').count(),0);assert.match(await page.locator('#content').textContent(),/最近 7 天没有符合当前筛选的已核实模型动态/);}}
+   if(view==='today'){const expected=await page.evaluate(()=>releaseEvents((state.modelReleases||[]).filter(x=>releaseCategoryOrder(x.category)<99&&withinDays(x.publishedAt,Number(state.releaseWindow),new Date()))).length+(state.modelReleaseData.verifiedStages||[]).filter(x=>withinDays(x.stageDate,Number(state.releaseWindow),new Date())).length);assert.equal(await page.locator('.release-company .release-main').count(),expected,'only verified releases and service stages are counted');if(!expected)assert.match(await page.locator('#content').textContent(),/最近 7 天没有符合当前筛选的已核实模型动态/);}
    if(view==='overview'){assert.equal(loaded.size,5);assert.ok(!loaded.has('models.json'));assert.ok(!loaded.has('unified-rankings.json'))}if(view==='rankings')assert.deepEqual([...loaded],['unified-rankings.json']);page.off('request',capture);
    console.log('DATA '+label+' '+view+' '+loaded.size+' requests');
   });
@@ -122,7 +122,24 @@ try{
    assert.equal(await page.locator('main').evaluate(el=>el.inert),false);
    await menu.click();await page.locator('#navBackdrop').click({position:{x:viewport.width-10,y:100}});assert.equal(await menu.getAttribute('aria-expanded'),'false');
   });
+  await check('pending announcement is not a verified release',async()=>{
+   await page.clock.setFixedTime(new Date('2026-12-03T14:00:00+08:00'));
+   await page.goto(base+'?view=today',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
+   const result=await page.evaluate(()=>{
+    state.modelReleases=[];
+    state.modelReleaseData={verifiedStages:[],pending:[{modelFamilyId:'seed-audio',category:'audio',verificationStatus:'pending',publishedAt:'2026-11-30',url:'https://seed.bytedance.com/zh/blog/seed-audio-fixture',title:'Seed Audio 1.5 正式发布'}]};
+    const preview=document.createElement('div');
+    preview.innerHTML=recentReleasesPage();
+    return {pending:preview.querySelectorAll('.launch-section .release-main').length,verified:preview.querySelectorAll('.release-company .release-main').length,text:preview.textContent};
+   });
+   assert.equal(result.pending,1,'official pending lead remains visible');
+   assert.equal(result.verified,0,'pending lead cannot enter the verified event section');
+   assert.match(result.text,/重点官方发布线索 · 待核验/);
+   assert.match(result.text,/最近 7 天没有符合当前筛选的已核实模型动态/);
+  });
   if(viewport.width!==360)await check('release controls',async()=>{
+   // This scenario asserts a specific historical product observation stays inside the 7-day window.
+   await page.clock.setFixedTime(new Date('2026-12-03T14:00:00+08:00'));
    await page.goto(base+'?view=today',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    if(viewport.width<761){assert.equal(await page.locator('[data-release-category-select]').isVisible(),true);await page.locator('[data-release-category-select]').selectOption('video');assert.equal(await page.evaluate(()=>state.releaseCategory),'video');await page.locator('[data-release-category-select]').selectOption('all')}assert.deepEqual(await page.locator('[data-release-mode]').evaluateAll(els=>els.map(el=>el.dataset.releaseMode)),['confirmed','apps']);await page.locator('[data-release-window]').selectOption('7');assert.equal(await page.evaluate(()=>state.releaseWindow),'7');
    await page.locator('[data-release-sort-select]').selectOption('date');assert.equal(await page.evaluate(()=>state.releaseSort),'date');
