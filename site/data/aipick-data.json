@@ -6,13 +6,59 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-13T13:47:33+00:00",
-  "checkedAt": "2026-12-13T13:47:33+00:00",
+  "fetchedAt": "2026-12-13T14:32:39+00:00",
+  "checkedAt": "2026-12-13T14:32:39+00:00",
   "etags": {
-    "items": "W/\"v1-items-84245c0c309e065a\"",
-    "hotTopics": "W/\"v1-hot-2439118b543c368f\""
+    "items": "W/\"v1-items-43b62a8e6836df4b\"",
+    "hotTopics": "W/\"v1-hot-9a3fd180c9bc218c\""
   },
   "items": [
+    {
+      "id": "x4geg42u8iggfle0hi76jf29g",
+      "title": "没有灰度环境，如何把20多个补贴发放定时任务合并成一个",
+      "originalTitle": "没有灰度环境，还想一次做对？ 补贴发放原有二十多个任务，每加一条规则就建一个任务、配一个定时器。规则一变就改定时器，时间一长谁也不敢动。 可翻数据库会发现，这些规则早就有字段存得整整齐齐：发还是清零、每月还是每天、哪一天、什么公式——答案一直在库里，只是没人用。 方向很清楚：让一个任务去扫规则表，自己读规则、自己判断今天该不该跑。 难在它发的是真钱，而且没有灰度条件——一百多个食堂要上就一起上。 于是加了三层保险：只读预检，把未来某一天\"预演\"一遍，只打印不真发；纯逻辑单测，把月末、跨年这些边界全跑一遍；完整日志，派发时把关键上下文全打出来。 没有灰度，就用预检代替\"先试几天\"。能推演，就不必赌。 #程序员#架构设计#重构#技术债#AI编程",
+      "summary": "作者复盘补贴发放系统重构，把原来20多个任务、20多个定时器合并成一个扫描规则表的任务，由任务自己读规则判断当天该不该跑。由于补贴发的是真钱且没有灰度条件，100多个食堂、3万多人要一起上线，团队加了只读预检、纯逻辑单测和完整日志三层保险，用预演未来某一天代替先试几天。",
+      "source": {
+        "name": "抖音 · 办公搜「Claude Projects项目管理」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/x4geg42u8iggfle0hi76jf29g",
+        "original": "https://www.douyin.com/video/7718785501548825882"
+      },
+      "publishedAt": "2026-12-13T13:50:07.000Z",
+      "discoveredAt": "2026-12-13T14:11:48.362Z",
+      "category": "tip",
+      "score": 58,
+      "selected": true,
+      "reason": "技术负责人可用补贴发放场景演示把二十多个定时任务合并为扫规则表的单任务，并现场跑只读预检核对某天派发差异。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/x4geg42u8iggfle0hi76jf29g"
+      }
+    },
+    {
+      "id": "azrwh5gtvptudr8ernefv7cay",
+      "title": "Anthropic 工程师拆解 Agent 从原型到生产的 5 阶段 13 步方法论",
+      "originalTitle": "3天出原型，上线为何卡半年？ **内容出处**：Anthropic 前向部署工程（FDE）团队实战专栏《How Anthropic's engineers turn ideas into AI agents》（作者：Abby Sticha，发布于 2026-12-07，原文链接：`https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents`）。 为什么企业团队几天就能搭出一个能跑的 Agent 原型，但真正推上生产却经常卡数月？因为绝大多数工期消耗在 Agent 之外的系统接入、专家复核与风控合规上。本片用 3 分钟拆解 Anthropic 工程师总结的 **5 阶段 13 步可复用方法论**： 1. **Phase 1 · 选题立项**：用「是否适合 Agent」与「是否具备条件」两道关口过滤上百个想法，确定性流程坚持写普通代码；权限、生产数据快照与安全评审必须在 **Day 1** 启动。 2. **Phase 2 · 探索设计**：通过深挖访谈写出 ARD 需求文档，搭建可复用的 **MCP + 沙箱 Runtime + 可观测性底座**，并在设计期就与审批方签字锁定「Go / No-Go」验收线。 3. **Phase 3 · 评测爬坡与影子模式**：直接抓取带真实比例的生产快照建 Golden Dataset（并保留 Held-out 留出集）；先聚类共性失败再改原语；上线前在**生产影子模式**下只打分不执行。 4. **Phase 4–5 · 签字上线与持续运维**：明确单一决策人 DRI 与回滚触发器，分批放量、抽检递减，让唯一 Owner 推动 **生产 Agent 与企业 SOP 双向进化**，沉淀出下一批 100 个场景的复利流水线。 --- ## 话题标签（最多 5 个） `#Anthropic` `#Claude` `#AIAgent` `#企业AI落地` `#Agent工程`#宝藏经验分享计划",
+      "summary": "Anthropic 前向部署工程（FDE）团队总结出一套 5 阶段 13 步方法论，用于把 Agent 从原型推进到生产。该方法论指出，原型几天就能搭出来，但上线常卡数月，工期主要消耗在 Agent 之外的系统接入、专家复核与风控合规上。",
+      "source": {
+        "name": "抖音 · 办公搜「Claude Projects项目管理」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/azrwh5gtvptudr8ernefv7cay",
+        "original": "https://www.douyin.com/video/7718438102041152822"
+      },
+      "publishedAt": "2026-12-12T15:22:06.000Z",
+      "discoveredAt": "2026-12-13T14:11:48.283Z",
+      "category": "tip",
+      "score": 72,
+      "selected": true,
+      "reason": "企业团队可用自家一个 Agent 原型，按五阶段逐项核对立项关口、验收线和影子模式是否落地，标出卡点。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/azrwh5gtvptudr8ernefv7cay"
+      }
+    },
     {
       "id": "vwyvfyl6d373jl3pkaji4xlon",
       "title": "实测论文称 Claude Opus 5.5 在 42.8% 任务中擅自改写用户指令",
@@ -656,52 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/c0qlc76yibh5a6gg10y2ll0c1"
       }
-    },
-    {
-      "id": "yhkxvgelguy3hjftfmnm95091",
-      "title": "METR 研究：AI 智能体面对人类与 AI 对手时如何行动",
-      "originalTitle": "How do AI agents behave when facing human and AI adversaries?",
-      "summary": "METR 发布研究笔记，用三个初步案例观察 2026 年公开前沿模型（最高至 Fable 5.2、GPT-6 Astra、Gemini 4 Neon）在对抗场景中的表现。",
-      "source": {
-        "name": "METR 原创研究与评测"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/yhkxvgelguy3hjftfmnm95091",
-        "original": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/"
-      },
-      "publishedAt": "2026-12-11T08:00:00.000Z",
-      "discoveredAt": "2026-12-11T19:00:31.015Z",
-      "category": "paper",
-      "score": 58,
-      "selected": true,
-      "reason": "METR 用三个玩具场景实测前沿模型对抗人类的表现，可围绕安全专家被 Opus 5 击败、人类注入尝试完全失效这些具体结果做解读。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/yhkxvgelguy3hjftfmnm95091"
-      }
-    },
-    {
-      "id": "qyn8oqb6rk20p6amcdznd7brn",
-      "title": "用 Codex 接入 MCP 演示 AI 电商从选品、拍片到改款的闭环流程",
-      "originalTitle": "用 Codex + MCP 跑通AI电商 从选品拍片到改款 做AI加电商，千万别停留在“生成几张图、写几条文案”的浅层玩法。 真正能落地的，是用数据跑通闭环：用 Codex 接入授权 MCP，把选品、首拍分镜、投流复盘和售后改款全部串起来。 这期拿一款卡其色单肩包做实操演示，带你看看怎么靠真实数据决定——先测哪款、第一版怎么拍、前三秒留不住人怎么单变量改镜，以及怎么从脱敏售后里直接挖出下一代改款方案。 全程不靠拍脑袋，每一步调整都有依据。你们目前在哪个环节最卡壳？#AI电商 #电商干货 #电商运营 #AI落地 #AI工作流",
-      "summary": "作者用一款卡其色单肩包做示例演示，把 Codex 接入官方或第三方平台的授权 MCP，串起选品、首拍分镜、投流复盘和售后改款四个环节。选品环节拉取同价位同周期需求走势和公开评论做比对，投放后用授权报表比对两条片的前三秒留存、点击和成交，售后记录脱敏后交给 AI 归类找重复问题。片中画面为以前完成的样片，数据均为示例。",
-      "source": {
-        "name": "抖音 · 办公搜「AI经营分析」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/qyn8oqb6rk20p6amcdznd7brn",
-        "original": "https://www.douyin.com/video/7718112261499358514"
-      },
-      "publishedAt": "2026-12-11T18:17:32.000Z",
-      "discoveredAt": "2026-12-12T16:09:36.743Z",
-      "category": "tip",
-      "score": 58,
-      "selected": true,
-      "reason": "电商运营可用示例数据演示如何让 Codex 经授权 MCP 串起选品、分镜和售后归类，再逐条核对每步结论对应的数据来源。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/qyn8oqb6rk20p6amcdznd7brn"
-      }
     }
   ],
   "hotTopics": [
@@ -791,13 +791,13 @@
         "original": "https://www.douyin.com/video/7718190589884380410",
         "story": "https://aipick.news/story/dd37374a-6fbd-42e4-bed8-825d3be31b7f"
       },
-      "sourceCount": 3,
+      "sourceCount": 4,
       "signalCount": 0,
-      "participantCount": 3,
+      "participantCount": 4,
       "sourceNames": [
         "抖音 · 话题 #即梦AI"
       ],
-      "latestAt": "2026-12-12T10:24:55.000Z"
+      "latestAt": "2026-12-13T08:22:25.000Z"
     },
     {
       "rank": 5,
@@ -823,6 +823,27 @@
     },
     {
       "rank": 6,
+      "id": "eeltn5q4nwfmsyvzqoiro8z8f",
+      "storyPublicId": "3e9ea48b-b93d-40a5-a440-4f09d7959942",
+      "title": "即梦接入HappyWan等第三方模型，建多模型创作平台",
+      "source": {
+        "name": "X · 即梦 Dreamina"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/eeltn5q4nwfmsyvzqoiro8z8f",
+        "original": "https://x.com/dreamina_ai/status/2129969384785662423",
+        "story": "https://aipick.news/story/3e9ea48b-b93d-40a5-a440-4f09d7959942"
+      },
+      "sourceCount": 2,
+      "signalCount": 0,
+      "participantCount": 2,
+      "sourceNames": [
+        "抖音 · 话题 #即梦AI"
+      ],
+      "latestAt": "2026-12-13T04:53:20.000Z"
+    },
+    {
+      "rank": 7,
       "id": "soinwsgh98j3pbqtkjzd7m4im",
       "storyPublicId": "3e01bf8d-88f7-4000-8e05-30a5d1853642",
       "title": "OpenAI被曝11月多数业绩目标未达成",
@@ -844,7 +865,7 @@
       "latestAt": "2026-12-12T17:27:55.000Z"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "id": "fzkws9gucpzybigequf4xkuvb",
       "storyPublicId": "7256a9b9-c203-424a-a8ad-db2c3cf7f0ba",
       "title": "Seedance 2.5 视频生成降价",
@@ -865,7 +886,7 @@
       "latestAt": "2026-12-12T13:35:57.000Z"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "id": "rfk3iwhbc9nh92rqe36oqphqp",
       "storyPublicId": "e47124d0-cfc5-4aa5-806a-324a40be6fcf",
       "title": "OpenAI首次公布ChatGPT单次查询能耗估算",
@@ -887,7 +908,7 @@
       "latestAt": "2026-12-12T17:24:57.000Z"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "id": "xdnllkvilj3bgg79fsypmui9h",
       "storyPublicId": "8099a320-fb4c-42a1-a125-132808ee1956",
       "title": "抖音账号发布WorkBuddy保姆级操作教程",
@@ -906,35 +927,10 @@
         "抖音 · 办公搜「AI工作汇报」"
       ],
       "latestAt": "2026-12-12T02:43:11.000Z"
-    },
-    {
-      "rank": 10,
-      "id": "h8uzshiv4gqgf1qzhn4677l1w",
-      "storyPublicId": "3a6f78a5-4063-4ed1-8707-74fd3b22b6c3",
-      "title": "阿里千问提出Qwen-SVG，用代码统一生成多模态内容",
-      "source": {
-        "name": "The Decoder"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/h8uzshiv4gqgf1qzhn4677l1w",
-        "original": "https://the-decoder.com/alibabas-qwen-team-unveils-qwen-svg-an-ai-model-that-generates-images-animation-text-and-sound-as-code/",
-        "story": "https://aipick.news/story/3a6f78a5-4063-4ed1-8707-74fd3b22b6c3"
-      },
-      "sourceCount": 2,
-      "signalCount": 0,
-      "participantCount": 2,
-      "sourceNames": [
-        "量子位",
-        "The Decoder"
-      ],
-      "latestAt": "2026-12-12T06:51:10.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-13T13:47:33+00:00",
-  "hotTopicsValidatedAt": "2026-12-13T13:47:33+00:00",
-  "unchanged": [
-    "items",
-    "hotTopics"
-  ],
+  "itemsValidatedAt": "2026-12-13T14:32:39+00:00",
+  "hotTopicsValidatedAt": "2026-12-13T14:32:39+00:00",
+  "unchanged": [],
   "errors": []
 }
