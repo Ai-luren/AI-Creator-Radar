@@ -17,6 +17,41 @@ class BriefingCollectorTests(unittest.TestCase):
         self.assertEqual(result["items"][1]["category"], "产品发布")
         self.assertEqual(result["items"][1]["url"], "https://example.com/source")
 
+    def test_aihot_url_only_card_is_labeled_without_inventing_news(self):
+        page = """<main><article><section class="grid"><h2>头条</h2><p>摘要</p></section>
+        <section><h2>产品发布</h2><article><div>Arena</div>
+        <h3><a href="/items/source-card">https://x.com/OpenAI/status/123?s=20</a></h3>
+        <p><a href="https://x.com/OpenAI/status/123?s=20">x .com /OpenAI /status /123…</a></p>
+        <div><a href="https://x.com/arena/status/456">原文</a></div></article></section></article></main>"""
+        item = compact_aihot(page, "https://aihot.news/daily", "now")["items"][1]
+        self.assertEqual(item["title"], "Arena · 仅有链接")
+        self.assertEqual(item["summary"], "上游未提供可读摘要，请查看原文。")
+        self.assertEqual(item["contentStatus"], "link-only")
+        self.assertEqual(item["category"], "待补原文")
+        self.assertEqual(item["sourceCategory"], "产品发布")
+        self.assertEqual(item["url"], "https://x.com/arena/status/456")
+        self.assertEqual(item["links"][0], {"label": "资讯条目", "url": "https://aihot.news/items/source-card"})
+
+    def test_aihot_flash_list_keeps_source_headlines_but_not_unrelated_links(self):
+        page = """<main><article><h1>AI 日报 2026 年 12 月 13 日</h1>
+        <section class="grid"><h2>头条</h2><p>摘要</p></section>
+        <section><h2>产品</h2><article><h3>产品动态</h3><p>摘要</p>
+        <a href="/items/full-story">产品动态</a></article></section>
+        <section id="s-flash"><header><h2>快讯</h2></header><ul>
+        <li><span><a href="/items/flash-story">公开快讯标题</a><span>科技媒体</span><span title="上期已报道">跟进</span></span></li>
+        <li><a href="/items/full-story">上一条重复出现</a></li>
+        <li><a href="https://example.org/items/elsewhere">站外导航</a></li>
+        </ul></section></article></main>"""
+        items = compact_aihot(page, "https://aihot.news/daily", "now")["items"]
+        self.assertEqual([i["title"] for i in items], ["头条", "产品动态", "公开快讯标题"])
+        self.assertEqual(items[-1]["category"], "快讯")
+        self.assertEqual(items[-1]["sourceName"], "科技媒体")
+        self.assertEqual(items[-1]["summary"], "")
+        self.assertEqual(items[-1]["links"], [{"label": "资讯条目", "url": "https://aihot.news/items/flash-story"}])
+        with self.assertRaises(ValueError):
+            compact_aihot(page.replace("<h3>产品动态</h3>", ""),
+                          "https://aihot.news/daily", "now")
+
     def test_aihot_complete_single_story_edition_is_valid(self):
         # Minimal structural fixture from the published 2026-11-29 edition:
         # declared one major story, lead with original link, end marker.
@@ -94,6 +129,35 @@ class BriefingCollectorTests(unittest.TestCase):
         fetch.side_effect = [OSError("archive unavailable"), b'<rss><channel><item><link>https://daily.juya.uk/issues/2026-11-26/</link></item></channel></rss>']
         self.assertEqual(find_juya_url(), "https://daily.juya.uk/issues/2026-11-26/")
         self.assertEqual(fetch.call_args_list[1].args, (JUYA_RSS_URL, "application/rss+xml,application/xml"))
+
+    @patch("scripts.collect_briefings.request")
+    def test_juya_stale_archive_consults_rss_for_beijing_edition(self, fetch):
+        from datetime import date
+        fetch.side_effect = [
+            b'<a href="/issues/2026-12-12/">old</a><a href="/issues/2026-12-14/">future</a>',
+            b'<rss><channel><item><link>https://daily.juya.uk/issues/2026-12-13/</link></item></channel></rss>',
+        ]
+        self.assertEqual(find_juya_url(expected_day=date(2026, 12, 13), latest_day=date(2026, 12, 13)),
+                         "https://daily.juya.uk/issues/2026-12-13/")
+        self.assertEqual(fetch.call_count, 2)
+
+    @patch("scripts.collect_briefings.request")
+    def test_juya_stale_archive_retained_if_optional_rss_fails(self, fetch):
+        from datetime import date
+        fetch.side_effect = [b'<a href="/issues/2026-12-12/">old</a>', OSError("unavailable")]
+        self.assertEqual(find_juya_url(expected_day=date(2026, 12, 13), latest_day=date(2026, 12, 13)),
+                         "https://daily.juya.uk/issues/2026-12-12/")
+
+    def test_snapshot_rejects_future_issue_and_juya_route_date_mismatch(self):
+        with tempfile.TemporaryDirectory() as root:
+            path = Path(root) / "daily.json"
+            stamp = "2026-12-13T02:20:00Z"
+            for data in ({"title": "AI 日报 2026-12-14", "fetchedAt": stamp},
+                         {"title": "AI 早报 2026-12-13", "fetchedAt": stamp,
+                          "sourceUrl": "https://daily.juya.uk/issues/2026-12-12/"}):
+                with self.assertRaises(ValueError):
+                    write_snapshot(path, data)
+                self.assertFalse(path.exists())
 
     @patch("scripts.collect_briefings.request")
     def test_juya_cannot_mark_cached_issue_as_fresh_when_live_indexes_fail(self, fetch):

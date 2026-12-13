@@ -9,11 +9,11 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUTS = {
@@ -23,6 +23,8 @@ OUTPUTS = {
 AIHOT_URL = "https://aihot.news/daily"
 JUYA_ARCHIVE_URL = "https://daily.juya.uk/archive/"
 JUYA_RSS_URL = "https://daily.juya.uk/rss.xml"
+CHINA = timezone(timedelta(hours=8))
+JUYA_ISSUE_PATH = re.compile(r"/issues/(20\d{2}-\d{2}-\d{2})/?")
 USER_AGENT = "AI-Creator-Radar/1.0 (+https://github.com/Ai-luren/AI-Creator-Radar)"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
@@ -112,6 +114,30 @@ def anchors(node: Node, base: str) -> list[dict]:
     return result
 
 
+def aihot_flash(report: Node, source_url: str, articles: list[dict]) -> list[dict]:
+    """Preserve the publisher's headline-only follow-ups without fetching each one."""
+    seen = {link["url"] for item in articles for link in item.get("links", [])}
+    section = next((s for s in report.direct("section") if s.attrs.get("id") == "s-flash"), None)
+    if section is None:
+        return []
+    results = []
+    for li in section.find_all("li"):
+        candidates = ((a.text(), urljoin(source_url, a.attrs.get("href", ""))) for a in li.find_all("a"))
+        link = next(((title, url) for title, url in candidates
+                     if title and re.fullmatch(r"https://aihot\.news/items/[A-Za-z0-9_-]+/?", url)), None)
+        if not link or link[1] in seen:
+            continue
+        title, url = link
+        seen.add(url)
+        names = [span.text() for wrapper in li.direct("span") for span in wrapper.direct("span")
+                 if span.text() and not span.attrs.get("title")]
+        results.append({"category": "快讯", "title": title[:300], "summary": "",
+                        "sourceName": names[0][:180] if names else "",
+                        "contentStatus": "headline-only",
+                        "links": [{"label": "资讯条目", "url": url}]})
+    return results
+
+
 def compact_aihot(body: bytes | str, source_url: str, fetched_at: str) -> dict:
     root = parse_html(body)
     main = next(root.find_all("main"), None)
@@ -140,14 +166,31 @@ def compact_aihot(body: bytes | str, source_url: str, fetched_at: str) -> dict:
             if not title or not summary:
                 continue
             links = anchors(article, source_url)
-            items.append({
+            source_name = next((x.text() for x in article.find_all("div") if x.text()), "")[:180]
+            item = {
                 "category": category,
                 "title": title[:300],
                 "summary": summary[:1800],
-                "sourceName": next((x.text() for x in article.find_all("div") if x.text()), "")[:180],
+                "sourceName": source_name,
                 "url": next((link["url"] for link in links if link["label"] in {"原文", "查看原文"}), ""),
                 "links": links[:8],
-            })
+            }
+            # The upstream can expose a quote as nothing but a URL (including
+            # truncated link preview text). Preserve both links, not a claim.
+            if re.fullmatch(r"https?://\S+", title, re.I):
+                item["title"] = f"{source_name or '来源条目'} · 仅有链接"
+                preview_anchor = any(a.text() == summary for p in article.direct("p")
+                                     for a in p.find_all("a"))
+                if preview_anchor or re.fullmatch(r"https?://\S+", summary, re.I):
+                    item["summary"] = "上游未提供可读摘要，请查看原文。"
+                item["contentStatus"] = "link-only"
+                item["sourceCategory"] = category
+                item["category"] = "待补原文"
+                item["links"] = [
+                    {**link, "label": "资讯条目"} if link["label"] == title[:120] else link
+                    for link in item["links"]
+                ]
+            items.append(item)
     title = next((h.text() for h in report.find_all("h1") if h.text()), "AIHOT 日报")
     # A genuinely small edition is not a network failure. On 2026-11-29
     # the publisher declared one major story and marked the edition complete.
@@ -174,12 +217,23 @@ def compact_aihot(body: bytes | str, source_url: str, fetched_at: str) -> dict:
         if not (len(items) == 1 and declared and declared.group(1) == "1"
                 and has_end and has_original and edition_day({"title": title})):
             raise ValueError(f"AIHOT daily parse returned too few digest items ({len(items)})")
+    items.extend(aihot_flash(report, source_url, items))
     return {"source": "AIHOT 日报", "sourceUrl": source_url, "title": title[:300], "fetchedAt": fetched_at, "items": items}
 
 
-def find_juya_url() -> str:
-    """Read a live official index, never mark a cached old issue freshly discovered."""
-    from urllib.parse import urlsplit
+def juya_url_day(url: str) -> date | None:
+    parsed = urlsplit(url)
+    match = JUYA_ISSUE_PATH.fullmatch(parsed.path)
+    if parsed.scheme == "https" and parsed.netloc == "daily.juya.uk" and match:
+        try:
+            return date.fromisoformat(match[1])
+        except ValueError:
+            pass
+    return None
+
+
+def find_juya_url(*, expected_day: date | None = None, latest_day: date | None = None) -> str:
+    """Read official indexes, consulting the feed when the archive is behind."""
     import xml.etree.ElementTree as ET
 
     def valid_issues(links, base):
@@ -187,17 +241,22 @@ def find_juya_url() -> str:
         for link in links:
             url = urljoin(base, link.strip())
             parsed = urlsplit(url)
-            if parsed.scheme == "https" and parsed.netloc == "daily.juya.uk" and re.fullmatch(r"/issues/\d{4}-\d{2}-\d{2}/?", parsed.path):
+            issue = juya_url_day(url)
+            if issue and (latest_day is None or issue <= latest_day):
                 result.append(f"https://daily.juya.uk{parsed.path.rstrip('/')}/")
         return result
 
     errors = []
+    archive = ""
     try:
         root = parse_html(request(JUYA_ARCHIVE_URL))
         issues = valid_issues((a.attrs.get("href", "") for a in root.find_all("a")), JUYA_ARCHIVE_URL)
         if issues:
-            return max(issues)
-        errors.append("official archive contains no issue links")
+            archive = max(issues)
+            if expected_day is None or juya_url_day(archive) >= expected_day:
+                return archive
+        else:
+            errors.append("official archive contains no valid issue links")
     except (OSError, ValueError) as error:
         errors.append(f"archive: {error}")
 
@@ -211,10 +270,12 @@ def find_juya_url() -> str:
                  if child.tag.rsplit("}", 1)[-1].lower() == "link" and child.text]
         issues = valid_issues(links, JUYA_RSS_URL)
         if issues:
-            return max(issues)
-        errors.append("official RSS contains no issue links")
+            return max([archive, *issues])
+        errors.append("official RSS contains no valid issue links")
     except (OSError, ValueError, ET.ParseError) as error:
         errors.append(f"RSS: {error}")
+    if archive:
+        return archive
     raise ValueError("Could not confirm the latest Juya issue URL: " + "; ".join(errors))
 
 
@@ -257,10 +318,23 @@ def edition_day(data: dict) -> str | None:
         return None
 
 
-def write_snapshot(path: Path, data: dict):
+def validate_edition(data: dict) -> str:
     incoming = edition_day(data)
     if not incoming:
         raise ValueError("Daily edition has no valid date; retaining previous snapshot")
+    stamp = data.get("fetchedAt")
+    if stamp:
+        collected_at = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        if collected_at.tzinfo is None or incoming > collected_at.astimezone(CHINA).date().isoformat():
+            raise ValueError("Daily edition date is ahead of Beijing fetch date; retaining previous snapshot")
+    issue = juya_url_day(data.get("sourceUrl") or "")
+    if issue and incoming != issue.isoformat():
+        raise ValueError("Juya edition title disagrees with the official issue URL; retaining previous snapshot")
+    return incoming
+
+
+def write_snapshot(path: Path, data: dict):
+    incoming = validate_edition(data)
     if path.exists():
         previous = edition_day(json.loads(path.read_text(encoding="utf-8")))
         if previous and incoming < previous:
@@ -274,16 +348,23 @@ def write_snapshot(path: Path, data: dict):
 
 
 def collect(which: str, dry_run: bool = False) -> dict:
-    now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    observed = datetime.now(timezone.utc)
+    now = observed.isoformat(timespec="seconds").replace("+00:00", "Z")
     result = {}
     if which in {"all", "aihot"}:
         result["aihot"] = compact_aihot(request(AIHOT_URL), AIHOT_URL, now)
-        if not dry_run:
+        if dry_run:
+            validate_edition(result["aihot"])
+        else:
             write_snapshot(OUTPUTS["aihot"], result["aihot"])
     if which in {"all", "juya"}:
-        url = find_juya_url()
+        local = observed.astimezone(CHINA)
+        expected = local.date() - timedelta(days=int((local.hour, local.minute) < (10, 5)))
+        url = find_juya_url(expected_day=expected, latest_day=local.date())
         result["juya"] = compact_juya(request(url), url, now)
-        if not dry_run:
+        if dry_run:
+            validate_edition(result["juya"])
+        else:
             write_snapshot(OUTPUTS["juya"], result["juya"])
     return result
 
