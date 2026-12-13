@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -193,6 +194,28 @@ class ModelCollectorTests(unittest.TestCase):
         self.assertEqual(len(items), 1)
         self.assertEqual(items[0]["modelId"], "veo")
         self.assertEqual(items[0]["publishedAt"], "2026-11-17T10:00:00Z")
+
+    def test_openai_rss_preserves_hyphenated_model_identity_and_feed_date(self):
+        source = next(s for s in json.loads((ROOT / "config/model-sources.json").read_text())
+                      if s["id"] == "openai-news")
+        feed = """<rss><channel><item>
+        <title>Introducing GPT‑6.3 Astra</title>
+        <link>https://openai.com/index/introducing-gpt-6-3-astra</link>
+        <pubDate>Fri, 11 Dec 2026 19:00:00 GMT</pubDate>
+        </item><item>
+        <title>Introducing an unrelated API feature</title>
+        <description>Works with GPT‑6.3 Astra</description>
+        <link>https://openai.com/index/unrelated-api-feature</link>
+        <pubDate>Fri, 11 Dec 2026 19:00:00 GMT</pubDate>
+        </item></channel></rss>""".encode()
+        official, unrelated = rss_items(feed, source)
+        self.assertEqual(official["modelId"], "gpt")
+        self.assertEqual(official["title"], "Introducing GPT‑6.3 Astra")
+        self.assertEqual(official["publicationDateKind"], "feed-published")
+        self.assertEqual(official["preciseFeedPublishedAt"], "2026-12-11T19:00:00Z")
+        self.assertNotIn("updateType", official)
+        self.assertEqual(unrelated["updateType"], "product-announcement")
+        self.assertIsNone(unrelated["modelId"])
 
     def test_recent_version_updates_structured_family_via_legacy_id(self):
         models = {
