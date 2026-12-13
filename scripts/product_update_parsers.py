@@ -22,7 +22,7 @@ HIGGS_CHANGELOG="https://higgsfield.ai/creator-hub/changelog"
 DATED_CHANGELOGS={"flova-changelog":"https://www.flova.ai/en/docs/changelog/",
                   "tapnow-changelog":"https://docs.tapnow.ai/en/docs/changelog",
                   "oiioii-changelog-entry":"https://www.oiioii.ai/zh/changelog"}
-PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https://www.liblib.tv/",
+PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https://www.libtv.com/",
                   "oiioii-model-directory":"https://www.oiioii.ai/zh/explore/models",
                   "tapnow-agent-docs":"https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
                   "flova-agent-docs":"https://www.flova.ai/en/agent-mcp/",
