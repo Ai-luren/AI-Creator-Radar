@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-13T10:33:06+00:00",
+  "checkedAt": "2026-12-13T10:58:07+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -8071,7 +8071,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-13T10:33:06+00:00",
+    "checkedAt": "2026-12-13T10:58:07+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8975,7 +8975,7 @@
         "term": "SeedAudio",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-12T22:47:56+00:00",
+        "lastAttemptAt": "2026-12-13T10:58:07+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8989,9 +8989,9 @@
         },
         "countsObservedAt": "2026-12-06T19:02:51+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-12T22:47:56+00:00",
+        "lastSuccessAt": "2026-12-13T10:58:07+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-13T10:47:56.501597+00:00",
+        "nextAttemptAt": "2026-12-13T22:58:07.558201+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9204,15 +9204,15 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-13T10:33:06+00:00",
-      "nextAttemptAt": "2026-12-13T10:58:06.744312+00:00"
+      "lastSuccessAt": "2026-12-13T10:58:07+00:00",
+      "nextAttemptAt": "2026-12-13T11:23:07.558201+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-13T10:33:06+00:00",
-        "nextAttemptAt": "2026-12-13T10:58:06.744312+00:00"
+        "lastSuccessAt": "2026-12-13T10:58:07+00:00",
+        "nextAttemptAt": "2026-12-13T11:23:07.558201+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
@@ -9742,40 +9742,6 @@
         "pain": "创作者在生成高分辨率图像时，难以平衡模型思考深度与图像细节的精准度，导致复杂构图出现逻辑错误。",
         "idea": "Renoise引入多级思考深度控制面板，允许用户在生成前设定推理权重，并自动匹配最优的图像搜索参考库。",
         "test": "对比固定提示词下，设置不同思考深度权重（低vs高）生成的图像，测量构图逻辑错误率及细节还原度。"
-      }
-    },
-    "6882441d36900e7a7130df98fe6fb2067b2821d907145c098c76e4d111925b51": {
-      "version": 3,
-      "input": {
-        "id": "6882441d36900e7a7130df98fe6fb2067b2821d907145c098c76e4d111925b51",
-        "day": "2026-12-11",
-        "brand": "Higgsfield",
-        "title": "GPT-6.3 Astra",
-        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "GPT-6.3 Astra 专为处理复杂、多步骤的大型项目而设计，能够确保在长流程中不丢失细节。"
-      },
-      "analysis": {
-        "id": "6882441d36900e7a7130df98fe6fb2067b2821d907145c098c76e4d111925b51",
-        "pain": "在长视频创作流程中，多模型协作容易导致角色一致性丢失或关键视觉细节偏移。",
-        "idea": "Renoise引入长流程状态记忆Agent，自动同步多模型间的角色特征参数与视觉锚点。",
-        "test": "对比使用记忆Agent与手动配置的流程，测量在10个连续视频片段中角色特征的一致性评分。"
-      }
-    },
-    "5ecb09eeb83303704b9e5aa9d6f90f1b9830952dd101ed79bd130cedfe2c607d": {
-      "version": 3,
-      "input": {
-        "id": "5ecb09eeb83303704b9e5aa9d6f90f1b9830952dd101ed79bd130cedfe2c607d",
-        "day": "2026-12-11",
-        "brand": "Higgsfield",
-        "title": "Draft Mode is now a quality option in Seedance 2.5",
-        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "Seedance 2.5 集成了 Draft Mode 功能，允许用户在进行高质量渲染前，通过 480p 草稿模式测试创意。"
-      },
-      "analysis": {
-        "id": "5ecb09eeb83303704b9e5aa9d6f90f1b9830952dd101ed79bd130cedfe2c607d",
-        "pain": "在进行高质量视频渲染时，用户因缺乏低成本预览手段而导致反复修改高昂的算力成本。",
-        "idea": "Renoise集成低分辨率快速预览模式，允许用户在正式生成前验证构图与动态逻辑。",
-        "test": "对比480p预览模式与直接全高清渲染，测量用户在最终成品前的修改次数与平均渲染等待时间。"
       }
     }
   },
@@ -18825,7 +18791,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-13T10:33:14+00:00",
+    "checkedAt": "2026-12-13T10:58:15+00:00",
     "window": "7d",
     "sources": [
       {
@@ -18839,10 +18805,10 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-13T10:32:35+00:00",
-        "itemsValidatedAt": "2026-12-13T10:32:35+00:00",
+        "fetchedAt": "2026-12-13T10:57:46+00:00",
+        "itemsValidatedAt": "2026-12-13T10:57:46+00:00",
         "selectedItems": 30,
-        "hotTopics": 9,
+        "hotTopics": 10,
         "errors": [],
         "stale": false
       }
@@ -18852,11 +18818,11 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 16,
+        "originalCount": 15,
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 4,
+        "hotSourceMentionCount": 5,
         "status": "original-observed"
       },
       {
@@ -18917,11 +18883,12 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 1,
+        "originalCount": 2,
         "providers": [
-          "AIHOT"
+          "AIHOT",
+          "AIPick"
         ],
-        "hotSourceMentionCount": 3,
+        "hotSourceMentionCount": 6,
         "status": "original-observed"
       },
       {
@@ -18941,7 +18908,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 3,
+        "hotSourceMentionCount": 2,
         "status": "original-observed"
       },
       {
