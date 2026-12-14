@@ -1,46 +1,58 @@
 {
   "source": "橘鸦 AI 早报",
-  "sourceUrl": "https://daily.juya.uk/issues/2026-12-13/",
-  "title": "AI 早报 2026-12-13",
-  "fetchedAt": "2026-12-13T02:17:30Z",
+  "sourceUrl": "https://daily.juya.uk/issues/2026-12-14/",
+  "title": "AI 早报 2026-12-14",
+  "fetchedAt": "2026-12-14T02:17:34Z",
   "items": [
     {
       "category": "要闻",
-      "title": "OpenAI 发布 12 篇数学手稿，涉及 abc 猜想和广义黎曼猜想",
-      "summary": "OpenAI 在数学研究仓库新增 12 篇 手稿，并提交了 Lean 形式化材料。根据仓库更新说明，其中一篇手稿尝试证明，对任意数域，其戴德金 ζ 函数的所有非平凡零点都位于临界线上。当数域取有理数域时，这一命题就是黎曼猜想。\n\n另有 3 篇 手稿研究丢番图问题。 OpenAI 称，其中一篇给出了 abc 猜想中整数三元组的显式界。其余 8 篇 涉及超越数论。",
-      "url": "https://github.com/openai/math/blob/main/history.md",
+      "title": "Google Antigravity 被指高强度写盘，反复重写后台日志",
+      "summary": "多名开发者近期曝光， Google AI 开发工具 Antigravity 2.40.0 及命令行工具 agy CLI 存在高强度写盘漏洞， Windows 、 macOS 和 Linux 均有报告。\n\n测试显示，后台任务一旦产生新输出，负责日志的 LogProgress 模块便会从头重写整个文件而非在末尾追加；即便没有异常后台任务，正常使用时工具也会持续建库并高频刷写摘要文件，日均写入约 30 GB 。\n\n追溯发现，该问题早在 2.36 与 2.37 等早期版本便已出现：此前有 Mac 用户因长时间运行大型递归搜索，累计被写入约 210 TB 并耗损两成硬盘寿命； GitHub 上也有 Linux 端约 3.5 小时 写盘 287 GB 的案例报告。\n\n目前 Google 开发者关系工程师 Rody Davis 已回复帖子并抄送团队成员跟进，开发者建议用户排查任务日志目录并避免无人值守运行大型递归搜索。",
+      "url": "https://discuss.ai.google.dev/t/antigravity-is-about-to-kill-my-ssd/208954",
       "links": [
         {
-          "label": "OpenAI 发布 12 篇数学手稿，涉及 abc 猜想和广义黎曼猜想",
-          "url": "https://github.com/openai/math/blob/main/history.md"
+          "label": "Google Antigravity 被指高强度写盘，反复重写后台日志",
+          "url": "https://discuss.ai.google.dev/t/antigravity-is-about-to-kill-my-ssd/208954"
         },
         {
           "label": "#1",
-          "url": "https://daily.juya.uk/issues/2026-12-13/#overview-item-1"
+          "url": "https://daily.juya.uk/issues/2026-12-14/#overview-item-1"
         },
         {
-          "label": "https://github.com/openai/math/blob/main/history.md",
-          "url": "https://github.com/openai/math/blob/main/history.md"
+          "label": "https://discuss.ai.google.dev/t/antigravity-is-about-to-kill-my-ssd/208954",
+          "url": "https://discuss.ai.google.dev/t/antigravity-is-about-to-kill-my-ssd/208954"
+        },
+        {
+          "label": "https://x.com/NullNekoAI/status/2132012141607829886",
+          "url": "https://x.com/NullNekoAI/status/2132012141607829886"
+        },
+        {
+          "label": "https://x.com/rodydavis/status/2132154648744300852",
+          "url": "https://x.com/rodydavis/status/2132154648744300852"
         }
       ]
     },
     {
       "category": "开发生态",
-      "title": "OpenAI：GPT-6.3 Astra 使用增长迅速，一度掉速，已恢复",
-      "summary": "OpenAI 员工 Tibo 表示， GPT-6.3 Astra 在订阅方案中的默认和快速两档速度一度略有下降，目前恢复至目标范围。\n\nTibo 称，这是他们此前见过的采用速度最快的模型，当时流量过了通常的高峰时点后仍持续增长。\n\n为解决速度问题，团队迅速调配了大量算力；API 没有出现问题。",
-      "url": "https://x.com/thsottiaux/status/2131869234397696476",
+      "title": "OpenAI 员工确认 GPT-6.3 Astra 三倍用量政策将长期生效",
+      "summary": "OpenAI 员工 Tibo 在 X 平台回复用户时确认， GPT-6.3 Astra 的 3 倍 用量并非限时活动，而是该模型的长期固定规则。\n\n此前 OpenAI 推出 GPT-6.3 Astra 时曾宣布，面向付费套餐用户将其使用额度提升至前代 Astra 模型的 3 倍 。\n\n针对用户希望维持这一宽松上限的留言， Tibo 明确回应， GPT-6.3 Astra 的 3 倍 用量将长期生效。",
+      "url": "https://x.com/thsottiaux/status/2131981965352116608",
       "links": [
         {
-          "label": "OpenAI：GPT-6.3 Astra 使用增长迅速，一度掉速，已恢复",
-          "url": "https://x.com/thsottiaux/status/2131869234397696476"
+          "label": "OpenAI 员工确认 GPT-6.3 Astra 三倍用量政策将长期生效",
+          "url": "https://x.com/thsottiaux/status/2131981965352116608"
         },
         {
           "label": "#2",
-          "url": "https://daily.juya.uk/issues/2026-12-13/#overview-item-2"
+          "url": "https://daily.juya.uk/issues/2026-12-14/#overview-item-2"
         },
         {
-          "label": "https://x.com/thsottiaux/status/2131869234397696476",
-          "url": "https://x.com/thsottiaux/status/2131869234397696476"
+          "label": "https://x.com/thsottiaux/status/2131981965352116608",
+          "url": "https://x.com/thsottiaux/status/2131981965352116608"
+        },
+        {
+          "label": "https://x.com/thsottiaux/status/2131473806346813510",
+          "url": "https://x.com/thsottiaux/status/2131473806346813510"
         }
       ],
       "modelMentions": [
@@ -53,112 +65,183 @@
     },
     {
       "category": "开发生态",
-      "title": "OpenAI 工作人员称 GPT-6.3 Astra 可按时间要求调整回答",
-      "summary": "OpenAI 工作人员 Tibo 发帖介绍， GPT-6.3 Astra 能够较好地响应用户提出的时间限制。\n\n用户在提示词中可以直接提出节奏要求，例如说明“需要 两分钟 内拿到结果”，或告诉模型任务不紧急、可以花 20 分钟 处理以追求更精细的成品，模型会据此调整响应节奏与输出质量。",
-      "url": "https://x.com/thsottiaux/status/2131634402371518654",
+      "title": "Google 员工称 Gemni 4 Neon 很快提供持久模式",
+      "summary": "Google DeepMind 技术人员 Logan Kilpatrick 表示，Neon 很快也会提供持久模式。他是在回复用户 David Marcus 的帖文时作出上述表态的。此前， David Marcus 称赞 Astra 6.3 在这一模式下的表现，认为它非常出色。",
+      "url": "https://x.com/OfficialLoganK/status/2131969954228633668",
       "links": [
         {
-          "label": "OpenAI 工作人员称 GPT-6.3 Astra 可按时间要求调整回答",
-          "url": "https://x.com/thsottiaux/status/2131634402371518654"
+          "label": "Google 员工称 Gemni 4 Neon 很快提供持久模式",
+          "url": "https://x.com/OfficialLoganK/status/2131969954228633668"
         },
         {
           "label": "#3",
-          "url": "https://daily.juya.uk/issues/2026-12-13/#overview-item-3"
+          "url": "https://daily.juya.uk/issues/2026-12-14/#overview-item-3"
         },
         {
-          "label": "https://x.com/thsottiaux/status/2131634402371518654",
-          "url": "https://x.com/thsottiaux/status/2131634402371518654"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-3-astra",
-          "matchedName": "GPT-6.3 Astra"
+          "label": "https://x.com/OfficialLoganK/status/2131969954228633668",
+          "url": "https://x.com/OfficialLoganK/status/2131969954228633668"
         }
       ]
     },
     {
       "category": "开发生态",
-      "title": "Anthropic 更新 Claude 状态页统计方式",
-      "summary": "Anthropic 更新 Claude 状态页，改用请求成功占比计算服务可用性，取代此前根据已发布事故记录估算的方式。页面分别展示 Claude API 、 claude.ai 和 Claude Code 的可用性，公开的数据最长可追溯 12 个月 。\n\n新方法先计算每个 5 分钟 时段的请求成功占比，再对各时段的比例取平均值。服务器错误计为失败，包括 HTTP 529 容量错误； HTTP 4xx 客户端错误不计入请求总数。",
-      "url": "https://x.com/ClaudeDevs/status/2131425756920304017",
+      "title": "MiniMax 为 M Plan 上线 DeepSeek-V4.1-Flash",
+      "summary": "MiniMax 宣布，为回应用户对 MiniMax M4 消耗较快的反馈并丰富选择，鉴于该公司认为 DeepSeek Flash 是目前国产最好的 Flash 模型，官方订阅“ M Plan ”全档位上线自部署的 DeepSeek-V4.1-Flash 。\n\n其 API 价格对齐 DeepSeek 官方峰谷价，同费用下 M Plan 可用 Token 数量是直连 DeepSeek API 的数倍。 MiniMax 称，常见基础研发任务中该组合效果接近 M4 单独运行，Token 成本降低 72% ， M Plan 任务量扩大约 3 倍 。\n\n此外，官方基于 DeepInfer 优化投机解码与算子，并自研 Dynamic Verify 算法，称相同计算卡与负载下 Prefill 、 Decode 吞吐分别提升 5% 和 15% 。用户可在 MiniMax Code 免配置 API Key 选用，或通过兼容 API 接入 Claude Code 、 Cursor 等 Agent 工具共享额度。",
+      "url": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
       "links": [
         {
-          "label": "Anthropic 更新 Claude 状态页统计方式",
-          "url": "https://x.com/ClaudeDevs/status/2131425756920304017"
+          "label": "MiniMax 为 M Plan 上线 DeepSeek-V4.1-Flash",
+          "url": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw"
         },
         {
           "label": "#4",
-          "url": "https://daily.juya.uk/issues/2026-12-13/#overview-item-4"
+          "url": "https://daily.juya.uk/issues/2026-12-14/#overview-item-4"
         },
         {
-          "label": "https://x.com/ClaudeDevs/status/2131425756920304017",
-          "url": "https://x.com/ClaudeDevs/status/2131425756920304017"
+          "label": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw",
+          "url": "https://mp.weixin.qq.com/s/fKaKM2HxsXkFTxJJfubkvw"
+        },
+        {
+          "label": "https://www.minimax.cn/m-plan",
+          "url": "https://www.minimax.cn/m-plan"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "deepseek",
+          "matchedName": "DeepSeek-V4.1-Flash"
         }
       ]
     },
     {
-      "category": "前瞻与传闻",
-      "title": "网传 Gemini 开放中国大陆实为旧标注，仅限 Workspace 网页版",
-      "summary": "近期社区与部分媒体热议“ Google 放宽中国大陆使用 Gemini 限制”，核查显示这一说法属于对旧政策的再传播，并非近期调整。\n\nGoogle 官方帮助页面确实在 Gemini 网页版支持地区中列有“中国大陆（仅限 Workspace ）”，但 Wayback Machine 2026 年 3 月 10 日 的存档已包含该标注，并非近日新增。\n\n所谓“ Workspace only ”仅指企业或学校组织发放的 Workspace 账号，不包含普通个人 Gmail 账号；此外， Gemini 移动应用、 API 与 AI Studio 的官方支持名单均不含中国大陆，整体参考意义有限。",
-      "url": "https://support.google.com/gemini/answer/13575153?hl=en",
+      "category": "行业动态",
+      "title": "Anthropic 明确跨对话审查，Claude 安卓新版现新检测",
+      "summary": "Anthropic 于 12 月 10 日 生效新版消费级隐私政策，明确可使用包含 AI 模型 在内的自动化系统，跨对话与账户审查潜在风险；即便用户关闭模型训练，被安全审查标记或主动反馈的内容仍可用于改进模型。\n\n另据相关开源工具作者发布的 APK 基线对比， Claude 安卓版 v1.261210.19 相比上一版 v1.261207.19 ，静态扫描到的系统 API 与权限信号增加 49 项 ，涵盖 Proxy 与路由、硬件与安全芯片型号、 IMEI 前 8 位 、 SIM 卡槽与安装来源，也含 10 项 蓝牙接口。 Play Integrity 与 Sift 反欺诈组件在旧版已存在，新增接口是否全部用于地区风控尚无官方证实。",
+      "url": "https://www.anthropic.com/legal/privacy",
       "links": [
         {
-          "label": "网传 Gemini 开放中国大陆实为旧标注，仅限 Workspace 网页版",
-          "url": "https://support.google.com/gemini/answer/13575153?hl=en"
+          "label": "Anthropic 明确跨对话审查，Claude 安卓新版现新检测",
+          "url": "https://www.anthropic.com/legal/privacy"
         },
         {
           "label": "#5",
-          "url": "https://daily.juya.uk/issues/2026-12-13/#overview-item-5"
+          "url": "https://daily.juya.uk/issues/2026-12-14/#overview-item-5"
         },
         {
-          "label": "https://support.google.com/gemini/answer/13575153?hl=en",
-          "url": "https://support.google.com/gemini/answer/13575153?hl=en"
+          "label": "https://www.anthropic.com/legal/privacy",
+          "url": "https://www.anthropic.com/legal/privacy"
         },
         {
-          "label": "https://web.archive.org/web/20260310044236/https://support.google.com/gemini/answer/13575153?hl=en",
-          "url": "https://web.archive.org/web/20260310044236/https://support.google.com/gemini/answer/13575153?hl=en"
+          "label": "https://x.com/2WalterW/status/2131674228193996935",
+          "url": "https://x.com/2WalterW/status/2131674228193996935"
         }
       ]
     },
     {
-      "category": "前瞻与传闻",
-      "title": "Google DeepMind 成员称 Neon 下一版本将修复设计差距",
-      "summary": "Google DeepMind 成员 Logan Kilpatrick 表示， Neon 存在设计方面的已知差距，下一版本将修复这一问题。\n\n此前， Peter Yang 比较了 OpenAI 旗下 Astra 与 Neon ，认为 Astra 的设计更好。",
-      "url": "https://x.com/OfficialLoganK/status/2131575212621881850",
+      "category": "行业动态",
+      "title": "Anthropic CEO 专访谈基因编辑进展与 AI 自加速研发风险",
+      "summary": "Anthropic 首席执行官 Dario Amodei 在 12 月 13 日 播出的 CBS《60 Minutes》专访中称，AI 模型以自组织方式学习，人们并不清楚其内部运作机理，更像“种植植物”而非“设计桥梁”。\n\n他披露，AI 加速下一代模型研发的比例已从两年前的约 5% 、一年前的约 10% ，升至半年前的 20% 至 30% ；若由尚不被理解的模型参与设计下一代，多代之后系统可能更加难以理解。针对前员工与研究员关于“未来十年 AI 毁灭人类概率超 10% ”的说法，他表示概率低得多，目标应是把每一步灾难风险压近零。\n\n生物医疗方面， Amodei 透露团队在基因组研究中发现了基因编辑与修复的潜在新机制，正研究胶囊状“vault 蛋白”及罕见遗传病治疗，并称 Claude 已帮药企把临床试验研究报告的整理周期从数月缩至几天。",
+      "url": "https://cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript",
       "links": [
         {
-          "label": "Google DeepMind 成员称 Neon 下一版本将修复设计差距",
-          "url": "https://x.com/OfficialLoganK/status/2131575212621881850"
+          "label": "Anthropic CEO 专访谈基因编辑进展与 AI 自加速研发风险",
+          "url": "https://cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript"
         },
         {
           "label": "#6",
-          "url": "https://daily.juya.uk/issues/2026-12-13/#overview-item-6"
+          "url": "https://daily.juya.uk/issues/2026-12-14/#overview-item-6"
         },
         {
-          "label": "https://x.com/OfficialLoganK/status/2131575212621881850",
-          "url": "https://x.com/OfficialLoganK/status/2131575212621881850"
+          "label": "https://cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript",
+          "url": "https://cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript"
+        },
+        {
+          "label": "https://www.cbsnews.com/news/anthropics-amodei-on-how-ai-can-help-study-and-potentially-cure-disease-60-minutes",
+          "url": "https://www.cbsnews.com/news/anthropics-amodei-on-how-ai-can-help-study-and-potentially-cure-disease-60-minutes"
+        }
+      ]
+    },
+    {
+      "category": "行业动态",
+      "title": "密码学研究者呼吁 Anthropic、OpenAI 向同行开放前沿 AI 模型",
+      "summary": "超过 75 名 密码学研究人员发表联名声明，呼吁 Anthropic 和 OpenAI 调整模型使用限制，在采取针对性防滥用措施的前提下，向密码学界提供前沿 AI 模型的使用权限。\n\n声明称，两家公司此前表示，AI 的进步揭示了部分加密技术的弱点，并宣布限制模型用于研究广泛使用的加密技术的安全性。\n\n联署者认为，寻找漏洞对设计安全的加密技术和保护相关系统至关重要，现行限制阻碍了这项工作。他们认为，攻击者可以使用其他模型寻找相同漏洞，限制防御者可能让攻击者占据优势。",
+      "url": "https://cryptography-letter.ai/",
+      "links": [
+        {
+          "label": "密码学研究者呼吁 Anthropic、OpenAI 向同行开放前沿 AI 模型",
+          "url": "https://cryptography-letter.ai/"
+        },
+        {
+          "label": "#7",
+          "url": "https://daily.juya.uk/issues/2026-12-14/#overview-item-7"
+        },
+        {
+          "label": "https://cryptography-letter.ai/",
+          "url": "https://cryptography-letter.ai/"
         }
       ]
     },
     {
       "category": "前瞻与传闻",
-      "title": "OpenAI 推迟公布首款消费级硬件，2027 年亮相",
-      "summary": "据 Fortune 报道， OpenAI 与前 Apple 设计师 Jony Ive 合作开发的首款消费级硬件推迟至 2027 年 公布。该设备原计划在 2026 年 亮相，此前预计于 2027 年 发售； OpenAI 确认不再计划在 2026 年 公布这款设备。\n\n有传言称设备不配备屏幕， Bloomberg 报道称它将是一款外形类似冰球的家用音箱，围绕智能助手 Dots 构建。 OpenAI 首席执行官 Sam Altman 称设备的泄露消息可能出现，希望媒体不要报道。",
-      "url": "https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/",
+      "title": "报道称美国国家安全官员与 AI 公司讨论前沿 AI 管控方案",
+      "summary": "据 Axios 报道，美国国家安全官员正与顶尖 AI 公司私下讨论加强对前沿 AI 的管控，可能将前沿研究列为机密，或加强联邦监管和安全措施。讨论中的选项还包括向企业派驻国家安全人员，以及要求企业在部署最先进模型前获得联邦批准。\n\n报道援引业内和政府消息人士称，许多顶尖 AI 研究人员可能因国籍、海外联系或个人生活等因素，在获取高等级安全许可时面临障碍。获得安全许可可能耗时数月甚至数年，候选人员遭遇的审查延误已经给美国政府审查顶尖模型带来困难。",
+      "url": "https://www.axios.com/2026/12/11/ai-soft-nationalization-security-clearance",
       "links": [
         {
-          "label": "OpenAI 推迟公布首款消费级硬件，2027 年亮相",
-          "url": "https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/"
+          "label": "报道称美国国家安全官员与 AI 公司讨论前沿 AI 管控方案",
+          "url": "https://www.axios.com/2026/12/11/ai-soft-nationalization-security-clearance"
         },
         {
-          "label": "#7",
-          "url": "https://daily.juya.uk/issues/2026-12-13/#overview-item-7"
+          "label": "#8",
+          "url": "https://daily.juya.uk/issues/2026-12-14/#overview-item-8"
         },
         {
-          "label": "https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could",
-          "url": "https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/"
+          "label": "https://www.axios.com/2026/12/11/ai-soft-nationalization-security-clearance",
+          "url": "https://www.axios.com/2026/12/11/ai-soft-nationalization-security-clearance"
+        }
+      ]
+    },
+    {
+      "category": "前瞻与传闻",
+      "title": "报道称 Anthropic 考虑收购时询问目标公司员工对 AI 安全的看法",
+      "summary": "据 The Information 报道， Anthropic 考虑收购初创公司时，会询问目标公司员工对 AI 安全 的看法。 Anthropic 还会询问他们，相比 Anthropic 的使命，金钱是否更能激励他们。",
+      "url": "https://x.com/theinformation/status/2132113351668818239",
+      "links": [
+        {
+          "label": "报道称 Anthropic 考虑收购时询问目标公司员工对 AI 安全的看法",
+          "url": "https://x.com/theinformation/status/2132113351668818239"
+        },
+        {
+          "label": "#9",
+          "url": "https://daily.juya.uk/issues/2026-12-14/#overview-item-9"
+        },
+        {
+          "label": "https://x.com/theinformation/status/2132113351668818239",
+          "url": "https://x.com/theinformation/status/2132113351668818239"
+        },
+        {
+          "label": "https://thein.fo/4fyyvKG",
+          "url": "https://thein.fo/4fyyvKG"
+        }
+      ]
+    },
+    {
+      "category": "前瞻与传闻",
+      "title": "Claude 桌面应用据报出现 Merge Chat and Code 测试选项",
+      "summary": "据 TestingCatalog 报道， Claude 的 macOS 桌面应用测试界面出现“Merge Chat and Code”选项， Anthropic 可能在桌面应用中整合聊天和 Claude Code 。\n\n新版界面提供统一输入框，模式菜单列出 Chat、Local、Cloud 和 SSH，用户可切回旧界面。",
+      "url": "https://www.testingcatalog.com/anthropic-prepares-to-merge-chat-and-code-in-claude/",
+      "links": [
+        {
+          "label": "Claude 桌面应用据报出现 Merge Chat and Code 测试选项",
+          "url": "https://www.testingcatalog.com/anthropic-prepares-to-merge-chat-and-code-in-claude/"
+        },
+        {
+          "label": "#10",
+          "url": "https://daily.juya.uk/issues/2026-12-14/#overview-item-10"
+        },
+        {
+          "label": "https://www.testingcatalog.com/anthropic-prepares-to-merge-chat-and-code-in-claude/",
+          "url": "https://www.testingcatalog.com/anthropic-prepares-to-merge-chat-and-code-in-claude/"
         }
       ]
     }
