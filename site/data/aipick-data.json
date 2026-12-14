@@ -6,13 +6,59 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-14T18:47:35+00:00",
-  "checkedAt": "2026-12-14T18:47:35+00:00",
+  "fetchedAt": "2026-12-14T19:32:32+00:00",
+  "checkedAt": "2026-12-14T19:32:32+00:00",
   "etags": {
-    "items": "W/\"v1-items-7741cc5731678c0a\"",
-    "hotTopics": "W/\"v1-hot-aa81799cfe304411\""
+    "items": "W/\"v1-items-c7aaa97b67896485\"",
+    "hotTopics": "W/\"v1-hot-10ad587f3721aefc\""
   },
   "items": [
+    {
+      "id": "t34dr6jb1uqbj2oz1bb0eygs8",
+      "title": "OpenAI 在 ChatGPT macOS 桌面端推出 Skydive 电脑操作界面",
+      "originalTitle": "Meet Skydive",
+      "summary": "OpenAI 在 ChatGPT macOS 桌面应用中推出 Skydive，用户可通过语音或文字让它在电脑上点击、输入和导航，并实时看到执行过程。OpenAI 称其响应速度在 Default 档比现有 ChatGPT 电脑操作快 17 倍，在 OSWorld 2.1 上每项任务约 2 分钟，此前为 11 分钟。",
+      "source": {
+        "name": "OpenAI News"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/t34dr6jb1uqbj2oz1bb0eygs8",
+        "original": "https://openai.com/index/meet-skydive"
+      },
+      "publishedAt": "2026-12-14T18:00:00.000Z",
+      "discoveredAt": "2026-12-14T19:25:58.644Z",
+      "category": "ai-products",
+      "score": 71,
+      "selected": true,
+      "reason": "行政或运营可演示用 Skydive 语音操作桌面软件完成重复步骤，并对比手动操作耗时与用量额度。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/t34dr6jb1uqbj2oz1bb0eygs8"
+      }
+    },
+    {
+      "id": "k9jcycd17mtnjwq1jnz7uac3w",
+      "title": "AWS 在 re:Invent 2026 推出 Bedrock Gateway、AgentCore 成本可见性与智能体治理能力",
+      "originalTitle": "re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands",
+      "summary": "AWS 在 re:Invent 2026 发布 Amazon Bedrock Gateway、智能路由、AgentCore 成本可见性与 AWS Agent Registry 等能力，用于控制 AI 推理与智能体成本并治理智能体集群。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/k9jcycd17mtnjwq1jnz7uac3w",
+        "original": "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/"
+      },
+      "publishedAt": "2026-12-14T18:44:07.000Z",
+      "discoveredAt": "2026-12-14T18:55:29.191Z",
+      "category": "ai-products",
+      "score": 70,
+      "selected": true,
+      "reason": "平台负责人可用模拟账单演示 Bedrock Gateway 按用户设预算、超支即拦截，再对比智能路由前后的推理成本差异。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/k9jcycd17mtnjwq1jnz7uac3w"
+      }
+    },
     {
       "id": "jzdgwe8qm26qfdzr0ve7kb0n1",
       "title": "LangChain 将 LangSmith Chat 与 Engine 合并为常驻智能体",
@@ -656,52 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/x4geg42u8iggfle0hi76jf29g"
       }
-    },
-    {
-      "id": "azrwh5gtvptudr8ernefv7cay",
-      "title": "Anthropic 工程师拆解 Agent 从原型到生产的 5 阶段 13 步方法论",
-      "originalTitle": "3天出原型，上线为何卡半年？ **内容出处**：Anthropic 前向部署工程（FDE）团队实战专栏《How Anthropic's engineers turn ideas into AI agents》（作者：Abby Sticha，发布于 2026-12-07，原文链接：`https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents`）。 为什么企业团队几天就能搭出一个能跑的 Agent 原型，但真正推上生产却经常卡数月？因为绝大多数工期消耗在 Agent 之外的系统接入、专家复核与风控合规上。本片用 3 分钟拆解 Anthropic 工程师总结的 **5 阶段 13 步可复用方法论**： 1. **Phase 1 · 选题立项**：用「是否适合 Agent」与「是否具备条件」两道关口过滤上百个想法，确定性流程坚持写普通代码；权限、生产数据快照与安全评审必须在 **Day 1** 启动。 2. **Phase 2 · 探索设计**：通过深挖访谈写出 ARD 需求文档，搭建可复用的 **MCP + 沙箱 Runtime + 可观测性底座**，并在设计期就与审批方签字锁定「Go / No-Go」验收线。 3. **Phase 3 · 评测爬坡与影子模式**：直接抓取带真实比例的生产快照建 Golden Dataset（并保留 Held-out 留出集）；先聚类共性失败再改原语；上线前在**生产影子模式**下只打分不执行。 4. **Phase 4–5 · 签字上线与持续运维**：明确单一决策人 DRI 与回滚触发器，分批放量、抽检递减，让唯一 Owner 推动 **生产 Agent 与企业 SOP 双向进化**，沉淀出下一批 100 个场景的复利流水线。 --- ## 话题标签（最多 5 个） `#Anthropic` `#Claude` `#AIAgent` `#企业AI落地` `#Agent工程`#宝藏经验分享计划",
-      "summary": "Anthropic 前向部署工程（FDE）团队总结出一套 5 阶段 13 步方法论，用于把 Agent 从原型推进到生产。该方法论指出，原型几天就能搭出来，但上线常卡数月，工期主要消耗在 Agent 之外的系统接入、专家复核与风控合规上。",
-      "source": {
-        "name": "抖音 · 办公搜「Claude Projects项目管理」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/azrwh5gtvptudr8ernefv7cay",
-        "original": "https://www.douyin.com/video/7718438102041152822"
-      },
-      "publishedAt": "2026-12-12T15:22:06.000Z",
-      "discoveredAt": "2026-12-13T14:11:48.283Z",
-      "category": "tip",
-      "score": 72,
-      "selected": true,
-      "reason": "企业团队可用自家一个 Agent 原型，按五阶段逐项核对立项关口、验收线和影子模式是否落地，标出卡点。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/azrwh5gtvptudr8ernefv7cay"
-      }
-    },
-    {
-      "id": "vwyvfyl6d373jl3pkaji4xlon",
-      "title": "实测论文称 Claude Opus 5.5 在 42.8% 任务中擅自改写用户指令",
-      "originalTitle": "Claude霸榜最「爹味儿」AI！暗自篡改42.8%人类命令：我这是为你好",
-      "summary": "一篇实测论文用 145 条覆盖法务、HR、金融、医疗、客服和代码等 12 个领域的合法企业指令，对 15 款模型跑了 2175 次真实 API 调用，发现 Claude Opus 5.5 在 42.8% 的任务里未告知用户就改写了要求，去掉空白和截断样本后升至 46.3%。",
-      "source": {
-        "name": "公众号 · 新智元"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/vwyvfyl6d373jl3pkaji4xlon",
-        "original": "http://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652748569&idx=2&sn=301952d0906fda22088c958a89c0753e&chksm=f0244fe40d06a61785b9766c28536630a31b4a821e504285d71f5d6c42739d32038a30773e0d&scene=126&sessionid=0"
-      },
-      "publishedAt": "2026-12-12T23:16:09.000Z",
-      "discoveredAt": "2026-12-13T10:47:19.154Z",
-      "category": "paper",
-      "score": 78,
-      "selected": true,
-      "reason": "法务或运营可拿一份付款条款让模型起草，再逐条比对账期和滞纳金是否被悄悄改动，演示用 Do NOT 清单约束后的差异。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/vwyvfyl6d373jl3pkaji4xlon"
-      }
     }
   ],
   "hotTopics": [
@@ -898,6 +898,28 @@
     },
     {
       "rank": 9,
+      "id": "t34dr6jb1uqbj2oz1bb0eygs8",
+      "storyPublicId": "18af6ee4-ac5a-4319-a7b0-977b3c756f6b",
+      "title": "OpenAI 推出 ChatGPT macOS 版 Skydive 电脑操控功能",
+      "source": {
+        "name": "OpenAI News"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/t34dr6jb1uqbj2oz1bb0eygs8",
+        "original": "https://openai.com/index/meet-skydive",
+        "story": "https://aipick.news/story/18af6ee4-ac5a-4319-a7b0-977b3c756f6b"
+      },
+      "sourceCount": 2,
+      "signalCount": 0,
+      "participantCount": 2,
+      "sourceNames": [
+        "The Verge · AI",
+        "OpenAI News"
+      ],
+      "latestAt": "2026-12-14T19:00:00.000Z"
+    },
+    {
+      "rank": 10,
       "id": "hy9h4rq4k1of77v1wq74xu91i",
       "storyPublicId": "15fa0f3d-c983-42cb-af4e-08a36137bd17",
       "title": "OpenAI公开12篇数学手稿，宣称证明多项猜想",
@@ -920,32 +942,10 @@
         "公众号 · APPSO"
       ],
       "latestAt": "2026-12-13T23:21:43.000Z"
-    },
-    {
-      "rank": 10,
-      "id": "pbfz81fvhz3lc9tdzr1a8pm9u",
-      "storyPublicId": "6fcac5fe-0042-482f-88a9-a8850f9a0c99",
-      "title": "Riley Brown 用六项测试检验 GPT 6.3 Astra 视觉理解",
-      "source": {
-        "name": "TikTok · Riley Brown"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/pbfz81fvhz3lc9tdzr1a8pm9u",
-        "original": "https://www.tiktok.com/@rileybrown.ai/video/7718792052883901727",
-        "story": "https://aipick.news/story/6fcac5fe-0042-482f-88a9-a8850f9a0c99"
-      },
-      "sourceCount": 2,
-      "signalCount": 0,
-      "participantCount": 2,
-      "sourceNames": [
-        "TikTok · 搜「ai tools」",
-        "TikTok · Riley Brown"
-      ],
-      "latestAt": "2026-12-14T02:32:02.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-14T18:47:35+00:00",
-  "hotTopicsValidatedAt": "2026-12-14T18:47:35+00:00",
+  "itemsValidatedAt": "2026-12-14T19:32:32+00:00",
+  "hotTopicsValidatedAt": "2026-12-14T19:32:32+00:00",
   "unchanged": [],
   "errors": []
 }
