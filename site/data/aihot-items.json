@@ -7,15 +7,38 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-14T13:32:43+00:00",
-  "etag": "W/\"v1-items-2b84dba0e1f53293\"",
+  "fetchedAt": "2026-12-14T14:32:42+00:00",
+  "etag": "W/\"v1-items-cf7439c47509ad2b\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3MDE2MjAyNjkzLCJpIjoiaGdqeGpwMDQyYW9lNXltb3BwcndjeXR2MSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3MDE2MjA4ODYxLCJpIjoibWQ4bHVwOXAxeTBveTZyeTA0dTBmNHRpbyIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "rqo0td8eic709x0h41ab4p7iy",
+      "title": "Anthropic 前沿部署团队详解企业 Agent 生产级基础设施清单",
+      "originalTitle": "Don't let infrastructure slow down your agent build",
+      "summary": "Anthropic 前沿部署工程师发布实践文章，指出拖慢 Agent 项目的主要是周边基础设施而非模型本身。调研 15 位 FDE 中 14 位称开工时所需基础设施未就绪，有项目数据接入耗时约五个月、生产 MCP 服务器约两个月。",
+      "source": {
+        "name": "Claude：Blog（网页）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/rqo0td8eic709x0h41ab4p7iy",
+        "original": "https://claude.com/blog/dont-let-infrastructure-slow-down-your-agent-build"
+      },
+      "publishedAt": "2026-12-14T00:00:00.000Z",
+      "discoveredAt": "2026-12-14T14:28:08.472Z",
+      "category": "tip",
+      "score": 62,
+      "selected": true,
+      "reason": "Anthropic 前沿部署团队用真实案例说明拖慢 Agent 上线的往往是基础设施而非模型，并给出可对照的生产级组件清单。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/rqo0td8eic709x0h41ab4p7iy"
+      }
+    },
     {
       "id": "axtwk4i55x4q5jsfvja94p2bp",
       "title": "破产公司员工数据成 AI 训练资产，CAIDP 敦促 FTC 介入调查",
@@ -922,30 +945,7 @@
           "matchedName": "GPT-6.2 Astra"
         }
       ]
-    },
-    {
-      "id": "hgjxjp042aoe5ymopprwcytv1",
-      "title": "Anthropic 员工讲解 Claude Code 内置 computer-use MCP 服务器的开启与调用顺序",
-      "originalTitle": "It's a built-in MCP server, off by default. Run /mcp, enable computer-use, then grant Accessibility and Screen Recording.",
-      "summary": "Ado Kukic 介绍 Claude Code 内置一个默认关闭的 computer-use MCP 服务器：运行 /mcp 启用 computer-use，再授予辅助功能与屏幕录制权限。Claude 会把它当作最后手段，调用顺序为 MCP server 优先，其次 Bash，再到 Chrome，最后才是屏幕操作。",
-      "source": {
-        "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1",
-        "original": "https://x.com/adocomplete/status/2131464040316805185"
-      },
-      "publishedAt": "2026-12-11T19:00:02.000Z",
-      "discoveredAt": "2026-12-11T19:10:02.693Z",
-      "category": "ai-products",
-      "score": 65,
-      "selected": true,
-      "reason": "作者本人说明了 Claude Code 内置 computer-use MCP 服务器的开启方式与工具优先级，读者可据此配置和调整自己的使用习惯。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-14T13:32:43+00:00"
+  "itemsValidatedAt": "2026-12-14T14:32:42+00:00"
 }

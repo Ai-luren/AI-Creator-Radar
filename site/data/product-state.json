@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-14T13:33:05+00:00",
+  "checkedAt": "2026-12-14T14:33:10+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -667,8 +667,8 @@
           "product": {
             "providerId": "deepseek",
             "productId": "deepseek-flash",
-            "name": "DeepSeek V4.1 Flash 1017",
-            "reportedReleaseDate": "2026-10-17"
+            "name": "DeepSeek V4.1 Flash 1214",
+            "reportedReleaseDate": "2026-12-14"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
@@ -678,7 +678,7 @@
             "providerId": "deepseek",
             "productId": "deepseek-v4-flash",
             "name": "DeepSeek V4 Flash",
-            "reportedReleaseDate": "2026-10-17"
+            "reportedReleaseDate": "2026-12-14"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
@@ -688,7 +688,7 @@
             "providerId": "deepseek",
             "productId": "deepseek-v4-flash-vision-exp",
             "name": "DeepSeek V4 Flash Vision Exp",
-            "reportedReleaseDate": "2026-10-17"
+            "reportedReleaseDate": "2026-12-14"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
@@ -2244,12 +2244,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-14T12:33:12+00:00",
-      "lastSuccessAt": "2026-12-14T12:33:12+00:00",
+      "checkedAt": "2026-12-14T14:33:10+00:00",
+      "lastSuccessAt": "2026-12-14T14:33:10+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-14T13:33:12.807757+00:00",
+      "nextAttemptAt": "2026-12-14T15:33:10.572283+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -2799,6 +2799,16 @@
             "providerRecordCreatedAt": "2026-10-17T08:27:04+00:00"
           },
           "firstSeenAt": "2026-12-02T21:32:58+00:00",
+          "missingChecks": 0
+        },
+        "deepseek|deepseek/deepseek-v4.1-flash-1214": {
+          "product": {
+            "providerId": "deepseek",
+            "productId": "deepseek/deepseek-v4.1-flash-1214",
+            "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+            "providerRecordCreatedAt": "2026-12-14T12:23:00+00:00"
+          },
+          "firstSeenAt": "2026-12-14T14:33:10+00:00",
           "missingChecks": 0
         },
         "deepseek|deepseek/deepseek-v4.1-flash:batch": {
@@ -5562,12 +5572,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-14T12:33:12+00:00",
-      "lastSuccessAt": "2026-12-14T12:33:12+00:00",
+      "checkedAt": "2026-12-14T14:33:10+00:00",
+      "lastSuccessAt": "2026-12-14T14:33:10+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-14T13:33:12.807757+00:00",
+      "nextAttemptAt": "2026-12-14T15:33:10.572283+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5930,16 +5940,127 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-14T12:33:12+00:00",
-      "lastSuccessAt": "2026-12-14T12:33:12+00:00",
+      "checkedAt": "2026-12-14T14:33:10+00:00",
+      "lastSuccessAt": "2026-12-14T14:33:10+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-14T13:33:12.807757+00:00",
+      "nextAttemptAt": "2026-12-14T15:33:10.572283+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "a2cf9b420d5b6f04c8e7779d361c3689bbcfa8a15af39b09ee1155d7f1329657",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "catalog-metadata-changed",
+      "observedAt": "2026-12-14T14:33:10+00:00",
+      "productKey": "deepseek|deepseek-v4-flash-vision-exp",
+      "product": {
+        "providerId": "deepseek",
+        "productId": "deepseek-v4-flash-vision-exp",
+        "name": "DeepSeek V4 Flash Vision Exp",
+        "reportedReleaseDate": "2026-12-14"
+      },
+      "previousProduct": {
+        "providerId": "deepseek",
+        "productId": "deepseek-v4-flash-vision-exp",
+        "name": "DeepSeek V4 Flash Vision Exp",
+        "reportedReleaseDate": "2026-10-17"
+      },
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "4d43d359b40d8cae559f7d42cf824d83e5cebe9b714c4bcefadda50c5d3e0702",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "catalog-metadata-changed",
+      "observedAt": "2026-12-14T14:33:10+00:00",
+      "productKey": "deepseek|deepseek-v4-flash",
+      "product": {
+        "providerId": "deepseek",
+        "productId": "deepseek-v4-flash",
+        "name": "DeepSeek V4 Flash",
+        "reportedReleaseDate": "2026-12-14"
+      },
+      "previousProduct": {
+        "providerId": "deepseek",
+        "productId": "deepseek-v4-flash",
+        "name": "DeepSeek V4 Flash",
+        "reportedReleaseDate": "2026-10-17"
+      },
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "3a7302c207792fbd38f19b582d5631d0e1b8d8c47c944d53f6593797287c7f4a",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "catalog-metadata-changed",
+      "observedAt": "2026-12-14T14:33:10+00:00",
+      "productKey": "deepseek|deepseek-flash",
+      "product": {
+        "providerId": "deepseek",
+        "productId": "deepseek-flash",
+        "name": "DeepSeek V4.1 Flash 1214",
+        "reportedReleaseDate": "2026-12-14"
+      },
+      "previousProduct": {
+        "providerId": "deepseek",
+        "productId": "deepseek-flash",
+        "name": "DeepSeek V4.1 Flash 1017",
+        "reportedReleaseDate": "2026-10-17"
+      },
+      "identity": {
+        "modelFamilyId": "deepseek",
+        "modelVersionId": "deepseek-v4-1-flash"
+      },
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "2777bfb3997e3ace21c7e6cff3dbf8145446aa9f91b0c564d5e52b4584e8c8dd",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-14T14:33:10+00:00",
+      "productKey": "deepseek|deepseek/deepseek-v4.1-flash-1214",
+      "product": {
+        "providerId": "deepseek",
+        "productId": "deepseek/deepseek-v4.1-flash-1214",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "providerRecordCreatedAt": "2026-12-14T12:23:00+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "deepseek",
+        "modelVersionId": "deepseek-v4-1-flash"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "e29983ace74fa3b0ec03520d2b9793b74143d2289da0dad94b3dedb2b812ba4a",
       "sourceId": "openrouter-models",
@@ -8636,10 +8757,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 113,
-    "listedEntries": 546
+    "successfulThisRun": 3,
+    "newEvents": 4,
+    "retainedEvents": 117,
+    "listedEntries": 547
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }

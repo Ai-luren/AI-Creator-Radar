@@ -1,6 +1,6 @@
 {
   "schema": "radar-system-audit/v1",
-  "checkedAt": "2026-12-14T13:33:26.843296+00:00",
+  "checkedAt": "2026-12-14T14:33:34.248015+00:00",
   "errors": [],
   "releaseEvidenceReview": [
     {
@@ -1202,13 +1202,13 @@
   },
   "publisherStatementAudit": {
     "errors": [],
-    "checkedAt": "2026-12-14T13:33:06+00:00",
+    "checkedAt": "2026-12-14T14:33:12+00:00",
     "conflicts": [],
     "summary": {
       "records": 3,
       "validUnconflicted": 3,
       "identities": 2,
-      "observedThisRun": 0,
+      "observedThisRun": 1,
       "dateConflicts": 0,
       "byClaimType": {
         "announcement-statement": 1,
@@ -1217,9 +1217,9 @@
     },
     "sourceHealth": {
       "zhipu": {
-        "lastAttemptAt": "2026-12-14T08:03:10+00:00",
-        "lastSuccessAt": "2026-12-14T08:03:10+00:00",
-        "nextAttemptAt": "2026-12-14T14:03:10+00:00",
+        "lastAttemptAt": "2026-12-14T14:33:12+00:00",
+        "lastSuccessAt": "2026-12-14T14:33:12+00:00",
+        "nextAttemptAt": "2026-12-14T20:33:12+00:00",
         "error": null,
         "candidateCount": null
       },
@@ -1262,13 +1262,13 @@
     "policy": "Structural integrity and separate availability-statement coverage only. Does not establish first-release dates or replace original article recall."
   },
   "externalLeadCoverage": {
-    "discoveryCheckedAt": "2026-12-14T13:32:54+00:00",
-    "resolutionCheckedAt": "2026-12-14T13:33:03+00:00",
-    "leadCount": 270,
+    "discoveryCheckedAt": "2026-12-14T14:32:52+00:00",
+    "resolutionCheckedAt": "2026-12-14T14:32:58+00:00",
+    "leadCount": 271,
     "counts": {
       "article-date-observed": 8,
       "excluded-by-article-review": 2,
-      "no-allowlisted-original": 239,
+      "no-allowlisted-original": 240,
       "unresolved": 21
     },
     "openLeads": [
@@ -5001,27 +5001,42 @@
         "officialArticleUrls": [],
         "unprobedOfficialArticleUrls": [],
         "nextAttemptAt": null
+      },
+      {
+        "leadId": "1c52d00544ad148c01d2",
+        "title": "DeepSeek releases V4.1-Flash-1214",
+        "sourceId": "llm-releases-feed",
+        "url": "https://www.llm-releases.com/models/deepseek-v4-1-flash-1214",
+        "firstSeenAt": "2026-12-14T14:32:52+00:00",
+        "reportedAt": "2026-12-14T00:00:00Z",
+        "dateKind": "external-feed-date",
+        "state": "no-allowlisted-original",
+        "probeStates": [],
+        "officialArticleUrls": [],
+        "unprobedOfficialArticleUrls": [],
+        "nextAttemptAt": null
       }
     ],
     "scopeNote": "Counts observed external lead records, not distinct release events or verified omissions. Article-date evidence is not first-release evidence."
   },
   "appUpdates": {
-    "checkedAt": "2026-12-14T13:33:04+00:00",
+    "checkedAt": "2026-12-14T14:32:59+00:00",
     "summary": {
       "configuredSources": 34,
-      "successfulThisRun": 0,
+      "successfulThisRun": 4,
       "baselineSources": 21,
       "listedModels": 0,
       "reviewedObservations": 30
     },
     "runDiagnostics": {
       "sourceDispositions": {
-        "interval-cooldown": 18,
+        "interval-cooldown": 14,
         "navigation-only": 12,
+        "read-success": 4,
         "source-circuit-open": 4
       },
-      "attemptedDirectSources": 0,
-      "newObservedRecords": 0,
+      "attemptedDirectSources": 4,
+      "newObservedRecords": 1,
       "newRecentDatedProductRecords": 0,
       "newRecentDatedProductRecordIds": [],
       "newBaselineOrHistoricalRecords": 0,
@@ -5052,10 +5067,10 @@
     }
   },
   "independentCoverage": {
-    "checkedAt": "2026-12-14T13:33:06+00:00",
+    "checkedAt": "2026-12-14T14:33:11+00:00",
     "summary": {
       "configuredSources": 3,
-      "successfulThisRun": 0,
+      "successfulThisRun": 3,
       "sourcesWithSuccessfulObservation": 3,
       "sourcesWithCompleteLastPage": 3,
       "recentRepositories": 5,
@@ -5078,7 +5093,7 @@
     }
   },
   "eventClaims": {
-    "checkedAt": "2026-12-14T13:33:06+00:00",
+    "checkedAt": "2026-12-14T14:33:11+00:00",
     "summary": {
       "claims": 27,
       "newClaims": 0,
@@ -5092,7 +5107,7 @@
     }
   },
   "sourceSearch": {
-    "checkedAt": "2026-12-14T13:32:58+00:00",
+    "checkedAt": "2026-12-14T14:32:54+00:00",
     "summary": {
       "activeTargets": 43,
       "attemptedThisRun": 1,
@@ -5117,7 +5132,7 @@
       "aipickError": null,
       "aipickPointers": 1,
       "aihotAttemptedThisRun": 1,
-      "aihotLastSuccessAt": "2026-12-14T13:32:58+00:00",
+      "aihotLastSuccessAt": "2026-12-14T14:32:54+00:00",
       "aihotError": null,
       "aihotPointers": 0,
       "indexLastSuccessAt": "2026-11-28T01:09:27+00:00",
@@ -5126,18 +5141,18 @@
     }
   },
   "productState": {
-    "checkedAt": "2026-12-14T13:33:05+00:00",
+    "checkedAt": "2026-12-14T14:33:10+00:00",
     "summary": {
       "configuredSources": 3,
       "sourcesWithBaseline": 3,
-      "successfulThisRun": 0,
-      "newEvents": 0,
-      "retainedEvents": 113,
-      "listedEntries": 546
+      "successfulThisRun": 3,
+      "newEvents": 4,
+      "retainedEvents": 117,
+      "listedEntries": 547
     }
   },
   "eventReconciliation": {
-    "checkedAt": "2026-12-14T13:33:07+00:00",
+    "checkedAt": "2026-12-14T14:33:14+00:00",
     "summary": {
       "evidenceCount": 338,
       "newEvidence": 0,
@@ -5151,7 +5166,7 @@
         "needs-product-identity": 31,
         "needs-release-evidence": 69,
         "needs-repository-identity": 2,
-        "needs-source": 129,
+        "needs-source": 130,
         "no-longer-in-current-input": 35,
         "probe-unresolved": 21,
         "repository-auxiliary-classified": 1
@@ -5288,7 +5303,7 @@
   },
   "p1Readiness": {
     "schema": "p1-readiness/v1",
-    "checkedAt": "2026-12-14T13:33:26.843296+00:00",
+    "checkedAt": "2026-12-14T14:33:34.248015+00:00",
     "gates": {
       "structuralIntegrity": {
         "status": "pass",
@@ -5662,7 +5677,7 @@
       "sources": [
         {
           "id": "anthropic-model-news",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5670,7 +5685,7 @@
         },
         {
           "id": "anthropic-model-announcements",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5678,7 +5693,7 @@
         },
         {
           "id": "claude-code-releases",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5686,7 +5701,7 @@
         },
         {
           "id": "deepseek-news",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5694,7 +5709,7 @@
         },
         {
           "id": "elevenlabs-official-rss",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5702,7 +5717,7 @@
         },
         {
           "id": "elevenlabs-news",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5710,7 +5725,7 @@
         },
         {
           "id": "elevenlabs-changelog",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5718,7 +5733,7 @@
         },
         {
           "id": "deepmind-news",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5726,7 +5741,7 @@
         },
         {
           "id": "deepmind-blog",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5734,7 +5749,7 @@
         },
         {
           "id": "google-gemini-news",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5742,7 +5757,7 @@
         },
         {
           "id": "google-official-feed",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5750,7 +5765,7 @@
         },
         {
           "id": "kimi-announcement",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5758,7 +5773,7 @@
         },
         {
           "id": "kuaishou-ir",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5766,7 +5781,7 @@
         },
         {
           "id": "meta-ai-blog",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5774,7 +5789,7 @@
         },
         {
           "id": "meta-models",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5782,7 +5797,7 @@
         },
         {
           "id": "midjourney-updates",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5790,7 +5805,7 @@
         },
         {
           "id": "minimax-ir",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5798,7 +5813,7 @@
         },
         {
           "id": "minimax-blog",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5806,7 +5821,7 @@
         },
         {
           "id": "mureka-changelog",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5814,7 +5829,7 @@
         },
         {
           "id": "niji-blog",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5822,7 +5837,7 @@
         },
         {
           "id": "codex-cli-releases",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5830,7 +5845,7 @@
         },
         {
           "id": "openai-news",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5838,7 +5853,7 @@
         },
         {
           "id": "openai-developer-announcements",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5846,7 +5861,7 @@
         },
         {
           "id": "pixverse-zh-blog",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5854,7 +5869,7 @@
         },
         {
           "id": "pixverse-news",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5862,7 +5877,7 @@
         },
         {
           "id": "qwen-image-repo",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5870,7 +5885,7 @@
         },
         {
           "id": "qwen-official-rss",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5878,7 +5893,7 @@
         },
         {
           "id": "qwen-image-updates",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5886,7 +5901,7 @@
         },
         {
           "id": "qwen-agent-releases",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5894,7 +5909,7 @@
         },
         {
           "id": "qwen3-tts-releases",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5902,7 +5917,7 @@
         },
         {
           "id": "qwen-cloud-model-releases",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5910,7 +5925,7 @@
         },
         {
           "id": "sandai-research",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5918,7 +5933,7 @@
         },
         {
           "id": "suno-release",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5926,7 +5941,7 @@
         },
         {
           "id": "vidu-api-updates",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5934,7 +5949,7 @@
         },
         {
           "id": "xai-model-updates",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5942,7 +5957,7 @@
         },
         {
           "id": "xai-news",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5950,7 +5965,7 @@
         },
         {
           "id": "seed-official",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5959,14 +5974,14 @@
         {
           "id": "kuaishou-company-news",
           "lastSuccessAt": "2026-12-14T00:04:30Z",
-          "ageHours": 13.48,
+          "ageHours": 14.48,
           "error": "HTTPError: HTTP Error 403: Forbidden",
           "deferred": true,
           "matchedFamilies": 0
         },
         {
           "id": "zai-official-blog",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5974,7 +5989,7 @@
         },
         {
           "id": "zai-model-release-notes",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5982,7 +5997,7 @@
         },
         {
           "id": "zhipu-research-index",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5990,7 +6005,7 @@
         },
         {
           "id": "hunyuan-mt3-repo",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -5998,7 +6013,7 @@
         },
         {
           "id": "tencent-model-news",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -6006,7 +6021,7 @@
         },
         {
           "id": "hunyuan-image-repo",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -6014,7 +6029,7 @@
         },
         {
           "id": "hunyuan-video-repo",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -6022,7 +6037,7 @@
         },
         {
           "id": "alibaba-model-studio",
-          "lastSuccessAt": "2026-12-14T13:32:45Z",
+          "lastSuccessAt": "2026-12-14T14:32:43Z",
           "ageHours": 0.01,
           "error": null,
           "deferred": false,
@@ -6042,20 +6057,20 @@
       }
     },
     "queue": {
-      "openTasks": 252,
+      "openTasks": 253,
       "byState": {
         "needs-product-identity": 31,
         "needs-release-evidence": 69,
         "needs-repository-identity": 2,
-        "needs-source": 129,
+        "needs-source": 130,
         "probe-unresolved": 21
       },
-      "oldestHours": 418.43,
+      "oldestHours": 419.44,
       "olderThan24Hours": 251,
       "unmeasuredAge": 0,
       "scheduled": 46,
       "dueRetries": 34,
-      "missingRetrySchedule": 206,
+      "missingRetrySchedule": 207,
       "dueRetryIds": [
         "task-0040b88fee4e2a486bc47bf0e86492890245a66623ea3ecf95a93d0f8b0bae30",
         "task-0e345fda02aa80ece3b1344a13c5591876d02fcd3e90a2ffc3e67e4d00873a45",
@@ -6159,6 +6174,7 @@
         "task-4c876b00b4b1e8eb4aa2e5ae2e697c1b1873458cbaae7d80ba42342c54727728",
         "task-4e16c384aa3675462396feabca1b10e50802dc9d7afb2f89e8c9188fef2e9305",
         "task-4e1711ebf5672d6f3cd8809019237d6b453bc191267c90431f4faf76294e223c",
+        "task-5339418d6ba548234afb727ee85b9ea1676b87a5fb8d22869b8abbc4dfb45af6",
         "task-54be16866ae4afc62c9459d2fe88a565344fce640e8d1ffc8c4cfa8406425df7",
         "task-55796eb0b8fa57d9db6cb20d1528b6aa1e7e976008fde2da19984f0d193338a4",
         "task-57803bd72e7969d9539763b2296e29785abbbf5733a88795c33d790f52b96966",
