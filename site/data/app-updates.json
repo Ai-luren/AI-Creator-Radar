@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-14T17:32:54+00:00",
+  "checkedAt": "2026-12-14T18:03:16+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4014,12 +4014,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-14T17:32:54+00:00",
       "lastSuccessAt": "2026-12-14T17:32:54+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-14T23:32:54.776063+00:00"
+      "nextAttemptAt": "2026-12-14T23:32:54.776063+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -7026,9 +7027,10 @@
       "lastSuccessAt": "2026-12-14T17:32:54+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-14T23:32:54.776063+00:00"
+      "nextAttemptAt": "2026-12-14T23:32:54.776063+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -8081,14 +8083,14 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-14T17:32:54+00:00",
+    "checkedAt": "2026-12-14T18:03:16+00:00",
     "queries": [
       {
         "id": "jimeng-products",
         "label": "即梦",
         "term": "即梦",
         "category": "ai-products",
-        "lastAttemptAt": "2026-12-14T05:48:05+00:00",
+        "lastAttemptAt": "2026-12-14T18:03:16+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -8100,16 +8102,16 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-14T05:48:05+00:00",
+        "countsObservedAt": "2026-12-14T18:03:16+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-14T05:48:05+00:00",
+        "lastSuccessAt": "2026-12-14T18:03:16+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-14T17:48:05.766796+00:00",
+        "nextAttemptAt": "2026-12-15T06:03:16.301202+00:00",
         "priority": 4,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-0e3379826d8881e1\""
+        "etag": "W/\"v1-items-4f48f770698d5a7f\""
       },
       {
         "id": "jimeng-seedaudio",
@@ -8957,7 +8959,7 @@
         "category": "ai-products",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-14T05:48:05+00:00",
+        "lastAttemptAt": "2026-12-14T18:03:16+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8971,9 +8973,9 @@
         },
         "countsObservedAt": "2026-12-11T15:48:04+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-14T05:48:05+00:00",
+        "lastSuccessAt": "2026-12-14T18:03:16+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-14T17:48:05.766796+00:00",
+        "nextAttemptAt": "2026-12-15T06:03:16.301202+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9214,21 +9216,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-14T17:32:54+00:00",
-      "nextAttemptAt": "2026-12-14T17:57:54.776063+00:00"
+      "lastSuccessAt": "2026-12-14T18:03:16+00:00",
+      "nextAttemptAt": "2026-12-14T18:28:16.301202+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-14T17:32:54+00:00",
-        "nextAttemptAt": "2026-12-14T17:57:54.776063+00:00"
+        "lastSuccessAt": "2026-12-14T18:03:16+00:00",
+        "nextAttemptAt": "2026-12-14T18:28:16.301202+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-14T17:32:54+00:00",
-        "nextAttemptAt": "2026-12-14T17:57:54.776063+00:00"
+        "lastSuccessAt": "2026-12-14T18:03:16+00:00",
+        "nextAttemptAt": "2026-12-14T18:28:16.301202+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -18795,7 +18797,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18803,12 +18805,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 16,
+      "interval-cooldown": 18,
       "navigation-only": 12,
-      "read-success": 2,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 2,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -18817,13 +18818,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-14T17:33:03+00:00",
+    "checkedAt": "2026-12-14T18:03:22+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-14T17:32:33+00:00",
-        "itemsValidatedAt": "2026-12-14T17:32:33+00:00",
+        "fetchedAt": "2026-12-14T18:02:45+00:00",
+        "itemsValidatedAt": "2026-12-14T18:02:45+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18831,8 +18832,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-14T17:32:33+00:00",
-        "itemsValidatedAt": "2026-12-14T17:32:33+00:00",
+        "fetchedAt": "2026-12-14T18:02:45+00:00",
+        "itemsValidatedAt": "2026-12-14T18:02:45+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18844,7 +18845,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 20,
+        "originalCount": 18,
         "providers": [
           "AIPick"
         ],
@@ -18959,7 +18960,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 15,
+        "originalCount": 13,
         "providers": [
           "AIHOT"
         ],
