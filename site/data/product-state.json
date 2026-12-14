@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-14T18:03:18+00:00",
+  "checkedAt": "2026-12-14T18:48:02+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -1061,6 +1061,16 @@
             "reportedReleaseDate": "2026-03-25"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
+        "minimax|DeepSeek-Flash": {
+          "product": {
+            "providerId": "minimax",
+            "productId": "DeepSeek-Flash",
+            "name": "DeepSeek V4.1 Flash 1214",
+            "reportedReleaseDate": "2026-12-14"
+          },
+          "firstSeenAt": "2026-12-14T18:48:02+00:00",
           "missingChecks": 0
         },
         "minimax|MiniMax-M2": {
@@ -2254,12 +2264,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-14T17:32:58+00:00",
-      "lastSuccessAt": "2026-12-14T17:32:58+00:00",
+      "checkedAt": "2026-12-14T18:48:02+00:00",
+      "lastSuccessAt": "2026-12-14T18:48:02+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-14T18:32:58.602668+00:00",
+      "nextAttemptAt": "2026-12-14T19:48:02.977300+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5582,12 +5592,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-14T17:32:58+00:00",
-      "lastSuccessAt": "2026-12-14T17:32:58+00:00",
+      "checkedAt": "2026-12-14T18:48:02+00:00",
+      "lastSuccessAt": "2026-12-14T18:48:02+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-14T18:32:58.602668+00:00",
+      "nextAttemptAt": "2026-12-14T19:48:02.977300+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5950,16 +5960,42 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-14T17:32:58+00:00",
-      "lastSuccessAt": "2026-12-14T17:32:58+00:00",
+      "checkedAt": "2026-12-14T18:48:02+00:00",
+      "lastSuccessAt": "2026-12-14T18:48:02+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-14T18:32:58.602668+00:00",
+      "nextAttemptAt": "2026-12-14T19:48:02.977300+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "eee9be8e74576d6ebfdee11419b634f22c8b43dcaa72a6fcf731e94de594f9c3",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-14T18:48:02+00:00",
+      "productKey": "minimax|DeepSeek-Flash",
+      "product": {
+        "providerId": "minimax",
+        "productId": "DeepSeek-Flash",
+        "name": "DeepSeek V4.1 Flash 1214",
+        "reportedReleaseDate": "2026-12-14"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "deepseek",
+        "modelVersionId": "deepseek-v4-1-flash"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "2b7e8d40585f501c5d324ba623ff39b82b84a6fdea27ae7611d9d98c848ee380",
       "sourceId": "models-dev",
@@ -8790,10 +8826,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 118,
-    "listedEntries": 548
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 119,
+    "listedEntries": 549
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
