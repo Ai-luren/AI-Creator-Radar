@@ -7,15 +7,61 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-15T18:47:39+00:00",
-  "etag": "W/\"v1-items-303b9618741062e8\"",
+  "fetchedAt": "2026-12-15T20:02:39+00:00",
+  "etag": "W/\"v1-items-4ebcae4d9d087e00\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3MjcwNjYxMzE3LCJpIjoianpncHU0eWxwdjcxNjY3Y3FrbjJkYW1qMiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3MjcyNTg2NDg0LCJpIjoib2E5cHhhY3pnb2ZidWU4bHcwYTJ4cm9weSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "n71871znomb9xo9qlszm16iyl",
+      "title": "METR 评测 13 个模型的隐蔽行动能力与 27 个监测模型的表现",
+      "originalTitle": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+      "summary": "METR 发布研究，用 SHUSHCAST 和 LinuxArena 的 491 组任务、约 36.7 万组合（164 万条观测）评测 13 个模型作为 agent 的隐藏能力和 27 个模型作为监测器的检测能力。",
+      "source": {
+        "name": "METR：Research（网页）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/n71871znomb9xo9qlszm16iyl",
+        "original": "https://metr.org/blog/2026-12-15-monitorability/"
+      },
+      "publishedAt": "2026-12-14T16:00:00.000Z",
+      "discoveredAt": "2026-12-15T19:27:04.741Z",
+      "category": "paper",
+      "score": 65,
+      "selected": true,
+      "reason": "METR 用 491 组任务和 36.7 万组合量化了模型隐藏与监测能力的升降，并指出模型拒答正在增加监测研究的难度。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/n71871znomb9xo9qlszm16iyl"
+      }
+    },
+    {
+      "id": "my59g573l92nnt148lublmykn",
+      "title": "Claude Science 并入 Claude 网页和桌面端",
+      "originalTitle": "Making Claude Science easier to use and share",
+      "summary": "Anthropic 将 Claude Science 从独立应用并入 Claude 网页和桌面端，支持检索科学数据库、在自己算力集群上运行数小时分析和 GPU 任务，并生成附带代码的可复现图表。",
+      "source": {
+        "name": "Claude：Blog（网页）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/my59g573l92nnt148lublmykn",
+        "original": "https://claude.com/blog/claude-science-easier-to-use-and-share"
+      },
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "discoveredAt": "2026-12-15T19:04:10.373Z",
+      "category": "ai-products",
+      "score": 64,
+      "selected": true,
+      "reason": "原文给出了 Claude Science 并入 Claude 后的具体用法变化、迁移时间表和科研应用案例，读者可据此判断对科研工作流的影响。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/my59g573l92nnt148lublmykn"
+      }
+    },
     {
       "id": "e0loonoj1hlq2nooy5e5v9319",
       "title": "OpenAI 提出动态怪机编程技术，GPT‑6 Cyber 在 NGINX 漏洞测试中每次都实现代码执行",
@@ -696,53 +742,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/oa9pxaczgofbue8lw0a2xropy"
       }
-    },
-    {
-      "id": "l9iqjr2b24van64fqxwfdbu8o",
-      "title": "Gemini 应用上线 Agent 优先的新体验",
-      "originalTitle": "The Gemini app is now live with a new Agent first experience allowing you to:",
-      "summary": "Logan Kilpatrick 宣布 Gemini 应用上线全新的 Agent 优先体验。新体验支持在单一连续会话线程中使用 Gemini、通过 iMessage 集成访问，以及基于个人上下文主动推送提醒。作者称已使用数周，感觉像魔法。",
-      "source": {
-        "name": "X：Logan Kilpatrick (@OfficialLoganK)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/l9iqjr2b24van64fqxwfdbu8o",
-        "original": "https://x.com/OfficialLoganK/status/2132529795909259707"
-      },
-      "publishedAt": "2026-12-14T17:34:58.000Z",
-      "discoveredAt": "2026-12-14T17:56:04.689Z",
-      "category": "ai-products",
-      "score": 72,
-      "selected": true,
-      "reason": "Google 员工亲测后介绍 Gemini 应用新的 Agent 优先体验，列出连续对话、iMessage 接入等具体变化，读者可据此评估实际用法。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/l9iqjr2b24van64fqxwfdbu8o"
-      }
-    },
-    {
-      "id": "jzgpu4ylpv71667cqkn2damj2",
-      "title": "Claude 推出手机主屏小组件功能，可用自然语言自建桌面组件",
-      "originalTitle": "Make your own phone widgets with Claude",
-      "summary": "Claude 推出 beta 版主屏小组件功能，用户用自然语言描述即可生成会议准备、发布倒计时、店铺订单、复古记分牌等组件，可连接一个已授权应用或网站并按需调用 Claude 提炼信息。",
-      "source": {
-        "name": "Claude：Blog（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2",
-        "original": "https://claude.com/blog/make-widgets"
-      },
-      "publishedAt": "2026-12-14T00:00:00.000Z",
-      "discoveredAt": "2026-12-14T17:51:01.317Z",
-      "category": "ai-products",
-      "score": 66,
-      "selected": true,
-      "reason": "原文给出用例提示词、刷新频率和用量计费等细节，读者可据此判断自建手机小组件是否适合自己。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-15T18:47:39+00:00"
+  "itemsValidatedAt": "2026-12-15T20:02:39+00:00"
 }
