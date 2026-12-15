@@ -7,15 +7,38 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-15T18:17:44+00:00",
-  "etag": "W/\"v1-items-6e7bfa3d68588bb3\"",
+  "fetchedAt": "2026-12-15T18:47:39+00:00",
+  "etag": "W/\"v1-items-303b9618741062e8\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3MjcwNTQ0NDE2LCJpIjoiZWMydWQ2eTJiNjY0bmZpb3ZuN3JsenBzcCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3MjcwNjYxMzE3LCJpIjoianpncHU0eWxwdjcxNjY3Y3FrbjJkYW1qMiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "e0loonoj1hlq2nooy5e5v9319",
+      "title": "OpenAI 提出动态怪机编程技术，GPT‑6 Cyber 在 NGINX 漏洞测试中每次都实现代码执行",
+      "originalTitle": "Dynamic Weird Machine Programming",
+      "summary": "OpenAI 描述了一种新的利用技术“动态怪机编程”：让模型在漏洞利用运行期间读取目标的实时堆内存状态并动态定制 payload 与利用路径。在针对 NGINX HTTP/2 漏洞的高负载测试中，硬编码利用脚本每次都停止，而使用 GPT‑6 Cyber 的智能体利用在同样条件下每次都实现代码执行，还能在运行时判断 AVX-512 支持。",
+      "source": {
+        "name": "OpenAI 官网动态"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/e0loonoj1hlq2nooy5e5v9319",
+        "original": "https://openai.com/index/dynamic-weird-machine-programming"
+      },
+      "publishedAt": "2026-12-15T18:00:00.000Z",
+      "discoveredAt": "2026-12-15T18:22:15.944Z",
+      "category": "paper",
+      "score": 71,
+      "selected": true,
+      "reason": "原文给出利用可靠率对比和防御建议，读者可据此重新评估漏洞优先级与AI辅助测试的取舍。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/e0loonoj1hlq2nooy5e5v9319"
+      }
+    },
     {
       "id": "ssgeznz3f2afa7a2dpstpjgmd",
       "title": "Google DeepMind 发布 Lyria 4 音乐模型，主打协作式共同制作",
@@ -719,37 +742,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/jzgpu4ylpv71667cqkn2damj2"
       }
-    },
-    {
-      "id": "ec2ud6y2b664nfiovn7rlzpsp",
-      "title": "OpenAI 开发者演示如何用 GPT-6.3 Astra 打造带全局光照的浏览器写实游戏 Afterlight",
-      "originalTitle": "Building a photorealistic browser game with GPT-6.3 Astra",
-      "summary": "OpenAI 开发者分享用 GPT-6.3 Astra 在 Codex 中从零构建浏览器第一人称写实场景 Afterlight 的过程，重点是让 Astra 从第一性原理实现全局光照，并用 Three.js、C++ path tracer、GLSL 着色器和 WebGPU HDR 输出搭建引擎。",
-      "source": {
-        "name": "OpenAI Developers：Blog（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/ec2ud6y2b664nfiovn7rlzpsp",
-        "original": "https://developers.openai.com/blog/building-afterlight-with-astra"
-      },
-      "publishedAt": "2026-12-13T07:00:00.000Z",
-      "discoveredAt": "2026-12-14T17:49:04.416Z",
-      "category": "tip",
-      "score": 73,
-      "selected": true,
-      "reason": "作者亲历分享了用 GPT-6.3 Astra 从零构建全局光照引擎的完整过程、提示词和时间线，方法可迁移到类似的浏览器 3D 项目。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/ec2ud6y2b664nfiovn7rlzpsp"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-3-astra",
-          "matchedName": "GPT-6.3 Astra"
-        }
-      ]
     }
   ],
-  "itemsValidatedAt": "2026-12-15T18:17:44+00:00"
+  "itemsValidatedAt": "2026-12-15T18:47:39+00:00"
 }
