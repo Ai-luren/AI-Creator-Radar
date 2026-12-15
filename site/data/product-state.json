@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-15T16:48:34+00:00",
+  "checkedAt": "2026-12-15T17:33:33+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -41,6 +41,16 @@
             "reportedReleaseDate": "2026-07-31"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
+        "alibaba|deepseek-v4.1-flash-1214": {
+          "product": {
+            "providerId": "alibaba",
+            "productId": "deepseek-v4.1-flash-1214",
+            "name": "DeepSeek V4.1 Flash 1214",
+            "reportedReleaseDate": "2026-12-14"
+          },
+          "firstSeenAt": "2026-12-15T17:33:33+00:00",
           "missingChecks": 0
         },
         "alibaba|glm-5.2": {
@@ -2264,12 +2274,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-15T16:19:11+00:00",
-      "lastSuccessAt": "2026-12-15T16:19:11+00:00",
+      "checkedAt": "2026-12-15T17:33:33+00:00",
+      "lastSuccessAt": "2026-12-15T17:33:33+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-15T17:19:11.807404+00:00",
+      "nextAttemptAt": "2026-12-15T18:33:33.303400+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5602,12 +5612,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-15T16:19:11+00:00",
-      "lastSuccessAt": "2026-12-15T16:19:11+00:00",
+      "checkedAt": "2026-12-15T17:33:33+00:00",
+      "lastSuccessAt": "2026-12-15T17:33:33+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-15T17:19:11.807404+00:00",
+      "nextAttemptAt": "2026-12-15T18:33:33.303400+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5970,16 +5980,42 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-15T16:19:11+00:00",
-      "lastSuccessAt": "2026-12-15T16:19:11+00:00",
+      "checkedAt": "2026-12-15T17:33:33+00:00",
+      "lastSuccessAt": "2026-12-15T17:33:33+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-15T17:19:11.807404+00:00",
+      "nextAttemptAt": "2026-12-15T18:33:33.303400+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "f7297aab9c248fca4d6da7424284711d7f4de7b9ca51f97320b56501531978d5",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-15T17:33:33+00:00",
+      "productKey": "alibaba|deepseek-v4.1-flash-1214",
+      "product": {
+        "providerId": "alibaba",
+        "productId": "deepseek-v4.1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214",
+        "reportedReleaseDate": "2026-12-14"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "deepseek",
+        "modelVersionId": "deepseek-v4-1-flash"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "e67b25aca0c7efe40eda6eb6567e8ea85488ab2907c673486e34dce3aa807d88",
       "sourceId": "openrouter-models",
@@ -8860,10 +8896,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 120,
-    "listedEntries": 550
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 121,
+    "listedEntries": 551
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }

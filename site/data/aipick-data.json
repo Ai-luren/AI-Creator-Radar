@@ -6,13 +6,59 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-15T16:48:03+00:00",
-  "checkedAt": "2026-12-15T16:48:03+00:00",
+  "fetchedAt": "2026-12-15T17:33:00+00:00",
+  "checkedAt": "2026-12-15T17:33:00+00:00",
   "etags": {
-    "items": "W/\"v1-items-deccdad89592c6a9\"",
-    "hotTopics": "W/\"v1-hot-291da58e764d9778\""
+    "items": "W/\"v1-items-7d0d1afabf99d147\"",
+    "hotTopics": "W/\"v1-hot-5c9b0c3565537297\""
   },
   "items": [
+    {
+      "id": "j1uquimvj36k3236ian3d8g94",
+      "title": "Meesho 如何用 AI 自动处理低风险 pull request",
+      "originalTitle": "How Meesho lets AI clear low-risk pull requests",
+      "summary": "Meesho 用 GPT-6.1 Sol 和 Codex SDK 构建了 mReview，在开发者修改代码时自动审查 pull request。mReview 由多个智能体分别检查代码逻辑、安全与性能问题，再由独立智能体追溯调用代码验证每条发现，只把 blocker 和 warning 发到 pull request。",
+      "source": {
+        "name": "OpenAI News"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/j1uquimvj36k3236ian3d8g94",
+        "original": "https://openai.com/business/customer-stories/meesho-code-review-codex"
+      },
+      "publishedAt": "2026-12-15T08:00:00.000Z",
+      "discoveredAt": "2026-12-15T17:24:30.518Z",
+      "category": "tip",
+      "score": 62,
+      "selected": true,
+      "reason": "研发负责人可用一个模拟 pull request 演示 mReview 如何先标记可疑测试再要求代码证据，并核对评论是否被开发者解决。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/j1uquimvj36k3236ian3d8g94"
+      }
+    },
+    {
+      "id": "gd9ewyaglqndc7bng62nxbzkj",
+      "title": "Deepgram 解读语音智能体 TTS 与内容 TTS 的差异",
+      "originalTitle": "DeepgramHow does text-to-speech for voice agents differ from text-to-speech for content?AI Engineering & Research",
+      "summary": "Deepgram 解读语音智能体 TTS 与内容 TTS 的差异，指出语音智能体 TTS 需在通话中实时合成，跨轮保持同一说话人音色，并在被打断时干净停止。其 Flux TTS 会保留跨轮状态，应用上报播放位置后返回已读与未读文本，官方称首音频延迟低至 80ms，但建议按自身流量的 95 分位实测。",
+      "source": {
+        "name": "发布页 · Deepgram"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/gd9ewyaglqndc7bng62nxbzkj",
+        "original": "https://deepgram.com/blog/conversation-native-text-to-speech-voice-agents"
+      },
+      "publishedAt": "2026-12-14T16:00:00.000Z",
+      "discoveredAt": "2026-12-15T17:03:36.733Z",
+      "category": "tip",
+      "score": 60,
+      "selected": true,
+      "reason": "客服主管可用模拟来电演示打断后 Flux TTS 回报已读与未读文本，再核对下一轮是否重复或漏读。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/gd9ewyaglqndc7bng62nxbzkj"
+      }
+    },
     {
       "id": "ofuggbulzqg932vdataqg1yxb",
       "title": "Amazon FinTech 如何用 Amazon Bedrock AgentCore 构建人在回路的多智能体开户流程",
@@ -656,57 +702,39 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/mjf5kui3li7rssy1r3motzwoq"
       }
-    },
-    {
-      "id": "w9fqfcrhm02b2l4g4fguxvv7y",
-      "title": "Claude 推出手机主屏幕小组件功能",
-      "originalTitle": "Make your own phone widgets with Claude",
-      "summary": "Claude 推出手机主屏幕小组件功能，用户描述想查看的内容和样式，Claude 即可生成并添加到主屏幕。小组件可接入一个已连接应用或经批准的网站，也能调用 Claude 提取会议要点，关闭应用后通常每 15 到 60 分钟刷新一次。该功能目前为 beta，需 iOS 26.4 或 Android 12 及以上，暂不支持分享，多数健康与金融连接器也不可用。",
-      "source": {
-        "name": "Claude 产品动态"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/w9fqfcrhm02b2l4g4fguxvv7y",
-        "original": "https://claude.com/resources/articles/make-widgets"
-      },
-      "publishedAt": "2026-12-14T00:00:00.000Z",
-      "discoveredAt": "2026-12-14T20:46:29.906Z",
-      "category": "ai-products",
-      "score": 62,
-      "selected": true,
-      "reason": "行政或项目负责人可用会议准备小组件演示，让 Claude 从已连接应用拉取下次会议要点并生成加入按钮，再核对信息是否准确。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/w9fqfcrhm02b2l4g4fguxvv7y"
-      }
-    },
-    {
-      "id": "e70h0kuj4z15g8q4j46q4s15c",
-      "title": "AWS Quick 从试点走向企业级生产部署的四个维度",
-      "originalTitle": "From pilot to production: What it takes to deploy AWS Quick at enterprise scale",
-      "summary": "AWS 分享 AWS Quick 从试点扩展到企业级生产的部署经验，围绕治理、集成、赋能和度量四个维度展开。文中提到 DXC Technology 已将 Quick 推广到 70 个国家的 115,000 名员工，并强调身份方式、AWS KMS 密钥和知识库文档级访问控制等设置需在试点扩大前确定。",
-      "source": {
-        "name": "AWS Machine Learning Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/e70h0kuj4z15g8q4j46q4s15c",
-        "original": "https://aws.amazon.com/blogs/machine-learning/from-pilot-to-production-what-it-takes-to-deploy-aws-quick-at-enterprise-scale/"
-      },
-      "publishedAt": "2026-12-14T20:02:11.000Z",
-      "discoveredAt": "2026-12-14T20:12:29.437Z",
-      "category": "tip",
-      "score": 79,
-      "selected": true,
-      "reason": "IT 负责人可用试点账号与生产账号的配置清单做对比演示，逐项核对身份方式、KMS 密钥和知识库访问控制是否已定。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/e70h0kuj4z15g8q4j46q4s15c"
-      }
     }
   ],
   "hotTopics": [
     {
       "rank": 1,
+      "id": "t34dr6jb1uqbj2oz1bb0eygs8",
+      "storyPublicId": "18af6ee4-ac5a-4319-a7b0-977b3c756f6b",
+      "title": "OpenAI 在 ChatGPT macOS 版推出 Skydive 电脑操控功能",
+      "source": {
+        "name": "OpenAI News"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/t34dr6jb1uqbj2oz1bb0eygs8",
+        "original": "https://openai.com/index/meet-skydive",
+        "story": "https://aipick.news/story/18af6ee4-ac5a-4319-a7b0-977b3c756f6b"
+      },
+      "sourceCount": 10,
+      "signalCount": 0,
+      "participantCount": 10,
+      "sourceNames": [
+        "公众号 · 差评X.PIN",
+        "抖音 · 晓辉博士",
+        "公众号 · 智东西",
+        "TikTok · Riley Brown",
+        "公众号 · 夕小瑶科技说",
+        "TikTok · OpenAI",
+        "公众号 · 赛博禅心",
+        "The Decoder"
+      ],
+      "latestAt": "2026-12-15T15:42:13.000Z"
+    },
+    {
+      "rank": 2,
       "id": "nm0c67ehjwo1ngud55tujbvqk",
       "storyPublicId": "a5172314-734f-45df-8835-d18a17249e3a",
       "title": "可灵4.5预览版开放会员体验，单次最长45秒",
@@ -730,35 +758,34 @@
       "latestAt": "2026-12-15T12:18:02.000Z"
     },
     {
-      "rank": 2,
-      "id": "t34dr6jb1uqbj2oz1bb0eygs8",
-      "storyPublicId": "18af6ee4-ac5a-4319-a7b0-977b3c756f6b",
-      "title": "OpenAI 在 ChatGPT macOS 版推出 Skydive 电脑操控功能",
+      "rank": 3,
+      "id": "fw6idjmwndh1p2nvep3ddv8du",
+      "storyPublicId": "91d485e3-80be-444d-9e5c-ba51d9cdb72f",
+      "title": "DeepSeek 发布 V4.1-Flash-1214 模型更新",
       "source": {
-        "name": "OpenAI News"
+        "name": "公众号 · APPSO"
       },
       "links": {
-        "aihot": "https://aipick.news/items/t34dr6jb1uqbj2oz1bb0eygs8",
-        "original": "https://openai.com/index/meet-skydive",
-        "story": "https://aipick.news/story/18af6ee4-ac5a-4319-a7b0-977b3c756f6b"
+        "aihot": "https://aipick.news/items/fw6idjmwndh1p2nvep3ddv8du",
+        "original": "http://mp.weixin.qq.com/s?__biz=MjM5MjAyNDUyMA==&mid=2651121703&idx=1&sn=4fd5948539dae8d0d27b7e0f25db259a&chksm=bc3fa61d5de9ee1fb54c9cc744e8501233b4d45a3c28b2d534cdf238716906115f00379c3f69&scene=126&sessionid=0#rd",
+        "story": "https://aipick.news/story/91d485e3-80be-444d-9e5c-ba51d9cdb72f"
       },
-      "sourceCount": 8,
+      "sourceCount": 7,
       "signalCount": 0,
-      "participantCount": 8,
+      "participantCount": 7,
       "sourceNames": [
-        "抖音 · 晓辉博士",
-        "TikTok · Riley Brown",
-        "公众号 · 夕小瑶科技说",
-        "TikTok · OpenAI",
-        "公众号 · 赛博禅心",
+        "公众号 · 硅星人Pro",
+        "公众号 · 差评X.PIN",
         "The Decoder",
-        "TechCrunch · AI",
-        "The Verge · AI"
+        "公众号 · APPSO",
+        "公众号 · 智东西",
+        "公众号 · 赛博禅心",
+        "抖音 · 办公搜「DeepSeek邮件处理」"
       ],
-      "latestAt": "2026-12-15T11:13:48.000Z"
+      "latestAt": "2026-12-15T13:50:36.000Z"
     },
     {
-      "rank": 3,
+      "rank": 4,
       "id": "j56nfrwz1im474izfpnmct72g",
       "storyPublicId": "43a41545-8789-47ee-8529-45e4936850a1",
       "title": "OpenAI 发布 GPT-6.3 Astra，原生理解音视频",
@@ -770,23 +797,23 @@
         "original": "https://openai.com/index/introducing-gpt-6-3-astra",
         "story": "https://aipick.news/story/43a41545-8789-47ee-8529-45e4936850a1"
       },
-      "sourceCount": 8,
+      "sourceCount": 9,
       "signalCount": 0,
-      "participantCount": 8,
+      "participantCount": 9,
       "sourceNames": [
+        "公众号 · APPSO",
         "抖音 · 杨博士说AI",
         "Matt Wolfe",
         "Skill Leap AI",
         "Fireship",
         "TikTok · OpenAI",
         "抖音 · 办公搜「AI办公提效」",
-        "Simon Willison 原创实测",
-        "TikTok · 搜「chatgpt」"
+        "Simon Willison 原创实测"
       ],
-      "latestAt": "2026-12-15T01:54:21.000Z"
+      "latestAt": "2026-12-15T10:02:28.000Z"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "id": "pbfz81fvhz3lc9tdzr1a8pm9u",
       "storyPublicId": "6fcac5fe-0042-482f-88a9-a8850f9a0c99",
       "title": "GPT 6.3 Astra 音视频感知与渲染实测",
@@ -807,31 +834,6 @@
         "抖音 · 办公搜「AI经营分析」"
       ],
       "latestAt": "2026-12-15T01:07:43.000Z"
-    },
-    {
-      "rank": 5,
-      "id": "fw6idjmwndh1p2nvep3ddv8du",
-      "storyPublicId": "91d485e3-80be-444d-9e5c-ba51d9cdb72f",
-      "title": "DeepSeek 发布 V4.1-Flash-1214 模型更新",
-      "source": {
-        "name": "公众号 · APPSO"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/fw6idjmwndh1p2nvep3ddv8du",
-        "original": "http://mp.weixin.qq.com/s?__biz=MjM5MjAyNDUyMA==&mid=2651121703&idx=1&sn=4fd5948539dae8d0d27b7e0f25db259a&chksm=bc3fa61d5de9ee1fb54c9cc744e8501233b4d45a3c28b2d534cdf238716906115f00379c3f69&scene=126&sessionid=0#rd",
-        "story": "https://aipick.news/story/91d485e3-80be-444d-9e5c-ba51d9cdb72f"
-      },
-      "sourceCount": 5,
-      "signalCount": 0,
-      "participantCount": 5,
-      "sourceNames": [
-        "The Decoder",
-        "公众号 · APPSO",
-        "公众号 · 智东西",
-        "公众号 · 赛博禅心",
-        "抖音 · 办公搜「DeepSeek邮件处理」"
-      ],
-      "latestAt": "2026-12-14T16:07:19.000Z"
     },
     {
       "rank": 6,
@@ -859,6 +861,29 @@
     },
     {
       "rank": 7,
+      "id": "m0vyeswuzfv3s7s3nvc1exmhm",
+      "storyPublicId": "e046b03a-c4fd-4009-834a-c5932df6b565",
+      "title": "即梦接入PixVerse V7，支持60秒长镜头直出",
+      "source": {
+        "name": "抖音 · 话题 #即梦AI"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/m0vyeswuzfv3s7s3nvc1exmhm",
+        "original": "https://www.douyin.com/video/7719211017452014863",
+        "story": "https://aipick.news/story/e046b03a-c4fd-4009-834a-c5932df6b565"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "公众号 · 差评X.PIN",
+        "公众号 · 新智元",
+        "抖音 · 话题 #即梦AI"
+      ],
+      "latestAt": "2026-12-15T15:42:13.000Z"
+    },
+    {
+      "rank": 8,
       "id": "d2xdy1wh7ndukfe8a8ibklaxn",
       "storyPublicId": "51a5e46d-5e47-451e-8c9c-b7ee9fb181e7",
       "title": "豆包手机助手下线两代机型系统级智能体服务",
@@ -882,7 +907,7 @@
       "latestAt": "2026-12-15T05:37:47.000Z"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "id": "hrm96g4jn5klz8rf3509phtvi",
       "storyPublicId": "a764687b-f6fb-486d-9b1a-2267b0de62b7",
       "title": "LibTV Arena 开启公开试运行并发布首期视频模型评测榜",
@@ -905,7 +930,7 @@
       "latestAt": "2026-12-14T13:17:47.000Z"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "id": "eeltn5q4nwfmsyvzqoiro8z8f",
       "storyPublicId": "3e9ea48b-b93d-40a5-a440-4f09d7959942",
       "title": "即梦接入HappyWan等第三方模型，建多模型创作平台",
@@ -924,33 +949,10 @@
         "抖音 · 话题 #即梦AI"
       ],
       "latestAt": "2026-12-15T12:30:27.000Z"
-    },
-    {
-      "rank": 10,
-      "id": "j4dwnw5oyd424fdf3vk35jq5i",
-      "storyPublicId": "657827f1-d211-4d8d-a30c-49dc52031dc4",
-      "title": "可灵4.5预览版内测：单次最长45秒，演示引热议",
-      "source": {
-        "name": "TikTok · 搜「kling」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/j4dwnw5oyd424fdf3vk35jq5i",
-        "original": "https://www.tiktok.com/@jae_riddle/video/7719196031484792095",
-        "story": "https://aipick.news/story/657827f1-d211-4d8d-a30c-49dc52031dc4"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "公众号 · APPSO",
-        "TikTok · 搜「kling」",
-        "抖音 · 话题 #可灵AI"
-      ],
-      "latestAt": "2026-12-14T22:27:47.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-15T16:48:03+00:00",
-  "hotTopicsValidatedAt": "2026-12-15T16:48:03+00:00",
+  "itemsValidatedAt": "2026-12-15T17:33:00+00:00",
+  "hotTopicsValidatedAt": "2026-12-15T17:33:00+00:00",
   "unchanged": [],
   "errors": []
 }
