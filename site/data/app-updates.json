@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-15T10:17:59+00:00",
+  "checkedAt": "2026-12-15T11:03:03+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -8095,7 +8095,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-15T10:17:59+00:00",
+    "checkedAt": "2026-12-15T11:03:03+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8326,7 +8326,7 @@
         "term": "Higgsfield",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-14T23:02:57+00:00",
+        "lastAttemptAt": "2026-12-15T11:03:03+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -8338,15 +8338,15 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-14T23:02:57+00:00",
+        "countsObservedAt": "2026-12-15T11:03:03+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-14T23:02:57+00:00",
+        "lastSuccessAt": "2026-12-15T11:03:03+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-15T11:02:57.288670+00:00",
+        "nextAttemptAt": "2026-12-15T23:03:03.448041+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-dc812a84bb99cc9e\""
+        "etag": "W/\"v1-items-985e26146542de5c\""
       },
       {
         "id": "flova-aihot",
@@ -9228,8 +9228,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-15T10:17:59+00:00",
-      "nextAttemptAt": "2026-12-15T10:42:59.572469+00:00"
+      "lastSuccessAt": "2026-12-15T11:03:03+00:00",
+      "nextAttemptAt": "2026-12-15T11:28:03.448041+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -9241,11 +9241,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-15T10:17:59+00:00",
-        "nextAttemptAt": "2026-12-15T10:42:59.572469+00:00"
+        "lastSuccessAt": "2026-12-15T11:03:03+00:00",
+        "nextAttemptAt": "2026-12-15T11:28:03.448041+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -18845,13 +18845,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-15T10:18:07+00:00",
+    "checkedAt": "2026-12-15T11:03:08+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-15T10:17:35+00:00",
-        "itemsValidatedAt": "2026-12-15T10:17:35+00:00",
+        "itemsValidatedAt": "2026-12-15T11:02:32+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -18859,8 +18859,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-15T10:17:36+00:00",
-        "itemsValidatedAt": "2026-12-15T10:17:36+00:00",
+        "fetchedAt": "2026-12-15T11:02:32+00:00",
+        "itemsValidatedAt": "2026-12-15T11:02:32+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -18937,7 +18937,7 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 4,
+        "originalCount": 2,
         "providers": [
           "AIHOT",
           "AIPick"
@@ -18958,10 +18958,12 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 0,
-        "providers": [],
+        "originalCount": 1,
+        "providers": [
+          "AIPick"
+        ],
         "hotSourceMentionCount": 5,
-        "status": "hot-mention-only"
+        "status": "original-observed"
       },
       {
         "id": "instagram",

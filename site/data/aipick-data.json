@@ -6,13 +6,82 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-15T10:17:36+00:00",
-  "checkedAt": "2026-12-15T10:17:36+00:00",
+  "fetchedAt": "2026-12-15T11:02:32+00:00",
+  "checkedAt": "2026-12-15T11:02:32+00:00",
   "etags": {
-    "items": "W/\"v1-items-b4c3bf27aec4d4f0\"",
-    "hotTopics": "W/\"v1-hot-42ba11994ca2e425\""
+    "items": "W/\"v1-items-9fdfba347aae7ae6\"",
+    "hotTopics": "W/\"v1-hot-7952e8cb63b589fa\""
   },
   "items": [
+    {
+      "id": "fsw0ipy3uf969691rl300yic3",
+      "title": "Anthropic 发布经济指数报告《暗流》，分析 AI 对生产率、就业与工作的影响",
+      "originalTitle": "Anthropic 发布经济指数报告：AI 对生产率、就业、工作有何影响？",
+      "summary": "Anthropic 发布经济指数报告《暗流》，统计了美国 63 个行业的 AI 暴露度与劳动生产率，并汇总约 3.4 万名 Claude 个人版用户的访谈。报告初步估计，2025 年以来 AI 对美国劳动生产率年增速的贡献约为 0.3–1 个百分点，AI 暴露度最高的 8 个行业劳动生产率年增速比前五年加快 4.1 个百分点。",
+      "source": {
+        "name": "公众号 · 赛博禅心"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/fsw0ipy3uf969691rl300yic3",
+        "original": "http://mp.weixin.qq.com/s?__biz=MzkzNDQxOTU2MQ==&mid=2247523846&idx=1&sn=0a8de4dc840fbe5922c2bc34ec2f047e&chksm=c395f7546169d77a50bbadac87e5251c90f5d49b8f636cb461c44c56f61e12c4ea089e8afb6b&scene=126&sessionid=0#rd"
+      },
+      "publishedAt": "2026-12-15T10:41:27.000Z",
+      "discoveredAt": "2026-12-15T10:55:34.277Z",
+      "category": "paper",
+      "score": 62,
+      "selected": true,
+      "reason": "HR 或管理者可用报告中的行业 AI 暴露度与生产率数据，对照自家岗位任务分布，讨论哪些文书任务适合先交给 AI。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/fsw0ipy3uf969691rl300yic3"
+      }
+    },
+    {
+      "id": "bhogczcny4a7r9pdaohkuehf5",
+      "title": "Claude Enterprise 的 Plugins API 正式可用",
+      "originalTitle": "Plugins API is now generally available",
+      "summary": "Claude Enterprise 的 Plugins API 正式可用，管理员可从自有工具管理组织插件。该 API 支持列出插件、发布新插件与版本、指定成员使用的版本、设置使用权限，并可下载版本文件审阅、在连接前查看 Git marketplace 内容。",
+      "source": {
+        "name": "Claude · 发布说明"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/bhogczcny4a7r9pdaohkuehf5",
+        "original": "https://claude.com/changelog/plugins-api-is-generally-available"
+      },
+      "publishedAt": "2026-12-14T20:16:09.000Z",
+      "discoveredAt": "2026-12-15T10:39:01.377Z",
+      "category": "ai-products",
+      "score": 62,
+      "selected": true,
+      "reason": "IT 管理员可用模拟发布流水线演示 Plugins API 上传插件新版本，再对比成员被切回旧版本前后的可用情况。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/bhogczcny4a7r9pdaohkuehf5"
+      }
+    },
+    {
+      "id": "hfb2pziyi9g0iexs6l48vrb53",
+      "title": "用浏览器开发者工具抓取 ChatGPT 回答 JSON，再让 Claude 分析 AI 搜索推荐",
+      "originalTitle": "If you want to dip your toes in getting recommended in AI search, try this. Put in your prompt in ChatGPT. Right-click, Inspect. Go over to the Network tab. Copy the part of your URL that comes after /c/ Paste it in the Filter bar. Now refresh the page. Click on the orange brackets with what you just copied. Go over to the Response tab. Copy all of this. Paste it into Claude. Use this prompt: \"This is the raw JSON behind a ChatGPT answer: pull out the fan-out queries it searched, every page it retrieved and cited, and the patterns in which sites and content formats won, then give me a ranked action list for getting [my brand + URL] retrieved and recommended for this prompt, including which existing pages to get listed on, which queries to build pages for, and what those pages should look like.” You are going to get a huge report. You'll see what ChatGPT actually searched, you'll see pages that were retrieved but dropped, what pages had in common, what content formats won, where you sta",
+      "summary": "作者演示了一套查看 ChatGPT 回答背后数据的做法：在 ChatGPT 提问后打开浏览器开发者工具，从 Network 面板复制 URL 中 /c/ 之后的部分并筛选，刷新页面后复制 Response 里的 JSON，粘贴给 Claude 并附上提示词。",
+      "source": {
+        "name": "TikTok · 搜「chatgpt」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/hfb2pziyi9g0iexs6l48vrb53",
+        "original": "https://www.tiktok.com/@build_in_public/video/7719282497745358119"
+      },
+      "publishedAt": "2026-12-14T21:58:45.000Z",
+      "discoveredAt": "2026-12-15T10:30:34.791Z",
+      "category": "tip",
+      "score": 58,
+      "selected": true,
+      "reason": "市场负责人可用浏览器开发者工具抓取 ChatGPT 回答背后的 JSON，再让 Claude 整理检索与引用页面，核对品牌在 AI 搜索中的露出情况。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/hfb2pziyi9g0iexs6l48vrb53"
+      }
+    },
     {
       "id": "u8g2r6o7ykarezog5br3whm43",
       "title": "Claude Desktop 第三方推理版内置 Microsoft 365 连接器支持 SharePoint 列表与 OneNote",
@@ -633,75 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/j1fzllsbp78572rctjv17z7sl"
       }
-    },
-    {
-      "id": "t1fhs0rbk870uxqt8vg70luf6",
-      "title": "TRAE 上线 Agent Team，可创建多 Agent 团队并接入飞书群协作",
-      "originalTitle": "TRAE：组织重构，从拉 agent 进群开始",
-      "summary": "TRAE 上线「Agent Team」，用户可在其中创建一支 Agent 团队，把领头的 Agent 拉进飞书群与组织配合业务。Agent Team 现已全量开放，12 月 14 日到 20 日 TRAE 中国版会员可免费用一周。",
-      "source": {
-        "name": "公众号 · 赛博禅心"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/t1fhs0rbk870uxqt8vg70luf6",
-        "original": "http://mp.weixin.qq.com/s?__biz=MzkzNDQxOTU2MQ==&mid=2247523711&idx=1&sn=0fe7354438ff7dddb2e859464daad681&chksm=c3035052a19c4356952233d02a9ce2a90605aa9bf6c8cea66140c3c33b36913d49d782b4f428&scene=126&sessionid=0#rd"
-      },
-      "publishedAt": "2026-12-14T12:18:40.000Z",
-      "discoveredAt": "2026-12-14T16:52:30.194Z",
-      "category": "tip",
-      "score": 62,
-      "selected": true,
-      "reason": "运营负责人可用模拟活动需求演示在 TRAE 建 Agent 团队并接入飞书群，让设计、上线角色分工出图换屏，再核对预览确认环节。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/t1fhs0rbk870uxqt8vg70luf6"
-      }
-    },
-    {
-      "id": "fw6idjmwndh1p2nvep3ddv8du",
-      "title": "DeepSeek 发布 DeepSeek-V4.1-Flash-1214，英伟达与华为昇腾 950DT 联合训练",
-      "originalTitle": "刚刚，DeepSeek 重磅更新，华为昇腾参与训练，许愿式编程再进化",
-      "summary": "DeepSeek 正式发布新模型 DeepSeek-V4.1-Flash-1214，采用英伟达和华为昇腾 950DT 联合训练，网页端、App 与 API 已同步更新，权重在 Hugging Face 和魔搭社区开放下载。",
-      "source": {
-        "name": "公众号 · APPSO"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/fw6idjmwndh1p2nvep3ddv8du",
-        "original": "http://mp.weixin.qq.com/s?__biz=MjM5MjAyNDUyMA==&mid=2651121703&idx=1&sn=4fd5948539dae8d0d27b7e0f25db259a&chksm=bc3fa61d5de9ee1fb54c9cc744e8501233b4d45a3c28b2d534cdf238716906115f00379c3f69&scene=126&sessionid=0#rd"
-      },
-      "publishedAt": "2026-12-14T16:02:36.000Z",
-      "discoveredAt": "2026-12-14T16:53:30.479Z",
-      "category": "ai-models",
-      "score": 77,
-      "selected": true,
-      "reason": "办公团队可用模拟任务演示 DeepSeek 的电脑操作能力，观察它打开软件、点击输入并完成一份 PPT 换主题，再核对哪些步骤需要人工授权。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/fw6idjmwndh1p2nvep3ddv8du"
-      }
-    },
-    {
-      "id": "mnddd6voinfxq9anuoi3evrxp",
-      "title": "实测 TRAE 全新 Agent Team：给 Excalidraw 加导演演示模式",
-      "originalTitle": "睡前派活、醒来验收！实测 TRAE 全新 Agent Team，我一个人带出了一支“产品+研发+测试”团队",
-      "summary": "作者实测 TRAE 于 12 月 14 日上线的 Agent Team，在 Excalidraw 仓库里配置产品原型、开发、测试三个角色并搭建 Agent Flow，睡前派活、次日验收。",
-      "source": {
-        "name": "公众号 · AI产品黄叔"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/mnddd6voinfxq9anuoi3evrxp",
-        "original": "http://mp.weixin.qq.com/s?__biz=MjM5ODU1MzQzOQ==&mid=2451430947&idx=1&sn=fd7e75e5cf70a9da67ab77a80b07c35a&chksm=b0baeab818c1341d5c9ac53a384408f70bd6a889e48780e5f4bc539e9cf69d3213191bfed651&scene=126&sessionid=0#rd"
-      },
-      "publishedAt": "2026-12-14T10:34:20.000Z",
-      "discoveredAt": "2026-12-14T10:52:27.378Z",
-      "category": "tip",
-      "score": 73,
-      "selected": true,
-      "reason": "用模拟需求演示在 TRAE Agent Team 里配置产品、研发、测试角色并搭 Agent Flow，再核对测试抓出的 Bug 与修复提交。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/mnddd6voinfxq9anuoi3evrxp"
-      }
     }
   ],
   "hotTopics": [
@@ -881,49 +881,6 @@
     },
     {
       "rank": 8,
-      "id": "e7scdkrytd5gn14h2v6yv7u1g",
-      "storyPublicId": "096a8c6b-780f-441a-b82f-3487832db3fc",
-      "title": "抖音账号发布 WorkBuddy 保姆级入门教程",
-      "source": {
-        "name": "抖音 · 办公搜「AI办公提效」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/e7scdkrytd5gn14h2v6yv7u1g",
-        "original": "https://www.douyin.com/video/7718986313306852651",
-        "story": "https://aipick.news/story/096a8c6b-780f-441a-b82f-3487832db3fc"
-      },
-      "sourceCount": 2,
-      "signalCount": 0,
-      "participantCount": 2,
-      "sourceNames": [
-        "抖音 · 办公搜「AI办公提效」"
-      ],
-      "latestAt": "2026-12-14T10:21:43.000Z"
-    },
-    {
-      "rank": 9,
-      "id": "gnyyastpopucqcwc0yv2b92ez",
-      "storyPublicId": "503b896f-5dff-492a-8db0-10df9e8e0aaa",
-      "title": "MiniMax 订阅套餐接入 DeepSeek Flash 模型",
-      "source": {
-        "name": "抖音 · 办公搜「DeepSeek邮件处理」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/gnyyastpopucqcwc0yv2b92ez",
-        "original": "https://www.douyin.com/video/7719005951809883402",
-        "story": "https://aipick.news/story/503b896f-5dff-492a-8db0-10df9e8e0aaa"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "抖音 · 办公搜「DeepSeek邮件处理」",
-        "公众号 · 硅星人Pro"
-      ],
-      "latestAt": "2026-12-14T08:04:46.000Z"
-    },
-    {
-      "rank": 10,
       "id": "hrm96g4jn5klz8rf3509phtvi",
       "storyPublicId": "a764687b-f6fb-486d-9b1a-2267b0de62b7",
       "title": "LibTV Arena 开启公开试运行并发布首期视频模型评测榜",
@@ -944,13 +901,53 @@
         "公众号 · APPSO"
       ],
       "latestAt": "2026-12-14T13:17:47.000Z"
+    },
+    {
+      "rank": 9,
+      "id": "e7scdkrytd5gn14h2v6yv7u1g",
+      "storyPublicId": "096a8c6b-780f-441a-b82f-3487832db3fc",
+      "title": "抖音账号发布 WorkBuddy 保姆级入门教程",
+      "source": {
+        "name": "抖音 · 办公搜「AI办公提效」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/e7scdkrytd5gn14h2v6yv7u1g",
+        "original": "https://www.douyin.com/video/7718986313306852651",
+        "story": "https://aipick.news/story/096a8c6b-780f-441a-b82f-3487832db3fc"
+      },
+      "sourceCount": 2,
+      "signalCount": 0,
+      "participantCount": 2,
+      "sourceNames": [
+        "抖音 · 办公搜「AI办公提效」"
+      ],
+      "latestAt": "2026-12-14T10:21:43.000Z"
+    },
+    {
+      "rank": 10,
+      "id": "gnyyastpopucqcwc0yv2b92ez",
+      "storyPublicId": "503b896f-5dff-492a-8db0-10df9e8e0aaa",
+      "title": "MiniMax 订阅套餐接入 DeepSeek Flash 模型",
+      "source": {
+        "name": "抖音 · 办公搜「DeepSeek邮件处理」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/gnyyastpopucqcwc0yv2b92ez",
+        "original": "https://www.douyin.com/video/7719005951809883402",
+        "story": "https://aipick.news/story/503b896f-5dff-492a-8db0-10df9e8e0aaa"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "抖音 · 办公搜「DeepSeek邮件处理」",
+        "公众号 · 硅星人Pro"
+      ],
+      "latestAt": "2026-12-14T08:04:46.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-15T10:17:36+00:00",
-  "hotTopicsValidatedAt": "2026-12-15T10:17:36+00:00",
-  "unchanged": [
-    "items",
-    "hotTopics"
-  ],
+  "itemsValidatedAt": "2026-12-15T11:02:32+00:00",
+  "hotTopicsValidatedAt": "2026-12-15T11:02:32+00:00",
+  "unchanged": [],
   "errors": []
 }
