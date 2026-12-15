@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-15T20:48:37+00:00",
+  "checkedAt": "2026-12-15T21:18:36+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2284,12 +2284,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-15T20:02:59+00:00",
-      "lastSuccessAt": "2026-12-15T20:02:59+00:00",
+      "checkedAt": "2026-12-15T21:18:36+00:00",
+      "lastSuccessAt": "2026-12-15T21:18:36+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-15T21:02:59.056917+00:00",
+      "nextAttemptAt": "2026-12-15T22:18:36.781234+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -4911,6 +4911,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "qwen|qwen/qwen3.8-flash-next": {
+          "product": {
+            "providerId": "qwen",
+            "productId": "qwen/qwen3.8-flash-next",
+            "name": "Qwen: Qwen3.8 Flash Next",
+            "providerRecordCreatedAt": "2026-12-15T20:32:31+00:00"
+          },
+          "firstSeenAt": "2026-12-15T21:18:36+00:00",
+          "missingChecks": 0
+        },
         "qwen|qwen/qwen3.8-max-0902": {
           "product": {
             "providerId": "qwen",
@@ -5622,12 +5632,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-15T20:02:59+00:00",
-      "lastSuccessAt": "2026-12-15T20:02:59+00:00",
+      "checkedAt": "2026-12-15T21:18:36+00:00",
+      "lastSuccessAt": "2026-12-15T21:18:36+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-15T21:02:59.056917+00:00",
+      "nextAttemptAt": "2026-12-15T22:18:36.781234+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5990,16 +6000,40 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-15T20:02:59+00:00",
-      "lastSuccessAt": "2026-12-15T20:02:59+00:00",
+      "checkedAt": "2026-12-15T21:18:36+00:00",
+      "lastSuccessAt": "2026-12-15T21:18:36+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-15T21:02:59.056917+00:00",
+      "nextAttemptAt": "2026-12-15T22:18:36.781234+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "141903c3e47984bfcd5886249c8d46af807078b0f90ea6147ca0087c7a620d59",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-15T21:18:36+00:00",
+      "productKey": "qwen|qwen/qwen3.8-flash-next",
+      "product": {
+        "providerId": "qwen",
+        "productId": "qwen/qwen3.8-flash-next",
+        "name": "Qwen: Qwen3.8 Flash Next",
+        "providerRecordCreatedAt": "2026-12-15T20:32:31+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "qwen",
+        "modelVersionId": "qwen3-8-flash-next"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "be076c1b3b00e0a85bb44c066b5655ae800fd2c52d73389b6b9452486bdb0fad",
       "sourceId": "models-dev",
@@ -8929,10 +8963,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 122,
-    "listedEntries": 552
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 123,
+    "listedEntries": 553
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
