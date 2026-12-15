@@ -6,13 +6,174 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-15T16:18:09+00:00",
-  "checkedAt": "2026-12-15T16:18:09+00:00",
+  "fetchedAt": "2026-12-15T16:48:03+00:00",
+  "checkedAt": "2026-12-15T16:48:03+00:00",
   "etags": {
-    "items": "W/\"v1-items-30b865b07e9a4806\"",
-    "hotTopics": "W/\"v1-hot-7e546d76209b08d5\""
+    "items": "W/\"v1-items-deccdad89592c6a9\"",
+    "hotTopics": "W/\"v1-hot-291da58e764d9778\""
   },
   "items": [
+    {
+      "id": "ofuggbulzqg932vdataqg1yxb",
+      "title": "Amazon FinTech 如何用 Amazon Bedrock AgentCore 构建人在回路的多智能体开户流程",
+      "originalTitle": "Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore",
+      "summary": "Amazon Finance Technology 介绍了其在 Amazon Bedrock AgentCore 上构建的人在回路多智能体工作流，用于处理银行账户开户请求。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/ofuggbulzqg932vdataqg1yxb",
+        "original": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/"
+      },
+      "publishedAt": "2026-12-15T16:32:34.000Z",
+      "discoveredAt": "2026-12-15T16:42:35.326Z",
+      "category": "tip",
+      "score": 76,
+      "selected": true,
+      "reason": "财务团队可用模拟开户请求演示多智能体如何生成任务清单，再核对人工审批节点是否只留在提交银行和更新系统两处。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/ofuggbulzqg932vdataqg1yxb"
+      }
+    },
+    {
+      "id": "ft3o7x14t5lwti5scqfo0zsdl",
+      "title": "AWS 详解 Deep Insight 从开发到生产的 harness 工程实践",
+      "originalTitle": "Harness engineering in practice: moving Deep Insight from development to production",
+      "summary": "AWS 博客以开源多智能体系统 Deep Insight 为例，讲解如何通过工作负载分离、外部存储和分层安全把 AI 智能体从开发环境迁到生产。Deep Insight 将编排留在 Amazon Bedrock AgentCore runtime，把生成的 Python 分析代码放到 AWS Fargate 执行，并用 S3 保存中间产物与人工反馈。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/ft3o7x14t5lwti5scqfo0zsdl",
+        "original": "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/"
+      },
+      "publishedAt": "2026-12-15T16:34:45.000Z",
+      "discoveredAt": "2026-12-15T16:42:35.269Z",
+      "category": "tip",
+      "score": 64,
+      "selected": true,
+      "reason": "技术负责人可用 Deep Insight 的会话成本表演示如何拆分模型推理与代码执行开销，并核对单次分析中 token 与容器费用的占比。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/ft3o7x14t5lwti5scqfo0zsdl"
+      }
+    },
+    {
+      "id": "zj4jntdykqv5coe2qkz7l333r",
+      "title": "AWS 介绍如何从知识库问答升级到 AWS Quick 聊天智能体",
+      "originalTitle": "When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick",
+      "summary": "AWS 介绍 AWS Quick 聊天智能体与知识库问答的三点差异，包括保留多轮对话状态、跨系统取数以及通过 API 或 Lambda 执行动作。文章说明智能体可在控制台配置数据源、护栏和动作，无需重写已有知识库与 IAM 权限，并给出动作触发时的意图匹配、授权与执行流程。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/zj4jntdykqv5coe2qkz7l333r",
+        "original": "https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick/"
+      },
+      "publishedAt": "2026-12-15T16:39:10.000Z",
+      "discoveredAt": "2026-12-15T16:42:35.215Z",
+      "category": "tip",
+      "score": 65,
+      "selected": true,
+      "reason": "平台负责人可用模拟退款请求演示 AWS Quick 聊天智能体如何识别意图、调用动作并回传确认，再核对权限与确认环节是否到位。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/zj4jntdykqv5coe2qkz7l333r"
+      }
+    },
+    {
+      "id": "ediyh9yz2uewsocxb7min2163",
+      "title": "GitHub Copilot 云沙箱新增文件浏览、终端、端口转发与 Tailscale 连接",
+      "originalTitle": "New ways to build and test with Copilot in the cloud",
+      "summary": "GitHub Copilot 云沙箱中的 agent 会话现已正式开放文件系统访问、终端、端口转发和 Tailscale 连接，可查看环境、测试其工作并接入内部资源。",
+      "source": {
+        "name": "GitHub Copilot · 团队功能更新"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/ediyh9yz2uewsocxb7min2163",
+        "original": "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/"
+      },
+      "publishedAt": "2026-12-15T15:42:40.000Z",
+      "discoveredAt": "2026-12-15T16:37:35.548Z",
+      "category": "ai-products",
+      "score": 63,
+      "selected": true,
+      "reason": "研发负责人可在 Copilot 云沙箱里打开终端复跑测试命令，再用端口转发在浏览器核对改动，演示如何不本地检出代码就排查失败。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/ediyh9yz2uewsocxb7min2163"
+      }
+    },
+    {
+      "id": "u1oloy2b5roi72fjilegl5hhb",
+      "title": "GitHub Copilot 代码审查五项功能正式可用，Adaptive 自动审查限时 30% 折扣",
+      "originalTitle": "Copilot code review: Max, Adaptive, security scans generally available, new 30% off discount",
+      "summary": "GitHub Copilot 代码审查的 Adaptive 审查力度、Max 审查力度、Secret Protection AI Scan、依赖漏洞和许可证合规五项功能现已正式可用。",
+      "source": {
+        "name": "GitHub Copilot · 团队功能更新"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/u1oloy2b5roi72fjilegl5hhb",
+        "original": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+      },
+      "publishedAt": "2026-12-15T15:42:40.000Z",
+      "discoveredAt": "2026-12-15T16:37:34.970Z",
+      "category": "ai-products",
+      "score": 62,
+      "selected": true,
+      "reason": "研发负责人可用模拟 PR 对比 Lite、Balanced、Max 三档审查的 AI credits 估算，再决定哪些仓库开启自动审查。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/u1oloy2b5roi72fjilegl5hhb"
+      }
+    },
+    {
+      "id": "z0fdwnef5bp6h4zu8nl36jfpq",
+      "title": "GitHub Copilot Automations 支持跨仓库复制、链接分享与分支切换",
+      "originalTitle": "Copilot Automations: easier sharing and new tools",
+      "summary": "GitHub Copilot Automations 现在可以把自动化复制到有写权限的其他仓库，或用链接分享给他人导入，两者都会保留触发器、工具和提示词。自动化还能读取、创建和管理 issue 与 pull request 产物，例如在 bug issue 上附上复现步骤和证据，或在 PR 就绪时附上浏览器测试结果和视频。",
+      "source": {
+        "name": "GitHub Copilot · 团队功能更新"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/z0fdwnef5bp6h4zu8nl36jfpq",
+        "original": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/"
+      },
+      "publishedAt": "2026-12-15T15:42:40.000Z",
+      "discoveredAt": "2026-12-15T16:37:34.888Z",
+      "category": "ai-products",
+      "score": 60,
+      "selected": true,
+      "reason": "研发负责人可用模拟 bug issue 演示 Copilot 自动复现并附证据，再对比复制到另一仓库后触发器和工具是否保留。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/z0fdwnef5bp6h4zu8nl36jfpq"
+      }
+    },
+    {
+      "id": "qlykife3pncawfrqqu4paomnp",
+      "title": "GitHub Copilot 云会话支持 computer use",
+      "originalTitle": "GitHub Copilot now supports computer use in cloud sessions",
+      "summary": "GitHub Copilot 的云会话现已支持 computer use，用户无需在本机配置环境，即可让 Copilot 在云端运行、测试和调试应用。Copilot 可在云沙箱中直接操作桌面应用并使用预装浏览器，还会分享交互过程的截图和视频供用户查看改动效果。",
+      "source": {
+        "name": "GitHub Copilot · 团队功能更新"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/qlykife3pncawfrqqu4paomnp",
+        "original": "https://blog.github.com/changelog/2026-12-15-github-copilot-computer-use-available-on-linux-and-in-the-cloud-select-an-option/"
+      },
+      "publishedAt": "2026-12-15T15:42:40.000Z",
+      "discoveredAt": "2026-12-15T16:37:34.815Z",
+      "category": "ai-products",
+      "score": 60,
+      "selected": true,
+      "reason": "研发负责人可用云会话演示让 Copilot 运行并调试应用，再查看它分享的截图和视频核对改动表现。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/qlykife3pncawfrqqu4paomnp"
+      }
+    },
     {
       "id": "khl0u20on33c71dn1akhfa78z",
       "title": "OpenAI 报告企业 AI 用量加速增长，前沿企业与普通企业差距扩大",
@@ -541,172 +702,35 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/e70h0kuj4z15g8q4j46q4s15c"
       }
-    },
-    {
-      "id": "wlj0zu7tzewwsjgih79v3m7xp",
-      "title": "钩玄纪演示用手机四步搭建AI知识库",
-      "originalTitle": "手机搭建AI知识库的方法✨ 其实搭建AI知识库不必非要在电脑上操作，手机也能完成。这个视频就给大家分享具体怎么在手机上搭建AI知识库，实现随时随地访问你自己的知识。 #AI #AI知识库 #个人成长 #学习 #知识库",
-      "summary": "钩玄纪演示了用手机搭建AI知识库的四步流程，使用Workbody连接I码。流程依次为在I码中创建知识库、在Workbody中连接I码并授权、在聊天中让AI查看知识库目录结构以确认连通、再让AI解释一个概念并把结果写入知识库。最后在I码知识库中查看，写入的文件和内容均正常。",
-      "source": {
-        "name": "抖音 · 办公搜「AI企业知识库」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/wlj0zu7tzewwsjgih79v3m7xp",
-        "original": "https://www.douyin.com/video/7719092462690541504"
-      },
-      "publishedAt": "2026-12-14T09:41:07.000Z",
-      "discoveredAt": "2026-12-14T20:10:31.825Z",
-      "category": "tip",
-      "score": 58,
-      "selected": true,
-      "reason": "知识库搭建教程可演示用手机四步完成创建、连接、测试和写入，并核对写入文件是否出现在知识库目录中。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/wlj0zu7tzewwsjgih79v3m7xp"
-      }
-    },
-    {
-      "id": "y20tv9fk82n2tdh9mlfy559dn",
-      "title": "用 workbody 批量识别发票并自动填写报销单的实操演示",
-      "originalTitle": "AI办公——批量文件读取与处理（以复杂点的发票报销单来讲解） 其他职业也照样可以用",
-      "summary": "作者在 workbody 中演示批量读取发票并自动填写费用报销单，四张发票（一张图片、三张 PDF）的金额与总金额 3504 均核对无误。图片由内置多模态模型识别，PDF 由 Python 库处理，也可在技能市场安装 OCR 技能或接入百度 OCR API 识别。作者对比了三种方案：多模态消耗 token 较多，本地 OCR 可能较慢，API 接口相对稳定但可能收费。",
-      "source": {
-        "name": "抖音 · 办公搜「AI个人助理」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/y20tv9fk82n2tdh9mlfy559dn",
-        "original": "https://www.douyin.com/video/7718989589792312618"
-      },
-      "publishedAt": "2026-12-14T03:02:04.000Z",
-      "discoveredAt": "2026-12-14T20:10:30.639Z",
-      "category": "tip",
-      "score": 58,
-      "selected": true,
-      "reason": "财务或行政可用四张发票演示批量提取并自动填入报销单，再逐项核对金额与总金额，并对比多模态、本地 OCR 和 API 三种识别方式。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/y20tv9fk82n2tdh9mlfy559dn"
-      }
-    },
-    {
-      "id": "r3wbac4bng3fm5kxnbuysk42r",
-      "title": "3 周实测 5 个场景，字节个人 AI 助理小豆能替人办哪些事",
-      "originalTitle": "个人助理AI真能替我办事吗？3 周实测 5 个场景 一个打通了生活、工作、娱乐闭环的AI个人助理。Personal Agent离普通人最近的样子，是足够了解你，做到凡事有交代，事事有回应，件件有着落。 #AI实用工具 #小豆 #豆包 #字节 #PersonalAgent",
-      "summary": "作者用 3 周实测字节推出的个人 AI 助理小豆，覆盖代打电话问餐厅排队、规划深圳到香港高铁行程、整理抖音收藏夹探店并排路线、设置取快递提醒等场景。小豆已连接抖音、百度网盘、地图、高铁管家等 11 个 APP，作者认为其价值在于把豆包、抖音、飞书里的记忆、生活与工作串成一条线。",
-      "source": {
-        "name": "抖音 · 办公搜「AI个人助理」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/r3wbac4bng3fm5kxnbuysk42r",
-        "original": "https://www.douyin.com/video/7718804894458645810"
-      },
-      "publishedAt": "2026-12-14T02:00:00.000Z",
-      "discoveredAt": "2026-12-14T20:10:30.567Z",
-      "category": "tip",
-      "score": 58,
-      "selected": true,
-      "reason": "行政或助理岗可用模拟行程演示个人助理代打电话问餐厅排队、整理收藏夹探店并排路线，再核对提醒时间是否设对。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/r3wbac4bng3fm5kxnbuysk42r"
-      }
-    },
-    {
-      "id": "q3vrqgp6bp687kodz2lm7bbh7",
-      "title": "Qida 如何用 ElevenAgents 智能体承担 60% 的护理人员筛选面试",
-      "originalTitle": "How Qida's agents run 60% of its caregiver selection interviews",
-      "summary": "西班牙社会关怀机构 Qida 用 ElevenAgents 上的两个智能体处理每月约 2,000 名护理人员申请，分别负责语音筛选面试和 WhatsApp 材料收集，目前承担 60% 的筛选面试。",
-      "source": {
-        "name": "ElevenLabs Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/q3vrqgp6bp687kodz2lm7bbh7",
-        "original": "https://elevenlabs.io/blog/qida"
-      },
-      "publishedAt": "2026-12-13T12:00:00.000Z",
-      "discoveredAt": "2026-12-14T19:56:28.224Z",
-      "category": "tip",
-      "score": 68,
-      "selected": true,
-      "reason": "招聘负责人可用模拟候选人流程演示语音与 WhatsApp 两个智能体如何分工完成初筛和材料收集，再核对转人工节点。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/q3vrqgp6bp687kodz2lm7bbh7"
-      }
-    },
-    {
-      "id": "t34dr6jb1uqbj2oz1bb0eygs8",
-      "title": "OpenAI 在 ChatGPT macOS 桌面端推出 Skydive 电脑操作界面",
-      "originalTitle": "Meet Skydive",
-      "summary": "OpenAI 在 ChatGPT macOS 桌面应用中推出 Skydive，用户可通过语音或文字让它在电脑上点击、输入和导航，并实时看到执行过程。OpenAI 称其响应速度在 Default 档比现有 ChatGPT 电脑操作快 17 倍，在 OSWorld 2.1 上每项任务约 2 分钟，此前为 11 分钟。",
-      "source": {
-        "name": "OpenAI News"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/t34dr6jb1uqbj2oz1bb0eygs8",
-        "original": "https://openai.com/index/meet-skydive"
-      },
-      "publishedAt": "2026-12-14T18:00:00.000Z",
-      "discoveredAt": "2026-12-14T19:25:58.644Z",
-      "category": "ai-products",
-      "score": 71,
-      "selected": true,
-      "reason": "行政或运营可演示用 Skydive 语音操作桌面软件完成重复步骤，并对比手动操作耗时与用量额度。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/t34dr6jb1uqbj2oz1bb0eygs8"
-      }
-    },
-    {
-      "id": "k9jcycd17mtnjwq1jnz7uac3w",
-      "title": "AWS 在 re:Invent 2026 推出 Bedrock Gateway、AgentCore 成本可见性与智能体治理能力",
-      "originalTitle": "re:Invent 2026 recap: control AI costs and govern agent fleets with Amazon Bedrock, AgentCore and Strands",
-      "summary": "AWS 在 re:Invent 2026 发布 Amazon Bedrock Gateway、智能路由、AgentCore 成本可见性与 AWS Agent Registry 等能力，用于控制 AI 推理与智能体成本并治理智能体集群。",
-      "source": {
-        "name": "AWS Machine Learning Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/k9jcycd17mtnjwq1jnz7uac3w",
-        "original": "https://aws.amazon.com/blogs/machine-learning/reinvent-2026-recap-control-ai-costs-and-govern-agent-fleets-with-amazon-bedrock-agentcore-and-strands/"
-      },
-      "publishedAt": "2026-12-14T18:44:07.000Z",
-      "discoveredAt": "2026-12-14T18:55:29.191Z",
-      "category": "ai-products",
-      "score": 70,
-      "selected": true,
-      "reason": "平台负责人可用模拟账单演示 Bedrock Gateway 按用户设预算、超支即拦截，再对比智能路由前后的推理成本差异。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/k9jcycd17mtnjwq1jnz7uac3w"
-      }
-    },
-    {
-      "id": "jzdgwe8qm26qfdzr0ve7kb0n1",
-      "title": "LangChain 将 LangSmith Chat 与 Engine 合并为常驻智能体",
-      "originalTitle": "How we rebuilt LangSmith Chat into a persistent agent",
-      "summary": "LangChain 将 LangSmith Chat 与 LangSmith Engine 合并，用户可在聊天界面中让 Engine 设定目标、持续扫描生产 trace 并给出智能体改进建议。",
-      "source": {
-        "name": "LangChain：Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/jzdgwe8qm26qfdzr0ve7kb0n1",
-        "original": "https://www.langchain.com/blog/how-we-rebuilt-langsmith-chat-into-a-persistent-agent"
-      },
-      "publishedAt": "2026-12-13T16:00:00.000Z",
-      "discoveredAt": "2026-12-14T18:45:27.878Z",
-      "category": "ai-products",
-      "score": 73,
-      "selected": true,
-      "reason": "团队负责人可用模拟 Slack 线程演示 Engine 如何按提问者权限分别查询生产与预发数据，并核对定时检查是否只在有新变化时发帖。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/jzdgwe8qm26qfdzr0ve7kb0n1"
-      }
     }
   ],
   "hotTopics": [
     {
       "rank": 1,
+      "id": "nm0c67ehjwo1ngud55tujbvqk",
+      "storyPublicId": "a5172314-734f-45df-8835-d18a17249e3a",
+      "title": "可灵4.5预览版开放会员体验，单次最长45秒",
+      "source": {
+        "name": "抖音 · 话题 #可灵AI"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/nm0c67ehjwo1ngud55tujbvqk",
+        "original": "https://www.douyin.com/video/7719394244167071976",
+        "story": "https://aipick.news/story/a5172314-734f-45df-8835-d18a17249e3a"
+      },
+      "sourceCount": 9,
+      "signalCount": 0,
+      "participantCount": 9,
+      "sourceNames": [
+        "抖音 · 话题 #可灵AI",
+        "量子位",
+        "抖音 · 话题 #即梦AI",
+        "公众号 · 智东西"
+      ],
+      "latestAt": "2026-12-15T12:18:02.000Z"
+    },
+    {
+      "rank": 2,
       "id": "t34dr6jb1uqbj2oz1bb0eygs8",
       "storyPublicId": "18af6ee4-ac5a-4319-a7b0-977b3c756f6b",
       "title": "OpenAI 在 ChatGPT macOS 版推出 Skydive 电脑操控功能",
@@ -732,30 +756,6 @@
         "The Verge · AI"
       ],
       "latestAt": "2026-12-15T11:13:48.000Z"
-    },
-    {
-      "rank": 2,
-      "id": "nm0c67ehjwo1ngud55tujbvqk",
-      "storyPublicId": "a5172314-734f-45df-8835-d18a17249e3a",
-      "title": "可灵4.5预览版面向会员开放，单次最长45秒",
-      "source": {
-        "name": "抖音 · 话题 #可灵AI"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/nm0c67ehjwo1ngud55tujbvqk",
-        "original": "https://www.douyin.com/video/7719394244167071976",
-        "story": "https://aipick.news/story/a5172314-734f-45df-8835-d18a17249e3a"
-      },
-      "sourceCount": 7,
-      "signalCount": 0,
-      "participantCount": 7,
-      "sourceNames": [
-        "抖音 · 话题 #可灵AI",
-        "量子位",
-        "抖音 · 话题 #即梦AI",
-        "公众号 · 智东西"
-      ],
-      "latestAt": "2026-12-15T05:25:48.000Z"
     },
     {
       "rank": 3,
@@ -949,8 +949,8 @@
       "latestAt": "2026-12-14T22:27:47.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-15T16:18:09+00:00",
-  "hotTopicsValidatedAt": "2026-12-15T16:18:09+00:00",
+  "itemsValidatedAt": "2026-12-15T16:48:03+00:00",
+  "hotTopicsValidatedAt": "2026-12-15T16:48:03+00:00",
   "unchanged": [],
   "errors": []
 }
