@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-15T15:33:18+00:00",
+  "checkedAt": "2026-12-15T16:19:04+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -87,9 +87,10 @@
       "lastSuccessAt": "2026-12-15T15:33:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-15T21:33:18.682620+00:00"
+      "nextAttemptAt": "2026-12-15T21:33:18.682620+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -2213,7 +2214,7 @@
       "lastSuccessAt": "2026-12-15T15:33:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-15T21:33:18.682620+00:00",
       "role": "competitor",
@@ -2227,7 +2228,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-changelog",
@@ -5192,8 +5194,15 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "entries": {
         "299599761d29515375724c09d34c9cdbc5b84ae133317f7f91fb12f6541cdecc": {
@@ -5392,7 +5401,6 @@
       "consecutiveFailures": 2,
       "nextAttemptAt": "2026-12-18T12:02:53.048121+00:00",
       "surfaceParserVersion": 2,
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "source-circuit-open"
     },
     {
@@ -6002,9 +6010,10 @@
       "lastSuccessAt": "2026-12-15T15:33:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-15T21:33:18.682620+00:00"
+      "nextAttemptAt": "2026-12-15T21:33:18.682620+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-codex-plugin",
@@ -7810,9 +7819,10 @@
       "lastSuccessAt": "2026-12-15T15:33:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-15T21:33:18.682620+00:00"
+      "nextAttemptAt": "2026-12-15T21:33:18.682620+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -8135,7 +8145,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-15T15:33:18+00:00",
+    "checkedAt": "2026-12-15T16:19:04+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8506,10 +8516,10 @@
         "term": "LibTV",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-12-15T03:02:54+00:00",
+        "lastAttemptAt": "2026-12-15T16:19:04+00:00",
         "counts": {
-          "items": 3,
-          "wechatOriginalLinks": 1,
+          "items": 2,
+          "wechatOriginalLinks": 0,
           "otherOriginalLinks": 2,
           "missingOriginalLinks": 0,
           "exactTitleMatches": 0,
@@ -8518,15 +8528,15 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-15T03:02:54+00:00",
+        "countsObservedAt": "2026-12-15T16:19:04+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-15T03:02:54+00:00",
+        "lastSuccessAt": "2026-12-15T16:19:04+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-15T15:02:54.936580+00:00",
+        "nextAttemptAt": "2026-12-16T04:19:04.053059+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-aaa05b8b178769c0\""
+        "etag": "W/\"v1-items-604ca5be092f5de6\""
       },
       {
         "id": "libtv-aipick",
@@ -8758,27 +8768,27 @@
         "term": "Renoise",
         "provider": "AIPick",
         "priority": 20,
-        "lastAttemptAt": "2026-12-14T15:17:57+00:00",
+        "lastAttemptAt": "2026-12-15T16:19:04+00:00",
         "counts": {
-          "items": 0,
+          "items": 1,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 0,
+          "otherOriginalLinks": 1,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 0,
+          "exactTitleMatches": 1,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-04T00:03:11+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-12-14T15:17:57+00:00",
+        "countsObservedAt": "2026-12-15T16:19:04+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-15T16:19:04+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-15T15:17:57.522598+00:00",
+        "nextAttemptAt": "2026-12-16T16:19:04.053059+00:00",
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-0031750a0cf2f4d4\""
+        "etag": "W/\"v1-items-7e45ce01df6536b3\""
       },
       {
         "id": "minimax-aihot",
@@ -9270,26 +9280,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-15T15:33:18+00:00",
-      "nextAttemptAt": "2026-12-15T15:58:18.682620+00:00"
+      "lastSuccessAt": "2026-12-15T16:19:04+00:00",
+      "nextAttemptAt": "2026-12-15T16:44:04.053059+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 1,
-        "error": "HTTPError",
-        "lastSuccessAt": "2026-12-15T14:03:19+00:00",
-        "nextAttemptAt": "2026-12-15T15:48:44.858804+00:00",
-        "errorCode": "server-error",
-        "httpStatus": 522
+        "consecutiveFailures": 0,
+        "error": null,
+        "lastSuccessAt": "2026-12-15T16:19:04+00:00",
+        "nextAttemptAt": "2026-12-15T16:44:04.053059+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-15T15:33:18+00:00",
-        "nextAttemptAt": "2026-12-15T15:58:18.682620+00:00"
+        "lastSuccessAt": "2026-12-15T16:19:04+00:00",
+        "nextAttemptAt": "2026-12-15T16:44:04.053059+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -9771,10 +9779,10 @@
     }
   ],
   "semanticSummaryStatus": {
-    "attemptDay": "2026-12-15",
-    "requested": 2,
-    "accepted": 0,
-    "status": "no-valid-output"
+    "attemptDay": "2026-12-16",
+    "requested": 4,
+    "accepted": 3,
+    "status": "generated"
   },
   "semanticModelSummaries": {},
   "productDesignAnalysis": {
@@ -9811,13 +9819,47 @@
         "idea": "Renoise在视频生成工作流中集成低分辨率实时预览模式，允许用户在确认动态构图后再触发高分辨率最终渲染。",
         "test": "对比基准组（直接生成4K）与实验组（先预览后生成），测量用户在最终渲染前的构图调整频率及总算力消耗差异。"
       }
+    },
+    "607f930c68fd00af2f665654ca0c14779718e9fa5e675a4f01e44cc331baf209": {
+      "version": 3,
+      "input": {
+        "id": "607f930c68fd00af2f665654ca0c14779718e9fa5e675a4f01e44cc331baf209",
+        "day": "2026-12-14",
+        "brand": "Higgsfield",
+        "title": "Kling 4.5 Preview",
+        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
+        "basis": "Kling 4.5预览版支持根据故事大纲自动分镜并生成长达45秒的视频，同时提供音效、对话及唇形同步功能。"
+      },
+      "analysis": {
+        "id": "607f930c68fd00af2f665654ca0c14779718e9fa5e675a4f01e44cc331baf209",
+        "pain": "创作者在长视频生成中难以保持多镜头间的视觉一致性，手动调整分镜逻辑繁琐且耗时。",
+        "idea": "Renoise引入基于故事大纲的智能分镜Agent，自动规划镜头序列并锁定角色与场景的视觉一致性参数。",
+        "test": "对比基准组（手动分镜）与实验组（Agent自动分镜），测量在相同大纲下，角色视觉一致性评分及分镜调整所需的时间。"
+      }
+    },
+    "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43": {
+      "version": 3,
+      "input": {
+        "id": "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43",
+        "day": "2026-12-12",
+        "brand": "Higgsfield",
+        "title": "Mirelo SFX 2.0",
+        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
+        "basis": "Mirelo SFX 2.0模型可分析上传视频的内容，并自动为其添加匹配的音效、环境音和背景音乐。"
+      },
+      "analysis": {
+        "id": "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43",
+        "pain": "视频生成后手动匹配音效与背景音乐的流程割裂，导致音画节奏对齐困难，影响叙事连贯性。",
+        "idea": "Renoise开发多模态音画同步Agent，根据视频内容自动生成并嵌入符合叙事节奏的音效与背景音乐轨道。",
+        "test": "对比基准组（人工手动配乐）与实验组（Agent自动配乐），测量音画节奏对齐的准确率及用户对音效匹配度的满意度评分。"
+      }
     }
   },
   "productAnalysisStatus": {
     "version": 3,
-    "attemptDay": "2026-12-14",
+    "attemptDay": "2026-12-16",
     "attemptCount": 1,
-    "attemptedAt": "2026-12-13T16:03:05.190695+00:00",
+    "attemptedAt": "2026-12-15T16:19:15.900477+00:00",
     "requested": 2,
     "accepted": 2,
     "status": "generated",
@@ -9825,37 +9867,14 @@
   },
   "semanticHotDigest": {
     "version": 2,
-    "attemptDay": "2026-12-15",
-    "fingerprint": "02c70cdf3b6b1126f2b88606ce2d9c4e09c8a46acf2147df3a2c3d4b7eaccf31",
+    "attemptDay": "2026-12-16",
+    "fingerprint": "f8865b348eeb4efd0118023953c518ec216d545442dcbc955c98380f348029c6",
     "requested": 16,
-    "status": "generated",
-    "groups": []
+    "status": "provider-unavailable",
+    "groups": [],
+    "errorCode": "http-server-error"
   },
   "semanticPendingEvidence": [
-    {
-      "id": "6ad211ffe04871e080ada23b8aea94f9b182fc161b3c3a08b801b3ecf97abea5",
-      "day": "2026-12-15",
-      "title": "Renoise Agent 插件 1.39.0 · demote Wan 3.0 to digital humans, promote MAGI-2 and HappyWan；Nano Banana 3 for a real person re-posed or swapped into a template；route controlled 3D shots to Three.js and Blender workflows",
-      "sourceUrl": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.39.0",
-      "hash": "9fc5393ca6f1ef78a1ee5a7f4d908336d7370a5ab69ee97df3586d819204c1ba",
-      "body": "demote Wan 3.0 to digital humans, promote MAGI-2 and HappyWan Nano Banana 3 for a real person re-posed or swapped into a template route controlled 3D shots to Three.js and Blender workflows"
-    },
-    {
-      "id": "607f930c68fd00af2f665654ca0c14779718e9fa5e675a4f01e44cc331baf209",
-      "day": "2026-12-14",
-      "title": "Kling 4.5 Preview",
-      "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-      "hash": "d2edce94ce1a604ccdd5cc5b77f0116eaae0a0b58238987aa56fba20d8a651c5",
-      "body": "An early version of Kling's next video model is now on Higgsfield, generating up to 45 seconds in a single clip. Describe a story in outline, and the model breaks it into shots and assembles them itself. Draft Mode at 480p lets you check the prompt, pacing, and camera before the final 1080p version. Per Kling: Sound: dialogue, music, and effects generated together with the video, with lip sync and stereo music. Languages:"
-    },
-    {
-      "id": "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43",
-      "day": "2026-12-12",
-      "title": "Mirelo SFX 2.0",
-      "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-      "hash": "84f6861fa87563f538ab5f932a30eaa91f24953b8948a37dfc479cca7f13fc0d",
-      "body": "Mirelo's video-to-audio model is now in Audio on Higgsfield: it reads the scene in an uploaded video and adds sound effects, ambience, and music to match. No prompt is needed, though naming specific sounds, such as footsteps on gravel, steers the result. Music is off by default, so set BG music to 1 or more to get it. Video: up to 10 minutes long. Variations: 1 to 4 for sound effects and up to 4 for background music."
-    },
     {
       "id": "68785d758decc71224cd3d79a2e9fc6ac3bbb71cbd5afc8a0fe34646445b8422",
       "day": "2026-12-10",
@@ -9863,14 +9882,6 @@
       "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
       "hash": "d48bc58a8c6f1baa8d006f97d4265391726f7b7c6b480c18464842ec8d6a716e",
       "body": "A short cartoon video card with an original song about someone close to you, written from their name and a few facts. The cost is estimated before generation: credits are reserved up front, the final amount is calculated afterward, and anything unused returns to your balance. Music: a range of genres, including swing, ballad, rap, K-pop, and Afrobeats, each with a preview. Surprise me chooses the genre for you. Occasion: a roast, a birthday, a holiday, and other themes. The step is optional."
-    },
-    {
-      "id": "f1255984f5aa27658f455593b96fe2c70e0e509acd13f3affc1eb6387abf4315",
-      "day": "2026-12-09",
-      "title": "FLUX 3.1 Video",
-      "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-      "hash": "d4452fa503333ac5e1ebd8cf2c3a4583a7af77ce5c81846a42ea4a9b256dfad6",
-      "body": "Black Forest Labs' new video model is now on Higgsfield, generating from text, a start frame, or references, with sound in every clip. It can also edit a finished video by prompt. Generations with references are priced at a higher rate than text-only ones. References: up to 8 images, videos, and audio clips in any mix, mentioned in the prompt with @. Edit video: one source video plus up to 7 images and audio clips."
     }
   ],
   "propagationSources": {
@@ -9921,7 +9932,9 @@
       "publisherLabel": "Feature",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "84f6861fa87563f538ab5f932a30eaa91f24953b8948a37dfc479cca7f13fc0d"
+      "semanticEvidenceHash": "84f6861fa87563f538ab5f932a30eaa91f24953b8948a37dfc479cca7f13fc0d",
+      "semanticSummaryZh": "Mirelo SFX 2.0模型可分析上传视频的内容，并自动为其添加匹配的音效、环境音和背景音乐。",
+      "semanticSummaryModel": "gemini-3.1-flash-lite"
     },
     {
       "id": "6ad211ffe04871e080ada23b8aea94f9b182fc161b3c3a08b801b3ecf97abea5",
@@ -9939,7 +9952,9 @@
       "updateType": "product-release",
       "category": "app",
       "claimType": "first-party-plugin-release",
-      "semanticEvidenceHash": "9fc5393ca6f1ef78a1ee5a7f4d908336d7370a5ab69ee97df3586d819204c1ba"
+      "semanticEvidenceHash": "9fc5393ca6f1ef78a1ee5a7f4d908336d7370a5ab69ee97df3586d819204c1ba",
+      "semanticSummaryZh": "Renoise Agent 插件支持将受控的3D镜头导出至Three.js和Blender工作流中。",
+      "semanticSummaryModel": "gemini-3.1-flash-lite"
     },
     {
       "id": "607f930c68fd00af2f665654ca0c14779718e9fa5e675a4f01e44cc331baf209",
@@ -9955,7 +9970,9 @@
       "publisherLabel": "Feature",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "d2edce94ce1a604ccdd5cc5b77f0116eaae0a0b58238987aa56fba20d8a651c5"
+      "semanticEvidenceHash": "d2edce94ce1a604ccdd5cc5b77f0116eaae0a0b58238987aa56fba20d8a651c5",
+      "semanticSummaryZh": "Kling 4.5预览版支持根据故事大纲自动分镜并生成长达45秒的视频，同时提供音效、对话及唇形同步功能。",
+      "semanticSummaryModel": "gemini-3.1-flash-lite"
     },
     {
       "id": "4de88b75b0c5ba9c10df2680ad23c371d049bdb2b504ff1b9302ba11c63b9585",
@@ -18956,7 +18973,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 4,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -18964,24 +18981,20 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 14,
+      "interval-cooldown": 18,
       "navigation-only": 12,
-      "read-success": 4,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 4,
-    "newObservedRecords": 4,
-    "newRecentDatedProductRecords": 2,
-    "newRecentDatedProductRecordIds": [
-      "607f930c68fd00af2f665654ca0c14779718e9fa5e675a4f01e44cc331baf209",
-      "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43"
-    ],
+    "attemptedDirectSources": 0,
+    "newObservedRecords": 0,
+    "newRecentDatedProductRecords": 0,
+    "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-15T15:33:37+00:00",
+    "checkedAt": "2026-12-15T16:19:15+00:00",
     "window": "7d",
     "sources": [
       {
@@ -18995,8 +19008,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-15T15:32:46+00:00",
-        "itemsValidatedAt": "2026-12-15T15:32:46+00:00",
+        "fetchedAt": "2026-12-15T16:18:09+00:00",
+        "itemsValidatedAt": "2026-12-15T16:18:09+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19008,11 +19021,11 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 10,
+        "originalCount": 13,
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 7,
+        "hotSourceMentionCount": 8,
         "status": "original-observed"
       },
       {
@@ -19077,7 +19090,7 @@
         "providers": [
           "AIHOT"
         ],
-        "hotSourceMentionCount": 5,
+        "hotSourceMentionCount": 6,
         "status": "original-observed"
       },
       {
@@ -19169,7 +19182,7 @@
     "policy": "Distinct recent selected original-link pointers in available snapshots, not direct platform access, verified update facts or exhaustive coverage. Hot source-name mentions are separate; zero is no sample observation, not an outage."
   },
   "competitorGapDiagnostics": {
-    "day": "2026-12-15",
+    "day": "2026-12-16",
     "brands": [
       {
         "brand": "Higgsfield",
@@ -19275,10 +19288,10 @@
         "freshOfficialReads": 2,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT"
+          "AIHOT",
+          "AIPick"
         ],
         "gaps": [
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
