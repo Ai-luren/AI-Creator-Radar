@@ -6,13 +6,59 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-16T12:47:49+00:00",
-  "checkedAt": "2026-12-16T12:47:49+00:00",
+  "fetchedAt": "2026-12-16T13:32:38+00:00",
+  "checkedAt": "2026-12-16T13:32:38+00:00",
   "etags": {
-    "items": "W/\"v1-items-d107d935d522fbed\"",
-    "hotTopics": "W/\"v1-hot-445ba16c8603c36a\""
+    "items": "W/\"v1-items-8290c487a167e004\"",
+    "hotTopics": "W/\"v1-hot-cd662261c5d8b94d\""
   },
   "items": [
+    {
+      "id": "vgfq4w7srsir04dd32t34veun",
+      "title": "Jellyfish 数据：编码智能体 PR 等待更久、合并更少，人工把关仍是瓶颈",
+      "originalTitle": "Botsitting Doesn't Scale: Move Engineering Judgment Earlier",
+      "summary": "Jellyfish 工程数据显示，截至 11 月，中位公司 41% 的 pull request 由智能体参与编写，但仅靠 AI 审查、无人工介入就合并的比例不足 1%。智能体提交的 PR 首次人工查看等待时间约多三分之一，合并率约 62%，低于人工提交的约 80%，多数未合并的智能体工作是被忽略而非因质量被拒。作者认为应把工程判断前移，先对工程师本就放行的低风险改动逐步放开自动合并。",
+      "source": {
+        "name": "Tessl 产品与工程实践"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/vgfq4w7srsir04dd32t34veun",
+        "original": "https://tessl.io/blog/botsitting-doesnt-scale-move-engineering-judgment-earlier"
+      },
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "discoveredAt": "2026-12-16T13:24:08.967Z",
+      "category": "tip",
+      "score": 66,
+      "selected": true,
+      "reason": "研发负责人可用团队 PR 数据对比智能体提交与人工提交的等待时长和合并率，再演示把验收标准写进工单前后差异。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/vgfq4w7srsir04dd32t34veun"
+      }
+    },
+    {
+      "id": "mthunzgpw3n73zoksp4qn603k",
+      "title": "Wiz 研究：NemesIIS 漏洞被利用后攻击者在 6000 台 IIS 服务器上执行了什么",
+      "originalTitle": "NemesIIS Aftermath: What Attackers Ran on 6,000 IIS Servers, Seen Without an Agent",
+      "summary": "Wiz Research 用无代理扫描器读取云 VM 磁盘，在约 3200 台云 VM 上发现 NemesIIS（CVE-2026-142748）编译后的攻击载荷，到 12 月 13 日这一数字超过 6000 台。",
+      "source": {
+        "name": "Wiz：Research"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/mthunzgpw3n73zoksp4qn603k",
+        "original": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation"
+      },
+      "publishedAt": "2026-12-15T20:19:30.000Z",
+      "discoveredAt": "2026-12-16T13:03:09.903Z",
+      "category": "industry",
+      "score": 78,
+      "selected": true,
+      "reason": "安全负责人可用 Wiz 的检测思路演示如何从 IIS 服务器磁盘上的编译记录还原攻击者命令，并据此列出需要轮换的密钥清单。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/mthunzgpw3n73zoksp4qn603k"
+      }
+    },
     {
       "id": "dmaskzalsosrcg38j2op8rwf1",
       "title": "实测字节小豆个人助理与网页版豆包的区别",
@@ -656,52 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/jckms76oyndkn5sqtwyaaj0i9"
       }
-    },
-    {
-      "id": "sscuuflwuagwtie4iklz2q5t5",
-      "title": "NVIDIA 发布 Kumo-Labs TLP 表格语言预测模型，将表格上下文学习引入 LLM",
-      "originalTitle": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
-      "summary": "NVIDIA 发布 Kumo-Labs Tabular Language Prediction（TLP）模型，把表格作为 LLM 的新输入模态，结合表格描述与列说明进行预测。",
-      "source": {
-        "name": "Hugging Face Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/sscuuflwuagwtie4iklz2q5t5",
-        "original": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
-      },
-      "publishedAt": "2026-12-15T18:00:53.000Z",
-      "discoveredAt": "2026-12-15T18:04:00.801Z",
-      "category": "ai-models",
-      "score": 62,
-      "selected": true,
-      "reason": "数据团队可用同一张业务表对比只给表格与补充字段说明两种提示，观察少量标注行下分类结果和所需示例行数的差异。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/sscuuflwuagwtie4iklz2q5t5"
-      }
-    },
-    {
-      "id": "qo82thnkyykeducwsuq3mt69z",
-      "title": "Anthropic 将 Salesforce 插件在 Claude 中正式开放",
-      "originalTitle": "Bringing Salesforce into Claude",
-      "summary": "Anthropic 宣布 Salesforce in Claude 插件正式开放，在 Team 和 Enterprise 套餐可用，按用户现有 Salesforce 权限读取账户、商机和销售管道数据。",
-      "source": {
-        "name": "Claude 产品动态"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/qo82thnkyykeducwsuq3mt69z",
-        "original": "https://claude.com/resources/articles/salesforce-in-claude"
-      },
-      "publishedAt": "2026-12-15T00:00:00.000Z",
-      "discoveredAt": "2026-12-15T17:50:31.428Z",
-      "category": "ai-products",
-      "score": 75,
-      "selected": true,
-      "reason": "销售主管可用模拟商机演示 Claude 读取 Salesforce 数据生成晨间简报，再逐条核对阶段、成交日期和跟进任务是否准确。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/qo82thnkyykeducwsuq3mt69z"
-      }
     }
   ],
   "hotTopics": [
@@ -748,46 +748,19 @@
       "signalCount": 0,
       "participantCount": 13,
       "sourceNames": [
+        "The Verge · AI",
         "TikTok · 搜「chatgpt」",
         "公众号 · 差评X.PIN",
         "抖音 · 办公搜「飞书AI会议纪要」",
         "抖音 · 晓辉博士",
         "公众号 · 智东西",
         "TikTok · Riley Brown",
-        "公众号 · 夕小瑶科技说",
-        "TikTok · OpenAI"
+        "公众号 · 夕小瑶科技说"
       ],
-      "latestAt": "2026-12-15T22:56:34.000Z"
+      "latestAt": "2026-12-16T13:00:00.000Z"
     },
     {
       "rank": 3,
-      "id": "fw6idjmwndh1p2nvep3ddv8du",
-      "storyPublicId": "91d485e3-80be-444d-9e5c-ba51d9cdb72f",
-      "title": "DeepSeek 更新 V4.1-Flash-1214 并开放权重",
-      "source": {
-        "name": "公众号 · APPSO"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/fw6idjmwndh1p2nvep3ddv8du",
-        "original": "http://mp.weixin.qq.com/s?__biz=MjM5MjAyNDUyMA==&mid=2651121703&idx=1&sn=4fd5948539dae8d0d27b7e0f25db259a&chksm=bc3fa61d5de9ee1fb54c9cc744e8501233b4d45a3c28b2d534cdf238716906115f00379c3f69&scene=126&sessionid=0#rd",
-        "story": "https://aipick.news/story/91d485e3-80be-444d-9e5c-ba51d9cdb72f"
-      },
-      "sourceCount": 7,
-      "signalCount": 0,
-      "participantCount": 7,
-      "sourceNames": [
-        "Two Minute Papers",
-        "抖音 · 杨博士说AI",
-        "The Decoder",
-        "公众号 · 硅星人Pro",
-        "公众号 · 差评X.PIN",
-        "公众号 · APPSO",
-        "公众号 · 智东西"
-      ],
-      "latestAt": "2026-12-16T10:26:22.000Z"
-    },
-    {
-      "rank": 4,
       "id": "barevysvzfmz71sjtxoa9bt1k",
       "storyPublicId": "54672467-0743-4846-a84d-d555cc9ef39d",
       "title": "豆包发布 Seedance 2.6，新增 Flash 版",
@@ -807,6 +780,32 @@
         "公众号 · 火山引擎"
       ],
       "latestAt": "2026-12-16T07:37:54.000Z"
+    },
+    {
+      "rank": 4,
+      "id": "fw6idjmwndh1p2nvep3ddv8du",
+      "storyPublicId": "91d485e3-80be-444d-9e5c-ba51d9cdb72f",
+      "title": "DeepSeek 更新 V4.1-Flash-1214 并开放权重",
+      "source": {
+        "name": "公众号 · APPSO"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/fw6idjmwndh1p2nvep3ddv8du",
+        "original": "http://mp.weixin.qq.com/s?__biz=MjM5MjAyNDUyMA==&mid=2651121703&idx=1&sn=4fd5948539dae8d0d27b7e0f25db259a&chksm=bc3fa61d5de9ee1fb54c9cc744e8501233b4d45a3c28b2d534cdf238716906115f00379c3f69&scene=126&sessionid=0#rd",
+        "story": "https://aipick.news/story/91d485e3-80be-444d-9e5c-ba51d9cdb72f"
+      },
+      "sourceCount": 6,
+      "signalCount": 0,
+      "participantCount": 6,
+      "sourceNames": [
+        "Two Minute Papers",
+        "抖音 · 杨博士说AI",
+        "The Decoder",
+        "公众号 · 硅星人Pro",
+        "公众号 · 差评X.PIN",
+        "公众号 · APPSO"
+      ],
+      "latestAt": "2026-12-16T10:26:22.000Z"
     },
     {
       "rank": 5,
@@ -945,8 +944,8 @@
       "latestAt": "2026-12-15T08:13:36.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-16T12:47:49+00:00",
-  "hotTopicsValidatedAt": "2026-12-16T12:47:49+00:00",
+  "itemsValidatedAt": "2026-12-16T13:32:38+00:00",
+  "hotTopicsValidatedAt": "2026-12-16T13:32:38+00:00",
   "unchanged": [],
   "errors": []
 }
