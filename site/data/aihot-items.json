@@ -7,8 +7,8 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-16T04:17:48+00:00",
-  "etag": "W/\"v1-items-8cde343eb4747314\"",
+  "fetchedAt": "2026-12-16T10:02:42+00:00",
+  "etag": "W/\"v1-items-1d8a5391eb16c95c\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
@@ -16,6 +16,29 @@
     "nextCursor": "it3.eyJhIjoxNzk3Mjg3MTY1MzkxLCJpIjoiaWZmaWRncDl0c3JvN3VmMTQwMG5xMGtsMCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "fhgfnjaowuz2vla2xx2bc0c83",
+      "title": "Wiz Research 剖析 NemesIIS（CVE-2026-142748）：无代理追踪 6,000 台被攻陷 IIS 服务器上的智能体攻击",
+      "originalTitle": "NemesIIS Aftermath: What Attackers Ran on 6,000 IIS Servers, Seen Without an Agent",
+      "summary": "Wiz Research 在 NemesIIS（CVE-2026-142748）12 月 8 日披露数小时内即出现野外利用后，用无代理扫描器在 12 月 13 日前发现超过 6,000 台云 VM 上留有已编译的恶意载荷。",
+      "source": {
+        "name": "Wiz：Research（安全研究）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/fhgfnjaowuz2vla2xx2bc0c83",
+        "original": "https://www.wiz.io/blog/nemesiis-aftermath-agentless-post-exploitation"
+      },
+      "publishedAt": "2026-12-15T20:19:30.000Z",
+      "discoveredAt": "2026-12-16T09:55:21.803Z",
+      "category": "industry",
+      "score": 77,
+      "selected": true,
+      "reason": "基于无代理扫描的一手数据分析，展示了攻击者如何用 AI 智能体在数小时内攻陷数千台 IIS 服务器，以及机器密钥窃取为何让补丁失效。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/fhgfnjaowuz2vla2xx2bc0c83"
+      }
+    },
     {
       "id": "e05s6quu3bbp42v0fvosnflpv",
       "title": "Google Labs 的 Josh Woodward：新 Gemini 智能体修复两个 bug 后开始全速放量",
@@ -61,47 +84,6 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/p5pt633ifle576smo30507j8c"
       }
-    },
-    {
-      "id": "h8suza3tzbqp8gv5funfjlddp",
-      "title": "Gemini API 发布 Gemini Decision 2，Lyria 4 正式商用并停用 Lyria RealTime",
-      "originalTitle": "December 15, 2026",
-      "summary": "Gemini API 于 12 月 15 日发布 Gemini Decision 2，与 Gemini Decision 1 并列上线 Decisions API（v1beta），可评估文本、图像、视频、音频和 PDF，零输出 token 返回 yes/no（noul）概率与分数置信度。",
-      "source": {
-        "name": "Gemini API：更新日志（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/h8suza3tzbqp8gv5funfjlddp",
-        "original": "https://ai.google.dev/gemini-api/docs/changelog#12-15-2026"
-      },
-      "publishedAt": "2026-12-15T00:00:00.000Z",
-      "discoveredAt": "2026-12-16T01:14:46.863Z",
-      "category": "ai-products",
-      "score": 61,
-      "selected": true,
-      "reason": "原文给出 Lyria 4 的定价、音频规格和多轮编辑能力，并明确了 Lyria RealTime 停用后的迁移去向，方便开发者调整现有调用。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/h8suza3tzbqp8gv5funfjlddp"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "gemini",
-          "modelVersionId": "gemini-decision-2",
-          "matchedName": "Gemini Decision 2"
-        },
-        {
-          "modelFamilyId": "lyria",
-          "modelVersionId": "lyria-4",
-          "matchedName": "Lyria 4"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "lyria",
-          "matchedName": "Lyria RealTime"
-        }
-      ]
     },
     {
       "id": "yyr707hbxgm6j576jf2ogtcbj",
@@ -770,6 +752,5 @@
       }
     }
   ],
-  "itemsValidatedAt": "2026-12-16T09:17:39+00:00",
-  "checkedAt": "2026-12-16T09:17:39+00:00"
+  "itemsValidatedAt": "2026-12-16T10:02:42+00:00"
 }
