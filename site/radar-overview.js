@@ -122,9 +122,10 @@ var OVERVIEW_NEXT_STEP={
  'midjourney-v9':'先用现有提示词做一组小样，检查画面文字和小物件，不急着换默认生产流程。'
 };
 function overviewDecisionEvidence(now,verifiedReleases){
- if(typeof canonicalRadarEvents!=='function')return verifiedReleases;
- var order={'api-availability':0,'platform-integration':1,'release':2,'preview':3};
- return canonicalRadarEvents(state.modelReleaseData,state.appUpdates).filter(function(event){
+ var items=(state.canonicalEvents||{}).items;
+ if(!Array.isArray(items))return verifiedReleases;
+ var order={'api-availability':0,'platform-integration':1,'release':2,'model-update':3,'preview':4};
+ return items.filter(function(event){
   return Object.prototype.hasOwnProperty.call(order,event.stage)&&withinDays(event.day,7,now);
  }).sort(function(a,b){return String(b.day).localeCompare(String(a.day))||order[a.stage]-order[b.stage]}).map(function(event){
   return Object.assign({},event,{eventKey:event.id,modelName:event.title,publishedAt:event.day,url:event.sourceUrl,vendor:event.platform||event.sourceName||'',versions:[event]});
