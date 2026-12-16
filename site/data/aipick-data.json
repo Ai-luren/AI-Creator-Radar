@@ -6,13 +6,59 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-16T18:47:50+00:00",
-  "checkedAt": "2026-12-16T18:47:50+00:00",
+  "fetchedAt": "2026-12-16T19:32:46+00:00",
+  "checkedAt": "2026-12-16T19:32:46+00:00",
   "etags": {
-    "items": "W/\"v1-items-42d0347d400e5ca4\"",
-    "hotTopics": "W/\"v1-hot-0ed8745c1299571c\""
+    "items": "W/\"v1-items-66b24d155fa7f956\"",
+    "hotTopics": "W/\"v1-hot-f0b18a0b69acdc3d\""
   },
   "items": [
+    {
+      "id": "mulufl7nisne82dctep5c093f",
+      "title": "vLLM-GR 在 TikTok 生产环境服务 OneTrans 的设计实践",
+      "originalTitle": "vLLM-GR in Production: Serving OneTrans at TikTok",
+      "summary": "vLLM-GR 团队与 TikTok 电商团队介绍了在生产环境用 vLLM-GR 服务 OneTrans 检索模型的设计选择，包括低开销请求路径、偏向前缀缓存复用的路由和带过载保护的批处理。",
+      "source": {
+        "name": "vLLM 官方博客"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/mulufl7nisne82dctep5c093f",
+        "original": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving"
+      },
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "discoveredAt": "2026-12-16T19:04:42.092Z",
+      "category": "tip",
+      "score": 60,
+      "selected": true,
+      "reason": "技术负责人可用压测曲线演示批处理队列在过载时如何拖垮 P99，再对比 LIFO 调度与超时淘汰两种策略的取舍。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/mulufl7nisne82dctep5c093f"
+      }
+    },
+    {
+      "id": "d117uuol1ys6nun932u46ngev",
+      "title": "LangChain 发布 raven-1 轨迹模型，用于评估智能体运行轨迹",
+      "originalTitle": "raven-1: a model for evaluating agent trajectories",
+      "summary": "LangChain 发布 raven-1，一种专门评估智能体轨迹的 Trajectory Model，可分析数百万 token 的轨迹、一次回答多个评估问题并指出答案对应的证据位置。",
+      "source": {
+        "name": "LangChain：Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/d117uuol1ys6nun932u46ngev",
+        "original": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories"
+      },
+      "publishedAt": "2026-12-15T16:00:00.000Z",
+      "discoveredAt": "2026-12-16T18:49:41.098Z",
+      "category": "ai-models",
+      "score": 72,
+      "selected": true,
+      "reason": "运营团队可用模拟的智能体运行记录演示 raven-1 如何一次回答多个评估问题并定位证据，再核对人工抽查是否漏掉卡死或工具失败。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/d117uuol1ys6nun932u46ngev"
+      }
+    },
     {
       "id": "f4zljgoww7t394m2arxchscvg",
       "title": "Google 发布 ADK for Java 2.0，为 JVM 智能体引入图工作流",
@@ -656,52 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/zzjoohs1ghdfltf7psk0bl8w7"
       }
-    },
-    {
-      "id": "gdlf1xi51lrd3zjxy44kh6yzi",
-      "title": "OpenRouter 将 Decisions API 升级至 v1，判断与抽取合并为单一端点",
-      "originalTitle": "Decisions API v1: Decisions and Extractions, one endpoint",
-      "summary": "OpenRouter 将 Decisions API 升级至 v1，把判断类问题和抽取类问题合并到 POST /api/v1/decisions 单一端点，一次请求、一个 schema、一张账单完成。",
-      "source": {
-        "name": "OpenRouter 官方博客"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/gdlf1xi51lrd3zjxy44kh6yzi",
-        "original": "https://openrouter.ai/blog/announcements/decisions-api-v1/"
-      },
-      "publishedAt": "2026-12-15T00:00:00.000Z",
-      "discoveredAt": "2026-12-15T20:11:31.539Z",
-      "category": "ai-products",
-      "score": 75,
-      "selected": true,
-      "reason": "财务团队可用同一张模拟发票演示一次请求同时判断是否为发票并抽取金额、付款条款，再核对返回的置信度与证据片段。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/gdlf1xi51lrd3zjxy44kh6yzi"
-      }
-    },
-    {
-      "id": "p3vqhetswekgrdcdlriatbsf4",
-      "title": "反重力必装 8 个 MCP 插件：办公、做网页与写代码各装哪些",
-      "originalTitle": "反重力必装 8个插件mcp 反重力必装的8个插件，办公装Workspace、Notion、飞书，做网页做产品装Chrome DevTools、Figma、Firebase、Vercel，写代码再加个GitHub。 #抖音精选app知识充电站 #抖音精选app征稿中 #抖音前沿科技首发计划 #AI新星计划 #vibecoding大赏",
-      "summary": "作者推荐给谷歌反重力装 8 个 MCP 插件，办公用 Workspace、Notion、飞书，做网页和产品用 Chrome DevTools、Figma、Firebase、Vercel，写代码再加 GitHub。",
-      "source": {
-        "name": "抖音 · 办公搜「Kimi Work办公插件」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/p3vqhetswekgrdcdlriatbsf4",
-        "original": "https://www.douyin.com/video/7719470502770674995"
-      },
-      "publishedAt": "2026-12-15T10:08:11.000Z",
-      "discoveredAt": "2026-12-15T20:10:04.795Z",
-      "category": "tip",
-      "score": 58,
-      "selected": true,
-      "reason": "办公团队可演示给反重力装上 Workspace、Notion、飞书插件，用一句话总结邮件、列日程、建文档，再核对输出是否准确。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/p3vqhetswekgrdcdlriatbsf4"
-      }
     }
   ],
   "hotTopics": [
@@ -802,6 +802,27 @@
     },
     {
       "rank": 5,
+      "id": "b1scuv7w204jhuzel32ozmt81",
+      "storyPublicId": "09af5238-0d19-41d4-aee4-9814f02b1483",
+      "title": "即梦短剧工作室预告徐艺洋AI短剧12月17日上线",
+      "source": {
+        "name": "抖音 · 话题 #即梦AI"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/b1scuv7w204jhuzel32ozmt81",
+        "original": "https://www.douyin.com/video/7719844909909364006",
+        "story": "https://aipick.news/story/09af5238-0d19-41d4-aee4-9814f02b1483"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "抖音 · 话题 #即梦AI"
+      ],
+      "latestAt": "2026-12-16T10:41:37.000Z"
+    },
+    {
+      "rank": 6,
       "id": "fw6idjmwndh1p2nvep3ddv8du",
       "storyPublicId": "91d485e3-80be-444d-9e5c-ba51d9cdb72f",
       "title": "DeepSeek 更新 V4.1-Flash-1214 并开放权重",
@@ -826,7 +847,7 @@
       "latestAt": "2026-12-16T10:26:22.000Z"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "id": "prmgk9rbz763g5bd6w2e7egtu",
       "storyPublicId": "1117f082-7f08-49eb-94ae-0de3c7cc536a",
       "title": "豆包工作模式演示一句话部署 GitHub 桌宠",
@@ -848,7 +869,7 @@
       "latestAt": "2026-12-15T13:44:45.000Z"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "id": "k16056ccksk0we5vqtbzpmee5",
       "storyPublicId": "2640391c-9cde-4d54-aaae-83ec08b8589c",
       "title": "抖音教程分享豆包接入Excel自动制表方法",
@@ -870,7 +891,7 @@
       "latestAt": "2026-12-16T02:06:36.000Z"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "id": "ucr77q2g2k0u0marsao7sfkl7",
       "storyPublicId": "eef255d7-6b77-47b4-83dd-9adb65c5f3a7",
       "title": "Google与FTC和解：支付10亿美元并允许学校关闭AI搜索功能",
@@ -893,57 +914,32 @@
       "latestAt": "2026-12-16T18:20:59.000Z"
     },
     {
-      "rank": 9,
-      "id": "rlqh7xkuyjwhqngf67gnz5m69",
-      "storyPublicId": "3dd2de98-313b-45f0-971e-f13c54d3af78",
-      "title": "Google DeepMind 发布 Gemini Decision 2 决策模型",
+      "rank": 10,
+      "id": "m0vyeswuzfv3s7s3nvc1exmhm",
+      "storyPublicId": "e046b03a-c4fd-4009-834a-c5932df6b565",
+      "title": "即梦与Recraft接入PixVerse V7，支持60秒长视频",
       "source": {
-        "name": "Google DeepMind"
+        "name": "抖音 · 话题 #即梦AI"
       },
       "links": {
-        "aihot": "https://aipick.news/items/rlqh7xkuyjwhqngf67gnz5m69",
-        "original": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
-        "story": "https://aipick.news/story/3dd2de98-313b-45f0-971e-f13c54d3af78"
+        "aihot": "https://aipick.news/items/m0vyeswuzfv3s7s3nvc1exmhm",
+        "original": "https://www.douyin.com/video/7719211017452014863",
+        "story": "https://aipick.news/story/e046b03a-c4fd-4009-834a-c5932df6b565"
       },
       "sourceCount": 4,
       "signalCount": 0,
       "participantCount": 4,
       "sourceNames": [
-        "公众号 · 智东西",
-        "抖音 · 办公搜「Gemini邮件助手」",
-        "Hacker News · AI 高分帖",
-        "Google DeepMind"
+        "发布页 · Recraft",
+        "公众号 · 差评X.PIN",
+        "公众号 · 新智元",
+        "抖音 · 话题 #即梦AI"
       ],
-      "latestAt": "2026-12-16T02:40:19.000Z"
-    },
-    {
-      "rank": 10,
-      "id": "jl4sgevqul2p2l2q79ds8pfk3",
-      "storyPublicId": "657827f1-d211-4d8d-a30c-49dc52031dc4",
-      "title": "可灵4.5预览版内测：单次最长45秒，演示引热议",
-      "source": {
-        "name": "抖音 · 话题 #可灵AI"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/jl4sgevqul2p2l2q79ds8pfk3",
-        "original": "https://www.douyin.com/video/7719189379624815915",
-        "story": "https://aipick.news/story/657827f1-d211-4d8d-a30c-49dc52031dc4"
-      },
-      "sourceCount": 6,
-      "signalCount": 0,
-      "participantCount": 6,
-      "sourceNames": [
-        "TikTok · 搜「kling」",
-        "抖音 · 话题 #可灵AI",
-        "公众号 · APPSO"
-      ],
-      "latestAt": "2026-12-16T00:33:32.000Z"
+      "latestAt": "2026-12-16T19:07:17.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-16T18:47:50+00:00",
-  "hotTopicsValidatedAt": "2026-12-16T18:47:50+00:00",
-  "unchanged": [
-    "items"
-  ],
+  "itemsValidatedAt": "2026-12-16T19:32:46+00:00",
+  "hotTopicsValidatedAt": "2026-12-16T19:32:46+00:00",
+  "unchanged": [],
   "errors": []
 }
