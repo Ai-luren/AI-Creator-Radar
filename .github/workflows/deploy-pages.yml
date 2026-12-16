@@ -68,6 +68,7 @@ jobs:
       - name: Record revision in the deployment artifact
         if: inputs.force || steps.publication.outputs.publication_status != 'current'
         run: |
+          node site/radar-canonical-events.js > site/data/canonical-events.json
           python scripts/publication_guard.py --write-marker
           echo "Publishing $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - name: Configure GitHub Pages

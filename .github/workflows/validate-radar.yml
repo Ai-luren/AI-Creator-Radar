@@ -39,7 +39,7 @@ jobs:
       - name: Validate refresh planning on production snapshots (read only)
         run: python scripts/plan_refresh.py --event schedule --output /tmp/radar-plan.txt
       - name: Validate JavaScript tests
-        run: node --test tests/test_scheduler_worker.mjs tests/test_deploy_verified_pages.cjs
+        run: node --test tests/test_scheduler_worker.mjs tests/test_deploy_verified_pages.cjs tests/canonical-events.test.cjs tests/model-library-taxonomy.test.cjs tests/test_arena_boards.mjs tests/test_overview.mjs
       - name: Validate model references and evidence
         run: |
           python scripts/audit_radar_system.py

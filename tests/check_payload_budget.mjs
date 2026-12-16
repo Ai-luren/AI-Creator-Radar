@@ -25,9 +25,11 @@ export function checkPayloadBudget(directory=root){
  const creatorBytes=creatorScripts.reduce((n,name)=>{const size=fs.statSync(path.join(directory,'site',name)).size;assert.ok(size>0,'creator script empty: '+name);return n+size},0);
  assert.ok(creatorBytes<=CREATOR_LIMIT,'creator scripts exceed 260 KiB; review intelligence payload growth');
  const overviewBytes=OVERVIEW_FILES.reduce((n,f)=>n+fs.statSync(path.join(directory,'site/data',f)).size,0);
- console.log('BUDGET HTML '+htmlBytes+' + CSS '+cssBytes+' + JS '+jsBytes+' / '+HTML_LIMIT+' bytes; overview JSON '+overviewBytes+' / '+OVERVIEW_LIMIT+' bytes');
+ const canonical=path.join(directory,'site/data/canonical-events.json');
+ const canonicalBytes=fs.existsSync(canonical)?fs.statSync(canonical).size:0;
+ console.log('BUDGET HTML '+htmlBytes+' + CSS '+cssBytes+' + JS '+jsBytes+' / '+HTML_LIMIT+' bytes; overview JSON '+(overviewBytes+canonicalBytes)+' / '+OVERVIEW_LIMIT+' bytes');
  assert.ok(htmlBytes+cssBytes+jsBytes<=HTML_LIMIT,'HTML + CSS + JS exceeds 320 KiB; review initial payload growth');
- assert.ok(overviewBytes<=OVERVIEW_LIMIT,'overview snapshots exceed 256 KiB; review data growth');
+ assert.ok(overviewBytes+canonicalBytes<=OVERVIEW_LIMIT,'overview snapshots exceed 256 KiB; review data growth');
  return {htmlBytes,cssBytes,jsBytes,creatorBytes,overviewBytes};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))checkPayloadBudget();

@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -10,6 +11,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const html=fs.readFileSync(path.join(root,'site/index.html'),'utf8');
 const scriptFiles=Array.from(html.matchAll(/<script src="([a-z0-9-]+\.js)"><\/script>/g),m=>m[1]);
 const activeScripts=scriptFiles.map(name=>fs.readFileSync(path.join(root,'site',name),'utf8'));
+const canonicalFixture=JSON.parse(execFileSync(process.execPath,[path.join(root,'site/radar-canonical-events.js')],{encoding:'utf8'}));
 const runtimeSource=html+'\n'+activeScripts.join('\n');
 // Render historical snapshots deterministically, not against the runner's wall clock.
 const releaseSnapshot=JSON.parse(fs.readFileSync(path.join(root,'site/data/model-releases-30d.json'),'utf8'));
@@ -25,11 +27,12 @@ function setup({query='',fail=[],defer,override,now=snapshotTime}={}){
   return nodes.get(id);
  }
  const location={search:query,protocol:'https:'};const entries=[];let cursor=-1;const history={state:null,replaceState(s,_,url){this.state=s;location.search=url.split('#')[0];if(cursor<0){entries.push({state:s,url});cursor=0}else entries[cursor]={state:s,url}},pushState(s,_,url){entries.splice(cursor+1);entries.push({state:s,url});cursor++;this.state=s;location.search=url},back(){if(cursor>0){cursor--;this.state=entries[cursor].state;location.search=entries[cursor].url;vm.runInContext('restoreNavigation(window.history.state)',ctx)}}};
- const ctx=vm.createContext({URL,URLSearchParams,Intl,Date:SnapshotDate,console,location,window:{location,history,scrollY:0,scrollTo(x,y){this.scrollY=y}},document:{querySelectorAll(){return []},getElementById:node,addEventListener(){}},localStorage:{getItem(){return null}},fetch:async url=>{
+ const ctx=vm.createContext({URL,URLSearchParams,Intl,Date:SnapshotDate,console,location,window:{location,history,scrollY:0,scrollTo(x,y){this.scrollY=y}},document:{querySelectorAll(){return []},getElementById:node,addEventListener(){},createElement(){return {}},head:{appendChild(script){vm.runInContext(fs.readFileSync(path.join(root,'site',script.src),'utf8'),ctx,{filename:script.src});script.onload()}}},localStorage:{getItem(){return null}},fetch:async url=>{
   const name=url.split('/').pop().split('?')[0];requested.push(name);
   if(defer)await defer(name);
   if(override){const result=override(name);if(result)return result}
   if(fail.includes(name))return {ok:false,status:503};
+  if(name==='canonical-events.json')return {ok:true,json:async()=>canonicalFixture};
   return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,'site/data',name),'utf8'))};
  }});
  for(const [index,name] of scriptFiles.entries()){
@@ -77,12 +80,12 @@ test('briefing source links are explicit; adjacent headlines do not become origi
  const out=run("JSON.stringify(briefArticleLinks({title:'A',links:[{label:'B',url:'https://example.com/b'},{label:'原文',url:'https://example.com/a'},{label:'A',url:'https://example.com/item'}]}))");
  assert.deepEqual(JSON.parse(out),[{url:'https://example.com/a',label:'原文'},{url:'https://example.com/item',label:'资讯条目'}]);
 });
-test('overview loads only five snapshots; other routes load on demand and reuse requests',async()=>{
+test('overview loads only six verified snapshots; other routes load on demand and reuse requests',async()=>{
  let release;const blocker=new Promise(r=>release=r);
  const {run,node,requested}=setup({defer:name=>name==='models.json'?blocker:Promise.resolve()});
  await run('loadData()');
  assert.equal(run('state.overviewReady'),true);assert.equal(run('state.dataReady'),true);
- assert.equal(requested.length,5);assert.ok(!requested.includes('models.json'));assert.ok(!requested.includes('unified-rankings.json'));
+ assert.equal(requested.length,6);assert.ok(!requested.includes('models.json'));assert.ok(!requested.includes('unified-rankings.json'));
  assert.match(node('content').innerHTML,/今日概览/);
  run("setView('models')");assert.match(node('content').innerHTML,/正在加载模型库/);
  const done=run('ensureViewData()');release();await done;
@@ -515,7 +518,7 @@ test('briefings load only the three current snapshots and never request retired 
 
 test('overview release links use exact IDs, preserve grouped family and lazy loading',async()=>{
  const {run,node,requested}=setup();await run('loadData()');
- assert.equal(requested.length,5);
+ assert.equal(requested.length,6);
  assert.ok(!requested.includes('models.json'));
  run("state.modelReleaseData={items:[],pending:[],windowEnd:chinaDay(new Date())};state.modelReleases=[{id:'one',modelFamilyId:'seedance',modelVersionId:'seedance-2-0',modelName:'Seedance 2.0',category:'video',vendor:'ByteDance',publishedAt:chinaDay(new Date()),url:'https://example.com/release'}];render()");
  assert.match(node('content').innerHTML,/data-model-open="seedance" data-model-version="seedance-2-0"/);
@@ -645,7 +648,7 @@ test('innovation page reads existing snapshots lazily and separates facts, theme
  run("state.query='does-not-exist';render()");assert.match(node('content').innerHTML,/暂无符合规则/);
 });
 test('innovation opportunities do not alter overview loading or promote missing dates and repository-only context',async()=>{
- const {run,requested}=setup();await run('loadData()');assert.equal(requested.length,5);
+ const {run,requested}=setup();await run('loadData()');assert.equal(requested.length,6);
  const rows=run("innovationOpportunityRows({releases:[],app:{events:[]},batches:[{name:'AIHOT',items:[{title:'角色一致性',selected:true,category:'tip',discoveredAt:'2026-11-28',links:{original:'https://example.org/undated'}}]}],repos:{items:[{repo:'maker/whitebox',name:'白模预演',url:'https://github.com/maker/whitebox',research:{review:'readme-reviewed'}}]}},Date.now()).length");
  assert.equal(rows,0);
 });
@@ -1512,7 +1515,7 @@ test('daily research focus displays bounded dated official summaries without new
  run('state.modelReleaseData.researchFocus='+JSON.stringify({asOf:'2026-11-29',competitorUpdates:[{brand:'LibTV',title:'Reference Layout',day:'2026-11-28',sourceUrl:'https://example.org/official',basis:'在创作画布中保存和复用相机布局。'}]})+';render()');
  assert.match(node('content').innerHTML,/在创作画布中保存和复用相机布局/);
  assert.match(node('content').innerHTML,/https:\/\/example.org\/official/);
- assert.equal(requested.length,5);
+ assert.equal(requested.length,6);
  run("state.modelReleaseData.researchFocus.asOf='2026-11-01';render()");
  assert.doesNotMatch(node('content').innerHTML,/在创作画布中保存和复用相机布局/);
 });
@@ -1533,7 +1536,7 @@ test('compact daily research prioritizes one experiment, folds other evidence an
  assert.match(section,/图像新增4K分辨率选项/);assert.match(section,/对白翻译并生成可编辑副本/);
  for(const view of ['competitors','innovation','cases'])assert.ok(section.includes('data-briefing-target="'+view+'"'));
  assert.match(section,/data-release-window-target="7"/);assert.match(section,/规则匹配 · 待验证/);
- assert.equal(requested.length,5);
+ assert.equal(requested.length,6);
 });
 
 test('daily research experiment is anchored to a recent explicit capability and adds no fetch',async()=>{
@@ -1548,7 +1551,7 @@ test('daily research experiment is anchored to a recent explicit capability and 
  assert.match(node('content').innerHTML,/data-copy-research-brief/);
  assert.match(node('content').innerHTML,/原文：https:\/\/example.org\/official/);
  assert.match(node('content').innerHTML,/未实测不填写提升数值/);
- assert.equal(requested.length,5);
+ assert.equal(requested.length,6);
  run("state.modelReleaseData.researchFocus.asOf='2026-11-01';render()");
  assert.doesNotMatch(node('content').innerHTML,/验证多模态 Agent 意图路由/);
  assert.doesNotMatch(node('content').innerHTML,/展开并复制今日实验任务单/);
@@ -1568,7 +1571,7 @@ test('real production capability descriptions all yield bounded copyable experim
  for(const title of titles)assert.ok(section.includes(title),title);
  assert.match(section,/其余近期官方记录 · 3 条/);
  assert.match(section,/非编辑区域保留/);
- assert.equal(requested.length,5);
+ assert.equal(requested.length,6);
  assert.equal(run("dailyResearchExperiment([{basis:'仅支持超分，将图片输出放大到4K选项',sourceUrl:'https://example.org/official'}])"),null);
  assert.equal(run("dailyResearchExperiment([{basis:'支持视频4K输出和局部编辑',sourceUrl:'https://example.org/official'}])"),null);
 });
@@ -1606,9 +1609,19 @@ test('creative case research handoff is specific but does not invent viewed foot
  const html=run('creativeDemandMarkup('+JSON.stringify(batches)+',Date.now())');assert.match(html,/复制研发任务单/);assert.match(html,/先看片/);
 });
 
+test('rankings renderer is loaded only when visiting rankings',async()=>{
+ const {run,node}=setup();
+ assert.doesNotMatch(html,/<script src="radar-rankings.js"/);
+ assert.equal(run('typeof rankingsPage'),'undefined');
+ await run('loadData()');
+ assert.equal(run('typeof rankingsPage'),'undefined');
+ run("setView('rankings')"); await run('ensureViewData()');
+ assert.equal(run('typeof rankingsPage'),'function');
+ assert.match(node('content').innerHTML,/创作者能力参考榜/);
+});
 test('model research pages use separate loaded scripts and retain shared entry points',()=>{
  const {run}=setup();
- for(const [name,entry] of [['radar-releases.js','recentReleasesPage'],['radar-models.js','modelPage'],['radar-rankings.js','rankingsPage']]){
+ for(const [name,entry] of [['radar-releases.js','recentReleasesPage'],['radar-models.js','modelPage']]){
   assert.ok(html.includes('<script src="'+name+'"></script>'),name);
   assert.equal(run('typeof '+entry),'function',entry);
  }
@@ -1724,4 +1737,32 @@ test('a live release detail fetches the missing catalog family once on demand',a
  assert.equal(requested.filter(n=>n==='models.json').length,2);
  assert.equal(run('state.selectedModelId'),familyId);
  assert.equal(run('state.selectedVersionId'),versionId);
+});
+
+test('decision shortlist keeps at most three actionable, sourced, usable changes',()=>{
+ const v=setup();
+ v.run(`var mockEvidence=(key,overrides={})=>Object.assign({category:'video',modelName:key,summary:'可按时间控制',publishedAt:'2026-12-15',access:'官方已开放',url:'https://example.com/'+key,eventKey:key,versions:[{modelVersionId:key}]},overrides);`);
+ const f=(expr)=>v.run('overviewActionableEvents('+expr+').length');
+ assert.equal(f("['pixverse-v7','lyria-4','gpt-6-3-astra','nano-banana-3'].map(key=>mockEvidence(key))"),3);
+ assert.equal(f("[mockEvidence('pixverse-v7'),mockEvidence('pixverse-v7')]"),1);
+ for(const override of ["access:''","access:'API 尚未开放'","url:''","verified:false","stage:'announcement'"]){
+  assert.equal(f("[mockEvidence('pixverse-v7',{"+override+"})]"),0);
+ }
+ assert.equal(f("[mockEvidence('unknown')]"),0);
+});
+
+test('task guide states that shot comparison is a proposed test, not a measured result',()=>{
+ const v=setup();
+ const view=v.run('overviewPage()');
+ for(const task of ['人物一致性','镜头站位','对白与节奏','21:9','不是实测结果'])assert.ok(view.includes(task),task);
+ assert.ok(view.indexOf('今天值得做')<view.indexOf('近 7 天 · 新模型发布'));
+});
+
+test('canonical API evidence uses canonical wording and dated official source, not the raw release list',()=>{
+ const v=setup({now:'2026-12-16T10:00:00+08:00'});
+ v.run(`state.canonicalEvents={items:[{id:'api',day:'2026-12-16',stage:'api-availability',category:'video',title:'Canonical API title',summary:'接口只开放文生视频',access:'北京区可用',sourceUrl:'https://example.com/canonical',modelVersionId:'pixverse-v7'}]};`);
+ const selected=v.run('overviewDecisionEvidence(new Date(),[])');
+ assert.equal(selected[0].modelName,'Canonical API title');
+ assert.equal(selected[0].url,'https://example.com/canonical');
+ assert.match(v.run('overviewPage()'),/Canonical API title/);
 });

@@ -1,9 +1,24 @@
 // Page dispatch, delegated interactions, navigation and accessibility.
+var RANKING_VIEWS=[['video','视频'],['image','图像'],['coding','编程'],['music','音乐生成'],['tts','语音合成'],['audio-other','综合音频']];
+var rankingRendererState='';
+function loadRankingRenderer(){
+ if(rankingRendererState)return;
+ rankingRendererState='loading';
+ var script=document.createElement('script');
+ script.src='radar-rankings.js';
+ script.onload=function(){rankingRendererState=typeof rankingsPage==='function'?'ready':'error';if(state.view==='rankings')render()};
+ script.onerror=function(){rankingRendererState='error';script.remove();if(state.view==='rankings')render()};
+ document.head.appendChild(script);
+}
 function render(){
  var previousTable=content.querySelector('.model-table-wrap'),tableScroll=previousTable?{top:previousTable.scrollTop,left:previousTable.scrollLeft}:null;
  document.querySelectorAll('#sidebar [data-view]').forEach(function(b){var active=b.dataset.view===state.view;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  document.getElementById('crumbTitle').textContent=labels[state.view]||'今日概览';
  state.dataReady=dataReadyFor(currentDataKeys());if(!state.dataReady){content.innerHTML='<div class="empty" role="status">正在加载'+esc(labels[state.view])+'…</div>';ensureViewData();return}
+ if(state.view==='rankings'&&typeof rankingsPage!=='function'){
+  content.innerHTML='<div class="empty" role="status">'+(rankingRendererState==='error'?'能力榜单加载失败，请刷新重试。':'正在加载能力榜单…')+'</div>';
+  loadRankingRenderer();return;
+ }
  if(state.view==='overview')content.innerHTML=overviewPage();
  else if(state.view==='today')content.innerHTML=timelinePage();
  else if(state.view==='models')content.innerHTML=modelPage();

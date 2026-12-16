@@ -1,5 +1,29 @@
+// Verified public snapshot; ranks and score scales belong to the original Arena.
+function creatorArenaReferences(view){
+ var imageRows=[[1,'Seedream 5.5','1055±15','58.0%'],[2,'Nano Banana 3','1051±18','57.5%'],[3,'Seedream 5.0 Pro','1015±17','53.5%'],[4,'Nano Banana 2.1','1005±18','51.4%'],[5,'GPT Image 2.6 Sunburst','983±15','49.7%']];
+ var libVideoRows=[[1,'HappyWan','1119.5±29','67.7%'],[2,'Seedance 2.5','1103.6±28','65.0%'],[3,'MAGI-2','1002.9±23','51.2%'],[4,'Seedance 2.0','1002.1±23','51.1%'],[5,'PixVerse V7','988.6±16','48.3%']];
+ function arenaTop(rows,label){return '<details><summary>展开原榜前五</summary><div class="rank-table-wrap" role="region" tabindex="0" aria-label="'+label+'"><table class="rank-table"><thead><tr><th scope="col">原榜</th><th scope="col">模型</th><th scope="col">原榜分数</th><th scope="col">胜率</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>#'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('')+'</tbody></table></div></details>'}
+ if(view==='image')return '<section class="rank-board-nav creator-arena-references" aria-label="图像竞技场原榜"><h2>图像竞技场原榜</h2><div class="rank-video-dual"><div><h3>Higgsfield Arena</h3><p>2026-12-16 官方图像总榜快照 · 43,413 票（图像榜）</p>'+arenaTop(imageRows,'Higgsfield 图像原榜快照')+'<p><a href="https://higgsfield.ai/arena" target="_blank" rel="noopener noreferrer">打开原站并选择 Image ↗</a></p></div><div><h3>LibTV Arena</h3><p>官方 Arena 目前仅确认视频榜，没有可核对的图像榜。</p><p><a href="https://www.libtv.com/arena" target="_blank" rel="noopener noreferrer">查看官方 Arena ↗</a></p></div></div></section>';
+ var rows=[
+  [1,'Happy Wan','1176±7','68.7%','54,562'],
+  [2,'Seedance 2.5','1121±8','58.0%','49,379'],
+  [null,'Kling 4.5 Preview','1100±18','64.5%','6,840'],
+  [3,'Seedance 2.0','1018±6','52.4%','60,288'],
+  [4,'MAGI-2','1015±6','50.4%','60,358'],
+  [5,'Wan 3.0','950±6','48.4%','60,297'],
+  [6,'FLUX 3.1 Video','932±13','43.0%','19,610'],
+  [7,'Kling 4.0','879±7','43.9%','60,081'],
+  [8,'MiniMax H3','808±8','31.0%','59,383']
+ ];
+ var source=function(url){return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">打开官方原榜 ↗</a>'};
+ var body=rows.map(function(r){return '<tr><td>'+(r[0]?'#'+r[0]:'—')+'</td><td>'+esc(r[1])+(r[0]?'':' · 仅文生视频')+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td></tr>'}).join('');
+ return '<section class="rank-board-nav creator-arena-references" aria-label="创作者竞技场对照"><h2>创作者竞技场对照</h2><p>先按同类任务看，不合成总分。题库、投票者和参赛版本不同；刊例价只作为成本参考。</p><div class="rank-video-dual">'+
+ '<div><h3>Higgsfield Arena</h3><p>2026-12-16 官方视频总榜快照 · 215,399 票（全榜）</p><p>可看一致性、参考保持、运镜与口型同步；盲测人类偏好。</p><p>'+source('https://higgsfield.ai/arena')+'</p>'+
+ '<details><summary>展开原榜名次、分数和票数</summary><p>保留总榜表原序号。限定文生视频的预览条目没有总榜序号；票数不是独立评审人数。</p><div class="rank-table-wrap" role="region" tabindex="0" aria-label="Higgsfield 官方快照"><table class="rank-table"><thead><tr><th scope="col">原榜</th><th scope="col">模型</th><th scope="col">原榜分数</th><th scope="col">胜率</th><th scope="col">对战票数</th></tr></thead><tbody>'+body+'</tbody></table></div></details></div>'+
+ '<div><h3>LibTV Arena</h3><p>2026-12-16 官方视频总榜快照 · 3,956 有效票（平台当时所示）</p><p>可查画面一致性、参考保持、镜头与运镜；声音效果和口型同步不是同一指标。创作者出题、专业创作者双向匿名评审。</p><p>'+source('https://www.libtv.com/arena')+'</p>'+arenaTop(libVideoRows,'LibTV 视频原榜快照')+'</div></div></section>';
+}
+
 // Unified capability leaderboard presentation; no new score or ranking calculation.
-var RANKING_VIEWS=[['video','视频'],['image','图像'],['coding','编程'],['music','音乐生成'],['tts','语音合成'],['audio-other','综合音频']];
 function unifiedRankingsPage(){
  var view=RANKING_VIEWS.some(function(x){return x[0]===state.rankTab})?state.rankTab:'image';state.rankTab=view;
  var rankParent=['music','tts','audio-other'].includes(view)?'music':view,views=[['video','视频'],['image','图像'],['coding','大语言模型'],['music','音频']].map(function(x){return '<button class="tab '+(rankParent===x[0]?'active':'')+'" aria-pressed="'+(rankParent===x[0])+'" data-rank-view="'+x[0]+'">'+x[1]+'</button>'}).join(''),rankSub=rankParent==='music'?'<div class="tabs audio-sub-tabs" role="group" aria-label="音频评测任务">'+[['music','音乐生成'],['tts','语音合成'],['audio-other','其他音频任务']].map(function(x){return '<button class="tab '+(view===x[0]?'active':'')+'" aria-pressed="'+(view===x[0])+'" data-rank-view="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>':view==='coding'?'<p class="page-desc">当前收录：编程能力原榜，不代表通用语言模型综合能力。</p>':'';
@@ -32,7 +56,7 @@ function unifiedRankingsPage(){
  var foot='<div class="footer"><span>跨来源试算仅保留在审计数据中，尚未通过可比性验证，不作为主榜名次。</span><span>'+sourceLink+'</span></div>';
  return table+meta+foot
  }
- if(view==='video')return head+'<div class="rank-video-dual">'+videoTasks.map(function(task){return '<section class="rank-task-panel'+(state.rankVideoTask===task[0]?' rank-task-selected':'')+'" aria-label="'+esc(task[1])+'"><h2 class="rank-task-heading">'+esc(task[1])+'</h2>'+renderBoard(primaryBoards&&primaryBoards[task[0]])+'</section>'}).join('')+'</div>';
- return head+renderBoard(category.primaryLeaderboard)
+ if(view==='video')return head+creatorArenaReferences()+'<div class="rank-video-dual">'+videoTasks.map(function(task){return '<section class="rank-task-panel'+(state.rankVideoTask===task[0]?' rank-task-selected':'')+'" aria-label="'+esc(task[1])+'"><h2 class="rank-task-heading">'+esc(task[1])+'</h2>'+renderBoard(primaryBoards&&primaryBoards[task[0]])+'</section>'}).join('')+'</div>';
+ return head+(view==='image'?creatorArenaReferences('image'):'')+renderBoard(category.primaryLeaderboard)
 }
 function rankingsPage(){return unifiedRankingsPage()}
