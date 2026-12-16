@@ -95,7 +95,7 @@ def audit(families, topics, config):
             if aid in model_only:
                 entry = model_only[aid]
                 exact = all(milestone.get(k)==entry.get(k) for k in
-                            ("date","datePrecision","stage","sourceUrl","sourceName","verifiedAt","summary"))
+                            ("date","datePrecision","stage","sourceUrl","sourceName","verifiedAt","summary","access","reviewedLead"))
                 if (aid in model_only_seen or key != (entry.get("modelFamilyId"),entry.get("modelVersionId"))
                         or not exact or milestone.get("stage") not in {"preview","announcement","api-availability","early-access","general-availability","official-introduction","documented-availability"}
                         or not str(milestone.get("sourceUrl") or "").startswith("https://")

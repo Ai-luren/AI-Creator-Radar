@@ -37,6 +37,17 @@ class FreshnessTests(unittest.TestCase):
         self.assertEqual(collect_pending([self.family], [row], confirmed, self.today), [])
         self.assertEqual(collect_pending([self.family], [dict(row, url="https://example.com/icons.svg?v=1")], [], self.today), [])
 
+    def test_reviewed_stage_resolves_only_the_exact_official_lead(self):
+        row = dict(self.update, publishedAt="2026-11-25", title="Demo 2 subscriber preview")
+        stage = {"id": "stage-demo", "modelFamilyId": "demo", "stageDate": "2026-11-25",
+                 "stage": "preview", "url": row["url"], "verifiedAt": "2026-11-26",
+                 "reviewedLead": {"id": row["id"], "title": row["title"]}}
+        self.assertEqual(collect_pending([self.family], [row], [], self.today, [stage]), [])
+        for change in ({"title": "Demo 3 preview"}, {"id": "another"},
+                       {"publishedAt": "2026-11-24"}, {"url": "https://example.com/other"}):
+            self.assertEqual(len(collect_pending([self.family], [{**row, **change}], [], self.today, [stage])), 1)
+        self.assertEqual(len(collect_pending([self.family], [row], [], self.today, [])), 1)
+
     def test_announcement_and_model_card_do_not_mutate_catalog(self):
         models = {"demo": dict(self.family)}
         for kind in ("announcement", "model-card"):

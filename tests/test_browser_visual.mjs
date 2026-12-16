@@ -137,6 +137,17 @@ try{
    assert.match(result.text,/重点官方发布线索 · 待核验/);
    assert.match(result.text,/最近 7 天没有符合当前筛选的已核实模型动态/);
   });
+  await check('verified preview preserves limited access',async()=>{
+   await page.goto(base+'?view=today',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
+   const result=await page.evaluate(()=>{
+    state.modelReleases=[];
+    state.modelReleaseData={pending:[],verifiedStages:[{id:'fake-reviewed',stage:'preview',stageDate:new Date().toISOString().slice(0,10),category:'video',vendor:'Kling',modelName:'Kling Preview',summary:'fixture',access:'订阅用户抢先预览',url:'https://kling.ai/blog/fixture'}]};
+    const el=document.createElement('div');el.innerHTML=recentReleasesPage();return el.textContent;
+   });
+   assert.match(result,/订阅用户抢先预览/);
+   assert.doesNotMatch(result,/公开预览/);
+   assert.match(result,/0 次正式发布/);
+  });
   if(viewport.width!==360)await check('release controls',async()=>{
    // This scenario asserts a specific historical product observation stays inside the 7-day window.
    await page.clock.setFixedTime(new Date('2026-12-03T14:00:00+08:00'));

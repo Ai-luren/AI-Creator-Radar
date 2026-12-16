@@ -4,7 +4,7 @@
   "windowDays": 30,
   "windowStart": "2026-11-17",
   "windowEnd": "2026-12-16",
-  "updatedAt": "2026-12-16T02:18:02Z",
+  "updatedAt": "2026-12-16T02:38:41Z",
   "categories": [
     "video",
     "image",
@@ -14,6 +14,21 @@
     "audio"
   ],
   "items": [
+    {
+      "id": "official-pixverse-v7-20261215",
+      "publishedAt": "2026-12-15",
+      "category": "video",
+      "vendor": "PixVerse / 爱诗科技",
+      "modelName": "PixVerse V7",
+      "summary": "长镜头可原生生成音频。60 秒连续生成仍为测试模式；支持按 0.1 秒时间戳安排镜头、动作和声音。",
+      "access": "官方网页、移动端及 API 已开放",
+      "url": "https://pixverse.ai/zh/blog/pixverse-unveils-v7",
+      "sourceName": "PixVerse 官方公告",
+      "modelFamilyId": "pixverse-v6",
+      "modelVersionId": "pixverse-v7",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-16"
+    },
     {
       "id": "openai-gpt-6-3-astra-20261211",
       "publishedAt": "2026-12-11",
@@ -28,6 +43,21 @@
       "modelVersionId": "gpt-6-3-astra",
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-13"
+    },
+    {
+      "id": "official-midjourney-v9-20261209",
+      "publishedAt": "2026-12-09",
+      "category": "image",
+      "vendor": "Midjourney",
+      "modelName": "Midjourney V9",
+      "summary": "成为默认图像模型，提升长提示词遵循和画面文字表现，新增可选 Thinking 与 4K 放大。",
+      "access": "Midjourney 网页与 Discord 默认模型",
+      "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+      "sourceName": "Midjourney 官方版本说明",
+      "modelFamilyId": "midjourney",
+      "modelVersionId": "midjourney-v9",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-16"
     },
     {
       "id": "seed-audio-1-5-20261130",
@@ -408,6 +438,25 @@
   ],
   "verifiedStages": [
     {
+      "id": "stage-model-stage-kling-4-5-preview-20261214",
+      "stageDate": "2026-12-14",
+      "stage": "preview",
+      "category": "video",
+      "vendor": "快手",
+      "modelName": "Kling 4.5 Preview",
+      "summary": "单次可生成最长 45 秒，提供 480p 草稿预览。API 仅向部分企业客户和开发者开放。",
+      "url": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access?tab=all",
+      "sourceName": "Kling 官方公告",
+      "modelFamilyId": "kling",
+      "modelVersionId": "kling-4-5-preview",
+      "verifiedAt": "2026-12-16",
+      "access": "订阅用户抢先预览",
+      "reviewedLead": {
+        "id": "c61001e43ffc21888b",
+        "title": "Kling 4.5 Preview is Now Live! Subscribers Get Early Access"
+      }
+    },
+    {
       "id": "stage-v48-qwen-0001",
       "stageDate": "2026-11-23",
       "stage": "api-availability",
@@ -513,49 +562,6 @@
       "publishedAt": "2026-12-15T00:00:00Z",
       "discoveredAt": "2026-12-15T18:17:47Z",
       "modelFamilyId": "lyria",
-      "updateType": "model-card",
-      "verificationStatus": "pending"
-    },
-    {
-      "id": "00e3df16ab3b162965",
-      "category": "video",
-      "vendor": "PixVerse / 爱诗科技",
-      "title": "PixVerse 发布 V7：更快、更精准、更低成本的前沿 AI 视频模型",
-      "summary": "面向规模化专业视频制作，PixVerse V7 在 Artificial Analysis 的文生视频榜单上排名第一，并在图生视频榜单上并列第一。",
-      "url": "https://pixverse.ai/zh/blog/pixverse-unveils-v7",
-      "sourceName": "PixVerse 中文官方博客",
-      "publishedAt": "2026-12-15T00:00:00Z",
-      "discoveredAt": "2026-12-15T03:47:36Z",
-      "modelFamilyId": "pixverse-v6",
-      "updateType": "release",
-      "verificationStatus": "pending"
-    },
-    {
-      "id": "c61001e43ffc21888b",
-      "category": "video",
-      "vendor": "快手",
-      "title": "Kling 4.5 Preview is Now Live! Subscribers Get Early Access",
-      "summary": "",
-      "url": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access?tab=all",
-      "sourceName": "Kling 官方发布博客",
-      "publishedAt": "2026-12-14T15:32:00Z",
-      "discoveredAt": "2026-12-14T16:02:39Z",
-      "modelFamilyId": "kling",
-      "updateType": "release",
-      "verificationStatus": "pending",
-      "modelVersion": "4.5"
-    },
-    {
-      "id": "cc8f6b1eca4a2689ab",
-      "category": "image",
-      "vendor": "Midjourney",
-      "title": "V9",
-      "summary": "官方版本文档记载的发布或开放阶段；不是自动确认首发。",
-      "url": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
-      "sourceName": "Midjourney 官方更新目录",
-      "publishedAt": "2026-12-09T00:00:00Z",
-      "discoveredAt": "2026-12-10T04:31:56Z",
-      "modelFamilyId": "midjourney",
       "updateType": "model-card",
       "verificationStatus": "pending"
     },

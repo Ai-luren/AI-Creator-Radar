@@ -41,6 +41,18 @@ REVIEWED_PENDING_DISPOSITIONS = {
 
 
 def reviewed_pending_disposition(update, verified_stages=()):
+    # Reviewed dated stages can resolve the exact observation without changing
+    # the underlying discovery data or putting the stage in first-release counts.
+    if update.get("official") is True:
+        for stage in verified_stages:
+            lead = stage.get("reviewedLead")
+            if (lead and lead.get("id") == update.get("id")
+                    and lead.get("title") == update.get("title")
+                    and stage.get("modelFamilyId") == update.get("modelId")
+                    and stage.get("stageDate") == str(update.get("publishedAt") or "")[:10]
+                    and url_key(stage.get("url")) == url_key(update.get("url"))
+                    and stage.get("verifiedAt")):
+                return "already-reviewed-stage"
     row=REVIEWED_PENDING_DISPOSITIONS.get(update.get("id"))
     if not row:
         return None
@@ -148,7 +160,7 @@ def collect_verified_stages(families: list, today: date, model_only=()) -> list:
                 key = (family["id"], version["id"], stage.get("chronicleAuditId"))
                 reviewed=explicit.get(key)
                 allowed=key in VERIFIED_MODEL_STAGES and stage.get("stage")=="api-availability"
-                if reviewed and reviewed.get("stage")=="preview" and all(stage.get(k)==reviewed.get(k) for k in ("date","stage","sourceUrl","datePrecision","verifiedAt","summary","sourceName")):
+                if reviewed and reviewed.get("stage")=="preview" and all(stage.get(k)==reviewed.get(k) for k in ("date","stage","sourceUrl","datePrecision","verifiedAt","summary","sourceName","access","reviewedLead")):
                     allowed=True
                 if not allowed or stage.get("datePrecision") != "day":
                     continue
@@ -164,6 +176,8 @@ def collect_verified_stages(families: list, today: date, model_only=()) -> list:
                     "url": stage["sourceUrl"], "sourceName": stage.get("sourceName", "官方来源"),
                     "modelFamilyId": family["id"], "modelVersionId": version["id"],
                     "verifiedAt": stage["verifiedAt"],
+                    **({"access": stage["access"]} if stage.get("access") else {}),
+                    **({"reviewedLead": stage["reviewedLead"]} if stage.get("reviewedLead") else {}),
                 })
     return sorted(rows, key=lambda x: (x["stageDate"], x["id"]), reverse=True)
 
