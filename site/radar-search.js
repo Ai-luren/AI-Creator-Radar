@@ -23,7 +23,7 @@ function buildGlobalIndex(){
  (state.promptTemplates.items||[]).forEach(function(x){add('resource',x.title,'原创提示词模板 · '+x.category,x.body,route('practice',{practiceCategory:x.category,modelPracticeType:'prompt',query:x.title}))});
  (state.feedItems||[]).filter(function(x){return x.category==='cases'&&x.promptPreview}).forEach(function(x){add('resource',x.title,'社区案例 · 提示词节选',x.summary,external(x.url))});
  (state.social.brands||[]).forEach(function(b){(b.accounts||[]).filter(publishedSocialAccount).forEach(function(a){add('social',b.name+' · '+a.platform,[a.handle,'已核验主页'].join(' · '),b.company,external(a.url))})});
- (state.social.posts||[]).filter(function(x){return x.verificationStatus==='verified-direct-link'&&safeUrl(x.url)!=='#'}).forEach(function(x){add('social',x.title,[x.brand,x.platform,x.type].join(' · '),x.summary,external(x.url))});
+ (state.social.posts||[]).filter(function(x){return publishedSocialPost(x)}).forEach(function(x){add('social',x.title,[x.brand,x.platform,x.type].join(' · '),x.summary,external(x.url))});
  RANKING_VIEWS.forEach(function(x){add('ranking',x[1]+'能力榜','能力榜单 · 原榜口径',x[0],route('rankings',{rankTab:x[0]}))});
  (state.unifiedRankings.categories||[]).forEach(function(c){
   if(!RANKING_VIEWS.some(function(x){return x[0]===c.id}))return;

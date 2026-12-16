@@ -104,9 +104,22 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--path",type=Path,default=ROOT/"site/data/system-audit.json")
     p.add_argument("--json",action="store_true")
+    p.add_argument("--independent-data",type=Path,help="Read four held-out categories from this snapshot directory; no network writes.")
     a=p.parse_args()
     report=json.loads(a.path.read_text(encoding="utf-8"))
-    print(json.dumps(acceptance(report),ensure_ascii=False,indent=2) if a.json else render_acceptance(report))
+    if a.independent_data:
+        try:
+            from scripts.audit_independent_news import audit_independent
+        except ModuleNotFoundError:
+            from audit_independent_news import audit_independent
+        def read(name):
+            return json.loads((a.independent_data / name).read_text(encoding="utf-8"))
+        cohort=json.loads((ROOT / "config/independent-recent-events.json").read_text(encoding="utf-8"))
+        result=audit_independent(cohort,read("model-releases-30d.json"),read("app-updates.json"),
+                                 read("cross-platform-discovery.json"),read("model-monitor-status.json"))
+        print(json.dumps(result,ensure_ascii=False,indent=2))
+    else:
+        print(json.dumps(acceptance(report),ensure_ascii=False,indent=2) if a.json else render_acceptance(report))
     return 0
 
 

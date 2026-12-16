@@ -122,7 +122,7 @@ try{
    assert.equal(await page.locator('main').evaluate(el=>el.inert),false);
    await menu.click();await page.locator('#navBackdrop').click({position:{x:viewport.width-10,y:100}});assert.equal(await menu.getAttribute('aria-expanded'),'false');
   });
-  await check('pending announcement is not a verified release',async()=>{
+  await check('unverified announcement is absent from the public release page',async()=>{
    await page.clock.setFixedTime(new Date('2026-12-03T14:00:00+08:00'));
    await page.goto(base+'?view=today',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    const result=await page.evaluate(()=>{
@@ -132,9 +132,9 @@ try{
     preview.innerHTML=recentReleasesPage();
     return {pending:preview.querySelectorAll('.launch-section .release-main').length,verified:preview.querySelectorAll('.release-company .release-main').length,text:preview.textContent};
    });
-   assert.equal(result.pending,1,'official pending lead remains visible');
+   assert.equal(result.pending,0,'internal pending lead does not render');
    assert.equal(result.verified,0,'pending lead cannot enter the verified event section');
-   assert.match(result.text,/重点官方发布线索 · 待核验/);
+   assert.doesNotMatch(result.text,/待核验|Seed Audio 1.5/);
    assert.match(result.text,/最近 7 天没有符合当前筛选的已核实模型动态/);
   });
   await check('verified preview preserves limited access',async()=>{
