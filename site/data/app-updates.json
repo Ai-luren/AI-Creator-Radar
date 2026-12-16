@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-16T04:33:30+00:00",
+  "checkedAt": "2026-12-16T04:56:23+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -5651,15 +5651,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -6022,6 +6015,7 @@
       "modelWatchGap": [
         "PixVerse V7"
       ],
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "interval-cooldown"
     },
     {
@@ -7141,15 +7135,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "surfaceParserVersion": 3,
       "entries": {
@@ -8168,7 +8155,10 @@
       "type": "navigation-only",
       "links": [],
       "entries": {},
-      "status": "navigation-only"
+      "status": "navigation-only",
+      "lastSuccessAt": null,
+      "error": null,
+      "deferred": true
     },
     {
       "id": "recraft-official-announcements",
@@ -8179,12 +8169,15 @@
       "type": "navigation-only",
       "links": [],
       "entries": {},
-      "status": "navigation-only"
+      "status": "navigation-only",
+      "lastSuccessAt": null,
+      "error": null,
+      "deferred": true
     }
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-16T04:33:30+00:00",
+    "checkedAt": "2026-12-16T04:56:23+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9441,14 +9434,46 @@
         "modelFamilyId": "suno",
         "modelVersionId": "suno-v6-1",
         "publisherCalendarDay": "2026-12-14",
-        "queuedAt": "2026-12-16T04:25:36+00:00"
+        "queuedAt": "2026-12-16T04:25:36+00:00",
+        "lastAttemptAt": "2026-12-16T04:56:23+00:00",
+        "counts": {
+          "items": 1,
+          "wechatOriginalLinks": 0,
+          "otherOriginalLinks": 1,
+          "missingOriginalLinks": 0,
+          "exactTitleMatches": 0,
+          "hasNextCursor": false,
+          "selectedProductFeatures": 0,
+          "selectedModelIntegrations": 0,
+          "selectedCreatorSignals": 0,
+          "modelWatchBrandMentions": {
+            "Higgsfield": 0,
+            "LibTV": 0,
+            "TapNow": 0,
+            "OiiOii": 0,
+            "Flova": 0,
+            "即梦": 0,
+            "Dreamina": 0,
+            "Gemini": 0,
+            "Renoise": 0,
+            "Updream": 0,
+            "ShotLab": 0
+          }
+        },
+        "countsObservedAt": "2026-12-16T04:56:23+00:00",
+        "queryLaneVersion": 3,
+        "status": "observed",
+        "etag": "W/\"v1-items-91bc9bf92e06b506\"",
+        "lastSuccessAt": "2026-12-16T04:56:23+00:00",
+        "error": null,
+        "nextAttemptAt": "2026-12-16T10:56:23.796940+00:00"
       }
     ],
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-16T04:17:57+00:00",
-      "nextAttemptAt": "2026-12-16T04:42:57.103280+00:00"
+      "lastSuccessAt": "2026-12-16T04:56:23+00:00",
+      "nextAttemptAt": "2026-12-16T05:21:23.796940+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -9462,11 +9487,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-16T04:17:57+00:00",
-        "nextAttemptAt": "2026-12-16T04:42:57.103280+00:00"
+        "lastSuccessAt": "2026-12-16T04:56:23+00:00",
+        "nextAttemptAt": "2026-12-16T05:21:23.796940+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -19178,7 +19203,7 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "interval-cooldown": 18,
-      "navigation-only": 12,
+      "navigation-only": 14,
       "source-circuit-open": 4
     },
     "attemptedDirectSources": 0,
@@ -19190,7 +19215,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-16T04:33:37+00:00",
+    "checkedAt": "2026-12-16T04:56:31+00:00",
     "window": "7d",
     "sources": [
       {
@@ -19204,8 +19229,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-16T04:17:48+00:00",
-        "itemsValidatedAt": "2026-12-16T04:17:48+00:00",
+        "fetchedAt": "2026-12-16T04:55:57+00:00",
+        "itemsValidatedAt": "2026-12-16T04:55:57+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19217,11 +19242,11 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 6,
+        "originalCount": 7,
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 7,
+        "hotSourceMentionCount": 8,
         "status": "original-observed"
       },
       {

@@ -1,6 +1,6 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-16T04:33:23+00:00",
+  "checkedAt": "2026-12-16T04:56:14+00:00",
   "service": {
     "lastAttemptAt": "2026-12-15T18:48:00+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
@@ -16,11 +16,11 @@
     "nextAttemptAt": "2026-12-16T09:18:19.466709+00:00"
   },
   "aipickService": {
-    "lastAttemptAt": "2026-12-16T04:25:30+00:00",
-    "lastSuccessAt": "2026-12-16T04:25:30+00:00",
+    "lastAttemptAt": "2026-12-16T04:56:14+00:00",
+    "lastSuccessAt": "2026-12-16T04:56:14+00:00",
     "error": null,
     "consecutiveFailures": 0,
-    "nextAttemptAt": "2026-12-16T04:55:30.892715+00:00"
+    "nextAttemptAt": "2026-12-16T05:26:14.983789+00:00"
   },
   "targets": [
     {
@@ -272,6 +272,24 @@
       "nextAttemptAt": "2026-12-14T18:17:54.288718+00:00"
     },
     {
+      "id": "0d97837af04e0d78f2b35ade7afc2e47bb579a68758cf8c81bd16a085c52faad",
+      "query": "DeepSeek V4.1 Flash 1214",
+      "identity": {
+        "modelFamilyId": "deepseek",
+        "modelVersionId": "deepseek-v4-1-flash-1214"
+      },
+      "originIds": [
+        "0eeeb9833113b9bf6ad0",
+        "4ce108f4512421d6e84e",
+        "d924438954c4dbe32b99"
+      ],
+      "firstDetectedAt": "2026-12-14T12:32:48Z",
+      "priorityDay": "2026-12-15",
+      "repositoryBacked": false,
+      "active": true,
+      "localContext": []
+    },
+    {
       "id": "134561d7d675c63159cd13d7174e2054b7cfdff19000c1a0541b619609e44f8c",
       "query": "Qwen Audio 3.1 Live",
       "identity": {
@@ -363,7 +381,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:33:19+00:00",
+          "lastObservedAt": "2026-12-16T04:56:11+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -455,7 +473,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:25:18Z",
+          "lastObservedAt": "2026-12-16T04:55:58Z",
           "provenance": "existing-discovery"
         },
         {
@@ -465,7 +483,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:33:19+00:00",
+          "lastObservedAt": "2026-12-16T04:56:11+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -634,6 +652,35 @@
       "discoveryBacked": true,
       "active": true,
       "localContext": []
+    },
+    {
+      "id": "24b8d2871f63117b05c74acdc170eec60dc5ccd2ccc5d61080f725945363c2e2",
+      "query": "FLUX 3.1 Video",
+      "identity": {
+        "modelFamilyId": "flux3-video",
+        "modelVersionId": "flux-3-1-video"
+      },
+      "originIds": [
+        "3d2dd909965a8585042b",
+        "6a9fa153af454e87a6c3",
+        "d0fa4f93e405e6f13414"
+      ],
+      "firstDetectedAt": "2026-12-10T04:31:51Z",
+      "priorityDay": "2026-12-10",
+      "repositoryBacked": false,
+      "active": true,
+      "localContext": [
+        {
+          "kind": "publisher-channel-pointer-unverified",
+          "sourceUrl": "https://x.com/bfl_ai/status/2130707248989307321",
+          "sourceRecordId": "6a9fa153af454e87a6c3",
+          "sourceId": "local-juya-daily",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-10T04:31:52Z",
+          "provenance": "existing-discovery"
+        }
+      ]
     },
     {
       "id": "26b9a8b6c8dbd72605fde23ddfa2ab2866ffe93a0d64501bb5b0f989634a1cf4",
@@ -1074,7 +1121,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:33:19+00:00",
+          "lastObservedAt": "2026-12-16T04:56:11+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -1183,7 +1230,7 @@
           "sourceId": "local-aipick-selected",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:17:48Z",
+          "lastObservedAt": "2026-12-16T04:55:57Z",
           "provenance": "existing-discovery"
         },
         {
@@ -1196,7 +1243,30 @@
           "lastObservedAt": "2026-12-16T04:17:48Z",
           "provenance": "existing-discovery"
         }
-      ]
+      ],
+      "aipickLastAttemptAt": "2026-12-16T04:56:14+00:00",
+      "results": [
+        {
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "title": "Gemini Decision 2",
+          "domain": "deepmind.google",
+          "indexSeenAt": null,
+          "officialCandidateUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+          "claimType": "index-discovery",
+          "provider": "aipick-targeted",
+          "attribution": {
+            "name": "AIPick",
+            "url": "https://aipick.news"
+          },
+          "discoveryPointer": "https://aipick.news/items/rlqh7xkuyjwhqngf67gnz5m69",
+          "firstObservedAt": "2026-12-16T04:56:14+00:00",
+          "lastObservedAt": "2026-12-16T04:56:14+00:00"
+        }
+      ],
+      "aipickETag": "W/\"v1-items-9af422fbe78df227\"",
+      "aipickLastSuccessAt": "2026-12-16T04:56:14+00:00",
+      "aipickStatus": "index-candidates",
+      "aipickNextAttemptAt": "2026-12-17T04:56:14.983789+00:00"
     },
     {
       "id": "5fca3baf448a3ee37022bb084d0b1d73153c6a00a790a91cc7220d6aca0e6193",
@@ -1275,7 +1345,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:33:19+00:00",
+          "lastObservedAt": "2026-12-16T04:56:11+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -1501,7 +1571,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:33:07Z",
+          "lastObservedAt": "2026-12-16T04:55:58Z",
           "provenance": "existing-discovery"
         },
         {
@@ -1970,7 +2040,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:33:07Z",
+          "lastObservedAt": "2026-12-16T04:55:58Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2105,7 +2175,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:33:19+00:00",
+          "lastObservedAt": "2026-12-16T04:56:11+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2115,7 +2185,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:25:18Z",
+          "lastObservedAt": "2026-12-16T04:55:58Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2215,7 +2285,7 @@
           "sourceId": "hf-qwen",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:33:19+00:00",
+          "lastObservedAt": "2026-12-16T04:56:11+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -2244,7 +2314,7 @@
       "priorityDay": "2026-12-04",
       "repositoryBacked": false,
       "discoveryBacked": true,
-      "active": true,
+      "active": false,
       "localContext": []
     },
     {
@@ -2613,7 +2683,7 @@
       "firstDetectedAt": "2026-12-14T12:32:48Z",
       "priorityDay": "2026-12-15",
       "repositoryBacked": true,
-      "active": true,
+      "active": false,
       "aihotLastAttemptAt": "2026-12-15T13:17:53+00:00",
       "results": [],
       "aihotETag": "W/\"v1-items-52170eb40b996ff1\"",
@@ -2811,7 +2881,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:33:19+00:00",
+          "lastObservedAt": "2026-12-16T04:56:11+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -2940,6 +3010,36 @@
       "nextAttemptAt": "2026-12-05T15:32:58.104659+00:00"
     },
     {
+      "id": "e6adbbbbaddb16b8c233718291abb41f57e378a73fccb04338075dec9876fcaa",
+      "query": "FLUX 3.1 Image",
+      "identity": {
+        "modelFamilyId": "flux",
+        "modelVersionId": "flux-3-1-image"
+      },
+      "originIds": [
+        "221acccb2a09875a083d",
+        "8aafd8527815cd7414f8",
+        "94700e890241c78b1af1"
+      ],
+      "firstDetectedAt": "2026-12-03T18:47:50Z",
+      "priorityDay": "2026-12-04",
+      "repositoryBacked": false,
+      "active": true,
+      "localContext": [
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://openrouter.ai/api/v1/images/models",
+          "sourceRecordId": "black-forest-labs|black-forest-labs/flux-3-1-image",
+          "sourceId": "openrouter-images",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "reportedReleaseDate": null,
+          "firstObservedAt": "2026-12-03T19:33:02+00:00",
+          "provenance": "product-catalog"
+        }
+      ]
+    },
+    {
       "id": "e704f9a246af2df0555aa0d0c2d90692799ca2f8e6bf41b2b6dd8aa0ed88e2bf",
       "query": "MiniMax-M4",
       "identity": null,
@@ -2994,7 +3094,7 @@
       "priorityDay": "2026-12-10",
       "repositoryBacked": false,
       "discoveryBacked": true,
-      "active": true,
+      "active": false,
       "localContext": []
     },
     {
@@ -3069,7 +3169,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:25:18Z",
+          "lastObservedAt": "2026-12-16T04:55:58Z",
           "provenance": "existing-discovery"
         },
         {
@@ -3100,7 +3200,7 @@
   ],
   "summary": {
     "activeTargets": 64,
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "targetStates": {
       "awaiting-search": 49,
       "index-unavailable": 14,
@@ -3113,14 +3213,14 @@
     },
     "broadDeferredForAggregators": 5,
     "broadDeadlineSeconds": 8,
-    "targetsWithLocalContext": 33,
-    "localContextRecords": 149,
-    "officialCandidates": 1,
+    "targetsWithLocalContext": 34,
+    "localContextRecords": 150,
+    "officialCandidates": 2,
     "indexReports": 0,
-    "aipickAttemptedThisRun": 0,
-    "aipickLastSuccessAt": "2026-12-16T04:25:30+00:00",
+    "aipickAttemptedThisRun": 1,
+    "aipickLastSuccessAt": "2026-12-16T04:56:14+00:00",
     "aipickError": null,
-    "aipickPointers": 1,
+    "aipickPointers": 2,
     "aihotAttemptedThisRun": 0,
     "aihotLastSuccessAt": "2026-12-15T14:03:10+00:00",
     "aihotError": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
