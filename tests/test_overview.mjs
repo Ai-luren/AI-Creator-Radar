@@ -1747,7 +1747,7 @@ test('task guide states that shot comparison is a proposed test, not a measured 
 
 test('canonical API evidence uses canonical wording and dated official source, not the raw release list',()=>{
  const v=setup({now:'2026-12-16T10:00:00+08:00'});
- v.run(`var canonicalRadarEvents=(digest,apps)=>[{id:'api',day:'2026-12-16',stage:'api-availability',category:'video',title:'Canonical API title',summary:'接口只开放文生视频',access:'北京区可用',sourceUrl:'https://example.com/canonical',modelVersionId:'pixverse-v7'}];`);
+ v.run(`state.canonicalEvents={items:[{id:'api',day:'2026-12-16',stage:'api-availability',category:'video',title:'Canonical API title',summary:'接口只开放文生视频',access:'北京区可用',sourceUrl:'https://example.com/canonical',modelVersionId:'pixverse-v7'}]};`);
  const selected=v.run('overviewDecisionEvidence(new Date(),[])');
  assert.equal(selected[0].modelName,'Canonical API title');
  assert.equal(selected[0].url,'https://example.com/canonical');
