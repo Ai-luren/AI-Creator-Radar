@@ -1725,3 +1725,22 @@ test('a live release detail fetches the missing catalog family once on demand',a
  assert.equal(run('state.selectedModelId'),familyId);
  assert.equal(run('state.selectedVersionId'),versionId);
 });
+
+test('decision shortlist keeps at most three actionable, sourced, usable changes',()=>{
+ const v=setup();
+ v.run(`var mockEvidence=(key,overrides={})=>Object.assign({category:'video',modelName:key,summary:'可按时间控制',publishedAt:'2026-12-15',access:'官方已开放',url:'https://example.com/'+key,eventKey:key,versions:[{modelVersionId:key}]},overrides);`);
+ const f=(expr)=>v.run('overviewActionableEvents('+expr+').length');
+ assert.equal(f("['pixverse-v7','lyria-4','gpt-6-3-astra','nano-banana-3'].map(key=>mockEvidence(key))"),3);
+ assert.equal(f("[mockEvidence('pixverse-v7'),mockEvidence('pixverse-v7')]"),1);
+ for(const override of ["access:''","access:'API 尚未开放'","url:''","verified:false","stage:'announcement'"]){
+  assert.equal(f("[mockEvidence('pixverse-v7',{"+override+"})]"),0);
+ }
+ assert.equal(f("[mockEvidence('unknown')]"),0);
+});
+
+test('task guide states that shot comparison is a proposed test, not a measured result',()=>{
+ const v=setup();
+ const view=v.run('overviewPage()');
+ for(const task of ['人物一致性','镜头站位','对白与节奏','21:9','不是实测结果'])assert.ok(view.includes(task),task);
+ assert.ok(view.indexOf('今天值得做')<view.indexOf('近 7 天 · 新模型发布'));
+});
