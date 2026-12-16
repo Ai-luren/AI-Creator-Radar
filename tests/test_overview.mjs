@@ -1394,7 +1394,7 @@ test('video capability comparison resolves exact canonical IDs and retains mode-
  const rows=JSON.parse(run('JSON.stringify(capabilityRows(libraryModels()).map(r=>({id:r.version.id,record:r.record})))'));assert.equal(rows.length,10);assert.equal(rows.find(r=>r.id==='grok-imagine-video-1-5-lite').record.specs.images,'不支持多参考；支持图生视频');
  assert.equal(rows.find(r=>r.id==='seedance-2-5').record.specs.resolution,'4K · 10bit');assert.equal(rows.find(r=>r.id==='seedance-2-5').record.specs.images,30);assert.match(rows.find(r=>r.id==='grok-imagine-video-1-5').record.limits,/720p/);
  run("openModelDetails('seedance','seedance-2-5')");await run('ensureViewData()');assert.match(node('content').innerHTML,/官方接口能力/);assert.match(node('content').innerHTML,/doubao-seedance-2-5-260628/);
- assert.equal(run("capabilityValue({specs:{}},'fps')"),'待核实');assert.equal(run("capabilityValue({specs:{images:0}},'images')"),'不支持');
+ assert.equal(run("capabilityValue({specs:{}},'fps')"),'暂无数据');assert.equal(run("capabilityValue({specs:{},officialNotStated:['images']},'images')"),'官方未注明');assert.equal(run("capabilityValue({specs:{images:0}},'images')"),'不支持');
 });
 test('missing capability snapshot is not reported as unsupported; overview stays lightweight',async()=>{
  const {run,requested,node}=setup();await run('loadData()');assert.ok(!requested.includes('model-capabilities.json'));
@@ -1701,7 +1701,7 @@ test('an open release tab retries a failed read and refreshes without losing las
  assert.equal(requested.filter(n=>n===asset).length,baseline);
  advance(61000);
  const marker='Synthetic launched video';
- const snapshot={...releaseSnapshot,items:[...releaseSnapshot.items,{...releaseSnapshot.items.find(x=>x.category==='video'),id:'live-marker',publishedAt:releaseSnapshot.windowEnd,modelName:marker}]};
+ const snapshot={...releaseSnapshot,items:[...releaseSnapshot.items,{...releaseSnapshot.items.find(x=>x.category==='video'&&x.modelFamilyId!=='happyoyster'),id:'live-marker',publishedAt:releaseSnapshot.windowEnd,modelName:marker}]};
  next={ok:true,json:async()=>snapshot};
  await run('Promise.all([refreshLiveViewData(),refreshLiveViewData()])');
  assert.equal(requested.filter(n=>n===asset).length,baseline+1);
@@ -1765,4 +1765,71 @@ test('canonical API evidence uses canonical wording and dated official source, n
  assert.equal(selected[0].modelName,'Canonical API title');
  assert.equal(selected[0].url,'https://example.com/canonical');
  assert.match(v.run('overviewPage()'),/Canonical API title/);
+});
+
+test('shot blocking opens task-specific candidates with direct first-party entry points',async()=>{
+ const {run,node}=setup();await run('loadAllForTests()');
+ const view=node('content').innerHTML;
+ const card=view.match(/<article[^>]*><div[^>]*><h3>镜头站位<\/h3>[\s\S]*?<\/article>/)?.[0];
+ assert.ok(card,'shot blocking card exists');
+ assert.match(card,/<details[^>]*><summary>看试拍候选与教程/);
+ assert.match(card,/21:9/);
+ assert.match(card,/不支持则单列，不把裁切当作等价结果/);
+ assert.match(card,/重试次数/);
+ assert.doesNotMatch(card,/data-release-target/);
+ for(const url of [
+  'https://app.pixverse.ai/',
+  'https://pixverse.ai/en/blog/pixverse-v7-prompt-guide',
+  'https://www.happywan.cn/',
+  'https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide'
+ ])assert.ok(card.includes('href="'+url+'"'),url);
+});
+
+
+test('verified Gemini and PixVerse events keep official dates apart from edition dates',async()=>{
+ const {run,node}=setup({now:'2026-12-16T12:00:00Z'});await run('loadAllForTests()');
+ const items=[
+  ['Google 发布决策模型 Gemini Decision 2','https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/'],
+  ['Google DeepMind 发布 Gemini Decision 2 决策模型','https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/'],
+  ['爱诗科技发布视频生成模型 PixVerse V7','https://pixverse.ai/en/blog/pixverse-unveils-v7']
+ ].map(([title,url])=>({title,summary:'官方公告',category:'模型',links:[{label:'原文',url}]}));
+ run('state.aihotDaily='+JSON.stringify({title:'AI 日报 2026-12-16',items})+';state.aihot.items=[];state.juyaDaily={items:[]};state.canonicalEvents={items:[{id:"pixverse",day:"2026-12-15",stage:"release",category:"video",title:"PixVerse V7",summary:"可按时间控制",access:"已开放",sourceUrl:"https://pixverse.ai/zh/blog/pixverse-unveils-v7",modelVersionId:"pixverse-v7"}]};render()');
+ const events=JSON.parse(run("JSON.stringify(combinedNews('2026-12-16'))"));
+ const decisions=events.filter(e=>/Gemini Decision 2/.test(e.title));
+ assert.equal(decisions.length,1);
+ assert.equal(decisions[0].rows.length,2);
+ assert.equal(decisions[0].day,'2026-12-16');
+ assert.equal(decisions[0].eventDate,'2026-12-15');
+ assert.equal(decisions[0].eventStage,'公开预览');
+ assert.equal(new Set(decisions[0].rows.flatMap(r=>r.links.map(l=>new URL(l.url).hostname)).filter(h=>/google/.test(h))).size,2);
+ const pix=events.find(e=>/PixVerse V7/.test(e.title));
+ assert.equal(pix.eventDate,'2026-12-15');
+ assert.equal(pix.day,'2026-12-16');
+ assert.equal(pix.eventStage,'正式发布');
+ const home=node('content').innerHTML;
+ assert.equal((home.match(/爱诗科技发布视频生成模型 PixVerse V7/g)||[]).length,0);
+ run("setView('feeds',{briefingTab:'combined'});render()");
+ assert.match(node('content').innerHTML,/12-15 正式发布 · 2026-12-16 收录/);
+});
+
+
+test('world release uses the shared taxonomy and overview categories sum to the total',async()=>{
+ const {run,node}=setup({query:'?view=today&category=world',now:'2026-12-16T05:00:00Z'});await run('loadAllForTests()');
+ const fixtures=[{id:'happy-world',modelFamilyId:'happyoyster',modelVersionId:'happy-oyster-1-5',modelName:'HappyOyster 1.5',publishedAt:'2026-12-15',category:'video',url:'https://example.org/world',verifiedAt:'2026-12-16'},
+ {id:'seed-3d',modelFamilyId:'seed3d',modelVersionId:'seed3d-3-0',modelName:'Seed3D 3.0',publishedAt:'2026-12-15',category:'3d',url:'https://example.org/3d',verifiedAt:'2026-12-16'},
+ {id:'video',modelFamilyId:'other',modelName:'Other Video',publishedAt:'2026-12-15',category:'video',url:'https://example.org/video',verifiedAt:'2026-12-16'}];
+ run('state.modelReleases='+JSON.stringify(fixtures)+';render()');
+ assert.match(node('content').innerHTML,/HappyOyster 1.5/);
+ assert.equal(run("state.releaseCategory"),'world');
+ run("setView('today',{releaseCategory:'video'});render()");
+ assert.doesNotMatch(node('content').innerHTML,/HappyOyster 1.5/);
+ run("setView('overview');render()");
+ const html=node('content').innerHTML;
+ const stats=html.match(/<section class="overview-metrics-panel">.*?<\/section>/s)[0];
+ const counts=Array.from(stats.matchAll(/次正式发布/g));
+ assert.equal(counts.length,6);
+ assert.match(stats,/世界模型/);
+ const total=Number(stats.match(/共 (\d+) 次发布/)[1]);
+ const sum=Array.from(stats.matchAll(/：(\d+) 次正式发布/g),m=>Number(m[1])).reduce((a,b)=>a+b,0);
+ assert.equal(sum,total);
 });

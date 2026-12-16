@@ -81,6 +81,16 @@ try{
    if(view==='overview'){assert.equal(loaded.size,6);assert.ok(loaded.has('canonical-events.json'));assert.equal(await page.evaluate(()=>state.canonicalEvents&&state.canonicalEvents.schema),'canonical-radar-events/v1');assert.ok(!loaded.has('models.json'));assert.ok(!loaded.has('unified-rankings.json'))}if(view==='rankings')assert.deepEqual([...loaded],['unified-rankings.json']);page.off('request',capture);
    console.log('DATA '+label+' '+view+' '+loaded.size+' requests');
   });
+  await check('shot blocking creator entry points',async()=>{
+   await page.goto(base+'?view=overview',{waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>state.dataReady);
+   const group=page.locator('.overview-decision-panel article').filter({has:page.getByRole('heading',{name:'镜头站位',exact:true})});
+   await group.locator('summary').click();
+   assert.equal(await group.getByRole('link',{name:/打开创作页/}).getAttribute('href'),'https://app.pixverse.ai/');
+   assert.match(await group.getByRole('link',{name:/百炼官方指南/}).getAttribute('href'),/happywan-video-generation-prompt-guide/);
+   assert.match(await group.textContent(),/先确认所选入口支持 21:9/);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'expanded shot cards cause page overflow');
+  });
   await check('video rankings responsive comparison',async()=>{
    await page.goto(base+'?view=rankings&category=video&task=image-to-video-audio',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    const panels=page.locator('.rank-task-panel');await panels.first().waitFor({state:'attached'});assert.equal(await panels.count(),2);const arena=page.locator('.creator-arena-references');assert.match(await arena.textContent(),/Higgsfield Arena.*LibTV Arena.*HappyWan/);
@@ -88,6 +98,15 @@ try{
    if(viewport.width>=1440){assert.equal(await panels.first().isVisible(),true);assert.equal(await panels.last().isVisible(),true);assert.equal(await page.locator('.ranking-task-tabs').isVisible(),false);for(const panel of await panels.all()){const table=panel.locator('.rank-table');if(await table.count()){assert.ok(await table.locator('tbody tr').count()<=10);const fit=await table.evaluate(el=>({width:el.scrollWidth,container:el.parentElement.clientWidth,bottom:el.getBoundingClientRect().bottom,height:innerHeight}));assert.ok(fit.width<=fit.container+2,'video rank horizontal overflow '+JSON.stringify(fit));assert.ok(fit.bottom<=fit.height,'video top ten below fold '+JSON.stringify(fit));}}}
    else{assert.equal(await panels.first().isVisible(),false);assert.equal(await panels.last().isVisible(),true);await page.locator('[data-rank-video-task="text-to-video-audio"]').click();assert.equal(await panels.first().isVisible(),true);assert.equal(await panels.last().isVisible(),false);}
    await page.screenshot({path:path.join(out,label+'-video-dual-rank.png')});
+   const rankSources=page.getByRole('navigation',{name:'跳转到榜单来源'});
+   await rankSources.getByRole('link',{name:/LibTV/}).click();
+   assert.equal(new URL(page.url()).hash,'#rank-libtv');
+   assert.equal(await page.locator('#rank-libtv h3').isVisible(),true);
+   await rankSources.getByRole('link',{name:/Black Swan/}).click();
+   assert.equal(new URL(page.url()).hash,'#rank-blind');
+   assert.equal(await page.locator('#rank-blind table').count(),0);
+   assert.match(await page.locator('#rank-blind').textContent(),/尚无公开名次/);
+
   });
   if(viewport.width===1440)await check('desktop folding navigation',async()=>{
    await page.goto(base+'?view=overview',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);

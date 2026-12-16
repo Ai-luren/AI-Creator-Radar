@@ -42,7 +42,7 @@ function capabilityRows(families){
  var ids=new Map((families||[]).filter(function(f){return f.category==='video'}).map(function(f){return [f.id,f]})),seen=new Set();
  return (Array.isArray(state.capabilities)?state.capabilities:[]).flatMap(function(c){var f=ids.get(c.familyId),v=f&&(f.versions||[]).find(function(v){return v.id===c.versionId}),key=c.familyId+'|'+c.versionId+'|'+c.endpoint;if(!v||!c.endpoint||!c.scope||!chronicleDay(c.verifiedOn)||!Array.isArray(c.sources)||!c.sources.length||!c.sources.every(function(u){return !!creatorOriginalUrl(u)})||!c.specs||typeof c.specs!=='object'||seen.has(key))return [];seen.add(key);return [{record:c,family:f,version:v}]});
 }
-function capabilityValue(c,k){var value=c.specs[k];return value==null?'待核实':value===0?'不支持':String(value)+(k==='fps'?' fps':typeof value==='number'&&['images','videos','audioRefs'].includes(k)?' 个':'')}
+function capabilityValue(c,k){var value=c.specs[k];return value==null?((c.officialNotStated||[]).includes(k)?'官方未注明':'暂无数据'):value===0?'不支持':String(value)+(k==='fps'?' fps':typeof value==='number'&&['images','videos','audioRefs'].includes(k)?' 个':'')}
 function capabilityEvidence(c){return '<small>'+esc(c.scope+' · 核对 '+c.verifiedOn)+'</small><p>'+esc(c.limits||'')+'</p><div class="model-detail-links">'+(c.sources||[]).map(function(u,i){return creatorLink(u,'官方文档 '+(i+1))}).join('')+'</div>'}
 function versionCapabilityMarkup(f,v){
  if(f.category!=='video')return '';

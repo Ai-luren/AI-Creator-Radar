@@ -18,3 +18,20 @@ assert.match(html,/LibTV.*3,956.*#1.*HappyWan.*1119.5±29.*#3.*MAGI-2/);
 assert.match(html,/一致性.*参考保持.*运镜/);
 assert.match(html,/不合成总分/);
 console.log('Arena source references verified');
+
+Object.assign(c,{safeUrl:String,pageHead:()=>'',matches:()=>true,empty:String,RANKING_VIEWS:[['video'],['image']],state:{
+ rankTab:'video',rankVideoTask:'text-to-video-audio',unifiedRankings:{categories:[
+ {id:'video',primaryLeaderboards:{'text-to-video-audio':{rows:[],sourceName:'AA',sourceUrl:'https://example.com',snapshotDate:'2026-11-25T10:00Z'}}},
+ {id:'image',primaryLeaderboard:{rows:[]}}
+ ]}}});
+for(const tab of ['video','image']){
+ c.state.rankTab=tab;
+ const page=c.rankingsPage();
+ const targets=[...page.matchAll(/href="#([^"]+)"/g)].map(x=>x[1]);
+ assert.deepEqual(Array.from(targets),tab==='video'?['rank-blind','rank-higgsfield','rank-libtv','rank-main-source']:['rank-higgsfield','rank-main-source']);
+ for(const target of targets) assert.equal(page.split('id="'+target+'" tabindex="-1"').length,2);
+ assert.ok(page.indexOf('aria-label="跳转到榜单来源"') < page.indexOf('id="rank-main-source"'));
+ assert.equal(page.includes('Black Swan'),tab==='video');
+ if(tab==='video'){assert.match(page,/Black Swan · 官方视频盲测/);assert.match(page,/2026-11-25/);assert.doesNotMatch(page,/2026-11-25T/);}
+}
+console.log('Arena source jumps and unranked tests verified');

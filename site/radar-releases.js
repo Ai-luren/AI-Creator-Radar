@@ -20,10 +20,11 @@ function releasePriority(vendor){
  if(/deepseek|阿里|alibaba|智谱|z\.ai|月之暗面|kimi|minimax|字节|bytedance|腾讯|tencent|^xai\b|^meta\b/.test(v))return 1;
  return 2
 }
-function releaseCategoryOrder(c){var i=['video','image','llm','music','tts','audio','3d'].indexOf(c);return i<0?99:i}
+function releaseCategoryOrder(c){var i=['video','image','llm','music','tts','audio','3d','world'].indexOf(c);return i<0?99:i}
 function releaseEvents(rows,order){
  var groups=new Map();
  (rows||[]).forEach(function(x,i){
+  if(x.category!==modelEditorialCategory(x))x=Object.assign({},x,{category:modelEditorialCategory(x)});
   var day=chinaDay(x.publishedAt),batch=RELEASE_BATCHES.find(function(b){return b.family===x.modelFamilyId&&b.day===day&&b.names.includes(x.modelName)&&(!b.source||(x.url===b.source&&x.verifiedAt))});
   // Exact shared official announcement may group same-family, same-day releases.
   // Model cards, undated rows and general release-note URLs are not inferred to be a batch.
@@ -71,7 +72,7 @@ function intelligenceMethodMarkup(){
 }
 function recentReleasesPage(){
  if(!['confirmed','apps'].includes(state.releaseMode))state.releaseMode='confirmed';if(!['7','30'].includes(String(state.releaseWindow)))state.releaseWindow='7';if(state.releaseCategory==='tts')state.releaseCategory='speech';
- var windowDays=Number(state.releaseWindow)||7,now=new Date();var allRows=(state.modelReleases||[]).filter(function(x){return releaseCategoryOrder(x.category)<99&&withinDays(x.publishedAt,windowDays,now)});
+ var windowDays=Number(state.releaseWindow)||7,now=new Date();var allRows=(state.modelReleases||[]).filter(function(x){return releaseCategoryOrder(modelEditorialCategory(x))<99&&withinDays(x.publishedAt,windowDays,now)});
  var allEvents=releaseEvents(allRows,state.releaseSort),releases=allEvents.filter(function(x){return categoryFilter(x,state.releaseCategory)&&releaseEventMatches(x)}),allStages=((state.modelReleaseData||{}).verifiedStages||[]).filter(function(x){return withinDays(x.stageDate,windowDays,now)}),stages=allStages.filter(function(x){return categoryFilter(x,state.releaseCategory)&&matches([x.modelName,x.vendor,x.summary].join(' '))});
  var names=Array.from(new Set(releases.map(function(x){return x.vendor}))),versionCount=releases.reduce(function(n,x){return n+x.versions.length},0);
  var brands=state.social.brands||[],brandById={};brands.forEach(function(b){brandById[b.id]=b});
@@ -83,9 +84,9 @@ function recentReleasesPage(){
   var model=target?'<button type="button" class="text-link release-model-link"'+releaseDetailAttrs(target)+'>'+ (target.version?'查看模型版本':'查看模型家族')+' →</button>':'';
   var versions=x.versions&&x.versions.length>1?'<details class="release-version-details"><summary>'+x.versions.length+' 个型号 · 展开版本与证据</summary>'+x.versions.map(function(v){return '<div class="release-version-entry"><strong>'+esc(v.modelName)+'</strong><p>'+esc(modelReadingSummary(v,state.models))+'</p><small>'+esc(v.access||'')+'</small> <a href="'+safeUrl(v.url)+'" target="_blank" rel="noopener noreferrer">官方证据 ↗</a> '+(releaseDetailTarget(v)?'<button type="button" class="text-link"'+releaseDetailAttrs(releaseDetailTarget(v))+'>型号详情 →</button>':'')+'</div>'}).join('')+'</details>':'';
   var demos=(linked||[]).map(function(post){return '<a href="'+safeUrl(post.url)+'" target="_blank" rel="noopener noreferrer">'+esc(post.platform)+' 官方演示 ↗</a>'+modelMentionLinks(post)}).join('');
-  return '<article class="release-card"><div class="release-meta"><time>'+esc(stamp)+'</time><small class="release-vendor">'+esc(x.vendor||'')+'</small><span class="pill blue">'+esc(x.audioSubtype||categoryName(x.category))+'</span><span class="pill">'+esc(releaseStageLabel(x.stage))+'</span></div><div class="release-main"><h3>'+esc(x.modelName)+'</h3><p>'+esc(modelReadingSummary(x,state.models))+'</p>'+versions+(demos?'<div class="launch-links">'+demos+'</div>':'')+'</div><div class="release-actions">'+((!x.versions||x.versions.length===1)&&x.access?'<p class="release-access">'+esc(x.access)+'</p>':'')+source+model+'</div></article>';
+  return '<article class="release-card"><div class="release-meta"><time>'+esc(stamp)+'</time><small class="release-vendor">'+esc(x.vendor||'')+'</small><span class="pill blue">'+esc(x.audioSubtype||categoryName(modelEditorialCategory(x)))+'</span><span class="pill">'+esc(releaseStageLabel(x.stage))+'</span></div><div class="release-main"><h3>'+esc(x.modelName)+'</h3><p>'+esc(modelReadingSummary(x,state.models))+'</p>'+versions+(demos?'<div class="launch-links">'+demos+'</div>':'')+'</div><div class="release-actions">'+((!x.versions||x.versions.length===1)&&x.access?'<p class="release-access">'+esc(x.access)+'</p>':'')+source+model+'</div></article>';
  }
- var sections=new Map();releases.forEach(function(x){var key=state.releaseSort==='date'?'按发布日期':categoryName(x.category)+(x.category==='llm'?[' · 核心关注',' · 重点关注',' · 其他厂商'][x.priority]:'');if(!sections.has(key))sections.set(key,[]);sections.get(key).push(x)});
+ var sections=new Map();releases.forEach(function(x){var key=state.releaseSort==='date'?'按发布日期':categoryName(modelEditorialCategory(x))+(x.category==='llm'?[' · 核心关注',' · 重点关注',' · 其他厂商'][x.priority]:'');if(!sections.has(key))sections.set(key,[]);sections.get(key).push(x)});
  var companyHtml=Array.from(sections.entries()).map(function(entry){return '<section class="release-company"><div class="release-company-head"><h2>'+esc(entry[0])+'</h2><span>'+entry[1].length+' 次发布</span></div><div class="release-grid">'+entry[1].map(function(x){return releaseRow(x,promos.filter(function(post){return x.versions.some(function(v){return promoMatches(post,v)})}))}).join('')+'</div></section>'}).join('');
  var releaseCategories=[['all','全部']].concat(MODEL_READING_TABS),tabs=modelCategoryControls(state.releaseCategory,'data-release-cat',true),audioTabs=audioCategoryControls(state.releaseCategory,'data-release-cat'),categorySelect='<label class="compact-select release-category-select">类别<select data-release-category-select aria-label="模型类别">'+releaseCategories.map(function(x){return '<option value="'+x[0]+'"'+(categoryParent(state.releaseCategory)===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label>';
  var unlinkedPromos=promos.filter(function(post){return !releases.some(function(model){return model.versions.some(function(v){return promoMatches(post,v)})})});
