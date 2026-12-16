@@ -155,7 +155,7 @@ function overviewTaskGuide(action){
   ['镜头站位','固定 21:9 双人分镜和机位，对照纯提示词与加一张粗模参考帧；记越轴、站位漂移和重试次数。','video'],
   ['对白与节奏','固定台词与切镜时间，对照原生音频与后配；记唇形错位、点位偏差和修正耗时。','audio']
  ];
- return '<section class="overview-panel"><header class="overview-panel-head"><div><h2>按拍片任务挑模型</h2><p>下面是建议的小测，不是实测结果。模型详情中的官方能力也不等于实拍表现。</p></div></header><div class="overview-list">'+tasks.map(function(t){return '<article class="overview-row"><div class="overview-row-main"><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p></div>'+action('today','查候选与证据','data-release-target="'+t[2]+'" data-release-mode-target="confirmed" data-release-window-target="30"')+'</article>'}).join('')+'</div></section>';
+ return '<section class="overview-panel overview-decision-panel"><header class="overview-panel-head"><div><h2>按拍片任务挑模型</h2><p>下面是建议的小测，不是实测结果。模型详情中的官方能力也不等于实拍表现。</p></div></header><div class="overview-list">'+tasks.map(function(t){return '<article class="overview-row"><div class="overview-row-main"><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p></div>'+action('today','查候选与证据','data-release-target="'+t[2]+'" data-release-mode-target="confirmed" data-release-window-target="30"')+'</article>'}).join('')+'</div></section>';
 }
 
 function overviewPage(){
@@ -165,7 +165,7 @@ function overviewPage(){
  function action(view,label,attrs){return '<button type="button" class="overview-link" data-view="'+view+'" '+(attrs||'')+'>'+esc(label)+' →</button>'}
  function row(title,meta,detail,links,modelButton){return '<article class="overview-row"><div class="overview-row-main"><div class="overview-row-meta">'+esc(meta)+'</div><h3>'+(modelButton||esc(title||'未命名记录'))+'</h3>'+(detail?'<p>'+esc(detail)+'</p>':'')+'</div>'+(links||'')+'</article>'}
  function sourceLink(url,label){return safeUrl(url)!=='#'?'<a class="overview-row-link" href="'+safeUrl(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':''}
- function panel(title,sub,rows,button,emptyText){return '<section class="overview-panel"><header class="overview-panel-head"><div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'+ '<div class="overview-panel-actions">'+button+'</div></header><div class="overview-list">'+(rows||'<p class="overview-empty">'+esc(emptyText)+'</p>')+'</div></section>'}
+ function panel(title,sub,rows,button,emptyText,variant){return '<section class="overview-panel'+(variant?' '+variant:'')+'"><header class="overview-panel-head"><div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'+ '<div class="overview-panel-actions">'+button+'</div></header><div class="overview-list">'+(rows||'<p class="overview-empty">'+esc(emptyText)+'</p>')+'</div></section>'}
  var categories=MODEL_TABS.map(function(x){return x[0]});
  var counts=categories.map(function(c){var count=allRecent.filter(function(x){return categoryFilter(x,c)}).length;return '<button type="button" class="overview-category'+(!releaseMissing&&!count?' zero':'')+'" data-view="today" data-release-target="'+c+'" data-release-mode-target="confirmed" data-release-window-target="7" aria-label="'+esc(categoryName(c)+'：'+(releaseMissing?'正式发布数据暂缺':count+' 次正式发布'))+'"><span class="overview-category-label">'+esc(categoryName(c))+'</span><span class="overview-category-metric"><strong>'+esc(releaseMissing?'—':count)+'</strong></span></button>'}).join('');
  var confirmed=allRecent.filter(releaseEventMatches),seen={},shortlist=confirmed.filter(function(x){var c=x.category;seen[c]=(seen[c]||0)+1;return seen[c]<=1}).slice(0,4);
@@ -196,7 +196,7 @@ function overviewPage(){
  (failed.length?'<p class="overview-notice" role="status">部分概览数据未加载，以下内容可能不完整。请刷新重试。</p>':'')+
  (releaseStale?'<p class="overview-notice">发布清单截止 '+esc(dataDate)+'，并非今日完整数据。</p>':'')+
 
- panel('今天值得做','近 7 天 · 已核实入口与建议动作',actionRows,action('today','查看上新与接入'),'暂没有符合条件且入口已核实的行动建议。')+
+ panel('今天值得做','近 7 天 · 已核实入口与建议动作',actionRows,action('today','查看上新与接入'),'暂没有符合条件且入口已核实的行动建议。','overview-decision-panel')+
  overviewResearchEntry(row,action,allRecent.length,releaseData&&releaseData.researchFocus,now)+
  '<section class="overview-metrics-panel"><div class="overview-section-heading"><h2>近 7 天 · 新模型发布</h2><span>'+(releaseMissing?'数据待同步':'共 '+allRecent.length+' 次发布')+'</span></div><div class="overview-category-grid" aria-label="近七天正式发布事件计数">'+counts+'</div></section>'+
  '<div class="overview-grid overview-dashboard"><div class="overview-column">'+panel('模型重点','近 7 天 · 创作优先',recentRows,action('today','全部上新','data-release-target="all" data-release-mode-target="confirmed" data-release-window-target="7"'),releaseMissing?'发布数据暂不可用。':'近 7 天暂无符合条件的已核实发布证据。')+'</div><div class="overview-column">'+panel('今日行业简报',latestBriefingDay()||'日期待确认',newsRows,action('feeds','竞品总览','data-briefing-target="competitors"')+' '+action('feeds','行业资讯','data-briefing-target="combined"'),'暂无可展示的资讯。')+'</div></div>'+
