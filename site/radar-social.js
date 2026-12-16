@@ -18,6 +18,10 @@ function socialContentPlatform(value){
  if(h==='tiktok.com'&&/^\/@[^/]+\/video\/\d+\/?$/.test(p))return 'TikTok';
  return '';
 }
+function publishedSocialPost(p){
+ if(!p||p.verificationStatus!=='verified-direct-link'||!/^\d{4}-\d{2}-\d{2}$/.test(p.publishedLabel||'')||!socialContentPlatform(p.url))return false;
+ return !!p.sourceUrl&&newsUrlKey(p.sourceUrl)===newsUrlKey(p.url);
+}
 function socialContentRows(social,batches,now){
  var rows=[],seen=new Map(),brands=social.brands||[];
  function add(row){
@@ -31,7 +35,7 @@ function socialContentRows(social,batches,now){
  }
  (social.posts||[]).forEach(function(p){
   var brand=brands.find(function(b){return b.id===p.brandId});
-  if(!brand||p.verificationStatus!=='verified-direct-link'||!/^\d{4}-\d{2}-\d{2}$/.test(p.publishedLabel||''))return;
+  if(!brand||!publishedSocialPost(p))return;
   add({brand:brand.name,day:p.publishedLabel,title:p.title,url:p.url,summary:p.note||'',proof:'已核验原帖快照',rank:0,category:brand.category||'模型厂商'});
  });
  // Reuse competitor classifiers; an aggregate original link is a reading
@@ -54,9 +58,9 @@ function socialContentRows(social,batches,now){
 function socialContentMarkup(rows,platforms,category,region){
  var allowed=platforms.concat(region==='all'||region==='domestic'?['微信公众号']:[]);
  var visible=rows.filter(function(r){return allowed.includes(r.platform)&&(category==='all'||r.category===category)&&matches([r.title,r.brand,r.summary].join(' '))});
- var official=visible.filter(function(r){return r.rank<2}),other=visible.filter(function(r){return r.rank===2});
+ var official=visible.filter(function(r){return r.rank===0});
  function cards(items){return items.slice(0,12).map(function(r){return '<article class="briefing-card"><div class="briefing-headline-copy"><span class="overview-row-meta">'+esc([r.day,r.brand,r.platform,r.proof,r.provider].filter(Boolean).join(' · '))+'</span><strong>'+esc(r.title)+'</strong>'+(r.summary?'<p>'+esc(r.summary)+'</p>':'')+'<div class="briefing-original-links">'+creatorLink(r.url,'查看原文')+'</div></div></article>'}).join('')}
- return '<section class="briefing-digest-section"><div class="section-head"><div><h2>近期官方内容与产品动态</h2><p>近7天 · 新品、功能、接入与演示；聚合线索不等于正式上线证据。</p></div><span class="head-meta">'+official.length+' 条官方相关 / '+other.length+' 条报道线索</span></div><div class="briefing-list">'+(cards(official)||empty('当前样本暂无匹配的官方原帖；不代表厂商没有发布。'))+'</div>'+(other.length?'<details class="source-health"><summary>相关社媒报道线索 · '+other.length+' 条</summary><div class="briefing-list">'+cards(other)+'</div></details>':'')+'</section>';
+ return '<section class="briefing-digest-section"><div class="section-head"><div><h2>近期官方内容与产品动态</h2><p>近7天 · 新品、功能、接入与演示；仅展示经核对的原帖。</p></div><span class="head-meta">'+official.length+' 条官方原文</span></div><div class="briefing-list">'+(cards(official)||empty('当前样本暂无匹配的官方原帖；不代表厂商没有发布。'))+'</div>'+'</section>';
 }
 function socialPage(){
  var brands=state.social.brands||[],platforms=state.social.trackedPlatforms||['抖音','B站','小红书','X','Instagram','TikTok','YouTube','Facebook'],domestic=['抖音','B站','小红书'],foreign=['X','Instagram','TikTok','YouTube','Facebook'];
