@@ -23,11 +23,13 @@ from urllib.parse import urlencode, urlsplit
 try:
     from scripts.collect_models import SameHostRedirect, USER_AGENT, clean_text, non_release_title, write_json, access_retry_at
     from scripts.collect_cross_platform import article_url, https_url
+    from scripts.collect_model_intake import INTAKE_SNAPSHOTS, candidate_name
     from scripts.collect_release_recall import url_key
     from scripts.event_identity import identify, model_index
 except ModuleNotFoundError:
     from collect_models import SameHostRedirect, USER_AGENT, clean_text, non_release_title, write_json, access_retry_at
     from collect_cross_platform import article_url, https_url
+    from collect_model_intake import INTAKE_SNAPSHOTS, candidate_name
     from collect_release_recall import url_key
     from event_identity import identify, model_index
 
@@ -57,11 +59,12 @@ def stamp(value):
         return None
 
 
-def safe_name(value):
+def safe_name(value, discovery_backed=False):
     name = str(value or "").strip()
     # Never pass arbitrary article text, query operators, or URLs to the API.
     return name if (5 <= len(name) <= 90 and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 ._+-]*", name)
-                    and re.search(r"[A-Za-z]", name) and re.search(r"\d", name)) else None
+                    and re.search(r"[A-Za-z]", name) and (re.search(r"\d", name)
+                         or discovery_backed and re.fullmatch(r"[A-Za-z]{5,45}", name))) else None
 
 
 def repository_backed_names(discovery):
@@ -123,8 +126,8 @@ def build_targets(families, discovery, reconciliation, product_state):
     targets = {}
     repository_names = repository_backed_names(discovery)
 
-    def add(name, identity, origin, first, repository_backed=False, reported=None):
-        name = safe_name(name)
+    def add(name, identity, origin, first, repository_backed=False, reported=None, discovery_backed=False):
+        name = safe_name(name, discovery_backed)
         if not name:
             return
         tid = stable_id("canonical", *identity) if identity else stable_id("unclassified", name.casefold())
@@ -138,6 +141,8 @@ def build_targets(families, discovery, reconciliation, product_state):
         if day:
             target["priorityDay"] = max(target.get("priorityDay") or day, day)
         target["repositoryBacked"] = bool(target.get("repositoryBacked") or repository_backed)
+        if discovery_backed:
+            target["discoveryBacked"] = True
         target["originIds"] = sorted(set(target["originIds"] + [origin]))
         target["firstDetectedAt"] = min(x for x in (target["firstDetectedAt"], first) if x) if first or target["firstDetectedAt"] else None
 
@@ -147,10 +152,15 @@ def build_targets(families, discovery, reconciliation, product_state):
         identity = identify(index, lead.get("title"), lead.get("titleHints") or ())
         if identity in names:
             add(names[identity], identity, lead["id"], lead.get("firstSeenAt"), reported=lead.get("reportedAt"))
-        elif not identity and str(lead.get("sourceId", "")).startswith(("local-aihot-", "local-juya-")):
+        elif not identity and lead.get("sourceId") in INTAKE_SNAPSHOTS:
             matches = exact_repository_names(lead.get("title"), repository_names)
             if matches:
                 add(matches[0], None, lead["id"], lead.get("firstSeenAt"), repository_backed=True, reported=lead.get("reportedAt"))
+            elif scheduling_day(lead.get("reportedAt")) and https_url(lead.get("url")):
+                # Stage a name before it exists in the directory. It gets the
+                # existing bounded index budget, not a direct arbitrary URL probe.
+                add(candidate_name(lead.get("title")), None, lead["id"], lead.get("firstSeenAt"),
+                    reported=lead.get("reportedAt"), discovery_backed=True)
     for task in reconciliation.get("tasks", []):
         if task.get("state") not in OPEN_STATES:
             continue
@@ -353,7 +363,7 @@ def broad_fallback_ready(target,now,recent_cutoff,providers):
     """A normal aggregator cooldown is not an observed coverage gap."""
     # The caller already admits only current seven-day targets. A retained
     # old firstDetectedAt must not bypass aggregators on a distinct fresh report.
-    if not (target.get("identity") or target.get("repositoryBacked")):
+    if not (target.get("identity") or target.get("repositoryBacked") or target.get("discoveryBacked")):
         return True
     # Targets with existing index pointers are intentionally not re-queried
     # by the aggregate adapter; allow their ordinary due broad recovery.
@@ -380,7 +390,8 @@ def parse_aihot_pointers(payload, target, allowed, families, provider="aihot-tar
         raise ValueError("Unexpected AIHOT response schema")
     identity = target.get("identity") or {}
     expected = (identity.get("modelFamilyId"), identity.get("modelVersionId"))
-    if not all(expected) and not (target.get("repositoryBacked") and safe_name(target.get("query"))):
+    if not all(expected) and not ((target.get("repositoryBacked") or target.get("discoveryBacked"))
+                                  and safe_name(target.get("query"), target.get("discoveryBacked"))):
         return []
     index = model_index(families)
     if provider not in {"aihot-targeted","aipick-targeted"}:
@@ -502,7 +513,7 @@ def search(families, discovery, reconciliation, product_state, previous, allowed
         until = stamp(provider_state.get("nextAttemptAt"))
         if until and until>now:
             return []
-        rows = [t for t in targets.values() if t["active"] and (t.get("identity") or t.get("repositoryBacked"))
+        rows = [t for t in targets.values() if t["active"] and (t.get("identity") or t.get("repositoryBacked") or t.get("discoveryBacked"))
                 and recent_tier(t)<2
                 and not any(r.get("officialCandidateUrl") for r in t.get("results",[]))
                 and (not stamp(t.get(prefix+"NextAttemptAt")) or stamp(t[prefix+"NextAttemptAt"])<=now)]

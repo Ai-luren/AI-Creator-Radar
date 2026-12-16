@@ -76,12 +76,41 @@ var viewData={
  opportunities:['contests','platforms','creatorStatus','creatorDiscovery']
 };
 function currentDataKeys(){return Array.from(new Set((viewData[state.view]||viewData.overview).concat(state.view==='today'&&state.releaseMode==='apps'?['appUpdates']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['aipick']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='innovation'?['release','appUpdates','aipick','repoRadar']:[],state.view==='feeds'&&state.briefingTab==='matrix'?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='competitors'?['release','social']:[],state.view==='feeds'&&state.briefingTab==='hot'?['release','social']:[],state.view==='platforms'&&state.platformCategory==='opensource'?['repoRadar']:[],state.selectedModelId?viewData.models:[])))}
-function requestData(key){
+var liveKeys=new Set(['release','monitor','selected','aihot','juya','aipick','appUpdates']),liveAttempts={},liveBodies={},liveDirty=new Set(),liveRefresh=null,liveInterval=60000;
+function requestData(key,refresh){
  if(dataRequests[key])return dataRequests[key];
- var spec=dataFiles[key],name=spec[0],options={cache:'no-cache'};
+ if(dataSettled[key]&&refresh!==true)return Promise.resolve(false);
+ var spec=dataFiles[key],name=spec[0],options={cache:'no-cache'},watched=liveKeys.has(key);
+ if(watched)liveAttempts[key]=Date.now();
  if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')options.signal=AbortSignal.timeout(15000);
- dataRequests[key]=Promise.resolve().then(function(){return fetch(DATA+name+'?schema=1',options)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(x){if(x==null||typeof x!=='object')throw new Error('数据格式无效');spec[1](x)}).catch(function(e){state.dataErrors[name]=String(e.message||e)}).then(function(){dataSettled[key]=true;state.overviewReady=viewData.overview.every(function(k){return dataSettled[k]})});
+ dataRequests[key]=Promise.resolve().then(function(){return fetch(DATA+name+'?schema=1',options)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(x){
+  if(x==null||typeof x!=='object')throw new Error('数据格式无效');
+  var body=watched?JSON.stringify(x):null,changed=!watched||body!==liveBodies[key];
+  if(changed){spec[1](x);if(watched)liveBodies[key]=body}
+  var recovered=Boolean(state.dataErrors[name]);delete state.dataErrors[name];return changed||recovered
+ }).catch(function(e){var message=String(e.message||e),changed=state.dataErrors[name]!==message;state.dataErrors[name]=message;return changed}).then(function(changed){
+  delete dataRequests[key];dataSettled[key]=true;state.overviewReady=viewData.overview.every(function(k){return dataSettled[k]});return changed
+ });
  return dataRequests[key];
+}
+function mayRefreshLiveView(){return !document.hidden&&!state.selectedModelId&&!document.getElementById('globalSearchDialog').open}
+function paintLiveRefresh(){
+ if(!mayRefreshLiveView())return;
+ var visible=currentDataKeys().filter(function(k){return liveDirty.has(k)});
+ if(!visible.length)return;
+ visible.forEach(function(k){liveDirty.delete(k)});render();
+}
+function refreshLiveViewData(){
+ if(liveRefresh)return liveRefresh;
+ if(!mayRefreshLiveView())return Promise.resolve();
+ var keys=currentDataKeys().filter(function(k){return liveKeys.has(k)&&dataSettled[k]&&Date.now()-liveAttempts[k]>=liveInterval});
+ if(!keys.length){paintLiveRefresh();return Promise.resolve()}
+ liveRefresh=Promise.all(keys.map(function(k){return requestData(k,true)})).then(function(changed){
+  keys.forEach(function(k,i){if(changed[i])liveDirty.add(k)});
+  if(changed.some(Boolean)&&state.indexReady){buildGlobalIndex();if(document.getElementById('globalSearchDialog').open)renderGlobalSearch()}
+  paintLiveRefresh();
+ }).finally(function(){liveRefresh=null});
+ return liveRefresh;
 }
 function dataReadyFor(keys){return keys.every(function(k){return dataSettled[k]})}
 function ensureViewData(){
@@ -114,9 +143,28 @@ function setView(v,options){
  setMobileNav(false,true);revealActiveNav();
  window.scrollTo(0,0);saveRoute(true,{scroll:{y:0}});render();window.scrollTo(0,0);
 }
-function openModelDetails(fid,vid){
- if(!routeId(fid))return;var family=state.models.find(function(m){return m.id===fid});if(dataSettled.models&&!family)return;
- if(vid&&!routeId(vid))vid=null;if(family&&vid&&!(family.versions||[]).some(function(v){return v.id===vid}))vid=null;
+var lastCatalogRefresh=-Infinity,catalogIntent=0;
+function openModelDetails(fid,vid,checked){
+ if(!routeId(fid))return;
+ if(vid&&!routeId(vid))vid=null;
+ var intent=++catalogIntent,family=state.models.find(function(m){return m.id===fid});
+ var versionMissing=Boolean(vid&&(!family||!(family.versions||[]).some(function(v){return v.id===vid})));
+ var listed=(state.modelReleases||[]).concat((state.modelReleaseData||{}).verifiedStages||[]).some(function(row){
+  return row.modelFamilyId===fid&&(!vid||row.modelVersionId===vid)
+ });
+ if(dataSettled.models&&listed&&(!family||versionMissing)&&!checked&&(dataRequests.models||Date.now()-lastCatalogRefresh>=liveInterval)){
+  var route=location.search;
+  if(!dataRequests.models)lastCatalogRefresh=Date.now();
+  return requestData('models',true).then(function(changed){
+   if(changed&&state.indexReady)buildGlobalIndex();
+   if(intent===catalogIntent&&route===location.search)return openModelDetails(fid,vid,true)
+  });
+ }
+ if(dataSettled.models&&!family){
+  if(listed){state.routeNotice='上新已显示，模型详情尚未同步。请稍后重试。';render()}
+  return
+ }
+ if(family&&versionMissing)vid=null;
  if(state.selectedModelId===fid&&state.selectedVersionId===(vid||null))return;
  state.routeNotice='';var focus={family:fid,version:vid||null};
  saveRoute(false,{focus:focus});state.modelDetailReturn=fid;state.selectedModelId=fid;state.selectedVersionId=vid||null;
