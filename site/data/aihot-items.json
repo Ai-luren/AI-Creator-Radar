@@ -7,15 +7,67 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-16T00:17:39+00:00",
-  "etag": "W/\"v1-items-dcd7d16a70866ce6\"",
+  "fetchedAt": "2026-12-16T01:48:00+00:00",
+  "etag": "W/\"v1-items-66ba8456ce46bac6\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3Mjc3MzgyMDMxLCJpIjoienpmb3YxeXFsNmNiemZsbW9ncTNjdTFvNiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3MjgyMTg3NjgzLCJpIjoiZHhicDhmcHprbXNmc2p5Z2o1d3dzZTc3eCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "p5pt633ifle576smo30507j8c",
+      "title": "实测OpenAI Skydive：语音操控Mac桌面剪辑改PPT，附额度账与省积分用法",
+      "originalTitle": "实测OpenAI Skydive，个人电脑四十年的键鼠时代，昨天开始退场了。",
+      "summary": "作者实测OpenAI新上线的Skydive，仅靠语音就完成了刷X记选题、剪映粗剪导出两分钟视频和反复改PPT等桌面操作，全程未碰键鼠。Skydive底层为GPT-6.1 Terra，默认速度比旧版快17倍，500美元档最快模式快26倍；它按秒扣额度并与Codex共享每周总额度，100美元一周约够用5小时。",
+      "source": {
+        "name": "公众号：卡尔的AI沃茨"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/p5pt633ifle576smo30507j8c",
+        "original": "https://mp.weixin.qq.com/s/ig01P9FAq7Eer_k5nZmq-Q"
+      },
+      "publishedAt": "2026-12-16T01:30:00.000Z",
+      "discoveredAt": "2026-12-16T01:41:05.929Z",
+      "category": "tip",
+      "score": 77,
+      "selected": true,
+      "reason": "作者实测了Skydive在剪辑、改PPT和跨应用操作上的表现，还给出额度账、快捷键省积分和遥控器搭配等可复用的上手方法。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/p5pt633ifle576smo30507j8c"
+      }
+    },
+    {
+      "id": "h8suza3tzbqp8gv5funfjlddp",
+      "title": "Gemini API 发布 Gemini Decision 2，Lyria 4 正式商用并停用 Lyria RealTime",
+      "originalTitle": "December 15, 2026",
+      "summary": "Gemini API 于 12 月 15 日发布 Gemini Decision 2，与 Gemini Decision 1 并列上线 Decisions API（v1beta），可评估文本、图像、视频、音频和 PDF，零输出 token 返回 yes/no（noul）概率与分数置信度。",
+      "source": {
+        "name": "Gemini API：更新日志（网页）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/h8suza3tzbqp8gv5funfjlddp",
+        "original": "https://ai.google.dev/gemini-api/docs/changelog#12-15-2026"
+      },
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "discoveredAt": "2026-12-16T01:14:46.863Z",
+      "category": "ai-products",
+      "score": 61,
+      "selected": true,
+      "reason": "原文给出 Lyria 4 的定价、音频规格和多轮编辑能力，并明确了 Lyria RealTime 停用后的迁移去向，方便开发者调整现有调用。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/h8suza3tzbqp8gv5funfjlddp"
+      },
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "lyria",
+          "matchedName": "Lyria RealTime"
+        }
+      ]
+    },
     {
       "id": "yyr707hbxgm6j576jf2ogtcbj",
       "title": "OpenAI 报告 confession 监控器可能存在未言明的自袒护迹象",
@@ -696,54 +748,7 @@
           "matchedName": "Grok"
         }
       ]
-    },
-    {
-      "id": "smjrtakw0zn4pt8hbr0w6t9m7",
-      "title": "Modal 发布 Windows Sandboxes 公测",
-      "originalTitle": "Windows Sandboxes: a window into the software that powers the world",
-      "summary": "Modal 推出 Windows Sandboxes 公测，提供带完整许可的 Windows Server 2025 隔离 microVM，沿用 Linux Sandbox 的同一套 API。",
-      "source": {
-        "name": "Modal 官方工程博客（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/smjrtakw0zn4pt8hbr0w6t9m7",
-        "original": "https://modal.com/blog/windows-sandboxes-available-beta"
-      },
-      "publishedAt": "2026-12-13T16:00:00.000Z",
-      "discoveredAt": "2026-12-14T20:39:18.403Z",
-      "category": "ai-products",
-      "score": 70,
-      "selected": true,
-      "reason": "Modal 官方给出 Windows Sandboxes 的隔离架构、快照用法和按秒计费细节，可帮助评估 agent 是否值得用 Windows 桌面环境。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/smjrtakw0zn4pt8hbr0w6t9m7"
-      }
-    },
-    {
-      "id": "zzfov1yql6cbzflmogq3cu1o6",
-      "title": "Google 在多国推出 Gemini 智能体，Gemini 4 Live 全球上线后台任务",
-      "originalTitle": "Google's new Gemini agent and Gemini 4 Live turn AI into an autonomous assistant",
-      "summary": "Google 开始在美国、加拿大、澳大利亚和韩国的 Android、iOS、macOS、Windows 和网页端推出新的 Gemini agent，明年年初将扩展到更多国家。",
-      "source": {
-        "name": "The Decoder：AI News（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/zzfov1yql6cbzflmogq3cu1o6",
-        "original": "https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/"
-      },
-      "publishedAt": "2026-12-14T18:52:49.000Z",
-      "discoveredAt": "2026-12-14T19:43:02.031Z",
-      "category": "ai-products",
-      "score": 78,
-      "selected": true,
-      "reason": "原文梳理了 Gemini 智能体的开放范围、主动简报机制和后台任务的安全隔离细节，读者可据此评估其与现有工作流的契合度。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/zzfov1yql6cbzflmogq3cu1o6"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-16T01:02:44+00:00",
-  "checkedAt": "2026-12-16T01:02:44+00:00"
+  "itemsValidatedAt": "2026-12-16T01:48:00+00:00"
 }
