@@ -34,6 +34,7 @@ jobs:
           RADAR_SCREENSHOTS: /tmp/radar-screenshots
           RADAR_BROWSER_ENGINE: ${{ matrix.engine }}
         run: |
+          node site/radar-canonical-events.js > site/data/canonical-events.json
           python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/radar-server.log 2>&1 &
           trap 'kill $! 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done

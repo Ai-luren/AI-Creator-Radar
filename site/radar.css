@@ -782,3 +782,6 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
 .overview-panel-head>div:first-child{flex-shrink:0}
 @media(max-width:760px){.matrix-scroll-hint{display:block;font-size:12px;color:var(--muted);margin:6px 0}.competitor-matrix th:first-child{width:90px}.overview-panel-actions{justify-content:flex-start}.overview-panel-head{flex-wrap:wrap}}
 
+
+/* Decision text must remain readable under narrow layouts. */
+.overview-decision-panel .overview-panel-head>div:first-child{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.overview-decision-panel .overview-row p{display:block;overflow:visible;overflow-wrap:anywhere}

@@ -112,6 +112,52 @@ function overviewSummary(now){
  var selected=(state.aihot.items||[]).filter(function(x){return x.selected===true&&['ai-models','ai-products'].indexOf(x.category)>=0&&withinDays(x.publishedAt,7,now)}).sort(function(a,b){return String(b.publishedAt||'').localeCompare(String(a.publishedAt||''))});
  return {confirmed:confirmed,selected:selected};
 }
+
+// Deliberately small, task-facing suggestions. These are proposed comparisons, not measured results.
+var OVERVIEW_NEXT_STEP={
+ 'pixverse-v7':'拿同一段 21:9 双人分镜试 15 秒，固定参考图，检查切镜时间和人物站位。',
+ 'lyria-4':'先试改一段配乐，比较修改前后其他乐器分轨有没有被带动。',
+ 'gpt-6-3-astra':'用同一份分镜任务对照现有主模型，检查镜头约束和可执行的工具调用。',
+ 'nano-banana-3':'用同一张角色图只换一个道具，检查脸、服装和画面其他区域是否保持。',
+ 'midjourney-v9':'先用现有提示词做一组小样，检查画面文字和小物件，不急着换默认生产流程。'
+};
+function overviewDecisionEvidence(now,verifiedReleases){
+ var items=(state.canonicalEvents||{}).items;
+ if(!Array.isArray(items))return verifiedReleases;
+ var order={'api-availability':0,'platform-integration':1,'release':2,'model-update':3,'preview':4};
+ return items.filter(function(event){
+  return Object.prototype.hasOwnProperty.call(order,event.stage)&&withinDays(event.day,7,now);
+ }).sort(function(a,b){return String(b.day).localeCompare(String(a.day))||order[a.stage]-order[b.stage]}).map(function(event){
+  return Object.assign({},event,{eventKey:event.id,modelName:event.title,publishedAt:event.day,url:event.sourceUrl,vendor:event.platform||event.sourceName||'',versions:[event]});
+ });
+}
+function overviewActionableEvents(events){
+ var seen=new Set(),out=[];
+ for(var row of events||[]){
+  if(!row||row.verified===false||row.stage==='announcement'||!row.summary||!/^https?:\/\//i.test(row.url||'')||!row.access||/^(?:[^。；]*?)(?:未开放|未确认|尚未|即将)/.test(row.access))continue;
+  var versions=row.versions||[row];
+  var matched=versions.find(function(v){return Object.prototype.hasOwnProperty.call(OVERVIEW_NEXT_STEP,v.modelVersionId)});
+  var key=matched?matched.modelVersionId:row.modelVersionId;
+  var next=matched?OVERVIEW_NEXT_STEP[key]:'';
+  if(!next&&key&&/^(api-availability|platform-integration)$/.test(row.stage||'')&&/即梦|LibTV|Higgsfield|火山方舟|百炼|OpenAI|Anthropic|Google/i.test(row.platform||'')){
+   next=row.stage==='api-availability'?'先对照模型 ID、接口能力与权限，再用固定输入做一轮接入小测。':'先用一段固定分镜比较这个入口支持的控制项，不把平台能选到当成 API 已开放。';
+  }
+  if(!next||seen.has(key))continue;
+  seen.add(key);
+  out.push(Object.assign({},row,{nextStep:next}));
+  if(out.length===3)break;
+ }
+ return out;
+}
+function overviewTaskGuide(action){
+ var tasks=[
+  ['人物一致性','同角色、同服装、换景别；看脸和服装有无漂移，记首轮可用率。','video'],
+  ['镜头站位','固定 21:9 双人分镜和机位，对照纯提示词与加一张粗模参考帧；记越轴、站位漂移和重试次数。','video'],
+  ['对白与节奏','固定台词与切镜时间，对照原生音频与后配；记唇形错位、点位偏差和修正耗时。','audio']
+ ];
+ return '<section class="overview-panel overview-decision-panel"><header class="overview-panel-head"><div><h2>按拍片任务挑模型</h2><p>下面是建议的小测，不是实测结果。模型详情中的官方能力也不等于实拍表现。</p></div></header><div class="overview-list">'+tasks.map(function(t){return '<article class="overview-row"><div class="overview-row-main"><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p></div>'+action('today','查候选与证据','data-release-target="'+t[2]+'" data-release-mode-target="confirmed" data-release-window-target="30"')+'</article>'}).join('')+'</div></section>';
+}
+
 function overviewPage(){
  var now=new Date(),today=chinaDay(now),summary=overviewSummary(now),releaseData=state.modelReleaseData,monitor=state.modelMonitorStatus,allRecent=summary.confirmed;
  var releaseMissing=!releaseData||!Array.isArray(releaseData.items),dataDate=releaseData&&releaseData.windowEnd,releaseStale=!!dataDate&&dataDate<today;
@@ -119,7 +165,7 @@ function overviewPage(){
  function action(view,label,attrs){return '<button type="button" class="overview-link" data-view="'+view+'" '+(attrs||'')+'>'+esc(label)+' →</button>'}
  function row(title,meta,detail,links,modelButton){return '<article class="overview-row"><div class="overview-row-main"><div class="overview-row-meta">'+esc(meta)+'</div><h3>'+(modelButton||esc(title||'未命名记录'))+'</h3>'+(detail?'<p>'+esc(detail)+'</p>':'')+'</div>'+(links||'')+'</article>'}
  function sourceLink(url,label){return safeUrl(url)!=='#'?'<a class="overview-row-link" href="'+safeUrl(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':''}
- function panel(title,sub,rows,button,emptyText){return '<section class="overview-panel"><header class="overview-panel-head"><div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'+ '<div class="overview-panel-actions">'+button+'</div></header><div class="overview-list">'+(rows||'<p class="overview-empty">'+esc(emptyText)+'</p>')+'</div></section>'}
+ function panel(title,sub,rows,button,emptyText,variant){return '<section class="overview-panel'+(variant?' '+variant:'')+'"><header class="overview-panel-head"><div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'+ '<div class="overview-panel-actions">'+button+'</div></header><div class="overview-list">'+(rows||'<p class="overview-empty">'+esc(emptyText)+'</p>')+'</div></section>'}
  var categories=MODEL_TABS.map(function(x){return x[0]});
  var counts=categories.map(function(c){var count=allRecent.filter(function(x){return categoryFilter(x,c)}).length;return '<button type="button" class="overview-category'+(!releaseMissing&&!count?' zero':'')+'" data-view="today" data-release-target="'+c+'" data-release-mode-target="confirmed" data-release-window-target="7" aria-label="'+esc(categoryName(c)+'：'+(releaseMissing?'正式发布数据暂缺':count+' 次正式发布'))+'"><span class="overview-category-label">'+esc(categoryName(c))+'</span><span class="overview-category-metric"><strong>'+esc(releaseMissing?'—':count)+'</strong></span></button>'}).join('');
  var confirmed=allRecent.filter(releaseEventMatches),seen={},shortlist=confirmed.filter(function(x){var c=x.category;seen[c]=(seen[c]||0)+1;return seen[c]<=1}).slice(0,4);
@@ -130,6 +176,7 @@ function overviewPage(){
   return target?'<button type="button" class="overview-model-open"'+releaseDetailAttrs(target)+' aria-label="查看 '+esc(event.modelName)+' '+(target.version?'型号':'家族')+'详情">'+esc(event.modelName||'未命名记录')+'</button>':'';
  }
  var recentRows=shortlist.map(function(x){return row(x.modelName,[overviewDateLabel(x.publishedAt),categoryName(x.category),x.vendor].join(' · '),x.summary|| (x.versions.length>1?x.versions.length+' 个型号':''),sourceLink(x.url,'证据'),releaseModelButton(x))}).join('');
+ var actionRows=overviewActionableEvents(overviewDecisionEvidence(now,confirmed)).map(function(x){return row(x.modelName,[overviewDateLabel(x.publishedAt),categoryName(x.category),x.vendor].join(' · '),'变化：'+x.summary+' 可用入口：'+x.access+' 下一步：'+x.nextStep,sourceLink(x.url,'官方证据'),releaseModelButton(x))}).join('');
  // Cross-module duplicates are removed only when the same release is visibly in the shortlist.
  // Exact reviewed article identities; keep the complete news event in the briefing.
  var confirmedUrls=new Set(shortlist.flatMap(function(e){return e.versions.map(function(v){return newsUrlKey(v.url)})}).filter(Boolean));
@@ -149,10 +196,12 @@ function overviewPage(){
  (failed.length?'<p class="overview-notice" role="status">部分概览数据未加载，以下内容可能不完整。请刷新重试。</p>':'')+
  (releaseStale?'<p class="overview-notice">发布清单截止 '+esc(dataDate)+'，并非今日完整数据。</p>':'')+
 
+ panel('今天值得做','近 7 天 · 已核实入口与建议动作',actionRows,action('today','查看上新与接入'),'暂没有符合条件且入口已核实的行动建议。','overview-decision-panel')+
  overviewResearchEntry(row,action,allRecent.length,releaseData&&releaseData.researchFocus,now)+
  '<section class="overview-metrics-panel"><div class="overview-section-heading"><h2>近 7 天 · 新模型发布</h2><span>'+(releaseMissing?'数据待同步':'共 '+allRecent.length+' 次发布')+'</span></div><div class="overview-category-grid" aria-label="近七天正式发布事件计数">'+counts+'</div></section>'+
  '<div class="overview-grid overview-dashboard"><div class="overview-column">'+panel('模型重点','近 7 天 · 创作优先',recentRows,action('today','全部上新','data-release-target="all" data-release-mode-target="confirmed" data-release-window-target="7"'),releaseMissing?'发布数据暂不可用。':'近 7 天暂无符合条件的已核实发布证据。')+'</div><div class="overview-column">'+panel('今日行业简报',latestBriefingDay()||'日期待确认',newsRows,action('feeds','竞品总览','data-briefing-target="competitors"')+' '+action('feeds','行业资讯','data-briefing-target="combined"'),'暂无可展示的资讯。')+'</div></div>'+
 
+ overviewTaskGuide(action)+
  '<details class="source-health"><summary>数据状态 · V3.6 · '+(delayed.length?'部分信源延迟':monitor&&monitor.failedSources?'部分信源异常':'最近检查 '+esc(overviewTime(monitor&&monitor.checkedAt)))+'</summary>'+(delayed.length?'<p>同步延迟 · '+esc(delayed.map(function(x){return x[0]}).join('、'))+'；以下保留最近已采集数据。</p>':'')+'<p>模型信源最近尝试 '+esc(overviewTime(monitor&&monitor.checkedAt))+' · 最近成功读取 '+esc(overviewTime(monitorSuccess))+'。</p><p>发布清单生成 '+esc(overviewTime(releaseData&&releaseData.updatedAt))+' · '+(monitor?Number(monitor.failedSources||0)+' 个采集异常':'检查状态暂不可用')+'；类别为零表示当前清单没有对应正式发布证据，不代表没有新模型；服务开放不计入正式发布；未经核验的发现不进入正式信息流。</p><p>AIHOT 日报刊期 '+esc(briefIssueDay(state.aihotDaily)||'待确认')+' · 橘鸦早报刊期 '+esc(briefIssueDay(state.juyaDaily)||'待确认')+'。</p><p>最近成功读取或验证（北京时间）：'+freshness.map(function(x){return esc(x[0]+' '+overviewTime(x[1])+(x[2]?'（延迟或未记录）':''))}).join(' · ')+'</p></details>'+
  '<div class="footer"><span>本页仅整理已采集快照，不代表全网实时覆盖。</span></div>';
 }
