@@ -1,6 +1,42 @@
 {
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-12-16",
   "cases": [
+    {
+      "id": "pixverse-v7-official-examples",
+      "model": "PixVerse V7",
+      "vendor": "拍我 AI / PixVerse",
+      "kind": "官方示例 / 预览版",
+      "title": "时间点、运镜与局部替换",
+      "summary": "覆盖镜头动作时间点、运镜、对白与局部替换；嵌入视频取自 V7 Preview，提示词为改写示例。",
+      "tags": [
+        "生成示例"
+      ],
+      "url": "https://pixverse.ai/en/blog/pixverse-v7-prompt-guide"
+    },
+    {
+      "id": "kling-45-preview-official-examples",
+      "model": "Kling 4.5 Preview",
+      "vendor": "快手可灵",
+      "kind": "官方演示 / 预览版",
+      "title": "首尾帧、连续动作与运镜",
+      "summary": "介绍订阅预览的 Keyframes 模式、首尾帧、镜头与对白安排；不等于正式版或 API 已开放。",
+      "tags": [
+        "生成示例"
+      ],
+      "url": "https://kling.ai/feature/kling-4-5-preview"
+    },
+    {
+      "id": "happywan-official-examples",
+      "model": "HappyWan",
+      "vendor": "阿里云通义万相",
+      "kind": "官方演示 / 生成示例",
+      "title": "分镜参考、对白与局部修改",
+      "summary": "百炼提供图片和视频参考、分镜、中文及多语种对白与编辑的输入、提示词及生成结果示例。",
+      "tags": [
+        "生成示例"
+      ],
+      "url": "https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide"
+    },
     {
       "id": "seedance-25-official-showcase",
       "model": "Seedance 2.5",
@@ -218,6 +254,53 @@
     }
   ],
   "models": [
+    {
+      "id": "pixverse-v7",
+      "model": "PixVerse V7",
+      "category": "视频",
+      "vendor": "拍我 AI / PixVerse",
+      "summary": "覆盖镜头动作时间点、运镜、对白与局部替换；嵌入视频取自 V7 Preview，提示词为改写示例。",
+      "officialUrl": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+      "demoUrl": "https://pixverse.ai/en/blog/pixverse-v7-prompt-guide",
+      "entryUrl": "https://app.pixverse.ai/",
+      "apiUrl": "https://docs.platform.pixverse.ai/text-to-video-generation-13016634e0",
+      "tags": [
+        "官方示例"
+      ],
+      "modelFamilyId": "pixverse-v6",
+      "modelVersionId": "pixverse-v7"
+    },
+    {
+      "id": "kling-45-preview",
+      "model": "Kling 4.5 Preview",
+      "category": "视频",
+      "vendor": "快手可灵",
+      "summary": "介绍订阅预览的 Keyframes 模式、首尾帧、镜头与对白安排；不等于正式版或 API 已开放。",
+      "officialUrl": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
+      "demoUrl": "https://kling.ai/feature/kling-4-5-preview",
+      "entryUrl": "https://kling.ai/",
+      "tags": [
+        "官方示例"
+      ],
+      "modelFamilyId": "kling",
+      "modelVersionId": "kling-4-5-preview"
+    },
+    {
+      "id": "happywan",
+      "model": "HappyWan",
+      "category": "视频",
+      "vendor": "阿里云通义万相",
+      "summary": "百炼提供图片和视频参考、分镜、中文及多语种对白与编辑的输入、提示词及生成结果示例。",
+      "officialUrl": "https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide",
+      "demoUrl": "https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide",
+      "entryUrl": "https://www.happywan.cn/",
+      "apiUrl": "https://help.aliyun.com/en/model-studio/happywan-video-generation-api-reference",
+      "tags": [
+        "官方示例"
+      ],
+      "modelFamilyId": "happywan",
+      "modelVersionId": "happywan"
+    },
     {
       "id": "seedream-55",
       "model": "Seedream 5.5",
