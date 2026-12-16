@@ -402,6 +402,21 @@ test('daily headline-only follow-ups render and link-only cards do not coalesce 
 
 test('model dynamics merges reading while keeping service stages out of formal counts',async()=>{const {run,node}=setup();await run('loadAllForTests()');assert.doesNotMatch(node('content').innerHTML,/overview-stage-count|overview-count-track/);run("setView('today',{releaseMode:'confirmed',releaseCategory:'all',releaseWindow:'30'})");assert.match(node('content').innerHTML,/模型动态/);assert.doesNotMatch(node('content').innerHTML,/data-release-mode="announcements"/);if(run("(state.modelReleaseData.verifiedStages||[]).some(x=>withinDays(x.stageDate,30,new Date()))"))assert.match(node('content').innerHTML,/服务上线|公开预览/);});
 
+test('reviewed announcements do not masquerade as availability in either release sort', async()=>{
+ const {run,node}=setup({query:'?view=today&category=llm',now:'2026-12-16T04:00:00Z'});
+ await run('loadAllForTests()');
+ assert.match(node('content').innerHTML,/Gemini Decision 2/);
+ run("state.modelReleaseData.verifiedStages.push({modelName:'Example Announced Model', vendor:'Example', stage:'announcement', stageDate:'2026-12-16',category:'llm',url:'https://example.org/official', sourceName:'官方公告'});render()");
+ for(const sort of ['date','priority']){
+  run("state.releaseSort="+JSON.stringify(sort)+";render()");
+  const card=node('content').innerHTML.split('<article class="release-card">').find(s=>s.includes('Example Announced Model')).split('</article>')[0];
+  assert.match(card,/已官宣/);
+  assert.match(card,/开放范围未确认/);
+  assert.doesNotMatch(card,/服务上线|正式发布/);
+ }
+ assert.equal(run("state.modelReleases.some(r=>r.modelName==='Example Announced Model')"),false);
+});
+
 test('V3.5 model library defaults to strict latest dated family order and unknowns last',async()=>{
  const {run,node}=setup({query:'?view=models&category=video'});await run('loadAllForTests()');
  assert.equal(run('state.modelSort'),'recent');assert.equal(run('state.modelGrouping'),'flat');

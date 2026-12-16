@@ -141,13 +141,16 @@ def collect_pending(families: list, updates: list, confirmed: list, today: date,
     return sorted(candidates.values(), key=lambda item: (item["publishedAt"] or item["discoveredAt"] or "", item["id"]), reverse=True)
 
 
-# Only explicitly reviewed, recent model-service launches are exposed here.
+# Only explicitly reviewed, recent model stages are exposed here.
 # Do not promote generic API updates, beta access or later rollout into first releases.
 VERIFIED_MODEL_STAGES = {
     ("gpt-live", "gpt-live-1-1", "radar-20261126-gpt-live-1-1-api"),
     ("qwen-audio-realtime", "qwen-audio-3-1-live", "v48-qwen-0001"),
     ("mureka", "mureka-remix-v9-5", "review-20261126-mureka-mureka-remix-v9-5-api-availability-20261112"),
 }
+
+
+REVIEWED_RECENT_STAGES = {"announcement", "preview", "api-availability"}
 
 
 def collect_verified_stages(families: list, today: date, model_only=()) -> list:
@@ -160,7 +163,11 @@ def collect_verified_stages(families: list, today: date, model_only=()) -> list:
                 key = (family["id"], version["id"], stage.get("chronicleAuditId"))
                 reviewed=explicit.get(key)
                 allowed=key in VERIFIED_MODEL_STAGES and stage.get("stage")=="api-availability"
-                if reviewed and reviewed.get("stage")=="preview" and all(stage.get(k)==reviewed.get(k) for k in ("date","stage","sourceUrl","datePrecision","verifiedAt","summary","sourceName","access","reviewedLead")):
+                if (reviewed and reviewed.get("stage") in REVIEWED_RECENT_STAGES
+                        and str(reviewed.get("sourceName") or "").strip()
+                        and (reviewed["stage"] == "preview" or str(reviewed.get("access") or "").strip())
+                        and all(stage.get(k) == reviewed.get(k) for k in
+                                ("date", "stage", "sourceUrl", "datePrecision", "verifiedAt", "summary", "sourceName", "access", "reviewedLead"))):
                     allowed=True
                 if not allowed or stage.get("datePrecision") != "day":
                     continue

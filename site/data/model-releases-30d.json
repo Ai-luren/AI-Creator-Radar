@@ -4,7 +4,7 @@
   "windowDays": 30,
   "windowStart": "2026-11-17",
   "windowEnd": "2026-12-16",
-  "updatedAt": "2026-12-16T04:17:56Z",
+  "updatedAt": "2026-12-16T04:19:35Z",
   "categories": [
     "video",
     "image",
@@ -45,6 +45,21 @@
       "verifiedAt": "2026-12-16"
     },
     {
+      "id": "review-20261216-nemotron-3-5-decision-8b",
+      "publishedAt": "2026-12-15",
+      "category": "llm",
+      "vendor": "NVIDIA",
+      "modelName": "NVIDIA Nemotron 3.5 Decision 8B",
+      "summary": "用于 Agent 路由和结构化判断，返回选项概率而非生成文本；有快速与准确两种模式。",
+      "access": "开放权重，官方提供 BF16 与 NVFP4",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "sourceName": "NVIDIA Technical Blog",
+      "modelFamilyId": "nemotron-decision",
+      "modelVersionId": "nemotron-3-5-decision-8b",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-16"
+    },
+    {
       "id": "official-lyria-4-20261215",
       "publishedAt": "2026-12-15",
       "category": "music",
@@ -58,6 +73,52 @@
       "modelVersionId": "lyria-4",
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-16"
+    },
+    {
+      "id": "review-20261216-suno-v6-1-wild",
+      "publishedAt": "2026-12-14",
+      "category": "music",
+      "vendor": "Suno",
+      "modelName": "Suno v6.1-wild",
+      "summary": "沿用 v6.1 的提升，以更高的旋律和演绎多样性换取较低的可预测性。",
+      "access": "Pro、Premier、Platinum 订阅用户可用",
+      "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+      "sourceName": "Suno 官方公告",
+      "modelFamilyId": "suno",
+      "modelVersionId": "suno-v6-1-wild",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "id": "review-20261216-suno-v6-1",
+      "publishedAt": "2026-12-14",
+      "category": "music",
+      "vendor": "Suno",
+      "modelName": "Suno v6.1",
+      "summary": "改善长曲音质、人声清晰度和分轨隔离，对 MIDI 与段落提示跟随更稳定。",
+      "access": "Pro、Premier、Platinum 订阅用户可用",
+      "url": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+      "sourceName": "Suno 官方公告",
+      "modelFamilyId": "suno",
+      "modelVersionId": "suno-v6-1",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "id": "review-20261216-fish-audio-realtime1-mini",
+      "publishedAt": "2026-12-14",
+      "category": "audio",
+      "vendor": "Fish Audio",
+      "modelName": "Fish Audio Realtime1-Mini",
+      "summary": "公开音频推理 Thinker 和轮次检测 ATD 的权重；官方托管语音对话结合 Fish Audio Live 3。",
+      "access": "提供开放权重与托管实时 API",
+      "url": "https://fish.audio/blog/fish-audio-realtime1-mini/",
+      "sourceName": "Fish Audio 官方博客",
+      "modelFamilyId": "fish-audio-realtime",
+      "modelVersionId": "fish-audio-realtime1-mini",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-16",
+      "audioSubtype": "实时语音"
     },
     {
       "id": "openai-gpt-6-3-astra-20261211",
@@ -512,6 +573,21 @@
     }
   ],
   "verifiedStages": [
+    {
+      "id": "stage-model-stage-gemini-decision-2-20261215",
+      "stageDate": "2026-12-15",
+      "stage": "preview",
+      "category": "llm",
+      "vendor": "Google",
+      "modelName": "Gemini Decision 2",
+      "summary": "专用多模态决策模型，可对文本、图像、音频、视频和 PDF 做结构化判定，不生成输出 token。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "sourceName": "Google 官方公告",
+      "modelFamilyId": "gemini",
+      "modelVersionId": "gemini-decision-2",
+      "verifiedAt": "2026-12-16",
+      "access": "Google AI Studio 可试用；Gemini for business 和 Google Cloud Decisions API 为公测。"
+    },
     {
       "id": "stage-model-stage-kling-4-5-preview-20261214",
       "stageDate": "2026-12-14",
