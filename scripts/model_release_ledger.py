@@ -37,7 +37,7 @@ def collect_release_proofs(families, updates, sources, status, vendor_topics, to
     for item in updates:
         family = fam_by_id.get(item.get("modelId"))
         source = source_by_id.get(item.get("sourceId"))
-        if not family or family.get("category") not in {"video", "image", "llm", "music", "tts", "audio"} or not source:
+        if not family or family.get("category") not in {"video", "image", "llm", "music", "tts", "audio", "3d"} or not source:
             report(item, "unmapped-family-or-source")
             continue
         topic = vendor_group.get(str(family.get("vendor", "")).casefold())

@@ -38,6 +38,21 @@ function setup({query='',fail=[],defer,override,now=snapshotTime}={}){
  }
  return {ctx,node,requested,advance:ms=>{fixedTime+=ms},run:s=>vm.runInContext(s==='loadAllForTests()'?'(async()=>{await loadData();await Promise.all(Object.keys(dataFiles).map(requestData));await ensureSearchData();render()})()':s,ctx)};
 }
+test('3D has its own release route and is not classified as video',async()=>{
+ const {run,node}=setup({query:'?view=today&category=3d',now:'2026-12-16T05:00:00Z'});await run('loadAllForTests()');
+ const row={id:'published-3d-fixture',modelFamilyId:'seed3d',modelVersionId:'seed3d-3-0',modelName:'Seed3D 3.0',category:'3d',vendor:'字节跳动 Seed',publishedAt:'2026-12-14',url:'https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control',evidenceType:'official-release',verifiedAt:'2026-12-16'};
+ run('state.modelReleases=['+JSON.stringify(row)+'];render()');
+ assert.equal(run('state.releaseCategory'),'3d');
+ assert.match(node('content').innerHTML,/data-release-cat="3d"/);
+ assert.match(node('content').innerHTML,/Seed3D 3.0/);
+ assert.equal(run("categoryFilter(state.modelReleases[0],'video')"),false);
+ run("setView('today',{releaseCategory:'video'});render()");
+ assert.doesNotMatch(node('content').innerHTML,/Seed3D 3.0/);
+ run("setView('models',{modelCategory:'3d'});render()");
+ assert.match(node('content').innerHTML,/data-model-cat="3d"/);
+ assert.match(node('content').innerHTML,/Seed3D/);
+});
+
 test('default overview and original ranking entry are preserved',()=>{
  assert.equal(setup().run('state.view'),'overview');
  assert.equal(setup({query:'?view=rankings'}).run('state.view'),'rankings');

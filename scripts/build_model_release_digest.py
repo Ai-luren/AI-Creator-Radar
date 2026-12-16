@@ -25,7 +25,7 @@ UPDATES = ROOT / "site/data/model-updates.json"
 RESOLUTION = ROOT / "site/data/lead-resolution.json"
 
 
-CATEGORIES = ("video", "image", "llm", "music", "tts", "audio")
+CATEGORIES = ("video", "image", "llm", "music", "tts", "audio", "3d")
 
 
 # Source-reviewed dispositions: identity, date, original URL and title must

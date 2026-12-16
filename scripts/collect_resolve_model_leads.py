@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "site/data/lead-resolution.json"
 MAX_PROBES = 12
 RESOLVER_REVISION = 5
-CATEGORY = {"video", "image", "llm", "music", "tts", "audio"}
+CATEGORY = {"video", "image", "llm", "music", "tts", "audio", "3d"}
 
 
 def title_agrees(actual, expected):

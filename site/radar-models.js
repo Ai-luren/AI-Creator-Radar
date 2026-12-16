@@ -45,7 +45,7 @@ var closedModelGroups=new Set();
 function modelFilterSelect(key,label,choices){return '<label class="compact-select model-filter-select">'+esc(label)+'<select data-model-filter="'+esc(key)+'" aria-label="'+esc(label)+'">'+choices.map(function(x){return '<option value="'+esc(x[0])+'"'+(state[key]===x[0]?' selected':'')+'>'+esc(x[1])+'</option>'}).join('')+'</select></label>'}
 function modelPage(){
  if(state.modelCategory==='tts')state.modelCategory='speech';
- var cats=MODEL_TABS.concat(AUDIO_TABS.slice(1),[['tts','语音合成']]);
+ var cats=MODEL_READING_TABS.concat(AUDIO_TABS.slice(1),[['tts','语音合成']]);
  if(cats.every(function(t){return t[0]!==state.modelCategory}))state.modelCategory='video';
  var catalog=libraryModels(),boards=state.modelCategory==='audio'?modelBoardsFor('music').concat(modelBoardsFor('tts')):modelBoardsFor(state.modelCategory==='speech'?'tts':state.modelCategory),items=catalog.filter(function(m){return categoryFilter(m,state.modelCategory)&&familyRegionMatches(m,state.regionFilter)&&familyAccessMatches(m,state.accessFilter)&&matches([m.name,m.vendor,m.note,m.version,(m.aliases||[]).join(' '),(m.versions||[]).map(function(v){return v.name}).join(' ')].join(' '))});
  items.forEach(function(m){m._boardRefs=modelRanksFor(m,boards)});
