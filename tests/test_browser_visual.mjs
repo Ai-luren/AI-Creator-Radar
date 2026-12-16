@@ -163,7 +163,7 @@ try{
    assert.equal(await page.evaluate(()=>state.releaseMode),'confirmed');
    assert.equal(await page.evaluate(()=>state.releaseWindow),'7');
    assert.equal(await page.locator('.release-review-label,[data-release-mode="announcements"]').count(),0);
-   assert.equal(await page.evaluate(()=>Object.keys(dataRequests).includes('announcements')),false);
+   assert.equal(await page.evaluate(()=>Boolean(dataSettled.announcements)),false);
    await page.locator('[data-release-mode="apps"]').click();await page.waitForFunction(()=>state.dataReady&&state.appUpdates);
    assert.equal(await page.locator('[data-release-mode="apps"]').getAttribute('aria-pressed'),'true');
    assert.ok(new URL(page.url()).searchParams.get('status')==='apps');
@@ -246,7 +246,7 @@ try{
    assert.equal(await page.evaluate(()=>state.modelCategory),'image');
   });
   if(viewport.width!==360)await check('creator workflow',async()=>{
-   await page.goto(base+'?view=opportunities&tab=programs',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);assert.equal(await page.evaluate(()=>Object.keys(dataRequests).includes('creatorDiscovery')),true);const regionFilter=page.locator('[data-opportunity-select="opportunityRegion"]');await regionFilter.selectOption('domestic');assert.equal(await page.evaluate(()=>state.opportunityRegion),'domestic');await regionFilter.selectOption('all');
+   await page.goto(base+'?view=opportunities&tab=programs',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);assert.equal(await page.evaluate(()=>dataSettled.creatorDiscovery===true&&!state.dataErrors[dataFiles.creatorDiscovery[0]]),true);const regionFilter=page.locator('[data-opportunity-select="opportunityRegion"]');await regionFilter.selectOption('domestic');assert.equal(await page.evaluate(()=>state.opportunityRegion),'domestic');await regionFilter.selectOption('all');
    const progress=page.locator('[data-creator-progress]').first();await progress.selectOption('watch');await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.locator('[data-creator-progress]').first().inputValue(),'watch');
    await page.screenshot({path:path.join(out,label+'-programs.png')});
    await page.goto(base+'?view=platforms',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);const fav=page.locator('[data-platform-favorite]').first(),favoriteId=await fav.getAttribute('data-platform-favorite');await fav.click();await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.locator('[data-platform-favorite="'+favoriteId+'"]').getAttribute('aria-pressed'),'true');
