@@ -121,15 +121,29 @@ var OVERVIEW_NEXT_STEP={
  'nano-banana-3':'用同一张角色图只换一个道具，检查脸、服装和画面其他区域是否保持。',
  'midjourney-v9':'先用现有提示词做一组小样，检查画面文字和小物件，不急着换默认生产流程。'
 };
+function overviewDecisionEvidence(now,verifiedReleases){
+ if(typeof canonicalRadarEvents!=='function')return verifiedReleases;
+ var order={'api-availability':0,'platform-integration':1,'release':2,'preview':3};
+ return canonicalRadarEvents(state.modelReleaseData,state.appUpdates).filter(function(event){
+  return Object.prototype.hasOwnProperty.call(order,event.stage)&&withinDays(event.day,7,now);
+ }).sort(function(a,b){return String(b.day).localeCompare(String(a.day))||order[a.stage]-order[b.stage]}).map(function(event){
+  return Object.assign({},event,{eventKey:event.id,modelName:event.title,publishedAt:event.day,url:event.sourceUrl,vendor:event.platform||event.sourceName||'',versions:[event]});
+ });
+}
 function overviewActionableEvents(events){
  var seen=new Set(),out=[];
  for(var row of events||[]){
   if(!row||row.verified===false||row.stage==='announcement'||!row.summary||!/^https?:\/\//i.test(row.url||'')||!row.access||/^(?:[^。；]*?)(?:未开放|未确认|尚未|即将)/.test(row.access))continue;
   var versions=row.versions||[row];
   var matched=versions.find(function(v){return Object.prototype.hasOwnProperty.call(OVERVIEW_NEXT_STEP,v.modelVersionId)});
-  if(!matched||seen.has(matched.modelVersionId))continue;
-  seen.add(matched.modelVersionId);
-  out.push(Object.assign({},row,{nextStep:OVERVIEW_NEXT_STEP[matched.modelVersionId]}));
+  var key=matched?matched.modelVersionId:row.modelVersionId;
+  var next=matched?OVERVIEW_NEXT_STEP[key]:'';
+  if(!next&&key&&/^(api-availability|platform-integration)$/.test(row.stage||'')&&/即梦|LibTV|Higgsfield|火山方舟|百炼|OpenAI|Anthropic|Google/i.test(row.platform||'')){
+   next=row.stage==='api-availability'?'先对照模型 ID、接口能力与权限，再用固定输入做一轮接入小测。':'先用一段固定分镜比较这个入口支持的控制项，不把平台能选到当成 API 已开放。';
+  }
+  if(!next||seen.has(key))continue;
+  seen.add(key);
+  out.push(Object.assign({},row,{nextStep:next}));
   if(out.length===3)break;
  }
  return out;
@@ -161,7 +175,7 @@ function overviewPage(){
   return target?'<button type="button" class="overview-model-open"'+releaseDetailAttrs(target)+' aria-label="查看 '+esc(event.modelName)+' '+(target.version?'型号':'家族')+'详情">'+esc(event.modelName||'未命名记录')+'</button>':'';
  }
  var recentRows=shortlist.map(function(x){return row(x.modelName,[overviewDateLabel(x.publishedAt),categoryName(x.category),x.vendor].join(' · '),x.summary|| (x.versions.length>1?x.versions.length+' 个型号':''),sourceLink(x.url,'证据'),releaseModelButton(x))}).join('');
- var actionRows=overviewActionableEvents(confirmed).map(function(x){return row(x.modelName,[overviewDateLabel(x.publishedAt),categoryName(x.category),x.vendor].join(' · '),'变化：'+x.summary+' 可用入口：'+x.access+' 下一步：'+x.nextStep,sourceLink(x.url,'官方证据'),releaseModelButton(x))}).join('');
+ var actionRows=overviewActionableEvents(overviewDecisionEvidence(now,confirmed)).map(function(x){return row(x.modelName,[overviewDateLabel(x.publishedAt),categoryName(x.category),x.vendor].join(' · '),'变化：'+x.summary+' 可用入口：'+x.access+' 下一步：'+x.nextStep,sourceLink(x.url,'官方证据'),releaseModelButton(x))}).join('');
  // Cross-module duplicates are removed only when the same release is visibly in the shortlist.
  // Exact reviewed article identities; keep the complete news event in the briefing.
  var confirmedUrls=new Set(shortlist.flatMap(function(e){return e.versions.map(function(v){return newsUrlKey(v.url)})}).filter(Boolean));
