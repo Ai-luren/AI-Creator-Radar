@@ -53,6 +53,44 @@ class AudioStageTests(unittest.TestCase):
         self.assertEqual(collect_verified_stages(families, date(2027, 1, 1)), [])
         self.assertEqual(collect_verified_stages([{"id": "mureka", "versions": [{"id": "mureka-remix-v9-5", "historicalMilestones": [{"chronicleAuditId": "unreviewed", "datePrecision": "day", "date": "2026-11-12", "stage": "api-availability", "verifiedAt": "2026-11-26", "sourceUrl": "https://example.com"}]}]}], date(2026, 11, 26)), [])
 
+    def test_only_exact_reviewed_announcement_is_projected(self):
+        milestone = {
+            "chronicleAuditId": "decision-x-teaser", "date": "2026-12-16",
+            "datePrecision": "day", "stage": "announcement", "verifiedAt": "2026-12-16",
+            "sourceUrl": "https://example.com/decision-x", "sourceName": "官方公告",
+            "summary": "官方公布型号，尚未披露开放时间。",
+            "access": "开放范围未确认",
+        }
+        entry = {**milestone, "modelFamilyId": "candidate", "modelVersionId": "candidate-x", "showInRecent": True}
+        families = [{"id": "candidate", "category": "llm", "vendor": "Candidate",
+                     "versions": [{"id": "candidate-x", "name": "Candidate X", "historicalMilestones": [milestone]}]}]
+        today = date(2026, 12, 16)
+        rows = collect_verified_stages(families, today, [entry])
+        self.assertEqual([(r["stage"], r["stageDate"], r["url"]) for r in rows], [
+            ("announcement", "2026-12-16", milestone["sourceUrl"]),
+        ])
+        self.assertNotIn("publishedAt", rows[0])
+        for override in ({}, {"showInRecent": False}, {"stage": "preview"},
+                         {"date": "2026-12-15"}, {"sourceUrl": "https://example.com/another"}):
+            reviewed = [{**entry, **override}] if override else []
+            self.assertEqual(collect_verified_stages(families, today, reviewed), [])
+        self.assertEqual(collect_verified_stages(families, date(2027, 1, 16), [entry]), [])
+
+    def test_p0_sampled_models_project_from_canonical_sources(self):
+        data = build(date(2026, 12, 16))
+        expected = {
+            "suno-v6-1": ("music", "2026-12-14"),
+            "suno-v6-1-wild": ("music", "2026-12-14"),
+            "fish-audio-realtime1-mini": ("audio", "2026-12-14"),
+            "nemotron-3-5-decision-8b": ("llm", "2026-12-15"),
+        }
+        actual = {r["modelVersionId"]: (r["category"], r["publishedAt"][:10]) for r in data["items"]}
+        self.assertEqual({k:actual.get(k) for k in expected}, expected)
+        self.assertNotIn("gemini-decision-2", actual)
+        decision = next(r for r in data["verifiedStages"] if r["modelVersionId"] == "gemini-decision-2")
+        self.assertEqual((decision["stage"], decision["stageDate"]), ("preview", "2026-12-15"))
+        self.assertIn("公测", decision["access"])
+
     def test_december_official_cases_exit_pending_with_correct_stage(self):
         data=build(date(2026,12,16))
         releases={x["modelVersionId"] for x in data["items"]}

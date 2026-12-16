@@ -2913,6 +2913,29 @@
     ],
     "versions": [
       {
+        "id": "gemini-decision-2",
+        "name": "Gemini Decision 2",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "preview",
+        "homepage": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "modelCardUrl": "https://docs.cloud.google.com/gemini/platform/models/gemini/decision",
+        "access": "Google AI Studio / Google Cloud 公测",
+        "historicalMilestones": [
+          {
+            "chronicleAuditId": "model-stage-gemini-decision-2-20261215",
+            "date": "2026-12-15",
+            "datePrecision": "day",
+            "stage": "preview",
+            "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+            "sourceName": "Google 官方公告",
+            "verifiedAt": "2026-12-16",
+            "summary": "专用多模态决策模型，可对文本、图像、音频、视频和 PDF 做结构化判定，不生成输出 token。",
+            "access": "Google AI Studio 可试用；Gemini for business 和 Google Cloud Decisions API 为公测。"
+          }
+        ]
+      },
+      {
         "region": "海外",
         "access": "闭源",
         "accessNote": "当前主流版本以官方托管服务为主。",
@@ -27328,6 +27351,52 @@
     ],
     "versions": [
       {
+        "id": "suno-v6-1",
+        "name": "Suno v6.1",
+        "access": "Pro、Premier、Platinum 订阅用户可用",
+        "releaseUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+        "modelCardUrl": "https://suno.com/v6.1",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "已发布",
+        "releaseDate": "2026-12-14",
+        "releaseEvidence": {
+          "eventId": "review-20261216-suno-v6-1",
+          "publishedAt": "2026-12-14",
+          "category": "music",
+          "sourceUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+          "sourceName": "Suno 官方公告",
+          "evidenceType": "official-release",
+          "verifiedAt": "2026-12-16",
+          "modelName": "Suno v6.1",
+          "summary": "改善长曲音质、人声清晰度和分轨隔离，对 MIDI 与段落提示跟随更稳定。",
+          "access": "Pro、Premier、Platinum 订阅用户可用"
+        }
+      },
+      {
+        "id": "suno-v6-1-wild",
+        "name": "Suno v6.1-wild",
+        "access": "Pro、Premier、Platinum 订阅用户可用",
+        "releaseUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+        "modelCardUrl": "https://suno.com/v6.1",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "已发布",
+        "releaseDate": "2026-12-14",
+        "releaseEvidence": {
+          "eventId": "review-20261216-suno-v6-1-wild",
+          "publishedAt": "2026-12-14",
+          "category": "music",
+          "sourceUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+          "sourceName": "Suno 官方公告",
+          "evidenceType": "official-release",
+          "verifiedAt": "2026-12-16",
+          "modelName": "Suno v6.1-wild",
+          "summary": "沿用 v6.1 的提升，以更高的旋律和演绎多样性换取较低的可预测性。",
+          "access": "Pro、Premier、Platinum 订阅用户可用"
+        }
+      },
+      {
         "region": "海外",
         "access": "闭源",
         "accessNote": "当前主流版本以官方托管服务为主。",
@@ -31034,6 +31103,86 @@
     ],
     "legacyIds": [],
     "aliases": [],
+    "leaderboardAliases": []
+  },
+  {
+    "id": "nemotron-decision",
+    "name": "NVIDIA Nemotron Decision",
+    "vendor": "NVIDIA",
+    "category": "llm",
+    "watched": true,
+    "homepage": "https://build.nvidia.com/",
+    "releaseUrl": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+    "version": "NVIDIA Nemotron 3.5 Decision 8B",
+    "region": "海外",
+    "access": "开放权重，官方提供 BF16 与 NVFP4",
+    "aliases": [],
+    "versions": [
+      {
+        "id": "nemotron-3-5-decision-8b",
+        "name": "NVIDIA Nemotron 3.5 Decision 8B",
+        "access": "开放权重，官方提供 BF16 与 NVFP4",
+        "releaseUrl": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+        "modelCardUrl": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "已发布",
+        "releaseDate": "2026-12-15",
+        "releaseEvidence": {
+          "eventId": "review-20261216-nemotron-3-5-decision-8b",
+          "publishedAt": "2026-12-15",
+          "category": "llm",
+          "sourceUrl": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "sourceName": "NVIDIA Technical Blog",
+          "evidenceType": "official-release",
+          "verifiedAt": "2026-12-16",
+          "modelName": "NVIDIA Nemotron 3.5 Decision 8B",
+          "summary": "用于 Agent 路由和结构化判断，返回选项概率而非生成文本；有快速与准确两种模式。",
+          "access": "开放权重，官方提供 BF16 与 NVFP4"
+        }
+      }
+    ],
+    "legacyIds": [],
+    "leaderboardAliases": []
+  },
+  {
+    "id": "fish-audio-realtime",
+    "name": "Fish Audio Realtime",
+    "vendor": "Fish Audio",
+    "category": "audio",
+    "watched": true,
+    "homepage": "https://fish.audio/",
+    "releaseUrl": "https://fish.audio/blog/fish-audio-realtime1-mini/",
+    "version": "Fish Audio Realtime1-Mini",
+    "region": "海外",
+    "access": "提供开放权重与托管实时 API",
+    "aliases": [],
+    "versions": [
+      {
+        "id": "fish-audio-realtime1-mini",
+        "name": "Fish Audio Realtime1-Mini",
+        "access": "提供开放权重与托管实时 API",
+        "releaseUrl": "https://fish.audio/blog/fish-audio-realtime1-mini/",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "已发布",
+        "releaseDate": "2026-12-14",
+        "releaseEvidence": {
+          "eventId": "review-20261216-fish-audio-realtime1-mini",
+          "publishedAt": "2026-12-14",
+          "category": "audio",
+          "sourceUrl": "https://fish.audio/blog/fish-audio-realtime1-mini/",
+          "sourceName": "Fish Audio 官方博客",
+          "evidenceType": "official-release",
+          "verifiedAt": "2026-12-16",
+          "modelName": "Fish Audio Realtime1-Mini",
+          "summary": "公开音频推理 Thinker 和轮次检测 ATD 的权重；官方托管语音对话结合 Fish Audio Live 3。",
+          "access": "提供开放权重与托管实时 API",
+          "audioSubtype": "实时语音"
+        }
+      }
+    ],
+    "legacyIds": [],
     "leaderboardAliases": []
   }
 ]
