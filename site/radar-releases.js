@@ -20,7 +20,7 @@ function releasePriority(vendor){
  if(/deepseek|阿里|alibaba|智谱|z\.ai|月之暗面|kimi|minimax|字节|bytedance|腾讯|tencent|^xai\b|^meta\b/.test(v))return 1;
  return 2
 }
-function releaseCategoryOrder(c){var i=['video','image','llm','music','tts','audio'].indexOf(c);return i<0?99:i}
+function releaseCategoryOrder(c){var i=['video','image','llm','music','tts','audio','3d'].indexOf(c);return i<0?99:i}
 function releaseEvents(rows,order){
  var groups=new Map();
  (rows||[]).forEach(function(x,i){
@@ -87,7 +87,7 @@ function recentReleasesPage(){
  }
  var sections=new Map();releases.forEach(function(x){var key=state.releaseSort==='date'?'按发布日期':categoryName(x.category)+(x.category==='llm'?[' · 核心关注',' · 重点关注',' · 其他厂商'][x.priority]:'');if(!sections.has(key))sections.set(key,[]);sections.get(key).push(x)});
  var companyHtml=Array.from(sections.entries()).map(function(entry){return '<section class="release-company"><div class="release-company-head"><h2>'+esc(entry[0])+'</h2><span>'+entry[1].length+' 次发布</span></div><div class="release-grid">'+entry[1].map(function(x){return releaseRow(x,promos.filter(function(post){return x.versions.some(function(v){return promoMatches(post,v)})}))}).join('')+'</div></section>'}).join('');
- var releaseCategories=[['all','全部']].concat(MODEL_TABS),tabs=modelCategoryControls(state.releaseCategory,'data-release-cat',true),audioTabs=audioCategoryControls(state.releaseCategory,'data-release-cat'),categorySelect='<label class="compact-select release-category-select">类别<select data-release-category-select aria-label="模型类别">'+releaseCategories.map(function(x){return '<option value="'+x[0]+'"'+(categoryParent(state.releaseCategory)===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label>';
+ var releaseCategories=[['all','全部']].concat(MODEL_READING_TABS),tabs=modelCategoryControls(state.releaseCategory,'data-release-cat',true),audioTabs=audioCategoryControls(state.releaseCategory,'data-release-cat'),categorySelect='<label class="compact-select release-category-select">类别<select data-release-category-select aria-label="模型类别">'+releaseCategories.map(function(x){return '<option value="'+x[0]+'"'+(categoryParent(state.releaseCategory)===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select></label>';
  var unlinkedPromos=promos.filter(function(post){return !releases.some(function(model){return model.versions.some(function(v){return promoMatches(post,v)})})});
  var promoRows=unlinkedPromos.map(function(x){var brand=brandById[x.brandId]||{},kind=brand.category==='模型聚合平台'?'模型聚合平台宣传':'模型厂商宣传';return '<article class="promo-row"><time class="promo-date">'+esc(x.sortKey||x.publishedLabel||'')+'</time><div><div class="launch-meta"><span class="pill blue">'+esc(x.brand||brand.name||'官方账号')+'</span><span class="pill">'+esc(x.platform)+'</span><span class="pill">'+kind+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.type||'官方宣传')+'</p><div class="launch-links"><a href="'+safeUrl(x.url)+'" target="_blank" rel="noopener noreferrer">打开原帖 / 原视频 ↗</a></div></div></article>'}).join('');
  var stamp=state.modelReleaseData&&state.modelReleaseData.updatedAt?date(state.modelReleaseData.updatedAt):'暂无生成时间';

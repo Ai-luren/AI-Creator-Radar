@@ -22,6 +22,9 @@
       ],
       "seed-audio": [
         "re:\\bSeed[\\s-]*Audio\\b"
+      ],
+      "seed3d": [
+        "re:(?<![a-z0-9])Seed[ -]?3D(?=\\s*v?\\d)"
       ]
     },
     "articleDateCheck": true,
@@ -29,7 +32,8 @@
       "seed.bytedance.com"
     ],
     "versionPatterns": {
-      "seed-audio": "\\b(Seed[\\s-]*Audio\\s*\\d+(?:\\.\\d+){1,2})(?![\\d.])"
+      "seed-audio": "\\b(Seed[\\s-]*Audio\\s*\\d+(?:\\.\\d+){1,2})(?![\\d.])",
+      "seed3d": "(?<![a-z0-9])(Seed[ -]?3D\\s*v?\\d+(?:\\.\\d+){1,2})(?![\\d.])"
     }
   },
   {
