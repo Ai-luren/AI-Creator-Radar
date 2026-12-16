@@ -1,10 +1,10 @@
 // Model library, detail panel, and original-board evidence display.
 // Presentation taxonomy: leave source-event categories and leaderboard evidence intact.
-var MODEL_LIBRARY_TABS=MODEL_READING_TABS.concat([['world','世界模型']]);
+var MODEL_LIBRARY_TABS=MODEL_READING_TABS;
 var MODEL_LIBRARY_AUDIO_TABS=[['audio','全部音频'],['music','音乐生成'],['speech','语音与实时对话'],['sfx','音效与配音'],['audio-other','其他音频']];
 var MODEL_LIBRARY_AUDIO_TASKS={'gpt-live':'speech','qwen-audio-realtime':'speech','fish-audio-realtime':'speech','seed-realtime':'speech','seed-audio':'sfx','eleven-sfx':'sfx','mirelo-sfx':'sfx'};
 function modelLibraryCategory(m){
- if(m.id==='happyoyster'||m.category==='world')return 'world';
+ if(modelEditorialCategory(m)==='world')return 'world';
  if(m.category==='audio')return MODEL_LIBRARY_AUDIO_TASKS[m.id]||(/音效|拟音|视频配音|\bSFX\b/i.test(m.audioSubtype||'')?'sfx':/实时语音|语音交互/i.test(m.audioSubtype||'')?'speech':audioLeaf(m));
  return m.category==='tts'?'speech':m.category;
 }

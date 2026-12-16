@@ -335,3 +335,7 @@ AIPick 精选与热点采用独立 25 分钟到期判断（调度仍由现有 30
 模型采集的纯解析与网络策略分别由 `model_source_parsers.py` 和 `model_source_policy.py` 负责；条件 RSS 缓存的版本指纹覆盖采集器及其三个直接规则模块，防止代码拆分导致旧缓存误复用。信源请求与持久化仍由 `collect_models.py` 编排。
 
 跨采集周期双源证明由 `model_release_ledger.py` 分组及隔离，最终确认仍由 `collect_verify_model_releases.py` 执行；`event_reconciliation_evidence.py` 只构建影子证据投影，原有 `event-reconciliation/v1` 的待办及历史证据并不授权写入模型库。两套账本不合并。
+
+### 工作台读者侧分类与日期
+
+正式发布原始分类保留在采集快照；读者侧对已确认的混用家族用同一分类规则投影到发布列表、概览与计数。简报以收录日分组；有原文核对的官宣、预览或发布单独显示事件日期，不根据收录日回填发布。经人工核对的同阶段原文可归并并保留每个来源。

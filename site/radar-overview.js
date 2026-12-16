@@ -28,6 +28,11 @@ var NEWS_EQUIVALENT_URLS=[
  ['https://x.com/OpenAI/status/2125334383490105601','https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities'],
  ['https://x.com/_philschmid/status/2125296446459056156','https://developers.google.com/workspace/guides/workspace-cli']
 ];
+// Reviewed event stages, anchored to primary announcement URLs (not model-name guesses).
+var NEWS_EVENT_DATES=[
+ ['2026-12-15','公开预览','https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/','https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/'],
+ ['2026-12-15','正式发布','https://pixverse.ai/zh/blog/pixverse-unveils-v7','https://pixverse.ai/en/blog/pixverse-unveils-v7']
+];
 function newsUrlKey(value){
  try{var u=new URL(value);if(u.protocol!=='https:')return '';
   var keys=Array.from(u.searchParams.keys());keys.forEach(function(k){if(/^utm_/i.test(k)||/^(fbclid|gclid)$/.test(k))u.searchParams.delete(k)});u.searchParams.sort();
@@ -44,6 +49,7 @@ function newsIdentityKeys(item,selected){
  var keys=urls.map(newsUrlKey).filter(function(k){return k&&!/^(?:aihot\.news\/(?:daily|topics|leaderboard)|daily\.juya\.uk\/issues\/)/.test(k)});
  var out=keys.map(function(k){return 'url:'+k});
  NEWS_EQUIVALENT_URLS.forEach(function(group,i){if(group.map(newsUrlKey).some(function(k){return keys.includes(k)}))out.push('reviewed:'+i)});
+ NEWS_EVENT_DATES.forEach(function(group,i){if(group.slice(2).map(newsUrlKey).some(function(k){return keys.includes(k)}))out.push('stage:'+i)});
  var title=newsTitleKey(item.title);if(item.contentStatus!=='link-only'&&title.length>=12)out.push('title:'+title);
  return Array.from(new Set(out))
 }
@@ -92,7 +98,8 @@ function combinedNews(day){
   // Prefer explicitly categorized reports over generic "要闻". Preserve all originals.
   var best=g.rows.slice().sort(function(a,b){return (a.category==='其他')-(b.category==='其他')||(a.category==='模型'?-1:0)-(b.category==='模型'?-1:0)||b.summary.length-a.summary.length})[0];
   var sources=Array.from(new Set(g.rows.map(function(x){return x.source}))),day=g.rows.map(function(x){return x.day||''}).sort().pop()||'';
-  return {title:best.title,summary:best.summary,category:best.category,day:day,sources:sources,rows:g.rows,keys:Array.from(g.keys),priority:newsPriority(best)}
+  var known=NEWS_EVENT_DATES.filter(function(_,i){return g.keys.has('stage:'+i)}),official=known.length===1?known[0]:[];
+  return {title:best.title,summary:best.summary,category:best.category,day:day,eventDate:official[0],eventStage:official[1],sources:sources,rows:g.rows,keys:Array.from(g.keys),priority:newsPriority(best)}
  }).sort(function(a,b){return b.day.localeCompare(a.day)||a.priority-b.priority||a.title.localeCompare(b.title,'zh-CN')})
 }
 function newsMatches(x){return matches([x.title,x.summary,x.category,x.sources.join(' ')].concat(x.rows.map(function(r){return r.title+' '+r.summary})).join(' '))}
@@ -101,14 +108,15 @@ function newsEventLinks(x){
 }
 function newsEventSourceLine(x){return x.sources.join(' / ')}
 function uniqueNewsSummary(text,seen){var value=String(text||'').trim(),key=value.replace(/\s+/g,' ');if(!key||seen.has(key))return '';seen.add(key);return '<p class="briefing-quote">'+esc(value)+'</p>'}
+function newsEventDateLine(x){return x.eventDate?x.eventDate+' '+x.eventStage+(x.eventDate!==x.day&&x.day?' · '+x.day+' 收录':''):x.day?'收录 '+x.day:''}
 function newsEventCard(x){
  var links=newsEventLinks(x),first=links[0],short=Array.from(String(x.summary||'来源未提供摘要。').replace(/\s+/g,' ')),preview=short.slice(0,100).join('')+(short.length>100?'…':'');
  var seenSummaries=new Set(),mainSummary=uniqueNewsSummary(x.summary,seenSummaries);
- return '<article class="briefing-card combined-news-card"><details class="news-source-details"><summary class="briefing-headline"><span class="briefing-headline-copy"><span class="overview-row-meta">'+esc(x.category+' · '+newsEventSourceLine(x))+'</span><strong>'+esc(x.title)+'</strong></span><span class="briefing-disclosure">'+icon('chevron')+'</span></summary><div class="briefing-expanded"><div class="briefing-preview">'+(mainSummary||'<p>来源未提供摘要。</p>')+'</div><div class="briefing-original-links">'+(first?'<a href="'+safeUrl(first.url)+'" target="_blank" rel="noopener noreferrer">查看来源 ↗</a>':'')+'</div><p class="briefing-source-caption">完整摘要与来源 ('+x.rows.length+')</p>'+x.rows.map(function(r){return '<div><strong>'+esc(r.source+' · '+r.title)+'</strong><small>'+esc(r.dateKind+' '+(r.day||'待确认'))+'</small>'+uniqueNewsSummary(r.summary,seenSummaries)+r.links.map(function(l){return '<a href="'+safeUrl(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.label)+' ↗</a>'}).join('')+'</div>'}).join('')+'</div></details></article>'
+ return '<article class="briefing-card combined-news-card"><details class="news-source-details"><summary class="briefing-headline"><span class="briefing-headline-copy"><span class="overview-row-meta">'+esc([newsEventDateLine(x),x.category,newsEventSourceLine(x)].filter(Boolean).join(' · '))+'</span><strong>'+esc(x.title)+'</strong></span><span class="briefing-disclosure">'+icon('chevron')+'</span></summary><div class="briefing-expanded"><div class="briefing-preview">'+(mainSummary||'<p>来源未提供摘要。</p>')+'</div><div class="briefing-original-links">'+(first?'<a href="'+safeUrl(first.url)+'" target="_blank" rel="noopener noreferrer">查看来源 ↗</a>':'')+'</div><p class="briefing-source-caption">完整摘要与来源 ('+x.rows.length+')</p>'+x.rows.map(function(r){return '<div><strong>'+esc(r.source+' · '+r.title)+'</strong><small>'+esc(r.dateKind+' '+(r.day||'待确认'))+'</small>'+uniqueNewsSummary(r.summary,seenSummaries)+r.links.map(function(l){return '<a href="'+safeUrl(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.label)+' ↗</a>'}).join('')+'</div>'}).join('')+'</div></details></article>'
 }
 function modelSuccessStamp(status){if(!status)return null;if(Object.prototype.hasOwnProperty.call(status,'lastSuccessfulCheckAt'))return status.lastSuccessfulCheckAt;if(status.successSources===0)return (status.sources||[]).map(function(s){return s.lastSuccessAt}).filter(Boolean).sort().pop()||null;return status.checkedAt}
 function overviewSummary(now){
- var confirmed=releaseEvents((state.modelReleases||[]).filter(function(x){return releaseCategoryOrder(x.category)<99&&withinDays(x.publishedAt,7,now)}),'priority');
+ var confirmed=releaseEvents((state.modelReleases||[]).filter(function(x){return releaseCategoryOrder(modelEditorialCategory(x))<99&&withinDays(x.publishedAt,7,now)}),'priority');
  var selected=(state.aihot.items||[]).filter(function(x){return x.selected===true&&['ai-models','ai-products'].indexOf(x.category)>=0&&withinDays(x.publishedAt,7,now)}).sort(function(a,b){return String(b.publishedAt||'').localeCompare(String(a.publishedAt||''))});
  return {confirmed:confirmed,selected:selected};
 }
@@ -128,7 +136,7 @@ function overviewDecisionEvidence(now,verifiedReleases){
  return items.filter(function(event){
   return Object.prototype.hasOwnProperty.call(order,event.stage)&&withinDays(event.day,7,now);
  }).sort(function(a,b){return String(b.day).localeCompare(String(a.day))||order[a.stage]-order[b.stage]}).map(function(event){
-  return Object.assign({},event,{eventKey:event.id,modelName:event.title,publishedAt:event.day,url:event.sourceUrl,vendor:event.platform||event.sourceName||'',versions:[event]});
+  return Object.assign({},event,{category:modelEditorialCategory(event),eventKey:event.id,modelName:event.title,publishedAt:event.day,url:event.sourceUrl,vendor:event.platform||event.sourceName||'',versions:[event]});
  });
 }
 function overviewActionableEvents(events){
@@ -149,13 +157,14 @@ function overviewActionableEvents(events){
  }
  return out;
 }
-function overviewTaskGuide(action){
+function overviewTaskGuide(action,sourceLink){
+ var pilots='<details class="source-health"><summary>看试拍候选与教程</summary><p><strong>PixVerse V7</strong>：先用参考图固定站位，再用时间戳安排切镜；官网可用，长达 60 秒的连续模式仍是测试版。 '+sourceLink('https://app.pixverse.ai/','打开创作页')+' · '+sourceLink('https://pixverse.ai/en/blog/pixverse-v7-prompt-guide','官方指南')+'</p><p><strong>HappyWan</strong>：试参考图或参考视频保持两人相对位置；网页入口与百炼 API 是不同服务。 '+sourceLink('https://www.happywan.cn/','打开官方入口')+' · '+sourceLink('https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide','百炼官方指南')+'</p><p>先确认所选入口支持 21:9；不支持则单列，不把裁切当作等价结果。</p></details>';
  var tasks=[
   ['人物一致性','同角色、同服装、换景别；看脸和服装有无漂移，记首轮可用率。','video'],
   ['镜头站位','固定 21:9 双人分镜和机位，对照纯提示词与加一张粗模参考帧；记越轴、站位漂移和重试次数。','video'],
   ['对白与节奏','固定台词与切镜时间，对照原生音频与后配；记唇形错位、点位偏差和修正耗时。','audio']
  ];
- return '<section class="overview-panel overview-decision-panel"><header class="overview-panel-head"><div><h2>按拍片任务挑模型</h2><p>下面是建议的小测，不是实测结果。模型详情中的官方能力也不等于实拍表现。</p></div></header><div class="overview-list">'+tasks.map(function(t){return '<article class="overview-row"><div class="overview-row-main"><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p></div>'+action('today','查候选与证据','data-release-target="'+t[2]+'" data-release-mode-target="confirmed" data-release-window-target="30"')+'</article>'}).join('')+'</div></section>';
+ return '<section class="overview-panel overview-decision-panel"><header class="overview-panel-head"><div><h2>按拍片任务挑模型</h2><p>下面是建议的小测，不是实测结果。模型详情中的官方能力也不等于实拍表现。</p></div></header><div class="overview-list">'+tasks.map(function(t){return '<article class="overview-row"><div class="overview-row-main"><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p>'+(t[0]==='镜头站位'?pilots:'')+'</div>'+(t[0]==='镜头站位'?'':action('today','查候选与证据','data-release-target="'+t[2]+'" data-release-mode-target="confirmed" data-release-window-target="30"'))+'</article>'}).join('')+'</div></section>';
 }
 
 function overviewPage(){
@@ -168,6 +177,7 @@ function overviewPage(){
  function panel(title,sub,rows,button,emptyText,variant){return '<section class="overview-panel'+(variant?' '+variant:'')+'"><header class="overview-panel-head"><div><h2>'+esc(title)+'</h2><p>'+esc(sub)+'</p></div>'+ '<div class="overview-panel-actions">'+button+'</div></header><div class="overview-list">'+(rows||'<p class="overview-empty">'+esc(emptyText)+'</p>')+'</div></section>'}
  var categories=MODEL_TABS.map(function(x){return x[0]});
  var counts=categories.map(function(c){var count=allRecent.filter(function(x){return categoryFilter(x,c)}).length;return '<button type="button" class="overview-category'+(!releaseMissing&&!count?' zero':'')+'" data-view="today" data-release-target="'+c+'" data-release-mode-target="confirmed" data-release-window-target="7" aria-label="'+esc(categoryName(c)+'：'+(releaseMissing?'正式发布数据暂缺':count+' 次正式发布'))+'"><span class="overview-category-label">'+esc(categoryName(c))+'</span><span class="overview-category-metric"><strong>'+esc(releaseMissing?'—':count)+'</strong></span></button>'}).join('');
+ var extraCounts=['3d','world'].map(function(c){var count=allRecent.filter(function(x){return categoryFilter(x,c)}).length;return '<button type="button" class="text-link" data-view="today" data-release-target="'+c+'" data-release-mode-target="confirmed" data-release-window-target="7" aria-label="'+esc(categoryName(c)+'：'+(releaseMissing?'正式发布数据暂缺':count+' 次正式发布'))+'">'+esc(categoryName(c)+' '+(releaseMissing?'—':count))+'</button>'}).join(' · ');
  var confirmed=allRecent.filter(releaseEventMatches),seen={},shortlist=confirmed.filter(function(x){var c=x.category;seen[c]=(seen[c]||0)+1;return seen[c]<=1}).slice(0,4);
  if(shortlist.length<4)shortlist=shortlist.concat(confirmed.filter(function(x){return !shortlist.includes(x)}).slice(0,4-shortlist.length));
  // Navigate only using canonical IDs already present in the verified release digest.
@@ -176,18 +186,21 @@ function overviewPage(){
   return target?'<button type="button" class="overview-model-open"'+releaseDetailAttrs(target)+' aria-label="查看 '+esc(event.modelName)+' '+(target.version?'型号':'家族')+'详情">'+esc(event.modelName||'未命名记录')+'</button>':'';
  }
  var recentRows=shortlist.map(function(x){return row(x.modelName,[overviewDateLabel(x.publishedAt),categoryName(x.category),x.vendor].join(' · '),x.summary|| (x.versions.length>1?x.versions.length+' 个型号':''),sourceLink(x.url,'证据'),releaseModelButton(x))}).join('');
- var actionRows=overviewActionableEvents(overviewDecisionEvidence(now,confirmed)).map(function(x){return row(x.modelName,[overviewDateLabel(x.publishedAt),categoryName(x.category),x.vendor].join(' · '),'变化：'+x.summary+' 可用入口：'+x.access+' 下一步：'+x.nextStep,sourceLink(x.url,'官方证据'),releaseModelButton(x))}).join('');
+ var actionable=overviewActionableEvents(overviewDecisionEvidence(now,confirmed));
+ var actionRows=actionable.map(function(x){return row(x.modelName,[overviewDateLabel(x.publishedAt),categoryName(x.category),x.vendor].join(' · '),'变化：'+x.summary+' 可用入口：'+x.access+' 下一步：'+x.nextStep,sourceLink(x.url,'官方证据'),releaseModelButton(x))}).join('');
  // Cross-module duplicates are removed only when the same release is visibly in the shortlist.
  // Exact reviewed article identities; keep the complete news event in the briefing.
  var confirmedUrls=new Set(shortlist.flatMap(function(e){return e.versions.map(function(v){return newsUrlKey(v.url)})}).filter(Boolean));
+ actionable.forEach(function(e){confirmedUrls.add(newsUrlKey(e.url))});
  var coveredReleaseNews=[
   {family:'magi-2',day:'2026-11-24',article:'https://mp.weixin.qq.com/s/JkZM9s6tC_Wz5MKeYcccxw'},
   {family:'tencent-hy-mt',day:'2026-11-24',article:'https://huggingface.co/collections/tencent/hy-mt3'},
   {family:'sensenova-u',day:'2026-11-24',article:'https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT-Native/tree/ed98cc5ca5a1891028db2041f665b43b96a43cfa'}
  ];
  coveredReleaseNews.forEach(function(x){if(shortlist.some(function(e){return e.modelFamilyId===x.family&&chinaDay(e.publishedAt)===x.day}))confirmedUrls.add(newsUrlKey(x.article))});
+ NEWS_EVENT_DATES.forEach(function(group){var keys=group.slice(2).map(newsUrlKey);if(keys.some(function(k){return confirmedUrls.has(k)}))keys.forEach(function(k){confirmedUrls.add(k)})});
  var news=combinedNews(latestBriefingDay()).filter(newsMatches).filter(function(e){return !e.keys.some(function(k){return k.startsWith('url:')&&confirmedUrls.has(k.slice(4))})});
- var featured=overviewProductNews(news).slice(0,4),newsRows=featured.map(function(x){var first=newsEventLinks(x)[0];return row(x.title,[x.day||'日期待确认',isCoreProductNews(x)?'产品情报 · 相关报道':x.category,x.sources.length+' 类来源'].join(' · '),'',first?sourceLink(first.url,'来源'):'')}).join('');
+ var featured=overviewProductNews(news).slice(0,4),newsRows=featured.map(function(x){var first=newsEventLinks(x)[0];return row(x.title,[newsEventDateLine(x),isCoreProductNews(x)?'产品情报 · 相关报道':x.category,x.sources.length+' 类来源'].join(' · '),'',first?sourceLink(first.url,'来源'):'')}).join('');
  function stale(value,hours){var age=(now.getTime()-Date.parse(value||''))/3600000;return !Number.isFinite(age)||age<0||age>hours}
  var monitorSuccess=modelSuccessStamp(monitor),monitorStale=stale(monitorSuccess,2);
  var freshness=[['模型信源',monitorSuccess,monitorStale],['发布清单',releaseData&&releaseData.updatedAt,stale(releaseData&&releaseData.updatedAt,2)],['AIHOT 精选验证',selectedValidationStamp(),stale(selectedValidationStamp(),2)],['AIHOT 日报',state.aihotDaily&&state.aihotDaily.fetchedAt,briefIssueStale(state.aihotDaily,8,now)],['橘鸦早报',state.juyaDaily&&state.juyaDaily.fetchedAt,briefIssueStale(state.juyaDaily,10,now)]];
@@ -198,10 +211,10 @@ function overviewPage(){
 
  panel('今天值得做','近 7 天 · 已核实入口与建议动作',actionRows,action('today','查看上新与接入'),'暂没有符合条件且入口已核实的行动建议。','overview-decision-panel')+
  overviewResearchEntry(row,action,allRecent.length,releaseData&&releaseData.researchFocus,now)+
- '<section class="overview-metrics-panel"><div class="overview-section-heading"><h2>近 7 天 · 新模型发布</h2><span>'+(releaseMissing?'数据待同步':'共 '+allRecent.length+' 次发布')+'</span></div><div class="overview-category-grid" aria-label="近七天正式发布事件计数">'+counts+'</div></section>'+
+ '<section class="overview-metrics-panel"><div class="overview-section-heading"><h2>近 7 天 · 新模型发布</h2><span>'+(releaseMissing?'数据待同步':'共 '+allRecent.length+' 次发布')+'</span></div><div class="overview-category-grid" aria-label="近七天正式发布事件计数">'+counts+'</div><p class="page-desc">另计：'+extraCounts+'</p></section>'+
  '<div class="overview-grid overview-dashboard"><div class="overview-column">'+panel('模型重点','近 7 天 · 创作优先',recentRows,action('today','全部上新','data-release-target="all" data-release-mode-target="confirmed" data-release-window-target="7"'),releaseMissing?'发布数据暂不可用。':'近 7 天暂无符合条件的已核实发布证据。')+'</div><div class="overview-column">'+panel('今日行业简报',latestBriefingDay()||'日期待确认',newsRows,action('feeds','竞品总览','data-briefing-target="competitors"')+' '+action('feeds','行业资讯','data-briefing-target="combined"'),'暂无可展示的资讯。')+'</div></div>'+
 
- overviewTaskGuide(action)+
+ overviewTaskGuide(action,sourceLink)+
  '<details class="source-health"><summary>数据状态 · V3.6 · '+(delayed.length?'部分信源延迟':monitor&&monitor.failedSources?'部分信源异常':'最近检查 '+esc(overviewTime(monitor&&monitor.checkedAt)))+'</summary>'+(delayed.length?'<p>同步延迟 · '+esc(delayed.map(function(x){return x[0]}).join('、'))+'；以下保留最近已采集数据。</p>':'')+'<p>模型信源最近尝试 '+esc(overviewTime(monitor&&monitor.checkedAt))+' · 最近成功读取 '+esc(overviewTime(monitorSuccess))+'。</p><p>发布清单生成 '+esc(overviewTime(releaseData&&releaseData.updatedAt))+' · '+(monitor?Number(monitor.failedSources||0)+' 个采集异常':'检查状态暂不可用')+'；类别为零表示当前清单没有对应正式发布证据，不代表没有新模型；服务开放不计入正式发布；未经核验的发现不进入正式信息流。</p><p>AIHOT 日报刊期 '+esc(briefIssueDay(state.aihotDaily)||'待确认')+' · 橘鸦早报刊期 '+esc(briefIssueDay(state.juyaDaily)||'待确认')+'。</p><p>最近成功读取或验证（北京时间）：'+freshness.map(function(x){return esc(x[0]+' '+overviewTime(x[1])+(x[2]?'（延迟或未记录）':''))}).join(' · ')+'</p></details>'+
  '<div class="footer"><span>本页仅整理已采集快照，不代表全网实时覆盖。</span></div>';
 }
@@ -239,7 +252,7 @@ function feedsPage(){
   var dates=[['AIHOT 日报',briefIssueDay(state.aihotDaily)],['橘鸦早报',briefIssueDay(state.juyaDaily)],['AIHOT 精选下载',overviewTime(state.aihot.updatedAt)],['精选验证',overviewTime(selectedValidationStamp())]].map(function(x){return x[0]+' '+(x[1]||'待确认')}).join(' · ');
   var byDate=new Map();events.forEach(function(x){if(!byDate.has(x.day))byDate.set(x.day,[]);byDate.get(x.day).push(x)});
   var sections=Array.from(byDate.entries()).map(function(entry){return '<section class="briefing-digest-section"><div class="section-head"><h2>'+esc(entry[0]||'日期待确认')+'</h2><span class="head-meta">'+entry[1].length+' 个事件</span></div><div class="briefing-list combined-news-list">'+entry[1].map(newsEventCard).join('')+'</div></section>'}).join('');
-  return pageHead('行业简报','只显示最新有效日期 · 三类信源合并阅读。',(day||'日期待确认')+' · '+events.length+' 个事件 · '+totalReports+' 条原始报道')+'<div class="tabs briefing-tabs" role="group" aria-label="简报来源">'+tabs+'</div><div class="filter-row briefing-category-filters" role="group" aria-label="资讯分类">'+categoryFilters+'</div>'+freshnessNotice+(sections||empty('当前筛选下暂无综合资讯。'))+'<details class="source-health"><summary>来源日期与归并规则</summary><p>'+esc(dates)+'</p><p>日期是来源记录日期，不代表正式模型首发。仅合并明确相同或已核对的报道，疑似重复保持独立。</p></details>';
+  return pageHead('行业简报','只显示最新有效日期 · 三类信源合并阅读。',(day||'日期待确认')+' · '+events.length+' 个事件 · '+totalReports+' 条原始报道')+'<div class="tabs briefing-tabs" role="group" aria-label="简报来源">'+tabs+'</div><div class="filter-row briefing-category-filters" role="group" aria-label="资讯分类">'+categoryFilters+'</div>'+freshnessNotice+(sections||empty('当前筛选下暂无综合资讯。'))+'<details class="source-health"><summary>来源日期与归并规则</summary><p>'+esc(dates)+'</p><p>分组按收录日期；能核对时另标官方事件日期及阶段。仅合并明确相同或已核对的报道，疑似重复保持独立。</p></details>';
  }
  if(state.briefingTab==='aihot'){
   data=latestDigest(state.aihotDaily,day);entries=data.items||[];count=entries.filter(function(x){return matches([x.title,x.summary,x.category,x.sourceName].join(' '))}).length;updated=data.fetchedAt||'';body=digestMarkup(data);if(data.editionStatus==='publisher-confirmed-empty'&&briefIssueDay(data)===day&&entries.length===0)body=empty('本期已正常出刊，上游未选出重大事件。');
