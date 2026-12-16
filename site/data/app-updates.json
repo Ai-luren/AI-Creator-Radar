@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-16T03:17:59+00:00",
+  "checkedAt": "2026-12-16T03:40:43+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2229,6 +2229,9 @@
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
+      "modelWatchGap": [
+        "PixVerse V7"
+      ],
       "skipReason": "interval-cooldown"
     },
     {
@@ -4055,6 +4058,9 @@
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-16T07:02:59.799444+00:00",
+      "modelWatchGap": [
+        "PixVerse V7"
+      ],
       "skipReason": "interval-cooldown"
     },
     {
@@ -4773,6 +4779,9 @@
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-16T08:50:16.674100+00:00",
+      "modelWatchGap": [
+        "PixVerse V7"
+      ],
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "interval-cooldown"
     },
@@ -5171,6 +5180,9 @@
       "consecutiveFailures": 3,
       "nextAttemptAt": "2026-12-18T12:02:53.048121+00:00",
       "surfaceParserVersion": 2,
+      "modelWatchGap": [
+        "PixVerse V7"
+      ],
       "skipReason": "source-circuit-open"
     },
     {
@@ -5395,6 +5407,9 @@
       "consecutiveFailures": 2,
       "nextAttemptAt": "2026-12-18T12:02:53.048121+00:00",
       "surfaceParserVersion": 2,
+      "modelWatchGap": [
+        "PixVerse V7"
+      ],
       "skipReason": "source-circuit-open"
     },
     {
@@ -5622,6 +5637,9 @@
       "checkedAt": "2026-12-15T11:48:02+00:00",
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-16T11:48:02.123566+00:00",
+      "modelWatchGap": [
+        "PixVerse V7"
+      ],
       "skipReason": "interval-cooldown"
     },
     {
@@ -6007,6 +6025,9 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-16T04:03:19.161184+00:00",
+      "modelWatchGap": [
+        "PixVerse V7"
+      ],
       "skipReason": "interval-cooldown"
     },
     {
@@ -6172,7 +6193,10 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-16T11:48:02.123566+00:00",
-      "skipReason": "awaiting-aggregate"
+      "modelWatchGap": [
+        "PixVerse V7"
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-model-directory",
@@ -7064,6 +7088,9 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-16T07:02:59.799444+00:00",
+      "modelWatchGap": [
+        "PixVerse V7"
+      ],
       "skipReason": "interval-cooldown"
     },
     {
@@ -7106,6 +7133,9 @@
       "deferred": true,
       "consecutiveFailures": 3,
       "nextAttemptAt": "2026-12-19T12:03:04.737752+00:00",
+      "modelWatchGap": [
+        "PixVerse V7"
+      ],
       "skipReason": "source-circuit-open"
     },
     {
@@ -7232,6 +7262,9 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-16T11:48:02.123566+00:00",
+      "modelWatchGap": [
+        "PixVerse V7"
+      ],
       "skipReason": "interval-cooldown"
     },
     {
@@ -7925,6 +7958,9 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-16T13:48:22.570935+00:00",
+      "modelWatchGap": [
+        "PixVerse V7"
+      ],
       "skipReason": "interval-cooldown"
     },
     {
@@ -8132,7 +8168,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-16T03:17:59+00:00",
+    "checkedAt": "2026-12-16T03:40:43+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8477,7 +8513,7 @@
         "term": "TapNow",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-15T15:33:18+00:00",
+        "lastAttemptAt": "2026-12-16T03:40:43+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8491,9 +8527,9 @@
         },
         "countsObservedAt": "2026-12-10T20:06:58+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-15T15:33:18+00:00",
+        "lastSuccessAt": "2026-12-16T03:40:43+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-16T03:33:18.682620+00:00",
+        "nextAttemptAt": "2026-12-16T15:40:43.535142+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9281,7 +9317,13 @@
         "modelFamilyId": "pixverse-v6",
         "modelVersionId": "pixverse-v7",
         "publisherCalendarDay": "2026-12-15",
-        "queuedAt": "2026-12-16T02:46:42+00:00"
+        "queuedAt": "2026-12-16T02:46:42+00:00",
+        "lastAttemptAt": "2026-12-16T03:40:43+00:00",
+        "status": "unavailable",
+        "error": "HTTPError",
+        "errorCode": "server-error",
+        "nextAttemptAt": "2026-12-16T11:40:43.535142+00:00",
+        "httpStatus": 522
       },
       {
         "id": "model-watch-4b6513ca88de3d2823a1-aipick",
@@ -9333,26 +9375,26 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-16T02:46:42+00:00",
-      "nextAttemptAt": "2026-12-16T03:11:42.506526+00:00"
+      "lastSuccessAt": "2026-12-16T03:40:43+00:00",
+      "nextAttemptAt": "2026-12-16T04:05:43.535142+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 3,
+        "consecutiveFailures": 4,
         "error": "HTTPError",
         "lastSuccessAt": "2026-12-15T18:48:13+00:00",
-        "nextAttemptAt": "2026-12-16T03:33:31.094237+00:00",
+        "nextAttemptAt": "2026-12-16T11:40:43.535142+00:00",
         "errorCode": "server-error",
         "httpStatus": 522
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-16T02:46:42+00:00",
-        "nextAttemptAt": "2026-12-16T03:11:42.506526+00:00"
+        "lastSuccessAt": "2026-12-16T03:40:43+00:00",
+        "nextAttemptAt": "2026-12-16T04:05:43.535142+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -19036,8 +19078,7 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "awaiting-aggregate": 1,
-      "interval-cooldown": 17,
+      "interval-cooldown": 18,
       "navigation-only": 12,
       "source-circuit-open": 4
     },
@@ -19050,7 +19091,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-16T03:18:04+00:00",
+    "checkedAt": "2026-12-16T03:41:01+00:00",
     "window": "7d",
     "sources": [
       {
