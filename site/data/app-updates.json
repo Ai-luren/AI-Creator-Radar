@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-16T04:17:57+00:00",
+  "checkedAt": "2026-12-16T04:25:36+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -87,9 +87,10 @@
       "lastSuccessAt": "2026-12-16T04:17:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-16T10:17:57.103280+00:00"
+      "nextAttemptAt": "2026-12-16T10:17:57.103280+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -2213,7 +2214,7 @@
       "lastSuccessAt": "2026-12-16T04:17:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-16T10:17:57.103280+00:00",
       "role": "competitor",
@@ -2230,7 +2231,8 @@
       },
       "modelWatchGap": [
         "PixVerse V7"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-changelog",
@@ -5198,15 +5200,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "entries": {
         "299599761d29515375724c09d34c9cdbc5b84ae133317f7f91fb12f6541cdecc": {
@@ -5408,6 +5403,7 @@
       "modelWatchGap": [
         "PixVerse V7"
       ],
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "source-circuit-open"
     },
     {
@@ -6020,12 +6016,13 @@
       "lastSuccessAt": "2026-12-16T04:17:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-16T10:17:57.103280+00:00",
       "modelWatchGap": [
         "PixVerse V7"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-codex-plugin",
@@ -7836,9 +7833,10 @@
       "lastSuccessAt": "2026-12-16T04:17:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-16T10:17:57.103280+00:00"
+      "nextAttemptAt": "2026-12-16T10:17:57.103280+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -8164,7 +8162,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-16T04:17:57+00:00",
+    "checkedAt": "2026-12-16T04:25:36+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9366,6 +9364,62 @@
         "lastSuccessAt": "2026-12-16T02:46:42+00:00",
         "error": null,
         "nextAttemptAt": "2026-12-16T08:46:42.506526+00:00"
+      },
+      {
+        "id": "model-watch-48444809857ecdc3c286-aihot",
+        "term": "Suno v6.1-wild",
+        "label": "Suno v6.1-wild",
+        "provider": "AIHOT",
+        "priority": -10,
+        "intervalMinutes": 360,
+        "watchWindow": "primary-3d",
+        "modelWatch": true,
+        "modelFamilyId": "suno",
+        "modelVersionId": "suno-v6-1-wild",
+        "publisherCalendarDay": "2026-12-14",
+        "queuedAt": "2026-12-16T04:25:36+00:00"
+      },
+      {
+        "id": "model-watch-48444809857ecdc3c286-aipick",
+        "term": "Suno v6.1-wild",
+        "label": "Suno v6.1-wild",
+        "provider": "AIPick",
+        "priority": -10,
+        "intervalMinutes": 360,
+        "watchWindow": "primary-3d",
+        "modelWatch": true,
+        "modelFamilyId": "suno",
+        "modelVersionId": "suno-v6-1-wild",
+        "publisherCalendarDay": "2026-12-14",
+        "queuedAt": "2026-12-16T04:25:36+00:00"
+      },
+      {
+        "id": "model-watch-078b6ee63d1f6c49aed7-aihot",
+        "term": "Suno v6.1",
+        "label": "Suno v6.1",
+        "provider": "AIHOT",
+        "priority": -10,
+        "intervalMinutes": 360,
+        "watchWindow": "primary-3d",
+        "modelWatch": true,
+        "modelFamilyId": "suno",
+        "modelVersionId": "suno-v6-1",
+        "publisherCalendarDay": "2026-12-14",
+        "queuedAt": "2026-12-16T04:25:36+00:00"
+      },
+      {
+        "id": "model-watch-078b6ee63d1f6c49aed7-aipick",
+        "term": "Suno v6.1",
+        "label": "Suno v6.1",
+        "provider": "AIPick",
+        "priority": -10,
+        "intervalMinutes": 360,
+        "watchWindow": "primary-3d",
+        "modelWatch": true,
+        "modelFamilyId": "suno",
+        "modelVersionId": "suno-v6-1",
+        "publisherCalendarDay": "2026-12-14",
+        "queuedAt": "2026-12-16T04:25:36+00:00"
       }
     ],
     "service": {
@@ -9390,7 +9444,7 @@
         "nextAttemptAt": "2026-12-16T04:42:57.103280+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -19066,7 +19120,7 @@
   ],
   "summary": {
     "configuredSources": 34,
-    "successfulThisRun": 4,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 30
@@ -19074,12 +19128,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 14,
+      "interval-cooldown": 18,
       "navigation-only": 12,
-      "read-success": 4,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 4,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -19088,7 +19141,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-16T04:18:11+00:00",
+    "checkedAt": "2026-12-16T04:25:41+00:00",
     "window": "7d",
     "sources": [
       {
