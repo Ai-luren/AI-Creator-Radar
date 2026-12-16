@@ -372,6 +372,7 @@ def collect(config, previous, now, fetcher=fetch):
 # dates or third-party reports, never evidence of first release.
 LOCAL_INPUTS = (
     ("local-aihot-selected", "AIHOT 精选", "aihot-items.json", "fetchedAt"),
+    ("local-aipick-selected", "AIPick 精选", "aipick-data.json", "fetchedAt"),
     ("local-aihot-daily", "AIHOT 日报", "aihot-daily.json", "fetchedAt"),
     ("local-juya-daily", "橘鸦 AI 早报", "juya-daily.json", "fetchedAt"),
     ("local-official-candidates", "既有官方候选索引", "model-updates.json", "generatedAt"),
@@ -434,8 +435,8 @@ def local_snapshot_leads(source_id, source_name, snapshot, stamp_field, allowed,
                 continue
             if not primary:
                 continue
-            reported = parse_date(item.get("publishedAt")) if source_id == "local-aihot-selected" else edition
-            kind = "external-report-date" if source_id == "local-aihot-selected" else "briefing-edition-date"
+            reported = parse_date(item.get("publishedAt")) if source_id in {"local-aihot-selected", "local-aipick-selected"} else edition
+            kind = "external-report-date" if source_id in {"local-aihot-selected", "local-aipick-selected"} else "briefing-edition-date"
             observed = stamp
         urls = sorted({u for raw in candidates if (u := article_url(raw, allowed))})
         hints = literal_model_hints(title, families)
