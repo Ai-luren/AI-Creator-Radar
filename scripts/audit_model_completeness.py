@@ -97,7 +97,7 @@ def audit(families, topics, config):
                 exact = all(milestone.get(k)==entry.get(k) for k in
                             ("date","datePrecision","stage","sourceUrl","sourceName","verifiedAt","summary","access","reviewedLead"))
                 if (aid in model_only_seen or key != (entry.get("modelFamilyId"),entry.get("modelVersionId"))
-                        or not exact or milestone.get("stage") not in {"preview","announcement","api-availability","early-access","general-availability","official-introduction","documented-availability"}
+                        or not exact or milestone.get("stage") not in {"preview","announcement","api-availability","early-access","general-availability","official-introduction","documented-availability","model-update"}
                         or not str(milestone.get("sourceUrl") or "").startswith("https://")
                         or not milestone.get("verifiedAt") or milestone.get("datePrecision")!="day"):
                     errors.append(f"Invalid model-only reviewed stage: {key} / {aid}")
