@@ -33,7 +33,7 @@ function overviewResearchEntry(row,action,releaseCount,focus,now){
 }
 
 
-function unifiedReleaseBody(releases,stages,promos,releaseRow,promoMatches,companyHtml,stageHtml,audioEmpty){ var unifiedRows=releases.map(function(x){return {day:x.publishedAt,html:releaseRow(x,promos.filter(function(post){return x.versions.some(function(v){return promoMatches(post,v)})}))}}).concat(stages.map(function(x){return {day:x.stageDate,html:releaseRow(Object.assign({},x,{publishedAt:x.stageDate,access:x.stage==='preview'?'官方公开预览 · 非首发日期':'官方模型服务上线 · 非首发日期'}),[])}})).sort(function(a,b){return String(b.day).localeCompare(String(a.day))});
+function unifiedReleaseBody(releases,stages,promos,releaseRow,promoMatches,companyHtml,stageHtml,audioEmpty){ var unifiedRows=releases.map(function(x){return {day:x.publishedAt,html:releaseRow(x,promos.filter(function(post){return x.versions.some(function(v){return promoMatches(post,v)})}))}}).concat(stages.map(function(x){return {day:x.stageDate,html:releaseRow(Object.assign({},x,{publishedAt:x.stageDate,access:x.access||(x.stage==='preview'?'官方预览 · 非首发日期':'官方模型服务上线 · 非首发日期')}),[])}})).sort(function(a,b){return String(b.day).localeCompare(String(a.day))});
  return state.releaseSort==='date'?(unifiedRows.length?'<section class="release-company"><div class="release-company-head"><h2>模型动态 · 时间倒序</h2><span>'+unifiedRows.length+' 条事件</span></div><div class="release-grid">'+unifiedRows.map(function(x){return x.html}).join('')+'</div></section>':empty(audioEmpty)):(companyHtml+stageHtml||empty(audioEmpty));
 }
 
