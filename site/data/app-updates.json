@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-16T15:48:03+00:00",
+  "checkedAt": "2026-12-16T16:17:33+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4761,7 +4761,7 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-16T15:48:03+00:00",
       "lastSuccessAt": "2026-12-16T15:48:03+00:00",
       "error": null,
@@ -4771,7 +4771,7 @@
         "Suno v6.1"
       ],
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-entry",
@@ -8147,7 +8147,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-16T15:48:03+00:00",
+    "checkedAt": "2026-12-16T16:17:33+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9317,7 +9317,7 @@
         "modelVersionId": "pixverse-v7",
         "publisherCalendarDay": "2026-12-15",
         "queuedAt": "2026-12-16T02:46:42+00:00",
-        "lastAttemptAt": "2026-12-16T09:17:58+00:00",
+        "lastAttemptAt": "2026-12-16T16:17:33+00:00",
         "counts": {
           "items": 6,
           "wechatOriginalLinks": 4,
@@ -9346,18 +9346,18 @@
         "queryLaneVersion": 3,
         "status": "unchanged",
         "etag": "W/\"v1-items-7f97cc31142fe982\"",
-        "lastSuccessAt": "2026-12-16T09:17:58+00:00",
+        "lastSuccessAt": "2026-12-16T16:17:33+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-16T15:17:58.090760+00:00"
+        "nextAttemptAt": "2026-12-16T22:17:33.709735+00:00"
       },
       {
         "id": "model-watch-48444809857ecdc3c286-aihot",
         "term": "Suno v6.1-wild",
         "label": "Suno v6.1-wild",
         "provider": "AIHOT",
-        "priority": -10,
-        "intervalMinutes": 360,
-        "watchWindow": "primary-3d",
+        "priority": 10,
+        "intervalMinutes": 720,
+        "watchWindow": "followup-7d",
         "modelWatch": true,
         "modelFamilyId": "suno",
         "modelVersionId": "suno-v6-1-wild",
@@ -9369,9 +9369,9 @@
         "term": "Suno v6.1-wild",
         "label": "Suno v6.1-wild",
         "provider": "AIPick",
-        "priority": -10,
-        "intervalMinutes": 360,
-        "watchWindow": "primary-3d",
+        "priority": 10,
+        "intervalMinutes": 720,
+        "watchWindow": "followup-7d",
         "modelWatch": true,
         "modelFamilyId": "suno",
         "modelVersionId": "suno-v6-1-wild",
@@ -9415,9 +9415,9 @@
         "term": "Suno v6.1",
         "label": "Suno v6.1",
         "provider": "AIHOT",
-        "priority": -10,
-        "intervalMinutes": 360,
-        "watchWindow": "primary-3d",
+        "priority": 10,
+        "intervalMinutes": 720,
+        "watchWindow": "followup-7d",
         "modelWatch": true,
         "modelFamilyId": "suno",
         "modelVersionId": "suno-v6-1",
@@ -9435,9 +9435,9 @@
         "term": "Suno v6.1",
         "label": "Suno v6.1",
         "provider": "AIPick",
-        "priority": -10,
-        "intervalMinutes": 360,
-        "watchWindow": "primary-3d",
+        "priority": 10,
+        "intervalMinutes": 720,
+        "watchWindow": "followup-7d",
         "modelWatch": true,
         "modelFamilyId": "suno",
         "modelVersionId": "suno-v6-1",
@@ -9480,8 +9480,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-16T15:48:03+00:00",
-      "nextAttemptAt": "2026-12-16T16:13:03.977413+00:00"
+      "lastSuccessAt": "2026-12-16T16:17:33+00:00",
+      "nextAttemptAt": "2026-12-16T16:42:33.709735+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -9495,8 +9495,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-16T15:48:03+00:00",
-        "nextAttemptAt": "2026-12-16T16:13:03.977413+00:00"
+        "lastSuccessAt": "2026-12-16T16:17:33+00:00",
+        "nextAttemptAt": "2026-12-16T16:42:33.709735+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -10096,23 +10096,108 @@
   },
   "semanticHotDigest": {
     "version": 2,
-    "attemptDay": "2026-12-16",
-    "fingerprint": "f8865b348eeb4efd0118023953c518ec216d545442dcbc955c98380f348029c6",
+    "attemptDay": "2026-12-17",
+    "fingerprint": "f3f2b3f4f754e0a08eba4c88d4c78685c72e17c05e025ff663221321e6fb515f",
     "requested": 16,
-    "status": "provider-unavailable",
-    "groups": [],
-    "errorCode": "http-server-error"
+    "status": "generated",
+    "groups": [
+      {
+        "result": {
+          "title": "Google DeepMind 发布网络安全模型 Gemini Titanium",
+          "summary": "据报道，Google DeepMind 发布了前沿网络安全模型 Gemini Titanium，并通过 Fairwind Beacon 分级向特定机构开放。",
+          "members": [
+            "AIPick:pkwwtnp6htuwcvkaxrugbz2jh",
+            "AIHOT:trj8ox7yjzicdd9l368tzy30n"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIPick:pkwwtnp6htuwcvkaxrugbz2jh",
+            "provider": "AIPick",
+            "itemId": "pkwwtnp6htuwcvkaxrugbz2jh",
+            "title": "Google DeepMind 发布网络安全模型 Gemini Titanium 并推出 Fairwind Beacon 分级",
+            "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+            "timestamp": "2026-12-16T16:00:35.000Z",
+            "story": false,
+            "description": "Google DeepMind 发布前沿网络安全模型 Gemini Titanium，通过新的 Fairwind Beacon 分级向经审核的关键基础设施运营方、盟国政府和授权红队开放。"
+          },
+          {
+            "id": "AIHOT:trj8ox7yjzicdd9l368tzy30n",
+            "provider": "AIHOT",
+            "itemId": "trj8ox7yjzicdd9l368tzy30n",
+            "title": "Google DeepMind 发布前沿网络安全模型 Gemini Titanium",
+            "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+            "timestamp": "2026-12-16T16:00:35.000Z",
+            "story": false,
+            "description": "Google DeepMind 发布面向网络防御的前沿安全模型 Gemini Titanium，通过新的 Fairwind Beacon 层级向审核通过的合作伙伴提供。"
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "DeepSeek 更新 V4.1-Flash-1214 并开放权重",
+          "summary": "据上游摘要，DeepSeek 发布了 V4.1-Flash-1214 版本更新，并宣布向开发者开放模型权重。",
+          "members": [
+            "AIPick:fw6idjmwndh1p2nvep3ddv8du"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIPick:fw6idjmwndh1p2nvep3ddv8du",
+            "provider": "AIPick",
+            "itemId": "fw6idjmwndh1p2nvep3ddv8du",
+            "title": "DeepSeek 更新 V4.1-Flash-1214 并开放权重",
+            "url": "https://aipick.news/story/91d485e3-80be-444d-9e5c-ba51d9cdb72f",
+            "timestamp": "2026-12-16T10:26:22.000Z",
+            "story": true,
+            "description": ""
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "美国四州起诉多家 AI 公司要求叫停危险模型开发",
+          "summary": "据报道，美国四州总检察长联合起诉 OpenAI、DeepSeek 及 Google 等公司，指控其开发缺乏足够防护的危险 AI 产品。",
+          "members": [
+            "AIHOT:ufep4xk94xkqmyomb6kwru8it"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIHOT:ufep4xk94xkqmyomb6kwru8it",
+            "provider": "AIHOT",
+            "itemId": "ufep4xk94xkqmyomb6kwru8it",
+            "title": "美国四州起诉 OpenAI、Anthropic 等 AI 公司，要求叫停最危险模型开发",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
+            "timestamp": "2026-12-16T13:13:06.000Z",
+            "story": false,
+            "description": "新墨西哥、罗德岛、肯塔基和新罕布什尔四州总检察长向罗德岛联邦地区法院起诉 OpenAI、Anthropic、Google、Meta、SpaceX 及 DeepSeek、月之暗面、阿里巴巴等公司，指控其明知危险仍开发缺乏足够防护的 AI 产品。"
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "豆包发布 Seedance 2.6 版本并新增 Flash 版",
+          "summary": "据上游摘要，豆包正式发布 Seedance 2.6 版本，并在此次更新中新增了 Flash 版本以提升响应效率。",
+          "members": [
+            "AIPick:barevysvzfmz71sjtxoa9bt1k"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIPick:barevysvzfmz71sjtxoa9bt1k",
+            "provider": "AIPick",
+            "itemId": "barevysvzfmz71sjtxoa9bt1k",
+            "title": "豆包发布 Seedance 2.6，新增 Flash 版",
+            "url": "https://aipick.news/story/54672467-0743-4846-a84d-d555cc9ef39d",
+            "timestamp": "2026-12-16T07:37:54.000Z",
+            "story": true,
+            "description": ""
+          }
+        ]
+      }
+    ]
   },
-  "semanticPendingEvidence": [
-    {
-      "id": "68785d758decc71224cd3d79a2e9fc6ac3bbb71cbd5afc8a0fe34646445b8422",
-      "day": "2026-12-10",
-      "title": "Musical Cards",
-      "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-      "hash": "d48bc58a8c6f1baa8d006f97d4265391726f7b7c6b480c18464842ec8d6a716e",
-      "body": "A short cartoon video card with an original song about someone close to you, written from their name and a few facts. The cost is estimated before generation: credits are reserved up front, the final amount is calculated afterward, and anything unused returns to your balance. Music: a range of genres, including swing, ballad, rap, K-pop, and Afrobeats, each with a preview. Surprise me chooses the genre for you. Occasion: a roast, a birthday, a holiday, and other themes. The step is optional."
-    }
-  ],
   "propagationSources": {
     "windowDays": 30,
     "observations": [
@@ -19202,7 +19287,7 @@
   ],
   "summary": {
     "configuredSources": 36,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 32
@@ -19210,12 +19295,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 17,
+      "interval-cooldown": 18,
       "navigation-only": 14,
-      "read-success": 1,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -19224,13 +19308,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-16T15:48:12+00:00",
+    "checkedAt": "2026-12-16T16:17:38+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-16T15:47:40+00:00",
-        "itemsValidatedAt": "2026-12-16T15:47:40+00:00",
+        "fetchedAt": "2026-12-16T16:17:00+00:00",
+        "itemsValidatedAt": "2026-12-16T16:17:00+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -19238,8 +19322,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-16T15:47:41+00:00",
-        "itemsValidatedAt": "2026-12-16T15:47:41+00:00",
+        "fetchedAt": "2026-12-16T16:17:00+00:00",
+        "itemsValidatedAt": "2026-12-16T16:17:00+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19251,11 +19335,11 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 12,
+        "originalCount": 11,
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 8,
+        "hotSourceMentionCount": 11,
         "status": "original-observed"
       },
       {
@@ -19321,7 +19405,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 6,
+        "hotSourceMentionCount": 7,
         "status": "original-observed"
       },
       {
@@ -19413,7 +19497,7 @@
     "policy": "Distinct recent selected original-link pointers in available snapshots, not direct platform access, verified update facts or exhaustive coverage. Hot source-name mentions are separate; zero is no sample observation, not an outage."
   },
   "competitorGapDiagnostics": {
-    "day": "2026-12-16",
+    "day": "2026-12-17",
     "brands": [
       {
         "brand": "Higgsfield",
