@@ -53,6 +53,18 @@ class AudioStageTests(unittest.TestCase):
         self.assertEqual(collect_verified_stages(families, date(2027, 1, 1)), [])
         self.assertEqual(collect_verified_stages([{"id": "mureka", "versions": [{"id": "mureka-remix-v9-5", "historicalMilestones": [{"chronicleAuditId": "unreviewed", "datePrecision": "day", "date": "2026-11-12", "stage": "api-availability", "verifiedAt": "2026-11-26", "sourceUrl": "https://example.com"}]}]}], date(2026, 11, 26)), [])
 
+    def test_december_official_cases_exit_pending_with_correct_stage(self):
+        data=build(date(2026,12,16))
+        releases={x["modelVersionId"] for x in data["items"]}
+        self.assertTrue({"pixverse-v7","midjourney-v9"} <= releases)
+        self.assertNotIn("kling-4-5-preview", releases)
+        kling=next(x for x in data["verifiedStages"] if x["modelVersionId"]=="kling-4-5-preview")
+        self.assertEqual(kling["stage"],"preview")
+        self.assertEqual(kling["access"],"订阅用户抢先预览")
+        self.assertFalse({"00e3df16ab3b162965","c61001e43ffc21888b","cc8f6b1eca4a2689ab"}
+                         & {x["id"] for x in data["pending"]})
+        self.assertNotIn("seedance-2-6", releases)
+
     def test_digest_matches_canonical_snapshot(self):
         actual = json.loads((ROOT / "site/data/model-releases-30d.json").read_text(encoding="utf-8"))
         expected = build(date.fromisoformat(actual["windowEnd"]))

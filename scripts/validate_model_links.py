@@ -64,7 +64,7 @@ def main() -> int:
     for item in digest.get("verifiedStages", []):
         version = version_map.get((item.get("modelFamilyId"), item.get("modelVersionId")))
         stages = version.get("historicalMilestones", []) if version else []
-        if not any(item.get("id") == "stage-" + str(s.get("chronicleAuditId")) and item.get("stageDate") == s.get("date") and item.get("stage") == s.get("stage") and item.get("url") == s.get("sourceUrl") and item.get("verifiedAt") == s.get("verifiedAt") for s in stages):
+        if not any(item.get("id") == "stage-" + str(s.get("chronicleAuditId")) and item.get("stageDate") == s.get("date") and item.get("stage") == s.get("stage") and item.get("url") == s.get("sourceUrl") and item.get("verifiedAt") == s.get("verifiedAt") and item.get("access") == s.get("access") and item.get("reviewedLead") == s.get("reviewedLead") for s in stages):
             errors.append(f"verified stage {item.get('id')}: no matching canonical historical milestone")
     practice = read("site/data/model-practice.json")
     for item in practice.get("models", []):
