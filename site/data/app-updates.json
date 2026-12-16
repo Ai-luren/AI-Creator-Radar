@@ -8158,6 +8158,28 @@
       "lastSuccessAt": null,
       "error": null,
       "deferred": true
+    },
+    {
+      "id": "runway-dev-official-log",
+      "name": "Runway Dev 官方更新日志",
+      "vendor": "Runway",
+      "role": "competitor",
+      "url": "https://docs.dev.runwayml.com/changelog/",
+      "type": "navigation-only",
+      "links": [],
+      "entries": {},
+      "status": "navigation-only"
+    },
+    {
+      "id": "recraft-official-announcements",
+      "name": "Recraft 官方更新",
+      "vendor": "Recraft",
+      "role": "competitor",
+      "url": "https://feedback.recraft.ai/announcements/new-model-flux-31-video",
+      "type": "navigation-only",
+      "links": [],
+      "entries": {},
+      "status": "navigation-only"
     }
   ],
   "targetedDiscovery": {
@@ -9923,6 +9945,33 @@
       "sourceUrl": "https://dreamina.capcut.com/resource/seedance-2-5-launch",
       "observationMethod": "官方公开文档",
       "note": "官方专题描述 Seedream 5.0 Pro 交互编辑和图层操作；受支持功能及账户范围另查。"
+    },
+    {
+      "id": "review-20261216-runway-dev-official-log",
+      "sourceId": "runway-dev-official-log",
+      "brand": "Runway",
+      "sourceUrl": "https://docs.dev.runwayml.com/changelog/",
+      "observedOn": "2026-12-16",
+      "releaseDate": "2026-12-15",
+      "title": "Mirelo SFX 2.1",
+      "modelName": "Mirelo SFX 2.1",
+      "kind": "模型接入",
+      "observationMethod": "官方文章发布日期",
+      "note": "Runway Dev 的视频转音频及文生音效端点支持 mirelo_sfx_2_1。输入视频时只返回同步音频。"
+    },
+    {
+      "id": "review-20261216-recraft-official-announcements",
+      "sourceId": "recraft-official-announcements",
+      "brand": "Recraft",
+      "sourceUrl": "https://feedback.recraft.ai/announcements/new-model-flux-31-video",
+      "observedOn": "2026-12-16",
+      "releaseDate": "2026-12-14",
+      "title": "FLUX 3.1 Video",
+      "modelName": "FLUX 3.1 Video",
+      "kind": "模型接入",
+      "observationMethod": "官方文章发布日期",
+      "note": "Recraft Studio 视频选择器可用 FLUX 3.1 Video；这是 Recraft 接入，不是 Black Forest Labs 的首发日期。",
+      "publisherPublishedAt": "2026-12-14T14:07:37.800Z"
     }
   ],
   "semanticSummaryStatus": {
@@ -19119,11 +19168,11 @@
     }
   ],
   "summary": {
-    "configuredSources": 34,
+    "configuredSources": 36,
     "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
-    "reviewedObservations": 30
+    "reviewedObservations": 32
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {

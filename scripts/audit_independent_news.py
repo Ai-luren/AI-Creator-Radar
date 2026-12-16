@@ -41,6 +41,15 @@ def audit_independent(cohort, releases, products, discovery, source_monitor):
                        and sources.get(r.get("sourceId"),{}).get("vendor")==expected["platform"]
                        and str(r.get("featureName","")).casefold()==expected["modelName"].casefold()
                        and r.get("publisherCalendarDay")==day and evidence_url(r.get("sourceUrl"))==url]
+            # An explicitly reviewed product article can backfill the exact fact
+            # before a recurring adapter exists. It does not count as automatic.
+            matches += [r for r in products.get("reviewedObservations",[]) if
+                        r.get("kind")=="模型接入" and r.get("observationMethod")=="官方文章发布日期"
+                        and r.get("brand")==expected["platform"]
+                        and sources.get(r.get("sourceId"),{}).get("vendor")==expected["platform"]
+                        and evidence_url(sources[r["sourceId"]].get("url"))==url
+                        and str(r.get("modelName","")).casefold()==expected["modelName"].casefold()
+                        and r.get("releaseDate")==day and evidence_url(r.get("sourceUrl"))==url]
         elif stage == "formal-release":
             matches = [r for r in releases.get("items",[]) if r.get("modelVersionId")==expected["modelVersionId"]
                        and str(r.get("publishedAt",""))[:10]==day and evidence_url(r.get("url"))==url

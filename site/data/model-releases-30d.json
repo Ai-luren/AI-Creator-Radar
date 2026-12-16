@@ -4,7 +4,7 @@
   "windowDays": 30,
   "windowStart": "2026-11-17",
   "windowEnd": "2026-12-16",
-  "updatedAt": "2026-12-16T04:25:35Z",
+  "updatedAt": "2026-12-16T04:33:19Z",
   "categories": [
     "video",
     "image",
@@ -56,6 +56,21 @@
       "sourceName": "NVIDIA Technical Blog",
       "modelFamilyId": "nemotron-decision",
       "modelVersionId": "nemotron-3-5-decision-8b",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "id": "review-20261216-mirelo-sfx-2-1",
+      "publishedAt": "2026-12-15",
+      "category": "audio",
+      "vendor": "Mirelo",
+      "modelName": "Mirelo SFX 2.1",
+      "summary": "根据视频同步生成立体声音效、环境声；不是音乐生成模型。",
+      "access": "Mirelo 可用；Runway Dev 接入另列",
+      "url": "https://mirelo.ai/blog/mirelo-sfx-2-1-runway",
+      "sourceName": "Mirelo 官方博客",
+      "modelFamilyId": "mirelo-sfx",
+      "modelVersionId": "mirelo-sfx-2-1",
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-16"
     },
@@ -151,6 +166,21 @@
       "verifiedAt": "2026-12-16"
     },
     {
+      "id": "review-20261216-flux-3-1-video",
+      "publishedAt": "2026-12-09",
+      "category": "video",
+      "vendor": "Black Forest Labs",
+      "modelName": "FLUX 3.1 Video",
+      "summary": "可在一次请求中融合图像、视频和音频参考生成有声视频，也支持视频编辑。",
+      "access": "BFL API 提供 Fast 与 Quality",
+      "url": "https://bfl.ai/blog/flux-3-1-video",
+      "sourceName": "Black Forest Labs 官方博客",
+      "modelFamilyId": "flux3-video",
+      "modelVersionId": "flux-3-1-video",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-16"
+    },
+    {
       "id": "official-nano-banana-3-20261208",
       "publishedAt": "2026-12-08",
       "category": "image",
@@ -192,6 +222,21 @@
       "sourceName": "阿里云百炼官方上架记录",
       "modelFamilyId": "happywan",
       "modelVersionId": "happywan",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-16"
+    },
+    {
+      "id": "review-20261216-flux-3-1-image",
+      "publishedAt": "2026-12-03",
+      "category": "image",
+      "vendor": "Black Forest Labs",
+      "modelName": "FLUX 3.1 Image",
+      "summary": "支持多参考图生成和精细编辑，官方工具可试用并提供 API。",
+      "access": "BFL 工具与 API",
+      "url": "https://bfl.ai/blog/flux-3-1/",
+      "sourceName": "Black Forest Labs 官方博客",
+      "modelFamilyId": "flux",
+      "modelVersionId": "flux-3-1-image",
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-16"
     },
@@ -606,6 +651,21 @@
         "id": "c61001e43ffc21888b",
         "title": "Kling 4.5 Preview is Now Live! Subscribers Get Early Access"
       }
+    },
+    {
+      "id": "stage-model-stage-deepseek-v4-1-flash-1214",
+      "stageDate": "2026-12-14",
+      "stage": "model-update",
+      "category": "llm",
+      "vendor": "DeepSeek",
+      "modelName": "DeepSeek V4.1 Flash 1214",
+      "summary": "V4.1 Flash 升级至 1214 检查点，增强长任务与并行工具调用；不是新家族。",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "sourceName": "DeepSeek 官方更新日志",
+      "modelFamilyId": "deepseek",
+      "modelVersionId": "deepseek-v4-1-flash-1214",
+      "verifiedAt": "2026-12-16",
+      "access": "Web、App 和 API 已更新，API 名仍为 deepseek-flash"
     },
     {
       "id": "stage-v48-qwen-0001",

@@ -150,7 +150,7 @@ VERIFIED_MODEL_STAGES = {
 }
 
 
-REVIEWED_RECENT_STAGES = {"announcement", "preview", "api-availability"}
+REVIEWED_RECENT_STAGES = {"announcement", "preview", "api-availability", "model-update"}
 
 
 def collect_verified_stages(families: list, today: date, model_only=()) -> list:
