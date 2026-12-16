@@ -1,6 +1,6 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-16T03:56:37+00:00",
+  "checkedAt": "2026-12-16T04:17:52+00:00",
   "service": {
     "lastAttemptAt": "2026-12-15T18:48:00+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
@@ -363,7 +363,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T03:56:34+00:00",
+          "lastObservedAt": "2026-12-16T04:17:49+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -465,7 +465,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T03:56:34+00:00",
+          "lastObservedAt": "2026-12-16T04:17:49+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -1016,7 +1016,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T03:56:34+00:00",
+          "lastObservedAt": "2026-12-16T04:17:49+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -1125,7 +1125,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T03:56:34+00:00",
+          "lastObservedAt": "2026-12-16T04:17:49+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -1464,7 +1464,8 @@
         "modelVersionId": "nano-banana-3"
       },
       "originIds": [
-        "fd6c541fe46e29fe1c00"
+        "fd6c541fe46e29fe1c00",
+        "task-3d7bcc6eaf77b97721525d524cb790d52a32296de0999233d42e2125ff198c13"
       ],
       "firstDetectedAt": "2026-12-09T01:26:07Z",
       "priorityDay": "2026-12-09",
@@ -1492,6 +1493,15 @@
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-12-09T01:26:56+00:00",
           "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+          "sourceRecordId": "evidence-ccf1f79379a1058e64cfb0cd33983f1663e45692da31dc8afa9088cd67ee0768",
+          "assertedDate": "2026-12-08",
+          "originalVerificationAt": "2026-12-16",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
         },
         {
           "kind": "original-url-pointer",
@@ -1860,7 +1870,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T03:56:34+00:00",
+          "lastObservedAt": "2026-12-16T04:17:49+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -1970,7 +1980,7 @@
           "sourceId": "hf-qwen",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T03:56:34+00:00",
+          "lastObservedAt": "2026-12-16T04:17:49+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -1999,7 +2009,7 @@
       "firstDetectedAt": "2026-12-09T01:26:07Z",
       "priorityDay": "2026-12-08",
       "repositoryBacked": false,
-      "active": true,
+      "active": false,
       "aihotLastAttemptAt": "2026-12-14T14:32:54+00:00",
       "results": [],
       "aihotETag": "W/\"v1-items-515f6bfc8d77bf13\"",
@@ -2367,7 +2377,7 @@
           "sourceId": "hf-deepseek",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T03:56:34+00:00",
+          "lastObservedAt": "2026-12-16T04:17:49+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -2550,7 +2560,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T03:56:34+00:00",
+          "lastObservedAt": "2026-12-16T04:17:49+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -2774,22 +2784,22 @@
     }
   ],
   "summary": {
-    "activeTargets": 48,
+    "activeTargets": 47,
     "attemptedThisRun": 0,
     "targetStates": {
-      "awaiting-search": 33,
+      "awaiting-search": 32,
       "index-unavailable": 14,
       "no-matching-index-results": 1
     },
     "priorityTargetCounts": {
       "latestThreeDays": 5,
       "remainingSevenDays": 4,
-      "outsideHotWindowOrUnknown": 39
+      "outsideHotWindowOrUnknown": 38
     },
     "broadDeferredForAggregators": 0,
     "broadDeadlineSeconds": 8,
-    "targetsWithLocalContext": 33,
-    "localContextRecords": 146,
+    "targetsWithLocalContext": 32,
+    "localContextRecords": 143,
     "officialCandidates": 1,
     "indexReports": 0,
     "aipickAttemptedThisRun": 0,
