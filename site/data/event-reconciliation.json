@@ -1,9 +1,9 @@
 {
   "schema": "event-reconciliation/v1",
-  "checkedAt": "2026-12-16T05:12:21+00:00",
+  "checkedAt": "2026-12-16T05:25:22+00:00",
   "inputObservations": {
-    "discovery": "2026-12-16T05:12:12+00:00",
-    "resolution": "2026-12-16T05:12:19+00:00"
+    "discovery": "2026-12-16T05:25:06+00:00",
+    "resolution": "2026-12-16T05:25:17+00:00"
   },
   "evidence": [
     {
@@ -225,6 +225,17 @@
       "datePrecision": "day",
       "originalVerificationAt": "2026-11-24",
       "sourceRecordId": "chronicle-v48-midjourney-0469-midjourney-v5-1"
+    },
+    {
+      "id": "evidence-12bc1b8583dd98703c6db22757140794f2e625a5023ab6e4a225d7ebd35fe99a",
+      "claimType": "catalog-release",
+      "modelFamilyId": "seed3d",
+      "modelVersionId": "seed3d-3-0",
+      "sourceUrl": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control",
+      "assertedDate": "2026-12-14",
+      "datePrecision": "day",
+      "originalVerificationAt": "2026-12-16",
+      "sourceRecordId": "official-seed3d-3-0-20261214"
     },
     {
       "id": "evidence-12e0dcb83ed5819611be52d8549e679746f11163888d4c41d7573550d65c9ddb",
@@ -3966,6 +3977,7 @@
     "evidence-0e33146b2c596c9ab516e95d6756534a183d6be088e0c495984e8def0aefea73",
     "evidence-0f7b35358b978edbf6a992857048c1355b3ddd08c9163d3df8e771329a605f34",
     "evidence-0f80c0a4f171d7ee8b437aaa071a11c04e7474ff3b4a2d46e1dda985448bedd5",
+    "evidence-12bc1b8583dd98703c6db22757140794f2e625a5023ab6e4a225d7ebd35fe99a",
     "evidence-12e0dcb83ed5819611be52d8549e679746f11163888d4c41d7573550d65c9ddb",
     "evidence-130d2e20a86578bc25ee096cfa2611bfe9553c5889726d47346e19dc4ebb7a6d",
     "evidence-133f71d24c20f6be8d84983fff9469a24288072d6088db9e02e1ba41edff5083",
@@ -4794,7 +4806,7 @@
         "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线",
         "OpenAI 开始向多档用户推送 GPT-6.3 Astra"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-gpt-6-3-astra/"
       ],
@@ -5194,7 +5206,7 @@
       "titles": [
         "Introducing Claude Fable 5.2 and Claude Mythos 5.2"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [
         "https://www.anthropic.com/claude-fable-and-mythos-5-2"
       ],
@@ -5854,7 +5866,7 @@
         "Gemini 4 Hydrogen",
         "Gemini 4 Hydrogen — Google DeepMind"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
       ],
@@ -6042,7 +6054,7 @@
       "titles": [
         "GPT-Live-1.1 — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -6338,7 +6350,7 @@
       "titles": [
         "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [
         "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
       ],
@@ -7094,6 +7106,36 @@
       "nextAttemptAt": null
     },
     {
+      "id": "task-4cc502802fc82a31b1d7f82ff28216f67922f97ff88ad2206eeccefb1e4e3fb7",
+      "firstDetectedAt": "2026-12-16T05:25:22+00:00",
+      "taskType": "lead-review",
+      "identity": {
+        "modelFamilyId": "seed3d",
+        "modelVersionId": "seed3d-3-0"
+      },
+      "reportedDay": "2026-12-15",
+      "state": "probe-unresolved",
+      "leadIds": [
+        "080868ddb2a1691ae4ae"
+      ],
+      "sourceIds": [
+        "local-juya-daily"
+      ],
+      "titles": [
+        "字节跳动发布 3D 生成模型 Seed3D 3.0，最高支持 8K 纹理"
+      ],
+      "lastSourceObservationAt": "2026-12-16T02:17:38Z",
+      "originalUrls": [
+        "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control"
+      ],
+      "probeStates": {
+        "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control": [
+          "date-unresolved"
+        ]
+      },
+      "nextAttemptAt": "2026-12-17T05:25:17+00:00"
+    },
+    {
       "id": "task-4e16c384aa3675462396feabca1b10e50802dc9d7afb2f89e8c9188fef2e9305",
       "firstDetectedAt": "2026-11-27T03:07:25+00:00",
       "taskType": "lead-review",
@@ -7109,7 +7151,7 @@
       "titles": [
         "Gemini Decision 1 — Google DeepMind"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -7171,7 +7213,7 @@
       "titles": [
         "DeepSeek releases V4.1-Flash-1214"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -7222,7 +7264,7 @@
         "GPT-6.2 Astra — OpenAI",
         "OpenAI releases GPT-6.2 Astra"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-gpt-6-2-astra-sol"
       ],
@@ -7336,7 +7378,7 @@
       "titles": [
         "Gemini Omni 1.2 Flash — Google DeepMind"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -7775,7 +7817,7 @@
       "titles": [
         "NVIDIA 发布 Kumo-Labs TLP 表格语言预测模型，将表格上下文学习引入 LLM"
       ],
-      "lastSourceObservationAt": "2026-12-16T04:55:57Z",
+      "lastSourceObservationAt": "2026-12-16T05:24:16Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -8570,7 +8612,7 @@
       "titles": [
         "Vapi 发布语音智能体专用语言模型 Sapien"
       ],
-      "lastSourceObservationAt": "2026-12-16T04:55:57Z",
+      "lastSourceObservationAt": "2026-12-16T05:24:16Z",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -9196,7 +9238,7 @@
       "titles": [
         "GPT-6-Cyber — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -9434,7 +9476,7 @@
         "GPT-Image-2.6 Sunburst",
         "GPT-Image-2.6 Sunburst — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-images-2-6"
       ],
@@ -9494,7 +9536,7 @@
       "titles": [
         "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [
         "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
       ],
@@ -10156,7 +10198,7 @@
       "titles": [
         "Meta releases Muse Ember 1.1"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -10180,7 +10222,7 @@
       "titles": [
         "Gemini 4 Argon retired"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -10388,7 +10430,7 @@
         "GPT-Image-2.6 Flare",
         "GPT-Image-2.6 Flare — OpenAI"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-images-2-6"
       ],
@@ -10543,7 +10585,7 @@
       "titles": [
         "Muse Ember — Meta AI"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -10961,7 +11003,7 @@
       "taskType": "lead-review",
       "identity": null,
       "reportedDay": "2026-12-15",
-      "state": "probe-unresolved",
+      "state": "no-longer-in-current-input",
       "leadIds": [
         "080868ddb2a1691ae4ae"
       ],
@@ -11354,7 +11396,7 @@
       "titles": [
         "Introducing Claude Fable 5.2 and Claude Mythos 5.2"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [
         "https://www.anthropic.com/news/claude-fable-and-mythos-5-2"
       ],
@@ -11390,7 +11432,7 @@
         "GPT-6.2 Sol — OpenAI",
         "OpenAI releases GPT-6.2 Sol"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [
         "https://openai.com/index/introducing-gpt-6-2-astra-sol"
       ],
@@ -11794,7 +11836,7 @@
       "titles": [
         "MiniMax launches M4"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null
@@ -11818,7 +11860,7 @@
       "titles": [
         "Claude Fable 5.2 — Anthropic"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -12407,7 +12449,7 @@
         "Gemini 4 Argon introductory pricing ends",
         "Google deprecates Gemini 4 Argon"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -12591,7 +12633,7 @@
         "Gemini Decision 2",
         "Google DeepMind 发布 Gemini Decision 2 决策模型"
       ],
-      "lastSourceObservationAt": "2026-12-16T04:55:57Z",
+      "lastSourceObservationAt": "2026-12-16T05:24:16Z",
       "originalUrls": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
         "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
@@ -12995,7 +13037,7 @@
         "Gemini 4 Neon — Google DeepMind",
         "Google releases Gemini 4 Neon"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [
         "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
       ],
@@ -13210,7 +13252,7 @@
       "titles": [
         "Claude Mythos 5.2 — Anthropic"
       ],
-      "lastSourceObservationAt": "2026-12-16T05:12:12+00:00",
+      "lastSourceObservationAt": "2026-12-16T05:25:06+00:00",
       "originalUrls": [],
       "probeStates": {},
       "nextAttemptAt": null,
@@ -13228,9 +13270,9 @@
     }
   ],
   "summary": {
-    "evidenceCount": 358,
-    "newEvidence": 0,
-    "currentlyReferencedEvidence": 355,
+    "evidenceCount": 359,
+    "newEvidence": 1,
+    "currentlyReferencedEvidence": 356,
     "relatedLeads": 29,
     "publisherStatementEvidence": 3,
     "tasksWithPublisherStatementContext": 3,
@@ -13241,7 +13283,7 @@
       "needs-release-evidence": 69,
       "needs-repository-identity": 2,
       "needs-source": 137,
-      "no-longer-in-current-input": 58,
+      "no-longer-in-current-input": 59,
       "probe-unresolved": 29,
       "repository-auxiliary-classified": 1
     }
