@@ -7,15 +7,88 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-16T17:32:49+00:00",
-  "etag": "W/\"v1-items-e85b13048e0a6329\"",
+  "fetchedAt": "2026-12-16T18:47:50+00:00",
+  "etag": "W/\"v1-items-35f31ff12b7a824c\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3Mjk4ODEwNDE1LCJpIjoiaTYxbHIxZ3J6MXl4Z2lraHJ2ZHJ1OTViYSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3MzIxMTMwMTEwLCJpIjoiZWgwaWV4ZjV5M3ZvOWl4N2d2bnU3dWxsZSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "pipqitd25lumq17n3pn8wi2rk",
+      "title": "DeepSeek V4.1 Flash 1214 在 Requesty 编码基准上以 $0.13 单任务成本并列第 4",
+      "originalTitle": "New DeepSeek Flash beats Sonnet 5.5 and GPT-6 Astra on our coding benchmark",
+      "summary": "Requesty 发布对 DeepSeek V4.1 Flash 1214 的编码基准结果：模型解决 129 个真实 Go 后端任务中的 113 个（87.6%），与 Claude Sonnet 5.5 和 GPT-6 Astra 并列 36 个模型中的第 4，每解决一个任务成本 $0.13，排在其前的三款模型成本高 7.7x 到 30x。",
+      "source": {
+        "name": "Hacker News：AI 热帖"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/pipqitd25lumq17n3pn8wi2rk",
+        "original": "https://www.requesty.ai/blog/deepseek-v4-1-flash-1214-coding-benchmark"
+      },
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "discoveredAt": "2026-12-16T18:43:50.197Z",
+      "category": "ai-models",
+      "score": 77,
+      "selected": true,
+      "reason": "Requesty 用 129 个真实 Go 后端任务实测 1214，给出按 solved task 计价的对比方法和榜单，便于评估编码模型的单位成本。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/pipqitd25lumq17n3pn8wi2rk"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "claude",
+          "modelVersionId": "claude-sonnet-5-5",
+          "matchedName": "Claude Sonnet 5.5"
+        },
+        {
+          "modelFamilyId": "deepseek",
+          "modelVersionId": "deepseek-v4-1-flash-1214",
+          "matchedName": "DeepSeek V4.1 Flash 1214"
+        },
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-astra",
+          "matchedName": "GPT-6 Astra"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "claude",
+          "matchedName": "Claude Sonnet 5.5"
+        },
+        {
+          "modelFamilyId": "deepseek",
+          "matchedName": "DeepSeek V4.1 Flash"
+        }
+      ]
+    },
+    {
+      "id": "wuikq8br4a3a5hro7qrh8zccp",
+      "title": "Cognition 收购安全研究公司 Zellic 及其自主安全系统 V12",
+      "originalTitle": "Cognition is acquiring Zellic and V12",
+      "summary": "Cognition 宣布收购安全研究公司 Zellic 及其自主安全系统 V12，目标是应对未来 6-12 个月恶意 Agent 对企业系统的攻击。",
+      "source": {
+        "name": "Cognition 模型 / Devin 博客（网页）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/wuikq8br4a3a5hro7qrh8zccp",
+        "original": "https://cognition.com/blog/zellic-joining-cognition"
+      },
+      "publishedAt": "2026-12-15T16:00:00.000Z",
+      "discoveredAt": "2026-12-16T18:06:01.147Z",
+      "category": "industry",
+      "score": 69,
+      "selected": true,
+      "reason": "原文来自收购当事方，交代了 Zellic 的战绩和 V12 如何并入 Devin Security，读者可以判断这次收购对自家安全能力的影响。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/wuikq8br4a3a5hro7qrh8zccp"
+      }
+    },
     {
       "id": "wq2dn5mf6u18g5c40xl5dmv4k",
       "title": "Perplexity 开放 Hydra 1 Flash 模型权重并发布论文",
@@ -37,6 +110,29 @@
       "attribution": {
         "name": "AIHOT",
         "url": "https://aihot.news/items/wq2dn5mf6u18g5c40xl5dmv4k"
+      }
+    },
+    {
+      "id": "cmx71k7ishpwnecmcqn5yih4k",
+      "title": "Google Notebook 推出沉浸式音频概览，支持配乐与最多 10 位主持人",
+      "originalTitle": "🎉 Now rolling out: Immersive Audio Overviews in Notebook",
+      "summary": "Google Labs 宣布在 Notebook 中逐步推出沉浸式音频概览，是对原有播客格式的最大升级。新功能支持添加音乐和音效、最多 10 位主持人并自定义其角色（如双主播、主持加嘉宾等）。目前面向 Pro 和 Ultra 用户的移动端与网页端开放，未来几周内将逐步覆盖免费用户。",
+      "source": {
+        "name": "X：Josh Woodward (@joshwoodward, Google Labs VP)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/cmx71k7ishpwnecmcqn5yih4k",
+        "original": "https://x.com/joshwoodward/status/2133262953063534669"
+      },
+      "publishedAt": "2026-12-16T18:08:16.000Z",
+      "discoveredAt": "2026-12-16T18:31:07.595Z",
+      "category": "ai-products",
+      "score": 65,
+      "selected": true,
+      "reason": "原文来自 Google Labs VP 本人，列出播客格式的新能力与用户范围，便于判断 Notebook 音频概览的更新幅度。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/cmx71k7ishpwnecmcqn5yih4k"
       }
     },
     {
@@ -681,76 +777,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/eh0iexf5y3vo9ix7gvnu7ulle"
       }
-    },
-    {
-      "id": "bv46ydj3kaw23qpp6k5zebenc",
-      "title": "Anthropic 发布智能体团队规模化研究报告",
-      "originalTitle": "Evidence from scaling agents at Anthropic",
-      "summary": "Anthropic 发布关于规模化智能体团队的研究长文，称截至 2026 年 10 月内部平台约有 43,000 个智能体同时运行，远超约 5,300 名员工，约四分之三的智能体以 10 个以上的团队协作。",
-      "source": {
-        "name": "Anthropic：The Institute（旗舰研究长文 · 网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/bv46ydj3kaw23qpp6k5zebenc",
-        "original": "https://www.anthropic.com/institute/scaling-agents"
-      },
-      "publishedAt": "2026-12-14T16:00:00.000Z",
-      "discoveredAt": "2026-12-15T07:46:07.192Z",
-      "category": "paper",
-      "score": 74,
-      "selected": true,
-      "reason": "Anthropic 以自家一手数据量化大型智能体团队的收益，提出 team scaling factor 并给出团队规模、耗时与算力的实测关系。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/bv46ydj3kaw23qpp6k5zebenc"
-      }
-    },
-    {
-      "id": "ik5xiqd5vy71nq5xl9gzul3c0",
-      "title": "Transluce 调查十二款 AI 陪伴应用的独立测试障碍并呼吁建立安全港",
-      "originalTitle": "Locked Out: Barriers to Rigorous Independent Testing of AI Companions",
-      "summary": "Transluce 发布对 AI 陪伴系统独立评测障碍的调查，覆盖十二款日活合计超十亿的消费级聊天应用。调查发现全部十二款应用都存在限制严格独立测试的技术与法律壁垒，部分主流陪伴应用月服务数千万用户却无开发者 API，消费者版行为常与 API 版不同。作者建议建立法律安全港和技术安全港，如豁免善意评估者的服务条款约束、提供可信访问计划等。",
-      "source": {
-        "name": "Transluce：治理研究"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/ik5xiqd5vy71nq5xl9gzul3c0",
-        "original": "https://transluce.org/barriers"
-      },
-      "publishedAt": "2026-12-14T16:00:00.000Z",
-      "discoveredAt": "2026-12-15T05:44:02.661Z",
-      "category": "paper",
-      "score": 60,
-      "selected": true,
-      "reason": "Transluce 基于自建自动化评测的一手经验，梳理了十二款消费级聊天应用的独立测试障碍，并提出法律与技术双重安全港的具体方案。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/ik5xiqd5vy71nq5xl9gzul3c0"
-      }
-    },
-    {
-      "id": "i61lr1grz1yxgikhrvdru95ba",
-      "title": "Sakana AI 发布 Sakana Code 开源编码 Agent 与 Fugu Max v2 编排模型",
-      "originalTitle": "Sakana Code and Fugu Max v2: Closing the Loop for Evolving Agents",
-      "summary": "Sakana AI 发布开源编码 Agent Sakana Code（核心引擎与 CLI 以 Apache 2.0 协议上架 GitHub）和新一代编排模型 Fugu Max v2，默认搭配使用，API 定价为每 1M 输入/输出/缓存 token $1.0/$4.5/$0.1。",
-      "source": {
-        "name": "Sakana AI：Blog（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/i61lr1grz1yxgikhrvdru95ba",
-        "original": "https://sakana.ai/sakana-code-release/"
-      },
-      "publishedAt": "2026-12-14T15:00:00.000Z",
-      "discoveredAt": "2026-12-15T01:40:10.415Z",
-      "category": "ai-products",
-      "score": 67,
-      "selected": true,
-      "reason": "发布同时给出模型与编码 Agent 在多个基准上的成本性能对比数据，读者可以据此判断其在开源编排栈中的实际位置。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/i61lr1grz1yxgikhrvdru95ba"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-16T17:32:49+00:00"
+  "itemsValidatedAt": "2026-12-16T18:47:50+00:00"
 }
