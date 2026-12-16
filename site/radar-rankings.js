@@ -56,7 +56,7 @@ function unifiedRankingsPage(){
  var foot='<div class="footer"><span>跨来源试算仅保留在审计数据中，尚未通过可比性验证，不作为主榜名次。</span><span>'+sourceLink+'</span></div>';
  return table+meta+foot
  }
- if(view==='video')return head+creatorArenaReferences()+'<div class="rank-video-dual">'+videoTasks.map(function(task){return '<section class="rank-task-panel'+(state.rankVideoTask===task[0]?' rank-task-selected':'')+'" aria-label="'+esc(task[1])+'"><h2 class="rank-task-heading">'+esc(task[1])+'</h2>'+renderBoard(primaryBoards&&primaryBoards[task[0]])+'</section>'}).join('')+'</div>';
- return head+(view==='image'?creatorArenaReferences('image'):'')+renderBoard(category.primaryLeaderboard)
+ if(view==='video')return head+'<div class="rank-video-dual">'+videoTasks.map(function(task){return '<section class="rank-task-panel'+(state.rankVideoTask===task[0]?' rank-task-selected':'')+'" aria-label="'+esc(task[1])+'"><h2 class="rank-task-heading">'+esc(task[1])+'</h2>'+renderBoard(primaryBoards&&primaryBoards[task[0]])+'</section>'}).join('')+'</div>'+creatorArenaReferences();
+ return head+renderBoard(category.primaryLeaderboard)+(view==='image'?creatorArenaReferences('image'):'')
 }
 function rankingsPage(){return unifiedRankingsPage()}

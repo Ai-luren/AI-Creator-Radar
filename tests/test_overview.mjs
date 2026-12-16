@@ -530,7 +530,7 @@ test('overview release links use exact IDs, preserve grouped family and lazy loa
  assert.match(node('content').innerHTML,/data-model-open="seedance" aria-label="查看 A \/ B 家族详情"/);
  assert.doesNotMatch(node('content').innerHTML,/data-model-version="v[12]"/);
  run("state.modelReleases=[{id:'unknown',modelFamilyId:'bad id',modelVersionId:'v1',modelName:'Unknown',category:'video',vendor:'Unknown',publishedAt:chinaDay(new Date()),url:'https://example.com/unknown'}];render()");
- assert.doesNotMatch(node('content').innerHTML,/class="overview-model-open"/);
+ assert.doesNotMatch(node('content').innerHTML,/data-model-open="bad id"|aria-label="查看 Unknown/);
  assert.match(node('content').innerHTML,/href="https:\/\/example.com\/unknown"/);
 });
 
