@@ -1,6 +1,6 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-16T04:56:14+00:00",
+  "checkedAt": "2026-12-16T05:12:15+00:00",
   "service": {
     "lastAttemptAt": "2026-12-15T18:48:00+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
@@ -84,7 +84,7 @@
           "sourceRecordId": "openai|gpt-6.3-astra",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-12-11",
           "firstObservedAt": "2026-12-11T19:33:23+00:00",
           "provenance": "product-catalog"
@@ -95,7 +95,7 @@
           "sourceRecordId": "openai|gpt-6.3-astra-healthcare",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-12-11",
           "firstObservedAt": "2026-12-12T15:18:07+00:00",
           "provenance": "product-catalog"
@@ -106,7 +106,7 @@
           "sourceRecordId": "openai|openai/gpt-6.3-astra",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-12-11T19:33:23+00:00",
           "provenance": "product-catalog"
@@ -117,7 +117,7 @@
           "sourceRecordId": "openai|openai/gpt-6.3-astra:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-12-11T19:33:23+00:00",
           "provenance": "product-catalog"
@@ -281,13 +281,25 @@
       "originIds": [
         "0eeeb9833113b9bf6ad0",
         "4ce108f4512421d6e84e",
-        "d924438954c4dbe32b99"
+        "d924438954c4dbe32b99",
+        "task-a28a3ba7e567548a5f79be68125d43ce251095681f432aeb0de04c143ebc1578",
+        "task-c1fbb942a8d1c33a1eb6991785acfc096ad990fd973a3a3c06e0f1d393794d55"
       ],
       "firstDetectedAt": "2026-12-14T12:32:48Z",
       "priorityDay": "2026-12-15",
       "repositoryBacked": false,
       "active": true,
-      "localContext": []
+      "localContext": [
+        {
+          "kind": "historical-model-update",
+          "sourceUrl": "https://api-docs.deepseek.com/updates/",
+          "sourceRecordId": "evidence-77133d613f941bb5e35ce499288c8c2478e814a4fe4269d7ebba2fa61174a24f",
+          "assertedDate": "2026-12-14",
+          "originalVerificationAt": "2026-12-16",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        }
+      ]
     },
     {
       "id": "134561d7d675c63159cd13d7174e2054b7cfdff19000c1a0541b619609e44f8c",
@@ -360,7 +372,7 @@
           "sourceRecordId": "openai|openai/gpt-image-2.6-flare",
           "sourceId": "openrouter-images",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -381,7 +393,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:56:11+00:00",
+          "lastObservedAt": "2026-12-16T05:12:12+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -430,7 +442,7 @@
           "sourceRecordId": "google|gemini-4-hydrogen",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-11-12",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -441,7 +453,7 @@
           "sourceRecordId": "google|google/gemini-4-hydrogen",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -452,7 +464,7 @@
           "sourceRecordId": "google|google/gemini-4-hydrogen:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -483,7 +495,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:56:11+00:00",
+          "lastObservedAt": "2026-12-16T05:12:12+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -663,13 +675,24 @@
       "originIds": [
         "3d2dd909965a8585042b",
         "6a9fa153af454e87a6c3",
-        "d0fa4f93e405e6f13414"
+        "d0fa4f93e405e6f13414",
+        "task-3fdb1be71a09c2ac5e3c036481690e6e07a5b16c35fb8d3debdd2d696a4c39cb",
+        "task-40ab9ab9c9b16917bedc74908c7401132959ae15df4b96ce01849f5b131450e3"
       ],
       "firstDetectedAt": "2026-12-10T04:31:51Z",
       "priorityDay": "2026-12-10",
       "repositoryBacked": false,
       "active": true,
       "localContext": [
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://bfl.ai/blog/flux-3-1-video",
+          "sourceRecordId": "evidence-5c47f194a3c04c09825712d52984b9abb9213a25aa500ab890f6fdd72c667b9f",
+          "assertedDate": "2026-12-09",
+          "originalVerificationAt": "2026-12-16",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        },
         {
           "kind": "publisher-channel-pointer-unverified",
           "sourceUrl": "https://x.com/bfl_ai/status/2130707248989307321",
@@ -808,7 +831,7 @@
           "sourceRecordId": "anthropic|claude-opus-4-5",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2025-11-24",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -819,7 +842,7 @@
           "sourceRecordId": "anthropic|claude-opus-4-5-20251101",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2025-11-24",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -830,7 +853,7 @@
           "sourceRecordId": "anthropic|anthropic/claude-opus-4.5",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -841,7 +864,7 @@
           "sourceRecordId": "anthropic|anthropic/claude-opus-4.5:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1017,7 +1040,7 @@
           "sourceRecordId": "google|gemini-4-argon",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-10-13",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1028,7 +1051,7 @@
           "sourceRecordId": "google|google/gemini-4-argon",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1039,7 +1062,7 @@
           "sourceRecordId": "google|google/gemini-4-argon:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1100,7 +1123,7 @@
           "sourceRecordId": "openai|openai/gpt-image-2.6-sunburst",
           "sourceId": "openrouter-images",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1121,7 +1144,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:56:11+00:00",
+          "lastObservedAt": "2026-12-16T05:12:12+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -1291,7 +1314,7 @@
           "sourceRecordId": "openai|gpt-6.2-astra",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-11-17",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1302,7 +1325,7 @@
           "sourceRecordId": "openai|gpt-6.2-astra-healthcare",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-11-24",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1313,7 +1336,7 @@
           "sourceRecordId": "openai|openai/gpt-6.2-astra",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1324,7 +1347,7 @@
           "sourceRecordId": "openai|openai/gpt-6.2-astra:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1345,7 +1368,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:56:11+00:00",
+          "lastObservedAt": "2026-12-16T05:12:12+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -1443,7 +1466,7 @@
           "sourceRecordId": "anthropic|claude-fable-5-2",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-11-09",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1454,7 +1477,7 @@
           "sourceRecordId": "anthropic|anthropic/claude-fable-5.2",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1465,7 +1488,7 @@
           "sourceRecordId": "anthropic|anthropic/claude-fable-5.2:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1755,7 +1778,7 @@
           "sourceRecordId": "google|google/gemini-nano-banana-3",
           "sourceId": "openrouter-images",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-12-09T01:26:56+00:00",
           "provenance": "product-catalog"
@@ -1766,7 +1789,7 @@
           "sourceRecordId": "google|google/gemini-nano-banana-3",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-12-09T01:26:56+00:00",
           "provenance": "product-catalog"
@@ -1846,7 +1869,7 @@
           "sourceRecordId": "alibaba|kimi-k3.1-pro",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-10-23",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1857,7 +1880,7 @@
           "sourceRecordId": "alibaba|kimi-k3.1-pro-prime",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-10-23",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1868,7 +1891,7 @@
           "sourceRecordId": "moonshotai|kimi-k3.1-pro",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-10-23",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1879,7 +1902,7 @@
           "sourceRecordId": "moonshotai|kimi-k3.1-pro-highspeed",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-10-23",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1890,7 +1913,7 @@
           "sourceRecordId": "moonshotai|moonshotai/kimi-k3.1-pro",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1901,7 +1924,7 @@
           "sourceRecordId": "moonshotai|moonshotai/kimi-k3.1-pro:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -1976,7 +1999,7 @@
           "sourceRecordId": "alibaba|glm-5.4",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-11-23",
           "firstObservedAt": "2026-12-05T18:02:48+00:00",
           "provenance": "product-catalog"
@@ -1987,7 +2010,7 @@
           "sourceRecordId": "zai|glm-5.4",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-11-23",
           "firstObservedAt": "2026-12-02T06:03:34+00:00",
           "provenance": "product-catalog"
@@ -1998,7 +2021,7 @@
           "sourceRecordId": "zhipuai|glm-5.4",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-11-23",
           "firstObservedAt": "2026-12-02T06:03:34+00:00",
           "provenance": "product-catalog"
@@ -2009,7 +2032,7 @@
           "sourceRecordId": "z-ai|z-ai/glm-5.4",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-12-02T06:03:34+00:00",
           "provenance": "product-catalog"
@@ -2132,7 +2155,7 @@
           "sourceRecordId": "google|gemini-4-neon",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-11-18",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -2143,7 +2166,7 @@
           "sourceRecordId": "google|google/gemini-4-neon",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -2154,7 +2177,7 @@
           "sourceRecordId": "google|google/gemini-4-neon:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -2175,7 +2198,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:56:11+00:00",
+          "lastObservedAt": "2026-12-16T05:12:12+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2241,7 +2264,7 @@
           "sourceRecordId": "anthropic|anthropic/claude-sonnet-4.5",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -2285,7 +2308,7 @@
           "sourceId": "hf-qwen",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:56:11+00:00",
+          "lastObservedAt": "2026-12-16T05:12:12+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -2405,7 +2428,7 @@
           "sourceRecordId": "google|google/gemini-omni-1.2-flash",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -2459,7 +2482,7 @@
           "sourceRecordId": "anthropic|anthropic/claude-mythos-5.2",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-12-04T20:48:20+00:00",
           "provenance": "product-catalog"
@@ -2623,7 +2646,7 @@
           "sourceRecordId": "alibaba|qwen4-max",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-11-16",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -2634,7 +2657,7 @@
           "sourceRecordId": "qwen|qwen/qwen4-max",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -2827,7 +2850,7 @@
           "sourceRecordId": "openai|gpt-6.2-sol",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-11-17",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -2838,7 +2861,7 @@
           "sourceRecordId": "openai|gpt-6.2-sol-healthcare",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-11-24",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -2849,7 +2872,7 @@
           "sourceRecordId": "openai|openai/gpt-6.2-sol",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -2860,7 +2883,7 @@
           "sourceRecordId": "openai|openai/gpt-6.2-sol:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -2881,7 +2904,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-16T04:56:11+00:00",
+          "lastObservedAt": "2026-12-16T05:12:12+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3019,7 +3042,9 @@
       "originIds": [
         "221acccb2a09875a083d",
         "8aafd8527815cd7414f8",
-        "94700e890241c78b1af1"
+        "94700e890241c78b1af1",
+        "task-188229eb25bbd31e2f4b21edb75734e010becfefd3a1a1247eee9b6832e62df3",
+        "task-6e9ac9ddd0d0ba60f1a50cbbc34308c58c1e10f1b8f0523c4a46e4c2934897b8"
       ],
       "firstDetectedAt": "2026-12-03T18:47:50Z",
       "priorityDay": "2026-12-04",
@@ -3032,10 +3057,19 @@
           "sourceRecordId": "black-forest-labs|black-forest-labs/flux-3-1-image",
           "sourceId": "openrouter-images",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-12-03T19:33:02+00:00",
           "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://bfl.ai/blog/flux-3-1/",
+          "sourceRecordId": "evidence-f8bc86fe2690309012c2b42ec55197445ec4010a7bf1f7295f3011159b942371",
+          "assertedDate": "2026-12-03",
+          "originalVerificationAt": "2026-12-16",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
         }
       ]
     },
@@ -3126,7 +3160,7 @@
           "sourceRecordId": "google|gemini-4-carbon",
           "sourceId": "models-dev",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": "2026-11-10",
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -3137,7 +3171,7 @@
           "sourceRecordId": "google|google/gemini-4-carbon",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -3148,7 +3182,7 @@
           "sourceRecordId": "google|google/gemini-4-carbon:batch",
           "sourceId": "openrouter-models",
           "assertedDate": null,
-          "originalVerificationAt": "2026-12-16T03:50:37+00:00",
+          "originalVerificationAt": "2026-12-16T04:56:24+00:00",
           "reportedReleaseDate": null,
           "firstObservedAt": "2026-11-27T03:11:31+00:00",
           "provenance": "product-catalog"
@@ -3200,7 +3234,7 @@
   ],
   "summary": {
     "activeTargets": 64,
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 0,
     "targetStates": {
       "awaiting-search": 49,
       "index-unavailable": 14,
@@ -3213,11 +3247,11 @@
     },
     "broadDeferredForAggregators": 5,
     "broadDeadlineSeconds": 8,
-    "targetsWithLocalContext": 34,
-    "localContextRecords": 150,
+    "targetsWithLocalContext": 35,
+    "localContextRecords": 153,
     "officialCandidates": 2,
     "indexReports": 0,
-    "aipickAttemptedThisRun": 1,
+    "aipickAttemptedThisRun": 0,
     "aipickLastSuccessAt": "2026-12-16T04:56:14+00:00",
     "aipickError": null,
     "aipickPointers": 2,
