@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-16T06:02:51+00:00",
+  "checkedAt": "2026-12-16T06:47:49+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -5651,15 +5651,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -6022,6 +6015,7 @@
       "modelWatchGap": [
         "PixVerse V7"
       ],
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "interval-cooldown"
     },
     {
@@ -7141,15 +7135,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "surfaceParserVersion": 3,
       "entries": {
@@ -8190,7 +8177,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-16T06:02:51+00:00",
+    "checkedAt": "2026-12-16T06:47:49+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9043,7 +9030,7 @@
         "term": "Dreamina",
         "provider": "AIPick",
         "priority": 4,
-        "lastAttemptAt": "2026-12-15T17:33:32+00:00",
+        "lastAttemptAt": "2026-12-16T06:47:49+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -9057,9 +9044,9 @@
         },
         "countsObservedAt": "2026-12-15T05:18:10+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-15T17:33:32+00:00",
+        "lastSuccessAt": "2026-12-16T06:47:49+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-16T05:33:32.541996+00:00",
+        "nextAttemptAt": "2026-12-16T18:47:49.009373+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9517,8 +9504,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-16T06:02:51+00:00",
-      "nextAttemptAt": "2026-12-16T06:27:51.533196+00:00"
+      "lastSuccessAt": "2026-12-16T06:47:49+00:00",
+      "nextAttemptAt": "2026-12-16T07:12:49.009373+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -9532,8 +9519,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-16T06:02:51+00:00",
-        "nextAttemptAt": "2026-12-16T06:27:51.533196+00:00"
+        "lastSuccessAt": "2026-12-16T06:47:49+00:00",
+        "nextAttemptAt": "2026-12-16T07:12:49.009373+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -19260,7 +19247,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-16T06:18:05+00:00",
+    "checkedAt": "2026-12-16T06:47:52+00:00",
     "window": "7d",
     "sources": [
       {
@@ -19274,8 +19261,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-16T06:02:30+00:00",
-        "itemsValidatedAt": "2026-12-16T06:02:30+00:00",
+        "fetchedAt": "2026-12-16T06:47:31+00:00",
+        "itemsValidatedAt": "2026-12-16T06:47:31+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
