@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-16T02:18:02+00:00",
+  "checkedAt": "2026-12-16T02:46:42+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -8132,7 +8132,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-16T02:18:02+00:00",
+    "checkedAt": "2026-12-16T02:46:42+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9268,13 +9268,73 @@
         "nextAttemptAt": "2026-12-16T06:18:43.495144+00:00",
         "queryLaneVersion": 2,
         "etag": "W/\"v1-items-4cce97eead67babc\""
+      },
+      {
+        "id": "model-watch-4b6513ca88de3d2823a1-aihot",
+        "term": "PixVerse V7",
+        "label": "PixVerse V7",
+        "provider": "AIHOT",
+        "priority": -10,
+        "intervalMinutes": 360,
+        "watchWindow": "primary-3d",
+        "modelWatch": true,
+        "modelFamilyId": "pixverse-v6",
+        "modelVersionId": "pixverse-v7",
+        "publisherCalendarDay": "2026-12-15",
+        "queuedAt": "2026-12-16T02:46:42+00:00"
+      },
+      {
+        "id": "model-watch-4b6513ca88de3d2823a1-aipick",
+        "term": "PixVerse V7",
+        "label": "PixVerse V7",
+        "provider": "AIPick",
+        "priority": -10,
+        "intervalMinutes": 360,
+        "watchWindow": "primary-3d",
+        "modelWatch": true,
+        "modelFamilyId": "pixverse-v6",
+        "modelVersionId": "pixverse-v7",
+        "publisherCalendarDay": "2026-12-15",
+        "queuedAt": "2026-12-16T02:46:42+00:00",
+        "lastAttemptAt": "2026-12-16T02:46:42+00:00",
+        "counts": {
+          "items": 6,
+          "wechatOriginalLinks": 4,
+          "otherOriginalLinks": 2,
+          "missingOriginalLinks": 0,
+          "exactTitleMatches": 6,
+          "hasNextCursor": false,
+          "selectedProductFeatures": 0,
+          "selectedModelIntegrations": 0,
+          "selectedCreatorSignals": 0,
+          "modelWatchBrandMentions": {
+            "Higgsfield": 0,
+            "LibTV": 0,
+            "TapNow": 0,
+            "OiiOii": 0,
+            "Flova": 0,
+            "即梦": 0,
+            "Dreamina": 0,
+            "Gemini": 0,
+            "Renoise": 0,
+            "Updream": 0,
+            "ShotLab": 0
+          }
+        },
+        "countsObservedAt": "2026-12-16T02:46:42+00:00",
+        "queryLaneVersion": 3,
+        "status": "observed",
+        "etag": "W/\"v1-items-7f97cc31142fe982\"",
+        "lastSuccessAt": "2026-12-16T02:46:42+00:00",
+        "error": null,
+        "nextAttemptAt": "2026-12-16T08:46:42.506526+00:00"
       }
     ],
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-16T02:18:02+00:00",
-      "nextAttemptAt": "2026-12-16T02:43:02.996936+00:00"
+      "lastSuccessAt": "2026-12-16T02:46:42+00:00",
+      "nextAttemptAt": "2026-12-16T03:11:42.506526+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -9288,8 +9348,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-16T02:18:02+00:00",
-        "nextAttemptAt": "2026-12-16T02:43:02.996936+00:00"
+        "lastSuccessAt": "2026-12-16T02:46:42+00:00",
+        "nextAttemptAt": "2026-12-16T03:11:42.506526+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -18990,7 +19050,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-16T02:18:07+00:00",
+    "checkedAt": "2026-12-16T02:46:46+00:00",
     "window": "7d",
     "sources": [
       {
@@ -19004,8 +19064,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-16T02:17:45+00:00",
-        "itemsValidatedAt": "2026-12-16T02:17:45+00:00",
+        "fetchedAt": "2026-12-16T02:46:24+00:00",
+        "itemsValidatedAt": "2026-12-16T02:46:24+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19017,7 +19077,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 7,
+        "originalCount": 6,
         "providers": [
           "AIPick"
         ],
@@ -19104,7 +19164,7 @@
         "role": "social",
         "originalCount": 0,
         "providers": [],
-        "hotSourceMentionCount": 5,
+        "hotSourceMentionCount": 4,
         "status": "hot-mention-only"
       },
       {

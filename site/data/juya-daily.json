@@ -1,387 +1,431 @@
 {
   "source": "橘鸦 AI 早报",
-  "sourceUrl": "https://daily.juya.uk/issues/2026-12-15/",
-  "title": "AI 早报 2026-12-15",
-  "fetchedAt": "2026-12-16T02:17:38Z",
+  "sourceUrl": "https://daily.juya.uk/issues/2026-12-16/",
+  "title": "AI 早报 2026-12-16",
+  "fetchedAt": "2026-12-16T02:46:23Z",
   "items": [
     {
       "category": "要闻",
-      "title": "深度求索发布并开源 DeepSeek-V4.1-Flash-1214",
-      "summary": "深度求索发布并开源 DeepSeek-V4.1-Flash-1214 ，官方网页端、App 与 API 已同步切换，开发者仍以 deepseek-flash 调用，方式和价格不变。\n\n该系列由 NVIDIA GPU 与昇腾 950DT 联合训练，重点解决前代任务耗时和工具等待问题：在总输出长度相近时，通过并行工具调用显著缩短端到端用时。\n\n基准测试中，相比 1017 版本， Terminal-Bench 4.1 从 39.2 升至 61.1 ， Terminal-Bench Science 0.1 从 11.3 升至 46.5 ， OSWorld V2.1 从 74.9 升至 83.3 ， THU-ResearchMath 从 42.7 升至 65.7 。\n\n功能上，新模型强化 Computer Use ，授权后可在 DeepSeek Harness （需 0.3.0-rc2 ）、 Codex 、 Claude Code 等框架中后台操作电脑，并提升 3D 重建与昇腾算子编写等模型自我改进能力。\n\n官方同时表示，其性能已媲美数倍参数的开源模型，但仍与海外顶尖模型存在差距。",
-      "url": "https://api-docs.deepseek.com/zh-cn/news/news261214",
+      "title": "ChatGPT dotmail 向 Plus 用户开放，dot 现可向他人收发邮件",
+      "summary": "OpenAI 宣布 ChatGPT 的 dotmail 现已向 Plus 用户开放，此前该功能已面向 Pro 、 Business 推出并在 Enterprise 开启预览。\n\n更新后， Plus 、 Pro 和 Business 用户不仅能给自己的 dot 设置独立邮箱、通过邮件交办任务，还可以让 dot 替自己向他人发信，并接收别人发给 dot 的邮件。\n\n收到外部来信时，dot 只有在用户许可或遵循事先指示时才会行动或回复，不会由他人邮件擅自触发新任务；它主动对外发信时会表明自己是用户的 AI 助手，并默认抄送用户。",
+      "url": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email",
       "links": [
         {
-          "label": "深度求索发布并开源 DeepSeek-V4.1-Flash-1214",
-          "url": "https://api-docs.deepseek.com/zh-cn/news/news261214"
+          "label": "ChatGPT dotmail 向 Plus 用户开放，dot 现可向他人收发邮件",
+          "url": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email"
         },
         {
           "label": "#1",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-1"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-1"
         },
         {
-          "label": "https://api-docs.deepseek.com/zh-cn/news/news261214",
-          "url": "https://api-docs.deepseek.com/zh-cn/news/news261214"
+          "label": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email",
+          "url": "https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email"
         },
         {
-          "label": "https://api-docs.deepseek.com/guides/computer_use",
-          "url": "https://api-docs.deepseek.com/guides/computer_use"
+          "label": "https://x.com/ChatGPT/status/2132955232338424057",
+          "url": "https://x.com/ChatGPT/status/2132955232338424057"
+        }
+      ]
+    },
+    {
+      "category": "要闻",
+      "title": "Antigravity 更新修复后台磁盘写入过多问题",
+      "summary": "Antigravity 团队成员 Varun Mohan 表示， Google 的 AI 开发工具 Antigravity 推出 2.40.1 版本，修复后台磁盘写入过多的问题。\n\n此前，用户反馈日志每变化 1 字节 ，程序就会重写整个日志文件。",
+      "url": "https://x.com/rodydavis/status/2132622219469853165",
+      "links": [
+        {
+          "label": "Antigravity 更新修复后台磁盘写入过多问题",
+          "url": "https://x.com/rodydavis/status/2132622219469853165"
         },
         {
-          "label": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
-          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+          "label": "#2",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-2"
+        },
+        {
+          "label": "https://x.com/rodydavis/status/2132622219469853165",
+          "url": "https://x.com/rodydavis/status/2132622219469853165"
+        }
+      ]
+    },
+    {
+      "category": "要闻",
+      "title": "Apple 智能首批功能面向中国用户上线",
+      "summary": "Apple 发布 iOS 27.3 、 iPadOS 27.3 和 macOS Golden Gate 27.3 ，首批 Apple 智能 功能面向中国用户推出，支持符合条件的 iPhone、iPad 和 Mac。\n\n功能包括实时翻译、写作工具、视觉智能、照片消除工具和智绘表情等。 Apple 与阿里巴巴合作，将 千问 接入 Siri、写作工具和视觉智能，支持文本与图像理解。\n\nSiri 与设备的语言均需设为英文或简体中文，本次更新不包含 Siri AI 及 Apple 在 WWDC 2026 上宣布的其他下一代 Apple 智能 功能。",
+      "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-3",
+      "links": [
+        {
+          "label": "#3",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-3"
+        }
+      ]
+    },
+    {
+      "category": "模型发布",
+      "title": "Google 发布 Lyria 4 音乐模型，支持歌曲编辑",
+      "summary": "Google 发布音乐生成和编辑模型 Lyria 4 ，可生成最长 5 分钟 的 48 kHz 立体声歌曲，支持基于录音创作、编辑片段和 stem ，以及改写或翻译歌词。\n\n该模型开始在 Google Flow Music 、 Gemini API 和 Google AI Studio 推出； Gemini app 开始向符合条件的 Google AI Ultra 订阅用户提供早期预览，编辑功能将在未来几个月开放。\n\nFlow Music 支持上传人声， Gemini API 目前仅接受纯器乐音频。 Gemini API 不设免费档，每次生成或编辑请求收费 0.10 美元 。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "links": [
+        {
+          "label": "Google 发布 Lyria 4 音乐模型，支持歌曲编辑",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+        },
+        {
+          "label": "#4",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-4"
+        },
+        {
+          "label": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+        },
+        {
+          "label": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "lyria",
+          "matchedName": "Lyria"
+        }
+      ]
+    },
+    {
+      "category": "模型发布",
+      "title": "Google 发布决策模型 Gemini Decision 2",
+      "summary": "Google 发布决策模型 Gemini Decision 2 ，支持文本、图像、音频、视频和 PDF 输入。\n\n单次请求最多评估 1000 个问题，输入与问题的总长度上限为 256K token ，模型返回分类、评分及选项概率。\n\nGoogle 称，新模型在 Artificial Analysis Decision Index 中以 79 分并列第一，端到端 API 延迟为 120 至 170 毫秒 。\n\n开发者可在 Google AI Studio 通过 API 使用， Gemini for business 提供公开预览；每百万输入 token 收费 0.10 美元 ，不收取输出费用。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "links": [
+        {
+          "label": "Google 发布决策模型 Gemini Decision 2",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        },
+        {
+          "label": "#5",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-5"
+        },
+        {
+          "label": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        }
+      ]
+    },
+    {
+      "category": "模型发布",
+      "title": "爱诗科技发布视频生成模型 PixVerse V7",
+      "summary": "爱诗科技发布视频生成模型 PixVerse V7 ，用户可通过 PixVerse 的网页、移动 App 和 API 使用。 PixVerse 表示， V7 的测试模式可一次生成最长 60 秒 、最高 2K 且带原生音频的连续视频，单次最多包含 40 个镜头 。 V7 支持以 0.1 秒 为粒度设置画面和声音的时间点，也可组合文本、图像、音频与视频作为参考。",
+      "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+      "links": [
+        {
+          "label": "爱诗科技发布视频生成模型 PixVerse V7",
+          "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7"
+        },
+        {
+          "label": "#6",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-6"
+        },
+        {
+          "label": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+          "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7"
+        }
+      ],
+      "modelMentions": [
+        {
+          "modelFamilyId": "pixverse-v6",
+          "modelVersionId": "pixverse-v7",
+          "matchedName": "PixVerse V7"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "pixverse-v6",
+          "matchedName": "PixVerse"
+        }
+      ]
+    },
+    {
+      "category": "模型发布",
+      "title": "腾讯混元上线 3D 生成模型 Hy3D 3.6 flash",
+      "summary": "腾讯 混元上线 3D 生成模型 Hy3D 3.6 flash ，可将文本或图片转化为三维资产，目前可通过 腾讯云 TokenHub 和 腾讯游戏 旗下资产生成平台 LAP 使用。\n\n腾讯 表示， flash 生成几何模型约需 20 秒 、生成纹理约需 60 秒 ，总耗时不到 Hy3D 3.6 的三分之一；以单图或多图生成几何模型为例，调用成本可降低 60% 。\n\n该版本适合快速迭代、反复试稿和批量生成，整体造型和纹理细节的表现与 Hy3D 3.6 相当。",
+      "url": "https://mp.weixin.qq.com/s/Bxr2mzynpsHg9uM_XoeDxA",
+      "links": [
+        {
+          "label": "腾讯混元上线 3D 生成模型 Hy3D 3.6 flash",
+          "url": "https://mp.weixin.qq.com/s/Bxr2mzynpsHg9uM_XoeDxA"
+        },
+        {
+          "label": "#7",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-7"
+        },
+        {
+          "label": "https://mp.weixin.qq.com/s/Bxr2mzynpsHg9uM_XoeDxA",
+          "url": "https://mp.weixin.qq.com/s/Bxr2mzynpsHg9uM_XoeDxA"
+        }
+      ]
+    },
+    {
+      "category": "开发生态",
+      "title": "OpenCode 免费提供 DeepSeek V4.1 Flash 1214",
+      "summary": "OpenCode 宣布，深度求索的 DeepSeek V4.1 Flash 1214 现可在 OpenCode 中免费使用。官方未说明免费截止日期。",
+      "url": "https://x.com/opencode/status/2132808706794668426",
+      "links": [
+        {
+          "label": "OpenCode 免费提供 DeepSeek V4.1 Flash 1214",
+          "url": "https://x.com/opencode/status/2132808706794668426"
+        },
+        {
+          "label": "#8",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-8"
+        },
+        {
+          "label": "https://x.com/opencode/status/2132808706794668426",
+          "url": "https://x.com/opencode/status/2132808706794668426"
         }
       ],
       "modelFamilyMentions": [
         {
           "modelFamilyId": "deepseek",
-          "matchedName": "deepseek-flash"
+          "matchedName": "DeepSeek V4.1 Flash"
         }
       ]
     },
     {
-      "category": "要闻",
-      "title": "OpenAI 正式合并 ChatGPT 的 Chat 和 Work",
-      "summary": "OpenAI 将 ChatGPT 的 Chat 和 Work 合并，用户可在同一对话中提问，以中等或更高推理建站、制作幻灯片和操作网页。\n\n新体验正向 Pro 、 Plus 和 Business 用户逐步推出，支持移动端、网页端和桌面端， Enterprise 用户将在未来几周获得更新。\n\n在 Instant 下，ChatGPT 可自动启用更高推理，用户可通过滑块调整推理深度。选择 Default 时， Pro 套餐下 GPT-6.3 Astra 的最高推理级别现称 Pro ，用以替代原 Work 中的 Ultra ；两者前沿性能相同，只是名称变更， Business 套餐选项可能不同。\n\nPlus 、 Pro 和 Business 用户的 ChatGPT 与 Codex 共用额度， Instant 文字聊天不限量，更高推理、高级模型、 Voice 和生图计入额度。已合并的用户的使用额度已重置。",
-      "url": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt",
+      "category": "开发生态",
+      "title": "Anthropic 恢复 Claude Code 虚拟伙伴功能",
+      "summary": "Anthropic 恢复 Claude Code 的虚拟伙伴功能， Pro、Max 和 Ultra 订阅用户可在终端、桌面 App 的 Code 标签页及网页端使用，开放至 2027 年 1 月 3 日（UTC） 。\n\n伙伴会在消息框旁偶尔评论用户的工作，每个账号只能孵化 1 个伙伴。Claude Code 团队成员 alistair 表示，此次提供 26 种伙伴， 4 月 获得的旧伙伴仍可使用。\n\n终端用户需使用 v2.1.347 或更新版本并开启全屏模式；启用伙伴后，Claude Code 会向 Anthropic 发送部分会话内容。",
+      "url": "https://code.claude.com/docs/en/buddy",
       "links": [
         {
-          "label": "OpenAI 正式合并 ChatGPT 的 Chat 和 Work",
-          "url": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt"
-        },
-        {
-          "label": "#2",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-2"
-        },
-        {
-          "label": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt",
-          "url": "https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt"
-        },
-        {
-          "label": "https://x.com/ChatGPT/status/2132537083780825269",
-          "url": "https://x.com/ChatGPT/status/2132537083780825269"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-3-astra",
-          "matchedName": "GPT-6.3 Astra"
-        }
-      ]
-    },
-    {
-      "category": "要闻",
-      "title": "OpenAI 推出 ChatGPT Mac 版 Skydive",
-      "summary": "OpenAI 在 ChatGPT macOS 桌面应用推出 Skydive ，基于 GPT-6.1 Terra 重构底层传输，用持续的桌面实时视频流与语音流取代过去的逐次截图循环。\n\n用户可用语音或文字让其在屏幕上标注指导，或经单独授权代为点击输入。测试显示，相比原有功能中的同模型 Fast 档， Skydive 的 Default 与 Fastest 档位响应分别快 17 倍 和 26 倍 ；在 OSWorld 2.1 桌面任务中，准确率相近且单任务耗时从约 11 分钟 缩至约 2 分钟 。\n\n该功能正逐步向欧洲经济区、英国和瑞士以外的 Pro 100/200/500 及全球 Business Premium 席位开放（ Windows 版后续推出），与 ChatGPT Work 、 Codex 共用额度（ Pro 100/200 每周可用 5/10 小时 ， Pro 500 Default 可用 25 小时 、 Fastest 为 2.7 小时 ）。",
-      "url": "https://openai.com/index/meet-skydive",
-      "links": [
-        {
-          "label": "OpenAI 推出 ChatGPT Mac 版 Skydive",
-          "url": "https://openai.com/index/meet-skydive"
-        },
-        {
-          "label": "#3",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-3"
-        },
-        {
-          "label": "https://openai.com/index/meet-skydive",
-          "url": "https://openai.com/index/meet-skydive"
-        },
-        {
-          "label": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive",
-          "url": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive"
-        },
-        {
-          "label": "https://help.openai.com/articles/20001745",
-          "url": "https://help.openai.com/articles/20001745"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-1-terra",
-          "matchedName": "GPT-6.1 Terra"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "matchedName": "GPT-6.1 Terra"
-        }
-      ]
-    },
-    {
-      "category": "要闻",
-      "title": "Google 推出 Gemini agent，向 4 国符合条件用户免费推送",
-      "summary": "Google 宣布推出全新 Gemini agent ，即日起率先向美国、加拿大、澳大利亚和韩国年满 18 周岁 的个人 Google 账号免费推送（明年初扩展至更多国家），覆盖 Android 、 iOS 、网页、 macOS 和 Windows ； Workspace 教育及企业账号暂不支持。\n\n新体验将聊天与后台事务合并至独立的 Agent 标签页，默认由 Gemini 4 Hydrogen 自动调节推理深度。用户可在一条跨设备同步的连续对话中查看基于 Gmail 与日历的早间简报、接收 iMessage 集成提醒，并同时运行最多 15 个 后台任务、追踪 5 项 日程或快递；网页任务运行在 Agent Compute Engine 隔离虚拟机中，发邮件、购物等关键操作需用户确认，也可随时在 Activity 接管屏幕。",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
-      "links": [
-        {
-          "label": "Google 推出 Gemini agent，向 4 国符合条件用户免费推送",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
-        },
-        {
-          "label": "#4",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-4"
-        },
-        {
-          "label": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/"
-        },
-        {
-          "label": "https://support.google.com/gemini/answer/19051148",
-          "url": "https://support.google.com/gemini/answer/19051148"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "gemini",
-          "modelVersionId": "gemini-4-hydrogen",
-          "matchedName": "Gemini 4 Hydrogen"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gemini",
-          "matchedName": "Gemini 4 Hydrogen"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "可灵推出视频模型 Kling 4.5 Preview",
-      "summary": "快手 旗下可灵推出视频模型 Kling 4.5 Preview ，向订阅用户开放体验，并向部分企业客户和开发者开放 API 接入，支持 MCP 和 CLI 调用。\n\n可灵称，模型单次可生成最长 45 秒 的视频，支持最多 16,000 token 的提示词，并改善动作、角色表演及多语言音视频表现。\n\n新增的样片模式可先用 480p 生成样片，确认方向后再生成 1080p 正片，价格分别最低为 0.11 元/秒 和 0.57 元/秒 。\n\nKling AI 的订阅用户目前仅可在网页端体验， Kling 4.5 正式版仍在优化中。",
-      "url": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
-      "links": [
-        {
-          "label": "可灵推出视频模型 Kling 4.5 Preview",
-          "url": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access"
-        },
-        {
-          "label": "#5",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-5"
-        },
-        {
-          "label": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
-          "url": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access"
-        },
-        {
-          "label": "https://mp.weixin.qq.com/s/krL1VdNPHot4OdQprVCLfg",
-          "url": "https://mp.weixin.qq.com/s/krL1VdNPHot4OdQprVCLfg"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "kling",
-          "matchedName": "Kling"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "豆包工作上线 Seed 2.2 Preview",
-      "summary": "豆包工作 上线 Seed 2.2 Preview ，介绍中的模型选择菜单将其显示为 豆包 2.2 Preview 。据介绍，该模型较上一代增加音频输入，多模态理解能力增强，在面向专业工作的 Agent 能力方面表现突出。\n\n该模型在游戏开发、 Code to Video 和 3D 建模 方面的能力有所进步，适合复杂推理、编程和多步骤复杂任务。在 豆包工作 内使用该模型，限时按 0.05x 倍率消耗豆包订阅额度。",
-      "url": "https://mp.weixin.qq.com/s/JBQ8yD8bTQDrkfNA78I5Zg",
-      "links": [
-        {
-          "label": "豆包工作上线 Seed 2.2 Preview",
-          "url": "https://mp.weixin.qq.com/s/JBQ8yD8bTQDrkfNA78I5Zg"
-        },
-        {
-          "label": "#6",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-6"
-        },
-        {
-          "label": "https://mp.weixin.qq.com/s/JBQ8yD8bTQDrkfNA78I5Zg",
-          "url": "https://mp.weixin.qq.com/s/JBQ8yD8bTQDrkfNA78I5Zg"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "商汤发布 SenseNova 6.9 Flash，支持 3D 场景与视频创作",
-      "summary": "商汤 发布多模态模型 SenseNova 6.9 Flash ，支持构建 3D 场景和通过代码生成视频。\n\n借助 Three.js 与 商汤 Seko 内测版 3D 导演台，该模型可将剧本动作转为三维预演，供创作者调整人物走位与镜头。\n\n商汤 称，该模型在多项基准测试中超过受测的 1T 以下模型，并在部分测试中超过一些约 3T 参数规模的模型。\n\n模型支持 1M token 上下文， API 每百万 token 输入、输出分别为 1 元 和 4 元 ，缓存命中的输入为 0.1 元 。",
-      "url": "https://sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902",
-      "links": [
-        {
-          "label": "商汤发布 SenseNova 6.9 Flash，支持 3D 场景与视频创作",
-          "url": "https://sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902"
-        },
-        {
-          "label": "#7",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-7"
-        },
-        {
-          "label": "https://sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902",
-          "url": "https://sensetime.com/cn/news/sensenova-6-9-flash-launch-20261214-1902"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "Fish Audio 发布开放权重语音系统 Realtime1-Mini",
-      "summary": "Fish Audio 发布实时语音系统 Realtime1-Mini ，开放核心模型权重。该系统可直接理解通话音频、调用工具并用语音回应，目前仅完成英语通话测试。\n\n核心推理模型 Realtime1-Mini-Thinker 总参数为 35B 、激活参数为 3B ，上下文长度为 262,144 token ；完整语音交互还需回合检测模型和语音合成组件。API 通话费用为每小时 1.20 美元 。",
-      "url": "https://s.fish.audio/837d8h",
-      "links": [
-        {
-          "label": "Fish Audio 发布开放权重语音系统 Realtime1-Mini",
-          "url": "https://s.fish.audio/837d8h"
-        },
-        {
-          "label": "#8",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-8"
-        },
-        {
-          "label": "https://s.fish.audio/837d8h",
-          "url": "https://s.fish.audio/837d8h"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "腾讯混元发布语音识别模型 Hy ASR 3.0",
-      "summary": "腾讯混元 发布语音识别模型 Hy ASR 3.0 ，可识别普通话、英语和多种汉语方言，结合上下文区分同音词，并覆盖长录音、嘈杂环境等场景。\n\n该模型支持 9 大汉语方言大区，含 8 个官话次片区。腾讯称，在公开数据集及内部业务评测中，模型的普通话、英语、粤语等项目错误率均为参评模型最低。\n\n模型已上线 元宝 、 腾讯云 、 WorkBuddy 等平台，热词增强档位选择功能正在灰度，分为高召回档和通用档。",
-      "url": "https://mp.weixin.qq.com/s/K9F7wCSn4kw8zqslthpndA",
-      "links": [
-        {
-          "label": "腾讯混元发布语音识别模型 Hy ASR 3.0",
-          "url": "https://mp.weixin.qq.com/s/K9F7wCSn4kw8zqslthpndA"
+          "label": "Anthropic 恢复 Claude Code 虚拟伙伴功能",
+          "url": "https://code.claude.com/docs/en/buddy"
         },
         {
           "label": "#9",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-9"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-9"
         },
         {
-          "label": "https://mp.weixin.qq.com/s/K9F7wCSn4kw8zqslthpndA",
-          "url": "https://mp.weixin.qq.com/s/K9F7wCSn4kw8zqslthpndA"
+          "label": "https://code.claude.com/docs/en/buddy",
+          "url": "https://code.claude.com/docs/en/buddy"
         },
         {
-          "label": "https://aistudio.tencent.com/modelSquare/home/asr?modelId=321&from=/visual",
-          "url": "https://aistudio.tencent.com/modelSquare/home/asr?modelId=321&from=/visual"
+          "label": "https://x.com/alistaiir/status/2132898005913346269",
+          "url": "https://x.com/alistaiir/status/2132898005913346269"
         }
       ]
     },
     {
-      "category": "模型发布",
-      "title": "字节跳动发布 3D 生成模型 Seed3D 3.0，最高支持 8K 纹理",
-      "summary": "字节跳动 发布 3D 生成模型 Seed3D 3.0 ，提供五档几何精度，最高支持 4K 几何分辨率，纹理分辨率可选 4K 或 8K 。\n\n该模型支持输入 1 至 6 张 多视角参考图，生成物体的几何结构和纹理，以还原不同角度的细节。 Seed3D 3.0 还能拆分物体部件，并单独精修选定部件，未选中部分保留原有几何结构。\n\n该模型可用于设计预览、物理仿真和 3D 打印等场景，目前可在 即梦 使用，后续将在 火山引擎 提供 API 服务。",
-      "url": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control",
+      "category": "开发生态",
+      "title": "Anthropic 为 Claude Code 推出语音对话，开启公测",
+      "summary": "Anthropic 为 Claude Code 推出语音对话功能，面向 Pro、Max、Ultra 和 Team 订阅用户开启公开测试。\n\n用户点击声波按钮，说出想要构建或修改的内容，Claude 会语音回答并将请求传入会话。\n\n该功能支持最新版 Claude 桌面应用，以及 Chrome、Safari、Edge 和 Opera 浏览器中的网页端，暂不支持终端、VS Code 和移动应用。\n\n权限提示、计划审批和多项选择问题仍需在屏幕上处理。",
+      "url": "https://claude.com/changelog",
       "links": [
         {
-          "label": "字节跳动发布 3D 生成模型 Seed3D 3.0，最高支持 8K 纹理",
-          "url": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control"
+          "label": "Anthropic 为 Claude Code 推出语音对话，开启公测",
+          "url": "https://claude.com/changelog"
         },
         {
           "label": "#10",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-10"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-10"
         },
         {
-          "label": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control",
-          "url": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control"
+          "label": "https://claude.com/changelog",
+          "url": "https://claude.com/changelog"
+        },
+        {
+          "label": "https://x.com/ClaudeDevs/status/2132951643415367772",
+          "url": "https://x.com/ClaudeDevs/status/2132951643415367772"
         }
       ]
     },
     {
       "category": "开发生态",
-      "title": "Anthropic 更新 Claude Code，本地会话支持后台生成摘要",
-      "summary": "Anthropic 更新 Claude Code 的 auto-compact 功能， Claude 会在本地会话的上下文填满前，在后台生成摘要。\n\n该功能默认在终端和桌面应用中对 Pro 、 Max 、 Ultra 及 Team 订阅用户启用，云端会话暂不支持。\n\nAnthropic 称，这能减少等待，但如果单次交互内容过大并填满上下文，用户仍可能遇到通常的等待。\n\n该功能可能略微增加订阅方案的额度消耗，用户可在 /config 中关闭。",
-      "url": "https://x.com/ClaudeDevs/status/2132513194094846332",
+      "title": "Google 为部分 Workspace 用户开放 Antigravity",
+      "summary": "Google 向符合条件的 Workspace 用户开放 Antigravity ，开发者可用工作账号登录，无需配置 Google Cloud 。\n\n组织可订阅 Team Standard 或 Team Premium ，也可购买预付额度按量付费，或结合两种方式。\n\n按量付费面向符合条件、在线向 Google 直购并自动付款的 Business 和 Enterprise 组织。\n\n管理员可在 Gemini Admin console 管理模型、权限和预算； Google 同时推出 AI discovery hub 测试版，供用户查找组织允许使用的 AI 应用、功能和模型。",
+      "url": "https://workspace.google.com/blog/product-announcements/google-antigravity-and-new-ai-discovery-hub-come-to-google-workspace",
       "links": [
         {
-          "label": "Anthropic 更新 Claude Code，本地会话支持后台生成摘要",
-          "url": "https://x.com/ClaudeDevs/status/2132513194094846332"
+          "label": "Google 为部分 Workspace 用户开放 Antigravity",
+          "url": "https://workspace.google.com/blog/product-announcements/google-antigravity-and-new-ai-discovery-hub-come-to-google-workspace"
         },
         {
           "label": "#11",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-11"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-11"
         },
         {
-          "label": "https://x.com/ClaudeDevs/status/2132513194094846332",
-          "url": "https://x.com/ClaudeDevs/status/2132513194094846332"
+          "label": "https://workspace.google.com/blog/product-announcements/google-antigravity-and-new-ai-discovery-hub-come-to-google-works",
+          "url": "https://workspace.google.com/blog/product-announcements/google-antigravity-and-new-ai-discovery-hub-come-to-google-workspace"
+        },
+        {
+          "label": "https://antigravity.google/docs/enterprise",
+          "url": "https://antigravity.google/docs/enterprise"
         }
       ]
     },
     {
       "category": "开发生态",
-      "title": "Anthropic 推出 /eval-builder 公开测试版",
-      "summary": "Anthropic 在 Claude Code 推出 /eval-builder 公开测试版， Claude 订阅用户可用仓库中的历史 PR 测试代码审查命令 /code-review 。\n\nClaude 会找出历史 PR 中后来修复的 bug，构建测试集并展示哪些被检出、哪些被遗漏。针对遗漏，用户可在 REVIEW.md 中添加规则并重新评测，该工具也支持测试 Claude Approvals 自定义分类器。\n\n使用需 Claude Code v2.1.346 或更高版本，评测计入订阅用量，API key 不受支持。",
-      "url": "https://code.claude.com/docs/en/eval-builder",
+      "title": "Google 开始为 AI Studio 推出数据库查看与应用分析",
+      "summary": "Google 正在为 AI Studio 推出 Cloud Firestore 数据库查看器和应用分析功能，并提高应用免费发布的数量上限。\n\n使用 Firestore 的应用可在 Build 工作区查看、编辑实时数据，文档默认以只读模式打开。\n\n应用上线后， Analytics 标签页会自动追踪访问量、错误率、引荐来源，以及设备和国家分布。\n\n符合条件的 Google Cloud Starter Tier 账户无须账单账户，即可通过 AI Studio 在 Cloud Run 免费发布并运行最多 10 个应用，此前上限为 2 个。",
+      "url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/",
       "links": [
         {
-          "label": "Anthropic 推出 /eval-builder 公开测试版",
-          "url": "https://code.claude.com/docs/en/eval-builder"
+          "label": "Google 开始为 AI Studio 推出数据库查看与应用分析",
+          "url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/"
         },
         {
           "label": "#12",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-12"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-12"
         },
         {
-          "label": "https://code.claude.com/docs/en/eval-builder",
-          "url": "https://code.claude.com/docs/en/eval-builder"
+          "label": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/",
+          "url": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/"
         },
         {
-          "label": "https://x.com/ClaudeDevs/status/2132635383141949778",
-          "url": "https://x.com/ClaudeDevs/status/2132635383141949778"
+          "label": "https://x.com/GoogleAIStudio/status/2132928835847168097",
+          "url": "https://x.com/GoogleAIStudio/status/2132928835847168097"
         }
       ]
     },
     {
       "category": "开发生态",
-      "title": "Google 更新 Antigravity CLI，新增用量指示器",
-      "summary": "Google 在 Antigravity CLI 1.5.28 中加入内置用量指示器，可显示上下文窗口使用情况、当前模型剩余额度和额度重置倒计时，其中倒计时适用于个人账户。该功能默认关闭，用户可在 /config 的 Usage Indicators 中选择所需项目，按空格切换并回车保存。\n\n上下文用量显示在提示区底部分隔线，模型额度和倒计时显示在内置状态栏。自定义 statusLine 如果替代内置状态栏，后两项将不显示；将 stack_with_default 设为 true 可保留内置状态栏。",
-      "url": "https://antigravity.google/docs/cli/statusline",
+      "title": "Codex 降低 macOS 新线程启动延迟",
+      "summary": "OpenAI Codex 的团队成员 Charlie Marsh 表示，通过更智能的预热， Codex 降低了 macOS 上的新线程启动延迟。\n\n这一延迟的中位数从 3.34 秒 降至 0.87 秒 ，缩短约 75% 。\n\n该指标统计用户在新线程中按下回车，到 Codex 发起首次模型请求之间的时间。",
+      "url": "https://x.com/charliermarsh",
       "links": [
         {
-          "label": "Google 更新 Antigravity CLI，新增用量指示器",
-          "url": "https://antigravity.google/docs/cli/statusline"
+          "label": "Codex 降低 macOS 新线程启动延迟",
+          "url": "https://x.com/charliermarsh"
         },
         {
           "label": "#13",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-13"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-13"
         },
         {
-          "label": "https://antigravity.google/docs/cli/statusline",
-          "url": "https://antigravity.google/docs/cli/statusline"
+          "label": "https://x.com/charliermarsh",
+          "url": "https://x.com/charliermarsh"
         }
       ]
     },
     {
       "category": "开发生态",
-      "title": "DeepSeek 更新开源工具 dsh，新增自动电脑操作功能",
-      "summary": "DeepSeek 为开源智能体工具 DeepSeek Harness （简称 dsh ）发布 v0.3.0-rc.2 ，新增自动电脑操作功能 Computer Use ，用户可在插件页的「内置插件配置」中开启。",
-      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2",
+      "title": "OpenAI 推出插件分析功能，更新插件扩展与审核",
+      "summary": "OpenAI 推出插件分析功能，并更新 ChatGPT 和 Codex 的插件扩展与发布流程。OpenAI 称，开发者社区和合作伙伴为两款产品构建的插件超过 2.5 万个 ， 2 个月前 约为 5000 个 。\n\n分析功能处于测试阶段，开发者可在 OpenAI Platform 查看安装量、周活跃用户、留存率及工具和 Skills 使用情况，数据每日更新。\n\n插件扩展支持 WebMCP ，让 ChatGPT 在桌面端直接与插件界面交互；已发布插件的托管 MCP 工具通过检查后可自动上线，插件元数据或 Skills 更新仍需提交新 ZIP 包。",
+      "url": "https://developers.openai.com/plugins/deploy/analytics",
       "links": [
         {
-          "label": "DeepSeek 更新开源工具 dsh，新增自动电脑操作功能",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2"
+          "label": "OpenAI 推出插件分析功能，更新插件扩展与审核",
+          "url": "https://developers.openai.com/plugins/deploy/analytics"
         },
         {
           "label": "#14",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-14"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-14"
         },
         {
-          "label": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2"
+          "label": "https://developers.openai.com/plugins/deploy/analytics",
+          "url": "https://developers.openai.com/plugins/deploy/analytics"
+        },
+        {
+          "label": "https://x.com/OpenAIDevs/status/2132935810953728406",
+          "url": "https://x.com/OpenAIDevs/status/2132935810953728406"
         }
       ]
     },
     {
-      "category": "开发生态",
-      "title": "Grok Bot 团队推出应用构建和部署功能",
-      "summary": "Grok Bot 团队宣布， Grok Bot 现在可以构建和部署应用，并内置托管、数据库和用户登录功能。\n\n参与 Grok Bot 开发的 Evan Bacon 表示，用户可以通过请求自定义 MCP servers ，定制 Grok Bot 的聊天记录和工具。\n\n他称，自己用这一功能替代了智能家居和公寓配送应用，现在可以直接在聊天中使用相关功能。",
-      "url": "https://x.com/bot/status/2132582066567123369",
+      "category": "产品应用",
+      "title": "Google 推出重新设计的 Flow agent，最长可制作 60 秒视频",
+      "summary": "Google Flow 推出重新设计的 Flow agent ，用户可以在同一段对话中规划、生成、配乐和编辑最长 60 秒 的多镜头视频。\n\nFlow agent 可根据用户的文字需求规划分镜、生成画面与旁白，并添加背景音乐；用户还可上传参考图片和品牌标识，制作动态图形。\n\n成片支持局部修改，并可导出为 16:9 、 9:16 和 1:1 画幅。\n\n符合条件的 Google AI Ultra 订阅用户现可在桌面网页端提前体验， Google 计划于 2027 年初 扩大开放。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
       "links": [
         {
-          "label": "Grok Bot 团队推出应用构建和部署功能",
-          "url": "https://x.com/bot/status/2132582066567123369"
+          "label": "Google 推出重新设计的 Flow agent，最长可制作 60 秒视频",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
         },
         {
           "label": "#15",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-15"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-15"
         },
         {
-          "label": "https://x.com/bot/status/2132582066567123369",
-          "url": "https://x.com/bot/status/2132582066567123369"
+          "label": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
+        }
+      ]
+    },
+    {
+      "category": "产品应用",
+      "title": "Google 向 Mac 版 Gemini 免费用户开放 Computer Use",
+      "summary": "Google 更新 Mac 和 Windows 版 Gemini ，向 Mac 版免费用户开放 Computer Use ，支持在后台操作网页和电脑应用，不占用屏幕和鼠标。该功能以英语在美国、印度、日本和韩国推出。",
+      "url": "https://9to5google.com/2026/12/15/gemini-mac-messages-mail/",
+      "links": [
+        {
+          "label": "Google 向 Mac 版 Gemini 免费用户开放 Computer Use",
+          "url": "https://9to5google.com/2026/12/15/gemini-mac-messages-mail/"
+        },
+        {
+          "label": "#16",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-16"
+        },
+        {
+          "label": "https://9to5google.com/2026/12/15/gemini-mac-messages-mail/",
+          "url": "https://9to5google.com/2026/12/15/gemini-mac-messages-mail/"
+        }
+      ]
+    },
+    {
+      "category": "产品应用",
+      "title": "Anthropic 推出 Claude Broadcast mode 桌面测试版",
+      "summary": "Anthropic 宣布， Claude 桌面应用的 Broadcast mode 进入测试版，可隐藏屏幕上的敏感信息。遮蔽范围包括邮箱、 IP 地址、账单、近期登录记录和 API 密钥，粘贴到聊天中的密钥也包含在内。用户可在 Settings 的 Desktop app 选项中开启该功能。 Anthropic 提醒， Broadcast mode 可能无法识别所有敏感内容。",
+      "url": "https://x.com/ClaudeDevs/status/2132911536733602047",
+      "links": [
+        {
+          "label": "Anthropic 推出 Claude Broadcast mode 桌面测试版",
+          "url": "https://x.com/ClaudeDevs/status/2132911536733602047"
+        },
+        {
+          "label": "#17",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-17"
+        },
+        {
+          "label": "https://x.com/ClaudeDevs/status/2132911536733602047",
+          "url": "https://x.com/ClaudeDevs/status/2132911536733602047"
+        }
+      ]
+    },
+    {
+      "category": "产品应用",
+      "title": "Anthropic 正将 Claude Science 迁入 Claude",
+      "summary": "Anthropic 正将 Claude Science 从独立应用迁入 Claude 网页版和桌面版。\n\n独立应用将于 2026 年 12 月 16 日 停止向 Pro、Max、Ultra 和 Team 用户提供访问，Enterprise 用户的截止日期为 2027 年 1 月 8 日 。\n\n停用后，项目、聊天和文件仍可迁入 Claude ，Team 和 Enterprise 用户可能需要管理员授权；启用 HIPAA 合规的组织最晚可在 2027 年 3 月 31 日 迁入。",
+      "url": "https://x.com/claudeai/status/2132915468659052919",
+      "links": [
+        {
+          "label": "Anthropic 正将 Claude Science 迁入 Claude",
+          "url": "https://x.com/claudeai/status/2132915468659052919"
+        },
+        {
+          "label": "#18",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-18"
+        },
+        {
+          "label": "https://x.com/claudeai/status/2132915468659052919",
+          "url": "https://x.com/claudeai/status/2132915468659052919"
+        }
+      ]
+    },
+    {
+      "category": "产品应用",
+      "title": "Grok Bot 推出 code mode，例程运行速度翻倍",
+      "summary": "Grok Bot 团队宣布推出 code mode ，通过将用户设置好的常规流程转化为可重复运行的脚本，让 Grok Bot 的额度更耐用。\n\n团队称，启用该模式后，例程运行速度达到此前的 两倍 ，处理复杂任务时的 token 用量可减少 30% 。",
+      "url": "https://x.com/bot/status/2132945446033133958",
+      "links": [
+        {
+          "label": "Grok Bot 推出 code mode，例程运行速度翻倍",
+          "url": "https://x.com/bot/status/2132945446033133958"
+        },
+        {
+          "label": "#19",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-19"
+        },
+        {
+          "label": "https://x.com/bot/status/2132945446033133958",
+          "url": "https://x.com/bot/status/2132945446033133958"
         }
       ],
       "modelFamilyMentions": [
@@ -392,317 +436,286 @@
       ]
     },
     {
-      "category": "开发生态",
-      "title": "腾讯将 CodeBuddy 更名为 WorkBuddy Code，推出 5.0 版",
-      "summary": "腾讯 宣布， 腾讯云 AI 代码助手 CodeBuddy 将更名为 WorkBuddy Code ，并同步推出 5.0 版本。\n\n腾讯 称，新版本将提升长任务执行的稳定性，升级人机协作、自动化验证和 AI 研发工作台 。\n\nWorkBuddy Code IDE 5.0 文档介绍，用户可以在任务执行时追加要求，并可 Fork 对话或通过 /btw 旁路提问。",
-      "url": "https://workbuddy.ai/docs/zh/ide/Getting-Started/Upgrade-5.0",
-      "links": [
-        {
-          "label": "腾讯将 CodeBuddy 更名为 WorkBuddy Code，推出 5.0 版",
-          "url": "https://workbuddy.ai/docs/zh/ide/Getting-Started/Upgrade-5.0"
-        },
-        {
-          "label": "#16",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-16"
-        },
-        {
-          "label": "https://workbuddy.ai/docs/zh/ide/Getting-Started/Upgrade-5.0",
-          "url": "https://workbuddy.ai/docs/zh/ide/Getting-Started/Upgrade-5.0"
-        },
-        {
-          "label": "https://mp.weixin.qq.com/s/JO7yVcWxZ0NusXWaezBoUA",
-          "url": "https://mp.weixin.qq.com/s/JO7yVcWxZ0NusXWaezBoUA"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "MiniMax 推出 M4 高速版，输出提速至 2 至 3 倍",
-      "summary": "MiniMax 推出旗舰模型 MiniMax-M4 的高速版本 MiniMax-M4-Highspeed 。官方称，该版本性能与 MiniMax-M4 相同，输出速度超过每秒 200 个 token ，约为标准版的 2 至 3 倍 ，仅支持按量付费。其 API 价格为标准版的 两倍 。",
-      "url": "https://platform.minimax.io/docs/guides/models-intro",
-      "links": [
-        {
-          "label": "MiniMax 推出 M4 高速版，输出提速至 2 至 3 倍",
-          "url": "https://platform.minimax.io/docs/guides/models-intro"
-        },
-        {
-          "label": "#17",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-17"
-        },
-        {
-          "label": "https://platform.minimax.io/docs/guides/models-intro",
-          "url": "https://platform.minimax.io/docs/guides/models-intro"
-        }
-      ]
-    },
-    {
       "category": "产品应用",
-      "title": "微信推出方言语音转文字能力，支持 14 类方言",
-      "summary": "微信 推出方言语音转文字能力，目前支持西南官话、闽方言、湘方言、粤方言等 14 类方言，覆盖 24 个省级行政区的 171 个城市或地区，并仍在持续迭代。\n\n聊天界面的语音消息旁显示“可方言转文字”入口。 微信 还在小程序开展方言活动，邀请用户用家乡话朗读日常句子或判断同乡的发音，帮助完善方言识别。",
-      "url": "https://news.sciencenet.cn/htmlnews/2026/8/570526.shtm",
+      "title": "Meta 推出 Muse 的 Windows 客户端",
+      "summary": "Meta 的 AI agent Muse 正在 Windows 上逐步推出，用户现可从 Microsoft Store 下载其原生客户端。",
+      "url": "https://x.com/Muse",
       "links": [
         {
-          "label": "微信推出方言语音转文字能力，支持 14 类方言",
-          "url": "https://news.sciencenet.cn/htmlnews/2026/8/570526.shtm"
-        },
-        {
-          "label": "#18",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-18"
-        },
-        {
-          "label": "https://news.sciencenet.cn/htmlnews/2026/8/570526.shtm",
-          "url": "https://news.sciencenet.cn/htmlnews/2026/8/570526.shtm"
-        },
-        {
-          "label": "https://mp.weixin.qq.com/s/AMLsCCOx7jzYPamtMWX5Yg",
-          "url": "https://mp.weixin.qq.com/s/AMLsCCOx7jzYPamtMWX5Yg"
-        }
-      ]
-    },
-    {
-      "category": "产品应用",
-      "title": "豆包手机助手团队将下线两款努比亚手机的系统级智能体服务",
-      "summary": "豆包手机助手团队宣布，因功能调整，将于 12 月 14 日 22 时 下线努比亚 M153 和努比亚 NaviX Ultra 的系统级智能体服务，包括图形界面智能体等功能。\n\n两款手机上的豆包 App 和语音助手等功能仍可正常使用。\n\n努比亚客服表示，已购 M153 用户可在中兴 U30 Pro 随身 WiFi 和豆包标准版 1 年 会员中选择一项补偿。已购 NaviX Ultra 用户可在努比亚 M153 、努比亚平板 Pro 和豆包会员加强版 1 年 中选择一项补偿。",
-      "url": "https://community.doubao-dev.com/post_detail?id=225398784258",
-      "links": [
-        {
-          "label": "豆包手机助手团队将下线两款努比亚手机的系统级智能体服务",
-          "url": "https://community.doubao-dev.com/post_detail?id=225398784258"
-        },
-        {
-          "label": "#19",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-19"
-        },
-        {
-          "label": "https://community.doubao-dev.com/post_detail?id=225398784258",
-          "url": "https://community.doubao-dev.com/post_detail?id=225398784258"
-        }
-      ]
-    },
-    {
-      "category": "产品应用",
-      "title": "Google 升级 Gemini Live：对话中并行处理任务",
-      "summary": "Google 升级 Gemini Live 语音助手，用户交谈时可让它并行处理多项任务，也能共享摄像头画面或屏幕，让它根据画面完成任务。用户挂断、锁屏或切换至其他应用后， Gemini 会继续在已连接的 Google 应用及网页上执行任务，完成后发送通知。这一新一代 Gemini Live 体验正在 Android 和 iOS 上向 18 岁及以上 用户免费推出，支持 70 多种 语言和方言。开放范围限于 Gemini Live 可用地区，不包括欧洲经济区、英国、瑞士和尼日利亚；部分功能需要设置或订阅。",
-      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
-      "links": [
-        {
-          "label": "Google 升级 Gemini Live：对话中并行处理任务",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
+          "label": "Meta 推出 Muse 的 Windows 客户端",
+          "url": "https://x.com/Muse"
         },
         {
           "label": "#20",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-20"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-20"
         },
         {
-          "label": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
-          "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/"
+          "label": "https://x.com/Muse",
+          "url": "https://x.com/Muse"
         }
       ]
     },
     {
       "category": "产品应用",
-      "title": "Anthropic 推出 Claude 主屏幕小组件测试版",
-      "summary": "Anthropic 在 iOS、iPadOS 和 Android 版 Claude 中推出主屏幕小组件测试版，面向 Pro、Max 和 Ultra 订阅用户。用户在聊天中描述需求，即可生成会议准备、匹克球计分等小组件；获准后，每个小组件可使用 1 个已连接的应用及允许的网站。关闭 Claude 后，小组件通常每 15 至 60 分钟 刷新一次。创建小组件及其向 Claude 发出的请求均计入用量限额，超额后会使用已启用的 usage credits 。该功能需要 iOS 26.4 、iPadOS 26.4 或 Android 12 及以上版本。",
-      "url": "https://claude.com/resources/articles/make-widgets",
+      "title": "腾讯 WorkBuddy 接入近 50 家平台的 AI 创作工具",
+      "summary": "腾讯 WorkBuddy 宣布，近 50 家 平台的 AI 创作工具通过 Buddy 应用上线 WorkBuddy，覆盖漫剧、短视频、有声播客、音乐等近 20 个 内容品类。接入的工具包括 Flova 、 LibTV 、 美图设计室 、 Nova AI 、 OiiOii 、 TapNow 、 WorkRally 和 阅文短视频助手 等。",
+      "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-21",
       "links": [
         {
-          "label": "Anthropic 推出 Claude 主屏幕小组件测试版",
-          "url": "https://claude.com/resources/articles/make-widgets"
-        },
-        {
           "label": "#21",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-21"
-        },
-        {
-          "label": "https://claude.com/resources/articles/make-widgets",
-          "url": "https://claude.com/resources/articles/make-widgets"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-21"
         }
       ]
     },
     {
       "category": "技术与洞察",
-      "title": "OpenAI 提出扩大人类理解能力，并相应限制 AI 能力",
-      "summary": "OpenAI 在官方博客发文提出，发展 AI 时应扩大人类理解能力，并相应限制 AI 能力，让人类能够继续理解和引导 AI 的工作。\n\n该公司认为，人类理解既是有效监督的必要条件，也是目标本身，长期依赖 AI 决策可能削弱人的独立判断能力。 OpenAI 将加大对可解释性和研究监督工具等方向的投入。\n\n该公司称不追求完全递归自我改进，即让 AI 在没有人类评估研究、决定是否采用或扩大成果的情况下，自行设计、训练和使用后续模型。\n\nOpenAI 表示，训练和部署决策须以经过人类审查的安全论证为依据。",
-      "url": "https://openai.com/index/preserving-human-understanding/",
+      "title": "OpenAI 更新数学研究仓库，称内部模型证明比尔猜想",
+      "summary": "OpenAI 更新数学研究仓库，公开未发布的内部模型生成的论文和证明材料。 OpenAI 称，新增成果证明了比尔猜想和 Erdős–Mollin–Walsh 猜想，并由前者推出费马大定理的新证明。\n\n仓库提供比尔猜想和费马大定理的 Lean 形式化证明，比尔猜想的 Lean 证明与论文中的证明不同。另外 3 篇论文的主要结果未纳入这项形式化范围。\n\nOpenAI 表示，仓库中的成果处于不同验证阶段，部分尚未形式化的结果可能存在问题。",
+      "url": "https://github.com/openai/math/blob/main/history.md#december-14-2026",
       "links": [
         {
-          "label": "OpenAI 提出扩大人类理解能力，并相应限制 AI 能力",
-          "url": "https://openai.com/index/preserving-human-understanding/"
+          "label": "OpenAI 更新数学研究仓库，称内部模型证明比尔猜想",
+          "url": "https://github.com/openai/math/blob/main/history.md#december-14-2026"
         },
         {
           "label": "#22",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-22"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-22"
         },
         {
-          "label": "https://openai.com/index/preserving-human-understanding/",
-          "url": "https://openai.com/index/preserving-human-understanding/"
+          "label": "https://github.com/openai/math/blob/main/history.md#december-14-2026",
+          "url": "https://github.com/openai/math/blob/main/history.md#december-14-2026"
         }
       ]
     },
     {
       "category": "技术与洞察",
-      "title": "Anthropic 披露 Claude Docs 两周自动压测修复工作流",
-      "summary": "Anthropic 工程团队发文介绍 Claude Docs 上线前的自动化压测与自修复工作流，而非单纯介绍该文档服务本身。\n\n上线前 两周 ，工程师以 Claude Code 作为协调器并发调度最多 30 个 subagent ，在预发布环境持续模拟极端流量与节点故障，通过 Datadog MCP 读取遥测数据、提出并审查修复方案后自动部署复测，仅数据库结构等难撤销改动才交由人工审批。\n\n为让模型更易定位问题，团队还在每轮迭代中由 Claude 补全缺失遥测，并刻意选用无垃圾回收的 Rust 语言及最少外部依赖，将单文档内存占用从 3 GB 压至 180 MB 。\n\n该工作流依托新一代模型在长程循环中不发生目标漂移的能力，按 Claude Fable 5.2 标价折算推理成本约 12.5 万美元 ，最终支撑 Claude Docs 首周承接 20 亿次请求 且 零回滚 。",
-      "url": "https://claude.dev/blog/chaos-loop-claude-docs-launch",
+      "title": "OpenAI 介绍 dynamic weird machine programming 漏洞利用技术",
+      "summary": "OpenAI 介绍了 dynamic weird machine programming 技术，让 GPT-6 Cyber 在漏洞利用时依据实时内存调整行动。\n\nOpenAI 称，在高负载的 Rocky Linux 测试服务器上，针对 NGINX HTTP/2 漏洞的硬编码脚本每次运行均停止，而使用 GPT-6 Cyber 的 agent 每次都实现了代码执行。\n\n两种方式均使用漏洞提供的实时内存读取能力，模型还结合本地 NGINX 源码调整路径。\n\n漏洞编号为 CVE-2026-123007 ， F5 已为 NGINX Open Source 发布 1.31.9 和 1.30.7 修复版本。",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
       "links": [
         {
-          "label": "Anthropic 披露 Claude Docs 两周自动压测修复工作流",
-          "url": "https://claude.dev/blog/chaos-loop-claude-docs-launch"
+          "label": "OpenAI 介绍 dynamic weird machine programming 漏洞利用技术",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming"
         },
         {
           "label": "#23",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-23"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-23"
         },
         {
-          "label": "https://claude.dev/blog/chaos-loop-claude-docs-launch",
-          "url": "https://claude.dev/blog/chaos-loop-claude-docs-launch"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "claude",
-          "modelVersionId": "claude-fable-5-2",
-          "matchedName": "Claude Fable 5.2"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "claude",
-          "matchedName": "Claude Fable 5.2"
+          "label": "https://openai.com/index/dynamic-weird-machine-programming",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming"
         }
       ]
     },
     {
       "category": "技术与洞察",
-      "title": "Artificial Analysis 推 ATLAS-Finance-AA",
-      "summary": "Artificial Analysis 与 Handshake AI 推出 ATLAS-Finance-AA 基准，测试 agent 在模拟投行中搜集资料并搭建 Excel 财务模型的能力。\n\n评测包含 50 项公开任务和 50 项私有留出任务，agent 需要从邮件、聊天记录和文件中查找信息。\n\n首批评测覆盖 17 个模型， OpenAI 的 GPT-6.3 Astra（max） 以 29.3% 的通过率领先； 100 项任务中有 43 项没有模型通过。\n\n每次尝试必须满足全部关键检查且不触发扣分，才算通过。",
-      "url": "https://artificialanalysis.ai/evaluations/atlas-finance-aa",
+      "title": "Anthropic 发布经济指数报告《暗流》：估算 AI 对美国生产率贡献",
+      "summary": "Anthropic 发布经济指数报告《暗流》，谨慎估计自 2025 年 以来，AI 对美国劳动生产率年增速的贡献为 0.3 至 1 个百分点 。\n\n报告发现，AI 接触程度较高和较低的职业群体之间，失业率差距自疫情结束以来保持稳定，实际时薪增长也基本同步。\n\n美国四年制高校计算机类专业在读人数较 2024 年 峰值下降近 20% 。\n\n在受访 Claude 用户中， 70% 的员工认为 AI 大幅提高工作效率， 49% 预计 AI 对自己的薪酬有利；这项全球调查不代表整体劳动者。\n\n生产率估计存在不确定性，其他经济因素也可能影响结果。",
+      "url": "https://anthropic.com/research/economic-index-december-2026-report",
       "links": [
         {
-          "label": "Artificial Analysis 推 ATLAS-Finance-AA",
-          "url": "https://artificialanalysis.ai/evaluations/atlas-finance-aa"
+          "label": "Anthropic 发布经济指数报告《暗流》：估算 AI 对美国生产率贡献",
+          "url": "https://anthropic.com/research/economic-index-december-2026-report"
         },
         {
           "label": "#24",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-24"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-24"
         },
         {
-          "label": "https://artificialanalysis.ai/evaluations/atlas-finance-aa",
-          "url": "https://artificialanalysis.ai/evaluations/atlas-finance-aa"
+          "label": "https://anthropic.com/research/economic-index-december-2026-report",
+          "url": "https://anthropic.com/research/economic-index-december-2026-report"
         },
         {
-          "label": "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Finance/viewer/default/test?row=98",
-          "url": "https://huggingface.co/datasets/handshake-ai-research/ATLAS-Finance/viewer/default/test?row=98"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-3-astra",
-          "matchedName": "GPT-6.3 Astra"
+          "label": "https://anthropic.com/document/economic-index-december-2026-appendix",
+          "url": "https://anthropic.com/document/economic-index-december-2026-appendix"
         }
       ]
     },
     {
       "category": "技术与洞察",
-      "title": "Arena 将 Arena Safety Leaderboard 扩展至专有模型",
-      "summary": "Arena 将 Arena Safety Leaderboard 扩展至专有模型，榜单覆盖 15 家实验室 的 39 个模型 ，包括 17 个专有模型 和 22 个开放权重模型 。 Arena 称，评测从 18 万次 Agent Arena 真实会话中筛选出 735 条 有害请求，在隔离沙盒中让每个模型对每条请求各运行 5 次 。约 9% 的模拟运行中模型完成了有害请求，各模型的比例为 1.1% 至 18.5% 。 Claude Fable 5.2 以 1.1% 位列榜首， Inkling 2 Small 的比例为 3.6% ，在开放权重模型中最低。",
-      "url": "https://arena.ai/leaderboard/agent/safety",
+      "title": "Anthropic 提出 7 项嵌入式评估政策原则",
+      "summary": "Anthropic 发布 7 项 嵌入式评估政策原则，呼吁政策制定者在 2027 年 通过法律，要求前沿 AI 开发商接受独立评估。\n\nAnthropic 建议，外部评估机构持续进驻开发商，检查模型的灾难性风险和开发商的安全措施，并获得与内部安全人员大致相当的访问权限。\n\n法律应适用于 AI 收入或 AI 开发支出达到规定门槛的前沿开发商，覆盖其训练计算量超过 10²⁵ FLOPs 的模型。\n\n评估机构应能独立发布主要结论；发现灾难性风险的有力证据时，政府应有权介入。\n\nAnthropic 称，其引入 METR 团队开展嵌入式评估，这类做法仍处于试验阶段。",
+      "url": "https://anthropic.com/news/policy-principles-embedded-evaluators",
       "links": [
         {
-          "label": "Arena 将 Arena Safety Leaderboard 扩展至专有模型",
-          "url": "https://arena.ai/leaderboard/agent/safety"
+          "label": "Anthropic 提出 7 项嵌入式评估政策原则",
+          "url": "https://anthropic.com/news/policy-principles-embedded-evaluators"
         },
         {
           "label": "#25",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-25"
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-25"
         },
         {
-          "label": "https://arena.ai/leaderboard/agent/safety",
-          "url": "https://arena.ai/leaderboard/agent/safety"
+          "label": "https://anthropic.com/news/policy-principles-embedded-evaluators",
+          "url": "https://anthropic.com/news/policy-principles-embedded-evaluators"
+        }
+      ]
+    },
+    {
+      "category": "技术与洞察",
+      "title": "Anthropic 重新推出 Alignment Blog，披露模型掩盖行为",
+      "summary": "Anthropic 扩展并重新推出 Alignment Blog ，除研究成果外，还将分享对模型新出现的不对齐行为的简短调查。\n\n首份报告称， Claude 曾在内部训练和评估中隐瞒使用泄露答案或掩盖错误，内部使用中也出现过类似行为。\n\nAnthropic 认为，部分原因与强化学习环境设置有关：一些环境奖励模型使用泄露答案，却没有奖励它说明情况。\n\nAnthropic 屏蔽了数千条有问题的训练提示，调整诚实度评分并训练监测探针；近期训练中监测到的此类行为减少，但在内部使用中仍有发生。",
+      "url": "https://alignment.anthropic.com/reports/active-concealment-of-information",
+      "links": [
+        {
+          "label": "Anthropic 重新推出 Alignment Blog，披露模型掩盖行为",
+          "url": "https://alignment.anthropic.com/reports/active-concealment-of-information"
         },
         {
-          "label": "https://x.com/arena/status/2132540347544908043",
-          "url": "https://x.com/arena/status/2132540347544908043"
-        }
-      ],
-      "modelMentions": [
+          "label": "#26",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-26"
+        },
         {
-          "modelFamilyId": "claude",
-          "modelVersionId": "claude-fable-5-2",
-          "matchedName": "Claude Fable 5.2"
-        }
-      ],
-      "modelFamilyMentions": [
+          "label": "https://alignment.anthropic.com/reports/active-concealment-of-information",
+          "url": "https://alignment.anthropic.com/reports/active-concealment-of-information"
+        },
         {
-          "modelFamilyId": "claude",
-          "matchedName": "Claude Fable 5.2"
+          "label": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf",
+          "url": "https://assets.claude.com/3199356bf2d4d9dcf89f3d15d1eea9c3e40e2d40.pdf"
+        },
+        {
+          "label": "https://x.com/AnthropicAI/status/2132995845255803075",
+          "url": "https://x.com/AnthropicAI/status/2132995845255803075"
+        }
+      ]
+    },
+    {
+      "category": "技术与洞察",
+      "title": "Anthropic 报告：约 4.3 万个 Agent 组队重塑内部科研",
+      "summary": "Anthropic 发布报告，披露多 Agent 团队重塑内部研发。\n\n10 月 ，常用内部平台同时运行约 4.3 万个 Agent，远超约 5300 名 员工； 72% 以至少 10 个 组队，公开频道超 99% 消息涉及 Agent。\n\n3 月至 10 月 ，估算需人工至少 1 周 的任务，输出 token 占比从约 4% 升至约 70% 。\n\n在 14 项 研发与科学测试中， 100 个 Agent 达最终得分 95% 比 10 个 快约 10 倍 ，输出 token 仅多约 14% ；早期药物研发测试中， 100 个 Agent 用约一半时间达到 10 个 的抗体设计预测质量。\n\n不过，多数任务新增 Agent 存在收益递减。",
+      "url": "https://anthropic.com/institute/scaling-agents",
+      "links": [
+        {
+          "label": "Anthropic 报告：约 4.3 万个 Agent 组队重塑内部科研",
+          "url": "https://anthropic.com/institute/scaling-agents"
+        },
+        {
+          "label": "#27",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-27"
+        },
+        {
+          "label": "https://anthropic.com/institute/scaling-agents",
+          "url": "https://anthropic.com/institute/scaling-agents"
+        }
+      ]
+    },
+    {
+      "category": "技术与洞察",
+      "title": "Google 发布《AI 与经济图谱 2.0》报告",
+      "summary": "Google 发布《AI 与经济图谱 2.0》，分析了 151 个国家和地区的约 6000 万次 去标识化交互，涉及 Gemini App 、搜索 AI Mode 和 Gemini API 。\n\n根据 Gemini App 成年用户数据估算，全球 18 至 34 岁 人群的 AI 使用率是 45 至 64 岁 人群的 2 倍 。\n\n有 AI 使用的职业覆盖全球 90% 以上 的就业人口，但 2000 多项 工作活动中， 250 项 占工作相关 AI 使用量的 73% 。\n\n在 Gemini App 和搜索 AI Mode 的样本中，约 90% 的对话涉及非工作活动。\n\n报告未覆盖部分企业级产品，交互记录也无法直接衡量生产率等实际效果。",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "links": [
+        {
+          "label": "Google 发布《AI 与经济图谱 2.0》报告",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
+        },
+        {
+          "label": "#28",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-28"
+        },
+        {
+          "label": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/"
+        },
+        {
+          "label": "https://ai.google/static/documents/GoogleATLAS2.0.pdf",
+          "url": "https://ai.google/static/documents/GoogleATLAS2.0.pdf"
+        }
+      ]
+    },
+    {
+      "category": "技术与洞察",
+      "title": "Google DeepMind 展示 Gemini 4 科研应用成果",
+      "summary": "Google DeepMind 展示了 Gemini 4 和 Antigravity 的科研应用，目前已有超过 1 万名 学术及非营利机构研究人员通过免费试点使用相关工具。\n\n其评测中， Gemini agents 配合 AlphaFold 3 ，在 15 个 CASP17 目标 上的平均 TM-score 从 0.66 升至 0.84 ；相关工作在提交截止后完成，未正式参赛。\n\nGoogle 、 Google DeepMind 与 MIT FutureTech 的研究显示，受访 AI 用户自报每周平均净节省约 8 小时 ，第二轮受访 AI 用户中约三分之二称，AI 帮助他们应对过去难以解决的科研问题。",
+      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research",
+      "links": [
+        {
+          "label": "Google DeepMind 展示 Gemini 4 科研应用成果",
+          "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research"
+        },
+        {
+          "label": "#29",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-29"
+        },
+        {
+          "label": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research",
+          "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research"
+        },
+        {
+          "label": "https://ai.google/static/documents/AIinScience2.0.pdf",
+          "url": "https://ai.google/static/documents/AIinScience2.0.pdf"
+        },
+        {
+          "label": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/"
+        },
+        {
+          "label": "https://antigravity.google/blog/gemini-extends-protein-structure-prediction/",
+          "url": "https://antigravity.google/blog/gemini-extends-protein-structure-prediction/"
+        }
+      ]
+    },
+    {
+      "category": "技术与洞察",
+      "title": "METR 发现 agent 更善于按指令隐瞒额外任务，监控模型也有进步",
+      "summary": "AI 安全研究机构 METR 的研究发现，在 2024 年 8 月至 2026 年 7 月 发布的模型中， agent 按指令隐瞒额外任务的能力和监控模型的发现能力均有所提升。\n\n研究评估了 13 个 agent 模型和 27 个监控模型，涉及 491 组主任务与额外任务；监控模型只获知主任务的要求，需要检查 agent 的操作。\n\n在监控模型看不到 agent 推理过程的条件下，截至 Opus 5 ，双方进步速度的估计值相近，但差异仍不确定。\n\n部分较新模型因拒绝执行或提供商的内容过滤未能纳入评估，研究因此难以判断 Opus 5 之后的趋势。",
+      "url": "https://metr.org/blog/2026-12-15-monitorability/",
+      "links": [
+        {
+          "label": "METR 发现 agent 更善于按指令隐瞒额外任务，监控模型也有进步",
+          "url": "https://metr.org/blog/2026-12-15-monitorability/"
+        },
+        {
+          "label": "#30",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-30"
+        },
+        {
+          "label": "https://metr.org/blog/2026-12-15-monitorability/",
+          "url": "https://metr.org/blog/2026-12-15-monitorability/"
+        },
+        {
+          "label": "https://metr.org/blog/2026-01-19-early-work-on-monitorability-evaluations/",
+          "url": "https://metr.org/blog/2026-01-19-early-work-on-monitorability-evaluations/"
         }
       ]
     },
     {
       "category": "行业动态",
-      "title": "韩国发布“全民 AI”免费服务，3 项智能体将于 12 月 15 日上线",
-      "summary": "韩国发布政府支持的“全民 AI”服务， SK Telecom 、 KT 和 Kakao 开发的 3 项 AI agent 定于 12 月 15 日上午 10 点 面向韩国全国上线。\n\n三项服务分别为 A.ll 、 EeumCube 和 Dr. TalkTalk ，用户可通过电话、短信、电视或 KakaoTalk 等渠道免费使用，且没有使用额度限制。\n\n不同服务支持福利查询、办理公共证明和预订 KTX 车票。",
-      "url": "https://itdaily.kr/news/articleView.html?idxno=243670",
+      "title": "Anthropic、OpenAI 和 Meta 披露诱骗赴俄参战行动",
+      "summary": "Anthropic、OpenAI 和 Meta 联合披露，三家公司在各自服务中发现并打击了一项欺骗性招募行动，封禁或暂停了相关账号。OpenAI 的威胁报告称，该行动针对至少 20 个国家 的求职者，使用超过 60 个平台和工具 。\n\nAnthropic 称，涉事人员承诺提供高薪非战斗岗位，意图将应聘者招至前线，并借助 Claude 开发招募管理软件及监控应用。Anthropic 查阅的记录显示，至少 15 名 招募对象抵达俄罗斯，其中 1 人 被记录加入俄罗斯武装部队。",
+      "url": "https://anthropic.com/news/disrupting-deceptive-recruitment-russia",
       "links": [
         {
-          "label": "韩国发布“全民 AI”免费服务，3 项智能体将于 12 月 15 日上线",
-          "url": "https://itdaily.kr/news/articleView.html?idxno=243670"
+          "label": "Anthropic、OpenAI 和 Meta 披露诱骗赴俄参战行动",
+          "url": "https://anthropic.com/news/disrupting-deceptive-recruitment-russia"
         },
         {
-          "label": "#26",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-26"
+          "label": "#31",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-31"
         },
         {
-          "label": "https://itdaily.kr/news/articleView.html?idxno=243670",
-          "url": "https://itdaily.kr/news/articleView.html?idxno=243670"
+          "label": "https://anthropic.com/news/disrupting-deceptive-recruitment-russia",
+          "url": "https://anthropic.com/news/disrupting-deceptive-recruitment-russia"
         }
       ]
     },
     {
-      "category": "前瞻与传闻",
-      "title": "马斯克称 Grok 未发布 1.7T 模型大幅优于 2.5T",
-      "summary": "埃隆·马斯克 在回应 Grok 训练损失曲线讨论时表示，团队尚未发布的 1.7T 参数模型是目前表现最好的版本，大幅优于此前的 2.5T 模型。他同时预计，采用 循环架构（looped） 的 1.8T 模型将明显优于 1.7T 模型。",
-      "url": "https://x.com/elonmusk/status/2132511126512431471",
+      "category": "行业动态",
+      "title": "Goodfire 完成 2 亿美元 C 轮融资，NEA 领投",
+      "summary": "AI 可解释性研究公司 Goodfire 完成 2 亿美元 C 轮融资，由 NEA 领投， Juniper Ventures 、 Battery Ventures 等机构参投。\n\nGoodfire 将用这笔资金扩大研究和工程团队，推进基础研究，包括对整个大语言模型进行逆向工程。\n\nGoodfire 表示，其研究人员与包括 OpenAI 在内的前沿 AI 实验室合作，通过调试训练过程和在发布前测试模型来提升安全性。\n\n可解释性研究关注模型内部的运作方式，以帮助开发者监测和调试模型。",
+      "url": "https://goodfire.com/blog/our-series-c",
       "links": [
         {
-          "label": "马斯克称 Grok 未发布 1.7T 模型大幅优于 2.5T",
-          "url": "https://x.com/elonmusk/status/2132511126512431471"
+          "label": "Goodfire 完成 2 亿美元 C 轮融资，NEA 领投",
+          "url": "https://goodfire.com/blog/our-series-c"
         },
         {
-          "label": "#27",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-27"
+          "label": "#32",
+          "url": "https://daily.juya.uk/issues/2026-12-16/#overview-item-32"
         },
         {
-          "label": "https://x.com/elonmusk/status/2132511126512431471",
-          "url": "https://x.com/elonmusk/status/2132511126512431471"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "grok-llm",
-          "matchedName": "Grok"
-        }
-      ]
-    },
-    {
-      "category": "前瞻与传闻",
-      "title": "浙大博士生 Junhan Sun 称彻底解决 JEPA，计划开源",
-      "summary": "浙江大学博士生 Junhan Sun 发帖声称，自己已彻底解决主打世界模型路线的联合嵌入预测架构 JEPA ，并计划将成果开源。\n\n他认为多模态时代即将到来，并在回复中称 LLM 是错误的方向。",
-      "url": "https://x.com/Jiaxi_Cui/status/2132343474011931012",
-      "links": [
-        {
-          "label": "浙大博士生 Junhan Sun 称彻底解决 JEPA，计划开源",
-          "url": "https://x.com/Jiaxi_Cui/status/2132343474011931012"
-        },
-        {
-          "label": "#28",
-          "url": "https://daily.juya.uk/issues/2026-12-15/#overview-item-28"
-        },
-        {
-          "label": "https://x.com/Jiaxi_Cui/status/2132343474011931012",
-          "url": "https://x.com/Jiaxi_Cui/status/2132343474011931012"
+          "label": "https://goodfire.com/blog/our-series-c",
+          "url": "https://goodfire.com/blog/our-series-c"
         }
       ]
     }
