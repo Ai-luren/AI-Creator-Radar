@@ -2,34 +2,59 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from datetime import date, datetime
+import re
+from datetime import date, datetime, timedelta
 
 try:
-    from scripts.model_release_evidence import (release_name, key, evidence_item, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
+    from scripts.model_release_evidence import (release_name, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
     from scripts.model_observation_normalization import normalize_url
 except ModuleNotFoundError:
-    from model_release_evidence import (release_name, key, evidence_item, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
+    from model_release_evidence import (release_name, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
     from model_observation_normalization import normalize_url
 
-def collect_release_proofs(families, updates, sources, status, vendor_topics, today, previous=None):
+def collect_release_proofs(families, updates, sources, status, vendor_topics, today, previous=None, outcomes=None):
     source_by_id = {s["id"]: s for s in sources}
     source_status = {s["id"]: s for s in status.get("sources", [])}
     vendor_group = {vendor.casefold(): topic for topic, vendors in vendor_topics.items() for vendor in vendors}
     groups = defaultdict(list)
     conflicts = defaultdict(set)
     fam_by_id = {f["id"]: f for f in families}
+    def report(item, reason):
+        if outcomes is None or not item.get("id") or item.get("official") is not True:
+            return
+        if item.get("updateType") not in {"release", "model-release", "model-card", "announcement"}:
+            return
+        try:
+            day = date.fromisoformat(str(item.get("publishedAt") or item.get("firstSeenAt")
+                                         or item.get("discoveredAt"))[:10])
+        except ValueError:
+            return
+        if today - timedelta(days=29) <= day <= today:
+            outcomes[item["id"]] = {"sourceUpdateId": item["id"], "modelFamilyId": item.get("modelId"),
+                                      "sourceId": item.get("sourceId"), "candidateDay": day.isoformat(),
+                                      "reason": reason}
+
     for item in updates:
         family = fam_by_id.get(item.get("modelId"))
         source = source_by_id.get(item.get("sourceId"))
         if not family or family.get("category") not in {"video", "image", "llm", "music", "tts", "audio"} or not source:
+            report(item, "unmapped-family-or-source")
             continue
         topic = vendor_group.get(str(family.get("vendor", "")).casefold())
         if not topic or vendor_group.get(str(source.get("vendor", "")).casefold()) != topic:
+            report(item, "publisher-family-mismatch")
             continue
         if item.get("official") is not True or source.get("official") is not True or not source.get("active"):
+            report(item, "source-not-approved")
             continue
         name = release_name(item.get("title"))
         if not name:
+            title = str(item.get("title") or "")
+            reason = ("needs-release-stage-review" if re.search(
+                r"\b(?:preview|alpha|beta|early access|coming soon|waitlist)\b|预览|内测|公测|灰度|即将", title, re.I)
+                      else "needs-primary-release-article" if item.get("updateType") == "model-card"
+                      else "needs-explicit-release-title")
+            report(item, reason)
             continue
         identity = (family["id"], key(name))
         try:
@@ -39,6 +64,9 @@ def collect_release_proofs(families, updates, sources, status, vendor_topics, to
         proof = evidence_item(item, source, source_status.get(source["id"]), today)
         if proof:
             groups[identity].append(proof)
+            report(item, "needs-current-source-observation")
+        else:
+            report(item, evidence_rejection(item, source, source_status.get(source["id"]), today))
 
     # Persist only source-validated, structured-date observations. A later
     # independent article may corroborate an earlier one even if its origin

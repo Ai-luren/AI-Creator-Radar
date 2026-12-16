@@ -76,42 +76,53 @@ def independent_article_pair(a, b):
             and path_identity(first) != path_identity(second))
 
 
-def evidence_item(item, source, status, today):
+def evidence_rejection(item, source, status, today):
     if not source or not source.get("active") or source.get("official") is not True:
-        return None
+        return "source-not-approved"
     if item.get("official") is not True or item.get("updateType") not in {"release", "model-release"}:
-        return None
+        return "not-formal-release-classification"
     if item.get("modelId") not in source.get("modelMatches", {}):
-        return None
-    if item.get("publicationDateKind") not in DATE_KINDS or not status or status.get("error"):
-        return None
+        return "family-not-allowed-by-source"
+    if item.get("publicationDateKind") not in DATE_KINDS:
+        return "needs-structured-publication-date"
+    if not status or status.get("error"):
+        return "source-observation-unavailable"
     if not item.get("publicationObservedAt") or item["publicationObservedAt"] != status.get("checkedAt"):
-        return None
+        return "source-observation-not-current"
     if "publicationObservations" in status and not any(
             o.get("modelId") == item.get("modelId") and o.get("title") == item.get("title")
             and o.get("publishedAt") == item.get("publishedAt") and normalize_url(o.get("url") or "") == normalize_url(item.get("url") or "")
             for o in status["publicationObservations"]):
-        return None
+        return "publisher-observation-does-not-match"
     if STAGE_WARNING.search(str(item.get("summary") or "")):
-        return None
+        return "needs-release-stage-review"
     name = release_name(item.get("title"))
     if not name or not item.get("id"):
-        return None
+        return "needs-explicit-release-title"
     try:
         day = date.fromisoformat(str(item.get("publishedAt"))[:10])
     except ValueError:
-        return None
+        return "missing-publication-date"
     if not today - timedelta(days=29) <= day <= today:
-        return None
+        return "publication-outside-window"
     url = normalize_url(item.get("url") or "")
     host = host_for(url)
     # No URL guesses, arbitrary external links, listing pages or same-page translations.
     endpoints = [source["url"], *source.get("fallbackUrls", [])]
     allowed_hosts = {host_for(u) for u in endpoints} | set(source.get("announcementHosts", []))
     if not host or host not in allowed_hosts or url in {normalize_url(u) for u in endpoints}:
-        return None
+        return "not-original-official-article"
     if not urlsplit(url).path.strip("/"):
+        return "not-original-official-article"
+    return None
+
+
+def evidence_item(item, source, status, today):
+    if evidence_rejection(item, source, status, today):
         return None
+    name = release_name(item["title"])
+    day = date.fromisoformat(str(item["publishedAt"])[:10])
+    url = normalize_url(item["url"])
     return {"sourceId": source["id"], "sourceUrl": url, "sourceName": source["name"],
             "sourceUpdateId": item["id"], "title": item["title"], "modelName": name,
             "publishedAt": day.isoformat(), "publicationDateKind": item["publicationDateKind"],
