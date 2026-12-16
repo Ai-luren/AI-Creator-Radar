@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-16T19:33:27+00:00",
+  "checkedAt": "2026-12-16T20:18:05+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4039,7 +4039,7 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-16T19:33:27+00:00",
       "lastSuccessAt": "2026-12-16T19:33:27+00:00",
       "error": null,
@@ -4049,7 +4049,7 @@
         "Suno v6.1"
       ],
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -7048,14 +7048,14 @@
       "lastSuccessAt": "2026-12-16T19:33:27+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-17T01:33:27.996282+00:00",
       "modelWatchGap": [
         "Suno v6.1"
       ],
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -8147,14 +8147,14 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-16T19:33:27+00:00",
+    "checkedAt": "2026-12-16T20:18:05+00:00",
     "queries": [
       {
         "id": "jimeng-products",
         "label": "即梦",
         "term": "即梦",
         "category": "ai-products",
-        "lastAttemptAt": "2026-12-16T07:47:54+00:00",
+        "lastAttemptAt": "2026-12-16T20:18:05+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -8162,20 +8162,20 @@
           "missingOriginalLinks": 0,
           "exactTitleMatches": 30,
           "hasNextCursor": true,
-          "selectedProductFeatures": 1,
+          "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-16T07:47:54+00:00",
+        "countsObservedAt": "2026-12-16T20:18:05+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-16T07:47:54+00:00",
+        "lastSuccessAt": "2026-12-16T20:18:05+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-16T19:47:54.239199+00:00",
+        "nextAttemptAt": "2026-12-17T08:18:05.359220+00:00",
         "priority": 4,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-02c8150bb58ff5ae\""
+        "etag": "W/\"v1-items-f04db94745ba6af5\""
       },
       {
         "id": "jimeng-seedaudio",
@@ -9480,8 +9480,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-16T19:33:27+00:00",
-      "nextAttemptAt": "2026-12-16T19:58:27.996282+00:00"
+      "lastSuccessAt": "2026-12-16T20:18:05+00:00",
+      "nextAttemptAt": "2026-12-16T20:43:05.359220+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -9495,8 +9495,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-16T19:33:27+00:00",
-        "nextAttemptAt": "2026-12-16T19:58:27.996282+00:00"
+        "lastSuccessAt": "2026-12-16T20:18:05+00:00",
+        "nextAttemptAt": "2026-12-16T20:43:05.359220+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -10100,29 +10100,7 @@
     "fingerprint": "f3f2b3f4f754e0a08eba4c88d4c78685c72e17c05e025ff663221321e6fb515f",
     "requested": 16,
     "status": "generated",
-    "groups": [
-      {
-        "result": {
-          "title": "DeepSeek 更新 V4.1-Flash-1214 并开放权重",
-          "summary": "据上游摘要，DeepSeek 发布了 V4.1-Flash-1214 版本更新，并宣布向开发者开放模型权重。",
-          "members": [
-            "AIPick:fw6idjmwndh1p2nvep3ddv8du"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:fw6idjmwndh1p2nvep3ddv8du",
-            "provider": "AIPick",
-            "itemId": "fw6idjmwndh1p2nvep3ddv8du",
-            "title": "DeepSeek 更新 V4.1-Flash-1214 并开放权重",
-            "url": "https://aipick.news/story/91d485e3-80be-444d-9e5c-ba51d9cdb72f",
-            "timestamp": "2026-12-16T10:26:22.000Z",
-            "story": true,
-            "description": ""
-          }
-        ]
-      }
-    ]
+    "groups": []
   },
   "propagationSources": {
     "windowDays": 30,
@@ -19213,7 +19191,7 @@
   ],
   "summary": {
     "configuredSources": 36,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 32
@@ -19221,12 +19199,11 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "interval-cooldown": 16,
+      "interval-cooldown": 18,
       "navigation-only": 14,
-      "read-success": 2,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 2,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -19235,13 +19212,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-16T19:48:29+00:00",
+    "checkedAt": "2026-12-16T20:18:10+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-16T19:32:46+00:00",
-        "itemsValidatedAt": "2026-12-16T19:32:46+00:00",
+        "fetchedAt": "2026-12-16T20:17:41+00:00",
+        "itemsValidatedAt": "2026-12-16T20:17:41+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -19249,8 +19226,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-16T19:32:46+00:00",
-        "itemsValidatedAt": "2026-12-16T19:32:46+00:00",
+        "fetchedAt": "2026-12-16T20:17:41+00:00",
+        "itemsValidatedAt": "2026-12-16T20:17:41+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19377,7 +19354,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 8,
+        "originalCount": 9,
         "providers": [
           "AIHOT"
         ],
@@ -19500,7 +19477,8 @@
           "AIPick"
         ],
         "gaps": [
-          "aggregate-query-incomplete"
+          "aggregate-query-incomplete",
+          "no-relevant-aggregate-sample"
         ]
       },
       {
@@ -19561,12 +19539,9 @@
         "readableOfficialSources": 1,
         "freshOfficialReads": 1,
         "configuredQueries": 2,
-        "freshAggregateProviders": [
-          "AIPick"
-        ],
+        "freshAggregateProviders": [],
         "gaps": [
-          "aggregate-query-incomplete",
-          "no-relevant-aggregate-sample"
+          "aggregate-query-incomplete"
         ]
       }
     ],
