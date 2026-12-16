@@ -28,6 +28,27 @@ class AutoReleaseVerificationTests(unittest.TestCase):
     def run_gate(self):
         return reconcile(self.models, self.updates, self.sources, self.status, {"vendor": ["Vendor"]}, self.today)
 
+    def test_prefilter_losses_explain_why_candidates_cannot_auto_confirm(self):
+        self.updates[0]["title"] = "Seedance 3 Preview is Now Live"
+        self.updates[1]["publicationDateKind"] = "article-explicit-date"
+        result = self.run_gate()
+        self.assertEqual(result["confirmed"], [])
+        self.assertEqual({row["sourceUpdateId"]: row["reason"] for row in result["candidateOutcomes"]},
+                         {"a": "needs-release-stage-review", "b": "needs-structured-publication-date"})
+
+    def test_model_card_is_reported_without_turning_it_into_a_launch(self):
+        self.updates = [dict(self.updates[0], updateType="model-card", title="Seedance 3")]
+        result = self.run_gate()
+        self.assertEqual(result["confirmed"], [])
+        self.assertEqual(result["candidateOutcomes"][0]["reason"], "needs-primary-release-article")
+
+    def test_good_primary_proof_without_second_source_has_outcome(self):
+        self.updates = self.updates[:1]
+        result = self.run_gate()
+        self.assertEqual(result["confirmed"], [])
+        self.assertEqual(result["candidateOutcomes"][0]["reason"],
+                         "independent-official-publication-required")
+
     def test_proof_projection_does_not_mutate_canonical_or_source_inputs(self):
         args = (self.models, self.updates, self.sources, self.status, {"vendor": ["Vendor"]}, self.today)
         before = copy.deepcopy(args)

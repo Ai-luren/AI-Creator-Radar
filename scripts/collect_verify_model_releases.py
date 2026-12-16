@@ -66,9 +66,15 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[1]
 def reconcile(families, updates, sources, status, vendor_topics, today, previous=None):
+    outcomes = {}
     groups, conflicts, fam_by_id, ledger, current_keys = collect_release_proofs(
-        families, updates, sources, status, vendor_topics, today, previous)
+        families, updates, sources, status, vendor_topics, today, previous, outcomes)
     confirmed, pending = [], []
+    def report_group(records, reason):
+        for proof in records:
+            uid = proof["sourceUpdateId"]
+            if uid in outcomes:
+                outcomes[uid]["reason"] = reason
     for (fid, identity), records in sorted(groups.items()):
         family = fam_by_id[fid]
         label = records[0]["modelName"]
@@ -86,6 +92,7 @@ def reconcile(families, updates, sources, status, vendor_topics, today, previous
             reason = "ambiguous-canonical-identity"
         version = matches[0] if len(matches) == 1 else None
         if version and version.get("releaseEvidence"):
+            report_group(records, "canonical-release-already-verified")
             continue
         if version and (version.get("recordKind") or version.get("historicalMilestones") or version.get("derivedFrom") or version.get("provider")):
             reason = "existing-stage-or-identity-needs-review"
@@ -101,6 +108,7 @@ def reconcile(families, updates, sources, status, vendor_topics, today, previous
                     or any(key(a.get("name")) in {identity, short_identity} for a in v.get("leaderboardAliases", [])) for v in versions)):
             reason = "new-identity-collides-with-existing-version"
         if reason:
+            report_group(records, reason)
             pending.append({"modelFamilyId": fid, "modelName": label, "reason": reason, "evidence": records})
             continue
         a, b = sorted(pairs, key=lambda pair: tuple(sorted(p["sourceId"] for p in pair)))[0]
@@ -122,8 +130,10 @@ def reconcile(families, updates, sources, status, vendor_topics, today, previous
             "corroboratingSources": [a, b],
             "summary": "两条不同官方站点的明确发布标题及结构化发布日期一致；未自动推断许可或可用性。",
         }
+        report_group(records, "canonical-release-auto-confirmed")
         confirmed.append({"modelFamilyId": fid, "modelVersionId": version["id"], "eventId": version["releaseEvidence"]["eventId"]})
-    result = {"confirmed": confirmed, "pending": pending}
+    result = {"confirmed": confirmed, "pending": pending,
+              "candidateOutcomes": sorted(outcomes.values(), key=lambda row: row["sourceUpdateId"])}
     if previous is not None:
         result.update({"proofLedgerSchema": "release-proof-ledger/v1",
                        "proofLedger": sorted(ledger.values(), key=lambda r: r["id"]),
