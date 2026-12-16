@@ -15,8 +15,8 @@ const runtimeSource=html+'\n'+activeScripts.join('\n');
 const releaseSnapshot=JSON.parse(fs.readFileSync(path.join(root,'site/data/model-releases-30d.json'),'utf8'));
 const snapshotTime=Date.parse(releaseSnapshot.windowEnd+'T23:59:59+08:00');
 assert.ok(Number.isFinite(snapshotTime),'release snapshot requires a valid windowEnd');
-function setup({query='',fail=[],defer,now=snapshotTime}={}){
- const fixedTime=typeof now==='number'?now:Date.parse(now);assert.ok(Number.isFinite(fixedTime));
+function setup({query='',fail=[],defer,override,now=snapshotTime}={}){
+ let fixedTime=typeof now==='number'?now:Date.parse(now);assert.ok(Number.isFinite(fixedTime));
  class SnapshotDate extends Date{constructor(...args){super(...(args.length?args:[fixedTime]))}static now(){return fixedTime}}
  const requested=[];
  const nodes=new Map();
@@ -28,6 +28,7 @@ function setup({query='',fail=[],defer,now=snapshotTime}={}){
  const ctx=vm.createContext({URL,URLSearchParams,Intl,Date:SnapshotDate,console,location,window:{location,history,scrollY:0,scrollTo(x,y){this.scrollY=y}},document:{querySelectorAll(){return []},getElementById:node,addEventListener(){}},localStorage:{getItem(){return null}},fetch:async url=>{
   const name=url.split('/').pop().split('?')[0];requested.push(name);
   if(defer)await defer(name);
+  if(override){const result=override(name);if(result)return result}
   if(fail.includes(name))return {ok:false,status:503};
   return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(root,'site/data',name),'utf8'))};
  }});
@@ -35,7 +36,7 @@ function setup({query='',fail=[],defer,now=snapshotTime}={}){
   if(name==='radar-start.js')continue; // Tests explicitly control when data loading begins.
   vm.runInContext(activeScripts[index],ctx,{filename:name});
  }
- return {ctx,node,requested,run:s=>vm.runInContext(s==='loadAllForTests()'?'(async()=>{await loadData();await Promise.all(Object.keys(dataFiles).map(requestData));await ensureSearchData();render()})()':s,ctx)};
+ return {ctx,node,requested,advance:ms=>{fixedTime+=ms},run:s=>vm.runInContext(s==='loadAllForTests()'?'(async()=>{await loadData();await Promise.all(Object.keys(dataFiles).map(requestData));await ensureSearchData();render()})()':s,ctx)};
 }
 test('default overview and original ranking entry are preserved',()=>{
  assert.equal(setup().run('state.view'),'overview');
@@ -1587,10 +1588,14 @@ test('static shell loads unique scripts and starts once, only after all dependen
  assert.ok(scriptFiles.indexOf('radar-search.js')<scriptFiles.indexOf('radar-shell.js'));
  assert.doesNotMatch(html,/<script>/);
  let calls=0;
- const ctx=vm.createContext({loadData:()=>{calls++;return Promise.resolve()}});
+ const listeners=[];
+ const ctx=vm.createContext({loadData:()=>{calls++;return Promise.resolve()},location:{protocol:'https:'},
+  document:{addEventListener:type=>listeners.push(type)},refreshLiveViewData(){},liveInterval:60000,
+  window:{addEventListener:type=>listeners.push(type),setInterval:(_,delay)=>listeners.push(delay)}});
  vm.runInContext(activeScripts.at(-1),ctx);
  await Promise.resolve();
  assert.equal(calls,1);
+ assert.deepEqual(listeners,['visibilitychange','pageshow',60000]);
 });
 test('each of the ten public routes loads its own data and renders without duplicate fetches',async()=>{
  for(const view of ['overview','today','models','rankings','feeds','topics','social','platforms','practice','opportunities']){
@@ -1623,4 +1628,53 @@ test('explicit dated Seed Audio publisher lead remains visible without becoming 
  run('state.modelReleaseData.pending='+JSON.stringify([candidate])+';state.releaseMode="confirmed";setView("today");render()');
  assert.match(node('content').innerHTML,/重点官方发布线索 · 待核验/);assert.match(node('content').innerHTML,/Seed Audio 1.5/);assert.match(node('content').innerHTML,/不计入正式发布数/);
  run("state.modelReleaseData.pending[0].url='https://example.org/zh/blog/model';render()");assert.doesNotMatch(node('content').innerHTML,/重点官方发布线索 · 待核验/);
+});
+
+test('an open release tab retries a failed read and refreshes without losing last-good data',async()=>{
+ const asset='model-releases-30d.json';
+ let next={ok:false,status:503};
+ const {node,requested,run,advance}=setup({query:'?view=today&days=30&category=video',override:name=>name===asset?next:null});
+ await run('loadData()');
+ assert.match(node('content').innerHTML,/部分数据未加载/);
+ const baseline=requested.filter(n=>n===asset).length;
+ await run('refreshLiveViewData()');
+ assert.equal(requested.filter(n=>n===asset).length,baseline);
+ advance(61000);
+ const marker='Synthetic launched video';
+ const snapshot={...releaseSnapshot,items:[...releaseSnapshot.items,{...releaseSnapshot.items.find(x=>x.category==='video'),id:'live-marker',publishedAt:releaseSnapshot.windowEnd,modelName:marker}]};
+ next={ok:true,json:async()=>snapshot};
+ await run('Promise.all([refreshLiveViewData(),refreshLiveViewData()])');
+ assert.equal(requested.filter(n=>n===asset).length,baseline+1);
+ assert.match(node('content').innerHTML,new RegExp(marker));
+ assert.equal(run('state.releaseWindow'), '30');
+ assert.equal(run('state.releaseCategory'), 'video');
+ assert.equal(run("state.dataErrors['model-releases-30d.json']"),undefined);
+ advance(61000);
+ next={ok:false,status:503};
+ await run('refreshLiveViewData()');
+ assert.match(node('content').innerHTML,new RegExp(marker));
+ assert.match(node('content').innerHTML,/部分数据未加载/);
+ advance(61000);
+ next={ok:true,json:async()=>releaseSnapshot};
+ await run('refreshLiveViewData()');
+ assert.doesNotMatch(node('content').innerHTML,new RegExp(marker));
+ assert.doesNotMatch(node('content').innerHTML,/部分数据未加载/);
+});
+
+test('a live release detail fetches the missing catalog family once on demand',async()=>{
+ const familyId='synthetic-new-family',versionId='synthetic-new-version';
+ const row={...releaseSnapshot.items[0],modelFamilyId:familyId,modelVersionId:versionId};
+ const catalog=JSON.parse(fs.readFileSync(path.join(root,'site/data/models.json'),'utf8'));
+ const model={...catalog[0],id:familyId,versions:[{...catalog[0].versions[0],id:versionId}]};
+ let models=catalog;
+ const {run,requested}=setup({query:'?view=today',override:name=>name==='models.json'?{ok:true,json:async()=>models}:null});
+ await run('loadData()');await run("requestData('models')");
+ await run("openModelDetails('ghost-family','ghost-version')");
+ assert.equal(requested.filter(n=>n==='models.json').length,1);
+ run("state.modelReleases.push("+JSON.stringify(row)+")");
+ models=[...catalog,model];
+ await run("openModelDetails('synthetic-new-family','synthetic-new-version')");
+ assert.equal(requested.filter(n=>n==='models.json').length,2);
+ assert.equal(run('state.selectedModelId'),familyId);
+ assert.equal(run('state.selectedVersionId'),versionId);
 });
