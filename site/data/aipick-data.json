@@ -6,13 +6,59 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-16T16:47:43+00:00",
-  "checkedAt": "2026-12-16T16:47:43+00:00",
+  "fetchedAt": "2026-12-16T17:32:49+00:00",
+  "checkedAt": "2026-12-16T17:32:49+00:00",
   "etags": {
-    "items": "W/\"v1-items-8e3c4097a3e2ee9b\"",
-    "hotTopics": "W/\"v1-hot-711043d9898bc895\""
+    "items": "W/\"v1-items-40f77b39e0d8b962\"",
+    "hotTopics": "W/\"v1-hot-7654f208fcdbadb3\""
   },
   "items": [
+    {
+      "id": "xqz0ab7kvl9vm89f8pu1sno5s",
+      "title": "Claude Code 团队重写最佳实践：从写提示词转向配置运行环境",
+      "originalTitle": "Rethinking Claude Code best practices",
+      "summary": "Claude Code 团队重写最佳实践，认为重点已从提示词转向运行环境配置。文章按 steering、approving、checking、orchestrating 四部分，介绍清理 CLAUDE.md 旧指令、用 auto mode 和 deny 规则替代人工审批、用沙箱与云端会话隔离长时任务，以及用测试、Stop hook 和 CI 校验结果。",
+      "source": {
+        "name": "Claude.dev 开发者博客"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/xqz0ab7kvl9vm89f8pu1sno5s",
+        "original": "https://claude.dev/blog/rethinking-claude-code-best-practices/"
+      },
+      "publishedAt": "2026-12-16T12:00:00.000Z",
+      "discoveredAt": "2026-12-16T17:08:40.493Z",
+      "category": "tip",
+      "score": 80,
+      "selected": true,
+      "reason": "技术负责人可用一份 CLAUDE.md 和权限配置做演示，逐条核对哪些旧指令该删、哪些不可逆命令该加 deny 规则。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/xqz0ab7kvl9vm89f8pu1sno5s"
+      }
+    },
+    {
+      "id": "x9z9qcj5jd7g2aa5hs4x2o96p",
+      "title": "AWS 副总裁 Shawn Bice 详解 Trust in Depth 如何让智能体在规则内自主行动",
+      "originalTitle": "Trust in Depth at work: Let agents do more, on your terms",
+      "summary": "AWS 副总裁 Shawn Bice 介绍 Trust in Depth 框架，主张在智能体生命周期中用 Scope、Know、Bound、Observe 四个环节建立信任。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/x9z9qcj5jd7g2aa5hs4x2o96p",
+        "original": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/"
+      },
+      "publishedAt": "2026-12-16T16:43:51.000Z",
+      "discoveredAt": "2026-12-16T16:54:11.347Z",
+      "category": "opinion",
+      "score": 67,
+      "selected": true,
+      "reason": "用航空公司改签案例演示如何把不可逆操作写成外部规则，再对比仅靠提示词约束时智能体先取消原订单的风险。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/x9z9qcj5jd7g2aa5hs4x2o96p"
+      }
+    },
     {
       "id": "lrzjei9gt2ool8l1len6by16m",
       "title": "ChatGPT Skydive 演示用语音操控 Mac",
@@ -656,52 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/e6itsuxb0q03ovlio38pj5m71"
       }
-    },
-    {
-      "id": "gpq5wwru46bd6hrtbcfhvibyi",
-      "title": "Amazon Bedrock AgentCore Policy 新增 Guardrails 内容处置效果",
-      "originalTitle": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
-      "summary": "Amazon Bedrock AgentCore 的 Policy Authoring 新增四种由 Amazon Bedrock Guardrails 驱动的效果，可对模型输入输出和工具返回做脱敏、整段扣留或中断流式响应。团队可用自然语言描述规则，由服务翻译成 Dogwood 策略，经审阅后部署并由 Dogwood monitor 在运行时执行。",
-      "source": {
-        "name": "AWS Machine Learning Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/gpq5wwru46bd6hrtbcfhvibyi",
-        "original": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
-      },
-      "publishedAt": "2026-12-15T19:38:01.000Z",
-      "discoveredAt": "2026-12-15T19:49:32.289Z",
-      "category": "ai-products",
-      "score": 71,
-      "selected": true,
-      "reason": "安全负责人可用模拟银行客服 Agent 的对话与工具返回，演示自然语言规则如何生成 Dogwood 策略并核对脱敏、拦截和中断的差异。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/gpq5wwru46bd6hrtbcfhvibyi"
-      }
-    },
-    {
-      "id": "km82jilpdnc4knnphenk5tnio",
-      "title": "用 Amazon SageMaker AI 在线模型监控检测、对比并改进生成式 AI 模型",
-      "originalTitle": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
-      "summary": "Amazon SageMaker AI 的生成式 AI 在线模型监控可按最短 5 分钟一次的频率抽样线上请求与响应，用内置 LLM 裁判、自定义提示词或 Lambda 评分器打分，并把通过率写入 CloudWatch 供告警。",
-      "source": {
-        "name": "AWS Machine Learning Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/km82jilpdnc4knnphenk5tnio",
-        "original": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/"
-      },
-      "publishedAt": "2026-12-15T19:22:56.000Z",
-      "discoveredAt": "2026-12-15T19:27:32.292Z",
-      "category": "tip",
-      "score": 78,
-      "selected": true,
-      "reason": "运维负责人可用模拟检索故障演示 SageMaker 在线监控如何在一个 5 分钟窗口内发现回答通过率下滑，再从抓取的请求里核对上下文是否被截断。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/km82jilpdnc4knnphenk5tnio"
-      }
     }
   ],
   "hotTopics": [
@@ -740,18 +740,18 @@
         "original": "https://openai.com/index/meet-skydive",
         "story": "https://aipick.news/story/18af6ee4-ac5a-4319-a7b0-977b3c756f6b"
       },
-      "sourceCount": 13,
+      "sourceCount": 14,
       "signalCount": 0,
-      "participantCount": 13,
+      "participantCount": 14,
       "sourceNames": [
+        "Skill Leap AI",
         "The Verge · AI",
         "TikTok · 搜「chatgpt」",
         "公众号 · 差评X.PIN",
         "抖音 · 办公搜「飞书AI会议纪要」",
         "抖音 · 晓辉博士",
         "公众号 · 智东西",
-        "TikTok · Riley Brown",
-        "公众号 · 夕小瑶科技说"
+        "TikTok · Riley Brown"
       ],
       "latestAt": "2026-12-16T16:12:52.000Z"
     },
@@ -827,30 +827,6 @@
     },
     {
       "rank": 6,
-      "id": "jetnu8h9ulcec1nykocwmoc82",
-      "storyPublicId": "7ba7a1f7-9931-41d7-b16e-53869e1335bb",
-      "title": "Google 推出改版 Gemini Agent 标签页",
-      "source": {
-        "name": "抖音 · 办公搜「Gemini邮件助手」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/jetnu8h9ulcec1nykocwmoc82",
-        "original": "https://www.douyin.com/video/7719670165629062443",
-        "story": "https://aipick.news/story/7ba7a1f7-9931-41d7-b16e-53869e1335bb"
-      },
-      "sourceCount": 6,
-      "signalCount": 0,
-      "participantCount": 6,
-      "sourceNames": [
-        "抖音 · 办公搜「Gemini邮件助手」",
-        "公众号 · 新智元",
-        "Hacker News · AI 高分帖",
-        "The Verge · AI"
-      ],
-      "latestAt": "2026-12-16T08:32:41.000Z"
-    },
-    {
-      "rank": 7,
       "id": "prmgk9rbz763g5bd6w2e7egtu",
       "storyPublicId": "1117f082-7f08-49eb-94ae-0de3c7cc536a",
       "title": "豆包工作模式演示一句话部署 GitHub 桌宠",
@@ -872,7 +848,7 @@
       "latestAt": "2026-12-15T13:44:45.000Z"
     },
     {
-      "rank": 8,
+      "rank": 7,
       "id": "k16056ccksk0we5vqtbzpmee5",
       "storyPublicId": "2640391c-9cde-4d54-aaae-83ec08b8589c",
       "title": "抖音教程分享豆包接入Excel自动制表方法",
@@ -894,7 +870,7 @@
       "latestAt": "2026-12-16T02:06:36.000Z"
     },
     {
-      "rank": 9,
+      "rank": 8,
       "id": "rlqh7xkuyjwhqngf67gnz5m69",
       "storyPublicId": "3dd2de98-313b-45f0-971e-f13c54d3af78",
       "title": "Google DeepMind 发布 Gemini Decision 2 决策模型",
@@ -918,7 +894,7 @@
       "latestAt": "2026-12-16T02:40:19.000Z"
     },
     {
-      "rank": 10,
+      "rank": 9,
       "id": "jl4sgevqul2p2l2q79ds8pfk3",
       "storyPublicId": "657827f1-d211-4d8d-a30c-49dc52031dc4",
       "title": "可灵4.5预览版内测：单次最长45秒，演示引热议",
@@ -939,10 +915,31 @@
         "公众号 · APPSO"
       ],
       "latestAt": "2026-12-16T00:33:32.000Z"
+    },
+    {
+      "rank": 10,
+      "id": "ligpziynv52neryao6hpz9pnp",
+      "storyPublicId": "f5438cbc-7c0b-45ec-8b6b-e86f976dd1a3",
+      "title": "ChatGPT 被称可拍照还原碎纸文件，实测视频演示撕纸还原",
+      "source": {
+        "name": "TikTok · 搜「chatgpt」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/ligpziynv52neryao6hpz9pnp",
+        "original": "https://www.tiktok.com/@aaronparnas1/video/7719681600258116877",
+        "story": "https://aipick.news/story/f5438cbc-7c0b-45ec-8b6b-e86f976dd1a3"
+      },
+      "sourceCount": 2,
+      "signalCount": 0,
+      "participantCount": 2,
+      "sourceNames": [
+        "TikTok · 搜「chatgpt」"
+      ],
+      "latestAt": "2026-12-16T06:33:05.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-16T16:47:43+00:00",
-  "hotTopicsValidatedAt": "2026-12-16T16:47:43+00:00",
+  "itemsValidatedAt": "2026-12-16T17:32:49+00:00",
+  "hotTopicsValidatedAt": "2026-12-16T17:32:49+00:00",
   "unchanged": [],
   "errors": []
 }
