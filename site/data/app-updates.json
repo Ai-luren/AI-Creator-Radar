@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-17T08:33:14+00:00",
+  "checkedAt": "2026-12-17T09:18:35+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2222,7 +2222,8 @@
         "status": "awaiting-aggregate",
         "missingLanes": []
       },
-      "skipReason": "awaiting-aggregate"
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-changelog",
@@ -4041,7 +4042,8 @@
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-17T13:48:03.053984+00:00",
-      "skipReason": "awaiting-aggregate"
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -4759,7 +4761,8 @@
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-17T10:03:09.761524+00:00",
-      "skipReason": "awaiting-aggregate"
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-entry",
@@ -5996,7 +5999,8 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-17T12:18:09.005068+00:00",
-      "skipReason": "awaiting-aggregate"
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-codex-plugin",
@@ -7046,7 +7050,8 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-17T13:48:03.053984+00:00",
-      "skipReason": "awaiting-aggregate"
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -8143,14 +8148,14 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-17T08:33:14+00:00",
+    "checkedAt": "2026-12-17T09:18:35+00:00",
     "queries": [
       {
         "id": "jimeng-products",
         "label": "即梦",
         "term": "即梦",
         "category": "ai-products",
-        "lastAttemptAt": "2026-12-16T20:18:05+00:00",
+        "lastAttemptAt": "2026-12-17T09:18:35+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -8162,16 +8167,16 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-16T20:18:05+00:00",
+        "countsObservedAt": "2026-12-17T09:18:35+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-16T20:18:05+00:00",
+        "lastSuccessAt": "2026-12-17T09:18:35+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-17T08:18:05.359220+00:00",
+        "nextAttemptAt": "2026-12-17T21:18:35.466390+00:00",
         "priority": 4,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-f04db94745ba6af5\""
+        "etag": "W/\"v1-items-363be20c1249ddee\""
       },
       {
         "id": "jimeng-seedaudio",
@@ -8630,7 +8635,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-14T20:48:00+00:00",
+        "lastAttemptAt": "2026-12-17T09:18:35+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8643,12 +8648,14 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-11-30T23:18:39+00:00",
-        "status": "unchanged",
+        "status": "unavailable",
         "lastSuccessAt": "2026-12-14T20:48:00+00:00",
-        "error": null,
-        "nextAttemptAt": "2026-12-15T20:48:00.107115+00:00",
+        "error": "HTTPError",
+        "nextAttemptAt": "2026-12-17T10:18:35.466390+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-80b2b7548bcf5ef5\""
+        "etag": "W/\"v1-items-80b2b7548bcf5ef5\"",
+        "errorCode": "server-error",
+        "httpStatus": 522
       },
       {
         "id": "updream-aipick",
@@ -9472,21 +9479,23 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-17T08:33:14+00:00",
-      "nextAttemptAt": "2026-12-17T08:58:14.893568+00:00"
+      "lastSuccessAt": "2026-12-17T09:18:35+00:00",
+      "nextAttemptAt": "2026-12-17T09:43:35.466390+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 0,
-        "error": null,
+        "consecutiveFailures": 1,
+        "error": "HTTPError",
         "lastSuccessAt": "2026-12-17T08:33:14+00:00",
-        "nextAttemptAt": "2026-12-17T08:58:14.893568+00:00"
+        "nextAttemptAt": "2026-12-17T10:18:35.466390+00:00",
+        "errorCode": "server-error",
+        "httpStatus": 522
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-17T08:33:14+00:00",
-        "nextAttemptAt": "2026-12-17T08:58:14.893568+00:00"
+        "lastSuccessAt": "2026-12-17T09:18:35+00:00",
+        "nextAttemptAt": "2026-12-17T09:43:35.466390+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -19233,8 +19242,8 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "awaiting-aggregate": 7,
-      "interval-cooldown": 11,
+      "awaiting-aggregate": 2,
+      "interval-cooldown": 16,
       "navigation-only": 14,
       "source-circuit-open": 4
     },
@@ -19247,7 +19256,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-17T08:33:25+00:00",
+    "checkedAt": "2026-12-17T09:18:52+00:00",
     "window": "7d",
     "sources": [
       {
@@ -19261,8 +19270,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-17T08:32:50+00:00",
-        "itemsValidatedAt": "2026-12-17T08:32:50+00:00",
+        "fetchedAt": "2026-12-17T09:18:03+00:00",
+        "itemsValidatedAt": "2026-12-17T09:18:03+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
