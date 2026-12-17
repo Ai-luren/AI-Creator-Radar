@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-17T14:03:00+00:00",
+  "checkedAt": "2026-12-17T14:48:36+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4036,14 +4036,14 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-17T14:03:00+00:00",
       "lastSuccessAt": "2026-12-17T14:03:00+00:00",
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-17T20:03:00.833469+00:00",
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -5427,18 +5427,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T10:18:00+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-17T02:18:39+00:00",
-      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
+      "checkedAt": "2026-12-17T14:48:36+00:00",
+      "lastSuccessAt": "2026-12-17T14:48:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-18T02:48:36.967331+00:00"
     },
     {
       "id": "gemini-ios-us",
@@ -5490,18 +5489,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-12-17T02:18:39+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-17T02:18:39+00:00",
-      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
+      "checkedAt": "2026-12-17T14:48:36+00:00",
+      "lastSuccessAt": "2026-12-17T14:48:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-18T02:48:36.967331+00:00"
     },
     {
       "id": "gemini-app-updates",
@@ -6035,7 +6033,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         },
         "1fb937d1ca38df4cb11ab64aa4aa12d8dd67f1b08eb1ad242943de3293ac18b7": {
@@ -6050,18 +6048,17 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/4ac581c3cbdaa53d0d42df85c6bf62e45600bc5f",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-17T02:18:39+00:00",
-      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
+      "checkedAt": "2026-12-17T14:48:36+00:00",
+      "lastSuccessAt": "2026-12-17T14:48:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-18T02:48:36.967331+00:00"
     },
     {
       "id": "higgsfield-skills-features",
@@ -6089,7 +6086,7 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/17",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         },
         "e94edc22bd4c58b595cce1519dffeb4dacdbc6dbfa6824f483caa1ac0284f7e2": {
@@ -6103,18 +6100,17 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/15",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-17T02:18:39+00:00",
-      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
+      "checkedAt": "2026-12-17T14:48:36+00:00",
+      "lastSuccessAt": "2026-12-17T14:48:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-18T02:48:36.967331+00:00"
     },
     {
       "id": "tapnow-agent-docs",
@@ -7060,11 +7056,11 @@
       "lastSuccessAt": "2026-12-17T14:03:00+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-17T20:03:00.833469+00:00",
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -7246,18 +7242,17 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-17T02:18:39+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-17T02:18:39+00:00",
-      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
+      "checkedAt": "2026-12-17T14:48:36+00:00",
+      "lastSuccessAt": "2026-12-17T14:48:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-18T02:48:36.967331+00:00"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7274,14 +7269,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-17T02:18:39+00:00",
-      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
+      "checkedAt": "2026-12-17T14:48:36+00:00",
+      "lastSuccessAt": "2026-12-17T14:48:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-18T02:48:36.967331+00:00"
     },
     {
       "id": "renoise-plugin-releases",
@@ -7831,7 +7825,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         },
         "431c48247ba698f32ef5cbfaa4e6c60803d3ee0b30ca1a972be81eb199d882ac": {
@@ -7843,7 +7837,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         },
         "15fa52386a6e23d5fd2dc20625d372f758da45a661eb4ffc5722536e9f2d117a": {
@@ -7855,7 +7849,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         },
         "164ed9fdd85c3561600615fbdbf46a4396563bc475e748daf80019f8348edf6f": {
@@ -7867,7 +7861,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         },
         "9e2594a2a64bc247072b57c3623f0ea86c732bbc14385c048f49ffaf1c12f2bc": {
@@ -7879,7 +7873,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         },
         "376b77c35b9dbab4668f85bdf6a2be79d697a73748577ca364771d43fea21a68": {
@@ -7891,7 +7885,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         },
         "487d60eb1f6b21230f4330ef68a9bdea5dfdd5edb5c91f32dbc3768ee70da1ce": {
@@ -7903,7 +7897,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         },
         "fe5a4340d719728dd8701fd7dc26d563877ead885f6b2f2aecef20182da174af": {
@@ -7915,18 +7909,17 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-17T02:18:39+00:00",
-      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
+      "checkedAt": "2026-12-17T14:48:36+00:00",
+      "lastSuccessAt": "2026-12-17T14:48:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-18T02:48:36.967331+00:00"
     },
     {
       "id": "renoise-plugin-docs",
@@ -7985,7 +7978,7 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.15；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         },
         "8d597a75760be307a6e9a6e4a8b0d551145790a6d2a5c940343dc78603442265": {
@@ -8002,7 +7995,7 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.12；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         },
         "40a5650f95de60e6612cc048c623417c70493ba62a5678c48b6c98e368e8add8": {
@@ -8019,18 +8012,34 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.17；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-12-03T17:17:55+00:00",
-          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "f01db8a9b89c67726fce642815d286c6f1e593b637069b3ba8b674c0f1fbee3f": {
+          "featureName": "Shotlab CLI / Skill 1.0.18",
+          "publisherCalendarDay": "2026-12-17",
+          "publisherReleaseAt": "2026-12-17T04:46:26+00:00",
+          "productVersion": "1.0.18",
+          "productArea": "CLI / Agent / Skills",
+          "publisherLabel": "官方 GitHub Release",
+          "updateType": "product-release",
+          "category": "app",
+          "claimType": "first-party-plugin-release",
+          "sourceUrl": "https://github.com/shotlab/shotlab-cli/releases/tag/v1.0.18",
+          "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.18；日志未说明具体功能变化。",
+          "summaryMethod": "official-version-only",
+          "firstObservedAt": "2026-12-17T14:48:36+00:00",
+          "lastObservedAt": "2026-12-17T14:48:36+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-17T02:18:39+00:00",
-      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
+      "checkedAt": "2026-12-17T14:48:36+00:00",
+      "lastSuccessAt": "2026-12-17T14:48:36+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-18T02:48:36.967331+00:00"
     },
     {
       "id": "updream-home",
@@ -8161,7 +8170,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-17T14:03:00+00:00",
+    "checkedAt": "2026-12-17T14:48:36+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8562,27 +8571,27 @@
         "term": "LibTV",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-17T02:18:39+00:00",
+        "lastAttemptAt": "2026-12-17T14:48:36+00:00",
         "counts": {
-          "items": 14,
+          "items": 15,
           "wechatOriginalLinks": 7,
-          "otherOriginalLinks": 7,
+          "otherOriginalLinks": 8,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 14,
+          "exactTitleMatches": 15,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-17T02:18:39+00:00",
+        "countsObservedAt": "2026-12-17T14:48:36+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-17T02:18:39+00:00",
+        "lastSuccessAt": "2026-12-17T14:48:36+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00",
+        "nextAttemptAt": "2026-12-18T02:48:36.967331+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-cf646805fb74bb03\""
+        "etag": "W/\"v1-items-cd69d29f809733cc\""
       },
       {
         "id": "oiioii-aihot",
@@ -9071,7 +9080,7 @@
         "term": "SeedAudio",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-15T13:18:06+00:00",
+        "lastAttemptAt": "2026-12-17T14:48:36+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -9084,14 +9093,16 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-06T19:02:51+00:00",
-        "status": "unchanged",
+        "status": "unavailable",
         "lastSuccessAt": "2026-12-15T13:18:06+00:00",
-        "error": null,
-        "nextAttemptAt": "2026-12-16T01:18:06.079062+00:00",
+        "error": "HTTPError",
+        "nextAttemptAt": "2026-12-17T16:48:36.967331+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-f7711022748fb2d8\""
+        "etag": "W/\"v1-items-f7711022748fb2d8\"",
+        "errorCode": "server-error",
+        "httpStatus": 522
       },
       {
         "id": "kling-products-aihot",
@@ -9494,26 +9505,26 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-17T14:03:00+00:00",
-      "nextAttemptAt": "2026-12-17T14:28:00.833469+00:00"
+      "lastSuccessAt": "2026-12-17T14:48:36+00:00",
+      "nextAttemptAt": "2026-12-17T15:13:36.967331+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 1,
+        "consecutiveFailures": 2,
         "error": "HTTPError",
         "lastSuccessAt": "2026-12-17T12:18:05+00:00",
-        "nextAttemptAt": "2026-12-17T14:03:44.023529+00:00",
+        "nextAttemptAt": "2026-12-17T16:48:36.967331+00:00",
         "errorCode": "server-error",
         "httpStatus": 522
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-17T14:03:00+00:00",
-        "nextAttemptAt": "2026-12-17T14:28:00.833469+00:00"
+        "lastSuccessAt": "2026-12-17T14:48:36+00:00",
+        "nextAttemptAt": "2026-12-17T15:13:36.967331+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -10150,6 +10161,25 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
+    {
+      "id": "fbabc1e30c68f1140a8b4181e6f2347e9fd58ca509cd54cc1bcea692cbd371a4",
+      "sourceId": "shotlab-cli-releases",
+      "sourceUrl": "https://github.com/shotlab/shotlab-cli/releases/tag/v1.0.18",
+      "kind": "new-plugin-release",
+      "observedAt": "2026-12-17T14:48:36+00:00",
+      "releaseDate": null,
+      "featureName": "Shotlab CLI / Skill 1.0.18",
+      "publisherCalendarDay": "2026-12-17",
+      "publisherReleaseAt": "2026-12-17T04:46:26+00:00",
+      "productVersion": "1.0.18",
+      "productArea": "CLI / Agent / Skills",
+      "publisherLabel": "官方 GitHub Release",
+      "updateType": "product-release",
+      "category": "app",
+      "claimType": "first-party-plugin-release",
+      "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.18；日志未说明具体功能变化。",
+      "summaryMethod": "official-version-only"
+    },
     {
       "id": "efe7c413905cc399ccdce08fa142fea2834dfe0c58e5bd31cdf567de7dda133b",
       "sourceId": "oiioii-model-directory",
@@ -19249,7 +19279,7 @@
   ],
   "summary": {
     "configuredSources": 36,
-    "successfulThisRun": 2,
+    "successfulThisRun": 8,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 32
@@ -19258,13 +19288,13 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "awaiting-aggregate": 1,
-      "interval-cooldown": 15,
+      "interval-cooldown": 9,
       "navigation-only": 14,
-      "read-success": 2,
+      "read-success": 8,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 2,
-    "newObservedRecords": 0,
+    "attemptedDirectSources": 8,
+    "newObservedRecords": 1,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -19272,7 +19302,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-17T14:18:27+00:00",
+    "checkedAt": "2026-12-17T14:48:58+00:00",
     "window": "7d",
     "sources": [
       {
@@ -19286,8 +19316,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-17T14:02:42+00:00",
-        "itemsValidatedAt": "2026-12-17T14:02:42+00:00",
+        "fetchedAt": "2026-12-17T14:48:04+00:00",
+        "itemsValidatedAt": "2026-12-17T14:48:04+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19303,7 +19333,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 7,
+        "hotSourceMentionCount": 6,
         "status": "original-observed"
       },
       {
