@@ -7,15 +7,50 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-17T01:02:47+00:00",
-  "etag": "W/\"v1-items-67f41a6dcdff3b4c\"",
+  "fetchedAt": "2026-12-17T01:47:38+00:00",
+  "etag": "W/\"v1-items-76abcac0aeb3951c\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3MzU4OTM1OTQ0LCJpIjoiZTBsb29ub2oxaGxxMm5vb3k1ZTV2OTMxOSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3MzYxNDUwMzczLCJpIjoibXk1OWc1NzNsOTJubnQxNDhsdWJsbXlrbiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "q6iqw9d95sqj5aocvmzip0qcp",
+      "title": "前 OpenAI 与 Anthropic 研究员宣誓指称两家公司为竞争放宽安全标准",
+      "originalTitle": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
+      "summary": "四位州总检察长诉讼新公开的前研究员宣誓证词称，Anthropic 在 Claude Opus 4 发布前八天放宽安全要求，把国家级攻击者移出模型权重防护威胁清单；OpenAI 则由发布团队自批安全案例，并要求安全研究员为 GPT-5.6 Sol 的失准证据和 GPT-6 Astra 的低链式推理可监控性作正面表述。",
+      "source": {
+        "name": "TechCrunch：AI（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/q6iqw9d95sqj5aocvmzip0qcp",
+        "original": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/"
+      },
+      "publishedAt": "2026-12-17T00:21:58.000Z",
+      "discoveredAt": "2026-12-17T01:15:02.092Z",
+      "category": "industry",
+      "score": 77,
+      "selected": true,
+      "reason": "四州总检察长诉讼中的宣誓证词披露了两家公司在模型发布前的安全决策细节，读者可据此了解内部流程与外部监督之间的张力。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/q6iqw9d95sqj5aocvmzip0qcp"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "claude",
+          "modelVersionId": "claude-opus-4",
+          "matchedName": "Claude Opus 4"
+        },
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-astra",
+          "matchedName": "GPT-6 Astra"
+        }
+      ]
+    },
     {
       "id": "tv5vn7rq37oez6a83ntirjoms",
       "title": "Meta Muse Video 2 登顶 Artificial Analysis 六个视频榜单中的五项第一",
@@ -787,30 +822,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/my59g573l92nnt148lublmykn"
       }
-    },
-    {
-      "id": "e0loonoj1hlq2nooy5e5v9319",
-      "title": "OpenAI 提出动态怪机编程技术，GPT‑6 Cyber 在 NGINX 漏洞测试中每次都实现代码执行",
-      "originalTitle": "Dynamic Weird Machine Programming",
-      "summary": "OpenAI 描述了一种新的利用技术“动态怪机编程”：让模型在漏洞利用运行期间读取目标的实时堆内存状态并动态定制 payload 与利用路径。在针对 NGINX HTTP/2 漏洞的高负载测试中，硬编码利用脚本每次都停止，而使用 GPT‑6 Cyber 的智能体利用在同样条件下每次都实现代码执行，还能在运行时判断 AVX-512 支持。",
-      "source": {
-        "name": "OpenAI 官网动态"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/e0loonoj1hlq2nooy5e5v9319",
-        "original": "https://openai.com/index/dynamic-weird-machine-programming"
-      },
-      "publishedAt": "2026-12-15T18:00:00.000Z",
-      "discoveredAt": "2026-12-15T18:22:15.944Z",
-      "category": "paper",
-      "score": 71,
-      "selected": true,
-      "reason": "原文给出利用可靠率对比和防御建议，读者可据此重新评估漏洞优先级与AI辅助测试的取舍。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/e0loonoj1hlq2nooy5e5v9319"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-17T01:02:47+00:00"
+  "itemsValidatedAt": "2026-12-17T01:47:38+00:00"
 }
