@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-17T21:03:27+00:00",
+  "checkedAt": "2026-12-17T21:33:25+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -2245,8 +2245,15 @@
       "type": "dated-changelog",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 1,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "entries": {
         "cc54edadd9c091a1ee16e2b4f0f19d0e92934abb1fc836a50b77671b1b478c05": {
@@ -4042,7 +4049,6 @@
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-18T02:18:23.525015+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "interval-cooldown"
     },
     {
@@ -6195,8 +6201,15 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 1,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -7063,7 +7076,6 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-18T02:18:23.525015+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "interval-cooldown"
     },
     {
@@ -7075,8 +7087,15 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 1,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -7099,7 +7118,6 @@
       "deferred": true,
       "consecutiveFailures": 3,
       "nextAttemptAt": "2026-12-19T12:03:04.737752+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "source-circuit-open"
     },
     {
@@ -8178,14 +8196,14 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-17T21:03:27+00:00",
+    "checkedAt": "2026-12-17T21:33:25+00:00",
     "queries": [
       {
         "id": "jimeng-products",
         "label": "即梦",
         "term": "即梦",
         "category": "ai-products",
-        "lastAttemptAt": "2026-12-17T09:18:35+00:00",
+        "lastAttemptAt": "2026-12-17T21:33:25+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -8197,16 +8215,16 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-17T09:18:35+00:00",
+        "countsObservedAt": "2026-12-17T21:33:25+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-17T09:18:35+00:00",
+        "lastSuccessAt": "2026-12-17T21:33:25+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-17T21:18:35.466390+00:00",
+        "nextAttemptAt": "2026-12-18T09:33:25.006600+00:00",
         "priority": 4,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-363be20c1249ddee\""
+        "etag": "W/\"v1-items-96779f2df1ad4f70\""
       },
       {
         "id": "jimeng-seedaudio",
@@ -8436,7 +8454,7 @@
         "label": "Flova",
         "term": "Flova",
         "provider": "AIHOT",
-        "lastAttemptAt": "2026-12-15T23:33:31+00:00",
+        "lastAttemptAt": "2026-12-17T21:33:25+00:00",
         "counts": {
           "items": 2,
           "wechatOriginalLinks": 0,
@@ -8452,7 +8470,7 @@
         "status": "unavailable",
         "lastSuccessAt": "2026-12-15T10:17:59+00:00",
         "error": "HTTPError",
-        "nextAttemptAt": "2026-12-16T03:33:31.094237+00:00",
+        "nextAttemptAt": "2026-12-18T05:33:25.006600+00:00",
         "priority": 0,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
@@ -9515,26 +9533,26 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-17T21:03:27+00:00",
-      "nextAttemptAt": "2026-12-17T21:28:27.155008+00:00"
+      "lastSuccessAt": "2026-12-17T21:33:25+00:00",
+      "nextAttemptAt": "2026-12-17T21:58:25.006600+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 3,
+        "consecutiveFailures": 4,
         "error": "HTTPError",
         "lastSuccessAt": "2026-12-17T12:18:05+00:00",
-        "nextAttemptAt": "2026-12-17T21:33:09.024363+00:00",
+        "nextAttemptAt": "2026-12-18T05:33:25.006600+00:00",
         "errorCode": "server-error",
         "httpStatus": 522
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-17T21:03:27+00:00",
-        "nextAttemptAt": "2026-12-17T21:28:27.155008+00:00"
+        "lastSuccessAt": "2026-12-17T21:33:25+00:00",
+        "nextAttemptAt": "2026-12-17T21:58:25.006600+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -19277,7 +19295,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-17T21:03:32+00:00",
+    "checkedAt": "2026-12-17T21:33:42+00:00",
     "window": "7d",
     "sources": [
       {
@@ -19291,8 +19309,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-17T21:03:07+00:00",
-        "itemsValidatedAt": "2026-12-17T21:03:07+00:00",
+        "fetchedAt": "2026-12-17T21:33:03+00:00",
+        "itemsValidatedAt": "2026-12-17T21:33:03+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19369,7 +19387,7 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 6,
+        "originalCount": 5,
         "providers": [
           "AIHOT",
           "AIPick"
