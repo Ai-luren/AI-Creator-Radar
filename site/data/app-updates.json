@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-17T17:33:09+00:00",
+  "checkedAt": "2026-12-17T18:18:08+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -8178,7 +8178,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-17T17:33:09+00:00",
+    "checkedAt": "2026-12-17T18:18:08+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8805,27 +8805,27 @@
         "term": "Renoise",
         "provider": "AIPick",
         "priority": 20,
-        "lastAttemptAt": "2026-12-16T16:48:05+00:00",
+        "lastAttemptAt": "2026-12-17T18:18:08+00:00",
         "counts": {
-          "items": 1,
+          "items": 0,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 1,
+          "otherOriginalLinks": 0,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 1,
+          "exactTitleMatches": 0,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-15T16:19:04+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-12-16T16:48:05+00:00",
+        "countsObservedAt": "2026-12-17T18:18:08+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-17T18:18:08+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-17T16:48:05.297248+00:00",
+        "nextAttemptAt": "2026-12-18T18:18:08.221037+00:00",
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-7e45ce01df6536b3\""
+        "etag": "W/\"v1-items-0031750a0cf2f4d4\""
       },
       {
         "id": "minimax-aihot",
@@ -9515,8 +9515,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-17T17:33:09+00:00",
-      "nextAttemptAt": "2026-12-17T17:58:09.024363+00:00"
+      "lastSuccessAt": "2026-12-17T18:18:08+00:00",
+      "nextAttemptAt": "2026-12-17T18:43:08.221037+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -9530,11 +9530,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-17T17:33:09+00:00",
-        "nextAttemptAt": "2026-12-17T17:58:09.024363+00:00"
+        "lastSuccessAt": "2026-12-17T18:18:08+00:00",
+        "nextAttemptAt": "2026-12-17T18:43:08.221037+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -19320,13 +19320,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-17T17:33:26+00:00",
+    "checkedAt": "2026-12-17T18:18:13+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-17T17:32:39+00:00",
-        "itemsValidatedAt": "2026-12-17T17:32:39+00:00",
+        "fetchedAt": "2026-12-17T18:17:45+00:00",
+        "itemsValidatedAt": "2026-12-17T18:17:45+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -19334,8 +19334,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-17T17:32:39+00:00",
-        "itemsValidatedAt": "2026-12-17T17:32:39+00:00",
+        "fetchedAt": "2026-12-17T18:17:45+00:00",
+        "itemsValidatedAt": "2026-12-17T18:17:45+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19462,7 +19462,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 8,
+        "originalCount": 7,
         "providers": [
           "AIHOT"
         ],
@@ -19621,10 +19621,10 @@
         "freshOfficialReads": 2,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT"
+          "AIHOT",
+          "AIPick"
         ],
         "gaps": [
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
