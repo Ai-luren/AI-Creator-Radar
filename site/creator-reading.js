@@ -57,3 +57,29 @@ function videoCapabilityComparison(families){
  return '<section class="overview-panel"><div class="section-head"><div><h2>视频模型能力对比</h2><p>按具体型号及官方服务端点比较，不等同于聚合平台实际开放能力。</p></div><span class="head-meta">'+covered+' / '+total+' 个筛选版本已有规格</span></div>'+(rows.length?'<div class="capability-table-wrap" style="overflow:auto;max-width:100%" role="region" aria-label="视频能力对比，可横向滚动" tabindex="0"><table class="capability-table" style="width:100%;min-width:1100px;border-collapse:collapse;font-size:12px;text-align:left"><thead><tr><th scope="col" style="padding:9px 10px;border-bottom:1px solid var(--line)">型号 / 服务</th>'+videoSpecFields.map(function(k){return '<th scope="col" style="padding:9px 10px;border-bottom:1px solid var(--line)">'+esc(k[1])+'</th>'}).join('')+'<th scope="col" style="padding:9px 10px;border-bottom:1px solid var(--line)">使用限制 / 证据</th></tr></thead><tbody>'+rows.map(function(r){var c=r.record;return '<tr><td style="padding:10px;border-bottom:1px solid var(--line);vertical-align:top"><button type="button" class="text-link" data-model-open="'+esc(r.family.id)+'" data-model-version="'+esc(r.version.id)+'">'+esc(r.version.name)+'</button><small class="model-row-note">'+esc(c.scope)+'</small></td>'+videoSpecFields.map(function(k){return '<td style="padding:10px;border-bottom:1px solid var(--line);vertical-align:top">'+esc(capabilityValue(c,k[0]))+'</td>'}).join('')+'<td style="min-width:200px;padding:10px;border-bottom:1px solid var(--line);vertical-align:top">'+capabilityEvidence(c)+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="overview-empty">当前筛选下暂无版本级核实规格。</p>')+'<p class="page-desc">未知项不写作不支持；不同模式的最大分辨率、时长及素材数量可能不能同时达到。其余版本保留在下方目录，逐步补证。</p></section>';
 }
 
+
+// Release day comes from canonical evidence, not from a platform observation.
+function modelAccessTimeline(version){
+ var labels={announced:'厂商官宣',platform:'平台可用',api:'API 可调用',observed:'首次看到'};
+ var rows=Array.isArray(version.accessTimeline)?version.accessTimeline.slice():[];
+ var proof=version.releaseEvidence;
+ if(proof&&proof.publishedAt&&proof.sourceUrl)rows.unshift({kind:'announced',date:proof.publishedAt,surface:proof.sourceName||'厂商原文',sourceUrl:proof.sourceUrl});
+ var seen=new Set();
+ rows=rows.filter(function(r){
+  if(!r||!Object.prototype.hasOwnProperty.call(labels,r.kind)||!r.surface||!/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')||safeUrl(r.sourceUrl)==='#')return false;
+  var key=[r.kind,r.date,r.surface].join('|');
+  if(seen.has(key))return false;
+  seen.add(key);return true;
+ }).sort(function(a,b){return a.date.localeCompare(b.date)||Object.keys(labels).indexOf(a.kind)-Object.keys(labels).indexOf(b.kind)});
+ if(!rows.length)return '';
+ return '<div class="model-access-timeline"><h4>接入时间线</h4><ol>'+rows.map(function(r){
+  var link=function(url,label){return '<a href="'+esc(safeUrl(url))+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'};
+  return '<li><time datetime="'+esc(r.date)+'">'+esc(r.date)+'</time><div><strong>'+esc(labels[r.kind])+' · '+esc(r.surface)+'</strong><p>'+(r.detail?esc(r.detail)+' ':'')+link(r.sourceUrl,'原文')+(safeUrl(r.policyUrl)!=='#'?' · '+link(r.policyUrl,'地区政策'):'')+'</p></div></li>';
+ }).join('')+'</ol></div>';
+}
+
+function latestDatedVersion(m){
+ return (m.versions||[]).filter(function(v){return /^\d{4}-\d{2}-\d{2}$/.test(v.releaseDate||'')}).slice().sort(function(a,b){return b.releaseDate.localeCompare(a.releaseDate)||String(a.name).localeCompare(String(b.name))})[0]||null
+}
+var closedModelGroups=new Set();
+function historicalMilestoneLabel(s){return ({"release":"发布","early-access":"早期访问","general-availability":"全面开放","api-availability":"API 可用","preview":"预览","alpha":"Alpha 公开","announcement":"已官宣","official-introduction":"官方介绍","development-milestone":"研发阶段","documented-availability":"已有可用记录","model-update":"模型更新"})[s]||"历史节点"}

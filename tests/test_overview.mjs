@@ -1833,3 +1833,23 @@ test('world release uses the shared taxonomy and overview categories sum to the 
  const sum=Array.from(stats.matchAll(/：(\d+) 次正式发布/g),m=>Number(m[1])).reduce((a,b)=>a+b,0);
  assert.equal(sum,total);
 });
+
+test('Muse model cards show version-specific official access milestones',async()=>{
+ const {run}=setup({query:'?view=models'});
+ await run('loadAllForTests()');
+ for(const [family,version] of [['muse-video','muse-video-2'],['muse-image','muse-image-2']]){
+  const html=run(`state.selectedVersionId='${version}';modelDetails(state.models.find(m=>m.id==='${family}'))`);
+  assert.match(html,/接入时间线/);
+  assert.match(html,/厂商官宣/);
+  assert.match(html,/Higgsfield.*平台可用|平台可用.*Higgsfield/);
+  assert.match(html,/Meta Model API/);
+  assert.match(html,/fal API/);
+  assert.match(html,/datetime="2026-12-16"/);
+  assert.match(html,/https:\/\/research\.meta\.ai\/blog\/muse-video2-and-image2/);
+  assert.equal(/Black Swan/.test(html),family==='muse-video');
+  assert.equal(run(`state.modelReleases.some(r=>r.modelFamilyId==='${family}'&&r.modelVersionId==='${version}')`),true);
+ }
+ const observed=run(`modelAccessTimeline({accessTimeline:[{kind:'observed',date:'2026-12-17',surface:'测试平台',sourceUrl:'https://example.com/model'},{kind:'platform',date:'2026-12-17',surface:'不安全',sourceUrl:'javascript:alert(1)'},{kind:'rumor',date:'2026-12-17',surface:'传闻',sourceUrl:'https://example.com/model'}]})`);
+ assert.match(observed,/首次看到/);
+ assert.doesNotMatch(observed,/平台可用|不安全|传闻/);
+});

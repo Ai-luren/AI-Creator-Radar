@@ -81,6 +81,22 @@ try{
    if(view==='overview'){assert.equal(loaded.size,6);assert.ok(loaded.has('canonical-events.json'));assert.equal(await page.evaluate(()=>state.canonicalEvents&&state.canonicalEvents.schema),'canonical-radar-events/v1');assert.ok(!loaded.has('models.json'));assert.ok(!loaded.has('unified-rankings.json'))}if(view==='rankings')assert.deepEqual([...loaded],['unified-rankings.json']);page.off('request',capture);
    console.log('DATA '+label+' '+view+' '+loaded.size+' requests');
   });
+  await check('Muse release cards open access timelines',async()=>{
+   for(const [category,family,version] of [['video','muse-video','muse-video-2'],['image','muse-image','muse-image-2']]){
+    await page.goto(base+'?view=today&category='+category+'&days=30',{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>state.dataReady);
+    await page.locator('[data-model-open="'+family+'"][data-model-version="'+version+'"]').first().click();
+    const panel=page.getByRole('dialog');
+    const timeline=panel.locator('[data-version-id="'+version+'"] .model-access-timeline');
+    await timeline.waitFor();
+    assert.equal(await timeline.locator('time[datetime="2026-12-16"]').count(),6);
+    assert.match(await timeline.innerText(),/Higgsfield/);
+    assert.match(await timeline.innerText(),/Meta Model API/);
+    assert.match(await timeline.innerText(),/fal API/);
+    const fit=await timeline.evaluate(el=>({width:el.clientWidth,scroll:el.scrollWidth}));
+    assert.ok(fit.scroll<=fit.width+2,'model access timeline overflows '+JSON.stringify(fit));
+   }
+  });
   await check('shot blocking creator entry points',async()=>{
    await page.goto(base+'?view=overview',{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>state.dataReady);
