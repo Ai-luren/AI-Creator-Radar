@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-17T16:48:35+00:00",
+  "checkedAt": "2026-12-17T17:33:09+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4762,12 +4762,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-17T16:48:35+00:00",
       "lastSuccessAt": "2026-12-17T16:48:35+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T22:48:35.737760+00:00"
+      "nextAttemptAt": "2026-12-17T22:48:35.737760+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-entry",
@@ -8177,7 +8178,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-17T16:48:35+00:00",
+    "checkedAt": "2026-12-17T17:33:09+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9267,7 +9268,7 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-15T14:03:19+00:00",
+        "lastAttemptAt": "2026-12-17T17:33:09+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -9280,12 +9281,14 @@
           "selectedCreatorSignals": 1
         },
         "countsObservedAt": "2026-12-15T14:03:19+00:00",
-        "status": "observed",
+        "status": "unavailable",
         "lastSuccessAt": "2026-12-15T14:03:19+00:00",
-        "error": null,
-        "nextAttemptAt": "2026-12-16T02:03:19.541598+00:00",
+        "error": "HTTPError",
+        "nextAttemptAt": "2026-12-17T21:33:09.024363+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-6772ec39cf9ed0b1\""
+        "etag": "W/\"v1-items-6772ec39cf9ed0b1\"",
+        "errorCode": "server-error",
+        "httpStatus": 522
       },
       {
         "id": "gemini-app-aipick",
@@ -9349,10 +9352,10 @@
         "modelVersionId": "pixverse-v7",
         "publisherCalendarDay": "2026-12-15",
         "queuedAt": "2026-12-16T02:46:42+00:00",
-        "lastAttemptAt": "2026-12-17T11:03:28+00:00",
+        "lastAttemptAt": "2026-12-17T17:33:09+00:00",
         "counts": {
-          "items": 8,
-          "wechatOriginalLinks": 5,
+          "items": 9,
+          "wechatOriginalLinks": 6,
           "otherOriginalLinks": 3,
           "missingOriginalLinks": 0,
           "exactTitleMatches": 7,
@@ -9374,13 +9377,13 @@
             "ShotLab": 0
           }
         },
-        "countsObservedAt": "2026-12-16T22:33:16+00:00",
+        "countsObservedAt": "2026-12-17T17:33:09+00:00",
         "queryLaneVersion": 3,
-        "status": "unchanged",
-        "etag": "W/\"v1-items-2ec9b9d9f379ded9\"",
-        "lastSuccessAt": "2026-12-17T11:03:28+00:00",
+        "status": "observed",
+        "etag": "W/\"v1-items-60e7179f7a704cc6\"",
+        "lastSuccessAt": "2026-12-17T17:33:09+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-17T17:03:28.053540+00:00"
+        "nextAttemptAt": "2026-12-18T05:33:09.024363+00:00"
       },
       {
         "id": "model-watch-48444809857ecdc3c286-aihot",
@@ -9512,26 +9515,26 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-17T16:48:35+00:00",
-      "nextAttemptAt": "2026-12-17T17:13:35.737760+00:00"
+      "lastSuccessAt": "2026-12-17T17:33:09+00:00",
+      "nextAttemptAt": "2026-12-17T17:58:09.024363+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 2,
+        "consecutiveFailures": 3,
         "error": "HTTPError",
         "lastSuccessAt": "2026-12-17T12:18:05+00:00",
-        "nextAttemptAt": "2026-12-17T16:48:36.967331+00:00",
+        "nextAttemptAt": "2026-12-17T21:33:09.024363+00:00",
         "errorCode": "server-error",
         "httpStatus": 522
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-17T16:48:35+00:00",
-        "nextAttemptAt": "2026-12-17T17:13:35.737760+00:00"
+        "lastSuccessAt": "2026-12-17T17:33:09+00:00",
+        "nextAttemptAt": "2026-12-17T17:58:09.024363+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -10117,48 +10120,6 @@
             "timestamp": "2026-12-16T21:15:00.000Z",
             "story": true,
             "description": ""
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "Google DeepMind 发布 Gemini Decision 2 决策模型",
-          "summary": "据报道，Google DeepMind 团队正式发布了全新的 Gemini Decision 2 决策模型，旨在提升 AI 在复杂逻辑场景下的决策能力。",
-          "members": [
-            "AIPick:rlqh7xkuyjwhqngf67gnz5m69"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:rlqh7xkuyjwhqngf67gnz5m69",
-            "provider": "AIPick",
-            "itemId": "rlqh7xkuyjwhqngf67gnz5m69",
-            "title": "Google DeepMind 发布 Gemini Decision 2 决策模型",
-            "url": "https://aipick.news/story/3dd2de98-313b-45f0-971e-f13c54d3af78",
-            "timestamp": "2026-12-16T13:08:26.000Z",
-            "story": true,
-            "description": ""
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "Anthropic 数学家借助 Claude 完成数学猜想证明引发争议",
-          "summary": "据上游摘要，Anthropic 数学家 Alpöge 借助 Claude 完成了 41 项数学猜想证明，虽通过了 Lean 独立验证，但因代码混淆问题遭到数学界谴责。",
-          "members": [
-            "AIHOT:xqoqgfsws929v0tsa08ptujm6"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIHOT:xqoqgfsws929v0tsa08ptujm6",
-            "provider": "AIHOT",
-            "itemId": "xqoqgfsws929v0tsa08ptujm6",
-            "title": "Anthropic 数学家 Alpöge 借助 Claude 完成的 41 项猜想证明通过 Lean 独立验证，但因代码混淆遭数学界谴责",
-            "url": "https://www.ithome.com/1/043/583.htm",
-            "timestamp": "2026-12-17T09:29:15.180Z",
-            "story": false,
-            "description": "MIT 数学家 Andrew Sutherland 独立验证了 Anthropic 数学家 Levent Alpöge 及匿名同事借助 Claude 完成的 41 项数学命题证明，涉及 abc 猜想、扩展黎曼猜想、Vojta 猜想等，15 个 Lean 工程共 14577554 行代码，全部通过 Lean 内核及多个独立检查器验证。"
           }
         ]
       },
@@ -19337,7 +19298,7 @@
   ],
   "summary": {
     "configuredSources": 36,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 32
@@ -19346,12 +19307,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "awaiting-aggregate": 1,
-      "interval-cooldown": 16,
+      "interval-cooldown": 17,
       "navigation-only": 14,
-      "read-success": 1,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -19360,13 +19320,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-17T16:48:41+00:00",
+    "checkedAt": "2026-12-17T17:33:26+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-17T11:32:40+00:00",
-        "itemsValidatedAt": "2026-12-17T16:48:00+00:00",
+        "fetchedAt": "2026-12-17T17:32:39+00:00",
+        "itemsValidatedAt": "2026-12-17T17:32:39+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -19374,8 +19334,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-17T16:48:00+00:00",
-        "itemsValidatedAt": "2026-12-17T16:48:00+00:00",
+        "fetchedAt": "2026-12-17T17:32:39+00:00",
+        "itemsValidatedAt": "2026-12-17T17:32:39+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19452,12 +19412,12 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 8,
+        "originalCount": 7,
         "providers": [
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 5,
+        "hotSourceMentionCount": 4,
         "status": "original-observed"
       },
       {
@@ -19477,7 +19437,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 0,
+        "hotSourceMentionCount": 1,
         "status": "original-observed"
       },
       {
@@ -19502,7 +19462,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 9,
+        "originalCount": 8,
         "providers": [
           "AIHOT"
         ],
