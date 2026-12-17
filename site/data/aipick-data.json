@@ -6,13 +6,82 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-17T16:02:32+00:00",
-  "checkedAt": "2026-12-17T16:02:32+00:00",
+  "fetchedAt": "2026-12-17T16:48:00+00:00",
+  "checkedAt": "2026-12-17T16:48:00+00:00",
   "etags": {
-    "items": "W/\"v1-items-34f0ccee98280b7b\"",
-    "hotTopics": "W/\"v1-hot-8e5f7394473b86dd\""
+    "items": "W/\"v1-items-88181ac02be13019\"",
+    "hotTopics": "W/\"v1-hot-7f7cf928572498ad\""
   },
   "items": [
+    {
+      "id": "cm3pzfb17jsa3vl28jsd7vyek",
+      "title": "AWS 推出 SageMaker AI optimizer，用 AI 智能体引导模型微调与托管",
+      "originalTitle": "From baseline to best model: Customizing and hosting models with SageMaker AI optimizer",
+      "summary": "Amazon SageMaker AI 推出 SageMaker AI optimizer，这是一个由 AI 智能体引导的体验，用户描述任务和质量标准后，智能体提出计划、测试 Amazon Bedrock 与 SageMaker JumpStart 的现成模型，并尝试提示词优化到微调的实验，每一步创建资源或产生费用都需用户批准。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/cm3pzfb17jsa3vl28jsd7vyek",
+        "original": "https://aws.amazon.com/blogs/machine-learning/from-baseline-to-best-model-customizing-and-hosting-models-with-sagemaker-ai-optimizer/"
+      },
+      "publishedAt": "2026-12-17T16:02:12.000Z",
+      "discoveredAt": "2026-12-17T16:10:50.987Z",
+      "category": "tip",
+      "score": 73,
+      "selected": true,
+      "reason": "客服主管可用模拟工单演示让 SageMaker AI optimizer 先跑基线模型、再微调并部署，逐项核对准确率是否达标和实例小时成本。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/cm3pzfb17jsa3vl28jsd7vyek"
+      }
+    },
+    {
+      "id": "x5zc3vb8ja9pwb82rkxz5mucu",
+      "title": "AWS 详解大模型跨 GPU 节点推理的切分方式",
+      "originalTitle": "Where to split large models across GPU nodes, Part 2: Inference",
+      "summary": "AWS 博客给出大模型跨 GPU 节点推理的五步决策路径，覆盖复制、流水线并行、专家并行、预填充与解码分离以及副本就近调度。实测中，DeepSeek-V3 单节点输出达到最佳双节点布局的 98%，Kimi K2 跨节点流水线并行比 TP 16 每 token 耗时少 39%。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/x5zc3vb8ja9pwb82rkxz5mucu",
+        "original": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-2-inference/"
+      },
+      "publishedAt": "2026-12-17T16:07:06.000Z",
+      "discoveredAt": "2026-12-17T16:10:50.938Z",
+      "category": "tip",
+      "score": 61,
+      "selected": true,
+      "reason": "技术负责人可用两节点部署的实测数据，演示模型放不下时如何选流水线并行或预填充解码分离，并核对每 token 延迟差异。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/x5zc3vb8ja9pwb82rkxz5mucu"
+      }
+    },
+    {
+      "id": "q8eslxrgtp1hwu7eze1e1fi7b",
+      "title": "AWS 详解多 GPU 节点大模型训练如何切分模型",
+      "originalTitle": "Where to split large models across GPU nodes, Part 1: Training",
+      "summary": "AWS 博客给出多节点训练的五步工作流，核心是确认 NCCL 走 EFA、读取节点网络拓扑、把张量并行留在节点内，并让数据与流水线并行跨节点。在 p5en.48xlarge 两节点上，TP 8 节点内加 DP 2 跨节点达到 74,659 tokens/s，而 TP 16 跨节点损失 47% 吞吐，其中大部分来自更细的切分而非网络。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/q8eslxrgtp1hwu7eze1e1fi7b",
+        "original": "https://aws.amazon.com/blogs/machine-learning/where-to-split-large-models-across-gpu-nodes-part-1-training/"
+      },
+      "publishedAt": "2026-12-17T16:07:20.000Z",
+      "discoveredAt": "2026-12-17T16:10:50.772Z",
+      "category": "tip",
+      "score": 62,
+      "selected": true,
+      "reason": "技术负责人可用两节点训练配置对比演示张量并行跨节点与节点内的吞吐差异，并核对 NCCL 是否走 EFA。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/q8eslxrgtp1hwu7eze1e1fi7b"
+      }
+    },
     {
       "id": "s93tzsbjkj7dyf90ylovnv3v8",
       "title": "Deepgram 讲解如何为客服语音 Agent 选择音色",
@@ -290,6 +359,29 @@
       }
     },
     {
+      "id": "kypzbih1yx5o1c9v00ud8wtx6",
+      "title": "用千问工作助理把全年工作记录整理成年终总结网页",
+      "originalTitle": "年终总结邪修大法！用千问工作助理手拿把掐～#千问帮我 #千问绝了这都可以 #千问Go #千问工作助理",
+      "summary": "作者演示用千问工作助理整理年终汇报，切换千问 Go 模式后把全年工作记录、周报、月报和直播复盘材料丢进去，输入指令即可生成带封面、年度概览、核心成果和数据看板的年终总结网页。作者还让千问把全年每月的场次、GMV、转化率、客单价做成对比表嵌入网页，并可通过手机连接本地电脑远程修改页面、发送文件。",
+      "source": {
+        "name": "抖音 · 办公搜「千问办公项目周报」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/kypzbih1yx5o1c9v00ud8wtx6",
+        "original": "https://www.douyin.com/video/7719872741763225257"
+      },
+      "publishedAt": "2026-12-17T04:00:43.000Z",
+      "discoveredAt": "2026-12-17T16:09:52.470Z",
+      "category": "tip",
+      "score": 60,
+      "selected": true,
+      "reason": "用模拟的全年周报和直播复盘材料，演示千问工作助理生成年终总结网页，再逐页核对数据看板和对比表是否与原始记录一致。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/kypzbih1yx5o1c9v00ud8wtx6"
+      }
+    },
+    {
       "id": "fbmomden2m3v1wbp4khheifyo",
       "title": "Google 推出 Outbreak Resilience 计划，将 Google Earth AI 用于疾病暴发预警",
       "originalTitle": "Building planetary resilience against disease outbreaks",
@@ -356,6 +448,29 @@
       "attribution": {
         "name": "AIPick",
         "url": "https://aipick.news/items/mpigmdrtm5xxhaahugnhendy4"
+      }
+    },
+    {
+      "id": "slyj17rzgfg17vviks53wgoa7",
+      "title": "OpenAI 实录：泰德夫妇用 ChatGPT 给 3 家小店做对账、调价和排班",
+      "originalTitle": "OpenAI 官方实录：美国大叔泰德夫妇经营 3 家三明治和肉桂卷小店，直接把 ChatGPT 当成后台大管家。过去每月 3 家店现金对账要熬 3 小时，现在把流水喂给 GPT 核对，5 到 10 分钟就能搞定，耗时直降 94%；以前菜单调价要对比原料成本和竞品、足足忙 5 天，如今 1 到 2 小时就能出表；靠它优化排班与算工资，一年还能帮门店多省出 5 万到 10 万美元现金流。别再只拿 AI 闲聊了，你平时用它帮你省下多少时间？ #ChatGPT #OpenAI #AI工具 #副业赚钱 #降本增效",
+      "summary": "OpenAI 官方实录介绍，美国泰德夫妇经营 3 家三明治和肉桂卷小店，把 ChatGPT 当作后台助手。过去每月 3 家店现金对账要 3 小时，把流水交给 GPT 核对后 5 到 10 分钟完成，耗时下降 94%；菜单调价从 5 天缩短到 1 到 2 小时出表，优化排班与算工资一年可多省 5 万到 10 万美元现金流。",
+      "source": {
+        "name": "抖音 · 办公搜「ChatGPT经营分析」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/slyj17rzgfg17vviks53wgoa7",
+        "original": "https://www.douyin.com/video/7720053435953864034"
+      },
+      "publishedAt": "2026-12-16T23:50:37.000Z",
+      "discoveredAt": "2026-12-17T16:09:50.444Z",
+      "category": "tip",
+      "score": 58,
+      "selected": true,
+      "reason": "财务或门店主管可用模拟流水演示让 ChatGPT 核对三家店现金对账，再对照人工耗时记录差异。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/slyj17rzgfg17vviks53wgoa7"
       }
     },
     {
@@ -587,121 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/xqz0ab7kvl9vm89f8pu1sno5s"
       }
-    },
-    {
-      "id": "x9z9qcj5jd7g2aa5hs4x2o96p",
-      "title": "AWS 副总裁 Shawn Bice 详解 Trust in Depth 如何让智能体在规则内自主行动",
-      "originalTitle": "Trust in Depth at work: Let agents do more, on your terms",
-      "summary": "AWS 副总裁 Shawn Bice 介绍 Trust in Depth 框架，主张在智能体生命周期中用 Scope、Know、Bound、Observe 四个环节建立信任。",
-      "source": {
-        "name": "AWS Machine Learning Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/x9z9qcj5jd7g2aa5hs4x2o96p",
-        "original": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/"
-      },
-      "publishedAt": "2026-12-16T16:43:51.000Z",
-      "discoveredAt": "2026-12-16T16:54:11.347Z",
-      "category": "opinion",
-      "score": 67,
-      "selected": true,
-      "reason": "用航空公司改签案例演示如何把不可逆操作写成外部规则，再对比仅靠提示词约束时智能体先取消原订单的风险。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/x9z9qcj5jd7g2aa5hs4x2o96p"
-      }
-    },
-    {
-      "id": "yk5t4fwifczqhqoo81frrhejd",
-      "title": "Cohere 发布文档解析模型 Parse 5.1，支持语言从 9 种扩至 80 种",
-      "originalTitle": "Parse 5.1 — faster, smarter enterprise parsing in 80 languages.Dec 16, 20264 min read",
-      "summary": "Cohere 发布文档解析模型 Parse 5.1，支持语言从 9 种扩展到 80 种，新增中文、印地语、俄语、泰语等。在 12 项基准测试中平均得分 78.5，比 Parse 5.0 提升超过 9 分，在专用解析器中排名最高，仅次于 Claude Opus 5.5。",
-      "source": {
-        "name": "发布页 · Cohere"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/yk5t4fwifczqhqoo81frrhejd",
-        "original": "https://cohere.com/blog/parse-5-1"
-      },
-      "publishedAt": "2026-12-16T16:00:00.000Z",
-      "discoveredAt": "2026-12-16T16:49:12.580Z",
-      "category": "ai-models",
-      "score": 73,
-      "selected": true,
-      "reason": "法务或运营团队可用同一份扫描合同和表格照片，对比 Parse 5.1 与旧版输出的 Markdown，核对表格与中文识别是否更完整。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/yk5t4fwifczqhqoo81frrhejd"
-      }
-    },
-    {
-      "id": "lrzjei9gt2ool8l1len6by16m",
-      "title": "ChatGPT Skydive 演示用语音操控 Mac",
-      "originalTitle": "ChatGPT Skydive - Use Your Mac Just by Talking to It",
-      "summary": "Skill Leap AI 演示了 ChatGPT Skydive 如何通过语音操控 Mac，由 ChatGPT 在应用中点击和输入，用户只需口述指令。视频介绍了 Skydive 是什么、在 Mac 版 ChatGPT 桌面应用中如何找到它，以及它与 ChatGPT 原有 computer use 的对比，并展示了作者用它完成的六件事。OpenAI 称在相同模型下其反应速度快 17 倍。",
-      "source": {
-        "name": "Skill Leap AI"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/lrzjei9gt2ool8l1len6by16m",
-        "original": "https://www.youtube.com/watch?v=UAQsyKIem7w"
-      },
-      "publishedAt": "2026-12-16T16:12:52.000Z",
-      "discoveredAt": "2026-12-16T16:46:09.883Z",
-      "category": "ai-products",
-      "score": 58,
-      "selected": true,
-      "reason": "可演示用语音让 ChatGPT Skydive 在 Mac 上代点代打，并对照原有 computer use 记录同一任务的操作步骤与耗时。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/lrzjei9gt2ool8l1len6by16m"
-      }
-    },
-    {
-      "id": "qotxu6h8xwppnxoki8pcr9ytj",
-      "title": "Google 发布前沿网络安全模型 Gemini Titanium 并推出 Fairwind Beacon 分级",
-      "originalTitle": "Advancing frontier cyber defense with Gemini Titanium",
-      "summary": "Google 发布前沿网络安全模型 Gemini Titanium，通过新增的 Fairwind Beacon 分级向经审核的关键基础设施运营方、盟国政府和授权红队开放。",
-      "source": {
-        "name": "Google AI Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/qotxu6h8xwppnxoki8pcr9ytj",
-        "original": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
-      },
-      "publishedAt": "2026-12-16T16:00:00.000Z",
-      "discoveredAt": "2026-12-16T16:15:10.643Z",
-      "category": "ai-models",
-      "score": 78,
-      "selected": true,
-      "reason": "安全负责人可用模拟告警和漏洞清单演示 Gemini Titanium 的告警分流与根因分析，再逐条核对结论与人工判断的差异。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/qotxu6h8xwppnxoki8pcr9ytj"
-      }
-    },
-    {
-      "id": "rtm4cgenmg23nd8j09cm1jb30",
-      "title": "美国四州总检察长起诉 Alphabet、OpenAI、Anthropic 等公司，要求暂停高风险 AI 系统开发与发布",
-      "originalTitle": "State AGs say they don’t need new laws to rein in frontier AI",
-      "summary": "美国四个州的总检察长周三对 Alphabet、Google、OpenAI、Anthropic、Meta、SpaceX 以及阿里巴巴、DeepSeek、Moonshot AI、Z.ai 提起诉讼，主张无需新立法即可用现有法律约束前沿 AI。",
-      "source": {
-        "name": "TechCrunch · AI"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/rtm4cgenmg23nd8j09cm1jb30",
-        "original": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/"
-      },
-      "publishedAt": "2026-12-16T20:48:54.000Z",
-      "discoveredAt": "2026-12-16T21:19:12.505Z",
-      "category": "industry",
-      "score": 78,
-      "selected": true,
-      "reason": "合规负责人可梳理这份起诉书里的诉求清单，对照自家 AI 使用场景逐条标注可能涉及的公开披露与安全评估要求。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/rtm4cgenmg23nd8j09cm1jb30"
-      }
     }
   ],
   "hotTopics": [
@@ -718,9 +718,9 @@
         "original": "http://mp.weixin.qq.com/s?__biz=MzI0NzU1NzI5NQ==&mid=2247547416&idx=1&sn=3ba619cdd722d91745f82c55ea0d9c77&chksm=e879465a0e4fdcb4590474a049b671347ede259685a83a775b280fe15efd570bb324ab3708c9&scene=126&sessionid=0#rd",
         "story": "https://aipick.news/story/54672467-0743-4846-a84d-d555cc9ef39d"
       },
-      "sourceCount": 14,
+      "sourceCount": 15,
       "signalCount": 0,
-      "participantCount": 14,
+      "participantCount": 15,
       "sourceNames": [
         "抖音 · 话题 #即梦AI",
         "抖音 · 话题 #Seedance",
@@ -934,10 +934,8 @@
       "latestAt": "2026-12-16T13:08:26.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-17T16:02:32+00:00",
-  "hotTopicsValidatedAt": "2026-12-17T16:02:32+00:00",
-  "unchanged": [
-    "hotTopics"
-  ],
+  "itemsValidatedAt": "2026-12-17T16:48:00+00:00",
+  "hotTopicsValidatedAt": "2026-12-17T16:48:00+00:00",
+  "unchanged": [],
   "errors": []
 }
