@@ -2,13 +2,10 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-12-17T13:04:12+00:00",
-      "lastSuccessAt": "2026-12-17T12:18:16+00:00",
-      "status": "degraded",
-      "consecutiveFailures": 1,
-      "failureRunIds": [
-        "50059062357"
-      ]
+      "lastAttemptAt": "2026-12-17T13:33:16+00:00",
+      "lastSuccessAt": "2026-12-17T13:33:16+00:00",
+      "status": "healthy",
+      "consecutiveFailures": 0
     },
     "aihot-daily": {
       "lastAttemptAt": "2026-12-17T00:17:57+00:00",
@@ -23,8 +20,8 @@
       "consecutiveFailures": 0
     },
     "models-batch": {
-      "lastAttemptAt": "2026-12-17T13:04:12+00:00",
-      "lastSuccessAt": "2026-12-17T13:04:12+00:00",
+      "lastAttemptAt": "2026-12-17T13:33:16+00:00",
+      "lastSuccessAt": "2026-12-17T13:33:16+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -47,8 +44,8 @@
       "consecutiveFailures": 0
     },
     "aipick-selected": {
-      "lastAttemptAt": "2026-12-17T13:04:12+00:00",
-      "lastSuccessAt": "2026-12-17T13:04:12+00:00",
+      "lastAttemptAt": "2026-12-17T13:33:16+00:00",
+      "lastSuccessAt": "2026-12-17T13:33:16+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     }
@@ -586,20 +583,23 @@
           "trigger": "workflow_dispatch"
         }
       ],
-      "closedAt": null,
-      "lastFailedAt": "2026-12-17T13:04:12+00:00"
+      "closedAt": "2026-12-17T13:33:16+00:00",
+      "lastFailedAt": "2026-12-17T13:04:12+00:00",
+      "recoveryRunId": "50064742744",
+      "recoveryRunAttempt": "1",
+      "recoveryTrigger": "workflow_dispatch"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
   "incidentSummary": {
     "observedIncidents": 14,
-    "openIncidents": 1,
-    "closedIncidents": 13,
+    "openIncidents": 0,
+    "closedIncidents": 14,
     "scheduledRecoveries": 1,
-    "otherOrUnknownTriggerRecoveries": 12,
+    "otherOrUnknownTriggerRecoveries": 13,
     "leftCensoredIncidents": 0,
-    "scheduledRecoveryShareOfClosed": 0.07692307692307693,
-    "durationMeasured": 13,
+    "scheduledRecoveryShareOfClosed": 0.07142857142857142,
+    "durationMeasured": 14,
     "maxRecoverySeconds": 43962.0,
     "policy": "Observed workflow-level failure episodes only. A scheduled successful run proves scheduled recovery, not that the root cause was repaired without human intervention. Dispatch/push excluded from scheduled numerator; no denominator of independently adjudicated recoverable failures. Empty cohort is not 100%."
   }
