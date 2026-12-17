@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-17T01:47:58+00:00",
+  "checkedAt": "2026-12-17T02:18:39+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4036,14 +4036,14 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-17T01:47:58+00:00",
       "lastSuccessAt": "2026-12-17T01:47:58+00:00",
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-17T07:47:58.893857+00:00",
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -5421,18 +5421,17 @@
           "category": "app",
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-11-30T10:18:00+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-16T14:18:12+00:00",
-      "lastSuccessAt": "2026-12-16T14:18:12+00:00",
+      "checkedAt": "2026-12-17T02:18:39+00:00",
+      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T02:18:12.903690+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00"
     },
     {
       "id": "gemini-ios-us",
@@ -5474,17 +5473,27 @@
           "claimType": "first-party-store-version",
           "firstObservedAt": "2026-12-10T04:32:23+00:00",
           "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "visibleInLatestRead": false
+        },
+        "ios-1.2026.4970303-a5bf0a7864923eb5c17baad647d274eb191bfcea1b7da2f7d7d883204c8ea11b": {
+          "storeVersion": "1.2026.4970303",
+          "storeVersionReleasedAt": "2026-12-16T08:57:38+00:00",
+          "notesSha256": "a5bf0a7864923eb5c17baad647d274eb191bfcea1b7da2f7d7d883204c8ea11b",
+          "hasReleaseNotes": true,
+          "category": "app",
+          "claimType": "first-party-store-version",
+          "firstObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-16T14:18:12+00:00",
-      "lastSuccessAt": "2026-12-16T14:18:12+00:00",
+      "checkedAt": "2026-12-17T02:18:39+00:00",
+      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T02:18:12.903690+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00"
     },
     {
       "id": "gemini-app-updates",
@@ -6006,7 +6015,7 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         },
         "1fb937d1ca38df4cb11ab64aa4aa12d8dd67f1b08eb1ad242943de3293ac18b7": {
@@ -6021,18 +6030,17 @@
           "claimType": "first-party-plugin-release",
           "sourceUrl": "https://github.com/liblib-ai/marketplace/commit/4ac581c3cbdaa53d0d42df85c6bf62e45600bc5f",
           "firstObservedAt": "2026-11-28T07:36:49+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-16T14:18:12+00:00",
-      "lastSuccessAt": "2026-12-16T14:18:12+00:00",
+      "checkedAt": "2026-12-17T02:18:39+00:00",
+      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T02:18:12.903690+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00"
     },
     {
       "id": "higgsfield-skills-features",
@@ -6060,7 +6068,7 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/17",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         },
         "e94edc22bd4c58b595cce1519dffeb4dacdbc6dbfa6824f483caa1ac0284f7e2": {
@@ -6074,18 +6082,17 @@
           "claimType": "first-party-developer-change",
           "sourceUrl": "https://github.com/higgsfield-ai/skills/pull/15",
           "firstObservedAt": "2026-11-28T07:52:16+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-16T14:18:12+00:00",
-      "lastSuccessAt": "2026-12-16T14:18:12+00:00",
+      "checkedAt": "2026-12-17T02:18:39+00:00",
+      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T02:18:12.903690+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00"
     },
     {
       "id": "tapnow-agent-docs",
@@ -7024,11 +7031,11 @@
       "lastSuccessAt": "2026-12-17T01:47:58+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-17T07:47:58.893857+00:00",
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -7199,15 +7206,28 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "entries": {},
-      "checkedAt": "2026-12-16T14:18:12+00:00",
-      "lastSuccessAt": "2026-12-16T14:18:12+00:00",
+      "entries": {
+        "722a3cf4520ecc73b2900eee71bd96fe134e89728855e0a07166fa673c3f43fe": {
+          "featureName": "Google 推出最强大网络安全 AI 模型 Gemini Titanium，多家实验室担忧入侵风险",
+          "reportedBrand": "Gemini",
+          "reportPublishedAt": "2026-12-16T16:00:01+00:00",
+          "sourceUrl": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
+          "category": "app",
+          "claimType": "external-product-report",
+          "updateType": "discovery-report",
+          "productArea": "第三方报道",
+          "firstObservedAt": "2026-12-17T02:18:39+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
+          "visibleInLatestRead": true
+        }
+      },
+      "checkedAt": "2026-12-17T02:18:39+00:00",
+      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T02:18:12.903690+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7224,14 +7244,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-16T14:18:12+00:00",
-      "lastSuccessAt": "2026-12-16T14:18:12+00:00",
+      "checkedAt": "2026-12-17T02:18:39+00:00",
+      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T02:18:12.903690+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00"
     },
     {
       "id": "renoise-plugin-releases",
@@ -7781,7 +7800,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         },
         "431c48247ba698f32ef5cbfaa4e6c60803d3ee0b30ca1a972be81eb199d882ac": {
@@ -7793,7 +7812,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         },
         "15fa52386a6e23d5fd2dc20625d372f758da45a661eb4ffc5722536e9f2d117a": {
@@ -7805,7 +7824,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         },
         "164ed9fdd85c3561600615fbdbf46a4396563bc475e748daf80019f8348edf6f": {
@@ -7817,7 +7836,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         },
         "9e2594a2a64bc247072b57c3623f0ea86c732bbc14385c048f49ffaf1c12f2bc": {
@@ -7829,7 +7848,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         },
         "376b77c35b9dbab4668f85bdf6a2be79d697a73748577ca364771d43fea21a68": {
@@ -7841,7 +7860,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         },
         "487d60eb1f6b21230f4330ef68a9bdea5dfdd5edb5c91f32dbc3768ee70da1ce": {
@@ -7853,7 +7872,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         },
         "fe5a4340d719728dd8701fd7dc26d563877ead885f6b2f2aecef20182da174af": {
@@ -7865,18 +7884,17 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-29T10:08:26+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-16T14:18:12+00:00",
-      "lastSuccessAt": "2026-12-16T14:18:12+00:00",
+      "checkedAt": "2026-12-17T02:18:39+00:00",
+      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T02:18:12.903690+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00"
     },
     {
       "id": "renoise-plugin-docs",
@@ -7935,7 +7953,7 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.15；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         },
         "8d597a75760be307a6e9a6e4a8b0d551145790a6d2a5c940343dc78603442265": {
@@ -7952,7 +7970,7 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.12；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-11-29T14:04:04+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         },
         "40a5650f95de60e6612cc048c623417c70493ba62a5678c48b6c98e368e8add8": {
@@ -7969,18 +7987,17 @@
           "summaryZh": "Shotlab CLI 与 Skill 正式发行 1.0.17；日志未说明具体功能变化。",
           "summaryMethod": "official-version-only",
           "firstObservedAt": "2026-12-03T17:17:55+00:00",
-          "lastObservedAt": "2026-12-16T14:18:12+00:00",
+          "lastObservedAt": "2026-12-17T02:18:39+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-16T14:18:12+00:00",
-      "lastSuccessAt": "2026-12-16T14:18:12+00:00",
+      "checkedAt": "2026-12-17T02:18:39+00:00",
+      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T02:18:12.903690+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00"
     },
     {
       "id": "updream-home",
@@ -8111,7 +8128,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-17T01:47:58+00:00",
+    "checkedAt": "2026-12-17T02:18:39+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8512,27 +8529,27 @@
         "term": "LibTV",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-16T14:18:12+00:00",
+        "lastAttemptAt": "2026-12-17T02:18:39+00:00",
         "counts": {
-          "items": 13,
+          "items": 14,
           "wechatOriginalLinks": 7,
-          "otherOriginalLinks": 6,
+          "otherOriginalLinks": 7,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 13,
+          "exactTitleMatches": 14,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-16T14:18:12+00:00",
+        "countsObservedAt": "2026-12-17T02:18:39+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-16T14:18:12+00:00",
+        "lastSuccessAt": "2026-12-17T02:18:39+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-17T02:18:12.903690+00:00",
+        "nextAttemptAt": "2026-12-17T14:18:39.090519+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-cd04967715738e32\""
+        "etag": "W/\"v1-items-cf646805fb74bb03\""
       },
       {
         "id": "oiioii-aihot",
@@ -9444,8 +9461,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-17T01:47:58+00:00",
-      "nextAttemptAt": "2026-12-17T02:12:58.893857+00:00"
+      "lastSuccessAt": "2026-12-17T02:18:39+00:00",
+      "nextAttemptAt": "2026-12-17T02:43:39.090519+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -9459,8 +9476,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-17T01:47:58+00:00",
-        "nextAttemptAt": "2026-12-17T02:12:58.893857+00:00"
+        "lastSuccessAt": "2026-12-17T02:18:39+00:00",
+        "nextAttemptAt": "2026-12-17T02:43:39.090519+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -10100,6 +10117,35 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
+    {
+      "id": "31fd3a2e427b1f50eba9998917db8650870880ad2bcede91716f53b1c7845373",
+      "sourceId": "gemini-ios-us",
+      "sourceUrl": "https://apps.apple.com/us/app/id6477489729",
+      "kind": "store-version-or-notes-changed",
+      "observedAt": "2026-12-17T02:18:39+00:00",
+      "releaseDate": null,
+      "storeVersion": "1.2026.4970303",
+      "storeVersionReleasedAt": "2026-12-16T08:57:38+00:00",
+      "notesSha256": "a5bf0a7864923eb5c17baad647d274eb191bfcea1b7da2f7d7d883204c8ea11b",
+      "hasReleaseNotes": true,
+      "category": "app",
+      "claimType": "first-party-store-version"
+    },
+    {
+      "id": "21284909ad81836c099bdbc6989a68d202b50174022da14b37a3f73ce48ff84d",
+      "sourceId": "aiguanchao-featured",
+      "sourceUrl": "https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html",
+      "kind": "external-product-report",
+      "observedAt": "2026-12-17T02:18:39+00:00",
+      "releaseDate": null,
+      "featureName": "Google 推出最强大网络安全 AI 模型 Gemini Titanium，多家实验室担忧入侵风险",
+      "reportedBrand": "Gemini",
+      "reportPublishedAt": "2026-12-16T16:00:01+00:00",
+      "category": "app",
+      "claimType": "external-product-report",
+      "updateType": "discovery-report",
+      "productArea": "第三方报道"
+    },
     {
       "id": "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43",
       "sourceId": "higgsfield-changelog",
@@ -19155,7 +19201,7 @@
   ],
   "summary": {
     "configuredSources": 36,
-    "successfulThisRun": 2,
+    "successfulThisRun": 8,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 32
@@ -19164,13 +19210,13 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "awaiting-aggregate": 2,
-      "interval-cooldown": 14,
+      "interval-cooldown": 8,
       "navigation-only": 14,
-      "read-success": 2,
+      "read-success": 8,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 2,
-    "newObservedRecords": 0,
+    "attemptedDirectSources": 8,
+    "newObservedRecords": 2,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -19178,7 +19224,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-17T02:03:47+00:00",
+    "checkedAt": "2026-12-17T02:18:49+00:00",
     "window": "7d",
     "sources": [
       {
@@ -19192,8 +19238,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-17T01:47:38+00:00",
-        "itemsValidatedAt": "2026-12-17T01:47:38+00:00",
+        "fetchedAt": "2026-12-17T02:18:05+00:00",
+        "itemsValidatedAt": "2026-12-17T02:18:05+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
