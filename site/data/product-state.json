@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-17T07:03:14+00:00",
+  "checkedAt": "2026-12-17T07:48:10+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2284,12 +2284,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-17T06:18:22+00:00",
-      "lastSuccessAt": "2026-12-17T06:18:22+00:00",
+      "checkedAt": "2026-12-17T07:48:10+00:00",
+      "lastSuccessAt": "2026-12-17T07:48:10+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T07:18:22.313667+00:00",
+      "nextAttemptAt": "2026-12-17T08:48:10.355691+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5599,7 +5599,7 @@
             "providerRecordCreatedAt": "2026-12-15T20:32:31+00:00"
           },
           "firstSeenAt": "2026-12-15T21:18:36+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "tencent|tencent/hy3": {
           "product": {
@@ -5642,12 +5642,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-17T06:18:22+00:00",
-      "lastSuccessAt": "2026-12-17T06:18:22+00:00",
+      "checkedAt": "2026-12-17T07:48:10+00:00",
+      "lastSuccessAt": "2026-12-17T07:48:10+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T07:18:22.313667+00:00",
+      "nextAttemptAt": "2026-12-17T08:48:10.355691+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -6010,16 +6010,40 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-17T06:18:22+00:00",
-      "lastSuccessAt": "2026-12-17T06:18:22+00:00",
+      "checkedAt": "2026-12-17T07:48:10+00:00",
+      "lastSuccessAt": "2026-12-17T07:48:10+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T07:18:22.313667+00:00",
+      "nextAttemptAt": "2026-12-17T08:48:10.355691+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "d42f8fc7b0432aa0ceebaebab0a09db84b846d2ddd69ed9da431099401760854",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-17T07:48:10+00:00",
+      "productKey": "qwen|qwen/qwen3.8-flash-next",
+      "product": {
+        "providerId": "qwen",
+        "productId": "qwen/qwen3.8-flash-next",
+        "name": "Qwen: Qwen3.8 Flash Next",
+        "providerRecordCreatedAt": "2026-12-15T20:32:31+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "qwen",
+        "modelVersionId": "qwen3-8-flash-next"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "b5d89240d2f12523bdcff128e557cc86d0df3821658b9f969a3391891cc9f4ac",
       "sourceId": "openrouter-models",
@@ -8994,9 +9018,9 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 124,
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 125,
     "listedEntries": 553
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
