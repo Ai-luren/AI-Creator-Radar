@@ -6,13 +6,105 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-17T20:17:45+00:00",
-  "checkedAt": "2026-12-17T20:17:45+00:00",
+  "fetchedAt": "2026-12-17T21:03:07+00:00",
+  "checkedAt": "2026-12-17T21:03:07+00:00",
   "etags": {
-    "items": "W/\"v1-items-b771a30132fe7fa7\"",
-    "hotTopics": "W/\"v1-hot-c80043b7459ea159\""
+    "items": "W/\"v1-items-15d345edac44829e\"",
+    "hotTopics": "W/\"v1-hot-ffe6128742eefa98\""
   },
   "items": [
+    {
+      "id": "h8jkv9z15nz30udswehejb25n",
+      "title": "Anthropic 讲解企业如何起步迈向 AI 原生 SDLC",
+      "originalTitle": "The path to an AI-native SDLC: where and how to start",
+      "summary": "Anthropic 发布指南，讲解企业如何起步迈向 AI 原生 SDLC，建议先找出工作等待最久的环节，用一个团队修复后再推进下一环节。指南列出六项前置条件，包括团队每周在真实工作中使用 Claude Code、Agent 能读取代码库与工单系统、会话遥测接入现有监控，以及为 Agent 设定访问边界。",
+      "source": {
+        "name": "Claude 产品动态"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/h8jkv9z15nz30udswehejb25n",
+        "original": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start"
+      },
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "discoveredAt": "2026-12-17T20:58:20.225Z",
+      "category": "tip",
+      "score": 63,
+      "selected": true,
+      "reason": "研发负责人可用近三个月工单到上线耗时数据找出最长等待环节，再选一个团队按原文步骤试跑一次改动并对比基线。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/h8jkv9z15nz30udswehejb25n"
+      }
+    },
+    {
+      "id": "ivcce1i593rbf0c2v0tvsbp1z",
+      "title": "Anthropic 总结六支团队评估新模型的四条实践",
+      "originalTitle": "How to evaluate new models: four best practices from six teams",
+      "summary": "Anthropic 梳理了六支团队（交易公司、对冲基金、咨询公司和三家软件公司）评估新模型的做法，核心是四条实践：用真实工作任务和内部标准搭建评测，新模型上线时重测每个 effort 档位，除通过率外还记录耗时、成本与多次运行的一致性，并定期检查评测本身是否已饱和。",
+      "source": {
+        "name": "Claude 产品动态"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/ivcce1i593rbf0c2v0tvsbp1z",
+        "original": "https://claude.com/resources/articles/how-teams-evaluate-new-models"
+      },
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "discoveredAt": "2026-12-17T20:58:20.214Z",
+      "category": "tip",
+      "score": 69,
+      "selected": true,
+      "reason": "技术负责人可用团队真实任务搭一套小评测，对比新旧模型在不同 effort 下的准确率、token 与耗时，再定默认档位。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/ivcce1i593rbf0c2v0tvsbp1z"
+      }
+    },
+    {
+      "id": "yonvp3fnolavrcw6gyudavx2g",
+      "title": "Anthropic 向 Claude 平台开发者开放 Enterprise Frontier Safeguards 零数据保留公测",
+      "originalTitle": "Offer zero data retention with Enterprise Frontier Safeguards to your eligible customers",
+      "summary": "Anthropic 宣布 Enterprise Frontier Safeguards（EFS）零数据保留（ZDR）进入公测，在 Claude 平台构建产品的公司可为符合条件的客户提供该能力。",
+      "source": {
+        "name": "Claude 产品动态"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/yonvp3fnolavrcw6gyudavx2g",
+        "original": "https://claude.com/resources/articles/offer-zero-data-retention-with-enterprise-frontier-safeguards"
+      },
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "discoveredAt": "2026-12-17T20:58:20.198Z",
+      "category": "ai-products",
+      "score": 75,
+      "selected": true,
+      "reason": "合规负责人可用模拟客户请求演示 EFS ZDR 的存储归属与 Safety Case 复核流程，核对哪些数据留在客户侧、哪些需人工查看。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/yonvp3fnolavrcw6gyudavx2g"
+      }
+    },
+    {
+      "id": "g5v1tu96eq76ta1sjarnxyf9f",
+      "title": "Factory 在 Workstreams 中推出 Autoresearch 多智能体自主研究系统",
+      "originalTitle": "Introducing Autoresearch in Factory Workstreams",
+      "summary": "Factory 在 Workstreams 中推出 Autoresearch，这是一套面向自主多智能体研究的系统，通过 Automated Research & Discovery 和 Research 模板在桌面端与网页端可用。",
+      "source": {
+        "name": "Factory 产品与研究"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/g5v1tu96eq76ta1sjarnxyf9f",
+        "original": "https://factory.com/news/autoresearch"
+      },
+      "publishedAt": "2026-12-17T00:00:00.000Z",
+      "discoveredAt": "2026-12-17T20:50:20.350Z",
+      "category": "ai-products",
+      "score": 68,
+      "selected": true,
+      "reason": "研发负责人可用一次线上错误率优化演示 Autoresearch 如何设定指标与预算、并行跑实验并记录取舍，再核对哪些改动进入发布流程。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/g5v1tu96eq76ta1sjarnxyf9f"
+      }
+    },
     {
       "id": "geba8vroapgpxizlauilvnvu0",
       "title": "WorkBuddy 教程演示发票分类、自动打游戏与钉钉聊天提炼",
@@ -610,98 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/ircy3w9p4g1jimqhtawubgvuy"
       }
-    },
-    {
-      "id": "shy58k273n8r7k85w7mhyk19j",
-      "title": "实测 GPT-6.3 Astra 逆向还原打码截图，作者建议改用纯色遮盖",
-      "originalTitle": "GPT-6.3 Astra让打码这件事，从此再无意义。",
-      "summary": "作者实测 GPT-6.3 Astra 能逆向还原打了马赛克的微信聊天记录和股票持仓截图，还原结果与原始内容一致。它先复现马赛克生成过程，用未打码文字推算字体和取色规则，再逐格比对色块，并结合上下文与股票名单缩小候选范围。作者据此建议敏感内容能裁掉就裁掉，裁不掉就用纯色实心填充盖住。",
-      "source": {
-        "name": "公众号 · 数字生命卡兹克"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/shy58k273n8r7k85w7mhyk19j",
-        "original": "http://mp.weixin.qq.com/s?__biz=MzIyMzA5NjEyMA==&mid=2647689594&idx=1&sn=be1d584b199aa750ec01cd026a42d37b&chksm=f1935cc5067deb07cbf9ed464ceb1573c3f14aea0a5378d108b19dbdcf45c9c9e8520d821595&scene=126&sessionid=0#rd"
-      },
-      "publishedAt": "2026-12-16T21:19:01.000Z",
-      "discoveredAt": "2026-12-17T05:00:16.647Z",
-      "category": "opinion",
-      "score": 58,
-      "selected": true,
-      "reason": "行政或财务人员可用模拟的持仓截图演示打码信息被还原的过程，再对比纯色遮盖与马赛克两种处理方式。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/shy58k273n8r7k85w7mhyk19j"
-      }
-    },
-    {
-      "id": "h8a9wwdk26o9pnqvgclwx2bc2",
-      "title": "Claude Desktop 第三方版支持与受管 MCP 服务器互传文件",
-      "originalTitle": "You can now send and save files with managed MCP servers",
-      "summary": "Claude Desktop 第三方版现在可以把会话文件发送给 managedMcpServers 中的 HTTP 服务器，并保存这些服务器返回的文件，SSH 和 WSL 会话除外。",
-      "source": {
-        "name": "Claude · 发布说明"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/h8a9wwdk26o9pnqvgclwx2bc2",
-        "original": "https://claude.com/changelog/desktop-3p-mcp-file-transfers"
-      },
-      "publishedAt": "2026-12-16T15:21:43.000Z",
-      "discoveredAt": "2026-12-17T04:56:14.007Z",
-      "category": "ai-products",
-      "score": 62,
-      "selected": true,
-      "reason": "IT 管理员可用模拟文件演示 Claude Desktop 向受管 MCP 服务器发送文件并保存返回文件，再核对上传与下载开关是否按需开启。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/h8a9wwdk26o9pnqvgclwx2bc2"
-      }
-    },
-    {
-      "id": "c75wonnxfijrjkku6kgafgd7p",
-      "title": "PromptiFex 介绍开源语音助手 Open Ultron 的本地安装方法",
-      "originalTitle": "Your own Jarvis-style voice assistant, running on your PC for $0. 🎙️ Say the wake word and it answers in under a second. It opens Spotify, reads your emails, checks your calendar and even helps you fix a broken spreadsheet. It works offline, with no subscription and no credit card. Setup is simple: paste the instructions into Claude Code, add one free NVIDIA key, and you're done. Follow @promptifex for more free AI tools. 🚀 #AI #VoiceAssistant #OpenSource #FreeAI #AITools #Productivity #PromptiFex",
-      "summary": "PromptiFex 介绍开源语音助手 Open Ultron，称其运行在个人电脑上，说出唤醒词后不到一秒回应，可打开应用、读取邮件、查看日历，还能看屏幕协助排错。安装方式是把设置指南粘贴进 Claude Code 并添加一个免费的 NVIDIA key，作者称其可离线使用且无需订阅。",
-      "source": {
-        "name": "TikTok · 搜「ai tools」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/c75wonnxfijrjkku6kgafgd7p",
-        "original": "https://www.tiktok.com/@promptifexappofficial/video/7719955369497218318"
-      },
-      "publishedAt": "2026-12-16T17:30:16.000Z",
-      "discoveredAt": "2026-12-17T04:37:17.556Z",
-      "category": "ai-products",
-      "score": 52,
-      "selected": true,
-      "reason": "行政或助理岗可用模拟邮件和日程演示语音助手读取信息、打开应用，再核对它是否漏项或误操作。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/c75wonnxfijrjkku6kgafgd7p"
-      }
-    },
-    {
-      "id": "kypzbih1yx5o1c9v00ud8wtx6",
-      "title": "用千问工作助理把全年工作记录整理成年终总结网页",
-      "originalTitle": "年终总结邪修大法！用千问工作助理手拿把掐～#千问帮我 #千问绝了这都可以 #千问Go #千问工作助理",
-      "summary": "作者演示用千问工作助理整理年终汇报，切换千问 Go 模式后把全年工作记录、周报、月报和直播复盘材料丢进去，输入指令即可生成带封面、年度概览、核心成果和数据看板的年终总结网页。作者还让千问把全年每月的场次、GMV、转化率、客单价做成对比表嵌入网页，并可通过手机连接本地电脑远程修改页面、发送文件。",
-      "source": {
-        "name": "抖音 · 办公搜「千问办公项目周报」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/kypzbih1yx5o1c9v00ud8wtx6",
-        "original": "https://www.douyin.com/video/7719872741763225257"
-      },
-      "publishedAt": "2026-12-17T04:00:43.000Z",
-      "discoveredAt": "2026-12-17T16:09:52.470Z",
-      "category": "tip",
-      "score": 60,
-      "selected": true,
-      "reason": "用模拟的全年周报和直播复盘材料，演示千问工作助理生成年终总结网页，再逐页核对数据看板和对比表是否与原始记录一致。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/kypzbih1yx5o1c9v00ud8wtx6"
-      }
     }
   ],
   "hotTopics": [
@@ -718,9 +718,9 @@
         "original": "http://mp.weixin.qq.com/s?__biz=MzI0NzU1NzI5NQ==&mid=2247547416&idx=1&sn=3ba619cdd722d91745f82c55ea0d9c77&chksm=e879465a0e4fdcb4590474a049b671347ede259685a83a775b280fe15efd570bb324ab3708c9&scene=126&sessionid=0#rd",
         "story": "https://aipick.news/story/54672467-0743-4846-a84d-d555cc9ef39d"
       },
-      "sourceCount": 15,
+      "sourceCount": 17,
       "signalCount": 0,
-      "participantCount": 15,
+      "participantCount": 17,
       "sourceNames": [
         "抖音 · 话题 #即梦AI",
         "抖音 · 话题 #Seedance",
@@ -818,6 +818,30 @@
     },
     {
       "rank": 6,
+      "id": "vbvaqqvif56s89vwjrpdrqfcv",
+      "storyPublicId": "11fa20ac-d4b8-4263-8beb-ea0c134f4202",
+      "title": "Theoretically Media 用 Meta Muse Video 2 制作 AI 短片 CENSUS",
+      "source": {
+        "name": "TikTok · Rowan Cheung"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/vbvaqqvif56s89vwjrpdrqfcv",
+        "original": "https://www.tiktok.com/@rowancheung/video/7720311181654740255",
+        "story": "https://aipick.news/story/11fa20ac-d4b8-4263-8beb-ea0c134f4202"
+      },
+      "sourceCount": 4,
+      "signalCount": 0,
+      "participantCount": 4,
+      "sourceNames": [
+        "TikTok · Rowan Cheung",
+        "公众号 · 智东西",
+        "TechCrunch · AI",
+        "Theoretically Media"
+      ],
+      "latestAt": "2026-12-17T17:00:00.000Z"
+    },
+    {
+      "rank": 7,
       "id": "ucr77q2g2k0u0marsao7sfkl7",
       "storyPublicId": "eef255d7-6b77-47b4-83dd-9adb65c5f3a7",
       "title": "Google与FTC和解：支付10亿美元并允许学校关闭AI搜索功能",
@@ -841,7 +865,7 @@
       "latestAt": "2026-12-17T10:49:51.000Z"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "id": "v5wnl73v2bxazgzia3uhilm3k",
       "storyPublicId": "e70ed880-63c7-42d3-a003-233972945163",
       "title": "Google DeepMind 发布 Gemini Live 1 与 Duplex 1 实时对话模型",
@@ -865,7 +889,7 @@
       "latestAt": "2026-12-17T11:56:38.000Z"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "id": "a164dly7iozkq1hdr9sdcjey9",
       "storyPublicId": "6689b39f-a7b9-4bb1-b3cb-f34d1ecf2e1e",
       "title": "腾讯混元发布 Hy Image3.5，元宝等应用接入",
@@ -888,7 +912,7 @@
       "latestAt": "2026-12-17T07:35:53.000Z"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "id": "xcrydgc70io8ivx0x0jn4dva7",
       "storyPublicId": "10117dba-c2c2-40cd-b210-e25f1ccfd4e7",
       "title": "OpenAI 发布 6.3 Astra，演示多模态能力",
@@ -908,33 +932,10 @@
         "TikTok · 搜「chatgpt」"
       ],
       "latestAt": "2026-12-17T14:51:58.000Z"
-    },
-    {
-      "rank": 10,
-      "id": "b1scuv7w204jhuzel32ozmt81",
-      "storyPublicId": "09af5238-0d19-41d4-aee4-9814f02b1483",
-      "title": "即梦短剧工作室预告徐艺洋AI短剧12月17日上线",
-      "source": {
-        "name": "抖音 · 话题 #即梦AI"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/b1scuv7w204jhuzel32ozmt81",
-        "original": "https://www.douyin.com/video/7719844909909364006",
-        "story": "https://aipick.news/story/09af5238-0d19-41d4-aee4-9814f02b1483"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "抖音 · 话题 #即梦AI"
-      ],
-      "latestAt": "2026-12-16T10:41:37.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-17T20:17:45+00:00",
-  "hotTopicsValidatedAt": "2026-12-17T20:17:45+00:00",
-  "unchanged": [
-    "hotTopics"
-  ],
+  "itemsValidatedAt": "2026-12-17T21:03:07+00:00",
+  "hotTopicsValidatedAt": "2026-12-17T21:03:07+00:00",
+  "unchanged": [],
   "errors": []
 }

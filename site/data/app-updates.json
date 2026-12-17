@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-17T20:18:23+00:00",
+  "checkedAt": "2026-12-17T21:03:27+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4036,14 +4036,14 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-17T20:18:23+00:00",
       "lastSuccessAt": "2026-12-17T20:18:23+00:00",
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-18T02:18:23.525015+00:00",
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-changelog",
@@ -7060,11 +7060,11 @@
       "lastSuccessAt": "2026-12-17T20:18:23+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-18T02:18:23.525015+00:00",
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -8178,7 +8178,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-17T20:18:23+00:00",
+    "checkedAt": "2026-12-17T21:03:27+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9299,25 +9299,25 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-17T08:33:14+00:00",
+        "lastAttemptAt": "2026-12-17T21:03:27+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 2,
           "otherOriginalLinks": 28,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 28,
+          "exactTitleMatches": 29,
           "hasNextCursor": true,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-17T08:33:14+00:00",
+        "countsObservedAt": "2026-12-17T21:03:27+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-17T08:33:14+00:00",
+        "lastSuccessAt": "2026-12-17T21:03:27+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-17T20:33:14.893568+00:00",
+        "nextAttemptAt": "2026-12-18T09:03:27.155008+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-78230d2aa4ff966b\""
+        "etag": "W/\"v1-items-ad62cce9caed5789\""
       },
       {
         "id": "model-watch-4b6513ca88de3d2823a1-aihot",
@@ -9515,8 +9515,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-17T20:18:23+00:00",
-      "nextAttemptAt": "2026-12-17T20:43:23.525015+00:00"
+      "lastSuccessAt": "2026-12-17T21:03:27+00:00",
+      "nextAttemptAt": "2026-12-17T21:28:27.155008+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -9530,8 +9530,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-17T20:18:23+00:00",
-        "nextAttemptAt": "2026-12-17T20:43:23.525015+00:00"
+        "lastSuccessAt": "2026-12-17T21:03:27+00:00",
+        "nextAttemptAt": "2026-12-17T21:28:27.155008+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -19255,7 +19255,7 @@
   ],
   "summary": {
     "configuredSources": 36,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 32
@@ -19264,12 +19264,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "awaiting-aggregate": 1,
-      "interval-cooldown": 15,
+      "interval-cooldown": 17,
       "navigation-only": 14,
-      "read-success": 2,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 2,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -19278,7 +19277,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-17T20:33:34+00:00",
+    "checkedAt": "2026-12-17T21:03:32+00:00",
     "window": "7d",
     "sources": [
       {
@@ -19292,8 +19291,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-17T20:17:45+00:00",
-        "itemsValidatedAt": "2026-12-17T20:17:45+00:00",
+        "fetchedAt": "2026-12-17T21:03:07+00:00",
+        "itemsValidatedAt": "2026-12-17T21:03:07+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19305,7 +19304,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 6,
+        "originalCount": 5,
         "providers": [
           "AIPick"
         ],
@@ -19370,7 +19369,7 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 7,
+        "originalCount": 6,
         "providers": [
           "AIHOT",
           "AIPick"
@@ -19391,12 +19390,10 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 1,
-        "providers": [
-          "AIPick"
-        ],
-        "hotSourceMentionCount": 1,
-        "status": "original-observed"
+        "originalCount": 0,
+        "providers": [],
+        "hotSourceMentionCount": 2,
+        "status": "hot-mention-only"
       },
       {
         "id": "instagram",
