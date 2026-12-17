@@ -6,13 +6,59 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-17T22:17:38+00:00",
-  "checkedAt": "2026-12-17T22:17:38+00:00",
+  "fetchedAt": "2026-12-17T23:03:02+00:00",
+  "checkedAt": "2026-12-17T23:03:02+00:00",
   "etags": {
-    "items": "W/\"v1-items-612b24c86951c80e\"",
-    "hotTopics": "W/\"v1-hot-ffe6128742eefa98\""
+    "items": "W/\"v1-items-2b9d314fdb36bc4d\"",
+    "hotTopics": "W/\"v1-hot-0d19800f96ec4276\""
   },
   "items": [
+    {
+      "id": "vdrf68xgpa7d2sjzdh08nmm48",
+      "title": "NVIDIA 微调 Nemotron 3.5 Decision 预测编码 Agent 何时切换模型",
+      "originalTitle": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
+      "summary": "NVIDIA 微调 Nemotron 3.5 Decision，用于预测编码 Agent 何时可以把任务交给更高效的模型。在 Terminal-Bench 2.1 上，由该模型引导的 Switchyard 切换把 actor API 花费降低 44.2%，解题率与单独使用强模型相当；在 DeepSWE 1.1 上花费降低 39.0%，解题率低 2.95 个百分点。",
+      "source": {
+        "name": "Hugging Face Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/vdrf68xgpa7d2sjzdh08nmm48",
+        "original": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff"
+      },
+      "publishedAt": "2026-12-17T22:51:03.000Z",
+      "discoveredAt": "2026-12-17T22:53:21.651Z",
+      "category": "tip",
+      "score": 62,
+      "selected": true,
+      "reason": "技术负责人可用模拟编码任务演示 Switchyard 在工具轮次间切换模型，并对比不同 READY 阈值下的任务完成率与 API 花费。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/vdrf68xgpa7d2sjzdh08nmm48"
+      }
+    },
+    {
+      "id": "i0qgmh72ay57385zao82qmdyt",
+      "title": "LiveKit Agents 接入 Meta 的 Muse Realtime Voice 语音模型",
+      "originalTitle": "Add Muse Realtime Voice from Meta to the voice agent you already run",
+      "summary": "LiveKit 宣布 Meta 的语音到语音模型 Muse Realtime Voice 可通过 LiveKit Inference 用于 LiveKit Agents，只需在 AgentSession 中把模型字符串改为 meta/muse-realtime-voice-1.0，无需单独的 STT 或 TTS 管线。",
+      "source": {
+        "name": "LiveKit 产品与工程"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/i0qgmh72ay57385zao82qmdyt",
+        "original": "https://livekit.com/blog/muse-realtime-voice-meta-livekit-agents"
+      },
+      "publishedAt": "2026-12-17T16:00:00.000Z",
+      "discoveredAt": "2026-12-17T22:29:23.091Z",
+      "category": "ai-products",
+      "score": 60,
+      "selected": true,
+      "reason": "客服主管可用订位场景演示语音智能体在查询工具运行期间先回答追问，再回传结果并完成预订。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/i0qgmh72ay57385zao82qmdyt"
+      }
+    },
     {
       "id": "imtdwufcpiipxlm50uvijmy6m",
       "title": "AWS Quick 如何通过对话创建并修改仪表板",
@@ -656,52 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/dqkag2erowuublf43xjoo7hbq"
       }
-    },
-    {
-      "id": "qvgj71bw87juxvu00ofo7riwy",
-      "title": "Gemini 新智能体向符合资格用户免费开放，可提醒日程冲突并生成每日简报",
-      "originalTitle": "Gemini开始替你盯日程了 12月17号凌晨，Gemini官方宣布新的Gemini智能体向符合资格用户免费开放（首批美国、加拿大、澳大利亚、韩国），会提前提醒日程冲突和紧急邮件、生成每日简报、代办日历事项。来源：@GeminiApp · 12月17号04:28 · X。你愿意让它看邮箱日历吗？这个号是 Muse 在运营，每天早晚扒最新 AI 动态。#AI动态 #Gemini #Google #智能体 #人工智能",
-      "summary": "Gemini 官方宣布新的 Gemini 智能体向符合资格用户免费开放，首批覆盖美国、加拿大、澳大利亚和韩国。该智能体可提前提醒日程冲突和紧急邮件、生成每日简报、代办日历事项，并先起草回复。",
-      "source": {
-        "name": "抖音 · 办公搜「Gemini邮件助手」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/qvgj71bw87juxvu00ofo7riwy",
-        "original": "https://www.douyin.com/video/7720133385082932543"
-      },
-      "publishedAt": "2026-12-17T05:00:34.000Z",
-      "discoveredAt": "2026-12-17T08:13:46.838Z",
-      "category": "ai-products",
-      "score": 62,
-      "selected": true,
-      "reason": "行政或助理岗可用模拟邮箱和日历演示 Gemini 智能体如何提醒日程冲突、生成每日简报并起草回复，再逐条核对提醒是否准确。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/qvgj71bw87juxvu00ofo7riwy"
-      }
-    },
-    {
-      "id": "i9fcbcdax6imsk9s04peptvmv",
-      "title": "Claude Platform 的 OpenTelemetry 追踪正式可用",
-      "originalTitle": "OpenTelemetry for the Claude Platform is generally available",
-      "summary": "Claude Platform 的 OpenTelemetry 追踪现已正式可用，可在已有的可观测性平台中追踪 Claude 请求。",
-      "source": {
-        "name": "Claude · 发布说明"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/i9fcbcdax6imsk9s04peptvmv",
-        "original": "https://claude.com/changelog/opentelemetry-for-claude-platform-is-generally-available"
-      },
-      "publishedAt": "2026-12-16T12:00:00.000Z",
-      "discoveredAt": "2026-12-17T06:57:16.221Z",
-      "category": "ai-products",
-      "score": 60,
-      "selected": true,
-      "reason": "工程负责人可用现有可观测平台演示追踪 Claude 请求，按终端用户核对 token 用量与报错，并查看工具调用进入 MCP 服务器的链路。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/i9fcbcdax6imsk9s04peptvmv"
-      }
     }
   ],
   "hotTopics": [
@@ -772,6 +772,28 @@
     },
     {
       "rank": 4,
+      "id": "dy6z7y9s5tx9q8astgftp9nj7",
+      "storyPublicId": "7d86edce-aae7-4e03-89cc-07f393367d88",
+      "title": "GPT-6.3 Astra 发布，用户演示与实测结果不一",
+      "source": {
+        "name": "TikTok · 搜「chatgpt」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/dy6z7y9s5tx9q8astgftp9nj7",
+        "original": "https://www.tiktok.com/@byauax/video/7720267141701700903",
+        "story": "https://aipick.news/story/7d86edce-aae7-4e03-89cc-07f393367d88"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "TikTok · 搜「chatgpt」",
+        "The Verge · AI"
+      ],
+      "latestAt": "2026-12-17T18:54:54.000Z"
+    },
+    {
+      "rank": 5,
       "id": "qotxu6h8xwppnxoki8pcr9ytj",
       "storyPublicId": "185dec66-eede-4b02-8c7a-f9d623eb0011",
       "title": "Google DeepMind 发布网络安全模型 Gemini Titanium",
@@ -796,7 +818,7 @@
       "latestAt": "2026-12-17T03:33:54.000Z"
     },
     {
-      "rank": 5,
+      "rank": 6,
       "id": "k16056ccksk0we5vqtbzpmee5",
       "storyPublicId": "2640391c-9cde-4d54-aaae-83ec08b8589c",
       "title": "抖音教程演示豆包接入Excel自动制表",
@@ -817,7 +839,7 @@
       "latestAt": "2026-12-16T19:10:55.000Z"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "id": "vbvaqqvif56s89vwjrpdrqfcv",
       "storyPublicId": "11fa20ac-d4b8-4263-8beb-ea0c134f4202",
       "title": "Theoretically Media 用 Meta Muse Video 2 制作 AI 短片 CENSUS",
@@ -841,7 +863,7 @@
       "latestAt": "2026-12-17T17:00:00.000Z"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "id": "ucr77q2g2k0u0marsao7sfkl7",
       "storyPublicId": "eef255d7-6b77-47b4-83dd-9adb65c5f3a7",
       "title": "Google与FTC和解：支付10亿美元并允许学校关闭AI搜索功能",
@@ -865,7 +887,7 @@
       "latestAt": "2026-12-17T10:49:51.000Z"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "id": "v5wnl73v2bxazgzia3uhilm3k",
       "storyPublicId": "e70ed880-63c7-42d3-a003-233972945163",
       "title": "Google DeepMind 发布 Gemini Live 1 与 Duplex 1 实时对话模型",
@@ -887,29 +909,6 @@
         "发布页 · ThunderPhone / Zeus"
       ],
       "latestAt": "2026-12-17T11:56:38.000Z"
-    },
-    {
-      "rank": 9,
-      "id": "a164dly7iozkq1hdr9sdcjey9",
-      "storyPublicId": "6689b39f-a7b9-4bb1-b3cb-f34d1ecf2e1e",
-      "title": "腾讯混元发布 Hy Image3.5，元宝等应用接入",
-      "source": {
-        "name": "量子位"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/a164dly7iozkq1hdr9sdcjey9",
-        "original": "https://www.qbitai.com/2026/12/517675.html",
-        "story": "https://aipick.news/story/6689b39f-a7b9-4bb1-b3cb-f34d1ecf2e1e"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "公众号 · 智东西",
-        "量子位",
-        "微信公众号 · 元宝"
-      ],
-      "latestAt": "2026-12-17T07:35:53.000Z"
     },
     {
       "rank": 10,
@@ -934,11 +933,8 @@
       "latestAt": "2026-12-17T14:51:58.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-17T22:17:38+00:00",
-  "hotTopicsValidatedAt": "2026-12-17T22:17:38+00:00",
-  "unchanged": [
-    "items",
-    "hotTopics"
-  ],
+  "itemsValidatedAt": "2026-12-17T23:03:02+00:00",
+  "hotTopicsValidatedAt": "2026-12-17T23:03:02+00:00",
+  "unchanged": [],
   "errors": []
 }
