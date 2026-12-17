@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-17T05:33:30+00:00",
+  "checkedAt": "2026-12-17T06:18:22+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2284,12 +2284,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-17T04:48:12+00:00",
-      "lastSuccessAt": "2026-12-17T04:48:12+00:00",
+      "checkedAt": "2026-12-17T06:18:22+00:00",
+      "lastSuccessAt": "2026-12-17T06:18:22+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T05:48:12.951953+00:00",
+      "nextAttemptAt": "2026-12-17T07:18:22.313667+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -4921,16 +4921,6 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
-        "qwen|qwen/qwen3.8-flash-next": {
-          "product": {
-            "providerId": "qwen",
-            "productId": "qwen/qwen3.8-flash-next",
-            "name": "Qwen: Qwen3.8 Flash Next",
-            "providerRecordCreatedAt": "2026-12-15T20:32:31+00:00"
-          },
-          "firstSeenAt": "2026-12-15T21:18:36+00:00",
-          "missingChecks": 0
-        },
         "qwen|qwen/qwen3.8-max-0902": {
           "product": {
             "providerId": "qwen",
@@ -5601,6 +5591,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 2
         },
+        "qwen|qwen/qwen3.8-flash-next": {
+          "product": {
+            "providerId": "qwen",
+            "productId": "qwen/qwen3.8-flash-next",
+            "name": "Qwen: Qwen3.8 Flash Next",
+            "providerRecordCreatedAt": "2026-12-15T20:32:31+00:00"
+          },
+          "firstSeenAt": "2026-12-15T21:18:36+00:00",
+          "missingChecks": 1
+        },
         "tencent|tencent/hy3": {
           "product": {
             "providerId": "tencent",
@@ -5642,12 +5642,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-17T04:48:12+00:00",
-      "lastSuccessAt": "2026-12-17T04:48:12+00:00",
+      "checkedAt": "2026-12-17T06:18:22+00:00",
+      "lastSuccessAt": "2026-12-17T06:18:22+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T05:48:12.951953+00:00",
+      "nextAttemptAt": "2026-12-17T07:18:22.313667+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -6010,12 +6010,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-17T04:48:12+00:00",
-      "lastSuccessAt": "2026-12-17T04:48:12+00:00",
+      "checkedAt": "2026-12-17T06:18:22+00:00",
+      "lastSuccessAt": "2026-12-17T06:18:22+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T05:48:12.951953+00:00",
+      "nextAttemptAt": "2026-12-17T07:18:22.313667+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
@@ -8994,10 +8994,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
+    "successfulThisRun": 3,
     "newEvents": 0,
     "retainedEvents": 124,
-    "listedEntries": 554
+    "listedEntries": 553
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
