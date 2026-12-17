@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-17T15:18:20+00:00",
+  "checkedAt": "2026-12-17T16:03:23+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2284,12 +2284,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-17T14:48:53+00:00",
-      "lastSuccessAt": "2026-12-17T14:48:53+00:00",
+      "checkedAt": "2026-12-17T16:03:23+00:00",
+      "lastSuccessAt": "2026-12-17T16:03:23+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T15:48:53.915799+00:00",
+      "nextAttemptAt": "2026-12-17T17:03:23.969648+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5251,6 +5251,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "z-ai|z-ai/glm-5.2:batch": {
+          "product": {
+            "providerId": "z-ai",
+            "productId": "z-ai/glm-5.2:batch",
+            "name": "Z.ai: GLM 5.2 (batch)",
+            "providerRecordCreatedAt": "2026-06-16T17:45:30+00:00"
+          },
+          "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
         "z-ai|z-ai/glm-5.3": {
           "product": {
             "providerId": "z-ai",
@@ -5621,16 +5631,6 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 2
         },
-        "z-ai|z-ai/glm-5.2:batch": {
-          "product": {
-            "providerId": "z-ai",
-            "productId": "z-ai/glm-5.2:batch",
-            "name": "Z.ai: GLM 5.2 (batch)",
-            "providerRecordCreatedAt": "2026-06-16T17:45:30+00:00"
-          },
-          "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 2
-        },
         "z-ai|z-ai/glm-5.2:tee": {
           "product": {
             "providerId": "z-ai",
@@ -5642,12 +5642,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-17T14:48:53+00:00",
-      "lastSuccessAt": "2026-12-17T14:48:53+00:00",
+      "checkedAt": "2026-12-17T16:03:23+00:00",
+      "lastSuccessAt": "2026-12-17T16:03:23+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T15:48:53.915799+00:00",
+      "nextAttemptAt": "2026-12-17T17:03:23.969648+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -6010,16 +6010,40 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-17T14:48:53+00:00",
-      "lastSuccessAt": "2026-12-17T14:48:53+00:00",
+      "checkedAt": "2026-12-17T16:03:23+00:00",
+      "lastSuccessAt": "2026-12-17T16:03:23+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-17T15:48:53.915799+00:00",
+      "nextAttemptAt": "2026-12-17T17:03:23.969648+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "d091136241b076abb86e4d706b42d4796f44a2d2cef0606f02f2843aed5ab70b",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "reappeared-in-catalog",
+      "observedAt": "2026-12-17T16:03:23+00:00",
+      "productKey": "z-ai|z-ai/glm-5.2:batch",
+      "product": {
+        "providerId": "z-ai",
+        "productId": "z-ai/glm-5.2:batch",
+        "name": "Z.ai: GLM 5.2 (batch)",
+        "providerRecordCreatedAt": "2026-06-16T17:45:30+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "glm",
+        "modelVersionId": "5-2"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "d42f8fc7b0432aa0ceebaebab0a09db84b846d2ddd69ed9da431099401760854",
       "sourceId": "openrouter-models",
@@ -9018,10 +9042,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 125,
-    "listedEntries": 553
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 126,
+    "listedEntries": 554
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }

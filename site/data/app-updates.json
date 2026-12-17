@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-17T15:18:20+00:00",
+  "checkedAt": "2026-12-17T16:03:22+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -8178,7 +8178,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-17T15:18:20+00:00",
+    "checkedAt": "2026-12-17T16:03:22+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8523,7 +8523,7 @@
         "term": "TapNow",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-17T04:03:09+00:00",
+        "lastAttemptAt": "2026-12-17T16:03:22+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -8537,9 +8537,9 @@
         },
         "countsObservedAt": "2026-12-10T20:06:58+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-17T04:03:09+00:00",
+        "lastSuccessAt": "2026-12-17T16:03:22+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-17T16:03:09.761524+00:00",
+        "nextAttemptAt": "2026-12-18T04:03:22.921892+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9322,9 +9322,9 @@
         "term": "PixVerse V7",
         "label": "PixVerse V7",
         "provider": "AIHOT",
-        "priority": -10,
-        "intervalMinutes": 360,
-        "watchWindow": "primary-3d",
+        "priority": 10,
+        "intervalMinutes": 720,
+        "watchWindow": "followup-7d",
         "modelWatch": true,
         "modelFamilyId": "pixverse-v6",
         "modelVersionId": "pixverse-v7",
@@ -9342,9 +9342,9 @@
         "term": "PixVerse V7",
         "label": "PixVerse V7",
         "provider": "AIPick",
-        "priority": -10,
-        "intervalMinutes": 360,
-        "watchWindow": "primary-3d",
+        "priority": 10,
+        "intervalMinutes": 720,
+        "watchWindow": "followup-7d",
         "modelWatch": true,
         "modelFamilyId": "pixverse-v6",
         "modelVersionId": "pixverse-v7",
@@ -9513,8 +9513,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-17T15:18:20+00:00",
-      "nextAttemptAt": "2026-12-17T15:43:20.305923+00:00"
+      "lastSuccessAt": "2026-12-17T16:03:22+00:00",
+      "nextAttemptAt": "2026-12-17T16:28:22.921892+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -9528,8 +9528,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-17T15:18:20+00:00",
-        "nextAttemptAt": "2026-12-17T15:43:20.305923+00:00"
+        "lastSuccessAt": "2026-12-17T16:03:22+00:00",
+        "nextAttemptAt": "2026-12-17T16:28:22.921892+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -10048,38 +10048,21 @@
   },
   "semanticModelSummaries": {},
   "productDesignAnalysis": {
-    "6882441d36900e7a7130df98fe6fb2067b2821d907145c098c76e4d111925b51": {
+    "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43": {
       "version": 3,
       "input": {
-        "id": "6882441d36900e7a7130df98fe6fb2067b2821d907145c098c76e4d111925b51",
-        "day": "2026-12-11",
+        "id": "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43",
+        "day": "2026-12-12",
         "brand": "Higgsfield",
-        "title": "GPT-6.3 Astra",
+        "title": "Mirelo SFX 2.0",
         "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "Supercomputer 接入 OpenAI 的 GPT-6.3 Astra，面向网站、游戏和动画等复杂项目；日志确认的是 Higgsfield 接入，而非模型首发。"
+        "basis": "Mirelo SFX 2.0模型可分析上传视频的内容，并自动为其添加匹配的音效、环境音和背景音乐。"
       },
       "analysis": {
-        "id": "6882441d36900e7a7130df98fe6fb2067b2821d907145c098c76e4d111925b51",
-        "pain": "在复杂动画项目中，创作者难以在多模型Agent间保持角色一致性与逻辑连贯性，导致跨模型协作时出现视觉风格断层。",
-        "idea": "Renoise引入多模型路由Agent，自动将复杂叙事任务拆解并分配给最适配的视觉模型，确保跨场景的风格与角色一致性。",
-        "test": "对比基准组（手动切换模型）与实验组（Agent自动路由），测量角色一致性评分及完成复杂叙事场景所需的重绘次数。"
-      }
-    },
-    "5ecb09eeb83303704b9e5aa9d6f90f1b9830952dd101ed79bd130cedfe2c607d": {
-      "version": 3,
-      "input": {
-        "id": "5ecb09eeb83303704b9e5aa9d6f90f1b9830952dd101ed79bd130cedfe2c607d",
-        "day": "2026-12-11",
-        "brand": "Higgsfield",
-        "title": "Draft Mode is now a quality option in Seedance 2.5",
-        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "Seedance 2.5 的 480p 草稿并入画质菜单，不再是独立模型；可先低画质试片，再决定是否渲染高画质。"
-      },
-      "analysis": {
-        "id": "5ecb09eeb83303704b9e5aa9d6f90f1b9830952dd101ed79bd130cedfe2c607d",
-        "pain": "创作者在生成高分辨率视频时，因无法预判构图与动态效果，往往在渲染完成后才发现构图偏差，造成算力与时间浪费。",
-        "idea": "Renoise在视频生成工作流中集成低分辨率实时预览模式，允许用户在确认动态构图后再触发高分辨率最终渲染。",
-        "test": "对比基准组（直接生成4K）与实验组（先预览后生成），测量用户在最终渲染前的构图调整频率及总算力消耗差异。"
+        "id": "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43",
+        "pain": "视频生成后手动匹配音效与背景音乐的流程割裂，导致音画节奏对齐困难，影响叙事连贯性。",
+        "idea": "Renoise开发多模态音画同步Agent，根据视频内容自动生成并嵌入符合叙事节奏的音效与背景音乐轨道。",
+        "test": "对比基准组（人工手动配乐）与实验组（Agent自动配乐），测量音画节奏对齐的准确率及用户对音效匹配度的满意度评分。"
       }
     },
     "607f930c68fd00af2f665654ca0c14779718e9fa5e675a4f01e44cc331baf209": {
@@ -10098,23 +10081,6 @@
         "idea": "Renoise引入基于故事大纲的智能分镜Agent，自动规划镜头序列并锁定角色与场景的视觉一致性参数。",
         "test": "对比基准组（手动分镜）与实验组（Agent自动分镜），测量在相同大纲下，角色视觉一致性评分及分镜调整所需的时间。"
       }
-    },
-    "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43": {
-      "version": 3,
-      "input": {
-        "id": "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43",
-        "day": "2026-12-12",
-        "brand": "Higgsfield",
-        "title": "Mirelo SFX 2.0",
-        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "Mirelo SFX 2.0模型可分析上传视频的内容，并自动为其添加匹配的音效、环境音和背景音乐。"
-      },
-      "analysis": {
-        "id": "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43",
-        "pain": "视频生成后手动匹配音效与背景音乐的流程割裂，导致音画节奏对齐困难，影响叙事连贯性。",
-        "idea": "Renoise开发多模态音画同步Agent，根据视频内容自动生成并嵌入符合叙事节奏的音效与背景音乐轨道。",
-        "test": "对比基准组（人工手动配乐）与实验组（Agent自动配乐），测量音画节奏对齐的准确率及用户对音效匹配度的满意度评分。"
-      }
     }
   },
   "productAnalysisStatus": {
@@ -10129,11 +10095,96 @@
   },
   "semanticHotDigest": {
     "version": 2,
-    "attemptDay": "2026-12-17",
-    "fingerprint": "f3f2b3f4f754e0a08eba4c88d4c78685c72e17c05e025ff663221321e6fb515f",
+    "attemptDay": "2026-12-18",
+    "fingerprint": "5307bb204170389a409aebb2dd0813160fa1bf73d89fbb5a14c98bfa0e626c42",
     "requested": 16,
     "status": "generated",
-    "groups": []
+    "groups": [
+      {
+        "result": {
+          "title": "DeepSeek 发布 V4.1-Flash-1214 模型并开放权重",
+          "summary": "据上游摘要，DeepSeek 正式发布了 V4.1-Flash-1214 模型，并已向开发者社区开放了该模型的权重。",
+          "members": [
+            "AIPick:fw6idjmwndh1p2nvep3ddv8du"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIPick:fw6idjmwndh1p2nvep3ddv8du",
+            "provider": "AIPick",
+            "itemId": "fw6idjmwndh1p2nvep3ddv8du",
+            "title": "DeepSeek 发布 V4.1-Flash-1214 并开放权重",
+            "url": "https://aipick.news/story/91d485e3-80be-444d-9e5c-ba51d9cdb72f",
+            "timestamp": "2026-12-16T21:15:00.000Z",
+            "story": true,
+            "description": ""
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "Google DeepMind 发布 Gemini Decision 2 决策模型",
+          "summary": "据报道，Google DeepMind 团队正式发布了全新的 Gemini Decision 2 决策模型，旨在提升 AI 在复杂逻辑场景下的决策能力。",
+          "members": [
+            "AIPick:rlqh7xkuyjwhqngf67gnz5m69"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIPick:rlqh7xkuyjwhqngf67gnz5m69",
+            "provider": "AIPick",
+            "itemId": "rlqh7xkuyjwhqngf67gnz5m69",
+            "title": "Google DeepMind 发布 Gemini Decision 2 决策模型",
+            "url": "https://aipick.news/story/3dd2de98-313b-45f0-971e-f13c54d3af78",
+            "timestamp": "2026-12-16T13:08:26.000Z",
+            "story": true,
+            "description": ""
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "Anthropic 数学家借助 Claude 完成数学猜想证明引发争议",
+          "summary": "据上游摘要，Anthropic 数学家 Alpöge 借助 Claude 完成了 41 项数学猜想证明，虽通过了 Lean 独立验证，但因代码混淆问题遭到数学界谴责。",
+          "members": [
+            "AIHOT:xqoqgfsws929v0tsa08ptujm6"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIHOT:xqoqgfsws929v0tsa08ptujm6",
+            "provider": "AIHOT",
+            "itemId": "xqoqgfsws929v0tsa08ptujm6",
+            "title": "Anthropic 数学家 Alpöge 借助 Claude 完成的 41 项猜想证明通过 Lean 独立验证，但因代码混淆遭数学界谴责",
+            "url": "https://www.ithome.com/1/043/583.htm",
+            "timestamp": "2026-12-17T09:29:15.180Z",
+            "story": false,
+            "description": "MIT 数学家 Andrew Sutherland 独立验证了 Anthropic 数学家 Levent Alpöge 及匿名同事借助 Claude 完成的 41 项数学命题证明，涉及 abc 猜想、扩展黎曼猜想、Vojta 猜想等，15 个 Lean 工程共 14577554 行代码，全部通过 Lean 内核及多个独立检查器验证。"
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "报告称 12 亿美元 Nvidia 芯片经台湾走私至中国",
+          "summary": "据上游摘要，一份调查报告揭露了在 18 个月内，有价值约 12 亿美元的受限 Nvidia Blackwell Ultra 芯片通过空壳公司和伪造文件经台湾走私至中国。",
+          "members": [
+            "AIHOT:txs8eb9is1enjhuvsg45gpuht"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIHOT:txs8eb9is1enjhuvsg45gpuht",
+            "provider": "AIHOT",
+            "itemId": "txs8eb9is1enjhuvsg45gpuht",
+            "title": "报告揭露经台湾向中国走私 12 亿美元被禁 Nvidia Blackwell Ultra 芯片的管道",
+            "url": "https://the-decoder.com/reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwell-ultra-chips-to-china/",
+            "timestamp": "2026-12-17T10:27:01.000Z",
+            "story": false,
+            "description": "据 CBS News 审阅的外交电报，调查人员在 18 个月内记录了至少 12 亿美元芯片经台湾周边网络走私至中国，其中包括被全面禁运的 Nvidia Blackwell Ultra 处理器，交易商使用空壳公司、多层中间商和伪造数据中心货运文件规避管制。"
+          }
+        ]
+      }
+    ]
   },
   "propagationSources": {
     "windowDays": 30,
@@ -19309,13 +19360,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-17T15:18:25+00:00",
+    "checkedAt": "2026-12-17T16:03:29+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-17T11:32:40+00:00",
-        "itemsValidatedAt": "2026-12-17T15:17:48+00:00",
+        "itemsValidatedAt": "2026-12-17T16:02:31+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -19323,8 +19374,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-17T15:17:48+00:00",
-        "itemsValidatedAt": "2026-12-17T15:17:48+00:00",
+        "fetchedAt": "2026-12-17T16:02:32+00:00",
+        "itemsValidatedAt": "2026-12-17T16:02:32+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19500,7 +19551,7 @@
     "policy": "Distinct recent selected original-link pointers in available snapshots, not direct platform access, verified update facts or exhaustive coverage. Hot source-name mentions are separate; zero is no sample observation, not an outage."
   },
   "competitorGapDiagnostics": {
-    "day": "2026-12-17",
+    "day": "2026-12-18",
     "brands": [
       {
         "brand": "Higgsfield",
