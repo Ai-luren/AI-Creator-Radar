@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-17T07:48:03+00:00",
+  "checkedAt": "2026-12-17T08:33:14+00:00",
   "sources": [
     {
       "id": "jimeng",
@@ -4035,13 +4035,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-17T07:48:03+00:00",
       "lastSuccessAt": "2026-12-17T07:48:03+00:00",
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-17T13:48:03.053984+00:00",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "tapnow-changelog",
@@ -7043,10 +7043,10 @@
       "lastSuccessAt": "2026-12-17T07:48:03+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-17T13:48:03.053984+00:00",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-agent-docs",
@@ -8143,7 +8143,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-17T07:48:03+00:00",
+    "checkedAt": "2026-12-17T08:33:14+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -8964,29 +8964,27 @@
         "term": "Dreamina",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-15T19:33:21+00:00",
+        "lastAttemptAt": "2026-12-17T08:33:14+00:00",
         "counts": {
-          "items": 3,
+          "items": 1,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 3,
+          "otherOriginalLinks": 1,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 2,
+          "exactTitleMatches": 0,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-15T06:03:15+00:00",
-        "status": "unavailable",
-        "lastSuccessAt": "2026-12-15T06:03:15+00:00",
-        "error": "HTTPError",
-        "nextAttemptAt": "2026-12-15T20:33:21.719973+00:00",
+        "countsObservedAt": "2026-12-17T08:33:14+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-17T08:33:14+00:00",
+        "error": null,
+        "nextAttemptAt": "2026-12-17T20:33:14.893568+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-bf1e09da85ea1ddc\"",
-        "errorCode": "server-error",
-        "httpStatus": 522
+        "etag": "W/\"v1-items-45e22c3ca4253f6f\""
       },
       {
         "id": "dreamina-aipick",
@@ -9258,25 +9256,25 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-16T19:33:27+00:00",
+        "lastAttemptAt": "2026-12-17T08:33:14+00:00",
         "counts": {
-          "items": 28,
+          "items": 30,
           "wechatOriginalLinks": 2,
-          "otherOriginalLinks": 26,
+          "otherOriginalLinks": 28,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 26,
-          "hasNextCursor": false,
+          "exactTitleMatches": 28,
+          "hasNextCursor": true,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-16T19:33:27+00:00",
+        "countsObservedAt": "2026-12-17T08:33:14+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-16T19:33:27+00:00",
+        "lastSuccessAt": "2026-12-17T08:33:14+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-17T07:33:27.996282+00:00",
+        "nextAttemptAt": "2026-12-17T20:33:14.893568+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-85fb43c2d6e2b82f\""
+        "etag": "W/\"v1-items-78230d2aa4ff966b\""
       },
       {
         "id": "model-watch-4b6513ca88de3d2823a1-aihot",
@@ -9474,21 +9472,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-17T07:48:03+00:00",
-      "nextAttemptAt": "2026-12-17T08:13:03.053984+00:00"
+      "lastSuccessAt": "2026-12-17T08:33:14+00:00",
+      "nextAttemptAt": "2026-12-17T08:58:14.893568+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-17T07:48:03+00:00",
-        "nextAttemptAt": "2026-12-17T08:13:03.053984+00:00"
+        "lastSuccessAt": "2026-12-17T08:33:14+00:00",
+        "nextAttemptAt": "2026-12-17T08:58:14.893568+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-17T07:48:03+00:00",
-        "nextAttemptAt": "2026-12-17T08:13:03.053984+00:00"
+        "lastSuccessAt": "2026-12-17T08:33:14+00:00",
+        "nextAttemptAt": "2026-12-17T08:58:14.893568+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -19227,7 +19225,7 @@
   ],
   "summary": {
     "configuredSources": 36,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 21,
     "listedModels": 0,
     "reviewedObservations": 32
@@ -19235,13 +19233,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "awaiting-aggregate": 5,
+      "awaiting-aggregate": 7,
       "interval-cooldown": 11,
       "navigation-only": 14,
-      "read-success": 2,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 2,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -19250,13 +19247,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-17T08:06:15+00:00",
+    "checkedAt": "2026-12-17T08:33:25+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-17T02:47:49+00:00",
-        "itemsValidatedAt": "2026-12-17T07:47:43+00:00",
+        "itemsValidatedAt": "2026-12-17T08:32:50+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -19264,8 +19261,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-17T07:47:43+00:00",
-        "itemsValidatedAt": "2026-12-17T07:47:43+00:00",
+        "fetchedAt": "2026-12-17T08:32:50+00:00",
+        "itemsValidatedAt": "2026-12-17T08:32:50+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19277,7 +19274,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 3,
+        "originalCount": 4,
         "providers": [
           "AIPick"
         ],
@@ -19342,7 +19339,7 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 7,
+        "originalCount": 6,
         "providers": [
           "AIHOT",
           "AIPick"
@@ -19527,10 +19524,10 @@
         "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [
+          "AIHOT",
           "AIPick"
         ],
         "gaps": [
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
