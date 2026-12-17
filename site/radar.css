@@ -785,3 +785,11 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
 
 /* Decision text must remain readable under narrow layouts. */
 .overview-decision-panel .overview-panel-head>div:first-child{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.overview-decision-panel .overview-row p{display:block;overflow:visible;overflow-wrap:anywhere}
+
+.model-access-timeline{margin:12px 0;border-top:1px solid var(--line);padding-top:10px}
+.model-access-timeline h4{margin:0 0 7px;font-size:13px}
+.model-access-timeline ol{margin:0;padding:0;list-style:none}
+.model-access-timeline li{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px;padding:6px 0;align-items:baseline;font-size:12px}
+.model-access-timeline time{font-variant-numeric:tabular-nums;color:var(--muted)}
+.model-access-timeline li p{margin:2px 0 0;overflow-wrap:anywhere}
+.model-access-timeline a{color:var(--blue)}

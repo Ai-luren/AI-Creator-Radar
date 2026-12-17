@@ -15805,7 +15805,7 @@
     "homepage": "https://www.meta.ai/",
     "releaseUrl": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/",
     "note": "Meta 的图像生成与编辑模型，支持多参考图组合、精确编辑和迭代修图。",
-    "version": "Muse Image",
+    "version": "Muse Image / Muse Image 2",
     "region": "海外",
     "access": "闭源",
     "accessNote": "通过 Meta AI 托管产品使用；未核验到公开权重。",
@@ -15826,6 +15826,67 @@
         "leaderboardAliases": [],
         "status": "已发布",
         "note": "Meta 的图像生成与编辑模型，支持多参考图组合、精确编辑和迭代修图。"
+      },
+      {
+        "id": "muse-image-2",
+        "name": "Muse Image 2",
+        "status": "官方发布",
+        "region": "海外",
+        "access": "闭源",
+        "homepage": "https://muse.ai/",
+        "releaseUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+        "releaseDate": "2026-12-16",
+        "note": "图像生成、局部编辑与多图合成；在 Higgsfield 支持最多 10 张参考图，可输出 1K 或 2K。",
+        "releaseEvidence": {
+          "eventId": "official-meta-muse-image-2-20261216",
+          "publishedAt": "2026-12-16",
+          "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+          "sourceName": "Meta Research 官宣",
+          "evidenceType": "official-release",
+          "verifiedAt": "2026-12-17",
+          "summary": "图像生成、局部编辑与多图合成；在 Higgsfield 支持最多 10 张参考图，可输出 1K 或 2K。",
+          "access": "Muse 与 Higgsfield 提供创作入口；fal 提供试用和 API。Meta 直连 API 有地区限制。",
+          "category": "image",
+          "modelName": "Muse Image 2"
+        },
+        "accessTimeline": [
+          {
+            "kind": "platform",
+            "date": "2026-12-16",
+            "surface": "Muse",
+            "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+            "detail": "Meta 自家创作入口。"
+          },
+          {
+            "kind": "platform",
+            "date": "2026-12-16",
+            "surface": "Higgsfield",
+            "sourceUrl": "https://higgsfield.ai/zh/blog/muse-2-0-on-higgsfield",
+            "detail": "创作面板可选；使用账户和额度以平台为准。"
+          },
+          {
+            "kind": "platform",
+            "date": "2026-12-16",
+            "surface": "fal Playground",
+            "sourceUrl": "https://fal.ai/learn/devs/muse-image-2-and-muse-video-2",
+            "detail": "可在 Playground 试用。"
+          },
+          {
+            "kind": "api",
+            "date": "2026-12-16",
+            "surface": "Meta Model API",
+            "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+            "detail": "直连遵循 Meta 地区政策；中国大陆、香港及澳门不在允许范围内。",
+            "policyUrl": "https://dev.meta.ai/legal/geographic-use-policy"
+          },
+          {
+            "kind": "api",
+            "date": "2026-12-16",
+            "surface": "fal API",
+            "sourceUrl": "https://fal.ai/learn/devs/muse-image-2-and-muse-video-2",
+            "detail": "第三方托管端点，不代表 Meta 直连开放。"
+          }
+        ]
       }
     ],
     "legacyIds": [
@@ -22727,7 +22788,7 @@
     "name": "Muse Video",
     "vendor": "Meta Superintelligence Labs",
     "category": "video",
-    "version": "Preview",
+    "version": "Preview / Muse Video 2",
     "watched": true,
     "homepage": "https://www.meta.ai/",
     "releaseUrl": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl/",
@@ -22752,6 +22813,70 @@
         "leaderboardAliases": [],
         "status": "已发布",
         "note": "Meta 于 2026-07-07 预览的视频生成模型，支持原生音频；当时官方说明将逐步向创作者与 Meta AI 开放。"
+      },
+      {
+        "id": "muse-video-2",
+        "name": "Muse Video 2",
+        "status": "官方发布",
+        "region": "海外",
+        "access": "闭源",
+        "homepage": "https://muse.ai/",
+        "releaseUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+        "releaseDate": "2026-12-16",
+        "note": "可生成和编辑带原生音频的短片，支持延长已有镜头；Higgsfield 提供 4–30 秒、720p 和 21:9。 在 Higgsfield Arena 曾以 Black Swan 参与视频盲测。",
+        "releaseEvidence": {
+          "eventId": "official-meta-muse-video-2-20261216",
+          "publishedAt": "2026-12-16",
+          "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+          "sourceName": "Meta Research 官宣",
+          "evidenceType": "official-release",
+          "verifiedAt": "2026-12-17",
+          "summary": "可生成和编辑带原生音频的短片，支持延长已有镜头；Higgsfield 提供 4–30 秒、720p 和 21:9。",
+          "access": "Muse 与 Higgsfield 提供创作入口；fal 提供试用和 API。Meta 直连 API 有地区限制。",
+          "category": "video",
+          "modelName": "Muse Video 2"
+        },
+        "aliases": [
+          "Black Swan"
+        ],
+        "accessTimeline": [
+          {
+            "kind": "platform",
+            "date": "2026-12-16",
+            "surface": "Muse",
+            "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+            "detail": "Meta 自家创作入口。"
+          },
+          {
+            "kind": "platform",
+            "date": "2026-12-16",
+            "surface": "Higgsfield",
+            "sourceUrl": "https://higgsfield.ai/zh/blog/muse-2-0-on-higgsfield",
+            "detail": "创作面板可选；使用账户和额度以平台为准。"
+          },
+          {
+            "kind": "platform",
+            "date": "2026-12-16",
+            "surface": "fal Playground",
+            "sourceUrl": "https://fal.ai/learn/devs/muse-image-2-and-muse-video-2",
+            "detail": "可在 Playground 试用。"
+          },
+          {
+            "kind": "api",
+            "date": "2026-12-16",
+            "surface": "Meta Model API",
+            "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+            "detail": "直连遵循 Meta 地区政策；中国大陆、香港及澳门不在允许范围内。",
+            "policyUrl": "https://dev.meta.ai/legal/geographic-use-policy"
+          },
+          {
+            "kind": "api",
+            "date": "2026-12-16",
+            "surface": "fal API",
+            "sourceUrl": "https://fal.ai/learn/devs/muse-image-2-and-muse-video-2",
+            "detail": "第三方托管端点，不代表 Meta 直连开放。"
+          }
+        ]
       }
     ],
     "legacyIds": [
