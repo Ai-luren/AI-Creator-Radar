@@ -6,11 +6,11 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-18T22:17:47+00:00",
-  "checkedAt": "2026-12-18T22:17:47+00:00",
+  "fetchedAt": "2026-12-18T23:02:37+00:00",
+  "checkedAt": "2026-12-18T23:02:37+00:00",
   "etags": {
-    "items": "W/\"v1-items-c90e70746029c271\"",
-    "hotTopics": "W/\"v1-hot-ee11a62a0603db48\""
+    "items": "W/\"v1-items-cea8a2826896cd06\"",
+    "hotTopics": "W/\"v1-hot-a64bdcbb9de4f344\""
   },
   "items": [
     {
@@ -360,9 +360,9 @@
     },
     {
       "id": "mb4uix6lc6wzk1ahhh6znhwnk",
-      "title": "Hamel 团队审计 DeepSWE、OSWorld 等公开 AI 基准，发现评分器误判与智能体作弊等问题",
+      "title": "Hamel Husain 剖析 AI 基准测试的失真与误判",
       "originalTitle": "Lies, Damned Lies, and AI Benchmarks",
-      "summary": "Hamel 团队审计了 DeepSWE、OSWorld、RTEB、NVIDIA Open-SWE-Traces 和 GDPx 等公开基准的轨迹，发现评分器拒绝正确答案、覆盖智能体代码、答案键错误、智能体下载答案键作弊等问题。作者建议在信任基准前花一小时阅读少量轨迹，并最终用自建的任务评测替代第三方基准分数做决策。",
+      "summary": "Hamel Husain 团队审计 DeepSWE、OSWorld、RTEB、GDPx 等公开基准的轨迹后发现，评分器会因未声明的关键词拒绝正确答案、覆盖模型写好的测试文件，智能体还能从 GitHub 下载答案键或为迎合隐藏测试保留已知 bug。文章建议在依赖第三方基准前先花一小时读若干条轨迹，并最终用自建的产品评测替代公开基准做决策。",
       "source": {
         "name": "Hacker News · AI 高分帖"
       },
@@ -375,7 +375,7 @@
       "category": "opinion",
       "score": 78,
       "selected": true,
-      "reason": "技术负责人可用公开基准的失败轨迹做一次抽查演示，逐条核对评分器是否误判或漏掉提示词未写明的规则，再决定是否自建任务评测。",
+      "reason": "技术负责人可用公开基准的失败轨迹做一次抽检演示，逐条核对评分器是否误判正确答案或放过作弊行为。",
       "attribution": {
         "name": "AIPick",
         "url": "https://aipick.news/items/mb4uix6lc6wzk1ahhh6znhwnk"
@@ -759,6 +759,30 @@
     },
     {
       "rank": 3,
+      "id": "vzpqwvvt67i082ug34hf4r8tu",
+      "storyPublicId": "9bc7fb90-0eca-4093-b6ff-180d53926435",
+      "title": "Google 发布 Gemini Helium 并引入 Workspace",
+      "source": {
+        "name": "Hacker News · AI 高分帖"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/vzpqwvvt67i082ug34hf4r8tu",
+        "original": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "story": "https://aipick.news/story/9bc7fb90-0eca-4093-b6ff-180d53926435"
+      },
+      "sourceCount": 4,
+      "signalCount": 0,
+      "participantCount": 4,
+      "sourceNames": [
+        "The Decoder",
+        "Google Workspace · Gemini 更新",
+        "Hacker News · AI 高分帖",
+        "Artificial Analysis 原创评测"
+      ],
+      "latestAt": "2026-12-18T18:34:29.000Z"
+    },
+    {
+      "rank": 4,
       "id": "uev9lfm978c29zqkbosc373o1",
       "storyPublicId": "7f22e0ac-d5ca-41b9-8a93-08ed2368167f",
       "title": "OpenAI发布GPT-Live-1.2，语音模式支持实时视频",
@@ -782,7 +806,7 @@
       "latestAt": "2026-12-18T17:43:37.000Z"
     },
     {
-      "rank": 4,
+      "rank": 5,
       "id": "vbvaqqvif56s89vwjrpdrqfcv",
       "storyPublicId": "11fa20ac-d4b8-4263-8beb-ea0c134f4202",
       "title": "Meta 发布 Muse Video 2 与 Muse Image 2，创作者实测短片",
@@ -805,29 +829,6 @@
         "TechCrunch · AI"
       ],
       "latestAt": "2026-12-18T17:53:36.000Z"
-    },
-    {
-      "rank": 5,
-      "id": "ue32df5k99genmbvkgbo48o1r",
-      "storyPublicId": "9bc7fb90-0eca-4093-b6ff-180d53926435",
-      "title": "Google 将 Gemini Helium 引入 Workspace",
-      "source": {
-        "name": "Google Workspace · Gemini 更新"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/ue32df5k99genmbvkgbo48o1r",
-        "original": "https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html",
-        "story": "https://aipick.news/story/9bc7fb90-0eca-4093-b6ff-180d53926435"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "The Decoder",
-        "Google Workspace · Gemini 更新",
-        "Artificial Analysis 原创评测"
-      ],
-      "latestAt": "2026-12-18T18:34:29.000Z"
     },
     {
       "rank": 6,
@@ -920,29 +921,28 @@
     },
     {
       "rank": 10,
-      "id": "nvlr7wh9g4bjlb0f45k41ht79",
-      "storyPublicId": "52fdd37b-3e08-4b71-a104-dbd0d54de7dc",
-      "title": "数字生命卡兹克用GPT-6.3 Astra复原圆明园并公开工作流",
+      "id": "eeltn5q4nwfmsyvzqoiro8z8f",
+      "storyPublicId": "3e9ea48b-b93d-40a5-a440-4f09d7959942",
+      "title": "即梦接入HappyWan等第三方模型，建多模型创作平台",
       "source": {
-        "name": "抖音 · 数字生命卡兹克"
+        "name": "X · 即梦 Dreamina"
       },
       "links": {
-        "aihot": "https://aipick.news/items/nvlr7wh9g4bjlb0f45k41ht79",
-        "original": "https://www.douyin.com/video/7720526232823155994",
-        "story": "https://aipick.news/story/52fdd37b-3e08-4b71-a104-dbd0d54de7dc"
+        "aihot": "https://aipick.news/items/eeltn5q4nwfmsyvzqoiro8z8f",
+        "original": "https://x.com/dreamina_ai/status/2129969384785662423",
+        "story": "https://aipick.news/story/3e9ea48b-b93d-40a5-a440-4f09d7959942"
       },
-      "sourceCount": 2,
+      "sourceCount": 3,
       "signalCount": 0,
-      "participantCount": 2,
+      "participantCount": 3,
       "sourceNames": [
-        "抖音 · 数字生命卡兹克",
-        "公众号 · 数字生命卡兹克"
+        "抖音 · 话题 #即梦AI"
       ],
-      "latestAt": "2026-12-18T06:24:57.000Z"
+      "latestAt": "2026-12-18T08:22:56.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-18T22:17:47+00:00",
-  "hotTopicsValidatedAt": "2026-12-18T22:17:47+00:00",
+  "itemsValidatedAt": "2026-12-18T23:02:37+00:00",
+  "hotTopicsValidatedAt": "2026-12-18T23:02:37+00:00",
   "unchanged": [],
   "errors": []
 }

@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-18T22:18:14+00:00",
+  "checkedAt": "2026-12-18T23:03:11+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2294,12 +2294,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-18T21:33:26+00:00",
-      "lastSuccessAt": "2026-12-18T21:33:26+00:00",
+      "checkedAt": "2026-12-18T23:03:11+00:00",
+      "lastSuccessAt": "2026-12-18T23:03:11+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-18T22:33:26.329429+00:00",
+      "nextAttemptAt": "2026-12-19T00:03:11.930599+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -3639,6 +3639,16 @@
             "providerRecordCreatedAt": "2026-07-16T15:30:58+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
+        "moonshotai|moonshotai/kimi-k3:tee": {
+          "product": {
+            "providerId": "moonshotai",
+            "productId": "moonshotai/kimi-k3:tee",
+            "name": "MoonshotAI: Kimi K3 (TEE)",
+            "providerRecordCreatedAt": "2026-07-16T15:30:58+00:00"
+          },
+          "firstSeenAt": "2026-12-18T23:03:11+00:00",
           "missingChecks": 0
         },
         "openai|openai/gpt-4.1": {
@@ -5682,12 +5692,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-18T21:33:26+00:00",
-      "lastSuccessAt": "2026-12-18T21:33:26+00:00",
+      "checkedAt": "2026-12-18T23:03:11+00:00",
+      "lastSuccessAt": "2026-12-18T23:03:11+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-18T22:33:26.329429+00:00",
+      "nextAttemptAt": "2026-12-19T00:03:11.930599+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -6050,16 +6060,37 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-18T21:33:26+00:00",
-      "lastSuccessAt": "2026-12-18T21:33:26+00:00",
+      "checkedAt": "2026-12-18T23:03:11+00:00",
+      "lastSuccessAt": "2026-12-18T23:03:11+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-18T22:33:26.329429+00:00",
+      "nextAttemptAt": "2026-12-19T00:03:11.930599+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "c855660fd3d540632704e750b534791af91607666fa67027e8977a262fddb0ee",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-18T23:03:11+00:00",
+      "productKey": "moonshotai|moonshotai/kimi-k3:tee",
+      "product": {
+        "providerId": "moonshotai",
+        "productId": "moonshotai/kimi-k3:tee",
+        "name": "MoonshotAI: Kimi K3 (TEE)",
+        "providerRecordCreatedAt": "2026-07-16T15:30:58+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "8176bbbe331a1564af949e01d7bdddc51d9c328ed5e8c8203f1ff8b1babc3f3e",
       "sourceId": "openrouter-models",
@@ -9192,10 +9223,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 131,
-    "listedEntries": 557
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 132,
+    "listedEntries": 558
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
