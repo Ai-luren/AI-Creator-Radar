@@ -771,7 +771,8 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
 .model-access-timeline li p{margin:2px 0 0;overflow-wrap:anywhere}
 .model-access-timeline a{color:var(--blue)}
 
+.model-strengths{min-width:0;overflow-wrap:anywhere}
 .model-strengths .tabs{margin:10px 0}
 .model-strengths .overview-row-main{display:grid;grid-template-columns:minmax(170px,28%) 1fr;gap:12px;flex:1}
 .model-strengths small{color:var(--blue)}
-@media(max-width:740px){.model-strengths .overview-row-main{display:block}}
+@media(max-width:740px){.model-strengths .overview-row,.model-strengths .overview-row-main{display:block;min-width:0}.model-strengths .tab{min-width:0;max-width:100%}}
