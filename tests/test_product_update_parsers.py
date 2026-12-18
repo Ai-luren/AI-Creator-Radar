@@ -62,7 +62,7 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
         )
         got = [r for r in parsers.parse_product_surface(home + links, src).values() if r["productArea"] == "模型竞技场"]
         self.assertEqual(len(got), 1)
-        self.assertEqual(got[0]["featureUrl"], "https://www.libtv.com/arena")
+        self.assertEqual(got[0]["featureUrl"], "https://www.liblib.tv/arena")
         self.assertEqual(got[0]["claimType"], "first-party-product-surface")
         self.assertNotIn("publisherCalendarDay", got[0])
         code_surface = [r for r in parsers.parse_product_surface(home, src).values() if r["featureName"] == "代码成片"]
@@ -101,5 +101,14 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
         self.assertEqual(next(iter(cn.values()))["featureName"],"Seed Audio 1.5")
         self.assertEqual(next(iter(cn.values()))["productArea"],"音频模型目录")
         tap_global={"id":"tapnow-seed-audio-1-5-model-global","url":"https://app.tapnow.ai/tools"}
-        glob=parsers.parse_product_surface('<h1>AI Video and Image Tools and Studios</h1><p>Audio · Seed Audio 1.5</p>',tap_global)
+        glob=parsers.parse_product_surface('<h1>AI Video and Image Tools and Studios</h1><p>SeedAudio 1.5</p>',tap_global)
         self.assertEqual(next(iter(glob.values()))["featureName"],"Seed Audio 1.5")
+        tap_studio={"id":"tapnow-seed-audio-1-5-studio","url":"https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab"}
+        studio=parsers.parse_product_surface('<h1>Seed Audio 1.5 Studio</h1><p>Voice, podcast and audiobook workflows</p>',tap_studio)
+        self.assertEqual(next(iter(studio.values()))["featureName"],"Seed Audio 1.5 Studio")
+
+    def test_libtv_canonical_home_tracks_code_to_video_separately(self):
+        source={"id":"libtv-home","url":"https://www.liblib.tv/"}
+        html='<h1>LibTV</h1><h2>版本更新记录</h2><p>新建画布创作</p><a>代码成片</a><p>SeedAudio 1.5</p>'
+        rows=parsers.parse_product_surface(html,source)
+        self.assertIn("代码成片",{r["featureName"] for r in rows.values()})
