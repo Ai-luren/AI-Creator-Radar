@@ -19,7 +19,9 @@ function render(){
   content.innerHTML='<div class="empty" role="status">'+(rankingRendererState==='error'?'能力榜单加载失败，请刷新重试。':'正在加载能力榜单…')+'</div>';
   loadRankingRenderer();return;
  }
- if(state.view==='overview')content.innerHTML=overviewPage();
+ if(state.view==='follow')content.innerHTML=competitorFollowPage();
+ else if(state.view==='fresh')content.innerHTML=modelFollowPage();
+ else if(state.view==='overview')content.innerHTML=overviewPage();
  else if(state.view==='today')content.innerHTML=timelinePage();
  else if(state.view==='models')content.innerHTML=modelPage();
  else if(state.view==='practice')content.innerHTML=modelPracticePage();
@@ -66,6 +68,7 @@ content.addEventListener('click',function(e){
  b=e.target.closest('[data-practice-category]');if(b){state.practiceCategory=b.dataset.practiceCategory;render();return}
  b=e.target.closest('[data-practice-type]');if(b){state.modelPracticeType=b.dataset.practiceType;render();return}
 
+ b=e.target.closest('[data-follow]');if(b){state.followBrand=b.dataset.follow;render();return}
  b=e.target.closest('[data-release-mode]');if(b){state.releaseMode=b.dataset.releaseMode;render();return}
  b=e.target.closest('[data-release-sort]');if(b){state.releaseSort=b.dataset.releaseSort;render();return}
  b=e.target.closest('[data-release-cat]');if(b){state.releaseCategory=b.dataset.releaseCat;render();return}

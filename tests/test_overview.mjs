@@ -17,7 +17,7 @@ const runtimeSource=html+'\n'+activeScripts.join('\n');
 const releaseSnapshot=JSON.parse(fs.readFileSync(path.join(root,'site/data/model-releases-30d.json'),'utf8'));
 const snapshotTime=Date.parse(releaseSnapshot.windowEnd+'T23:59:59+08:00');
 assert.ok(Number.isFinite(snapshotTime),'release snapshot requires a valid windowEnd');
-function setup({query='',fail=[],defer,override,now=snapshotTime}={}){
+function setup({query='?view=overview',fail=[],defer,override,now=snapshotTime}={}){
  let fixedTime=typeof now==='number'?now:Date.parse(now);assert.ok(Number.isFinite(fixedTime));
  class SnapshotDate extends Date{constructor(...args){super(...(args.length?args:[fixedTime]))}static now(){return fixedTime}}
  const requested=[];
@@ -57,11 +57,12 @@ test('3D has its own release route and is not classified as video',async()=>{
 });
 
 test('default overview and original ranking entry are preserved',()=>{
+ assert.equal(setup({query:''}).run('state.view'),'follow');
  assert.equal(setup().run('state.view'),'overview');
  assert.equal(setup({query:'?view=rankings'}).run('state.view'),'rankings');
- assert.equal(setup({query:'?view=unknown'}).run('state.view'),'overview');
+ assert.equal(setup({query:'?view=unknown'}).run('state.view'),'follow');
  assert.equal(setup({query:'?view=evaluations'}).run('state.view'),'today');
- assert.equal((html.match(/<button[^>]*data-view="[^"]+"/g)||[]).filter(x=>!x.includes("'+")).length>=9,true);
+ assert.equal((html.match(/<button[^>]*data-view="[^"]+"/g)||[]).filter(x=>!x.includes("'+")).length>=8,true);
 });
 test('calendar windows, issue dates, and undated discoveries are distinct',()=>{
  const {run}=setup();
@@ -2035,4 +2036,52 @@ test('tool badges reflect local stars and Astra appears in audio understanding a
   assert.match(html,/GPT-6.3 Astra/);assert.match(html,/audio-understanding/);
   assert.match(html,/口型同步/);assert.doesNotMatch(html,/大语言模型模型/);
  }
+});
+test('competitor follow page groups dated official features by brand and window',async()=>{
+ const {run,node,requested}=setup({query:'?view=follow',now:'2026-12-18T05:00:00Z'});await run('loadData()');
+ assert.deepEqual([...new Set(requested)].sort(),['app-updates.json','model-releases-30d.json']);
+ const app={sources:[{id:'hf',vendor:'Higgsfield'},{id:'lib',vendor:'LibTV'},{id:'rn',vendor:'Renoise'}],events:[
+  {sourceId:'hf',featureName:'Kling 4.5 Preview',publisherCalendarDay:'2026-12-14',updateType:'model-integration',productArea:'视频',sourceUrl:'https://higgsfield.ai/creator-hub/changelog',semanticSummaryZh:'按故事大纲自动分镜'},
+  {sourceId:'hf',featureName:'旧功能',publisherCalendarDay:'2026-11-25',updateType:'product-update',sourceUrl:'https://higgsfield.ai/creator-hub/changelog'},
+  {sourceId:'lib',featureName:'剪辑器',kind:'new-product-surface',observedAt:'2026-12-17T03:00:00+00:00',updateType:'surface-observation',featureUrl:'https://www.libtv.com/'},
+  {sourceId:'lib',featureName:'基线入口',kind:'baseline-product-surface',observedAt:'2026-12-17T03:00:00+00:00',updateType:'surface-observation'},
+  {sourceId:'rn',featureName:'自家功能',publisherCalendarDay:'2026-12-17',updateType:'product-update'},
+  {sourceId:'hf',featureName:'<img src=x onerror=1>',publisherCalendarDay:'2026-12-16',updateType:'product-update',sourceUrl:'javascript:alert(1)'}]};
+ app.reviewedObservations=[{brand:'Updream',title:'白模预演台',kind:'有日期的产品证据',historicalEvidenceDate:'2026-10-02',observedOn:'2026-12-01',sourceUrl:'https://www.updream.cn/',note:'人物调度与镜头路径'},
+  {brand:'ShotLab',title:'CLI / MCP',kind:'当前功能',observedOn:'2026-12-16',sourceUrl:'https://shotlab.example/cli',note:'Agent 调用画布'}];
+ run('state.appUpdates='+JSON.stringify(app)+';state.modelReleaseData={platformIntegrations:[{brand:"TapNow（海外）",date:"2026-12-18",modelName:"Seed Audio 1.5",summary:"音频模型列表列出",sourceUrl:"https://app.tapnow.ai/tools"}]};render()');
+ let out=node('content').innerHTML;
+ assert.match(out,/竞品功能/);assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/模型接入/);assert.match(out,/<span class="pill">视频<\/span>/);
+ assert.match(out,/2026-12-17 观察到/);assert.match(out,/剪辑器/);assert.match(out,/Seed Audio 1\.5/);assert.match(out,/TapNow 1/);
+ assert.doesNotMatch(out,/旧功能|基线入口|<img src=x|javascript:/);assert.match(out,/Renoise 1/);assert.match(out,/自家功能/);
+ assert.match(out,/Flova 0/);assert.match(out,/不代表没有更新/);
+ assert.match(out,/ShotLab 1/);assert.match(out,/当前功能/);assert.match(out,/2026-12-16 观察到/);
+ assert.match(out,/Updream 0/);assert.match(out,/更早的最近记录[\s\S]*白模预演台/);assert.match(out,/<time>2026-10-02<\/time>/);
+ run("state.releaseWindow='30';render()");out=node('content').innerHTML;assert.match(out,/旧功能/);
+ run("state.followBrand='LibTV';render()");out=node('content').innerHTML;
+ assert.match(out,/aria-pressed="true" data-follow="LibTV"/);assert.match(out,/剪辑器/);assert.doesNotMatch(out,/Kling 4\.5 Preview|旧功能/);
+ assert.match(run('routeQuery()'),/brand=LibTV/);assert.equal(setup({query:'?view=follow&brand=LibTV&days=30'}).run('state.followBrand+state.releaseWindow'),'LibTV30');
+ run("state.followBrand='不存在';render()");assert.match(node('content').innerHTML,/aria-pressed="true" data-follow="all"/);
+});
+test('model follow page lists verified releases by category with strengths',async()=>{
+ const {run,node,requested}=setup({query:'?view=fresh',now:'2026-12-18T05:00:00Z'});await run('loadData()');
+ assert.deepEqual([...new Set(requested)].sort(),['aihot-items.json','aipick-data.json','model-releases-30d.json']);
+ const rows=[{modelName:'PixVerse V7',vendor:'PixVerse',category:'video',publishedAt:'2026-12-15',summary:'长镜头可原生生成音频',url:'https://pixverse.ai/en/blog/v7',access:'网页与 API'},
+  {modelName:'Midjourney V9',vendor:'Midjourney',category:'image',publishedAt:'2026-12-17',summary:'设定',url:'https://example.com/mj'},
+  {modelName:'Hy Image 3.5',vendor:'腾讯混元',category:'image',publishedAt:'2026-12-17',summary:'图像生成与编辑',url:'https://example.com/hy'},
+  {modelName:'Fish Audio S3',vendor:'Fish Audio',category:'audio',publishedAt:'2026-12-15',summary:'语音',url:'https://example.com/f'},
+  {modelName:'Nemotron',vendor:'NVIDIA',category:'llm',publishedAt:'2026-12-15',summary:'路由',url:'https://example.com/n'},
+  {modelName:'GPT 旧模型',vendor:'OpenAI',category:'llm',publishedAt:'2026-11-25',summary:'旧',url:'https://example.com/old'},
+  {modelName:'Seed3D 3.0',vendor:'Seed',category:'3d',publishedAt:'2026-12-14',summary:'建模',url:'https://example.com/3d'}];
+ run('state.modelReleases='+JSON.stringify(rows)+';state.modelReleaseData={verifiedStages:[{modelName:"Kling 4.5 Preview",vendor:"快手可灵",category:"video",stage:"preview",stageDate:"2026-12-14",summary:"预览",url:"https://example.com/k"}]};state.aihot.items=[];state.aipick={items:[{title:"火山引擎发布 Seedance 2.6 系列，新增 Flash 版",latestAt:"2026-12-18T03:00:00Z",links:{story:"https://aipick.news/story/1",original:"https://mp.weixin.qq.com/s/x"}},{title:"PixVerse V7 发布视频模型",latestAt:"2026-12-18T03:00:00Z",links:{story:"https://aipick.news/story/2"}},{title:"某公司发布财报",latestAt:"2026-12-18T03:00:00Z",links:{story:"https://aipick.news/story/3"}}]};render()');
+ let out=node('content').innerHTML;
+ assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/<span class="pill">预览<\/span>/);assert.doesNotMatch(out,/Nemotron|Hy Image|Seed3D|Fish Audio/);
+ assert.match(out,/最新线索 · 未经官方核实 <small>1 条/);assert.match(out,/Seedance 2\.6/);assert.match(out,/未核实/);assert.doesNotMatch(out,/财报|PixVerse V7 发布视频模型/);
+ assert.match(out,/模型上新/);assert.match(out,/视频 2/);assert.match(out,/图片 1/);assert.match(out,/大语言模型 0/);
+ assert.match(out,/PixVerse V7/);assert.match(out,/适合：卡点广告、剧情预告/);assert.match(out,/官方指南/);
+ assert.doesNotMatch(out,/旧模型/);
+ assert.ok(out.indexOf('id="fresh-video"')<out.indexOf('id="fresh-image"')&&out.indexOf('id="fresh-image"')<out.indexOf('id="fresh-audio"')&&out.indexOf('id="fresh-audio"')<out.indexOf('id="fresh-llm"'));
+ run("state.releaseWindow='30';render()");assert.match(node('content').innerHTML,/旧模型/);
+ run("state.releaseCategory='image';render()");out=node('content').innerHTML;
+ assert.match(out,/aria-pressed="true" data-release-cat="image"/);assert.match(out,/Midjourney V9/);assert.doesNotMatch(out,/PixVerse V7<|Hy Image/);
 });
