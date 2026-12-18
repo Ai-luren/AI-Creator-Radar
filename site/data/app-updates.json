@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-18T13:15:28+00:00",
+  "checkedAt": "2026-12-18T13:33:08+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -5086,16 +5086,10 @@
       "nextAttemptAt": "2026-12-18T14:04:03.881291+00:00",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "interval-cooldown"
     },
     {
@@ -5107,15 +5101,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "entries": {
         "a412ad57b350085eb4a084f6d4b37e5275cc1d5b164f0f73fdd8c3506967a4cd": {
@@ -5458,6 +5445,7 @@
       "consecutiveFailures": 4,
       "nextAttemptAt": "2026-12-25T12:17:55.287271+00:00",
       "surfaceParserVersion": 2,
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "source-circuit-open"
     },
     {
@@ -6365,9 +6353,10 @@
       "lastSuccessAt": "2026-12-18T13:15:28+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-19T13:15:28.749098+00:00"
+      "nextAttemptAt": "2026-12-19T13:15:28.749098+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-changelog-entry",
@@ -6463,10 +6452,11 @@
       },
       "lastSuccessAt": "2026-12-18T13:15:28+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-18T13:15:28+00:00",
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-19T13:15:28.749098+00:00"
+      "nextAttemptAt": "2026-12-19T13:15:28.749098+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-model-directory",
@@ -7818,9 +7808,10 @@
       "lastSuccessAt": "2026-12-18T13:15:28+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-19T13:15:28.749098+00:00"
+      "nextAttemptAt": "2026-12-19T13:15:28.749098+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-app-catalog",
@@ -8965,7 +8956,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-18T13:15:28+00:00",
+    "checkedAt": "2026-12-18T13:33:08+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -10323,7 +10314,7 @@
         "nextAttemptAt": "2026-12-18T13:40:28.749098+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -20841,7 +20832,7 @@
   ],
   "summary": {
     "configuredSources": 45,
-    "successfulThisRun": 3,
+    "successfulThisRun": 0,
     "baselineSources": 26,
     "listedModels": 0,
     "reviewedObservations": 48
@@ -20850,13 +20841,12 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 4,
-      "interval-cooldown": 20,
+      "interval-cooldown": 23,
       "navigation-only": 14,
-      "read-success": 3,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 3,
-    "newObservedRecords": 1,
+    "attemptedDirectSources": 0,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -20864,7 +20854,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-18T13:15:50+00:00",
+    "checkedAt": "2026-12-18T13:33:14+00:00",
     "window": "7d",
     "sources": [
       {
