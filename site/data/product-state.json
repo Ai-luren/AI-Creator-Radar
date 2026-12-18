@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-18T18:03:05+00:00",
+  "checkedAt": "2026-12-18T18:48:13+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -1031,6 +1031,16 @@
             "reportedReleaseDate": "2026-07-21"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
+        "google|gemini-helium": {
+          "product": {
+            "providerId": "google",
+            "productId": "gemini-helium",
+            "name": "Gemini Helium",
+            "reportedReleaseDate": "2026-12-18"
+          },
+          "firstSeenAt": "2026-12-18T18:48:13+00:00",
           "missingChecks": 0
         },
         "google|gemini-pro-latest": {
@@ -2284,12 +2294,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-18T17:18:07+00:00",
-      "lastSuccessAt": "2026-12-18T17:18:07+00:00",
+      "checkedAt": "2026-12-18T18:48:13+00:00",
+      "lastSuccessAt": "2026-12-18T18:48:13+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-18T18:18:07.544301+00:00",
+      "nextAttemptAt": "2026-12-18T19:48:13.304544+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -3239,6 +3249,16 @@
             "providerRecordCreatedAt": "2026-12-18T16:45:38+00:00"
           },
           "firstSeenAt": "2026-12-18T17:18:07+00:00",
+          "missingChecks": 0
+        },
+        "google|google/gemini-helium:batch": {
+          "product": {
+            "providerId": "google",
+            "productId": "google/gemini-helium:batch",
+            "name": "Google: Gemini Helium (batch)",
+            "providerRecordCreatedAt": "2026-12-18T16:45:38+00:00"
+          },
+          "firstSeenAt": "2026-12-18T18:48:13+00:00",
           "missingChecks": 0
         },
         "google|google/gemini-nano-banana-2.1": {
@@ -5662,12 +5682,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-18T17:18:07+00:00",
-      "lastSuccessAt": "2026-12-18T17:18:07+00:00",
+      "checkedAt": "2026-12-18T18:48:13+00:00",
+      "lastSuccessAt": "2026-12-18T18:48:13+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-18T18:18:07.544301+00:00",
+      "nextAttemptAt": "2026-12-18T19:48:13.304544+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -6030,16 +6050,60 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-18T17:18:07+00:00",
-      "lastSuccessAt": "2026-12-18T17:18:07+00:00",
+      "checkedAt": "2026-12-18T18:48:13+00:00",
+      "lastSuccessAt": "2026-12-18T18:48:13+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-18T18:18:07.544301+00:00",
+      "nextAttemptAt": "2026-12-18T19:48:13.304544+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "8176bbbe331a1564af949e01d7bdddc51d9c328ed5e8c8203f1ff8b1babc3f3e",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-18T18:48:13+00:00",
+      "productKey": "google|google/gemini-helium:batch",
+      "product": {
+        "providerId": "google",
+        "productId": "google/gemini-helium:batch",
+        "name": "Google: Gemini Helium (batch)",
+        "providerRecordCreatedAt": "2026-12-18T16:45:38+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "1f77ce4f7ac57ba85b46aecb44f2d7881a2ca58818d1225039ba04fc5cf828ab",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-18T18:48:13+00:00",
+      "productKey": "google|gemini-helium",
+      "product": {
+        "providerId": "google",
+        "productId": "gemini-helium",
+        "name": "Gemini Helium",
+        "reportedReleaseDate": "2026-12-18"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "b92bf8576e96d7bf3bea1325d468c37e9878b98c2efec66ac21238af75c3762e",
       "sourceId": "openrouter-models",
@@ -9128,10 +9192,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 129,
-    "listedEntries": 555
+    "successfulThisRun": 3,
+    "newEvents": 2,
+    "retainedEvents": 131,
+    "listedEntries": 557
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }
