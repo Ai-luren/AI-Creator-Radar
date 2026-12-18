@@ -1,6 +1,6 @@
 // Competitor evidence, product descriptions, adoption tracing and feature matrix.
 // Vendor-first reading projection: no new data store or inferred publication.
-var competitorSites={Higgsfield:'https://higgsfield.ai/',LibTV:'https://www.liblib.tv/',TapNow:'https://tapnow.ai/',OiiOii:'https://www.oiioii.ai/zh/',Flova:'https://www.flova.ai/',ShotLab:'https://aigc.xinpianchang.com/',Updream:'https://www.updream.cn/',Renoise:'https://renoise.tv/'};
+var competitorSites={Higgsfield:'https://higgsfield.ai/',LibTV:'https://www.libtv.com/',TapNow:'https://tapnow.ai/',OiiOii:'https://www.oiioii.ai/zh/',Flova:'https://www.flova.ai/',ShotLab:'https://aigc.xinpianchang.com/',Updream:'https://www.updream.cn/',Renoise:'https://renoise.tv/'};
 function productDatedEvent(e){return !!e&&['first-party-product-changelog','first-party-plugin-release','first-party-developer-change'].includes(e.claimType)}
 function productEventProof(e){return e.claimType==='first-party-developer-change'?'官方开发生态合并':e.claimType==='first-party-plugin-release'?(e.publisherLabel==='官方 GitHub Release'?'官方 GitHub Release':'官方插件发布提交'):'官方日志'}
 function arenaLaunchHeadline(title){
@@ -511,17 +511,17 @@ var competitorMatrixReviewed=[
  {brand:'Flova',name:'视频 Agent / 分镜与画布编辑',dimensions:['canvas','agent','script','editing'],url:'https://www.flova.ai/en/docs/introduction/understanding-flova/',reviewedOn:'2026-11-28',note:'官方创作流程文档。'},
  {brand:'Higgsfield',name:'Mangaka · 漫画工作台',dimensions:['studio','image'],url:'https://higgsfield.ai/blog/higgsfield-introduces-mangaka',reviewedOn:'2026-11-28',note:'官方介绍角色、场景、道具复用及画格编辑。'},
  {brand:'Higgsfield',name:'Canvas',dimensions:['canvas'],url:'https://higgsfield.ai/canvas',reviewedOn:'2026-11-28',note:'官网导航显示入口；未实测节点范围。'},
- {brand:'LibTV',name:'LibTV 画布',dimensions:['canvas'],url:'https://www.liblib.tv/',reviewedOn:'2026-11-28',note:'官方首页展示画布入口。'},
- {brand:'LibTV',name:'LibTV 3D-BOX',dimensions:['video'],url:'https://www.liblib.tv/3d-box',reviewedOn:'2026-11-28',note:'官方说明含搭景、站位及手绘运镜；未实测镜头参数。'},
- {brand:'LibTV',name:'LibTV Agent BETA',dimensions:['agent'],url:'https://www.liblib.tv/',reviewedOn:'2026-11-28',note:'官方首页展示 Beta 入口。'},
- {brand:'LibTV',name:'音频生成',dimensions:['sound'],url:'https://www.liblib.tv/',reviewedOn:'2026-11-28',note:'官方首页列出能力；未实测具体音频工具。'},
- {brand:'LibTV',name:'智能剪辑',dimensions:['editing'],url:'https://www.liblib.tv/',reviewedOn:'2026-11-28',note:'官方首页列出能力；未实测。'},
- {brand:'LibTV',name:'项目',dimensions:['project'],url:'https://www.liblib.tv/',reviewedOn:'2026-11-28',note:'官网显示入口；未实测内部功能。'},
- {brand:'LibTV',name:'资产',dimensions:['asset'],url:'https://www.liblib.tv/',reviewedOn:'2026-11-28',note:'官网显示入口；未实测内部功能。'},
- {brand:'LibTV',name:'插件',dimensions:['plugin'],url:'https://www.liblib.tv/',reviewedOn:'2026-11-28',note:'官网显示入口；未实测内部功能。'},
- {brand:'LibTV',name:'视频生成',dimensions:['video'],url:'https://www.liblib.tv/',reviewedOn:'2026-11-28',note:'官网显示入口；未实测内部功能。'},
- {brand:'LibTV',name:'图片生成',dimensions:['image'],url:'https://www.liblib.tv/',reviewedOn:'2026-11-28',note:'官网显示入口；未实测内部功能。'},
- {brand:'LibTV',name:'剧本生成',dimensions:['script'],url:'https://www.liblib.tv/',reviewedOn:'2026-11-28',note:'官网显示入口；未实测内部功能。'}
+ {brand:'LibTV',name:'LibTV 画布',dimensions:['canvas'],url:'https://www.libtv.com/',reviewedOn:'2026-11-28',note:'官方首页展示画布入口。'},
+ {brand:'LibTV',name:'LibTV 3D-BOX',dimensions:['video'],url:'https://www.libtv.com/3d-box',reviewedOn:'2026-11-28',note:'官方说明含搭景、站位及手绘运镜；未实测镜头参数。'},
+ {brand:'LibTV',name:'LibTV Agent BETA',dimensions:['agent'],url:'https://www.libtv.com/',reviewedOn:'2026-11-28',note:'官方首页展示 Beta 入口。'},
+ {brand:'LibTV',name:'音频生成',dimensions:['sound'],url:'https://www.libtv.com/',reviewedOn:'2026-11-28',note:'官方首页列出能力；未实测具体音频工具。'},
+ {brand:'LibTV',name:'智能剪辑',dimensions:['editing'],url:'https://www.libtv.com/',reviewedOn:'2026-11-28',note:'官方首页列出能力；未实测。'},
+ {brand:'LibTV',name:'项目',dimensions:['project'],url:'https://www.libtv.com/',reviewedOn:'2026-11-28',note:'官网显示入口；未实测内部功能。'},
+ {brand:'LibTV',name:'资产',dimensions:['asset'],url:'https://www.libtv.com/',reviewedOn:'2026-11-28',note:'官网显示入口；未实测内部功能。'},
+ {brand:'LibTV',name:'插件',dimensions:['plugin'],url:'https://www.libtv.com/',reviewedOn:'2026-11-28',note:'官网显示入口；未实测内部功能。'},
+ {brand:'LibTV',name:'视频生成',dimensions:['video'],url:'https://www.libtv.com/',reviewedOn:'2026-11-28',note:'官网显示入口；未实测内部功能。'},
+ {brand:'LibTV',name:'图片生成',dimensions:['image'],url:'https://www.libtv.com/',reviewedOn:'2026-11-28',note:'官网显示入口；未实测内部功能。'},
+ {brand:'LibTV',name:'剧本生成',dimensions:['script'],url:'https://www.libtv.com/',reviewedOn:'2026-11-28',note:'官网显示入口；未实测内部功能。'}
 ];
 function platformSpecLabel(spec){
  if(!spec||typeof spec!=='object')return '';

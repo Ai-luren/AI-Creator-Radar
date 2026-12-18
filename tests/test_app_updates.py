@@ -239,7 +239,7 @@ class AppUpdatesTests(unittest.TestCase):
         with self.assertRaises(ValueError):parse_dated_changelog("<h2>Login</h2>",{"id":"flova-changelog"})
 
     def test_navigation_only_never_fetches_or_claims_success(self):
-        cfg={"sources":[{"id":"libtv","name":"LibTV","vendor":"LibTV","role":"competitor","url":"https://www.liblib.tv/show","type":"navigation-only","links":[]}]}
+        cfg={"sources":[{"id":"libtv","name":"LibTV","vendor":"LibTV","role":"competitor","url":"https://www.libtv.com/show","type":"navigation-only","links":[]}]}
         result=collect(cfg,{},self.now,lambda *_:self.fail("navigation-only must not fetch"))
         self.assertEqual(result["sources"][0]["status"],"navigation-only")
         self.assertIsNone(result["sources"][0]["lastSuccessAt"])
@@ -421,7 +421,7 @@ class AppUpdatesTests(unittest.TestCase):
         rows=parse_product_surface(page,hf)
         self.assertEqual({v["featureName"] for v in rows.values()},{"Cinema Studio","Property Studio","Higgsfield Editing Room"})
         self.assertTrue(all(v["claimType"]=="first-party-product-surface" and "publisherCalendarDay" not in v for v in rows.values()))
-        lib={**self.spec,"id":"libtv-home","url":"https://www.liblib.tv/","type":"product-surface"}
+        lib={**self.spec,"id":"libtv-home","url":"https://www.libtv.com/","type":"product-surface"}
         html="<main>LibTV 版本更新记录 新建画布创作 <span>LibTV 画布</span><span>LibTV 3D-BOX</span><h2>最近上新</h2><div>元素替换New</div><div>大赛New</div><h2>创作精选</h2><div>其他功能New</div></main>"
         values=list(parse_product_surface(html,lib).values())
         self.assertEqual({v["featureName"] for v in values},{"LibTV 画布","LibTV 3D-BOX","元素替换New"})
@@ -439,7 +439,7 @@ class AppUpdatesTests(unittest.TestCase):
         from scripts.collect_app_updates import PRODUCT_SURFACES, parse_product_surface
         config = json.loads((Path(__file__).resolve().parents[1] / "config/app-update-sources.json").read_text())
         configured = next(x for x in config["sources"] if x["id"] == "libtv-home")
-        canonical = "https://www.liblib.tv/"
+        canonical = "https://www.libtv.com/"
         self.assertEqual(configured["url"], canonical)
         self.assertEqual(PRODUCT_SURFACES["libtv-home"], canonical)
         spec = {**self.spec, **configured, "aggregateQueryIds": []}
@@ -457,11 +457,11 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertEqual(item["sourceUrl"], canonical)
         self.assertIsNone(item["releaseDate"])
         with self.assertRaises(ValueError):
-            parse_product_surface(page, {**spec, "url": "https://www.libtv.com/"})
+            parse_product_surface(page, {**spec, "url": "https://www.liblib.tv/"})
 
     def test_libtv_explicit_lifecycle_notices_are_observations_not_inferred_withdrawals(self):
         from scripts.collect_app_updates import parse_product_surface
-        spec={**self.spec,"id":"libtv-home","url":"https://www.liblib.tv/","type":"product-surface"}
+        spec={**self.spec,"id":"libtv-home","url":"https://www.libtv.com/","type":"product-surface"}
         page="<main>LibTV 版本更新记录 新建画布创作<h2>最近上新</h2><p>Seedance 2.0 模型即将下架</p><p>旧插件已下架</p><p>模型是否已下架？</p><p>下架风险提示</p><h2>创作精选</h2><p>其他模型正式下架</p></main>"
         records=parse_product_surface(page,spec)
         self.assertEqual({r["featureName"] for r in records.values()},{"Seedance 2.0 模型即将下架","旧插件已下架"})
@@ -472,7 +472,7 @@ class AppUpdatesTests(unittest.TestCase):
 
     def test_libtv_whole_product_updates_and_non_feature_exclusions(self):
         from scripts.collect_app_updates import parse_product_surface
-        spec={**self.spec,"id":"libtv-home","url":"https://www.liblib.tv/","type":"product-surface"}
+        spec={**self.spec,"id":"libtv-home","url":"https://www.libtv.com/","type":"product-surface"}
         page="""<main><nav>首页项目资产插件</nav><span>LibTV 画布</span><span>版本更新记录</span><span>新建画布创作</span>
         <h2>最近上新</h2><p>新增资产共享功能</p><p>智能剪辑支持字幕导出</p><p>插件系统升级</p>
         <p>MAGI-2独家首发·低至12积分/秒</p><p>全新AI视频课程</p><p>电影节活动上线</p><p>会员优惠上线</p>
@@ -483,7 +483,7 @@ class AppUpdatesTests(unittest.TestCase):
 
     def test_real_surface_markup_identity_and_parser_upgrade(self):
         from scripts.collect_app_updates import parse_product_surface
-        lib={**self.spec,"id":"libtv-home","url":"https://www.liblib.tv/","type":"product-surface"}
+        lib={**self.spec,"id":"libtv-home","url":"https://www.libtv.com/","type":"product-surface"}
         html="""<main>LibTV 版本更新记录 新建画布创作<h2>最近上新</h2>
         <div><span>MAGI-2</span><span>独家首发</span></div>
         <div><span>Seedance</span><span>2.5 Flash</span><span>模型上新</span></div>
@@ -635,7 +635,7 @@ class AppUpdatesTests(unittest.TestCase):
         from scripts.collect_app_updates import model_watch_official_gap, collect
         now=datetime(2026,11,30,6,tzinfo=timezone.utc)
         spec={"id":"libtv-home","name":"LibTV","vendor":"LibTV","type":"product-surface",
-              "url":"https://www.liblib.tv/","links":[],"minIntervalMinutes":360}
+              "url":"https://www.libtv.com/","links":[],"minIntervalMinutes":360}
         base={"modelWatch":True,"modelFamilyId":"magi-2","modelVersionId":"magi-2",
               "term":"MAGI-2","publisherCalendarDay":"2026-11-24"}
         stale={**base,"provider":"AIHOT","status":"unavailable",

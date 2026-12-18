@@ -23,7 +23,7 @@ DATED_CHANGELOGS={"jimeng-web-changelog":"https://jimeng.jianying.com/tutorials/
                   "flova-changelog":"https://www.flova.ai/en/docs/changelog/",
                   "tapnow-changelog":"https://docs.tapnow.ai/en/docs/changelog",
                   "oiioii-changelog-entry":"https://www.oiioii.ai/zh/changelog"}
-PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https://www.liblib.tv/",
+PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https://www.libtv.com/",
                   "oiioii-model-directory":"https://www.oiioii.ai/zh/explore/models",
                   "tapnow-agent-docs":"https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
                   "flova-agent-docs":"https://www.flova.ai/en/agent-mcp/",
@@ -206,8 +206,15 @@ def parse_product_surface(page,source):
         if stage:
             rows[key]["surfaceStage"]=stage
     if source["id"]=="libtv-home":
-        if not all(x in text for x in ("LibTV","版本更新记录","新建画布创作")):
+        # The Dec 2026 home redesign dropped the brand word from visible body
+        # text; the approved fixed URL identifies the publisher instead.
+        if not all(x in text for x in ("版本更新记录","新建画布创作")):
             raise ValueError("LibTV public product surface not readable")
+        # The home page names the current release beside its changelog entry.
+        # A version label is an observation, not a dated release.
+        version=re.search(r"版本更新记录\s+(v\d+(?:\.\d+){1,3})(?![\d.])",text)
+        if version:
+            add("LibTV "+version[1],"版本更新记录",source["url"],identity="libtv-version|"+version[1])
         if "代码成片" in text:
             add("代码成片","代码成片入口",source["url"])
         for name in ("LibTV 画布","LibTV Agent BETA","LibTV 3D-BOX","视频生成","图片生成","音频生成","剧本生成","智能剪辑"):
@@ -219,8 +226,22 @@ def parse_product_surface(page,source):
         if "首页" in nav and all(x in nav for x in ("项目","资产","插件")):
             for name in ("项目","资产","插件"):
                 add(name,"公开导航入口",source["url"])
-        # Read feature updates across the whole platform, not just canvas nodes.
-        # Restrict to the publisher's bounded recent-update section.
+        # Redesigned home: model tiles sit between the create box and the
+        # showcase. Keep explicit model names only; prices and slogans are dropped.
+        labels=[" ".join(part.split()).strip() for part in parser.parts]
+        labels=[x for x in labels if x]
+        # Exact labels only: "画布创作" is also a fragment of the create-box prompt.
+        for name in ("画布创作","对话创作","剪辑器"):
+            if name in labels:
+                add(name,"公开功能入口",source["url"])
+        if "最近上新" not in text and "新建画布创作" in labels:
+            start=labels.index("新建画布创作")+1
+            end=next((i for i in range(start,len(labels)) if labels[i]=="创作精选"),start)
+            for label in labels[start:end][:40]:
+                tile=re.fullmatch(r"([A-Za-z][A-Za-z0-9-]*(?:\s+(?:V?\d+(?:\.\d+)*|Flash|Pro|Fast|Lite|Mini|Max|Turbo|Preview)){0,4})(?:\s*[·・]?\s*(独家首发|首发))?",label)
+                if not tile or not (re.search(r"\d",tile[1]) or tile[2]):
+                    continue
+                add(tile[1]+(tile[2] or ""),"首页模型入口",source["url"])
         if "最近上新" in text and "创作精选" in text.split("最近上新",1)[1]:
             # Use positions, rather than substring membership in the concatenated
             # section: a repeated label outside the section is not new evidence.
