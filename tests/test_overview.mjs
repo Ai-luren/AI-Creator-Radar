@@ -186,7 +186,7 @@ test('existing community repositories are reachable in prompt views and global s
 
 test('direct ranking route does not fetch model registry or legacy data; global search loads only active search sources',async()=>{
  const {run,requested}=setup({query:'?view=rankings'});await run('loadData()');
- assert.deepEqual(requested,['unified-rankings.json']);
+ assert.deepEqual(requested,['unified-rankings.json','arena-boards.json']);
  await run('ensureSearchData()');assert.equal(run('state.indexReady'),true);
  assert.ok(requested.includes('models.json'));assert.ok(!requested.includes('maomu-rankings.json'));assert.ok(!requested.includes('reference-rankings.json'));
  assert.ok(!requested.includes('model-evaluations.json'));assert.ok(!requested.includes('model-updates.json'));
@@ -2004,4 +2004,21 @@ test('competitor diagnostics distinguish a readable but old official changelog',
  const out=run('competitorGapMarkup('+JSON.stringify(app)+',"TapNow")');
  assert.match(out,/官方日志能读取，但已有 30 天未见新内容（最新 2026-10-13）/);
  assert.match(out,/1\/2 官方源/);
+});
+
+test('video Arena subboards retain original metrics, independent selections and unranked rows',async()=>{
+ const {run}=setup({query:'?view=rankings'});
+ await run('loadData()');await run('ensureViewData()');
+ for(const [provider,n] of [['libtv',3],['oiioii',5],['higgsfield',11]]){
+  const boards=JSON.parse(run('JSON.stringify(state.arenaBoards.'+provider+')'));
+  assert.equal(boards.length,n);
+  assert.equal(new Set(boards.map(b=>JSON.stringify(b.rows))).size,n);
+  for(const [i,board] of boards.entries()){
+   run("state.arenaChoice={"+provider+":"+i+"}");
+   const table=run("creatorArenaReferences('video','"+provider+"')");
+   assert.ok(table.includes(board.name)&&table.includes(board.rows[0][2]));
+   assert.equal((table.match(/<tr>/g)||[]).length,board.rows.length+1);
+   assert.ok(board.rows.every(r=>r.length===board.cols.length));
+  }
+ }
 });
