@@ -46,28 +46,6 @@ function opportunitiesPage(){
  }
  return pageHead('创作机会','赛事截止、CPP 申请与个人跟进。',contests.length+' 条赛事 · '+programs.length+' 个计划入口')+'<details class="opportunity-summary-disclosure"><summary>机会统计</summary>'+snapshot+'</details>'+common+body+'<div class="footer"><span>进度仅保存在当前浏览器，不提交申请；链接响应不代表开放报名。</span><span>赛事资料整理 '+esc(state.opportunityData.checkedAt||'待确认')+'</span></div>';
 }
-function practiceModels(){
- var cards=(state.modelPractice.models||[]).slice(),extra=[];
- (state.models||[]).filter(function(f){return f.category==='llm'}).forEach(function(f){
-  var verified=(f.versions||[]).filter(function(v){
-   var e=v.releaseEvidence;
-   return e&&e.evidenceType==='official-release'&&e.summary&&e.sourceUrl&&e.verifiedAt&&v.releaseDate;
-  }).sort(function(a,b){return b.releaseDate.localeCompare(a.releaseDate)});
-  verified.forEach(function(v,i){
-   var astra=v.id==='gpt-6-3-astra',e=v.releaseEvidence;
-   if(i&&!astra)return;
-   var card={model:e.modelName||v.name,vendor:f.vendor,category:'大语言模型',modelFamilyId:f.id,modelVersionId:v.id,
-    summary:e.summary,officialUrl:e.sourceUrl,apiUrl:v.modelCardUrl,tags:['官方发布'],date:v.releaseDate};
-   if(astra)Object.assign(card,{model:'GPT-6.3 Astra',alsoAudio:true,tags:['音频理解','视频理解','口型同步','说话人识别'],
-    summary:'上传录音或视频，检查对白与口型是否同步，定位抢话、长停顿和背景杂音。支持音频输入，不能直接生成配音或音乐。',
-    officialUrl:'https://openai.com/zh-Hans-CN/index/introducing-gpt-6-3-astra/',entryUrl:'https://chatgpt.com/'});
-   var at=cards.findIndex(function(x){return x.modelVersionId===v.id||x.model===card.model});
-   if(at<0)extra.push(card);
-   else if(astra)cards[at]=Object.assign({},cards[at],card);
-  });
- });
- return extra.sort(function(a,b){return b.date.localeCompare(a.date)}).concat(cards);
-}
 function practiceLeaf(x){if(x.category==='音乐')return '音乐';if(x.category!=='音频')return x.category;var f=state.models.find(function(m){return m.id===x.modelFamilyId});return f&&audioLeaf(f)==='speech'||/\b(?:speech|tts)\b/i.test(x.model||'')?'语音':'综合音频'}
 function practiceMatches(x,c){if(x.alsoAudio&&['综合音频','全部音频'].includes(c))return true;return c==='全部音频'?['音乐','音频'].includes(x.category):c==='语音'||c==='综合音频'?practiceLeaf(x)===c:x.category===c}
 function practiceSourceCategories(c){return c==='全部音频'?['音乐','音频']:['语音','综合音频'].includes(c)?['音频']:[c]}
@@ -87,19 +65,14 @@ function modelSelection(category){
 }
 
 function modelPracticePage(){
- var models=practiceModels(),allCases=(state.modelPractice.cases||[]).slice(),tutorialTypes=/教程|指南|提示词|skill|工作流|course|academy|prompt/i,category=state.practiceCategory||'视频';
+ var models=practiceModels(),allCases=state.modelPractice.cases||[],tutorialTypes=/教程|指南|提示词|skill|工作流|course|academy|prompt/i,category=state.practiceCategory||'视频';
  var linkCounts=(state.modelResourceStatus||{}).counts||{},linkStatusText=state.modelResourceStatus.checkedAt?'官方链接检查 '+date(state.modelResourceStatus.checkedAt)+'：'+(linkCounts.available||0)+' 可访问 · '+(linkCounts.restricted||0)+' 受限 · '+((linkCounts.unknown||0)+(linkCounts['server-error']||0))+' 无法确认 · '+(linkCounts.missing||0)+' 失效':'官方链接检查等待每日任务首次运行。';
  if(category==='音频')category='全部音频';var categoryNames=['视频','图片','大语言模型','全部音频'];
  var categoryModels=models.filter(function(x){return practiceMatches(x,category)});
- var officialGuides=(state.tutorials||[]).slice();
- if(categoryModels.some(function(x){return x.alsoAudio&&x.modelVersionId==='gpt-6-3-astra'})){
-  allCases.push({model:'GPT-6.3 Astra',vendor:'OpenAI',kind:'官方演示',title:'听声音、看画面，检查对白与口型',summary:'查看官方音视频演示，了解如何结合声音与画面辨认说话人、分析镜头运动和音画同步。',tags:['音视频理解'],url:'https://openai.com/zh-Hans-CN/index/introducing-gpt-6-3-astra/'});
-  officialGuides.push({model:'GPT-6.3 Astra',official:true,type:'使用指南',title:'用 Astra 分析录音',description:'通过 Responses API 直接传入录音，分析说话语气、重叠对白和环境声。',url:'https://developers.openai.com/api/docs/guides/audio-understanding'});
- }
  var categoryModelNames=categoryModels.map(function(x){return x.model});
  var filteredModels=state.modelPracticeType==='demo'||state.modelPracticeType==='tutorial'?[]:categoryModels.filter(function(x){return matches([x.model,x.vendor,x.summary,(x.tags||[]).join(' ')].join(' '))});
  var cases=state.modelPracticeType==='model'||state.modelPracticeType==='tutorial'?[]:allCases.filter(function(x){return categoryModelNames.indexOf(x.model)>=0&&matches([x.model,x.vendor,x.kind,x.title,x.summary,(x.tags||[]).join(' ')].join(' '))});
- var tutorials=state.modelPracticeType==='model'||state.modelPracticeType==='demo'?[]:officialGuides.filter(function(x){return x.official===true&&!/接口|模型卡/i.test(x.type||'')&&categoryModelNames.indexOf(x.model)>=0&&tutorialTypes.test([x.type,x.title].join(' '))&&matches([x.model,x.title,x.type,x.description].join(' '))});
+ var tutorials=state.modelPracticeType==='model'||state.modelPracticeType==='demo'?[]:state.tutorials.filter(function(x){return x.official===true&&!/接口|模型卡/i.test(x.type||'')&&categoryModelNames.indexOf(x.model)>=0&&tutorialTypes.test([x.type,x.title].join(' '))&&matches([x.model,x.title,x.type,x.description].join(' '))});
  var modelCards=filteredModels.length?'<div class="practice-category">模型卡片 <span>'+filteredModels.length+'</span></div><div class="practice-grid">'+filteredModels.map(function(x){return '<article class="practice-card"><div class="timeline-meta"><span class="pill">'+esc(x.vendor)+'</span></div><h3>'+esc(x.model)+'</h3><p>'+esc(x.summary)+'</p><div class="practice-tags">'+Array.from(new Set((x.tags||[]).filter(function(tag){return tag!==x.vendor&&tag!==x.model&&tag!==x.kind}))).map(function(tag){return '<span class="pill">'+esc(tag)+'</span>'}).join('')+'</div><div class="practice-links">'+(x.officialUrl?'<a href="'+safeUrl(x.officialUrl)+'" target="_blank" rel="noopener noreferrer">模型说明 ↗</a>':'')+(x.demoUrl?'<a href="'+safeUrl(x.demoUrl)+'" target="_blank" rel="noopener noreferrer">官方演示 ↗</a>':'')+(x.entryUrl?'<a href="'+safeUrl(x.entryUrl)+'" target="_blank" rel="noopener noreferrer">前往体验 ↗</a>':'')+(x.apiUrl?'<a href="'+safeUrl(x.apiUrl)+'" target="_blank" rel="noopener noreferrer">官方接口 ↗</a>':x.apiStatus?'<span class="pill">'+esc(x.apiStatus)+'</span>':'')+(x.modelFamilyId?'<button type="button" class="text-link" data-model-open="'+esc(x.modelFamilyId)+'"'+(x.modelVersionId?' data-model-version="'+esc(x.modelVersionId)+'"':'')+'>模型库详情 →</button>':x.modelLinkStatus==='unresolved'?'<span class="pill">目录版本待核验</span>':'')+'</div></article>'}).join('')+'</div>':'';
  var caseCards=cases.length?'<div class="practice-category">官方演示 / 宣传片 <span>'+cases.length+'</span></div><div class="practice-grid">'+cases.map(function(x){return '<article class="practice-card"><div class="timeline-meta"><span class="pill blue">'+esc(x.kind)+'</span><span class="pill">'+esc(x.model)+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.summary)+'</p><div class="practice-tags">'+Array.from(new Set((x.tags||[]).filter(function(tag){return tag!==x.vendor&&tag!==x.model&&tag!==x.kind}))).map(function(tag){return '<span class="pill">'+esc(tag)+'</span>'}).join('')+'</div><div class="practice-links"><a href="'+safeUrl(x.url)+'" target="_blank" rel="noopener noreferrer">打开官方演示 ↗</a></div></article>'}).join('')+'</div>':'';
  var tutorialCards=tutorials.length?'<div class="practice-category">官方教程 <span>'+tutorials.length+'</span></div><div class="practice-grid">'+tutorials.map(function(x){return '<article class="practice-card"><div class="timeline-meta"><span class="pill green">'+esc(x.model)+'</span><span class="pill">'+esc(x.type)+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||'查看厂商官方教程与使用说明。')+'</p><div class="practice-links"><a href="'+safeUrl(x.url)+'" target="_blank" rel="noopener noreferrer">打开教程 ↗</a></div></article>'}).join('')+'</div>':'';
