@@ -101,7 +101,17 @@ class AudioStageTests(unittest.TestCase):
         self.assertEqual(kling["access"],"订阅用户抢先预览")
         self.assertFalse({"00e3df16ab3b162965","c61001e43ffc21888b","cc8f6b1eca4a2689ab"}
                          & {x["id"] for x in data["pending"]})
-        self.assertNotIn("seedance-2-6", releases)
+        self.assertFalse({"seedance-2-6","seedance-2-6-flash"} & releases)
+        rows=build(date(2026,12,18))["verifiedStages"]
+        stages={(x["modelVersionId"],x["stage"],x["stageDate"]):x for x in rows
+                if x["modelFamilyId"]=="seedance"}
+        self.assertEqual(set(stages),{
+            ("seedance-2-6","announcement","2026-12-16"),
+            ("seedance-2-6-flash","announcement","2026-12-16"),
+            ("seedance-2-6","api-availability","2026-12-18"),
+        })
+        self.assertIn("doubao-seedance-2-6-261215",
+                      stages[("seedance-2-6","api-availability","2026-12-18")]["access"])
 
     def test_digest_matches_canonical_snapshot(self):
         actual = json.loads((ROOT / "site/data/model-releases-30d.json").read_text(encoding="utf-8"))
