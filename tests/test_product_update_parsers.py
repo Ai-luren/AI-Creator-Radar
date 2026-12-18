@@ -112,3 +112,42 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
         html='<h1>LibTV</h1><h2>版本更新记录</h2><p>新建画布创作</p><a>代码成片</a><p>SeedAudio 1.5</p>'
         rows=parsers.parse_product_surface(html,source)
         self.assertIn("代码成片",{r["featureName"] for r in rows.values()})
+
+class JimengOfficialChangelogTests(unittest.TestCase):
+    def test_extracts_dated_product_features_not_navigation_or_model_launches(self):
+        page = """
+        <nav><a href="#release-2026-12-19">2026.12.19 更新日志｜假标题</a></nav>
+        <h1>即梦网页版 更新日志</h1>
+        <section><h2 id="release-2026-12-16">2026.12.16 更新日志｜3D 生成</h2>
+        <p><strong>#01 Seed3D 3.0 支持单图和多视角建模</strong></p>
+        <p>上传一张参考图可以建模，也可以补充更多视角增加细节。</p>
+        <p><strong>#02 充值限时优惠</strong></p><p>充值赠送更多积分。</p>
+        <p hidden>#03 尚未发布的模型</p>
+        </section>
+        <h2 id="release-2026-12-08">2026.12.08 更新日志｜画布</h2>
+        <p><strong>#01 团队画布支持评论</strong></p>
+        <p>对同事的画布内容留下意见并共同完善素材。</p>
+        <h2>其他教程</h2><p>#02 不属于日志的内容</p>
+        """
+        source = {"id": "jimeng-web-changelog"}
+        rows = list(parsers.parse_dated_changelog(page, source).values())
+        self.assertEqual([(r["publisherCalendarDay"], r["updateType"], r["featureName"]) for r in rows], [
+            ("2026-12-16", "product-update", "Seed3D 3.0 支持单图和多视角建模"),
+            ("2026-12-08", "product-update", "团队画布支持评论"),
+        ])
+        self.assertTrue(rows[0]["sourceUrl"].endswith("#release-2026-12-16"))
+        self.assertNotIn("modelName", rows[0])
+
+    def test_jimeng_source_is_configured_as_dated_changelog(self):
+        import json
+        cfg = json.loads((ROOT / "config/app-update-sources.json").read_text())
+        s = next((r for r in cfg["sources"] if r["id"] == "jimeng-web-changelog"), {})
+        self.assertEqual((s.get("type"), s.get("url")), (
+            "dated-changelog", "https://jimeng.jianying.com/tutorials/changelog"))
+        self.assertEqual(parsers.DATED_CHANGELOGS[s["id"]], s["url"])
+
+    def test_menu_only_shell_is_not_a_success(self):
+        with self.assertRaisesRegex(ValueError, "No dated Jimeng product features"):
+            parsers.parse_dated_changelog(
+                '<h1>即梦网页版 更新日志</h1><a href="#release-2026-12-16">2026.12.16 更新日志</a>',
+                {"id": "jimeng-web-changelog"})
