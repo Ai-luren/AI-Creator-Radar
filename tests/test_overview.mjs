@@ -1969,7 +1969,7 @@ test('competitor tabs show only the selected vendor and all verified records fro
  assert.doesNotMatch(run('routeQuery()'),/brand=/);
 });
 
-test('weekly views retain official plugin notes and platform-specific Muse integrations without mixing them with vendor release',async()=>{
+test('weekly views hide plugin releases and retain platform-specific Muse integrations without mixing them with vendor release',async()=>{
  const date='2026-12-18T05:00:00Z';
  const {run,node}=setup({query:'?view=feeds&briefing=competitors&brand=Higgsfield',now:date});
  await run('loadAllForTests()');
@@ -1986,13 +1986,14 @@ test('weekly views retain official plugin notes and platform-specific Muse integ
  assert.match(html,/https:\/\/higgsfield\.ai\/zh\/blog\/muse-2-0-on-higgsfield/);
  assert.doesNotMatch(html,/Meta Research 官宣|fal API/);
  run("applyRoute('?view=feeds&briefing=competitors&brand=Renoise');render()");
- assert.match(node('content').innerHTML,/Renoise Agent 插件 1\.39\.0/);
- assert.match(node('content').innerHTML,/插件更新 · 官方 GitHub Release/);
+ assert.doesNotMatch(node('content').innerHTML,/Renoise Agent 插件 1\.39\.0/);
+ assert.doesNotMatch(node('content').innerHTML,/插件更新 · 官方 GitHub Release/);
  assert.match(node('content').innerHTML,/Cutting Room/);
+ assert.match(node('content').innerHTML,/1 条已核实动态/);
  assert.match(node('content').innerHTML,/工作流 \/ 插件 \/ API/);
  assert.doesNotMatch(node('content').innerHTML,/Muse Video 2|Muse Image 2/);
  run("applyRoute('?view=feeds&briefing=competitors&brand=ShotLab');render()");
- assert.match(node('content').innerHTML,/1\.0\.18/);
+ assert.doesNotMatch(node('content').innerHTML,/1\.0\.18/);
  const synth=run("JSON.stringify(verifiedCompetitorFacts(competitorBriefRows({sources:[],events:[]},[],{},Date.parse('"+date+"'),[{brand:'Higgsfield',modelFamilyId:'bad',modelVersionId:'bad-2',modelName:'Fake',date:'2026-12-16',sourceUrl:'https://example.org/fake'}])))");
  assert.doesNotMatch(synth,/Fake/);
 });
