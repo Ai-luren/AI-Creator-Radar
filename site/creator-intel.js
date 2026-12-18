@@ -287,8 +287,8 @@ function creatorSourceLearningMarkup(app,mode,term){
 function competitorGapMarkup(app,term){
  var rows=((app||{}).competitorGapDiagnostics||{}).brands||[];
  if(!rows.length)return '';
- var labels={'official-source-missing':'缺官方可读源','official-read-stale-or-unavailable':'官方读取过期或失败','aggregate-query-missing':'缺聚合定向查询','aggregate-query-incomplete':'双源近期查询不完整','no-relevant-aggregate-sample':'近期查询无有效情报样本'};
- return '<details class="source-health"><summary>竞品覆盖缺口 · 实际采集诊断</summary><p class="page-desc">近24小时读取状态与现有查询配置，不是事件召回率，也不代表厂商没有更新。</p>'+rows.filter(function(r){return !term||r.brand===term}).map(function(r){return '<div class="overview-row"><span><strong>'+esc(r.brand)+'</strong> · '+esc((r.gaps||[]).map(function(g){return labels[g]||g}).join(' / ')||'当前读取样本正常')+'</span><span class="overview-row-meta">'+esc(r.freshOfficialReads+'/'+r.readableOfficialSources+' 官方源 · '+(r.freshAggregateProviders||[]).join(' / '))+'</span></div>'}).join('')+'</details>';
+ var labels={'official-source-missing':'缺官方可读源','official-read-stale-or-unavailable':'官方读取过期或失败','official-changelog-content-old':'官方日志能读取，但已有 30 天未见新内容','aggregate-query-missing':'缺聚合定向查询','aggregate-query-incomplete':'双源近期查询不完整','no-relevant-aggregate-sample':'近期查询无有效情报样本'};
+ return '<details class="source-health"><summary>竞品覆盖缺口 · 实际采集诊断</summary><p class="page-desc">近24小时读取状态与现有查询配置，不是事件召回率，也不代表厂商没有更新。</p>'+rows.filter(function(r){return !term||r.brand===term}).map(function(r){return '<div class="overview-row"><span><strong>'+esc(r.brand)+'</strong> · '+esc((r.gaps||[]).map(function(g){var days=(r.oldOfficialChangelogs||[]).map(function(log){return log.latestPublishedDay}).filter(Boolean);return (labels[g]||g)+(g==='official-changelog-content-old'&&days.length?'（最新 '+days.join('、')+'）':'')}).join(' / ')||'当前读取样本正常')+'</span><span class="overview-row-meta">'+esc(r.freshOfficialReads+'/'+r.readableOfficialSources+' 官方源 · '+(r.freshAggregateProviders||[]).join(' / '))+'</span></div>'}).join('')+'</details>';
 }
 function creatorCoverageMarkup(mode,term){
  var app=state.appUpdates||{},cov=app.platformCoverage||{},queries=(app.targetedDiscovery||{}).queries||[],platforms=cov.platforms||[];

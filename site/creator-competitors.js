@@ -26,7 +26,7 @@ function competitorEventType(title){
  return '相关报道';
 }
 function competitorEvidenceRank(row){
- return ['官方日志','官方插件发布提交','官方 GitHub Release','官方平台公告','官方开发生态合并'].includes(row.proof)?0:row.proof==='官方社媒原帖'?1:row.proof==='官方文档所述日期'||row.proof==='官方文章'?2:/官网/.test(row.proof)?3:4;
+ return ['官方日志','官方插件发布提交','官方 GitHub Release','官方平台公告','官方开发生态合并'].includes(row.proof)?0:['官方社媒原帖','视频发布日期 · 非上线日期'].includes(row.proof)?1:row.proof==='官方文档所述日期'||row.proof==='官方文章'?2:/官网/.test(row.proof)?3:4;
 }
 function verifiedCompetitorFacts(rows){
  return rows.filter(function(r){return competitorEvidenceRank(r)<4}).map(function(r){
