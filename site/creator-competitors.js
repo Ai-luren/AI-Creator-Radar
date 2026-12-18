@@ -414,8 +414,17 @@ function competitorBrandUrl(app,brand){
  candidates.sort(function(a,b){return (a.type==='product-surface'?0:1)-(b.type==='product-surface'?0:1)});
  return candidates.length?candidates[0].url:'';
 }
+// Keep technical evidence available to research and source diagnostics.
+function creatorFacingUpdate(row){
+ var title=String(row.title||'').trim();
+ if(row.kind==='插件更新'||/^(?:.*?\s)?(?:插件|plugin)\s*v?\d+\.\d+/i.test(title))return false;
+ if(/^(?:bug fixes?|hotfix|maintenance release|常规修复|修复已知问题|修复若干问题|例行维护)(?:$|[\s：:·，。])/i.test(title))return false;
+ if(/(?:SDK|(?:^|\s)API)\s*(?:v?\d+\.\d+|更新|升级|版本|release|changelog)|(?:模型路由|模型调度|model routing)(?:策略|规则|调整| updates?| changes?)/i.test(title))return false;
+ return true;
+}
+
 function competitorBriefPage(head,toolbar,reports,now,term,diagnostics){
- var app=state.appUpdates||{},all=verifiedCompetitorFacts(competitorBriefRows(app,reports,state.social||{},now,(state.modelReleaseData||{}).platformIntegrations)),brands=term?[term]:creatorCompetitorBrands(app).slice().sort(function(a,b){var ai=competitorBriefPriority.indexOf(a),bi=competitorBriefPriority.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b)});
+ var app=state.appUpdates||{},all=verifiedCompetitorFacts(competitorBriefRows(app,reports,state.social||{},now,(state.modelReleaseData||{}).platformIntegrations)).filter(creatorFacingUpdate),brands=term?[term]:creatorCompetitorBrands(app).slice().sort(function(a,b){var ai=competitorBriefPriority.indexOf(a),bi=competitorBriefPriority.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b)});
  var filtered=all.filter(function(r){return brands.includes(r.brand)&&matches([r.brand,r.title,productReadingTitle(r.title),r.kind,r.note].join(' '))});
  function event(r){return '<div class="vendor-event"><time>'+esc(r.day.slice(5))+'</time><div class="vendor-event-main"><strong>'+esc(productReadingTitle(r.title))+'</strong><small>'+esc(competitorKindLabel(r.kind)+' · '+r.proof)+'</small>'+(r.note?'<small class="reading-summary">'+esc(r.note)+'</small>':'')+(r.researchTask?'<details class="vendor-note"><summary>'+esc(r.researchTask.method)+' · 建议实验</summary>'+(r.designAnalysis?'<p><strong>潜在痛点：</strong>'+esc(r.designAnalysis.pain)+'</p><p><strong>Renoise 构想：</strong>'+esc(r.designAnalysis.idea)+'</p><p><strong>最小验证：</strong>'+esc(r.designAnalysis.test)+'</p>':'')+researchHandoffMarkup(r.researchTask.text)+'</details>':'')+((r.alternates||[]).length?'<details class="vendor-note"><summary>补充证据</summary>'+r.alternates.map(function(a){return creatorLink(a.url,a.proof)}).join(' · ')+'</details>':'')+'</div>'+creatorLink(r.url,'原文')+'</div>'}
  function recentFor(brand){return filtered.filter(function(r){return r.brand===brand&&withinDays(r.day,7,new Date(now))})}
