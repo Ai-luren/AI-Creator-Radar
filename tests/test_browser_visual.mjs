@@ -263,6 +263,8 @@ try{
    assert.ok(await page.locator('.competitor-brand-section').count()>=8);
    assert.ok(await page.getByRole('button',{name:'Runway',exact:true}).count()>0,'new official competitor vendors should be discovered');
    assert.ok(await page.getByRole('button',{name:'Recraft',exact:true}).count()>0,'new official competitor vendors should be discovered');
+   const brandOrder=await page.locator('[data-creator-brand]').evaluateAll(els=>els.map(el=>el.getAttribute('data-creator-brand')));
+   assert.deepEqual(brandOrder.slice(0,5),['LibTV','Higgsfield','OiiOii','TapNow','Renoise']);
    assert.equal(await page.locator('.vendor-model details[open]').count(),0);
    assert.equal(await page.locator('.vendor-grid').count(),2);
    assert.equal(await page.locator('[data-briefing="competitors"]').getAttribute('aria-pressed'),'true');
@@ -272,6 +274,12 @@ try{
    const weekly=page.locator('.vendor-week');
    assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/Runway · 近7天动态/);
    assert.equal(new URL(page.url()).searchParams.get('brand'),'Runway');
+   await page.getByRole('button',{name:'全部',exact:true}).click();
+   await page.getByRole('button',{name:'LibTV',exact:true}).click();
+   assert.match(await weekly.innerText(),/竞技场与榜单/);
+   await page.getByRole('button',{name:'全部',exact:true}).click();
+   await page.getByRole('button',{name:'Renoise',exact:true}).click();
+   assert.match(await weekly.innerText(),/工作流 \/ 插件 \/ API/);
    await page.getByRole('button',{name:'全部',exact:true}).click();
    await page.getByRole('button',{name:'OiiOii',exact:true}).click();
    assert.equal(await weekly.count(),1);

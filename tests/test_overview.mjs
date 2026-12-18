@@ -1898,6 +1898,9 @@ test('LibTV 代码成片 is a distinct official workflow observation, not a gene
 
 test('official Arena and Renoise workflow observations use distinct competitor categories',()=>{
  const {run}=setup({now:'2026-12-18T06:00:00Z'});
+ assert.equal(run("competitorKindLabel('模型接入')"),'接入模型');
+ assert.equal(run("competitorKindLabel('产品 / 功能')"),'新功能');
+ assert.equal(run("competitorKindLabel('竞技场 / 榜单')"),'竞技场与榜单');
  const app={sources:[],events:[],reviewedObservations:[
   {brand:'LibTV',sourceId:'libtv-home',title:'LibTV Arena 视频模型竞技场已开放',kind:'产品 / 功能',observedOn:'2026-12-18',sourceUrl:'https://www.libtv.com/arena',observationMethod:'官方竞技场页面'},
   {brand:'OiiOii',sourceId:'oiioii-agent-home',title:'OiiOii 模型竞技场已开放',kind:'产品 / 功能',observedOn:'2026-12-18',sourceUrl:'https://www.oiioii.tv/arena',observationMethod:'官方竞技场页面'},
@@ -1919,10 +1922,14 @@ test('new official competitor vendors are discovered and unreadable sources are 
  assert.equal(rows.length,1);assert.equal(rows[0].brand,'NewBrand');
  assert.ok(JSON.parse(run('JSON.stringify(creatorCompetitorBrands('+JSON.stringify(eventApp)+'))')).includes('NewBrand'));
  assert.ok(JSON.parse(run('JSON.stringify(creatorTrackedBrands('+JSON.stringify(eventApp)+'))')).includes('NewBrand'));
- const checkedApp={sources:eventApp.sources,competitorGapDiagnostics:{brands:[{brand:'NewBrand',readableOfficialSources:1,freshOfficialReads:1}]}};
+ const checkedApp={checkedAt:'2026-12-18T05:30:00Z',sources:eventApp.sources,competitorGapDiagnostics:{brands:[{brand:'NewBrand',readableOfficialSources:1,freshOfficialReads:1}]}};
  const ok=run('competitorSourceReadMarkup('+JSON.stringify(checkedApp)+',"NewBrand",Date.parse("2026-12-18T06:00:00Z"),false)');
  assert.match(ok,/已检查，无新增可核实记录/);
- const blocked={sources:[{id:'updream-home',vendor:'Updream',role:'competitor',type:'navigation-only',status:'navigation-only',url:'https://www.updream.cn/'}],competitorGapDiagnostics:{brands:[{brand:'Updream',readableOfficialSources:0,freshOfficialReads:0}]}};
+ assert.equal(run('competitorBrandUrl('+JSON.stringify(eventApp)+',"NewBrand")'),'https://newbrand.example/');
+ assert.doesNotMatch(run('competitorSourceReadMarkup('+JSON.stringify(checkedApp)+',"NewBrand",Date.parse("2026-12-18T06:00:00Z"),true)'),/已检查，无新增可核实记录/);
+ const stale={...checkedApp,checkedAt:'2026-12-16T05:30:00Z'};
+ assert.doesNotMatch(run('competitorSourceReadMarkup('+JSON.stringify(stale)+',"NewBrand",Date.parse("2026-12-18T06:00:00Z"),false)'),/已检查，无新增可核实记录/);
+ const blocked={checkedAt:'2026-12-18T05:30:00Z',sources:[{id:'updream-home',vendor:'Updream',role:'competitor',type:'navigation-only',status:'navigation-only',url:'https://www.updream.cn/'}],competitorGapDiagnostics:{brands:[{brand:'Updream',readableOfficialSources:0,freshOfficialReads:0}]}};
  const unavailable=run('competitorSourceReadMarkup('+JSON.stringify(blocked)+',"Updream",Date.parse("2026-12-18T06:00:00Z"),false)');
  assert.match(unavailable,/官方可读信源缺失/);
  assert.doesNotMatch(unavailable,/已检查，无新增可核实记录/);
