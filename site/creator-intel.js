@@ -382,9 +382,10 @@ function followEvents(app,release,days,now){
 }
 function followCard(x,meta){return '<article class="release-card"><div class="release-meta"><time>'+esc(x.day)+(x.observed?' 观察到':'')+'</time>'+meta+'</div><div class="release-main"><h3>'+esc(x.name)+'</h3>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div><div class="release-actions">'+(x.fit?'<p class="release-access">'+esc(x.fit)+'</p>':'')+(safeUrl(x.url)==='#'?'':'<a href="'+safeUrl(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.link||'官方原文')+' ↗</a>')+'</div></article>'}
 function followSection(id,title,cards,emptyText){var first=cards.slice(0,8),rest=cards.slice(8);return '<section class="topic-section" id="'+id+'"><h2>'+esc(title)+' <small>'+cards.length+' 条</small></h2>'+(cards.length?'<div class="release-grid">'+first.join('')+'</div>'+(rest.length?'<details><summary>其余 '+rest.length+' 条</summary><div class="release-grid">'+rest.join('')+'</div></details>':''):empty(emptyText))+'</section>'}
+var followBrands=['Higgsfield','LibTV','TapNow','OiiOii','Flova','Renoise','即梦'];
 function competitorFollowPage(now){
  var days=state.releaseWindow==='30'?30:7,rows=followEvents(state.appUpdates,state.modelReleaseData,days,now).filter(function(x){return matches(x.brand+' '+x.name+' '+x.note+' '+x.area)});
- var brands=['Higgsfield','LibTV','TapNow','OiiOii','Flova','Renoise','即梦'];rows=rows.filter(function(x){return brands.includes(x.brand)});
+ var brands=followBrands;rows=rows.filter(function(x){return brands.includes(x.brand)});
  var all=rows;rows=all.filter(function(x){return x.recent});var count=function(b){return rows.filter(function(x){return x.brand===b}).length};
  var item=function(x){var kinds=followKinds(x.name+' '+x.area);return followCard(x,'<span class="pill blue">'+esc(x.type)+'</span>'+kinds.map(function(k){return '<span class="pill">'+k+'</span>'}).join(''))};
  var pick=brands.includes(state.followBrand)?state.followBrand:'all';
@@ -393,11 +394,15 @@ function competitorFollowPage(now){
  return pageHead('竞品功能','竞品最近上了什么功能','<span>共 '+rows.length+' 条 · 官方日志与入口观察</span>')+followWindowSelect()+nav+body+'<p class="page-desc">「观察到」是首次读到的日期，非上线日期。每家完整历史见 <button type="button" class="text-link" data-view="topics">厂商发展史</button>。</p>';
 }
 var followWatch={video:/\bkling|可灵|seedance|hailuo|海螺|vidu|pixverse|wan|magi|veo|muse|grok/i,image:/seedream|seededit|midjourney|niji|gpt|nano banana|imagen|muse/i,audio:/seed|minimax|mureka|eleven|suno|\budio|lyria|gemini|gpt|mirelo|muse/i,llm:/gpt|claude|gemini|deepseek|kimi|minimax|grok/i};
-function modelFollowPage(now){
- var days=state.releaseWindow==='30'?30:7,strength={};if(typeof overviewStrengths==='function')overviewStrengths().forEach(function(r){strength[r[0]]=r});
+function freshRows(days,now){
  var groups=[['video','视频'],['image','图片'],['audio','音频'],['llm','大语言模型']],watch=function(x,n){return groups.some(function(g){return (x?categoryFilter(x,g[0]):n.k.includes(g[1]))&&followWatch[g[0]].test(x?x.modelName:n.t)})};
  var rows=(state.modelReleases||[]).concat(((state.modelReleaseData||{}).verifiedStages||[]).map(function(x){return Object.assign({publishedAt:x.stageDate},x)})).filter(function(x){return x.modelName&&watch(x)&&withinDays(x.publishedAt,days,now)&&matches(x.modelName+' '+x.vendor+' '+x.summary)}).sort(function(a,b){return String(b.publishedAt).localeCompare(String(a.publishedAt))});
  var also={};rows=rows.filter(function(x){var b=rows.find(function(y){return y.vendor==x.vendor&&chinaDay(y.publishedAt)==chinaDay(x.publishedAt)&&!x.modelName.indexOf(y.modelName)&&/^[ -]/.test(x.modelName.slice(y.modelName.length))});if(b)(also[b.modelName]=also[b.modelName]||[]).push(x.modelName);return !b});
+ return {rows:rows,also:also,watch:watch,groups:groups};
+}
+function modelFollowPage(now){
+ var days=state.releaseWindow==='30'?30:7,strength={};if(typeof overviewStrengths==='function')overviewStrengths().forEach(function(r){strength[r[0]]=r});
+ var f=freshRows(days,now),rows=f.rows,also=f.also,watch=f.watch,groups=f.groups;
  var card=function(x){var s=strength[x.modelName];return followCard({day:chinaDay(x.publishedAt),name:[x.modelName].concat(also[x.modelName]||[]).join(' / '),note:s?s[2]:x.summary,fit:s&&s[3]?'适合：'+s[3]:x.access,url:s?s[4]:x.url,link:s?s[5]:'官方发布'},'<small class="release-vendor">'+esc(x.vendor||'')+'</small>'+(x.stage?'<span class="pill">'+esc(releaseStageLabel(x.stage))+'</span>':'')+(s?s[1].map(function(t){return '<span class="pill blue">'+esc(t)+'</span>'}).join(''):''))};
  var cat=groups.some(function(g){return g[0]===state.releaseCategory})?state.releaseCategory:'all';
  var nav='<div class="tabs" role="group" aria-label="模型类别">'+[['all','全部 '+rows.length]].concat(groups.map(function(g){return [g[0],g[1]+' '+rows.filter(function(x){return categoryFilter(x,g[0])}).length]})).map(function(t){return '<button type="button" class="tab '+(cat===t[0]?'active':'')+'" aria-pressed="'+(cat===t[0])+'" data-release-cat="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>';
@@ -405,4 +410,18 @@ function modelFollowPage(now){
  var leads=creatorRows([{name:'AIHOT',items:state.aihot.items||[]},{name:'AIPick',items:((state.aipick||{}).items||[]).concat((state.aipick||{}).hotTopics||[])}],t).filter(function(r){var k=followKinds(r.item.title);return /发布|推出|上线|开源|官宣/.test(r.item.title)&&watch(0,{k:k,t:r.item.title})&&(cat==='all'||k.includes(label))&&matches(r.item.title)&&!rows.some(function(x){return r.item.title.includes(x.modelName)})}).slice(0,8).map(function(r){var l=r.item.links||{};return followCard({day:chinaDay(r.time),name:r.item.title,url:creatorOriginalUrl(r.story?l.story:l.original),link:'报道'},'<span class="pill">未核实</span>')});
  var body=(leads.length?followSection('fresh-leads','最新线索 · 未经官方核实',leads,''):'')+groups.filter(function(g){return cat==='all'||g[0]===cat}).map(function(g){return followSection('fresh-'+g[0],g[1],rows.filter(function(x){return categoryFilter(x,g[0])}).map(card),'近 '+days+' 天没有'+g[1]+'模型发布')}).join('');
  return pageHead('模型上新','新模型擅长什么，能拿来做什么 demo','<span>共 '+rows.length+' 个 · 只列关注名单</span>')+followWindowSelect()+nav+body+'<p class="page-desc">玩法与提示词文档见 <button type="button" class="text-link" data-view="practice">案例与教程</button>；全部型号见 <button type="button" class="text-link" data-view="models">模型库</button>。</p>';
+}
+var briefSeen;
+function briefPrev(){if(briefSeen==null)try{var t=chinaDay(Date.now()),v=JSON.parse(localStorage.getItem('radarBrief')||'{}');if(v.last!==t){v.prev=v.last;v.last=t;localStorage.setItem('radarBrief',JSON.stringify(v))}briefSeen=v.prev||''}catch(e){briefSeen=''}return briefSeen}
+function briefPage(now){
+ var t=now||Date.now(),prev=briefPrev(),win=function(d){return d<3?'今天和昨天':'近 7 天（这两天没有）'};
+ var row=function(fresh,label,text,url,extra){return '<li>'+(fresh?'<span class="pill blue">新</span>':'')+'<b>'+esc(label)+'</b>'+(safeUrl(url)==='#'?'<span>'+esc(text)+'</span>':'<a href="'+safeUrl(url)+'" target="_blank" rel="noopener noreferrer">'+esc(text)+'</a>')+(extra?'<small>'+esc(extra)+'</small>':'')+'</li>'};
+ var block=function(title,meta,rows,view,none){return '<section class="topic-section brief-block"><h2>'+esc(title)+' <small>'+esc(meta)+'</small>'+(view?'<button type="button" class="text-link" data-view="'+view+'">查看全部 →</button>':'')+'</h2>'+(rows.length?'<ul class="bl">'+rows.slice(0,8).join('')+'</ul>'+(rows.length>8?'<details><summary>其余 '+(rows.length-8)+' 条</summary><ul class="bl">'+rows.slice(8).join('')+'</ul></details>':''):empty(none))+'</section>'};
+ var comp=function(d){return followEvents(state.appUpdates,state.modelReleaseData,d,t).filter(function(x){return x.recent&&followBrands.includes(x.brand)&&matches(x.brand+' '+x.name+' '+x.note)})},cd=2,c=comp(2);if(!c.length){cd=7;c=comp(7)}
+ var md=2,f=freshRows(2,t);if(!f.rows.length){md=7;f=freshRows(7,t)}
+ var news=[['AIHOT 日报',state.aihotDaily],['橘鸦早报',state.juyaDaily]].map(function(n){var d=n[1]||{};return [n[0],d.fetchedAt,(d.items||[]).filter(function(x){return x.title&&matches(x.title+' '+(x.summary||''))})]}),total=news[0][2].length+news[1][2].length;
+ return pageHead('今日速览',chinaDay(t)+' · 竞品、模型和 AI 资讯一屏看完','<span>竞品 '+c.length+' · 模型 '+f.rows.length+' · 资讯 '+total+'</span>')
+  +block('竞品动态',win(cd),c.map(function(x){return row(prev&&x.day>=prev,x.brand,x.note||x.name,x.url,x.day+(x.observed?' 观察到':''))}),'follow','这几天没有读到竞品官方记录')
+  +block('模型上新',win(md),f.rows.map(function(x){var day=chinaDay(x.publishedAt);return row(prev&&day>=prev,[x.modelName].concat(f.also[x.modelName]||[]).join(' / '),x.summary||x.vendor,x.url,day+(x.stage?' · '+releaseStageLabel(x.stage):''))}),'fresh','关注名单内这几天没有新模型')
+  +news.map(function(n){return block(n[0],n[1]?chinaDay(n[1])+' · '+n[2].length+' 条':'',n[2].map(function(x){var l=(x.links||[])[0]||{};return row(0,x.category||'资讯',x.title,l.url||x.url,'')}),'','今天的日报还没抓到')}).join('');
 }

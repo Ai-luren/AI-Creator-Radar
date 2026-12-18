@@ -20,7 +20,7 @@ try{
   let context,page;const errors=[];
   // Each scenario begins from a fresh browser context; within a scenario reloads
   // retain storage/history. A crashed renderer must not poison following scenarios.
-  const routes=['follow','fresh','overview','today','feeds','social','models','rankings','topics','practice','platforms','opportunities'];
+  const routes=['brief','follow','fresh','overview','today','feeds','social','models','rankings','topics','practice','platforms','opportunities'];
   async function check(name,fn){
    for(let attempt=0;attempt<2;attempt++){
     context=null;page=null;const errorStart=errors.length;let retry=false;

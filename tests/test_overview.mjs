@@ -57,10 +57,10 @@ test('3D has its own release route and is not classified as video',async()=>{
 });
 
 test('default overview and original ranking entry are preserved',()=>{
- assert.equal(setup({query:''}).run('state.view'),'follow');
+ assert.equal(setup({query:''}).run('state.view'),'brief');
  assert.equal(setup().run('state.view'),'overview');
  assert.equal(setup({query:'?view=rankings'}).run('state.view'),'rankings');
- assert.equal(setup({query:'?view=unknown'}).run('state.view'),'follow');
+ assert.equal(setup({query:'?view=unknown'}).run('state.view'),'brief');
  assert.equal(setup({query:'?view=evaluations'}).run('state.view'),'today');
  assert.equal((html.match(/<button[^>]*data-view="[^"]+"/g)||[]).filter(x=>!x.includes("'+")).length>=8,true);
 });
@@ -2083,4 +2083,16 @@ test('model follow page lists verified releases by category with strengths',asyn
  run("state.releaseWindow='30';render()");assert.match(node('content').innerHTML,/旧模型/);
  run("state.releaseCategory='image';render()");out=node('content').innerHTML;
  assert.match(out,/aria-pressed="true" data-release-cat="image"/);assert.match(out,/Midjourney V9/);assert.doesNotMatch(out,/PixVerse V7<|Hy Image/);
+});
+
+test('brief page lists competitor, model and daily news in one screen',async()=>{
+ const {run,node,requested}=setup({query:'',now:'2026-12-18T05:00:00Z'});await run('loadData()');
+ for(const f of ['app-updates.json','model-releases-30d.json','aihot-daily.json','juya-daily.json'])assert.ok(requested.includes(f),f);
+ run(`state.appUpdates={sources:[{id:'libtv-home',vendor:'LibTV'},{id:'shot',vendor:'ShotLab'}],events:[{sourceId:'libtv-home',featureName:'画布模板',summaryZh:'画布支持模板',publisherCalendarDay:'2026-12-17',featureUrl:'https://www.libtv.com/'},{sourceId:'shot',featureName:'X',summaryZh:'不该出现',publisherCalendarDay:'2026-12-17',featureUrl:'https://shot.example/'}]};
+  state.modelReleases=[{modelName:'HappyWan',vendor:'阿里巴巴',category:'video',publishedAt:'2026-12-18',summary:'长镜头',url:'https://example.com/w'},{modelName:'HappyWan Prime',vendor:'阿里巴巴',category:'video',publishedAt:'2026-12-18',summary:'优速',url:'https://example.com/p'}];state.modelReleaseData={};
+  state.aihotDaily={fetchedAt:'2026-12-18T00:47:32Z',items:[{category:'头条',title:'Mistral 发布新模型',links:[{url:'https://aihot.news/items/1'}]}]};
+  state.juyaDaily={fetchedAt:'2026-12-18T02:17:33Z',items:[{category:'要闻',title:'Claude 测试语音输入',url:'https://example.com/j'}]};render()`);
+ const out=node('content').innerHTML;
+ assert.match(out,/今日速览/);assert.match(out,/画布支持模板/);assert.doesNotMatch(out,/不该出现/);assert.match(out,/HappyWan \/ HappyWan Prime/);
+ assert.match(out,/AIHOT 日报/);assert.match(out,/Mistral 发布新模型/);assert.match(out,/橘鸦早报/);assert.match(out,/Claude 测试语音输入/);assert.match(out,/data-view="follow"/);
 });

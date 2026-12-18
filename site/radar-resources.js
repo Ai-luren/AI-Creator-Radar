@@ -123,7 +123,6 @@ function platformsPage(){
  if(!cats.some(function(x){return x[0]===state.platformCategory}))state.platformCategory='video';
  var visible=visiblePlatformItems(),favorites=platformFavorites(),items=visible.filter(function(p){return (p.categories||[]).indexOf(state.platformCategory)>=0&&matches([p.name,p.type,p.note].join(' '))});items.sort(function(a,b){return Number(favorites.includes(b.id))-Number(favorites.includes(a.id))});
  var tabs=cats.map(function(x){return '<button class="platform-tab '+(state.platformCategory===x[0]?'active':'')+'" aria-pressed="'+(state.platformCategory===x[0])+'" data-platform-cat="'+x[0]+'">'+icon(x[2])+x[1]+'</button>'}).join('');
- if(state.platformCategory==='opensource')return repositoryRadarPage(tabs);
  var category=cats.find(function(x){return x[0]===state.platformCategory})[1];
  return pageHead('创作工具','已收藏的工具排在前面 · 直达官方平台。',new Set(visible.map(function(p){return p.name})).size+' 个工具 · '+visible.filter(function(p){return favorites.includes(p.id)}).length+' 个已收藏')+'<div class="platform-tabs">'+tabs+'</div><div class="section-head"><div><h2>'+category+'</h2></div><span class="head-meta">'+items.length+' 个平台</span></div><div class="platform-grid">'+(items.length?items.map(platformCard).join(''):empty('这个分类暂时没有官方入口的工具。'))+'</div>'
 }
