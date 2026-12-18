@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-18T12:02:52+00:00",
+  "checkedAt": "2026-12-18T12:17:55+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -5448,15 +5448,14 @@
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-11T12:02:53+00:00",
+      "checkedAt": "2026-12-18T12:17:55+00:00",
       "lastSuccessAt": "2026-12-04T03:48:10+00:00",
       "status": "probe-unavailable",
       "error": "ValueError: Higgsfield public product surface not readable",
-      "deferred": true,
-      "consecutiveFailures": 3,
-      "nextAttemptAt": "2026-12-18T12:02:53.048121+00:00",
-      "surfaceParserVersion": 2,
-      "skipReason": "source-circuit-open"
+      "deferred": false,
+      "consecutiveFailures": 4,
+      "nextAttemptAt": "2026-12-25T12:17:55.287271+00:00",
+      "surfaceParserVersion": 2
     },
     {
       "id": "higgsfield-skills-features",
@@ -6221,15 +6220,14 @@
           "visibleInLatestRead": false
         }
       },
-      "checkedAt": "2026-12-11T12:02:53+00:00",
+      "checkedAt": "2026-12-18T12:17:55+00:00",
       "lastSuccessAt": "2026-12-10T04:32:23+00:00",
       "status": "probe-unavailable",
       "error": "HTTPError: HTTP Error 308: Cross-host article redirect rejected",
-      "deferred": true,
-      "consecutiveFailures": 2,
-      "nextAttemptAt": "2026-12-18T12:02:53.048121+00:00",
-      "surfaceParserVersion": 2,
-      "skipReason": "source-circuit-open"
+      "deferred": false,
+      "consecutiveFailures": 3,
+      "nextAttemptAt": "2026-12-25T12:17:55.287271+00:00",
+      "surfaceParserVersion": 2
     },
     {
       "id": "oiioii-agent-home",
@@ -8941,7 +8939,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-18T12:02:52+00:00",
+    "checkedAt": "2026-12-18T12:17:55+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9432,7 +9430,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-17T09:18:35+00:00",
+        "lastAttemptAt": "2026-12-18T12:17:55+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -9445,14 +9443,12 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-11-30T23:18:39+00:00",
-        "status": "unavailable",
-        "lastSuccessAt": "2026-12-14T20:48:00+00:00",
-        "error": "HTTPError",
-        "nextAttemptAt": "2026-12-17T10:18:35.466390+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-18T12:17:55+00:00",
+        "error": null,
+        "nextAttemptAt": "2026-12-19T12:17:55.287271+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-80b2b7548bcf5ef5\"",
-        "errorCode": "server-error",
-        "httpStatus": 522
+        "etag": "W/\"v1-items-80b2b7548bcf5ef5\""
       },
       {
         "id": "updream-aipick",
@@ -10282,15 +10278,15 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-18T11:45:44+00:00",
-      "nextAttemptAt": "2026-12-18T12:10:44.686797+00:00"
+      "lastSuccessAt": "2026-12-18T12:17:55+00:00",
+      "nextAttemptAt": "2026-12-18T12:42:55.287271+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-18T11:45:44+00:00",
-        "nextAttemptAt": "2026-12-18T12:10:44.686797+00:00"
+        "lastSuccessAt": "2026-12-18T12:17:55+00:00",
+        "nextAttemptAt": "2026-12-18T12:42:55.287271+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
@@ -10299,7 +10295,7 @@
         "nextAttemptAt": "2026-12-18T11:41:57.317217+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -20815,9 +20811,10 @@
       "awaiting-aggregate": 4,
       "interval-cooldown": 19,
       "navigation-only": 14,
-      "source-circuit-open": 4
+      "read-failed": 2,
+      "source-circuit-open": 2
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 2,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -20826,7 +20823,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-18T12:02:59+00:00",
+    "checkedAt": "2026-12-18T12:18:11+00:00",
     "window": "7d",
     "sources": [
       {
@@ -20840,8 +20837,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-18T11:45:18+00:00",
-        "itemsValidatedAt": "2026-12-18T11:45:18+00:00",
+        "fetchedAt": "2026-12-18T12:17:36+00:00",
+        "itemsValidatedAt": "2026-12-18T12:17:36+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -20857,7 +20854,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 6,
+        "hotSourceMentionCount": 4,
         "status": "original-observed"
       },
       {
@@ -21047,11 +21044,11 @@
         "freshOfficialReads": 4,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
         "gaps": [
           "official-changelog-content-old",
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ],
         "oldOfficialChangelogs": [
@@ -21145,11 +21142,11 @@
         "freshOfficialReads": 0,
         "configuredQueries": 2,
         "freshAggregateProviders": [
+          "AIHOT",
           "AIPick"
         ],
         "gaps": [
           "official-source-missing",
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
