@@ -1752,11 +1752,18 @@ test('decision shortlist keeps at most three actionable, sourced, usable changes
  assert.equal(f("[mockEvidence('unknown')]"),0);
 });
 
-test('task guide states that shot comparison is a proposed test, not a measured result',()=>{
- const v=setup();
- const view=v.run('overviewPage()');
- for(const task of ['人物一致性','镜头站位','对白与节奏','21:9','不是实测结果'])assert.ok(view.includes(task),task);
+test('overview shows grounded model strengths without a collapsed test guide',()=>{
+ const {run}=setup();
+ const view=run('overviewPage()');
+ assert.match(view,/模型擅长什么/);
+ assert.doesNotMatch(view,/看试拍候选与教程|按拍片任务挑模型/);
  assert.ok(view.indexOf('今天值得做')<view.indexOf('近 7 天 · 新模型发布'));
+ run("state.strengthFilter='动漫'");
+ const panel=run('overviewStrengthPanel((url,label)=>url+label)');
+ assert.match(panel,/Kling 4.5 Preview/);
+ assert.match(panel,/PsKCdnXH3zY/);
+ assert.doesNotMatch(panel,/PixVerse V7/);
+ assert.match(panel,/data-strength="动漫" aria-pressed="true"/);
 });
 
 test('canonical API evidence uses canonical wording and dated official source, not the raw release list',()=>{
@@ -1768,24 +1775,11 @@ test('canonical API evidence uses canonical wording and dated official source, n
  assert.match(v.run('overviewPage()'),/Canonical API title/);
 });
 
-test('shot blocking opens task-specific candidates with direct first-party entry points',async()=>{
- const {run,node}=setup();await run('loadAllForTests()');
- const view=node('content').innerHTML;
- const card=view.match(/<article[^>]*><div[^>]*><h3>镜头站位<\/h3>[\s\S]*?<\/article>/)?.[0];
- assert.ok(card,'shot blocking card exists');
- assert.match(card,/<details[^>]*><summary>看试拍候选与教程/);
- assert.match(card,/21:9/);
- assert.match(card,/不支持则单列，不把裁切当作等价结果/);
- assert.match(card,/重试次数/);
- assert.doesNotMatch(card,/data-release-target/);
- for(const url of [
-  'https://app.pixverse.ai/',
-  'https://pixverse.ai/en/blog/pixverse-v7-prompt-guide',
-  'https://www.happywan.cn/',
-  'https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide'
- ])assert.ok(card.includes('href="'+url+'"'),url);
+test('new releases only add supported video capabilities',()=>{
+ const {run}=setup();
+ run(`state.modelReleases=['支持动作迁移','暂不支持动作迁移','计划支持动作迁移'].map((summary,i)=>({modelName:'Demo'+i,category:'video',summary,url:'https://example.com/demo',verifiedAt:'2026-12-16',evidenceType:'official-release'}))`);
+ assert.equal(run("overviewStrengths().filter(r=>r[0].startsWith('Demo')).map(r=>r[0]).join()"),'Demo0');
 });
-
 
 test('verified Gemini and PixVerse events keep official dates apart from edition dates',async()=>{
  const {run,node}=setup({now:'2026-12-16T12:00:00Z'});await run('loadAllForTests()');

@@ -45,6 +45,15 @@ function render(){
 }
 
 content.addEventListener('click',function(e){
+ var strength=e.target.closest('[data-strength]');
+ if(strength){
+  state.strengthFilter=strength.dataset.strength;
+  var top=strength.getBoundingClientRect().top;
+  render();
+  var active=content.querySelector('.strength-filters [aria-pressed="true"]');
+  if(active){active.focus({preventScroll:true});window.scrollBy(0,active.getBoundingClientRect().top-top)}
+  return;
+ }
  var close=e.target.closest('[data-model-close]');if(close){closeModelDetails();return}
  var open=e.target.closest('[data-model-open]');if(open){openModelDetails(open.dataset.modelOpen,open.dataset.modelVersion);return}
  var groupToggle=e.target.closest('[data-model-group]');if(groupToggle){var key=groupToggle.dataset.modelGroup,expanded=groupToggle.getAttribute('aria-expanded')==='true';if(expanded)closedModelGroups.add(key);else closedModelGroups.delete(key);var next=groupToggle.closest('tr').nextElementSibling;while(next&&next.classList.contains('model-family-row')){next.hidden=expanded;next=next.nextElementSibling}groupToggle.setAttribute('aria-expanded',String(!expanded));var all=content.querySelector('[data-model-groups]');if(all)all.textContent=Array.from(content.querySelectorAll('[data-model-group]')).every(function(x){return x.getAttribute('aria-expanded')==='false'})?'全部展开':'全部收起';return}
