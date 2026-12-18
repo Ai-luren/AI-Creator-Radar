@@ -13,7 +13,11 @@ function rankingOtherSourceNav(view,selected){
  return '<div class="rank-other-source" role="group" aria-label="其他评测来源"><span>其他评测</span><button type="button" class="tab '+(selected==='main'?'active':'')+'" aria-pressed="'+(selected==='main')+'" data-rank-source="main">Artificial Analysis</button></div>';
 }
 function selectRankSource(b){
- var source=b.dataset.rankSource;
+ var source=b.dataset.rankSource||b.dataset.arenaProvider;
+ if(b.dataset.arenaMetric!==undefined){
+  state.libMetric=b.dataset.arenaMetric;render();
+  var ctl=content.querySelector('[data-arena-metric][aria-pressed="true"]');if(ctl)ctl.focus({preventScroll:true});return;
+ }
  if(b.dataset.arenaIndex!==undefined){
   var index=Number(b.dataset.arenaIndex);
   if(!Number.isInteger(index)||!((state.arenaBoards||{})[source]||[])[index])return;
@@ -43,16 +47,27 @@ function creatorArenaReferences(view,selected){
  var start='<section id="rank-'+selected+'" class="rank-board-nav creator-arena-references"><h2>'+brand+' Arena · 视频</h2>';
  if(!current)return start+'<p>暂无可读取的榜单快照。<a href="'+rootUrl+'">查看原榜 ↗</a></p></section>';
  var nav=boards.map(function(board,i){
-  return '<button type="button" class="tab '+(current===board?'active':'')+'" data-rank-source="'+selected+'" data-arena-index="'+i+'" aria-pressed="'+(current===board)+'">'+esc(board.name)+'</button>';
+  return '<button type="button" class="tab '+(current===board?'active':'')+'" data-arena-provider="'+selected+'" data-arena-index="'+i+'" aria-pressed="'+(current===board)+'">'+esc(board.name)+'</button>';
  }).join('');
+ var metrics='',dims=current.dimensions;
+ if(selected==='libtv'&&dims){
+  var chosen=Object.keys(dims).includes(state.libMetric)?state.libMetric:'综合排行';
+  metrics='<div class="tabs" role="group" aria-label="能力分项榜" style="flex-wrap:wrap">'+['综合排行'].concat(Object.keys(dims)).map(function(name){
+   return '<button type="button" class="tab '+(name===chosen?'active':'')+'" aria-pressed="'+(name===chosen)+'" data-arena-metric="'+esc(name)+'">'+esc(name)+'</button>';
+  }).join('')+'</div>';
+  if(chosen!=='综合排行'){
+   var data=dims[chosen];
+   current=Object.assign({},current,{name:current.name+' · '+chosen,cols:['#','模型',chosen+'得分'],rows:data.slice(1)});
+  }
+ }
  var link=creatorOriginalUrl(current.url)||rootUrl;
  var meta='<p>'+esc(current.date)+' · '+esc(current.name)+' · '+current.rows.length+' 条 · <a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">查看官方原榜 ↗</a></p>';
  var table='<div class="rank-table-wrap" role="region" tabindex="0" aria-label="'+esc(current.name)+'" style="overflow-x:auto"><table class="rank-table" style="width:max-content;min-width:100%;white-space:nowrap"><thead><tr>'+current.cols.map(function(v){return '<th scope="col">'+esc(v)+'</th>'}).join('')+'</tr></thead><tbody>'+current.rows.map(function(row){
   return '<tr>'+row.map(function(v){return '<td>'+esc(String(v))+'</td>'}).join('')+'</tr>';
  }).join('')+'</tbody></table></div>';
- var note=selected==='higgsfield'?'<p id="rank-blind">— 表示原榜未列名次。<a href="?view=models&amp;category=video&amp;model=muse-video&amp;version=muse-video-2">Muse Video 2（原榜 Black Swan）↗</a></p>':'';
+ var note=selected==='higgsfield'?'<p id="rank-blind">— 表示原榜未列名次。<a href="?view=models&amp;category=video&amp;model=muse-video&amp;version=muse-video-2">Black Swan 已揭晓 · Muse Video 2 ↗</a></p>':'';
  if(selected==='oiioii')note='<a href="'+rootUrl+'">竞技场首页 ↗</a>';
- return start+'<div class="tabs" style="flex-wrap:wrap" role="group" aria-label="视频分项榜">'+nav+'</div>'+meta+table+note+'</section>';
+ return start+'<div class="tabs" style="flex-wrap:wrap" role="group" aria-label="视频分项榜">'+nav+'</div>'+metrics+meta+table+note+'</section>';
 }
 function unifiedRankingsPage(){
  var view=RANKING_VIEWS.some(function(x){return x[0]===state.rankTab})?state.rankTab:'image';state.rankTab=view;
