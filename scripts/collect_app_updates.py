@@ -382,11 +382,41 @@ def plugin_request(source_id="libtv-codex-plugin"):
     return urllib.request.Request(GITHUB_PRODUCT_APIS[source_id][1],headers=headers)
 
 
+TAPNOW_CHANNEL="UCJseBI5X3K2D59uPGUMuJlg"
 PRODUCT_DISCOVERY_FEEDS={
+    "tapnow-youtube":"https://www.youtube.com/feeds/videos.xml?channel_id="+TAPNOW_CHANNEL,
     "aiguanchao-featured":"https://aiguanchao.com/feed/featured.xml",
     "kreatorflow-creator-news":"https://kreatorflow.ai/news/rss.xml",
 }
 DISCOVERY_BRANDS=MODEL_WATCH_BRANDS
+def parse_tapnow_videos(root,now):
+    atom="{http://www.w3.org/2005/Atom}"
+    yt="{http://www.youtube.com/xml/schemas/2015}"
+    if root.tag!=atom+"feed" or root.findtext(yt+"channelId") not in {TAPNOW_CHANNEL,TAPNOW_CHANNEL[2:]}:
+        raise ValueError("Unexpected TapNow channel")
+    rows={}
+    for entry in root.findall(atom+"entry")[:100]:
+        video=entry.findtext(yt+"videoId","")
+        if entry.findtext(yt+"channelId")!=TAPNOW_CHANNEL or not re.fullmatch(r"[\w-]{11}",video,re.ASCII):
+            continue
+        title=" ".join(entry.findtext(atom+"title","").split())
+        if not 4<=len(title)<=200 or re.search(r"giveaway|discount|coupon|black friday|contest|优惠|折扣",title,re.I):
+            continue
+        if not re.search(r"seed[\s-]*audio|creative\s*os|animation\s*studio|happy\s*wan|kling|on\s+tapnow\b|workflow|introduc\w*|launch\w*|new feature|now available|integration|工作流|上线|接入|上新",title,re.I):
+            continue
+        try:
+            published=datetime.fromisoformat(entry.findtext(atom+"published","").replace("Z","+00:00"))
+        except ValueError:
+            continue
+        if not published.tzinfo or not now-timedelta(days=7)<=published<=now:
+            continue
+        rows[video]={"featureName":title,"videoPublishedAt":published.isoformat(),
+                     "sourceUrl":"https://www.youtube.com/watch?v="+video,
+                     "category":"app","claimType":"first-party-product-video",
+                     "updateType":"product-demo","productArea":"官方视频"}
+    return rows
+
+
 def parse_product_discovery_feed(raw,source,now):
     """Public RSS titles and source pointers only; report date is not launch."""
     if PRODUCT_DISCOVERY_FEEDS.get(source.get("id"))!=source.get("url"):
@@ -397,6 +427,8 @@ def parse_product_discovery_feed(raw,source,now):
         root=ET.fromstring(raw)
     except ET.ParseError as exc:
         raise ValueError("Invalid RSS XML") from exc
+    if source.get("id")=="tapnow-youtube":
+        return parse_tapnow_videos(root,now)
     def tag(node):
         return node.tag.rsplit("}",1)[-1].lower()
     if tag(root) not in {"rss","feed","rdf"}:
@@ -537,7 +569,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
         entries=old.get("entries",{})
         is_feed=spec.get("type")=="product-discovery-feed"
         if is_feed:
-            entries={k:v for k,v in entries.items() if (parse_stamp(v.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7)}
+            entries={k:v for k,v in entries.items() if (parse_stamp(v.get("videoPublishedAt") or v.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7)}
         if spec["id"]=="higgsfield-changelog" and spec.get("type")=="higgs-changelog":
             entries={k:correct_model_improvement(v) for k,v in entries.items()}
             row["entries"]=entries
