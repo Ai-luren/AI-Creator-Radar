@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-18T12:17:55+00:00",
+  "checkedAt": "2026-12-18T12:48:03+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -5452,10 +5452,11 @@
       "lastSuccessAt": "2026-12-04T03:48:10+00:00",
       "status": "probe-unavailable",
       "error": "ValueError: Higgsfield public product surface not readable",
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 4,
       "nextAttemptAt": "2026-12-25T12:17:55.287271+00:00",
-      "surfaceParserVersion": 2
+      "surfaceParserVersion": 2,
+      "skipReason": "source-circuit-open"
     },
     {
       "id": "higgsfield-skills-features",
@@ -6224,10 +6225,11 @@
       "lastSuccessAt": "2026-12-10T04:32:23+00:00",
       "status": "probe-unavailable",
       "error": "HTTPError: HTTP Error 308: Cross-host article redirect rejected",
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 3,
       "nextAttemptAt": "2026-12-25T12:17:55.287271+00:00",
-      "surfaceParserVersion": 2
+      "surfaceParserVersion": 2,
+      "skipReason": "source-circuit-open"
     },
     {
       "id": "oiioii-agent-home",
@@ -8939,7 +8941,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-18T12:17:55+00:00",
+    "checkedAt": "2026-12-18T12:48:03+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9228,7 +9230,7 @@
         "term": "Flova",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-18T00:18:33+00:00",
+        "lastAttemptAt": "2026-12-18T12:48:03+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -9242,9 +9244,9 @@
         },
         "countsObservedAt": "2026-12-16T11:33:06+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-18T00:18:33+00:00",
+        "lastSuccessAt": "2026-12-18T12:48:03+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-18T12:18:33.048514+00:00",
+        "nextAttemptAt": "2026-12-19T00:48:03.287455+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -9821,7 +9823,7 @@
         "category": "ai-products",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-17T11:03:28+00:00",
+        "lastAttemptAt": "2026-12-18T12:48:03+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -9834,16 +9836,14 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-11T15:48:04+00:00",
-        "status": "unavailable",
-        "lastSuccessAt": "2026-12-15T06:32:57+00:00",
-        "error": "HTTPError",
-        "nextAttemptAt": "2026-12-17T12:03:28.053540+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-18T12:48:03+00:00",
+        "error": null,
+        "nextAttemptAt": "2026-12-19T00:48:03.287455+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-47094f95f53fd23d\"",
-        "errorCode": "server-error",
-        "httpStatus": 522
+        "etag": "W/\"v1-items-47094f95f53fd23d\""
       },
       {
         "id": "jimeng-seedaudio-aihot",
@@ -10278,24 +10278,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-18T12:17:55+00:00",
-      "nextAttemptAt": "2026-12-18T12:42:55.287271+00:00"
+      "lastSuccessAt": "2026-12-18T12:48:03+00:00",
+      "nextAttemptAt": "2026-12-18T13:13:03.287455+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-18T12:17:55+00:00",
-        "nextAttemptAt": "2026-12-18T12:42:55.287271+00:00"
+        "lastSuccessAt": "2026-12-18T12:48:03+00:00",
+        "nextAttemptAt": "2026-12-18T13:13:03.287455+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-18T11:16:57+00:00",
-        "nextAttemptAt": "2026-12-18T11:41:57.317217+00:00"
+        "lastSuccessAt": "2026-12-18T12:48:03+00:00",
+        "nextAttemptAt": "2026-12-18T13:13:03.287455+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -20811,10 +20811,9 @@
       "awaiting-aggregate": 4,
       "interval-cooldown": 19,
       "navigation-only": 14,
-      "read-failed": 2,
-      "source-circuit-open": 2
+      "source-circuit-open": 4
     },
-    "attemptedDirectSources": 2,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -20823,13 +20822,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-18T12:18:11+00:00",
+    "checkedAt": "2026-12-18T12:48:14+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-18T05:17:33+00:00",
-        "itemsValidatedAt": "2026-12-18T12:02:39+00:00",
+        "itemsValidatedAt": "2026-12-18T12:47:43+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -20837,8 +20836,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-18T12:17:36+00:00",
-        "itemsValidatedAt": "2026-12-18T12:17:36+00:00",
+        "fetchedAt": "2026-12-18T12:47:43+00:00",
+        "itemsValidatedAt": "2026-12-18T12:47:43+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -20854,7 +20853,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 4,
+        "hotSourceMentionCount": 5,
         "status": "original-observed"
       },
       {
@@ -21090,10 +21089,10 @@
         "freshOfficialReads": 2,
         "configuredQueries": 2,
         "freshAggregateProviders": [
+          "AIHOT",
           "AIPick"
         ],
         "gaps": [
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
