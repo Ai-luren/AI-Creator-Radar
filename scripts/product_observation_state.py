@@ -43,7 +43,7 @@ def merge_source_observations(spec, old, entries, fresh, events, now):
     stamp=now.isoformat(timespec="seconds")
     evidence_candidates=[]
     # A canonical URL change can change observation IDs, so LibTV starts a new baseline.
-    surface_version=PRODUCT_SURFACE_PARSER_VERSION+(1 if spec["id"] in {"oiioii-agent-home","libtv-home"} else 0)
+    surface_version=PRODUCT_SURFACE_PARSER_VERSION+{"oiioii-agent-home":1,"libtv-home":2}.get(spec["id"],0)
     surface_migration=(spec.get("type")=="product-surface" and old.get("surfaceParserVersion")!=surface_version)
     # Absence from home marketing/navigation is NOT a withdrawal or
     # delisting; preserve historical observations, track only current view.

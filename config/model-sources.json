@@ -1206,5 +1206,38 @@
         "re:\\bGLM[- ]\\d+(?:\\.\\d+)*\\b"
       ]
     }
+  },
+  {
+    "id": "bfl-blog",
+    "name": "Black Forest Labs 官方博客",
+    "type": "html",
+    "url": "https://bfl.ai/blog",
+    "vendor": "Black Forest Labs",
+    "official": true,
+    "active": true,
+    "modelMatches": {
+      "flux3-video": [
+        "re:^(?:(?:Introducing|Announcing|Meet|Launching)\\s+)?FLUX[ .]?\\d+(?:\\.\\d+)*\\s+Video\\b"
+      ],
+      "flux": [
+        "re:^(?:(?:Introducing|Announcing|Meet|Launching)\\s+)?FLUX[ .]?\\d+(?:\\.\\d+)*\\b"
+      ]
+    },
+    "titleModelOnly": true
+  },
+  {
+    "id": "recraft-blog",
+    "name": "Recraft 官方博客",
+    "type": "html",
+    "url": "https://www.recraft.ai/blog",
+    "vendor": "Recraft",
+    "official": true,
+    "active": true,
+    "modelMatches": {
+      "recraft": [
+        "re:^(?:(?:Introducing|Announcing|Meet|Launching)\\s+)?Recraft\\s+V\\d+(?:\\.\\d+)*\\b"
+      ]
+    },
+    "titleModelOnly": true
   }
 ]

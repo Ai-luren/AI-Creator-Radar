@@ -62,7 +62,7 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
         )
         got = [r for r in parsers.parse_product_surface(home + links, src).values() if r["productArea"] == "模型竞技场"]
         self.assertEqual(len(got), 1)
-        self.assertEqual(got[0]["featureUrl"], "https://www.liblib.tv/arena")
+        self.assertEqual(got[0]["featureUrl"], "https://www.libtv.com/arena")
         self.assertEqual(got[0]["claimType"], "first-party-product-surface")
         self.assertNotIn("publisherCalendarDay", got[0])
         code_surface = [r for r in parsers.parse_product_surface(home, src).values() if r["featureName"] == "代码成片"]
@@ -108,10 +108,28 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
         self.assertEqual(next(iter(studio.values()))["featureName"],"Seed Audio 1.5 Studio")
 
     def test_libtv_canonical_home_tracks_code_to_video_separately(self):
-        source={"id":"libtv-home","url":"https://www.liblib.tv/"}
+        source={"id":"libtv-home","url":"https://www.libtv.com/"}
         html='<h1>LibTV</h1><h2>版本更新记录</h2><p>新建画布创作</p><a>代码成片</a><p>SeedAudio 1.5</p>'
         rows=parsers.parse_product_surface(html,source)
         self.assertIn("代码成片",{r["featureName"] for r in rows.values()})
+
+    def test_libtv_redesigned_home_reads_version_entries_and_model_tiles(self):
+        # Dec 2026 layout: no brand word in body text and no "最近上新" section.
+        source={"id":"libtv-home","url":"https://www.libtv.com/"}
+        html=('<span>版本更新记录</span><span>v1.5.1</span><a>画布创作</a><a>对话创作</a><a>代码成片</a>'
+              '<p>新建画布创作</p><p>描述想法，让 Agent 帮你开始画布创作</p><span>动漫SOTA</span>'
+              '<span>Kling 4.5 Preview</span><span>仅18积分/秒</span><span>HappyWan 首发</span>'
+              '<span>视频生成</span><span>NEW</span><span>剪辑器</span><span>低至12积分/秒</span>'
+              '<span>MAGI-2·独家首发</span><h2>创作精选</h2><span>Sora 9 观后感</span>')
+        rows=parsers.parse_product_surface(html,source)
+        names={r["featureName"] for r in rows.values()}
+        self.assertEqual(names,{"LibTV v1.5.1","画布创作","对话创作","代码成片","视频生成","剪辑器",
+                                "Kling 4.5 Preview","HappyWan首发","MAGI-2独家首发"})
+        self.assertTrue(all(r["claimType"]=="first-party-product-surface" for r in rows.values()))
+        bumped=parsers.parse_product_surface(html.replace("v1.5.1","v1.6.0"),source)
+        self.assertEqual(set(bumped)-set(rows),{k for k,r in bumped.items() if r["featureName"]=="LibTV v1.6.0"})
+        with self.assertRaises(ValueError):
+            parsers.parse_product_surface("<p>请登录</p>",source)
 
 class JimengOfficialChangelogTests(unittest.TestCase):
     def test_extracts_dated_product_features_not_navigation_or_model_launches(self):
