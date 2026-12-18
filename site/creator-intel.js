@@ -1,5 +1,5 @@
 var creatorBrands={competitors:['Higgsfield','LibTV','TapNow','OiiOii','Flova','ShotLab','Updream','Renoise'],vendors:['Gemini','即梦','Dreamina','可灵','Kling','Seedance','Seedream','Sand.ai','MiniMax','海螺','Vidu','PixVerse','ElevenLabs','ElevenCreative','Midjourney','Niji','OpenAI','Google','Suno']};
-var priorityCompetitors=['LibTV','Higgsfield','OiiOii','TapNow','Renoise','即梦','Flova','ShotLab','Updream'],firstPartyProducts=['即梦','Dreamina','Gemini'];
+var priorityCompetitors=['Higgsfield','LibTV','TapNow','OiiOii','Flova'],competitorBriefPriority=['LibTV','Higgsfield','OiiOii','TapNow','Renoise','Flova','ShotLab','Updream'],firstPartyProducts=['即梦','Dreamina','Gemini'];
 var trackingBrands=creatorBrands.competitors.concat(firstPartyProducts);
 var creatorBrand='',creatorPrivate={},creatorBusy=false,creatorLiveCache={},creatorLiveCooldown={};
 function readRankSource(){

@@ -1867,7 +1867,7 @@ test('Arena product observations and separate OiiOii source surface without inve
  const next=JSON.stringify({sources:cfg.sources,events:[],reviewedObservations:reviewed});
  const rows=JSON.parse(run(`JSON.stringify(competitorBriefRows(${next},[],{},Date.parse('2026-12-18T12:00:00+08:00')))`));
  assert.equal(rows.length,2);
- assert.ok(rows.every(x=>x.kind==='产品 / 功能'&&x.proof.includes('非发布日期')));
+ assert.ok(rows.every(x=>x.kind==='竞技场 / 榜单'&&x.proof.includes('非发布日期')));
  run("setView('rankings',{rankTab:'video'})");
  await run('ensureViewData()');
  assert.match(run("creatorArenaReferences('video','oiioii')"),/id="rank-oiioii"[\s\S]*https:\/\/www\.oiioii\.tv\/arena/);
