@@ -38,8 +38,11 @@ Object.assign(c,{
 for(const tab of ['video','image']){
  c.state.rankTab=tab;c.state.rankSource='';
  const page=c.rankingsPage();
- const providers=[...page.matchAll(/data-rank-source="([^"]+)"/g)].map(x=>x[1]);
+ const providerNav=page.match(/class="tabs ranking-source-tabs"[^>]*>([\\s\\S]*?)<\\/div>/);
+ assert.ok(providerNav);
+ const providers=[...providerNav[1].matchAll(/data-rank-source="([^"]+)"/g)].map(x=>x[1]);
  assert.deepEqual(Array.from(providers),['higgsfield','libtv','oiioii']);
+ assert.match(page,/data-rank-source="main"/);
  assert.ok(page.indexOf('data-rank-source="higgsfield"')<page.indexOf('data-rank-view="image"'));
  assert.match(page,/模型榜单/);assert.match(page,/各家竞技场原榜/);
  assert.match(page,/aria-label="切换榜单来源"/);

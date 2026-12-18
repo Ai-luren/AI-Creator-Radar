@@ -148,6 +148,7 @@ test('rankings search indexes visible source rows and keeps task identity',async
  const candidate=JSON.parse(run("JSON.stringify(globalIndex.find(function(x){return x.type==='ranking'&&x.action.options&&x.action.options.rankVideoTask}))"));
  assert.ok(candidate);assert.match(candidate.meta,/原榜 #/);
  run("setView('rankings',"+JSON.stringify(candidate.action.options)+")");
+ run("state.rankSource='main';render()");
  assert.equal(run('state.rankVideoTask'),candidate.action.options.rankVideoTask);
  assert.equal(run('state.query'),candidate.title);
  assert.match(node('content').innerHTML,/原榜 #/);
@@ -380,7 +381,7 @@ test('official announcement route renders verified stages without raw discovery'
 });
 
 test('ranked MAGI-2 has the same model family and version IDs as its release',async()=>{
- const {run,node}=setup();await run('loadAllForTests()');run("setView('rankings',{rankTab:'video'})");
+ const {run,node}=setup();await run('loadAllForTests()');run("setView('rankings',{rankTab:'video'});state.rankSource='main';render()");
  const exists=run("(state.unifiedRankings.categories.find(c=>c.id==='video').primaryLeaderboards['image-to-video-audio'].rows||[]).some(r=>r.name==='MAGI-2')");
  if(exists)assert.match(node('content').innerHTML,/data-model-open="magi-2" data-model-version="magi-2"/);
  assert.equal(run("state.models.find(m=>m.id==='magi-2').versions.find(v=>v.id==='magi-2').releaseEvidence.chronicleTopicId"),'sandai');
@@ -1073,7 +1074,7 @@ test('first-party hands-on reports are not new product or model launch records',
  const rows=JSON.parse(run('JSON.stringify(competitorBriefRows({},'+JSON.stringify(reports)+',{},Date.now()))'));
  assert.equal(rows.length,1);assert.equal(rows[0].kind,'实测 / 创作案例');assert.equal(rows[0].proof,'相关报道 · 非官方确认');
  assert.equal(run("competitorEventType('Higgsfield 接入 MAGI-2')"),'模型接入');
- assert.equal(run("competitorEventType('TapNow launches a workflow')"),'工作流 / 插件 / API');
+ assert.equal(run("competitorEventType('TapNow launches a workflow')"),'产品 / 功能');
 });
 test('recent App Store versions use the store date rather than observation time',()=>{
  const {run}=setup({now:'2026-11-28T12:00:00+08:00'});
@@ -1617,7 +1618,7 @@ test('rankings renderer is loaded only when visiting rankings',async()=>{
  assert.equal(run('typeof rankingsPage'),'undefined');
  run("setView('rankings')"); await run('ensureViewData()');
  assert.equal(run('typeof rankingsPage'),'function');
- assert.match(node('content').innerHTML,/创作者能力参考榜/);
+ assert.match(node('content').innerHTML,/模型榜单/);assert.match(node('content').innerHTML,/Higgsfield Arena/);
 });
 test('model research pages use separate loaded scripts and retain shared entry points',()=>{
  const {run}=setup();
@@ -1872,6 +1873,8 @@ test('Arena product observations and separate OiiOii source surface without inve
  assert.match(run("creatorArenaReferences('video','oiioii')"),/id="rank-oiioii"[\s\S]*https:\/\/www\.oiioii\.tv\/arena/);
  assert.doesNotMatch(run("creatorArenaReferences('image')"),/rank-oiioii/);
  assert.equal(run("competitorEventType('OiiOii 上线视频模型竞技场')"),'竞技场 / 榜单');
+ assert.equal(run("competitorEventType('OiiOii 模型竞技场已开放')"),'竞技场 / 榜单');
+ assert.equal(run("competitorEventType('LibTV Arena 视频模型竞技场已开放')"),'竞技场 / 榜单');
  assert.equal(run("competitorEventType('可灵登顶 LibTV 模型竞技场')"),'相关报道');
  assert.equal(run("competitorEventType('LibTV 代码成片')"),'工作流 / 插件 / API');
 });
@@ -1893,6 +1896,18 @@ test('LibTV 代码成片 is a distinct official workflow observation, not a gene
  assert.equal(rows[0].url,'https://www.libtv.com/');
 });
 
+test('official Arena and Renoise workflow observations use distinct competitor categories',()=>{
+ const {run}=setup({now:'2026-12-18T06:00:00Z'});
+ const app={sources:[],events:[],reviewedObservations:[
+  {brand:'LibTV',sourceId:'libtv-home',title:'LibTV Arena 视频模型竞技场已开放',kind:'产品 / 功能',observedOn:'2026-12-18',sourceUrl:'https://www.libtv.com/arena',observationMethod:'官方竞技场页面'},
+  {brand:'OiiOii',sourceId:'oiioii-agent-home',title:'OiiOii 模型竞技场已开放',kind:'产品 / 功能',observedOn:'2026-12-18',sourceUrl:'https://www.oiioii.tv/arena',observationMethod:'官方竞技场页面'},
+  {brand:'Renoise',sourceId:'renoise-cutting-room-guide',title:'Cutting Room · Agent 多轨剪辑',kind:'产品 / 功能',observedOn:'2026-12-18',sourceUrl:'https://renoise.tv/features/ai-video-editor',observationMethod:'官方功能说明'}
+ ]};
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows('+JSON.stringify(app)+',[],{},Date.now(),[]))'));
+ assert.equal(rows.find(x=>x.brand==='LibTV').kind,'竞技场 / 榜单');
+ assert.equal(rows.find(x=>x.brand==='OiiOii').kind,'竞技场 / 榜单');
+ assert.equal(rows.find(x=>x.brand==='Renoise').kind,'工作流 / 插件 / API');
+});
 test('competitor tabs show only the selected vendor and all verified records from the past seven calendar days',async()=>{
  const {run,node}=setup({query:'?view=feeds&briefing=competitors&brand=OiiOii',now:'2026-12-18T06:00:00Z'});
  await run('loadAllForTests()');
@@ -1933,6 +1948,7 @@ test('weekly views retain official plugin notes and platform-specific Muse integ
  assert.match(node('content').innerHTML,/Renoise Agent 插件 1\.39\.0/);
  assert.match(node('content').innerHTML,/插件更新 · 官方 GitHub Release/);
  assert.match(node('content').innerHTML,/Cutting Room/);
+ assert.match(node('content').innerHTML,/工作流 \/ 插件 \/ API/);
  assert.doesNotMatch(node('content').innerHTML,/Muse Video 2|Muse Image 2/);
  run("applyRoute('?view=feeds&briefing=competitors&brand=ShotLab');render()");
  assert.match(node('content').innerHTML,/1\.0\.18/);

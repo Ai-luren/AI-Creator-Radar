@@ -5,7 +5,7 @@ function productDatedEvent(e){return !!e&&['first-party-product-changelog','firs
 function productEventProof(e){return e.claimType==='first-party-developer-change'?'官方开发生态合并':e.claimType==='first-party-plugin-release'?(e.publisherLabel==='官方 GitHub Release'?'官方 GitHub Release':'官方插件发布提交'):'官方日志'}
 function arenaLaunchHeadline(title){
  var t=String(title||'');
- return !/传闻|爆料|疑似|即将|预告|coming soon|rumou?r|leak/i.test(t)&&/(?:上线|推出|发布|开放|launch(?:es|ed)?|introduc(?:es|ed))\s*(?:(?:视频|图像)?模型竞技场|(?:model|video|image) arena|Arena\b)|(?:模型竞技场|\bArena)\s*(?:正式|现已)?\s*(?:上线|开放|开启公测|goes live|now live)/i.test(t);
+ return !/传闻|爆料|疑似|即将|预告|coming soon|rumou?r|leak/i.test(t)&&/(?:上线|推出|发布|开放|launch(?:es|ed)?|introduc(?:es|ed))\s*(?:(?:视频|图像)?模型竞技场|(?:model|video|image) arena|Arena\b)|(?:模型竞技场|\bArena)\s*(?:正式|现已|已)?\s*(?:上线|开放|开启公测|goes live|now live)/i.test(t);
 }
 function competitorEventType(title){
  var v=String(title||'');
@@ -15,7 +15,7 @@ function competitorEventType(title){
  if(/宣传片|官方演示|宣传|预告|showcase|trailer|demo/i.test(v))return '宣发 / 演示';
  if(/实测|测评|评测|教程|案例|使用心得|上手|\breview\b|\btutorial\b|\bhands[- ]on\b/i.test(v))return '实测 / 创作案例';
  if(/接入|上架|独家首发|模型上新|model integration/i.test(v))return '模型接入';
- if(/代码成片|Cutting Room|工作流|workflow|MCP|插件|\bAPI\b|\bCLI\b|\bSkills\b/i.test(v))return '工作流 / 插件 / API';
+ if(/代码成片|Cutting Room|工作流|MCP|插件|\bAPI\b|\bCLI\b|\bSkills\b/i.test(v))return '工作流 / 插件 / API';
  if(/发布|上线|推出|launch|introduc/i.test(v))return '产品 / 功能';
  return '相关报道';
 }
@@ -158,8 +158,8 @@ function competitorBriefRows(app,reports,social,now,integrations){
   if(reviewedProductHistoryClaim(e)||productCapabilityClaim(e))return;
   var s=sources.find(function(x){return x.id===e.sourceId}),brand=e.brand||(s&&s.vendor==='字节跳动'&&/^jimeng/.test(s.id)?'即梦':s&&s.vendor);
   if(!brand)return;
-  var corroboration=e.observationMethod==='官方竞技场页面'&&creatorOriginalUrl(e.verificationUrl);
-  add(brand,e.title,e.releaseDate||e.observedOn,e.kind,e.sourceUrl,e.releaseDate?(e.observationMethod==='官方文章发布日期'?'官方文章':'官方文档所述日期'):'官网人工观察 · 非发布日期',{modelName:e.modelName||'',note:e.note||'',...(corroboration?{alternates:[{proof:'媒体报道 · 日期参考',url:corroboration}]}:{})});
+  var corroboration=e.observationMethod==='官方竞技场页面'&&creatorOriginalUrl(e.verificationUrl),observationKind=arenaLaunchHeadline(e.title)?'竞技场 / 榜单':(/Cutting Room|代码成片/i.test(e.title)||e.sourceId==='renoise-cutting-room-guide')?'工作流 / 插件 / API':e.kind;
+  add(brand,e.title,e.releaseDate||e.observedOn,observationKind,e.sourceUrl,e.releaseDate?(e.observationMethod==='官方文章发布日期'?'官方文章':'官方文档所述日期'):'官网人工观察 · 非发布日期',{modelName:e.modelName||'',note:e.note||'',...(corroboration?{alternates:[{proof:'媒体报道 · 日期参考',url:corroboration}]}:{})});
  });
  (app.modelWatchSharedLeads||[]).forEach(function(e){
   if(e.claimType!=='aggregate-model-watch-lead'||!withinDays(e.reportPublishedAt,7,new Date(now)))return;
@@ -396,7 +396,7 @@ function competitorSourceReadMarkup(app,brand,now){
  return '<p class="overview-row-meta">'+esc(message)+' · 不代表完整更新覆盖</p>';
 }
 function competitorBriefPage(head,toolbar,reports,now,term,diagnostics){
- var app=state.appUpdates||{},all=verifiedCompetitorFacts(competitorBriefRows(app,reports,state.social||{},now,(state.modelReleaseData||{}).platformIntegrations)),brands=term?[term]:creatorBrands.competitors;
+ var app=state.appUpdates||{},all=verifiedCompetitorFacts(competitorBriefRows(app,reports,state.social||{},now,(state.modelReleaseData||{}).platformIntegrations)),brands=term?[term]:trackingBrands.slice().sort(function(a,b){var ai=priorityCompetitors.indexOf(a),bi=priorityCompetitors.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b)});
  var filtered=all.filter(function(r){return brands.includes(r.brand)&&matches([r.brand,r.title,productReadingTitle(r.title),r.kind,r.note].join(' '))});
  function event(r){return '<div class="vendor-event"><time>'+esc(r.day.slice(5))+'</time><div class="vendor-event-main"><strong>'+esc(productReadingTitle(r.title))+'</strong><small>'+esc(r.kind+' · '+r.proof)+'</small>'+(r.note?'<small class="reading-summary">'+esc(r.note)+'</small>':'')+(r.researchTask?'<details class="vendor-note"><summary>'+esc(r.researchTask.method)+' · 建议实验</summary>'+(r.designAnalysis?'<p><strong>潜在痛点：</strong>'+esc(r.designAnalysis.pain)+'</p><p><strong>Renoise 构想：</strong>'+esc(r.designAnalysis.idea)+'</p><p><strong>最小验证：</strong>'+esc(r.designAnalysis.test)+'</p>':'')+researchHandoffMarkup(r.researchTask.text)+'</details>':'')+((r.alternates||[]).length?'<details class="vendor-note"><summary>补充证据</summary>'+r.alternates.map(function(a){return creatorLink(a.url,a.proof)}).join(' · ')+'</details>':'')+'</div>'+creatorLink(r.url,'原文')+'</div>'}
  function recentFor(brand){return filtered.filter(function(r){return r.brand===brand&&withinDays(r.day,7,new Date(now))})}

@@ -8,9 +8,13 @@ function rankingSourceNav(view, selected){
   return '<button type="button" class="tab '+(x[0]===selected?'active':'')+'" aria-pressed="'+(x[0]===selected)+'" data-rank-source="'+x[0]+'">'+x[1]+'</button>';
  }).join('')+'</div>';
 }
+function rankingOtherSourceNav(view,selected){
+ if(view!=='video'&&view!=='image')return '';
+ return '<div class="rank-other-source" role="group" aria-label="其他评测来源"><span>其他评测</span><button type="button" class="tab '+(selected==='main'?'active':'')+'" aria-pressed="'+(selected==='main')+'" data-rank-source="main">Artificial Analysis</button></div>';
+}
 function selectRankSource(b){
  var source=b.dataset.rankSource;
- if(!rankSourceOptions(state.rankTab).some(function(r){return r[0]===source})||state.rankSource===source)return;
+ if((source!=='main'&&!rankSourceOptions(state.rankTab).some(function(r){return r[0]===source}))||state.rankSource===source)return;
  saveRoute(false);state.rankSource=source;saveRoute(true);render();
  var current=content.querySelector('[data-rank-source="'+source+'"]');if(current)current.focus({preventScroll:true});
 }
@@ -54,18 +58,19 @@ function unifiedRankingsPage(){
  var rankParent=['music','tts','audio-other'].includes(view)?'music':view,views=[['image','图片'],['video','视频'],['coding','大语言模型'],['music','音频']].map(function(x){return '<button class="tab '+(rankParent===x[0]?'active':'')+'" aria-pressed="'+(rankParent===x[0])+'" data-rank-view="'+x[0]+'">'+x[1]+'</button>'}).join(''),rankSub=rankParent==='music'?'<div class="tabs audio-sub-tabs" role="group" aria-label="音频评测任务">'+[['music','音乐生成'],['tts','语音合成'],['audio-other','其他音频任务']].map(function(x){return '<button class="tab '+(view===x[0]?'active':'')+'" aria-pressed="'+(view===x[0])+'" data-rank-view="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>':view==='coding'?'<p class="page-desc">当前收录：编程能力原榜，不代表通用语言模型综合能力。</p>':'';
  // Keep old deep links readable while all new navigation uses the three provider tabs.
  var fragment=typeof window==='undefined'?'':String(window.location.hash||'');
- var requested=state.rankSource||({'#rank-blind':'higgsfield','#rank-higgsfield':'higgsfield','#rank-libtv':'libtv','#rank-oiioii':'oiioii'})[fragment];
+ var requested=state.rankSource||({'#rank-blind':'higgsfield','#rank-higgsfield':'higgsfield','#rank-libtv':'libtv','#rank-oiioii':'oiioii','#rank-main-source':'main'})[fragment];
  var arenaView=view==='video'||view==='image';
- var selected=arenaView?(rankSourceOptions(view).some(function(x){return x[0]===requested})?requested:'higgsfield'):'main';
+ var selected=arenaView?(requested==='main'?'main':rankSourceOptions(view).some(function(x){return x[0]===requested})?requested:'higgsfield'):'main';
  var category=(state.unifiedRankings.categories||[]).find(function(x){return x.id===view}),videoTasks=[['text-to-video-audio','有声文生视频'],['image-to-video-audio','有声图生视频']],primaryBoards=category&&category.primaryLeaderboards;
  if(view==='video'&&videoTasks.some(function(x){return x[0]===state.rankVideoTask})===false)state.rankVideoTask='text-to-video-audio';
  var taskTabs=view==='video'?'<div class="tabs ranking-task-tabs" aria-label="有声视频任务">'+videoTasks.map(function(x){return '<button class="tab '+(state.rankVideoTask===x[0]?'active':'')+'" aria-pressed="'+(state.rankVideoTask===x[0])+'" data-rank-video-task="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>':'';
- var nav=rankingSourceNav(view,selected);
- var head=pageHead('模型榜单',arenaView?'各家竞技场原榜':'其他能力评测参考','本站只展示可核实快照；实时分数请看平台原榜')+
+ var nav=rankingSourceNav(view,selected),otherNav=rankingOtherSourceNav(view,selected),subtitle=arenaView&&selected!=='main'?'各家竞技场原榜':'其他能力评测参考';
+ var principle=selected==='main'?'<strong>Artificial Analysis 独立评测</strong><p>保留第三方评测原始口径，不与各平台竞技场分数合并。</p>':'<strong>保留各平台原榜，不混合分数</strong><p>各平台评分口径、样本和名次独立；本站快照标明日期，实时数据以官方原榜为准。</p>';
+ var head=pageHead('模型榜单',subtitle,'本站只展示可核实快照；实时分数请看平台原榜')+
   nav+
-  '<div class="tabs ranking-view-tabs">'+views+'</div>'+rankSub+
-  '<div class="rank-board-nav rank-principles"><strong>保留各平台原榜，不混合分数</strong><p>各平台评分口径、样本和名次独立；本站快照标明日期，实时数据以官方原榜为准。</p></div>';
- if(arenaView)return head+creatorArenaReferences(view,selected);
+  '<div class="tabs ranking-view-tabs">'+views+'</div>'+otherNav+rankSub+
+  '<div class="rank-board-nav rank-principles">'+principle+'</div>';
+ if(arenaView&&selected!=='main')return head+creatorArenaReferences(view,selected);
  if(!category)return head+empty(view==='audio-other'?'暂无可核验的语音识别、实时交互及综合音频原榜；不混用音乐或语音合成分数。':'榜单数据尚未生成。运行 scripts/build_unified_rankings.py 更新。');
  function renderBoard(primary){
  if(!primary)return empty('这个类别尚无经过来源确认的原榜快照。');
@@ -91,8 +96,8 @@ function unifiedRankingsPage(){
  var foot='<div class="footer"><span>跨来源试算仅保留在审计数据中，尚未通过可比性验证，不作为主榜名次。</span><span>'+sourceLink+'</span></div>';
  return table+meta+foot
  }
- if(view==='video')return head+nav+'<section id="rank-main-source" aria-label="Artificial Analysis">'+taskTabs+'<div class="rank-video-dual">'+videoTasks.map(function(task){return '<section class="rank-task-panel'+(state.rankVideoTask===task[0]?' rank-task-selected':'')+'" aria-label="'+esc(task[1])+'"><h2 class="rank-task-heading">'+esc(task[1])+'</h2>'+renderBoard(primaryBoards&&primaryBoards[task[0]])+'</section>'}).join('')+'</div></section>';
- if(view==='image')return head+nav+'<section id="rank-main-source" aria-label="Arena 文生图">'+renderBoard(category.primaryLeaderboard)+'</section>';
+ if(view==='video')return head+'<section id="rank-main-source" aria-label="Artificial Analysis">'+taskTabs+'<div class="rank-video-dual">'+videoTasks.map(function(task){return '<section class="rank-task-panel'+(state.rankVideoTask===task[0]?' rank-task-selected':'')+'" aria-label="'+esc(task[1])+'"><h2 class="rank-task-heading">'+esc(task[1])+'</h2>'+renderBoard(primaryBoards&&primaryBoards[task[0]])+'</section>'}).join('')+'</div></section>';
+ if(view==='image')return head+'<section id="rank-main-source" aria-label="Artificial Analysis 图像评测">'+renderBoard(category.primaryLeaderboard)+'</section>';
  return head+renderBoard(category.primaryLeaderboard)
 }
 function rankingsPage(){return unifiedRankingsPage()}

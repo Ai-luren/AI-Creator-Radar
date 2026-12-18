@@ -1,18 +1,17 @@
 var creatorBrands={competitors:['Higgsfield','LibTV','TapNow','OiiOii','Flova','ShotLab','Updream','Renoise'],vendors:['Gemini','即梦','Dreamina','可灵','Kling','Seedance','Seedream','Sand.ai','MiniMax','海螺','Vidu','PixVerse','ElevenLabs','ElevenCreative','Midjourney','Niji','OpenAI','Google','Suno']};
-var priorityCompetitors=['Higgsfield','LibTV','TapNow','OiiOii','Flova'],firstPartyProducts=['即梦','Dreamina','Gemini'];
+var priorityCompetitors=['LibTV','Higgsfield','OiiOii','TapNow','Renoise','即梦','Flova','ShotLab','Updream'],firstPartyProducts=['即梦','Dreamina','Gemini'];
 var trackingBrands=creatorBrands.competitors.concat(firstPartyProducts);
 var creatorBrand='',creatorPrivate={},creatorBusy=false,creatorLiveCache={},creatorLiveCooldown={};
 function readRankSource(){
  if(state.view!=='rankings')return;
- if(state.rankSource==='main')state.rankSource='higgsfield';
- if(!['','higgsfield','libtv','oiioii'].includes(state.rankSource))state.rankSource='';
+ if(!['','main','higgsfield','libtv','oiioii'].includes(state.rankSource))state.rankSource='';
 }
 function readCreatorBrand(params){
  var brand=params.get('brand')||'';
- creatorBrand=state.view==='feeds'&&state.briefingTab==='competitors'&&creatorBrands.competitors.includes(brand)?brand:'';
+ creatorBrand=state.view==='feeds'&&state.briefingTab==='competitors'&&trackingBrands.includes(brand)?brand:'';
 }
 function writeCreatorBrand(params){
- if(state.view==='feeds'&&state.briefingTab==='competitors'&&creatorBrands.competitors.includes(creatorBrand))params.set('brand',creatorBrand);
+ if(state.view==='feeds'&&state.briefingTab==='competitors'&&trackingBrands.includes(creatorBrand))params.set('brand',creatorBrand);
 }
 function selectCreatorBrand(button){
  var value=button.dataset.creatorBrand;
