@@ -364,6 +364,7 @@ function followZh(e){
  var name=e.featureName||'',t=typeof productReadingSummary==='function'?productReadingSummary(e,state.models||[]):e.semanticSummaryZh||e.summaryZh||'';
  if(t&&!/^暂无可靠/.test(t))return t;
  if(followLiteral[name])return followLiteral[name];
+ if(e.semanticTitleZh)return (e.claimType==='first-party-product-video'?'官方演示视频：':'')+e.semanticTitleZh;
  if(/[\u4e00-\u9fff]/.test(name))return '';
  if(e.claimType==='first-party-product-video'){var m=name.match(/(?:^|\|\s*)([A-Za-z0-9][A-Za-z0-9 .-]*?)\s+on\s+TapNow/);return '官方演示视频'+(m?'：演示 TapNow 上的 '+m[1].trim():'')+'。'}
  if(e.updateType==='model-integration'||e.updateType==='surface-observation')return '平台页面列出该项';
