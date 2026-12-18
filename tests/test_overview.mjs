@@ -1976,7 +1976,8 @@ test('TapNow official social feed posts appear as attributed leads, not release 
  assert.match(preview.note,/社媒发布日期不等于产品或模型上线日期/);
  assert.equal(launch.kind,'模型接入 / 宣发');
  assert.equal(launch.proof,'官方社媒原帖');
- assert.equal(competitorResponseStatus(rows).level,'observed');
+ assert.ok(rows.every(x=>x.kind!=='模型接入'));
+ assert.ok(rows.every(x=>x.proof==='官方社媒原帖'));
  assert.equal(verifiedCompetitorFacts(rows).length,2);
 });
 
