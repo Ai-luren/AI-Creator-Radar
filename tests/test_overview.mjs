@@ -632,10 +632,9 @@ test('recent release view defaults to seven days in reverse publication order',a
 
  test('product updates use publisher dates instead of fresh observation clocks and preserve provider links',async()=>{const {run,node}=setup({query:'?view=today&status=apps&days=7',now:'2026-11-28T12:00:00+08:00'});await run('loadAllForTests()');run(`state.appUpdates={events:[{featureName:'Old imported feature',publisherCalendarDay:'2026-11-01',claimType:'first-party-product-changelog',observedAt:'2026-11-28T00:00:00Z',sourceUrl:'https://example.com/old'},{featureName:'Newer publisher feature',publisherCalendarDay:'2026-11-27',claimType:'first-party-product-changelog',observedAt:'2026-11-27T00:00:00Z',sourceUrl:'https://example.com/new'},{featureName:'Earlier publisher feature',publisherCalendarDay:'2026-11-24',claimType:'first-party-product-changelog',observedAt:'2026-11-28T01:00:00Z',sourceUrl:'https://example.com/earlier'},{modelName:'Undated visible model',observedAt:'2026-11-28T00:00:00Z',sourceUrl:'https://example.com/model'}],targetedDiscovery:{queries:[{label:'Higgsfield',term:'Higgsfield',provider:'AIHOT'},{label:'Higgsfield',term:'Higgsfield',provider:'AIPick'}]}};render()`);let out=node('content').innerHTML;assert.doesNotMatch(out,/Old imported feature/);assert.ok(out.indexOf('Newer publisher feature')<out.indexOf('Earlier publisher feature'));assert.match(out,/日期待确认的近期自动观察/);assert.match(out,/观察时间 · 非发布日期/);assert.match(out,/https:\/\/aihot\.news\/api\/v1\/items[^"]*q=Higgsfield[^"]*"[^>]*>Higgsfield · AIHOT/);assert.match(out,/https:\/\/aipick\.news\/api\/v1\/items[^"]*q=Higgsfield[^"]*"[^>]*>Higgsfield · AIPick/);run("state.releaseWindow='30';render()");assert.match(node('content').innerHTML,/Old imported feature/);});
 
-test('open source radar distinguishes curated research from metadata discovery and preserves safe links',async()=>{
- const {run,node,requested}=setup({query:'?view=platforms&category=opensource'});await run('loadData()');assert.ok(requested.includes('awesome-repos.json'));
- run("state.repoRadar={items:[{repo:'maker/whitebox',url:'https://github.com/maker/whitebox',name:'Whitebox',category:'video',license:'AGPL-3.0',research:{idea:'白模导演台',caution:'许可证需评估',review:'readme-reviewed',evidenceUrl:'https://github.com/maker/whitebox#readme'},metadataStatus:'ok'}],researchDiscovery:{items:[{repo:'maker/voice',url:'https://github.com/maker/voice',description:'audio separation',researchCategory:'audio',provider:'GitHub Search',stars:5,metadataCheckedAt:'2026-11-28T00:00:00Z'},{repo:'maker/unsafe',url:'https://github.com.evil.test/maker/unsafe',description:'Unsafe injected repository'}]}};render()");
- const out=node('content').innerHTML;assert.match(out,/白模导演台/);assert.match(out,/README 已阅读/);assert.match(out,/候选 · GitHub Search/);assert.match(out,/AGPL-3.0/);assert.doesNotMatch(out,/Unsafe injected repository/);assert.match(out,/非 GitHub 热榜/);
+test('creation tools page no longer offers the open source radar tab',async()=>{
+ const {run,node}=setup({query:'?view=platforms&category=opensource'});await run('loadData()');run('render()');
+ const out=node('content').innerHTML;assert.doesNotMatch(out,/开源创新雷达|data-platform-cat="opensource"/);assert.equal(run('state.platformCategory'),'video');
 });
 
 test('innovation page reads existing snapshots lazily and separates facts, themes and proposals',async()=>{
@@ -2047,16 +2046,17 @@ test('competitor follow page groups dated official features by brand and window'
   {sourceId:'lib',featureName:'基线入口',kind:'baseline-product-surface',observedAt:'2026-12-17T03:00:00+00:00',updateType:'surface-observation'},
   {sourceId:'rn',featureName:'自家功能',publisherCalendarDay:'2026-12-17',updateType:'product-update'},
   {sourceId:'hf',featureName:'<img src=x onerror=1>',publisherCalendarDay:'2026-12-16',updateType:'product-update',sourceUrl:'javascript:alert(1)'}]};
- app.reviewedObservations=[{brand:'Updream',title:'白模预演台',kind:'有日期的产品证据',historicalEvidenceDate:'2026-10-02',observedOn:'2026-12-01',sourceUrl:'https://www.updream.cn/',note:'人物调度与镜头路径'},
-  {brand:'ShotLab',title:'CLI / MCP',kind:'当前功能',observedOn:'2026-12-16',sourceUrl:'https://shotlab.example/cli',note:'Agent 调用画布'}];
+ app.reviewedObservations=[{brand:'OiiOii',title:'白模预演台',kind:'有日期的产品证据',historicalEvidenceDate:'2026-10-02',observedOn:'2026-12-01',sourceUrl:'https://www.oiioii.ai/',note:'人物调度与镜头路径'},
+  {brand:'ShotLab',title:'CLI / MCP',kind:'当前功能',observedOn:'2026-12-16',sourceUrl:'https://shotlab.example/cli',note:'Agent 调用画布'},
+  {brand:'LibTV',title:'画布模板',kind:'当前功能',observedOn:'2026-12-16',sourceUrl:'https://libtv.example/t',note:'模板'}];
  run('state.appUpdates='+JSON.stringify(app)+';state.modelReleaseData={platformIntegrations:[{brand:"TapNow（海外）",date:"2026-12-18",modelName:"Seed Audio 1.5",summary:"音频模型列表列出",sourceUrl:"https://app.tapnow.ai/tools"}]};render()');
  let out=node('content').innerHTML;
  assert.match(out,/竞品功能/);assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/模型接入/);assert.match(out,/<span class="pill">视频<\/span>/);
  assert.match(out,/2026-12-17 观察到/);assert.match(out,/剪辑器/);assert.match(out,/Seed Audio 1\.5/);assert.match(out,/TapNow 1/);
  assert.doesNotMatch(out,/旧功能|基线入口|<img src=x|javascript:/);assert.match(out,/Renoise 1/);assert.match(out,/自家功能/);
  assert.match(out,/Flova 0/);assert.match(out,/天没有读到官方记录/);
- assert.match(out,/ShotLab 1/);assert.match(out,/当前功能/);assert.match(out,/2026-12-16 观察到/);
- assert.match(out,/Updream 0/);assert.match(out,/更早的最近记录[\s\S]*白模预演台/);assert.match(out,/<time>2026-10-02<\/time>/);
+ assert.doesNotMatch(out,/ShotLab|Updream/);assert.match(out,/当前功能/);assert.match(out,/2026-12-16 观察到/);
+ assert.match(out,/更早的最近记录[\s\S]*白模预演台/);assert.match(out,/<time>2026-10-02<\/time>/);
  run("state.releaseWindow='30';render()");out=node('content').innerHTML;assert.match(out,/旧功能/);
  run("state.followBrand='LibTV';render()");out=node('content').innerHTML;
  assert.match(out,/aria-pressed="true" data-follow="LibTV"/);assert.match(out,/剪辑器/);assert.doesNotMatch(out,/Kling 4\.5 Preview|旧功能/);

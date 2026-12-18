@@ -119,7 +119,7 @@ function platformHasOfficialEntry(platform){
 }
 function visiblePlatformItems(){return (state.platforms||[]).filter(platformHasOfficialEntry)}
 function platformsPage(){
- var cats=[['image','图像','image'],['video','视频','video'],['music','音乐','music'],['text','文字','type'],['aggregate','聚合平台','layers'],['social','社交媒体','megaphone'],['opensource','开源创新雷达','layers']];
+ var cats=[['image','图像','image'],['video','视频','video'],['music','音乐','music'],['text','文字','type'],['aggregate','聚合平台','layers'],['social','社交媒体','megaphone']];
  if(!cats.some(function(x){return x[0]===state.platformCategory}))state.platformCategory='video';
  var visible=visiblePlatformItems(),favorites=platformFavorites(),items=visible.filter(function(p){return (p.categories||[]).indexOf(state.platformCategory)>=0&&matches([p.name,p.type,p.note].join(' '))});items.sort(function(a,b){return Number(favorites.includes(b.id))-Number(favorites.includes(a.id))});
  var tabs=cats.map(function(x){return '<button class="platform-tab '+(state.platformCategory===x[0]?'active':'')+'" aria-pressed="'+(state.platformCategory===x[0])+'" data-platform-cat="'+x[0]+'">'+icon(x[2])+x[1]+'</button>'}).join('');
