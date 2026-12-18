@@ -2047,12 +2047,16 @@ test('competitor follow page groups dated official features by brand and window'
   {sourceId:'lib',featureName:'基线入口',kind:'baseline-product-surface',observedAt:'2026-12-17T03:00:00+00:00',updateType:'surface-observation'},
   {sourceId:'rn',featureName:'自家功能',publisherCalendarDay:'2026-12-17',updateType:'product-update'},
   {sourceId:'hf',featureName:'<img src=x onerror=1>',publisherCalendarDay:'2026-12-16',updateType:'product-update',sourceUrl:'javascript:alert(1)'}]};
+ app.reviewedObservations=[{brand:'Updream',title:'白模预演台',kind:'有日期的产品证据',historicalEvidenceDate:'2026-10-02',observedOn:'2026-12-01',sourceUrl:'https://www.updream.cn/',note:'人物调度与镜头路径'},
+  {brand:'ShotLab',title:'CLI / MCP',kind:'当前功能',observedOn:'2026-12-16',sourceUrl:'https://shotlab.example/cli',note:'Agent 调用画布'}];
  run('state.appUpdates='+JSON.stringify(app)+';state.modelReleaseData={platformIntegrations:[{brand:"TapNow（海外）",date:"2026-12-18",modelName:"Seed Audio 1.5",summary:"音频模型列表列出",sourceUrl:"https://app.tapnow.ai/tools"}]};render()');
  let out=node('content').innerHTML;
  assert.match(out,/竞品功能/);assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/模型接入/);assert.match(out,/<span class="pill">视频<\/span>/);
  assert.match(out,/2026-12-17 观察到/);assert.match(out,/剪辑器/);assert.match(out,/Seed Audio 1\.5/);assert.match(out,/TapNow 1/);
  assert.doesNotMatch(out,/旧功能|基线入口|自家功能|<img src=x|javascript:/);
  assert.match(out,/Flova 0/);assert.match(out,/不代表没有更新/);
+ assert.match(out,/ShotLab 1/);assert.match(out,/当前功能/);assert.match(out,/2026-12-16 观察到/);
+ assert.match(out,/Updream 0/);assert.match(out,/更早的最近记录[\s\S]*白模预演台/);assert.match(out,/<time>2026-10-02<\/time>/);
  run("state.releaseWindow='30';render()");out=node('content').innerHTML;assert.match(out,/旧功能/);
 });
 test('model follow page lists verified releases by category with strengths',async()=>{
