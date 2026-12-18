@@ -67,11 +67,20 @@ try{
    if(view==='social'){const filters=await page.locator('.social-filter-selects select').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}));assert.equal(filters.length,2);assert.ok(Math.abs(filters[0].y-filters[1].y)<=1&&Math.abs(filters[0].h-filters[1].h)<=1&&filters[0].x+filters[0].w<=filters[1].x,'social filter alignment '+JSON.stringify(filters));}
    if(view==='feeds'){const list=page.locator('.combined-news-list').first();if(await list.count()){const layout=await list.evaluate(el=>({display:getComputedStyle(el).display,cols:getComputedStyle(el).gridTemplateColumns.split(' ').length}));if(viewport.width>=1280){assert.equal(layout.display,'grid');assert.equal(layout.cols,2)}else assert.equal(layout.display,'block');}}
    if(view==='rankings'){
-    assert.equal(await page.locator('.rank-model > .rank-original-link').count(),0,'source arrow must be grouped with provider');assert.ok(await page.locator('.rank-provider').count()>0);const linked=page.locator('.rank-model-link').first();if(await linked.count()){const style=await linked.evaluate(el=>({border:getComputedStyle(el).borderTopWidth,background:getComputedStyle(el).backgroundColor}));assert.equal(style.border,'0px');assert.equal(style.background,'rgba(0, 0, 0, 0)');}assert.equal(await page.locator('.rank-row-evidence').count(),0);const evidence=page.locator('details.rank-board-nav').filter({has:page.locator('summary').filter({hasText:'原榜分数区间与名次范围'})});assert.equal(await evidence.count(),1);assert.equal(await page.locator('.rank-table:visible tbody tr').count(),await page.evaluate(()=>Math.min(10,(state.unifiedRankings.categories.find(x=>x.id==='image').primaryLeaderboard.rows||[]).length)));if(viewport.width>=1200){const rect=await page.locator('.rank-table:visible').evaluate(el=>({bottom:el.getBoundingClientRect().bottom,viewport:window.innerHeight,width:el.scrollWidth,container:el.parentElement.clientWidth}));assert.ok(rect.bottom<=rect.viewport,'Top 10 must fit in viewport '+JSON.stringify(rect));assert.ok(rect.width<=rect.container+2,'rank table horizontal overflow');}
-    const arena=page.locator('.creator-arena-references');assert.match(await arena.textContent(),/Higgsfield Arena.*Seedream 5.5.*Nano Banana 3/);assert.doesNotMatch(await arena.textContent(),/HappyWan|Happy Wan/);
-    const principles=page.locator('.rank-principles details');assert.equal(await principles.evaluate(el=>el.open),false);await principles.locator('summary').click();assert.equal(await principles.evaluate(el=>el.open),true);await principles.locator('summary').click();
+    assert.equal(await page.locator('.rank-model > .rank-original-link').count(),0,'no mixed provider rows on source-specific arena boards');
+    assert.equal(await page.locator('.rank-row-evidence').count(),0);
+    assert.equal(await page.locator('.creator-arena-references').count(),1);
+    assert.equal(await page.locator('.ranking-source-tabs [data-rank-source]').count(),3);
+    assert.equal(await page.locator('.rank-other-source [data-rank-source="main"]').count(),1);
+    assert.equal(await page.locator('[data-rank-source="higgsfield"]').getAttribute('aria-pressed'),'true');
+    assert.ok(await page.locator('.rank-table:visible tbody tr').count()>0);
+    const providerTop=await page.locator('[data-rank-source="higgsfield"]').evaluate(el=>el.getBoundingClientRect().top);
+    const mediaTop=await page.locator('[data-rank-view="image"]').evaluate(el=>el.getBoundingClientRect().top);
+    assert.ok(providerTop<mediaTop,'provider tabs must appear before image/video selection');
+    assert.match(await page.locator('.rank-principles').innerText(),/不混合分数/);
     const table=await page.locator('.rank-table:visible').evaluate(el=>({font:parseFloat(getComputedStyle(el).fontSize),header:getComputedStyle(el.querySelector('th')).position,numeric:getComputedStyle(el.querySelector('th:nth-child(3)')).textAlign}));
-    assert.ok(table.font>=13);assert.equal(table.header,'sticky');assert.equal(table.numeric,'right');if(viewport.width<761){const fit=await page.locator('.rank-table:visible').evaluate(el=>({width:el.scrollWidth,container:el.parentElement.clientWidth}));assert.ok(fit.width<=fit.container+2,'mobile ranking must show score and samples without horizontal scroll');}
+    assert.ok(table.font>=13);assert.equal(table.header,'sticky');assert.equal(table.numeric,'right');
+    if(viewport.width<761){const fit=await page.locator('.rank-table:visible').evaluate(el=>({width:el.scrollWidth,container:el.parentElement.clientWidth}));assert.ok(fit.width<=fit.container+2,'mobile ranking table must fit without horizontal overflow');}
    }
    if(view==='models'){const group=page.locator('[data-model-group]').first();assert.equal(await group.getAttribute('aria-expanded'),'true');await group.click();assert.equal(await group.getAttribute('aria-expanded'),'false');await group.click();assert.equal(await group.getAttribute('aria-expanded'),'true');await page.locator('[data-model-grouping="flat"]').click();assert.equal(await page.locator('.model-table-grouped').count(),0);await page.locator('[data-model-grouping="vendor"]').click();await page.locator('[data-model-grouping="flat"]').click();}
    if(view==='models'&&viewport.width>=1200){const fit=await page.locator('.model-table').evaluate(el=>({width:el.scrollWidth,container:el.parentElement.clientWidth}));assert.ok(fit.width<=fit.container+2,'model table horizontal overflow '+JSON.stringify(fit));}
@@ -107,28 +116,44 @@ try{
    assert.match(await group.textContent(),/先确认所选入口支持 21:9/);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'expanded shot cards cause page overflow');
   });
-  await check('video rankings responsive comparison',async()=>{
-   await page.goto(base+'?view=rankings&category=video&task=image-to-video-audio',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
-   const panels=page.locator('.rank-task-panel');await panels.first().waitFor({state:'attached'});assert.equal(await panels.count(),2);const arena=page.locator('.creator-arena-references');assert.match(await arena.textContent(),/Higgsfield Arena.*LibTV Arena.*HappyWan/);
-   const selected=page.locator('.rank-task-selected');assert.equal(await selected.getAttribute('aria-label'),'有声图生视频');
-   if(viewport.width>=1440){assert.equal(await panels.first().isVisible(),true);assert.equal(await panels.last().isVisible(),true);assert.equal(await page.locator('.ranking-task-tabs').isVisible(),false);for(const panel of await panels.all()){const table=panel.locator('.rank-table');if(await table.count()){assert.ok(await table.locator('tbody tr').count()<=10);const fit=await table.evaluate(el=>({width:el.scrollWidth,container:el.parentElement.clientWidth,bottom:el.getBoundingClientRect().bottom,height:innerHeight}));assert.ok(fit.width<=fit.container+2,'video rank horizontal overflow '+JSON.stringify(fit));assert.ok(fit.bottom<=fit.height,'video top ten below fold '+JSON.stringify(fit));}}}
-   else{assert.equal(await panels.first().isVisible(),false);assert.equal(await panels.last().isVisible(),true);await page.locator('[data-rank-video-task="text-to-video-audio"]').click();assert.equal(await panels.first().isVisible(),true);assert.equal(await panels.last().isVisible(),false);}
-   await page.screenshot({path:path.join(out,label+'-video-dual-rank.png')});
-   const rankSources=page.getByRole('navigation',{name:'跳转到榜单来源'});
-   await rankSources.getByRole('link',{name:/LibTV/}).click();
-   assert.equal(new URL(page.url()).hash,'#rank-libtv');
-   assert.equal(await page.locator('#rank-libtv h3').isVisible(),true);
-   await rankSources.getByRole('link',{name:/OiiOii/}).click();
-   assert.equal(new URL(page.url()).hash,'#rank-oiioii');
-   assert.equal(await page.locator('#rank-oiioii h3').isVisible(),true);
-   assert.equal(await page.locator('#rank-oiioii a').getAttribute('href'),'https://www.oiioii.tv/arena');
+  await check('arena provider switching and image snapshot evidence',async()=>{
+   await page.goto(base+'?view=rankings&category=video',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
+   const rankSources=page.getByRole('group',{name:'切换榜单来源'});
+   assert.equal(await rankSources.getByRole('button').count(),3);
+   assert.equal(await page.locator('[data-rank-source="higgsfield"]').getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('#rank-higgsfield table').isVisible(),true);
+   assert.ok(await page.locator('#rank-higgsfield tbody tr').count()<=10);
+   await page.screenshot({path:path.join(out,label+'-video-higgsfield.png')});
+   const otherSources=page.getByRole('group',{name:'其他评测来源'});
+   await otherSources.getByRole('button',{name:'Artificial Analysis',exact:true}).click();
+   assert.equal(new URL(page.url()).searchParams.get('source'),'main');
+   assert.equal(await page.locator('#rank-main-source table:visible').count()>0,true);
+   await rankSources.getByRole('button',{name:'Higgsfield',exact:true}).click();
+   await rankSources.getByRole('button',{name:'LibTV',exact:true}).click();
+   assert.equal(new URL(page.url()).searchParams.get('source'),'libtv');
+   assert.equal(await page.locator('#rank-libtv table').isVisible(),true);
+   assert.equal(await page.locator('#rank-libtv details').count(),0);
+   await rankSources.getByRole('button',{name:'OiiOii',exact:true}).click();
+   assert.equal(new URL(page.url()).searchParams.get('source'),'oiioii');
    assert.equal(await page.locator('#rank-oiioii table').count(),0);
-   await rankSources.getByRole('link',{name:/Black Swan/}).click();
-   assert.equal(new URL(page.url()).hash,'#rank-blind');
-   assert.equal(await page.locator('#rank-blind table').count(),0);
-   assert.match(await page.locator('#rank-blind').textContent(),/尚无公开名次/);
-
+   assert.equal(await page.locator('#rank-oiioii a').first().getAttribute('href'),'https://www.oiioii.tv/arena');
+   await page.locator('[data-rank-view="image"]').click();
+   assert.equal(await page.locator('#rank-oiioii table').count(),0);
+   assert.match(await page.locator('#rank-oiioii').innerText(),/未找到可核实的官方图片榜快照/);
+   await rankSources.getByRole('button',{name:'LibTV',exact:true}).click();
+   assert.equal(await page.locator('#rank-libtv table').count(),0);
+   assert.match(await page.locator('#rank-libtv').innerText(),/未找到可核实的官方图片榜快照/);
+   await rankSources.getByRole('button',{name:'Higgsfield',exact:true}).click();
+   assert.equal(await page.locator('#rank-higgsfield table').isVisible(),true);
+   await page.reload();await page.locator('#rank-higgsfield table').waitFor();
   });
+  await check('legacy ranking link resolves on cold load',async()=>{
+   await page.goto(base+'?view=rankings&category=video#rank-blind',{waitUntil:'domcontentloaded'});
+   await page.locator('#rank-blind').waitFor();
+   assert.equal(await page.locator('[data-rank-source="higgsfield"]').getAttribute('aria-pressed'),'true');
+   assert.match(await page.locator('#rank-blind').textContent(),/Black Swan 已揭晓.*Muse Video 2/);
+  });
+
   if(viewport.width===1440)await check('desktop folding navigation',async()=>{
    await page.goto(base+'?view=overview',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    const sidebar=page.locator('#sidebar'),toggle=sidebar.locator('#desktopNavToggle');
@@ -235,14 +260,28 @@ try{
   });
   await check('vendor first briefing responsive reading',async()=>{
    await page.goto(base+'?view=feeds&briefing=competitors',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
-   assert.equal(await page.locator('.competitor-brand-section').count(),8);
+   assert.ok(await page.locator('.competitor-brand-section').count()>=8);
+   assert.ok(await page.getByRole('button',{name:'Runway',exact:true}).count()>0,'new official competitor vendors should be discovered');
+   assert.ok(await page.getByRole('button',{name:'Recraft',exact:true}).count()>0,'new official competitor vendors should be discovered');
+   const brandOrder=await page.locator('[data-creator-brand]').evaluateAll(els=>els.map(el=>el.getAttribute('data-creator-brand')).filter(Boolean));
+   assert.deepEqual(brandOrder.slice(0,5),['LibTV','Higgsfield','OiiOii','TapNow','Renoise']);
    assert.equal(await page.locator('.vendor-model details[open]').count(),0);
    assert.equal(await page.locator('.vendor-grid').count(),2);
    assert.equal(await page.locator('[data-briefing="competitors"]').getAttribute('aria-pressed'),'true');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'vendor briefing horizontal overflow');
    await page.screenshot({path:path.join(out,label+'-vendor-briefing.png'),animations:'disabled'});
-   await page.getByRole('button',{name:'OiiOii',exact:true}).click();
+   await page.getByRole('button',{name:'Runway',exact:true}).click();
    const weekly=page.locator('.vendor-week');
+   assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/Runway · 近7天动态/);
+   assert.equal(new URL(page.url()).searchParams.get('brand'),'Runway');
+   await page.getByRole('button',{name:'全部',exact:true}).click();
+   await page.getByRole('button',{name:'LibTV',exact:true}).click();
+   assert.match(await weekly.innerText(),/竞技场与榜单/);
+   await page.getByRole('button',{name:'全部',exact:true}).click();
+   await page.getByRole('button',{name:'Renoise',exact:true}).click();
+   assert.match(await weekly.innerText(),/工作流 \/ 插件 \/ API/);
+   await page.getByRole('button',{name:'全部',exact:true}).click();
+   await page.getByRole('button',{name:'OiiOii',exact:true}).click();
    assert.equal(await weekly.count(),1);
    assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/OiiOii · 近7天动态/);
    assert.equal(await page.locator('.vendor-grid').count(),0);
@@ -254,7 +293,7 @@ try{
    assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/LibTV · 近7天动态/);
    await page.goBack();assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/OiiOii/);
    await page.getByRole('button',{name:'全部',exact:true}).click();
-   assert.equal(await page.locator('.competitor-brand-section').count(),8);
+   assert.ok(await page.locator('.competitor-brand-section').count()>=8);
 
   });
   await check('innovation opportunity responsive reading',async()=>{

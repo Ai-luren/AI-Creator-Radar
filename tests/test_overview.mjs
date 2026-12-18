@@ -148,6 +148,7 @@ test('rankings search indexes visible source rows and keeps task identity',async
  const candidate=JSON.parse(run("JSON.stringify(globalIndex.find(function(x){return x.type==='ranking'&&x.action.options&&x.action.options.rankVideoTask}))"));
  assert.ok(candidate);assert.match(candidate.meta,/原榜 #/);
  run("setView('rankings',"+JSON.stringify(candidate.action.options)+")");
+ run("state.rankSource='main';render()");
  assert.equal(run('state.rankVideoTask'),candidate.action.options.rankVideoTask);
  assert.equal(run('state.query'),candidate.title);
  assert.match(node('content').innerHTML,/原榜 #/);
@@ -380,7 +381,7 @@ test('official announcement route renders verified stages without raw discovery'
 });
 
 test('ranked MAGI-2 has the same model family and version IDs as its release',async()=>{
- const {run,node}=setup();await run('loadAllForTests()');run("setView('rankings',{rankTab:'video'})");
+ const {run,node}=setup();await run('loadAllForTests()');run("setView('rankings',{rankTab:'video'});state.rankSource='main';render()");
  const exists=run("(state.unifiedRankings.categories.find(c=>c.id==='video').primaryLeaderboards['image-to-video-audio'].rows||[]).some(r=>r.name==='MAGI-2')");
  if(exists)assert.match(node('content').innerHTML,/data-model-open="magi-2" data-model-version="magi-2"/);
  assert.equal(run("state.models.find(m=>m.id==='magi-2').versions.find(v=>v.id==='magi-2').releaseEvidence.chronicleTopicId"),'sandai');
@@ -1617,7 +1618,7 @@ test('rankings renderer is loaded only when visiting rankings',async()=>{
  assert.equal(run('typeof rankingsPage'),'undefined');
  run("setView('rankings')"); await run('ensureViewData()');
  assert.equal(run('typeof rankingsPage'),'function');
- assert.match(node('content').innerHTML,/创作者能力参考榜/);
+ assert.match(node('content').innerHTML,/模型榜单/);assert.match(node('content').innerHTML,/Higgsfield Arena/);
 });
 test('model research pages use separate loaded scripts and retain shared entry points',()=>{
  const {run}=setup();
@@ -1866,15 +1867,94 @@ test('Arena product observations and separate OiiOii source surface without inve
  const next=JSON.stringify({sources:cfg.sources,events:[],reviewedObservations:reviewed});
  const rows=JSON.parse(run(`JSON.stringify(competitorBriefRows(${next},[],{},Date.parse('2026-12-18T12:00:00+08:00')))`));
  assert.equal(rows.length,2);
- assert.ok(rows.every(x=>x.kind==='产品 / 功能'&&x.proof.includes('非发布日期')));
+ assert.ok(rows.every(x=>x.kind==='竞技场 / 榜单'&&x.proof.includes('非发布日期')));
  run("setView('rankings',{rankTab:'video'})");
  await run('ensureViewData()');
- assert.match(run("creatorArenaReferences('video')"),/id="rank-oiioii"[\s\S]*https:\/\/www\.oiioii\.tv\/arena/);
+ assert.match(run("creatorArenaReferences('video','oiioii')"),/id="rank-oiioii"[\s\S]*https:\/\/www\.oiioii\.tv\/arena/);
  assert.doesNotMatch(run("creatorArenaReferences('image')"),/rank-oiioii/);
- assert.equal(run("competitorEventType('OiiOii 上线视频模型竞技场')"),'产品 / 功能');
+ assert.equal(run("competitorEventType('OiiOii 上线视频模型竞技场')"),'竞技场 / 榜单');
+ assert.equal(run("competitorEventType('OiiOii 模型竞技场已开放')"),'竞技场 / 榜单');
+ assert.equal(run("competitorEventType('LibTV Arena 视频模型竞技场已开放')"),'竞技场 / 榜单');
  assert.equal(run("competitorEventType('可灵登顶 LibTV 模型竞技场')"),'相关报道');
+ assert.equal(run("competitorEventType('LibTV 代码成片')"),'工作流 / 插件 / API');
 });
 
+test('LibTV 代码成片 is a distinct official workflow observation, not a generic editor label',()=>{
+ const {run}=setup({now:'2026-12-18T06:00:00Z'});
+ const app={sources:[{id:'libtv-home',vendor:'LibTV',role:'competitor'}],events:[{
+  sourceId:'libtv-home',claimType:'first-party-product-surface',kind:'new-product-surface',
+  featureName:'代码成片',productArea:'代码成片入口',featureUrl:'https://www.libtv.com/',
+  sourceUrl:'https://www.libtv.com/',observedAt:'2026-12-18'
+ }],reviewedObservations:[]};
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows('+JSON.stringify(app)+',[],{},Date.now(),[]))'));
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].brand,'LibTV');
+ assert.equal(rows[0].title,'代码成片');
+ assert.equal(rows[0].kind,'工作流 / 插件 / API');
+ assert.match(rows[0].note,/代码成片.*画布创作.*对话创作.*独立创作入口/);
+ assert.match(rows[0].proof,/非发布日期/);
+ assert.equal(rows[0].url,'https://www.libtv.com/');
+});
+
+test('official Arena and Renoise workflow observations use distinct competitor categories',()=>{
+ const {run}=setup({now:'2026-12-18T06:00:00Z'});
+ assert.equal(run("competitorKindLabel('模型接入')"),'接入模型');
+ assert.equal(run("competitorKindLabel('产品 / 功能')"),'新功能');
+ assert.equal(run("competitorKindLabel('竞技场 / 榜单')"),'竞技场与榜单');
+ const app={sources:[],events:[],reviewedObservations:[
+  {brand:'LibTV',sourceId:'libtv-home',title:'LibTV Arena 视频模型竞技场已开放',kind:'产品 / 功能',observedOn:'2026-12-18',sourceUrl:'https://www.libtv.com/arena',observationMethod:'官方竞技场页面'},
+  {brand:'OiiOii',sourceId:'oiioii-agent-home',title:'OiiOii 模型竞技场已开放',kind:'产品 / 功能',observedOn:'2026-12-18',sourceUrl:'https://www.oiioii.tv/arena',observationMethod:'官方竞技场页面'},
+  {brand:'Renoise',sourceId:'renoise-cutting-room-guide',title:'Cutting Room · Agent 多轨剪辑',kind:'产品 / 功能',observedOn:'2026-12-18',sourceUrl:'https://renoise.tv/features/ai-video-editor',observationMethod:'官方功能说明'}
+ ]};
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows('+JSON.stringify(app)+',[],{},Date.now(),[]))'));
+ assert.equal(rows.find(x=>x.brand==='LibTV').kind,'竞技场 / 榜单');
+ assert.equal(rows.find(x=>x.brand==='OiiOii').kind,'竞技场 / 榜单');
+ assert.equal(rows.find(x=>x.brand==='Renoise').kind,'工作流 / 插件 / API');
+});
+test('new official competitor vendors are discovered and unreadable sources are not marked unchanged',()=>{
+ const {run}=setup({now:'2026-12-18T06:00:00Z'});
+ const eventApp={sources:[{id:'newbrand-home',vendor:'NewBrand',role:'competitor',type:'product-surface',status:'observed',lastSuccessAt:'2026-12-18T05:00:00Z',url:'https://newbrand.example/'}],events:[{
+  sourceId:'newbrand-home',claimType:'first-party-product-surface',kind:'new-product-surface',
+  featureName:'New Arena',productArea:'模型竞技场',observedAt:'2026-12-18',
+  sourceUrl:'https://newbrand.example/',featureUrl:'https://newbrand.example/'
+ }],reviewedObservations:[]};
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows('+JSON.stringify(eventApp)+',[],{},Date.now(),[]))'));
+ assert.equal(rows.length,1);assert.equal(rows[0].brand,'NewBrand');
+ assert.ok(JSON.parse(run('JSON.stringify(creatorCompetitorBrands('+JSON.stringify(eventApp)+'))')).includes('NewBrand'));
+ assert.ok(JSON.parse(run('JSON.stringify(creatorTrackedBrands('+JSON.stringify(eventApp)+'))')).includes('NewBrand'));
+ const checkedApp={checkedAt:'2026-12-18T05:30:00Z',sources:eventApp.sources,competitorGapDiagnostics:{brands:[{brand:'NewBrand',readableOfficialSources:1,freshOfficialReads:1}]}};
+ const ok=run('competitorSourceReadMarkup('+JSON.stringify(checkedApp)+',"NewBrand",Date.parse("2026-12-18T06:00:00Z"),false)');
+ assert.match(ok,/已检查，无新增可核实记录/);
+ assert.equal(run('competitorBrandUrl('+JSON.stringify(eventApp)+',"NewBrand")'),'https://newbrand.example/');
+ assert.doesNotMatch(run('competitorSourceReadMarkup('+JSON.stringify(checkedApp)+',"NewBrand",Date.parse("2026-12-18T06:00:00Z"),true)'),/已检查，无新增可核实记录/);
+ const stale={...checkedApp,checkedAt:'2026-12-16T05:30:00Z'};
+ assert.doesNotMatch(run('competitorSourceReadMarkup('+JSON.stringify(stale)+',"NewBrand",Date.parse("2026-12-18T06:00:00Z"),false)'),/已检查，无新增可核实记录/);
+ const blocked={checkedAt:'2026-12-18T05:30:00Z',sources:[{id:'updream-home',vendor:'Updream',role:'competitor',type:'navigation-only',status:'navigation-only',url:'https://www.updream.cn/'}],competitorGapDiagnostics:{brands:[{brand:'Updream',readableOfficialSources:0,freshOfficialReads:0}]}};
+ const unavailable=run('competitorSourceReadMarkup('+JSON.stringify(blocked)+',"Updream",Date.parse("2026-12-18T06:00:00Z"),false)');
+ assert.match(unavailable,/官方可读信源缺失/);
+ assert.doesNotMatch(unavailable,/已检查，无新增可核实记录/);
+});
+test('TapNow Seed Audio 1.5 regional access and Studio are distinct verified competitor facts',()=>{
+ const {run}=setup({now:'2026-12-18T06:00:00Z'});
+ const app={sources:[
+  {id:'tapnow-seed-audio-1-5-model-cn',vendor:'TapNow',role:'competitor',type:'product-surface',url:'https://app.tapnow.media/models/seed-audio-1-5'},
+  {id:'tapnow-seed-audio-1-5-model-global',vendor:'TapNow',role:'competitor',type:'product-surface',url:'https://app.tapnow.ai/tools'},
+  {id:'tapnow-app-catalog',vendor:'TapNow',role:'competitor',type:'product-surface',url:'https://app.tapnow.media/home/app-store'}
+ ],events:[
+  {sourceId:'tapnow-seed-audio-1-5-model-cn',claimType:'first-party-product-surface',kind:'new-product-surface',featureName:'Seed Audio 1.5',productArea:'音频模型目录',observedAt:'2026-12-18',sourceUrl:'https://app.tapnow.media/models/seed-audio-1-5',featureUrl:'https://app.tapnow.media/models/seed-audio-1-5'},
+  {sourceId:'tapnow-seed-audio-1-5-model-global',claimType:'first-party-product-surface',kind:'new-product-surface',featureName:'Seed Audio 1.5',productArea:'音频模型目录',observedAt:'2026-12-18',sourceUrl:'https://app.tapnow.ai/tools',featureUrl:'https://app.tapnow.ai/tools'},
+  {sourceId:'tapnow-app-catalog',claimType:'first-party-product-surface',kind:'new-product-surface',featureName:'Seed Audio 1.5 Studio',productArea:'应用市场',observedAt:'2026-12-18',sourceUrl:'https://app.tapnow.media/home/app-store',featureUrl:'https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab'}
+ ],reviewedObservations:[
+  {brand:'TapNow',title:'Seed Audio 1.5 · 国内站',kind:'模型接入',observedOn:'2026-12-18',sourceUrl:'https://app.tapnow.media/models/seed-audio-1-5',note:'国内站首次核实。'},
+  {brand:'TapNow',title:'Seed Audio 1.5 · 海外站',kind:'模型接入',observedOn:'2026-12-18',sourceUrl:'https://app.tapnow.ai/tools',note:'海外站首次核实。'},
+  {brand:'TapNow',title:'Seed Audio 1.5 Studio',kind:'产品 / 功能',observedOn:'2026-12-18',sourceUrl:'https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab',note:'官方应用市场。'}
+ ]};
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows('+JSON.stringify(app)+',[],{},Date.parse("2026-12-18T06:00:00Z"),[]))'));
+ assert.equal(rows.length,3);
+ assert.equal(rows.filter(x=>x.kind==='模型接入').length,2);
+ assert.equal(rows.filter(x=>x.kind==='产品 / 功能').length,1);
+ assert.deepEqual(rows.map(x=>x.title).sort(),['Seed Audio 1.5 · 国内站','Seed Audio 1.5 · 海外站','Seed Audio 1.5 Studio'].sort());
+});
 test('competitor tabs show only the selected vendor and all verified records from the past seven calendar days',async()=>{
  const {run,node}=setup({query:'?view=feeds&briefing=competitors&brand=OiiOii',now:'2026-12-18T06:00:00Z'});
  await run('loadAllForTests()');
@@ -1915,6 +1995,7 @@ test('weekly views retain official plugin notes and platform-specific Muse integ
  assert.match(node('content').innerHTML,/Renoise Agent 插件 1\.39\.0/);
  assert.match(node('content').innerHTML,/插件更新 · 官方 GitHub Release/);
  assert.match(node('content').innerHTML,/Cutting Room/);
+ assert.match(node('content').innerHTML,/工作流 \/ 插件 \/ API/);
  assert.doesNotMatch(node('content').innerHTML,/Muse Video 2|Muse Image 2/);
  run("applyRoute('?view=feeds&briefing=competitors&brand=ShotLab');render()");
  assert.match(node('content').innerHTML,/1\.0\.18/);

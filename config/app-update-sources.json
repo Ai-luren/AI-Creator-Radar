@@ -2,18 +2,208 @@
   "schema": "app-update-sources/v1",
   "sources": [
     {
-      "id": "renoise-cutting-room-guide",
-      "name": "Renoise · Cutting Room 官方功能说明",
-      "vendor": "Renoise",
-      "role": "competitor",
-      "url": "https://renoise.tv/features/ai-video-editor",
-      "type": "product-surface",
+      "id": "aiguanchao-featured",
+      "name": "AI观潮 · 精选 RSS",
+      "vendor": "AI观潮",
+      "role": "discovery",
+      "url": "https://aiguanchao.com/feed/featured.xml",
+      "type": "product-discovery-feed",
       "minIntervalMinutes": 720,
       "links": [
         {
-          "kind": "官方 Mac 入口",
-          "url": "https://renoise.ai/desktop",
-          "access": "官方注明 Apple silicon、macOS 14 或以上；Windows 尚未提供。"
+          "kind": "精选与原文",
+          "url": "https://aiguanchao.com/picks",
+          "access": "第三方发现，报道日期不是上线日期"
+        }
+      ]
+    },
+    {
+      "id": "dreamina-ios-sg",
+      "name": "Dreamina · iOS 新加坡区",
+      "vendor": "Dreamina",
+      "role": "first-party",
+      "url": "https://apps.apple.com/sg/app/id6749606485",
+      "type": "apple-store-version",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6749606485&country=sg&entity=software",
+      "trackId": 6749606485,
+      "expectedName": "Dreamina",
+      "minIntervalMinutes": 720,
+      "links": []
+    },
+    {
+      "id": "dreamina-july-newsroom",
+      "name": "Dreamina · 字节官方发布",
+      "vendor": "Dreamina",
+      "url": "https://www.bytedance.com/newsroom/dreamina-seedance-2-5-dola-seedream-5",
+      "role": "first-party",
+      "type": "navigation-only",
+      "minIntervalMinutes": 720,
+      "links": []
+    },
+    {
+      "id": "dreamina-seedance-docs",
+      "name": "Dreamina · Seedance 2.5 官方介绍",
+      "vendor": "Dreamina",
+      "url": "https://dreamina.capcut.com/resource/seedance-2-5-launch",
+      "role": "first-party",
+      "type": "navigation-only",
+      "minIntervalMinutes": 720,
+      "links": []
+    },
+    {
+      "id": "flova-agent-docs",
+      "name": "Flova · 官方开发生态入口",
+      "vendor": "Flova",
+      "role": "competitor",
+      "url": "https://www.flova.ai/en/agent-mcp/",
+      "type": "product-surface",
+      "minIntervalMinutes": 1440,
+      "links": [],
+      "aggregateQueryIds": [
+        "flova-aihot",
+        "flova-aipick"
+      ]
+    },
+    {
+      "id": "flova-changelog",
+      "name": "Flova · 官方更新日志",
+      "vendor": "Flova",
+      "role": "competitor",
+      "url": "https://www.flova.ai/en/docs/changelog/",
+      "type": "dated-changelog",
+      "minIntervalMinutes": 360,
+      "links": [
+        {
+          "kind": "官方 Agent 插件",
+          "url": "https://github.com/FlovaAI/flova-plugin",
+          "access": "官方 MCP 与 Skills 仓库；当前指南提交不等于新功能上线"
+        },
+        {
+          "kind": "官方 MCP",
+          "url": "https://www.flova.ai/en/agent-mcp/",
+          "access": "公开能力说明，非发布日期"
+        }
+      ],
+      "aggregateQueryIds": [
+        "flova-aihot",
+        "flova-aipick"
+      ]
+    },
+    {
+      "id": "flova-model-directory",
+      "name": "Flova · 官方可选模型目录",
+      "vendor": "Flova",
+      "role": "competitor",
+      "url": "https://www.flova.ai/en/docs/features/generation/models/",
+      "type": "product-surface",
+      "minIntervalMinutes": 360,
+      "links": [
+        {
+          "kind": "官方更新日志",
+          "url": "https://www.flova.ai/en/docs/changelog/",
+          "access": "目录仅确认文档列出的可选模型；接入日期以明确日志为准"
+        }
+      ],
+      "aggregateQueryIds": [
+        "flova-aihot",
+        "flova-aipick"
+      ]
+    },
+    {
+      "id": "flova-public-home",
+      "name": "Flova · 官方产品首页",
+      "vendor": "Flova",
+      "role": "competitor",
+      "type": "product-surface",
+      "url": "https://www.flova.ai/en/",
+      "minIntervalMinutes": 720,
+      "links": []
+    },
+    {
+      "id": "gemini-app-updates",
+      "name": "Gemini · 官方产品入口",
+      "vendor": "Gemini",
+      "role": "first-party",
+      "url": "https://gemini.google.com/updates",
+      "type": "navigation-only",
+      "minIntervalMinutes": 360,
+      "links": []
+    },
+    {
+      "id": "gemini-ios-us",
+      "name": "Gemini · iOS 美国区",
+      "vendor": "Gemini",
+      "role": "first-party",
+      "url": "https://apps.apple.com/us/app/id6477489729",
+      "type": "apple-store-version",
+      "lookupUrl": "https://itunes.apple.com/lookup?id=6477489729&country=us&entity=software",
+      "trackId": 6477489729,
+      "expectedName": "Google Gemini",
+      "minIntervalMinutes": 720,
+      "links": []
+    },
+    {
+      "id": "higgsfield-changelog",
+      "name": "Higgsfield · 官方更新日志",
+      "vendor": "Higgsfield",
+      "url": "https://higgsfield.ai/creator-hub/changelog",
+      "type": "higgs-changelog",
+      "minIntervalMinutes": 360,
+      "links": [
+        {
+          "kind": "New drops / 产品入口",
+          "url": "https://higgsfield.ai/",
+          "access": "首页推荐，不等于完整更新历史"
+        },
+        {
+          "kind": "官方 Blog",
+          "url": "https://higgsfield.ai/blog/editorials",
+          "access": "产品详解与使用说明"
+        },
+        {
+          "kind": "官方 CLI",
+          "url": "https://github.com/higgsfield-ai/cli",
+          "access": "官方版本与源码；无说明的小版本不自动充当重大产品迭代"
+        },
+        {
+          "kind": "官方 Skills",
+          "url": "https://github.com/higgsfield-ai/skills",
+          "access": "明确合并的面向创作者功能进入开发生态事件"
+        }
+      ],
+      "role": "competitor",
+      "aggregateQueryIds": [
+        "higgsfield-aihot",
+        "higgsfield-aipick"
+      ]
+    },
+    {
+      "id": "higgsfield-home",
+      "name": "Higgsfield · 公开产品入口",
+      "vendor": "Higgsfield",
+      "role": "competitor",
+      "url": "https://higgsfield.ai/",
+      "type": "product-surface",
+      "minIntervalMinutes": 360,
+      "links": [],
+      "aggregateQueryIds": [
+        "higgsfield-aihot",
+        "higgsfield-aipick"
+      ]
+    },
+    {
+      "id": "higgsfield-skills-features",
+      "name": "Higgsfield · 官方 Skills 功能合并",
+      "vendor": "Higgsfield",
+      "role": "competitor",
+      "url": "https://github.com/higgsfield-ai/skills",
+      "type": "github-feature-merge",
+      "minIntervalMinutes": 720,
+      "links": [
+        {
+          "kind": "官方合并记录",
+          "url": "https://github.com/higgsfield-ai/skills/pulls?q=is%3Apr+is%3Amerged",
+          "access": "仅面向创作者的明确功能合并；非网页发布或接入日期"
         }
       ]
     },
@@ -59,83 +249,35 @@
       "links": []
     },
     {
-      "id": "higgsfield-changelog",
-      "name": "Higgsfield · 官方更新日志",
-      "vendor": "Higgsfield",
-      "url": "https://higgsfield.ai/creator-hub/changelog",
-      "type": "higgs-changelog",
-      "minIntervalMinutes": 360,
+      "id": "kreatorflow-creator-news",
+      "name": "KreatorFlow · 创作资讯 RSS",
+      "vendor": "KreatorFlow",
+      "role": "discovery",
+      "url": "https://kreatorflow.ai/news/rss.xml",
+      "type": "product-discovery-feed",
+      "minIntervalMinutes": 720,
       "links": [
         {
-          "kind": "New drops / 产品入口",
-          "url": "https://higgsfield.ai/",
-          "access": "首页推荐，不等于完整更新历史"
-        },
-        {
-          "kind": "官方 Blog",
-          "url": "https://higgsfield.ai/blog/editorials",
-          "access": "产品详解与使用说明"
-        },
-        {
-          "kind": "官方 CLI",
-          "url": "https://github.com/higgsfield-ai/cli",
-          "access": "官方版本与源码；无说明的小版本不自动充当重大产品迭代"
-        },
-        {
-          "kind": "官方 Skills",
-          "url": "https://github.com/higgsfield-ai/skills",
-          "access": "明确合并的面向创作者功能进入开发生态事件"
+          "kind": "创作资讯",
+          "url": "https://kreatorflow.ai/news",
+          "access": "第三方发现，非独立官方证据"
         }
-      ],
-      "role": "competitor",
-      "aggregateQueryIds": [
-        "higgsfield-aihot",
-        "higgsfield-aipick"
       ]
     },
     {
-      "id": "flova-changelog",
-      "name": "Flova · 官方更新日志",
-      "vendor": "Flova",
+      "id": "libtv-codex-plugin",
+      "name": "LibTV · 官方 Codex 插件版本",
+      "vendor": "LibTV",
       "role": "competitor",
-      "url": "https://www.flova.ai/en/docs/changelog/",
-      "type": "dated-changelog",
-      "minIntervalMinutes": 360,
+      "url": "https://github.com/liblib-ai/marketplace",
+      "type": "github-plugin-release",
+      "minIntervalMinutes": 720,
       "links": [
         {
-          "kind": "官方 Agent 插件",
-          "url": "https://github.com/FlovaAI/flova-plugin",
-          "access": "官方 MCP 与 Skills 仓库；当前指南提交不等于新功能上线"
-        },
-        {
-          "kind": "官方 MCP",
-          "url": "https://www.flova.ai/en/agent-mcp/",
-          "access": "公开能力说明，非发布日期"
+          "kind": "官方插件提交记录",
+          "url": "https://github.com/liblib-ai/marketplace/commits/main/",
+          "access": "仅明确发布版本提交；不是网页功能上线日"
         }
-      ],
-      "aggregateQueryIds": [
-        "flova-aihot",
-        "flova-aipick"
-      ]
-    },
-    {
-      "id": "tapnow-changelog",
-      "name": "TapNow · 官方更新日志",
-      "vendor": "TapNow",
-      "role": "competitor",
-      "url": "https://docs.tapnow.ai/en/docs/changelog",
-      "type": "dated-changelog",
-      "minIntervalMinutes": 360,
-      "links": [
-        {
-          "kind": "官方 MCP / 外部 Agent",
-          "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
-          "access": "公开能力说明；不确认所有客户端当前开放范围"
-        }
-      ],
-      "aggregateQueryIds": [
-        "tapnow-aihot",
-        "tapnow-aipick"
       ]
     },
     {
@@ -170,20 +312,6 @@
       ]
     },
     {
-      "id": "higgsfield-home",
-      "name": "Higgsfield · 公开产品入口",
-      "vendor": "Higgsfield",
-      "role": "competitor",
-      "url": "https://higgsfield.ai/",
-      "type": "product-surface",
-      "minIntervalMinutes": 360,
-      "links": [],
-      "aggregateQueryIds": [
-        "higgsfield-aihot",
-        "higgsfield-aipick"
-      ]
-    },
-    {
       "id": "libtv-home",
       "name": "LibTV · 公开功能入口",
       "vendor": "LibTV",
@@ -204,56 +332,18 @@
       ]
     },
     {
-      "id": "renoise-models-entry",
-      "name": "Renoise · 模型文档",
-      "vendor": "Renoise",
+      "id": "oiioii-agent-home",
+      "name": "OiiOii · 官方开发生态入口",
+      "vendor": "OiiOii",
       "role": "competitor",
-      "url": "https://renoise.ai/models/magi-2",
-      "type": "navigation-only",
-      "minIntervalMinutes": 360,
-      "links": [
-        {
-          "kind": "国内产品入口",
-          "url": "https://renoise.tv/",
-          "access": "国内上线日期未核实"
-        }
+      "url": "https://www.oiioii.ai/",
+      "type": "product-surface",
+      "minIntervalMinutes": 1440,
+      "links": [],
+      "aggregateQueryIds": [
+        "oiioii-aihot",
+        "oiioii-aipick"
       ]
-    },
-    {
-      "id": "dreamina-ios-sg",
-      "name": "Dreamina · iOS 新加坡区",
-      "vendor": "Dreamina",
-      "role": "first-party",
-      "url": "https://apps.apple.com/sg/app/id6749606485",
-      "type": "apple-store-version",
-      "lookupUrl": "https://itunes.apple.com/lookup?id=6749606485&country=sg&entity=software",
-      "trackId": 6749606485,
-      "expectedName": "Dreamina",
-      "minIntervalMinutes": 720,
-      "links": []
-    },
-    {
-      "id": "gemini-ios-us",
-      "name": "Gemini · iOS 美国区",
-      "vendor": "Gemini",
-      "role": "first-party",
-      "url": "https://apps.apple.com/us/app/id6477489729",
-      "type": "apple-store-version",
-      "lookupUrl": "https://itunes.apple.com/lookup?id=6477489729&country=us&entity=software",
-      "trackId": 6477489729,
-      "expectedName": "Google Gemini",
-      "minIntervalMinutes": 720,
-      "links": []
-    },
-    {
-      "id": "gemini-app-updates",
-      "name": "Gemini · 官方产品入口",
-      "vendor": "Gemini",
-      "role": "first-party",
-      "url": "https://gemini.google.com/updates",
-      "type": "navigation-only",
-      "minIntervalMinutes": 360,
-      "links": []
     },
     {
       "id": "oiioii-changelog-entry",
@@ -297,140 +387,29 @@
       ]
     },
     {
-      "id": "libtv-codex-plugin",
-      "name": "LibTV · 官方 Codex 插件版本",
-      "vendor": "LibTV",
+      "id": "recraft-official-announcements",
+      "name": "Recraft 官方更新",
+      "vendor": "Recraft",
       "role": "competitor",
-      "url": "https://github.com/liblib-ai/marketplace",
-      "type": "github-plugin-release",
-      "minIntervalMinutes": 720,
-      "links": [
-        {
-          "kind": "官方插件提交记录",
-          "url": "https://github.com/liblib-ai/marketplace/commits/main/",
-          "access": "仅明确发布版本提交；不是网页功能上线日"
-        }
-      ]
+      "url": "https://feedback.recraft.ai/announcements/new-model-flux-31-video",
+      "type": "navigation-only",
+      "links": []
     },
     {
-      "id": "higgsfield-skills-features",
-      "name": "Higgsfield · 官方 Skills 功能合并",
-      "vendor": "Higgsfield",
-      "role": "competitor",
-      "url": "https://github.com/higgsfield-ai/skills",
-      "type": "github-feature-merge",
-      "minIntervalMinutes": 720,
-      "links": [
-        {
-          "kind": "官方合并记录",
-          "url": "https://github.com/higgsfield-ai/skills/pulls?q=is%3Apr+is%3Amerged",
-          "access": "仅面向创作者的明确功能合并；非网页发布或接入日期"
-        }
-      ]
-    },
-    {
-      "id": "tapnow-agent-docs",
-      "name": "TapNow · 官方开发生态入口",
-      "vendor": "TapNow",
-      "role": "competitor",
-      "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
-      "type": "product-surface",
-      "minIntervalMinutes": 1440,
-      "links": [],
-      "aggregateQueryIds": [
-        "tapnow-aihot",
-        "tapnow-aipick"
-      ]
-    },
-    {
-      "id": "flova-model-directory",
-      "name": "Flova · 官方可选模型目录",
-      "vendor": "Flova",
-      "role": "competitor",
-      "url": "https://www.flova.ai/en/docs/features/generation/models/",
-      "type": "product-surface",
-      "minIntervalMinutes": 360,
-      "links": [
-        {
-          "kind": "官方更新日志",
-          "url": "https://www.flova.ai/en/docs/changelog/",
-          "access": "目录仅确认文档列出的可选模型；接入日期以明确日志为准"
-        }
-      ],
-      "aggregateQueryIds": [
-        "flova-aihot",
-        "flova-aipick"
-      ]
-    },
-    {
-      "id": "flova-agent-docs",
-      "name": "Flova · 官方开发生态入口",
-      "vendor": "Flova",
-      "role": "competitor",
-      "url": "https://www.flova.ai/en/agent-mcp/",
-      "type": "product-surface",
-      "minIntervalMinutes": 1440,
-      "links": [],
-      "aggregateQueryIds": [
-        "flova-aihot",
-        "flova-aipick"
-      ]
-    },
-    {
-      "id": "oiioii-agent-home",
-      "name": "OiiOii · 官方开发生态入口",
-      "vendor": "OiiOii",
-      "role": "competitor",
-      "url": "https://www.oiioii.ai/",
-      "type": "product-surface",
-      "minIntervalMinutes": 1440,
-      "links": [],
-      "aggregateQueryIds": [
-        "oiioii-aihot",
-        "oiioii-aipick"
-      ]
-    },
-    {
-      "id": "aiguanchao-featured",
-      "name": "AI观潮 · 精选 RSS",
-      "vendor": "AI观潮",
-      "role": "discovery",
-      "url": "https://aiguanchao.com/feed/featured.xml",
-      "type": "product-discovery-feed",
-      "minIntervalMinutes": 720,
-      "links": [
-        {
-          "kind": "精选与原文",
-          "url": "https://aiguanchao.com/picks",
-          "access": "第三方发现，报道日期不是上线日期"
-        }
-      ]
-    },
-    {
-      "id": "kreatorflow-creator-news",
-      "name": "KreatorFlow · 创作资讯 RSS",
-      "vendor": "KreatorFlow",
-      "role": "discovery",
-      "url": "https://kreatorflow.ai/news/rss.xml",
-      "type": "product-discovery-feed",
-      "minIntervalMinutes": 720,
-      "links": [
-        {
-          "kind": "创作资讯",
-          "url": "https://kreatorflow.ai/news",
-          "access": "第三方发现，非独立官方证据"
-        }
-      ]
-    },
-    {
-      "id": "renoise-plugin-releases",
-      "name": "Renoise · 官方 Agent 插件 Releases",
+      "id": "renoise-cutting-room-guide",
+      "name": "Renoise · Cutting Room 官方功能说明",
       "vendor": "Renoise",
       "role": "competitor",
-      "url": "https://github.com/renoise-ai/renoise-plugins-official",
-      "type": "github-tag-release",
-      "minIntervalMinutes": 360,
-      "links": []
+      "url": "https://renoise.tv/features/ai-video-editor",
+      "type": "product-surface",
+      "minIntervalMinutes": 720,
+      "links": [
+        {
+          "kind": "官方 Mac 入口",
+          "url": "https://renoise.ai/desktop",
+          "access": "官方注明 Apple silicon、macOS 14 或以上；Windows 尚未提供。"
+        }
+      ]
     },
     {
       "id": "renoise-features",
@@ -443,6 +422,22 @@
       "links": []
     },
     {
+      "id": "renoise-models-entry",
+      "name": "Renoise · 模型文档",
+      "vendor": "Renoise",
+      "role": "competitor",
+      "url": "https://renoise.ai/models/magi-2",
+      "type": "navigation-only",
+      "minIntervalMinutes": 360,
+      "links": [
+        {
+          "kind": "国内产品入口",
+          "url": "https://renoise.tv/",
+          "access": "国内上线日期未核实"
+        }
+      ]
+    },
+    {
       "id": "renoise-plugin-docs",
       "name": "Renoise · 插件更新日志",
       "vendor": "Renoise",
@@ -453,10 +448,29 @@
       "links": []
     },
     {
-      "id": "shotlab-open-platform",
-      "name": "ShotLab · 新片场开放平台",
+      "id": "renoise-plugin-releases",
+      "name": "Renoise · 官方 Agent 插件 Releases",
+      "vendor": "Renoise",
+      "role": "competitor",
+      "url": "https://github.com/renoise-ai/renoise-plugins-official",
+      "type": "github-tag-release",
+      "minIntervalMinutes": 360,
+      "links": []
+    },
+    {
+      "id": "runway-dev-official-log",
+      "name": "Runway Dev 官方更新日志",
+      "vendor": "Runway",
+      "role": "competitor",
+      "url": "https://docs.dev.runwayml.com/changelog/",
+      "type": "navigation-only",
+      "links": []
+    },
+    {
+      "id": "shotlab-app-description",
+      "name": "ShotLab · 新片场 App 官方说明",
       "vendor": "ShotLab",
-      "url": "https://www.xinpianchang.com/open-platform?from=navigator",
+      "url": "https://apps.apple.com/cn/app/id1383153382",
       "role": "competitor",
       "type": "navigation-only",
       "minIntervalMinutes": 720,
@@ -479,26 +493,6 @@
       ]
     },
     {
-      "id": "updream-home",
-      "name": "Updream · 官网",
-      "vendor": "Updream",
-      "url": "https://www.updream.cn/",
-      "role": "competitor",
-      "type": "navigation-only",
-      "minIntervalMinutes": 720,
-      "links": []
-    },
-    {
-      "id": "dreamina-seedance-docs",
-      "name": "Dreamina · Seedance 2.5 官方介绍",
-      "vendor": "Dreamina",
-      "url": "https://dreamina.capcut.com/resource/seedance-2-5-launch",
-      "role": "first-party",
-      "type": "navigation-only",
-      "minIntervalMinutes": 720,
-      "links": []
-    },
-    {
       "id": "shotlab-h3-official-post",
       "name": "ShotLab · H3 官方发布",
       "vendor": "ShotLab",
@@ -509,20 +503,84 @@
       "links": []
     },
     {
-      "id": "shotlab-app-description",
-      "name": "ShotLab · 新片场 App 官方说明",
+      "id": "shotlab-open-platform",
+      "name": "ShotLab · 新片场开放平台",
       "vendor": "ShotLab",
-      "url": "https://apps.apple.com/cn/app/id1383153382",
+      "url": "https://www.xinpianchang.com/open-platform?from=navigator",
       "role": "competitor",
       "type": "navigation-only",
       "minIntervalMinutes": 720,
       "links": []
     },
     {
-      "id": "updream-previs-post",
-      "name": "Updream · 预演台官方说明",
+      "id": "tapnow-agent-docs",
+      "name": "TapNow · 官方开发生态入口",
+      "vendor": "TapNow",
+      "role": "competitor",
+      "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
+      "type": "product-surface",
+      "minIntervalMinutes": 1440,
+      "links": [],
+      "aggregateQueryIds": [
+        "tapnow-aihot",
+        "tapnow-aipick"
+      ]
+    },
+    {
+      "id": "tapnow-app-catalog",
+      "name": "TapNow · 官方应用市场（国内）",
+      "vendor": "TapNow",
+      "role": "competitor",
+      "type": "product-surface",
+      "url": "https://app.tapnow.media/home/app-store",
+      "minIntervalMinutes": 720,
+      "links": []
+    },
+    {
+      "id": "tapnow-changelog",
+      "name": "TapNow · 官方更新日志",
+      "vendor": "TapNow",
+      "role": "competitor",
+      "url": "https://docs.tapnow.ai/en/docs/changelog",
+      "type": "dated-changelog",
+      "minIntervalMinutes": 360,
+      "links": [
+        {
+          "kind": "官方 MCP / 外部 Agent",
+          "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
+          "access": "公开能力说明；不确认所有客户端当前开放范围"
+        }
+      ],
+      "aggregateQueryIds": [
+        "tapnow-aihot",
+        "tapnow-aipick"
+      ]
+    },
+    {
+      "id": "tapnow-seed-audio-1-5-model-cn",
+      "name": "TapNow · Seed Audio 1.5 官方模型页（国内）",
+      "vendor": "TapNow",
+      "role": "competitor",
+      "type": "product-surface",
+      "url": "https://app.tapnow.media/models/seed-audio-1-5",
+      "minIntervalMinutes": 720,
+      "links": []
+    },
+    {
+      "id": "tapnow-seed-audio-1-5-model-global",
+      "name": "TapNow · Seed Audio 1.5 官方模型列表（海外）",
+      "vendor": "TapNow",
+      "role": "competitor",
+      "type": "product-surface",
+      "url": "https://app.tapnow.ai/tools",
+      "minIntervalMinutes": 720,
+      "links": []
+    },
+    {
+      "id": "updream-home",
+      "name": "Updream · 官网",
       "vendor": "Updream",
-      "url": "https://www.bilibili.com/opus/1237442539704811557",
+      "url": "https://www.updream.cn/",
       "role": "competitor",
       "type": "navigation-only",
       "minIntervalMinutes": 720,
@@ -539,35 +597,147 @@
       "links": []
     },
     {
-      "id": "dreamina-july-newsroom",
-      "name": "Dreamina · 字节官方发布",
-      "vendor": "Dreamina",
-      "url": "https://www.bytedance.com/newsroom/dreamina-seedance-2-5-dola-seedream-5",
-      "role": "first-party",
+      "id": "updream-previs-post",
+      "name": "Updream · 预演台官方说明",
+      "vendor": "Updream",
+      "url": "https://www.bilibili.com/opus/1237442539704811557",
+      "role": "competitor",
       "type": "navigation-only",
       "minIntervalMinutes": 720,
-      "links": []
-    },
-    {
-      "id": "runway-dev-official-log",
-      "name": "Runway Dev 官方更新日志",
-      "vendor": "Runway",
-      "role": "competitor",
-      "url": "https://docs.dev.runwayml.com/changelog/",
-      "type": "navigation-only",
-      "links": []
-    },
-    {
-      "id": "recraft-official-announcements",
-      "name": "Recraft 官方更新",
-      "vendor": "Recraft",
-      "role": "competitor",
-      "url": "https://feedback.recraft.ai/announcements/new-model-flux-31-video",
-      "type": "navigation-only",
       "links": []
     }
   ],
   "reviewedObservations": [
+    {
+      "id": "tapnow-kling-45-preview-20261214",
+      "sourceId": "tapnow-changelog",
+      "brand": "TapNow",
+      "title": "Kling 4.5 Preview",
+      "kind": "模型接入",
+      "category": "app",
+      "observedOn": "2026-12-18",
+      "releaseDate": "2026-12-14",
+      "sourceUrl": "https://www.youtube.com/watch?v=ON5aSmcTEpI",
+      "observationMethod": "官方文章发布日期",
+      "note": "TapNow 官方影片确认已能在 CreativeOS 2.0 画布试用。12 月 14 日是官方视频发布日期；不推定全球独家首发、全账户或国内外同步。"
+    },
+    {
+      "id": "tapnow-animation-studio-observed-20261218",
+      "sourceId": "tapnow-app-catalog",
+      "brand": "TapNow",
+      "title": "Animation Studio",
+      "kind": "产品 / 功能",
+      "category": "app",
+      "observedOn": "2026-12-18",
+      "releaseDate": null,
+      "sourceUrl": "https://app.tapnow.media/home/app-store?detail=skill&name=animation-studio",
+      "observationMethod": "官方产品页",
+      "note": "官方应用页列为最新；TapNow 官号说明可用一句话启动，让 Agent 规划脚本和镜头清单。首次看到入口不等于首个上线日。"
+    },
+    {
+      "id": "tapnow-astra-studio-observed-20261218",
+      "sourceId": "tapnow-app-catalog",
+      "brand": "TapNow",
+      "title": "Astra Studio · GPT 6.3 Astra",
+      "kind": "产品 / 功能",
+      "category": "app",
+      "observedOn": "2026-12-18",
+      "releaseDate": null,
+      "sourceUrl": "https://app.tapnow.media/home/app-store?detail=skill&name=astra-studio",
+      "observationMethod": "官方产品页",
+      "note": "TapNow 应用页确认工作室推荐 GPT 6.3 Astra，可做动效、3D、视频及互动页面；浏览不需账号，生成需登录，不推定首次开放日。"
+    },
+    {
+      "id": "tapnow-monta-preview-observed-20261218",
+      "sourceId": "tapnow-agent-docs",
+      "brand": "TapNow",
+      "title": "Monta · Agent 剪辑",
+      "kind": "预告 / 内测",
+      "category": "app",
+      "observedOn": "2026-12-18",
+      "releaseDate": null,
+      "sourceUrl": "https://app.tapnow.media/home?open=create-team&spa=1",
+      "observationMethod": "官方产品页",
+      "note": "官方首页展示把素材和剪辑要求交给 Agent，输出时间线；页面入口是申请体验，不按全量可用或正式发布记。"
+    },
+    {
+      "id": "libtv-kling-pixverse-observed-20261218",
+      "sourceId": "libtv-home",
+      "brand": "LibTV",
+      "title": "Kling 4.5 Preview / PixVerse V7",
+      "kind": "模型接入",
+      "category": "app",
+      "observedOn": "2026-12-18",
+      "releaseDate": null,
+      "sourceUrl": "https://www.libtv.com/",
+      "observationMethod": "官方产品页",
+      "note": "官方首页把两款列为新模型，并有公开创作入口；页面不标首发日期，不推定全账户、独家或实际生成权限。"
+    },
+    {
+      "id": "libtv-editor-entry-observed-20261218",
+      "sourceId": "libtv-home",
+      "brand": "LibTV",
+      "title": "剪辑器入口",
+      "kind": "产品 / 功能",
+      "category": "app",
+      "observedOn": "2026-12-18",
+      "releaseDate": null,
+      "sourceUrl": "https://www.libtv.com/",
+      "observationMethod": "官方产品页",
+      "note": "官方首页给出标记 NEW 的剪辑器入口；只确认产品入口可见，不推定上线日、权限或时间线能力。"
+    },
+    {
+      "id": "oiioii-kling-45-observed-20261218",
+      "sourceId": "oiioii-model-directory",
+      "brand": "OiiOii",
+      "title": "Kling 4.5 Preview",
+      "kind": "模型接入",
+      "category": "app",
+      "observedOn": "2026-12-18",
+      "releaseDate": null,
+      "sourceUrl": "https://www.oiioii.ai/en/kling-4-5-preview",
+      "observationMethod": "官方产品页",
+      "note": "官方英文产品页说明画布视频节点可选择 Preview，并列出 21:9；不把观察日当正式上线日，也不外推国内站或订阅范围。"
+    },
+    {
+      "id": "oiioii-pixverse-v7-observed-20261218",
+      "sourceId": "oiioii-model-directory",
+      "brand": "OiiOii",
+      "title": "PixVerse V7",
+      "kind": "模型接入",
+      "category": "app",
+      "observedOn": "2026-12-18",
+      "releaseDate": null,
+      "sourceUrl": "https://www.oiioii.ai/en/pixverse-v7",
+      "observationMethod": "官方产品页",
+      "note": "官方英文产品页说明画布视频节点可选择 V7，参考素材和多次生成结果能留在该镜头的编辑流程里；不推定首次上线日。"
+    },
+    {
+      "id": "flova-kling-45-observed-20261218",
+      "sourceId": "flova-public-home",
+      "brand": "Flova",
+      "title": "Kling 4.5 Preview",
+      "kind": "模型接入",
+      "category": "app",
+      "observedOn": "2026-12-18",
+      "releaseDate": null,
+      "sourceUrl": "https://www.flova.ai/en/video-models/kling-4-5-preview/",
+      "observationMethod": "官方产品页",
+      "note": "官方模型页提供 Flova Agent 试用步骤，列出 16:9 和 21:9 以及 480p Draft；未标接入日期或所有账户权限。"
+    },
+    {
+      "id": "flova-pixverse-v7-observed-20261218",
+      "sourceId": "flova-public-home",
+      "brand": "Flova",
+      "title": "PixVerse V7",
+      "kind": "模型接入",
+      "category": "app",
+      "observedOn": "2026-12-18",
+      "releaseDate": null,
+      "sourceUrl": "https://www.flova.ai/en/",
+      "observationMethod": "官方产品页",
+      "note": "官方首页将 V7 与 Kling 4.5 Preview 一起展示；仅确认官网宣布接入，不把未实测的账号范围、功能参数或发布日期补进去。"
+    },
     {
       "id": "renoise-cutting-room-observed-20261218",
       "sourceId": "renoise-cutting-room-guide",
