@@ -1,7 +1,43 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-18T02:32:58+00:00",
+  "checkedAt": "2026-12-18T02:44:29+00:00",
   "sources": [
+    {
+      "id": "renoise-cutting-room-guide",
+      "name": "Renoise · Cutting Room 官方功能说明",
+      "vendor": "Renoise",
+      "url": "https://renoise.tv/features/ai-video-editor",
+      "links": [
+        {
+          "kind": "官方 Mac 入口",
+          "url": "https://renoise.ai/desktop",
+          "access": "官方注明 Apple silicon、macOS 14 或以上；Windows 尚未提供。"
+        }
+      ],
+      "type": "product-surface",
+      "role": "competitor",
+      "surfaceParserVersion": 2,
+      "entries": {
+        "0e135903ffe42f3661d7da59fe8c76f56a879cda3ae32ace2a3678ba23c31e49": {
+          "featureName": "Cutting Room",
+          "productArea": "剪辑工作流",
+          "featureUrl": "https://renoise.tv/features/ai-video-editor",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "firstObservedAt": "2026-12-18T02:44:29+00:00",
+          "lastObservedAt": "2026-12-18T02:44:29+00:00",
+          "visibleInLatestRead": true
+        }
+      },
+      "checkedAt": "2026-12-18T02:44:29+00:00",
+      "lastSuccessAt": "2026-12-18T02:44:29+00:00",
+      "status": "observed",
+      "error": null,
+      "deferred": false,
+      "consecutiveFailures": 0,
+      "nextAttemptAt": "2026-12-18T14:44:29.447809+00:00"
+    },
     {
       "id": "jimeng",
       "name": "即梦 AI",
@@ -8183,7 +8219,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-18T02:32:58+00:00",
+    "checkedAt": "2026-12-18T02:44:29+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9539,7 +9575,7 @@
         "nextAttemptAt": "2026-12-18T02:57:58.562126+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -10183,6 +10219,20 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
+    {
+      "id": "7ee73f9e56c54438d91e45b6e72ceef38123354ba91f654f15c5ea862b85cf5d",
+      "sourceId": "renoise-cutting-room-guide",
+      "sourceUrl": "https://renoise.tv/features/ai-video-editor",
+      "kind": "baseline-product-surface",
+      "observedAt": "2026-12-18T02:44:29+00:00",
+      "releaseDate": null,
+      "featureName": "Cutting Room",
+      "productArea": "剪辑工作流",
+      "featureUrl": "https://renoise.tv/features/ai-video-editor",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation"
+    },
     {
       "id": "fbabc1e30c68f1140a8b4181e6f2347e9fd58ca509cd54cc1bcea692cbd371a4",
       "sourceId": "shotlab-cli-releases",
@@ -19300,9 +19350,9 @@
     }
   ],
   "summary": {
-    "configuredSources": 36,
-    "successfulThisRun": 0,
-    "baselineSources": 21,
+    "configuredSources": 37,
+    "successfulThisRun": 1,
+    "baselineSources": 22,
     "listedModels": 0,
     "reviewedObservations": 35
   },
@@ -19312,18 +19362,19 @@
       "awaiting-aggregate": 2,
       "interval-cooldown": 16,
       "navigation-only": 14,
+      "read-success": 1,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 0,
-    "newObservedRecords": 0,
+    "attemptedDirectSources": 1,
+    "newObservedRecords": 1,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
-    "newBaselineOrHistoricalRecords": 0,
+    "newBaselineOrHistoricalRecords": 1,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-18T02:33:03+00:00",
+    "checkedAt": "2026-12-18T02:45:37+00:00",
     "window": "7d",
     "sources": [
       {
@@ -19618,8 +19669,8 @@
       },
       {
         "brand": "Renoise",
-        "readableOfficialSources": 2,
-        "freshOfficialReads": 2,
+        "readableOfficialSources": 3,
+        "freshOfficialReads": 3,
         "configuredQueries": 2,
         "freshAggregateProviders": [
           "AIHOT",
