@@ -1934,6 +1934,27 @@ test('new official competitor vendors are discovered and unreadable sources are 
  assert.match(unavailable,/官方可读信源缺失/);
  assert.doesNotMatch(unavailable,/已检查，无新增可核实记录/);
 });
+test('TapNow Seed Audio 1.5 regional access and Studio are distinct verified competitor facts',()=>{
+ const {run}=setup({now:'2026-12-18T06:00:00Z'});
+ const app={sources:[
+  {id:'tapnow-seed-audio-1-5-model-cn',vendor:'TapNow',role:'competitor',type:'product-surface',url:'https://app.tapnow.media/models/seed-audio-1-5'},
+  {id:'tapnow-seed-audio-1-5-model-global',vendor:'TapNow',role:'competitor',type:'product-surface',url:'https://app.tapnow.ai/tools'},
+  {id:'tapnow-app-catalog',vendor:'TapNow',role:'competitor',type:'product-surface',url:'https://app.tapnow.media/home/app-store'}
+ ],events:[
+  {sourceId:'tapnow-seed-audio-1-5-model-cn',claimType:'first-party-product-surface',kind:'new-product-surface',featureName:'Seed Audio 1.5',productArea:'音频模型目录',observedAt:'2026-12-18',sourceUrl:'https://app.tapnow.media/models/seed-audio-1-5',featureUrl:'https://app.tapnow.media/models/seed-audio-1-5'},
+  {sourceId:'tapnow-seed-audio-1-5-model-global',claimType:'first-party-product-surface',kind:'new-product-surface',featureName:'Seed Audio 1.5',productArea:'音频模型目录',observedAt:'2026-12-18',sourceUrl:'https://app.tapnow.ai/tools',featureUrl:'https://app.tapnow.ai/tools'},
+  {sourceId:'tapnow-app-catalog',claimType:'first-party-product-surface',kind:'new-product-surface',featureName:'Seed Audio 1.5 Studio',productArea:'应用市场',observedAt:'2026-12-18',sourceUrl:'https://app.tapnow.media/home/app-store',featureUrl:'https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab'}
+ ],reviewedObservations:[
+  {brand:'TapNow',title:'Seed Audio 1.5 · 国内站',kind:'模型接入',observedOn:'2026-12-18',sourceUrl:'https://app.tapnow.media/models/seed-audio-1-5',note:'国内站首次核实。'},
+  {brand:'TapNow',title:'Seed Audio 1.5 · 海外站',kind:'模型接入',observedOn:'2026-12-18',sourceUrl:'https://app.tapnow.ai/tools',note:'海外站首次核实。'},
+  {brand:'TapNow',title:'Seed Audio 1.5 Studio',kind:'产品 / 功能',observedOn:'2026-12-18',sourceUrl:'https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab',note:'官方应用市场。'}
+ ]};
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows('+JSON.stringify(app)+',[],{},Date.parse("2026-12-18T06:00:00Z"),[]))'));
+ assert.equal(rows.length,3);
+ assert.equal(rows.filter(x=>x.kind==='模型接入').length,2);
+ assert.equal(rows.filter(x=>x.kind==='产品 / 功能').length,1);
+ assert.deepEqual(rows.map(x=>x.title).sort(),['Seed Audio 1.5 · 国内站','Seed Audio 1.5 · 海外站','Seed Audio 1.5 Studio'].sort());
+});
 test('competitor tabs show only the selected vendor and all verified records from the past seven calendar days',async()=>{
  const {run,node}=setup({query:'?view=feeds&briefing=competitors&brand=OiiOii',now:'2026-12-18T06:00:00Z'});
  await run('loadAllForTests()');

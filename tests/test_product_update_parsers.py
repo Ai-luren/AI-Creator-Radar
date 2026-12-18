@@ -88,11 +88,18 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
 
     def test_competitor_product_pages_respect_first_party_visible_labels(self):
         tap={"id":"tapnow-app-catalog","url":"https://app.tapnow.media/home/app-store"}
-        html='<h1>Pick a scene. Ship the video.</h1><h2>Latest arrivals</h2><a href="?detail=skill&name=animation-studio">Animation Studio</a><a href="?detail=skill&name=astra-studio">Astra Studio GPT 6.3 Astra</a><a href="https://bad.example/?detail=skill&name=external">Fake</a>'
-        self.assertEqual({r["featureName"] for r in parsers.parse_product_surface(html,tap).values()},{"Animation Studio","Astra Studio"})
+        html='<h1>Pick a scene. Ship the video.</h1><h2>Latest arrivals</h2><a href="?detail=skill&name=animation-studio">Animation Studio</a><a href="?detail=skill&name=astra-studio">Astra Studio GPT 6.3 Astra</a><a href="?detail=skill&name=seed-audio-1-5-lab">Seed Audio 1.5 Studio</a><a href="https://bad.example/?detail=skill&name=external">Fake</a>'
+        self.assertEqual({r["featureName"] for r in parsers.parse_product_surface(html,tap).values()},{"Animation Studio","Astra Studio","Seed Audio 1.5 Studio"})
         flova={"id":"flova-public-home","url":"https://www.flova.ai/en/"}
         html='<h1>Flova AI Video Agent</h1><p>PixVerse V7｜Kling 4.5 Preview</p><p>First on FlovaAI</p><a href="/en/video-models/kling-4-5-preview/">Kling 4.5 Preview</a>'
         got=list(parsers.parse_product_surface(html,flova).values())
         self.assertEqual({r["featureName"] for r in got},{"PixVerse V7","Kling 4.5 Preview"})
         self.assertEqual(got[0]["productArea"],"官网模型说明")
         self.assertNotIn("publisherCalendarDay",got[0])
+        tap_cn={"id":"tapnow-seed-audio-1-5-model-cn","url":"https://app.tapnow.media/models/seed-audio-1-5"}
+        cn=parsers.parse_product_surface('<h1>Seed Audio 1.5</h1><p>音频模型</p><a>试用 Seed Audio 1.5</a>',tap_cn)
+        self.assertEqual(next(iter(cn.values()))["featureName"],"Seed Audio 1.5")
+        self.assertEqual(next(iter(cn.values()))["productArea"],"音频模型目录")
+        tap_global={"id":"tapnow-seed-audio-1-5-model-global","url":"https://app.tapnow.ai/tools"}
+        glob=parsers.parse_product_surface('<h1>AI Video and Image Tools and Studios</h1><p>Audio · Seed Audio 1.5</p>',tap_global)
+        self.assertEqual(next(iter(glob.values()))["featureName"],"Seed Audio 1.5")

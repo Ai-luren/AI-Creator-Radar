@@ -125,10 +125,10 @@ function competitorBriefRows(app,reports,social,now,integrations){
   }else if(e.claimType==='first-party-visible-label'&&e.kind==='new-visible-label'&&firstPartyProducts.includes(brand)){
    add(brand,e.modelName,e.observedAt,'模型可见',e.sourceUrl,'官网入口变化 · 非发布日期',{modelName:e.modelName});
   }else if(e.claimType==='first-party-product-surface'&&e.kind==='new-product-surface'){
-   var arena=e.productArea==='模型竞技场',editor=e.sourceId==='renoise-cutting-room-guide',appEntry=e.sourceId==='tapnow-app-catalog',flova=e.sourceId==='flova-public-home',libtvCode=e.sourceId==='libtv-home'&&e.featureName==='代码成片',url=e.featureUrl||e.sourceUrl,known=(arena||editor||appEntry||flova||libtvCode)&&(app.reviewedObservations||[]).some(function(r){return r.brand===brand&&newsUrlKey(r.sourceUrl)===newsUrlKey(url)&&withinDays(r.observedOn,30,new Date(now))});
+   var arena=e.productArea==='模型竞技场',editor=e.sourceId==='renoise-cutting-room-guide',appEntry=e.sourceId==='tapnow-app-catalog',flova=e.sourceId==='flova-public-home',libtvCode=e.sourceId==='libtv-home'&&e.featureName==='代码成片',seedAudioModel=e.sourceId==='tapnow-seed-audio-1-5-model-cn'||e.sourceId==='tapnow-seed-audio-1-5-model-global',url=e.featureUrl||e.sourceUrl,known=(arena||editor||appEntry||flova||libtvCode||seedAudioModel)&&(app.reviewedObservations||[]).some(function(r){return r.brand===brand&&newsUrlKey(r.sourceUrl)===newsUrlKey(url)&&withinDays(r.observedOn,30,new Date(now))});
    if(!known&&e.surfaceStage!=='catalog-listed'){
     if(libtvCode)add(brand,'代码成片',e.observedAt,'工作流 / 插件 / API',url,'官网入口变化 · 非发布日期',{note:'LibTV 官方首页将“代码成片”与“画布创作”“对话创作”并列为独立创作入口；目前只确认入口文案可见，未确认首次上线时间、具体能力或全量开放范围。'});
-    else add(brand,e.featureName,e.observedAt,arena?'竞技场 / 榜单':editor?'工作流 / 插件 / API':appEntry?'产品 / 功能':flova?'模型接入':competitorEventType(e.featureName),url,'官网入口变化 · 非发布日期');
+    else add(brand,e.featureName,e.observedAt,arena?'竞技场 / 榜单':editor?'工作流 / 插件 / API':appEntry?'产品 / 功能':(flova||seedAudioModel)?'模型接入':competitorEventType(e.featureName),url,'官网入口变化 · 非发布日期');
    }
   }
  });

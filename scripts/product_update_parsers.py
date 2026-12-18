@@ -31,6 +31,8 @@ PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https
                   "renoise-features":"https://renoise.ai/features",
                   "renoise-cutting-room-guide":"https://renoise.tv/features/ai-video-editor",
                   "tapnow-app-catalog":"https://app.tapnow.media/home/app-store",
+                  "tapnow-seed-audio-1-5-model-cn":"https://app.tapnow.media/models/seed-audio-1-5",
+                  "tapnow-seed-audio-1-5-model-global":"https://app.tapnow.ai/tools",
                   "flova-public-home":"https://www.flova.ai/en/"}
 LIBTV_PLUGIN_REPO="https://github.com/liblib-ai/marketplace"
 LIBTV_PLUGIN_API="https://api.github.com/repos/liblib-ai/marketplace/commits?sha=main&per_page=30"
@@ -278,7 +280,7 @@ def parse_product_surface(page,source):
     elif source["id"]=="tapnow-app-catalog":
         if "Latest arrivals" not in text or "Pick a scene" not in text:
             raise ValueError("TapNow official app catalog not readable")
-        known={"animation-studio":"Animation Studio","astra-studio":"Astra Studio"}
+        known={"animation-studio":"Animation Studio","astra-studio":"Astra Studio","seed-audio-1-5-lab":"Seed Audio 1.5 Studio"}
         for link in parser.links:
             try:
                 target=urlsplit(urljoin(source["url"],link["href"]))
@@ -291,6 +293,14 @@ def parse_product_surface(page,source):
             key=(q.get("name") or [""])[0]
             if key in known and q.get("detail")==["skill"] and known[key] in " ".join(link["parts"]):
                 add(known[key],"应用市场",source["url"]+"?detail=skill&name="+key)
+    elif source["id"]=="tapnow-seed-audio-1-5-model-cn":
+        if not all(x in text for x in ("Seed Audio 1.5","音频模型","试用")):
+            raise ValueError("TapNow domestic Seed Audio 1.5 model page not readable")
+        add("Seed Audio 1.5","音频模型目录",source["url"])
+    elif source["id"]=="tapnow-seed-audio-1-5-model-global":
+        if "Seed Audio 1.5" not in text or not re.search(r"\bAudio\b",text,re.I):
+            raise ValueError("TapNow global Seed Audio 1.5 model list not readable")
+        add("Seed Audio 1.5","音频模型目录",source["url"])
     elif source["id"]=="flova-public-home":
         if "Flova" not in text or not re.search(r"AI (?:Video |Creation )?(?:Agent|Generation)|Professional Video Agent",text,re.I):
             raise ValueError("Flova official homepage not readable")
