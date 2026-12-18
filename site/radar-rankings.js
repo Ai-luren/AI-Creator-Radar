@@ -14,6 +14,13 @@ function rankingOtherSourceNav(view,selected){
 }
 function selectRankSource(b){
  var source=b.dataset.rankSource;
+ if(b.dataset.arenaIndex!==undefined){
+  var index=Number(b.dataset.arenaIndex);
+  if(!Number.isInteger(index)||!((state.arenaBoards||{})[source]||[])[index])return;
+  state.arenaChoice=state.arenaChoice||{};state.arenaChoice[source]=index;render();
+  var tab=content.querySelector('[data-arena-index="'+index+'"]');if(tab)tab.focus({preventScroll:true});
+  return;
+ }
  if((source!=='main'&&!rankSourceOptions(state.rankTab).some(function(r){return r[0]===source}))||state.rankSource===source)return;
  saveRoute(false);state.rankSource=source;saveRoute(true);render();
  var current=content.querySelector('[data-rank-source="'+source+'"]');if(current)current.focus({preventScroll:true});
@@ -22,7 +29,6 @@ function selectRankSource(b){
 function creatorArenaReferences(view,selected){
  selected=selected||'higgsfield';
  var imageRows=[[1,'Seedream 5.5','1055±15','58.0%'],[2,'Nano Banana 3','1051±18','57.5%'],[3,'Seedream 5.0 Pro','1015±17','53.5%'],[4,'Nano Banana 2.1','1005±18','51.4%'],[5,'GPT Image 2.6 Sunburst','983±15','49.7%']];
- var libVideoRows=[[1,'HappyWan','1119.5±29','67.7%'],[2,'Seedance 2.5','1103.6±28','65.0%'],[3,'MAGI-2','1002.9±23','51.2%'],[4,'Seedance 2.0','1002.1±23','51.1%'],[5,'PixVerse V7','988.6±16','48.3%']];
  function arenaTop(rows,label){return '<div class="rank-table-wrap" role="region" tabindex="0" aria-label="'+label+'"><table class="rank-table rank-table-curated"><thead><tr><th scope="col">原榜</th><th scope="col">模型</th><th scope="col">分数</th><th scope="col">胜率</th></tr></thead><tbody>'+rows.map(function(r){return '<tr><td>#'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('')+'</tbody></table></div>'}
  if(view==='image'&&selected!=='higgsfield'){
   var imageProvider=selected==='libtv'?'LibTV':'OiiOii',imageUrl=selected==='libtv'?'https://www.libtv.com/arena':'https://www.oiioii.tv/arena';
@@ -30,29 +36,24 @@ function creatorArenaReferences(view,selected){
  }
  if(view==='image')return '<section id="rank-higgsfield" class="rank-board-nav creator-arena-references" aria-label="图像竞技场原榜"><h2>Higgsfield Arena · 图片</h2><p>2026-12-16 官方图像总榜快照 · 43,413 票（图片榜）</p><p><a href="https://higgsfield.ai/arena?board=image" target="_blank" rel="noopener noreferrer">看实时官方原榜 ↗</a></p>'+arenaTop(imageRows,'Higgsfield 图片原榜快照')+'</section>';
  // Higgsfield video Overall, official 2026-12-18 source snapshot.
- var rows=[
-  [1,'Happy Wan','1156±7','68.3%','60,070'],
-  [2,'Muse Video 2（原榜 Black Swan）','1122±13','67.3%','15,002'],
-  [3,'Seedance 2.5','1097±8','57.2%','54,912'],
-  [null,'Kling 4.5 Preview','1091±15','63.7%','12,369'],
-  [4,'Seedance 2.0','1001±5','51.5%','65,691'],
-  [5,'MAGI-2','997±5','49.5%','65,759'],
-  [6,'Wan 3.0','939±5','47.6%','65,648'],
-  [7,'FLUX 3.1 Video','924±9','42.3%','24,947'],
-  [8,'Kling 4.0','871±9','42.6%','65,464'],
-  [9,'MiniMax H3','802±9','30.4%','64,814']
- ];
- var source=function(url){return '<a href="'+url+'" target="_blank" rel="noopener noreferrer">看实时官方原榜 ↗</a>'};
- var body=rows.map(function(r){return '<tr><td>'+(r[0]?'#'+r[0]:'—')+'</td><td>'+esc(r[1])+(r[0]?'':' · 仅文生视频')+'</td><td>'+r[2]+'<small class="rank-provider">'+r[3]+' 胜率</small></td><td>'+r[4]+'</td></tr>'}).join('');
- var higgs='<section id="rank-higgsfield" class="rank-board-nav creator-arena-references"><h2>Higgsfield Arena · 视频</h2><p>2026-12-18 官方视频总榜快照</p><p>'+source('https://higgsfield.ai/arena')+'</p>'+
- '<div class="rank-table-wrap" role="region" tabindex="0" aria-label="Higgsfield 官方快照"><table class="rank-table rank-table-curated"><thead><tr><th scope="col">原榜</th><th scope="col">模型</th><th scope="col">分数 / 胜率</th><th scope="col">票数</th></tr></thead><tbody>'+body+'</tbody></table></div>'+
- '<p id="rank-blind">Black Swan 已揭晓：<a href="?view=models&amp;category=video&amp;model=muse-video&amp;version=muse-video-2">Meta Muse Video 2 模型卡 ↗</a> · <a href="https://higgsfield.ai/zh/blog/muse-2-0-on-higgsfield" target="_blank" rel="noopener noreferrer">12-16 官方揭晓 ↗</a></p><p>可查画面一致性、参考保持、运镜与口型同步；快照与其他榜不合成总分。</p></section>';
- var lib='<section id="rank-libtv" class="rank-board-nav creator-arena-references"><h2>LibTV Arena · 视频</h2><p>2026-12-16 官方视频总榜快照 · 3,956 有效票（平台当时所示）</p><p>'+source('https://www.libtv.com/arena')+'</p>'+arenaTop(libVideoRows,'LibTV 视频原榜快照')+'<p>原榜可查画面一致性、参考保持、镜头与运镜；盲测口径不与其他榜合并。</p></section>';
- var oii='<section id="rank-oiioii" class="rank-board-nav creator-arena-references"><h2>OiiOii 模型竞技场 · 视频</h2><p>同题比较不同视频模型，可在原站看分行业案例和评分。本站不复制未复核的分数。</p><p>'+source('https://www.oiioii.tv/arena')+'</p></section>';
- return selected==='higgsfield'?higgs:selected==='libtv'?lib:selected==='oiioii'?oii:'';
+ var brand={higgsfield:'Higgsfield',libtv:'LibTV',oiioii:'OiiOii'}[selected];
+ if(!brand||view!=='video')return '';
+ var boards=(state.arenaBoards||{})[selected]||[],index=(state.arenaChoice||{})[selected]||0;
+ var current=boards[index]||boards[0],rootUrl={higgsfield:'https://higgsfield.ai/arena',oiioii:'https://www.oiioii.tv/arena',libtv:'https://www.libtv.com/arena'}[selected];
+ var start='<section id="rank-'+selected+'" class="rank-board-nav creator-arena-references"><h2>'+brand+' Arena · 视频</h2>';
+ if(!current)return start+'<p>暂无可读取的榜单快照。<a href="'+rootUrl+'">查看原榜 ↗</a></p></section>';
+ var nav=boards.map(function(board,i){
+  return '<button type="button" class="tab '+(current===board?'active':'')+'" data-rank-source="'+selected+'" data-arena-index="'+i+'" aria-pressed="'+(current===board)+'">'+esc(board.name)+'</button>';
+ }).join('');
+ var link=creatorOriginalUrl(current.url)||rootUrl;
+ var meta='<p>'+esc(current.date)+' · '+esc(current.name)+' · '+current.rows.length+' 条 · <a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">查看官方原榜 ↗</a></p>';
+ var table='<div class="rank-table-wrap" role="region" tabindex="0" aria-label="'+esc(current.name)+'" style="overflow-x:auto"><table class="rank-table" style="width:max-content;min-width:100%;white-space:nowrap"><thead><tr>'+current.cols.map(function(v){return '<th scope="col">'+esc(v)+'</th>'}).join('')+'</tr></thead><tbody>'+current.rows.map(function(row){
+  return '<tr>'+row.map(function(v){return '<td>'+esc(String(v))+'</td>'}).join('')+'</tr>';
+ }).join('')+'</tbody></table></div>';
+ var note=selected==='higgsfield'?'<p id="rank-blind">— 表示原榜未列名次。<a href="?view=models&amp;category=video&amp;model=muse-video&amp;version=muse-video-2">Muse Video 2（原榜 Black Swan）↗</a></p>':'';
+ if(selected==='oiioii')note='<a href="'+rootUrl+'">竞技场首页 ↗</a>';
+ return start+'<div class="tabs" style="flex-wrap:wrap" role="group" aria-label="视频分项榜">'+nav+'</div>'+meta+table+note+'</section>';
 }
-
-// Unified capability leaderboard presentation; no new score or ranking calculation.
 function unifiedRankingsPage(){
  var view=RANKING_VIEWS.some(function(x){return x[0]===state.rankTab})?state.rankTab:'image';state.rankTab=view;
  var rankParent=['music','tts','audio-other'].includes(view)?'music':view,views=[['image','图片'],['video','视频'],['coding','大语言模型'],['music','音频']].map(function(x){return '<button class="tab '+(rankParent===x[0]?'active':'')+'" aria-pressed="'+(rankParent===x[0])+'" data-rank-view="'+x[0]+'">'+x[1]+'</button>'}).join(''),rankSub=rankParent==='music'?'<div class="tabs audio-sub-tabs" role="group" aria-label="音频评测任务">'+[['music','音乐生成'],['tts','语音合成'],['audio-other','其他音频任务']].map(function(x){return '<button class="tab '+(view===x[0]?'active':'')+'" aria-pressed="'+(view===x[0])+'" data-rank-view="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>':view==='coding'?'<p class="page-desc">当前收录：编程能力原榜，不代表通用语言模型综合能力。</p>':'';
