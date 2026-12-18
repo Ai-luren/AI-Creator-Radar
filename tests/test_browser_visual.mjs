@@ -87,7 +87,7 @@ try{
    if(view==='platforms'){const fav=page.locator('.platform-favorite').first();if(await fav.count()){const checkCenter=async()=>{const delta=await fav.evaluate(el=>{const a=el.getBoundingClientRect(),b=el.querySelector('svg').getBoundingClientRect();return {x:Math.abs(a.x+a.width/2-b.x-b.width/2),y:Math.abs(a.y+a.height/2-b.y-b.height/2)}});assert.ok(delta.x<=1&&delta.y<=1,'favorite star not centered '+JSON.stringify(delta));};await checkCenter();await fav.click();await checkCenter();await fav.click();}}
    if(viewport.width>=1440&&['practice','platforms'].includes(view)){const grid=page.locator(view==='practice'?'.practice-grid':'.platform-grid').first();if(await grid.count())assert.equal(await grid.evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),4);}
    if(view==='today'){const expected=await page.evaluate(()=>releaseEvents((state.modelReleases||[]).filter(x=>releaseCategoryOrder(x.category)<99&&withinDays(x.publishedAt,Number(state.releaseWindow),new Date()))).length+(state.modelReleaseData.verifiedStages||[]).filter(x=>withinDays(x.stageDate,Number(state.releaseWindow),new Date())).length);assert.equal(await page.locator('.release-company .release-main').count(),expected,'only verified releases and service stages are counted');if(!expected)assert.match(await page.locator('#content').textContent(),/最近 7 天没有符合当前筛选的已核实模型动态/);}
-   if(view==='overview'){assert.equal(loaded.size,6);assert.ok(loaded.has('canonical-events.json'));assert.equal(await page.evaluate(()=>state.canonicalEvents&&state.canonicalEvents.schema),'canonical-radar-events/v1');assert.ok(!loaded.has('models.json'));assert.ok(!loaded.has('unified-rankings.json'))}if(view==='rankings')assert.deepEqual([...loaded],['unified-rankings.json']);page.off('request',capture);
+   if(view==='overview'){assert.equal(loaded.size,6);assert.ok(loaded.has('canonical-events.json'));assert.equal(await page.evaluate(()=>state.canonicalEvents&&state.canonicalEvents.schema),'canonical-radar-events/v1');assert.ok(!loaded.has('models.json'));assert.ok(!loaded.has('unified-rankings.json'))}if(view==='rankings')assert.deepEqual([...loaded].sort(),['arena-boards.json','unified-rankings.json']);page.off('request',capture);
    console.log('DATA '+label+' '+view+' '+loaded.size+' requests');
   });
   await check('Muse release cards open access timelines',async()=>{
@@ -139,10 +139,17 @@ try{
    assert.equal(new URL(page.url()).searchParams.get('source'),'libtv');
    assert.equal(await page.locator('#rank-libtv table').isVisible(),true);
    assert.equal(await page.locator('#rank-libtv details').count(),0);
+   await page.getByRole('button',{name:'文生视频榜',exact:true}).click();
+   await page.getByRole('button',{name:'镜头与运镜',exact:true}).click();
+   assert.match(await page.locator('#rank-libtv table').innerText(),/镜头与运镜得分/);
+   await page.getByRole('button',{name:'参考生视频榜',exact:true}).click();
+   assert.match(await page.locator('#rank-libtv table').innerText(),/镜头与运镜得分/);
    await rankSources.getByRole('button',{name:'OiiOii',exact:true}).click();
    assert.equal(new URL(page.url()).searchParams.get('source'),'oiioii');
-   assert.equal(await page.locator('#rank-oiioii table').count(),0);
-   assert.equal(await page.locator('#rank-oiioii a').first().getAttribute('href'),'https://www.oiioii.tv/arena');
+   assert.equal(await page.locator('#rank-oiioii table').count(),1);
+   await page.getByRole('button',{name:'品牌广告',exact:true}).click();
+   assert.match(await page.locator('#rank-oiioii table').innerText(),/材质与光影/);
+   assert.equal(await page.locator('#rank-oiioii a').first().getAttribute('href'),'https://www.oiioii.tv/zh/arena');
    await page.locator('[data-rank-view="image"]').click();
    assert.equal(await page.locator('#rank-oiioii table').count(),0);
    assert.match(await page.locator('#rank-oiioii').innerText(),/未找到可核实的官方图片榜快照/);
