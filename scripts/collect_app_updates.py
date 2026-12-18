@@ -385,10 +385,155 @@ def plugin_request(source_id="libtv-codex-plugin"):
 PRODUCT_DISCOVERY_FEEDS={
     "aiguanchao-featured":"https://aiguanchao.com/feed/featured.xml",
     "kreatorflow-creator-news":"https://kreatorflow.ai/news/rss.xml",
+    "tapnow-youtube-official":"https://www.youtube.com/feeds/videos.xml?channel_id=UCJseBI5X3K2D59uPGUMuJlg",
+    "tapnow-bilibili-official":"https://rsshub.app/bilibili/user/video/492667734/0",
+}
+OFFICIAL_SOCIAL_FEEDS={
+    "tapnow-youtube-official":{
+        "platform":"YouTube","accountUrl":"https://www.youtube.com/@tapnow_global",
+        "accountId":"UCJseBI5X3K2D59uPGUMuJlg","handle":"@tapnow_global","adapter":"native-atom",
+    },
+    "tapnow-bilibili-official":{
+        "platform":"B站","accountUrl":"https://space.bilibili.com/492667734",
+        "accountId":"492667734","handle":"TapNow","adapter":"RSSHub",
+    },
 }
 DISCOVERY_BRANDS=MODEL_WATCH_BRANDS
+def parse_official_social_feed(raw,source,now):
+    """Read public titles, publication dates and canonical links from verified TapNow social accounts.
+
+    No video description, transcript, aggregator summary or article body is copied.
+    A social publication date is never promoted to a product release date.
+    """
+    expected=OFFICIAL_SOCIAL_FEEDS.get(source.get("id"))
+    if (not expected or PRODUCT_DISCOVERY_FEEDS.get(source.get("id"))!=source.get("url")
+            or source.get("vendor")!="TapNow" or source.get("role")!="competitor"
+            or source.get("officialSocial")!=expected
+            or not any(isinstance(x,dict) and x.get("url")==expected["accountUrl"] for x in source.get("links",[]))):
+        raise ValueError("Unapproved official social feed identity")
+    if b"<!doctype" in raw.lower() or b"<!entity" in raw.lower():
+        raise ValueError("Unexpected official social feed declaration")
+    try:
+        root=ET.fromstring(raw)
+    except ET.ParseError as exc:
+        raise ValueError("Invalid official social RSS/Atom XML") from exc
+    def tag(node):
+        return node.tag.rsplit("}",1)[-1].lower()
+    def child_text(node,name):
+        for child in list(node):
+            if tag(child)==name:
+                if name=="author":
+                    nested=next((x.text for x in list(child) if tag(x)=="name" and x.text),None)
+                    if nested:
+                        return nested.strip()
+                if child.text:
+                    return child.text.strip()
+        return ""
+    root_tag=tag(root)
+    if root_tag=="rss":
+        channel=next((x for x in list(root) if tag(x)=="channel"),None)
+        if channel is None:
+            raise ValueError("Official RSS channel missing")
+        feed_title=child_text(channel,"title")
+        entries=[x for x in channel.iter() if tag(x) in {"item","entry"}][:100]
+    elif root_tag in {"feed","rdf"}:
+        feed_title=child_text(root,"title")
+        entries=[x for x in root.iter() if tag(x) in {"item","entry"}][:100]
+    else:
+        raise ValueError("Expected official RSS or Atom feed")
+    platform=expected["platform"]
+    if platform=="B站" and "tapnow" not in feed_title.casefold():
+        raise ValueError("Bilibili feed title does not match the verified TapNow account")
+    rows={}
+    china=timezone(timedelta(hours=8))
+    model_pattern=re.compile(r"Seed\s?Audio|SeedAudio|Kling|MiniMax|HappyWan|Astra|GPT[- ]?\d|Seedance|OPUS|Wan\s?\d|Qwen|PixVerse|Veo|Muse|Fish\s?Audio",re.I)
+    feature_pattern=re.compile(r"CreativeOS|Super Agent|Astra Studio|CineMap|Monta|Canvas|Studio|Agent|工作流|画布|创作系统|剪辑|编辑",re.I)
+    excluded_pattern=re.compile(r"academy|masterclass|festival|hackathon|arena peak|creator interview|course|challenge|tutorial|创作者|巅峰赛|挑战赛|课程|访谈|采访|黑五|折扣|优惠|抽奖|giveaway|discount|coupon|pricing",re.I)
+    for item in entries:
+        title=" ".join(child_text(item,"title").split())
+        if not 4<=len(title)<=220 or excluded_pattern.search(title):
+            continue
+        has_model=bool(model_pattern.search(title))
+        has_feature=bool(feature_pattern.search(title))
+        if not (has_model or has_feature):
+            continue
+        published_value=child_text(item,"published") or child_text(item,"pubdate") or child_text(item,"updated")
+        if not published_value:
+            continue
+        try:
+            try:
+                published=parsedate_to_datetime(published_value)
+            except (TypeError,ValueError):
+                published=datetime.fromisoformat(published_value.replace("Z","+00:00"))
+            if published.tzinfo is None or published>now or published<now-timedelta(days=int(source.get("retentionDays",30))):
+                continue
+        except (TypeError,ValueError,OverflowError):
+            continue
+        author=child_text(item,"author") or child_text(item,"creator")
+        link=""
+        for child in list(item):
+            if tag(child)=="link":
+                link=child.get("href") or (child.text or "").strip()
+                if link:
+                    break
+        if platform=="YouTube":
+            channel_id=child_text(item,"channelid")
+            video_id=child_text(item,"videoid")
+            if not video_id:
+                match=re.fullmatch(r"yt:video:([A-Za-z0-9_-]{11})",child_text(item,"id"))
+                video_id=match.group(1) if match else ""
+            if channel_id!=expected["accountId"] or not re.fullmatch(r"[A-Za-z0-9_-]{11}",video_id):
+                continue
+            if link:
+                u=urlsplit(link)
+                query=parse_qs(u.query)
+                linked_id=(query.get("v") or [None])[0] if u.hostname in {"youtube.com","www.youtube.com"} and u.path=="/watch" else u.path.strip("/") if u.hostname=="youtu.be" else None
+                if u.scheme!="https" or linked_id!=video_id:
+                    continue
+            original=f"https://www.youtube.com/watch?v={video_id}"
+        else:
+            if author and "tapnow" not in author.casefold():
+                continue
+            u=urlsplit(link)
+            match=re.fullmatch(r"/video/(BV[A-Za-z0-9]{10})/?",u.path)
+            if u.scheme!="https" or u.hostname not in {"bilibili.com","www.bilibili.com"} or not match:
+                continue
+            original=f"https://www.bilibili.com/video/{match.group(1)}/"
+        preview=bool(re.search(r"preview|预览|预告|beta|内测",title,re.I))
+        if has_model and preview:
+            update_type="model-integration-preview"
+            area="模型预览宣发"
+            summary="TapNow 官方账号发布模型预览演示；只确认预览宣发，不代表正式开放、全量可用或行业首发。"
+        elif has_model:
+            update_type="model-integration"
+            area="模型接入宣发"
+            summary="TapNow 官方账号发布模型接入或上线宣传；只记录社媒发帖日，不推断正式全量开放或行业首发。"
+        elif has_feature:
+            update_type="product-feature"
+            area="产品功能宣发"
+            summary="TapNow 官方账号发布产品功能演示；视频发布时间不是功能上线日期，具体能力以原帖为准。"
+        else:
+            update_type="product-promo"
+            area="产品宣发"
+            summary="TapNow 官方账号发布产品宣传内容；只记录原帖发布日期，不推断功能上线或模型接入。"
+        day=published.astimezone(china).date().isoformat()
+        identity=hashlib.sha256((platform+"|"+original).encode()).hexdigest()
+        rows[identity]={
+            "featureName":title,"publisherCalendarDay":day,"publisherCalendarMonth":day[:7],
+            "publishedAt":published.isoformat(),"reportPublishedAt":published.isoformat(),
+            "sourceUrl":original,"category":"app","claimType":"first-party-social-post",
+            "updateType":update_type,"productArea":area,"socialPlatform":platform,
+            "socialAccountUrl":expected["accountUrl"],"socialAccountId":expected["accountId"],
+            "socialAccountHandle":expected["handle"],"publisherLabel":f"官方 {platform} 账号",
+            "summaryZh":summary,
+        }
+    return rows
+
+
 def parse_product_discovery_feed(raw,source,now):
     """Public RSS titles and source pointers only; report date is not launch."""
+    if source.get("id") in OFFICIAL_SOCIAL_FEEDS:
+        return parse_official_social_feed(raw,source,now)
     if PRODUCT_DISCOVERY_FEEDS.get(source.get("id"))!=source.get("url"):
         raise ValueError("Unapproved product discovery feed")
     if b"<!doctype" in raw.lower() or b"<!entity" in raw.lower():
@@ -528,7 +673,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
     sources=[]
     for spec in config["sources"]:
         old=prior.get(spec["id"],{})
-        row={**old,**{k:spec[k] for k in ("id","name","vendor","url","links")}}
+        row={**old,**{k:spec[k] for k in ("id","name","vendor","url","links","officialSocial","retentionDays") if k in spec}}
         row["type"]=spec.get("type","visible-model-labels")
         if spec.get("role"): row["role"]=spec["role"]
         if spec.get("type")=="navigation-only":
@@ -537,7 +682,8 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
         entries=old.get("entries",{})
         is_feed=spec.get("type")=="product-discovery-feed"
         if is_feed:
-            entries={k:v for k,v in entries.items() if (parse_stamp(v.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7)}
+            retention_days=max(1,min(30,int(spec.get("retentionDays",7))))
+            entries={k:v for k,v in entries.items() if (parse_stamp(v.get("reportPublishedAt") or v.get("publishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=retention_days)}
         if spec["id"]=="higgsfield-changelog" and spec.get("type")=="higgs-changelog":
             entries={k:correct_model_improvement(v) for k,v in entries.items()}
             row["entries"]=entries

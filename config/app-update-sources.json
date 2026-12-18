@@ -587,6 +587,54 @@
       "links": []
     },
     {
+      "id": "tapnow-youtube-official",
+      "name": "TapNow · 官方 YouTube 视频动态",
+      "vendor": "TapNow",
+      "role": "competitor",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJseBI5X3K2D59uPGUMuJlg",
+      "type": "product-discovery-feed",
+      "minIntervalMinutes": 360,
+      "retentionDays": 30,
+      "officialSocial": {
+        "platform": "YouTube",
+        "accountUrl": "https://www.youtube.com/@tapnow_global",
+        "accountId": "UCJseBI5X3K2D59uPGUMuJlg",
+        "handle": "@tapnow_global",
+        "adapter": "native-atom"
+      },
+      "links": [
+        {
+          "kind": "官方 YouTube 频道",
+          "url": "https://www.youtube.com/@tapnow_global",
+          "access": "原生 Atom Feed；只读取公开标题、发布日期与视频永久链接，不复制视频说明或字幕。"
+        }
+      ]
+    },
+    {
+      "id": "tapnow-bilibili-official",
+      "name": "TapNow · 官方 B站投稿（RSSHub 适配）",
+      "vendor": "TapNow",
+      "role": "competitor",
+      "url": "https://rsshub.app/bilibili/user/video/492667734/0",
+      "type": "product-discovery-feed",
+      "minIntervalMinutes": 360,
+      "retentionDays": 30,
+      "officialSocial": {
+        "platform": "B站",
+        "accountUrl": "https://space.bilibili.com/492667734",
+        "accountId": "492667734",
+        "handle": "TapNow",
+        "adapter": "RSSHub"
+      },
+      "links": [
+        {
+          "kind": "官方 B站主页",
+          "url": "https://space.bilibili.com/492667734",
+          "access": "RSSHub 适配已核验 UID 的公开投稿；原始证据仍为 Bilibili 视频页，读取失败按单源退避，不循环重试。"
+        }
+      ]
+    },
+    {
       "id": "updream-home",
       "name": "Updream · 官网",
       "vendor": "Updream",

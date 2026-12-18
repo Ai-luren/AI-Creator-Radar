@@ -53,21 +53,26 @@ def merge_source_observations(spec, old, entries, fresh, events, now):
         body=value.pop("_summaryBody","")
         prev=entries.get(k,{})
         merged[k]={**value,"firstObservedAt":prev.get("firstObservedAt") or stamp,"lastObservedAt":stamp,"visibleInLatestRead":True}
-        if k in entries and value.get("claimType") in {"first-party-product-changelog","first-party-product-milestone"}:
+        if k in entries and value.get("claimType") in {"first-party-product-changelog","first-party-product-milestone","first-party-social-post"}:
             # An improved parser can correct the existing record, without
             # making a duplicate event or resetting the original observation.
             original_stamp=prev.get("firstObservedAt")
             eid=hashlib.sha256((spec["id"]+"|"+k+"|"+str(original_stamp)).encode()).hexdigest()
             old_event=events.get(eid)
-            if old_event and old_event.get("sourceId")==spec["id"] and old_event.get("featureName")==value.get("featureName") and old_event.get("publisherCalendarDay")==value.get("publisherCalendarDay") and old_event.get("publisherCalendarMonth")==value.get("publisherCalendarMonth"):
-                updated={**old_event,**value}
-                if old_event.get("summaryMethod")=="official-body-rule-v1" and "summaryMethod" not in value:
-                    updated.pop("summaryZh",None)
-                    updated.pop("summaryMethod",None)
-                events[eid]=updated
+            if old_event and old_event.get("sourceId")==spec["id"]:
+                if value.get("claimType")=="first-party-social-post":
+                    events[eid]={**old_event,**value}
+                elif old_event.get("featureName")==value.get("featureName") and old_event.get("publisherCalendarDay")==value.get("publisherCalendarDay") and old_event.get("publisherCalendarMonth")==value.get("publisherCalendarMonth"):
+                    updated={**old_event,**value}
+                    if old_event.get("summaryMethod")=="official-body-rule-v1" and "summaryMethod" not in value:
+                        updated.pop("summaryZh",None)
+                        updated.pop("summaryMethod",None)
+                    events[eid]=updated
         if k not in entries:
             if value.get("claimType")=="external-product-report":
                 kind="external-product-report"
+            elif value.get("claimType")=="first-party-social-post":
+                kind="new-official-social-post" if old.get("lastSuccessAt") else "baseline-official-social-post"
             elif value.get("claimType")=="first-party-store-version":
                 kind="store-version-or-notes-changed" if old.get("lastSuccessAt") else "baseline-store-version"
             elif value.get("claimType")=="first-party-product-milestone":
