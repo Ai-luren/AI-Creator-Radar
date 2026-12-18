@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-18T13:33:08+00:00",
+  "checkedAt": "2026-12-18T13:47:55+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -5086,10 +5086,16 @@
       "nextAttemptAt": "2026-12-18T14:04:03.881291+00:00",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "interval-cooldown"
     },
     {
@@ -5101,8 +5107,15 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "entries": {
         "a412ad57b350085eb4a084f6d4b37e5275cc1d5b164f0f73fdd8c3506967a4cd": {
@@ -5445,7 +5458,6 @@
       "consecutiveFailures": 4,
       "nextAttemptAt": "2026-12-25T12:17:55.287271+00:00",
       "surfaceParserVersion": 2,
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "source-circuit-open"
     },
     {
@@ -8956,7 +8968,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-18T13:33:08+00:00",
+    "checkedAt": "2026-12-18T13:47:55+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9187,7 +9199,7 @@
         "term": "Higgsfield",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-18T01:18:01+00:00",
+        "lastAttemptAt": "2026-12-18T13:47:55+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -9199,15 +9211,15 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-18T01:18:01+00:00",
+        "countsObservedAt": "2026-12-18T13:47:55+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-18T01:18:01+00:00",
+        "lastSuccessAt": "2026-12-18T13:47:55+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-18T13:18:01.527679+00:00",
+        "nextAttemptAt": "2026-12-19T01:47:55.786055+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-316bda1a6d6bc107\""
+        "etag": "W/\"v1-items-d00331cbe24a13c8\""
       },
       {
         "id": "flova-aihot",
@@ -10295,8 +10307,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-18T13:15:28+00:00",
-      "nextAttemptAt": "2026-12-18T13:40:28.749098+00:00"
+      "lastSuccessAt": "2026-12-18T13:47:55+00:00",
+      "nextAttemptAt": "2026-12-18T14:12:55.786055+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -10310,11 +10322,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-18T13:15:28+00:00",
-        "nextAttemptAt": "2026-12-18T13:40:28.749098+00:00"
+        "lastSuccessAt": "2026-12-18T13:47:55+00:00",
+        "nextAttemptAt": "2026-12-18T14:12:55.786055+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -20854,13 +20866,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-18T13:33:14+00:00",
+    "checkedAt": "2026-12-18T13:48:02+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-18T05:17:33+00:00",
-        "itemsValidatedAt": "2026-12-18T13:15:16+00:00",
+        "itemsValidatedAt": "2026-12-18T13:47:40+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -20868,8 +20880,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-18T13:15:17+00:00",
-        "itemsValidatedAt": "2026-12-18T13:15:17+00:00",
+        "fetchedAt": "2026-12-18T13:47:40+00:00",
+        "itemsValidatedAt": "2026-12-18T13:47:40+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
