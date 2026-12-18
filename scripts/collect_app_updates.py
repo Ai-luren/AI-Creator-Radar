@@ -244,7 +244,6 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snap
     if not config:
         return {}
     stamp=now.isoformat(timespec="seconds")
-    reviewed_observations=merge_reviewed_observations(previous,config)
     old={q["id"]:q for q in previous.get("queries",[])}
     rows=[]
     for spec in [*config["queries"],*model_watch_queries(releases,now)]:
@@ -554,6 +553,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
     if previous and previous.get("schema")!="app-updates/v1":
         raise ValueError("Unexpected app updates schema")
     stamp=now.isoformat(timespec="seconds")
+    reviewed_observations=merge_reviewed_observations(previous,config)
     prior={s["id"]:s for s in previous.get("sources",[])}
     events=retained_events(previous,now)
     evidence_candidates=[]
