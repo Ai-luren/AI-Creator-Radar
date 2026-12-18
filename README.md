@@ -36,6 +36,8 @@
 
 首页只统计正式发布事件；同批多型号可按明确证据合并展示。API 开放与已有服务上线不计入正式发布；待核验候选只保留在内部采集、补证与系统审计数据中，不进入正式页面或全站搜索。厂商发展史仅展示已审核节点；创作赛事仅展示已读官方原文；官方账号仅展示已核验主页。原始证据保留。旧链接兼容规则见[数据契约](docs/model-data-contract.md)。
 
+模型上新只列关注名单内的型号（视频：可灵、Seedance、海螺、Vidu、PixVerse、Wan/HappyWan、MAGI、Veo、Meta Muse、Grok Imagine；图像：Seedream/SeedEdit、Midjourney/Niji、GPT Image、Nano Banana/Imagen、Meta Muse；音频：Seed Audio、MiniMax、Mureka、ElevenLabs、Suno、Udio、Lyria、Gemini TTS、OpenAI 语音、Mirelo、Meta 语音；大语言模型：GPT、Claude、Gemini、DeepSeek、Kimi、MiniMax、Grok），名单在 `site/creator-intel.js` 的 `followWatch`。已核实的预览/官宣阶段带阶段标记；聚合源里尚未经官方核实的名单内发布放在“最新线索”区并标“未核实”。
+
 ## Renoise Agent 产品研究主线
 
 以用户能更轻松地创作高质量商业作品为目标，服务于产品体验、工作流封装、新功能、竞品差异化与创作质量；与 Agent 工程师共同研究意图理解、规划、模型路由、工具编排、质量评估、局部修改及交付。详见[产品研究纲领](docs/renoise-agent-research.md)。创新机会页提供简明研究清单，不代表现有产品能力或实际测试结果。

@@ -2067,19 +2067,21 @@ test('model follow page lists verified releases by category with strengths',asyn
  const {run,node,requested}=setup({query:'?view=fresh',now:'2026-12-18T05:00:00Z'});await run('loadData()');
  assert.deepEqual([...new Set(requested)].sort(),['aihot-items.json','aipick-data.json','model-releases-30d.json']);
  const rows=[{modelName:'PixVerse V7',vendor:'PixVerse',category:'video',publishedAt:'2026-12-15',summary:'长镜头可原生生成音频',url:'https://pixverse.ai/en/blog/v7',access:'网页与 API'},
+  {modelName:'Midjourney V9',vendor:'Midjourney',category:'image',publishedAt:'2026-12-17',summary:'设定',url:'https://example.com/mj'},
   {modelName:'Hy Image 3.5',vendor:'腾讯混元',category:'image',publishedAt:'2026-12-17',summary:'图像生成与编辑',url:'https://example.com/hy'},
+  {modelName:'Fish Audio S3',vendor:'Fish Audio',category:'audio',publishedAt:'2026-12-15',summary:'语音',url:'https://example.com/f'},
   {modelName:'Nemotron',vendor:'NVIDIA',category:'llm',publishedAt:'2026-12-15',summary:'路由',url:'https://example.com/n'},
-  {modelName:'旧模型',vendor:'OpenAI',category:'llm',publishedAt:'2026-11-25',summary:'旧',url:'https://example.com/old'},
+  {modelName:'GPT 旧模型',vendor:'OpenAI',category:'llm',publishedAt:'2026-11-25',summary:'旧',url:'https://example.com/old'},
   {modelName:'Seed3D 3.0',vendor:'Seed',category:'3d',publishedAt:'2026-12-14',summary:'建模',url:'https://example.com/3d'}];
  run('state.modelReleases='+JSON.stringify(rows)+';state.modelReleaseData={verifiedStages:[{modelName:"Kling 4.5 Preview",vendor:"快手可灵",category:"video",stage:"preview",stageDate:"2026-12-14",summary:"预览",url:"https://example.com/k"}]};state.aihot.items=[];state.aipick={items:[{title:"火山引擎发布 Seedance 2.6 系列，新增 Flash 版",latestAt:"2026-12-18T03:00:00Z",links:{story:"https://aipick.news/story/1",original:"https://mp.weixin.qq.com/s/x"}},{title:"PixVerse V7 发布视频模型",latestAt:"2026-12-18T03:00:00Z",links:{story:"https://aipick.news/story/2"}},{title:"某公司发布财报",latestAt:"2026-12-18T03:00:00Z",links:{story:"https://aipick.news/story/3"}}]};render()');
  let out=node('content').innerHTML;
- assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/<span class="pill">预览<\/span>/);assert.doesNotMatch(out,/Nemotron/);
+ assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/<span class="pill">预览<\/span>/);assert.doesNotMatch(out,/Nemotron|Hy Image|Seed3D|Fish Audio/);
  assert.match(out,/最新线索 · 未经官方核实 <small>1 条/);assert.match(out,/Seedance 2\.6/);assert.match(out,/未核实/);assert.doesNotMatch(out,/财报|PixVerse V7 发布视频模型/);
  assert.match(out,/模型上新/);assert.match(out,/视频 2/);assert.match(out,/图片 1/);assert.match(out,/大语言模型 0/);
  assert.match(out,/PixVerse V7/);assert.match(out,/适合：卡点广告、剧情预告/);assert.match(out,/官方指南/);
- assert.match(out,/3D 与世界模型/);assert.doesNotMatch(out,/旧模型/);
+ assert.doesNotMatch(out,/旧模型/);
  assert.ok(out.indexOf('id="fresh-video"')<out.indexOf('id="fresh-image"')&&out.indexOf('id="fresh-image"')<out.indexOf('id="fresh-audio"')&&out.indexOf('id="fresh-audio"')<out.indexOf('id="fresh-llm"'));
  run("state.releaseWindow='30';render()");assert.match(node('content').innerHTML,/旧模型/);
  run("state.releaseCategory='image';render()");out=node('content').innerHTML;
- assert.match(out,/aria-pressed="true" data-release-cat="image"/);assert.match(out,/Hy Image 3\.5/);assert.doesNotMatch(out,/PixVerse V7<|Seed3D 3\.0/);
+ assert.match(out,/aria-pressed="true" data-release-cat="image"/);assert.match(out,/Midjourney V9/);assert.doesNotMatch(out,/PixVerse V7<|Hy Image/);
 });
