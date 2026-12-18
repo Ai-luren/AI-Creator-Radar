@@ -1,6 +1,6 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-18T15:02:35+00:00",
+  "checkedAt": "2026-12-18T15:17:38+00:00",
   "service": {
     "lastAttemptAt": "2026-12-17T19:02:52+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
@@ -9,11 +9,11 @@
     "lastSuccessAt": "2026-11-28T01:09:27+00:00"
   },
   "aihotService": {
-    "lastAttemptAt": "2026-12-18T14:33:00+00:00",
+    "lastAttemptAt": "2026-12-18T15:17:38+00:00",
     "lastSuccessAt": "2026-12-18T14:33:00+00:00",
-    "error": null,
-    "consecutiveFailures": 0,
-    "nextAttemptAt": "2026-12-18T15:03:00.239945+00:00"
+    "error": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
+    "consecutiveFailures": 1,
+    "nextAttemptAt": "2026-12-18T21:17:38.567564+00:00"
   },
   "aipickService": {
     "lastAttemptAt": "2026-12-18T15:02:35+00:00",
@@ -416,7 +416,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-18T15:02:25+00:00",
+          "lastObservedAt": "2026-12-18T15:17:35+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -518,7 +518,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-18T15:02:25+00:00",
+          "lastObservedAt": "2026-12-18T15:17:35+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -1198,7 +1198,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-18T15:02:25+00:00",
+          "lastObservedAt": "2026-12-18T15:17:35+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -1406,7 +1406,10 @@
       "aipickETag": "W/\"v1-items-4c053217a2aa29d7\"",
       "aipickLastSuccessAt": "2026-12-17T16:48:29+00:00",
       "aipickStatus": "no-matching-index-results",
-      "aipickNextAttemptAt": "2026-12-18T16:48:29.061971+00:00"
+      "aipickNextAttemptAt": "2026-12-18T16:48:29.061971+00:00",
+      "aihotLastAttemptAt": "2026-12-18T15:17:38+00:00",
+      "aihotStatus": "index-unavailable",
+      "aihotNextAttemptAt": "2026-12-18T21:17:38.567564+00:00"
     },
     {
       "id": "5fca3baf448a3ee37022bb084d0b1d73153c6a00a790a91cc7220d6aca0e6193",
@@ -1485,7 +1488,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-18T15:02:25+00:00",
+          "lastObservedAt": "2026-12-18T15:17:35+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2333,7 +2336,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-18T15:02:25+00:00",
+          "lastObservedAt": "2026-12-18T15:17:35+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2493,7 +2496,7 @@
           "sourceId": "hf-qwen",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-18T15:02:25+00:00",
+          "lastObservedAt": "2026-12-18T15:17:35+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3223,7 +3226,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-18T15:02:25+00:00",
+          "lastObservedAt": "2026-12-18T15:17:35+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3675,19 +3678,19 @@
       "remainingSevenDays": 7,
       "outsideHotWindowOrUnknown": 55
     },
-    "broadDeferredForAggregators": 1,
+    "broadDeferredForAggregators": 0,
     "broadDeadlineSeconds": 8,
     "targetsWithLocalContext": 38,
     "localContextRecords": 166,
     "officialCandidates": 2,
     "indexReports": 0,
-    "aipickAttemptedThisRun": 1,
+    "aipickAttemptedThisRun": 0,
     "aipickLastSuccessAt": "2026-12-18T15:02:35+00:00",
     "aipickError": null,
     "aipickPointers": 2,
-    "aihotAttemptedThisRun": 0,
+    "aihotAttemptedThisRun": 1,
     "aihotLastSuccessAt": "2026-12-18T14:33:00+00:00",
-    "aihotError": null,
+    "aihotError": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
     "aihotPointers": 0,
     "indexLastSuccessAt": "2026-11-28T01:09:27+00:00",
     "indexError": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
