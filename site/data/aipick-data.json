@@ -6,13 +6,128 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-18T18:47:40+00:00",
-  "checkedAt": "2026-12-18T18:47:40+00:00",
+  "fetchedAt": "2026-12-18T19:32:38+00:00",
+  "checkedAt": "2026-12-18T19:32:38+00:00",
   "etags": {
-    "items": "W/\"v1-items-5addbd41e214a1de\"",
-    "hotTopics": "W/\"v1-hot-84ada5e25c434a42\""
+    "items": "W/\"v1-items-e7cf44a959206e6e\"",
+    "hotTopics": "W/\"v1-hot-03d3c07999260ea6\""
   },
   "items": [
+    {
+      "id": "aoqkqmg2313m8eilfffok06mq",
+      "title": "Z.ai 旗舰模型 GLM 5.4 上线 Amazon Bedrock",
+      "originalTitle": "Introducing GLM 5.4 on Amazon Bedrock",
+      "summary": "Z.ai 的旗舰模型 GLM 5.4 现已在 Amazon Bedrock 上线，可通过按 token 计费的托管推理 API 调用，无需自建模型服务基础设施。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/aoqkqmg2313m8eilfffok06mq",
+        "original": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
+      },
+      "publishedAt": "2026-12-18T19:10:24.000Z",
+      "discoveredAt": "2026-12-18T19:17:28.319Z",
+      "category": "ai-products",
+      "score": 62,
+      "selected": true,
+      "reason": "技术负责人可用 OpenCode 接入 GLM 5.4 演示浏览器小游戏原型，再对照 IAM 最小权限策略核对调用范围。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/aoqkqmg2313m8eilfffok06mq"
+      }
+    },
+    {
+      "id": "duv8ajvbk2crumvwwh6s7dspr",
+      "title": "Browser Use 复盘生产监控 Agent：上下文压缩会丢规则，改用 Go 程序监控",
+      "originalTitle": "The Software Factory, Part 2: Don't Make an Agent Watch Production",
+      "summary": "Browser Use 复盘其生产监控 Agent 的失败经验：单个长会话 Agent 连续四天上下文压缩，每天 74% 到 81% 的消耗用于重读自身历史，压缩还可能丢掉数小时前下达的规则。团队随后改用无模型的 Go 程序每分钟读取约 60 个生产信号，仅在指标越线时唤醒一个新 Agent 判断原因，单次约 $1.71，并可在确认回归时自动回滚相关服务。",
+      "source": {
+        "name": "Browser Use"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/duv8ajvbk2crumvwwh6s7dspr",
+        "original": "https://browser-use.com/posts/software-factory-part-2"
+      },
+      "publishedAt": "2026-12-18T08:00:00.000Z",
+      "discoveredAt": "2026-12-18T19:14:57.692Z",
+      "category": "tip",
+      "score": 65,
+      "selected": true,
+      "reason": "运维负责人可对比两种做法，用模拟告警记录演示常驻 Agent 上下文压缩后丢失规则，再核对改为程序监控加按需唤醒 Agent 的触发条件。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/duv8ajvbk2crumvwwh6s7dspr"
+      }
+    },
+    {
+      "id": "axu6zz5pfmbajfi4llsko7cj7",
+      "title": "Google Research 提出 Model Specializer 智能体系统，自动完成领域模型定制",
+      "originalTitle": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+      "summary": "Google Research 在论文中提出 Model Specializer，一个帮助领域专家定制基础模型的自主智能体系统，可在 SFT 与自动提示词优化之间自动路由并执行数据校验。",
+      "source": {
+        "name": "Google Research：Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/axu6zz5pfmbajfi4llsko7cj7",
+        "original": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
+      },
+      "publishedAt": "2026-12-18T16:53:57.000Z",
+      "discoveredAt": "2026-12-18T19:12:27.641Z",
+      "category": "paper",
+      "score": 63,
+      "selected": true,
+      "reason": "数据团队可用一份含重复记录和极端类别失衡的模拟数据集，演示智能体如何自动识别数据泄漏并改选评估指标。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/axu6zz5pfmbajfi4llsko7cj7"
+      }
+    },
+    {
+      "id": "ybjfr7lmpxxom929mez4e0ggm",
+      "title": "Amazon SageMaker AI 推理推荐新增数值性能目标",
+      "originalTitle": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+      "summary": "Amazon SageMaker AI 推理推荐新增数值性能目标，可指定延迟、吞吐或成本上限，并返回满足目标的配置及 MET 或 NOT_MET 判定。满足目标的配置按成本排序，若均未达标则给出最接近的选项及差距。示例中 2 GPU 预算无法在 8.5 秒 p90 内承载 48 并发，提高到 6 GPU 后返回 3 台 ml.g7e.12xlarge、约 $31.07 每小时的方案。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/ybjfr7lmpxxom929mez4e0ggm",
+        "original": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/"
+      },
+      "publishedAt": "2026-12-18T18:44:55.000Z",
+      "discoveredAt": "2026-12-18T18:55:28.692Z",
+      "category": "ai-products",
+      "score": 73,
+      "selected": true,
+      "reason": "技术负责人可用模拟延迟与成本目标演示 SageMaker 推理推荐，对比按方向优化与按数值目标筛选出的部署方案差异。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/ybjfr7lmpxxom929mez4e0ggm"
+      }
+    },
+    {
+      "id": "v8rltn11yl3x69ziwida2ipew",
+      "title": "Epoch AI 研究用输出相似度寻找模型蒸馏证据",
+      "originalTitle": "Evidence of distillation in AI models' outputs",
+      "summary": "Epoch AI 训练小型类比语言模型（ALM）预测各模型输出，比较 131 个模型在科学、法律、Python 和小说四类任务上的相似度，以寻找蒸馏迹象。",
+      "source": {
+        "name": "Epoch AI 原创研究"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/v8rltn11yl3x69ziwida2ipew",
+        "original": "https://epoch.ai/publications/evidence-of-distillation"
+      },
+      "publishedAt": "2026-12-18T00:00:00.000Z",
+      "discoveredAt": "2026-12-18T18:55:25.921Z",
+      "category": "paper",
+      "score": 58,
+      "selected": true,
+      "reason": "技术负责人可用 Epoch AI 的模型相似度数据，对照自家模型与竞品输出风格，判断训练数据来源是否单一。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/v8rltn11yl3x69ziwida2ipew"
+      }
+    },
     {
       "id": "f45d7cz69xpw9vcuw7pmryogd",
       "title": "Tomasz Tunguz 分析 2026 年软件板块分化：半数上市公司未增值，资本转向超大规模云与安全",
@@ -587,121 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/hnydc425vtwrz3z6q80d2ais1"
       }
-    },
-    {
-      "id": "up768bx3hhf6ozutwn01l1m5r",
-      "title": "Artificial Analysis 发布 Optima CLI，可在终端和编码 Agent 中构建并运行评测",
-      "originalTitle": "Introducing the Optima CLI: build and run evals from your terminal or coding agent",
-      "summary": "Artificial Analysis 发布 Optima CLI，把 Optima 的评测功能带入终端，并支持 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot、OpenCode 和 Windsurf 等编码 Agent。",
-      "source": {
-        "name": "Artificial Analysis 原创评测"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/up768bx3hhf6ozutwn01l1m5r",
-        "original": "https://artificialanalysis.ai/articles/optima-cli"
-      },
-      "publishedAt": "2026-12-17T00:00:00.000Z",
-      "discoveredAt": "2026-12-17T23:58:22.307Z",
-      "category": "ai-products",
-      "score": 62,
-      "selected": true,
-      "reason": "评测负责人可用本地工单或失败 trace 演示让编码 Agent 生成评测用例，再核对评分标准与上传前的确认环节。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/up768bx3hhf6ozutwn01l1m5r"
-      }
-    },
-    {
-      "id": "vdrf68xgpa7d2sjzdh08nmm48",
-      "title": "NVIDIA 微调 Nemotron 3.5 Decision 预测编码 Agent 何时切换模型",
-      "originalTitle": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
-      "summary": "NVIDIA 微调 Nemotron 3.5 Decision，用于预测编码 Agent 何时可以把任务交给更高效的模型。在 Terminal-Bench 2.1 上，由该模型引导的 Switchyard 切换把 actor API 花费降低 44.2%，解题率与单独使用强模型相当；在 DeepSWE 1.1 上花费降低 39.0%，解题率低 2.95 个百分点。",
-      "source": {
-        "name": "Hugging Face Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/vdrf68xgpa7d2sjzdh08nmm48",
-        "original": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff"
-      },
-      "publishedAt": "2026-12-17T22:51:03.000Z",
-      "discoveredAt": "2026-12-17T22:53:21.651Z",
-      "category": "tip",
-      "score": 62,
-      "selected": true,
-      "reason": "技术负责人可用模拟编码任务演示 Switchyard 在工具轮次间切换模型，并对比不同 READY 阈值下的任务完成率与 API 花费。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/vdrf68xgpa7d2sjzdh08nmm48"
-      }
-    },
-    {
-      "id": "i0qgmh72ay57385zao82qmdyt",
-      "title": "LiveKit Agents 接入 Meta 的 Muse Realtime Voice 语音模型",
-      "originalTitle": "Add Muse Realtime Voice from Meta to the voice agent you already run",
-      "summary": "LiveKit 宣布 Meta 的语音到语音模型 Muse Realtime Voice 可通过 LiveKit Inference 用于 LiveKit Agents，只需在 AgentSession 中把模型字符串改为 meta/muse-realtime-voice-1.0，无需单独的 STT 或 TTS 管线。",
-      "source": {
-        "name": "LiveKit 产品与工程"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/i0qgmh72ay57385zao82qmdyt",
-        "original": "https://livekit.com/blog/muse-realtime-voice-meta-livekit-agents"
-      },
-      "publishedAt": "2026-12-17T16:00:00.000Z",
-      "discoveredAt": "2026-12-17T22:29:23.091Z",
-      "category": "ai-products",
-      "score": 60,
-      "selected": true,
-      "reason": "客服主管可用订位场景演示语音智能体在查询工具运行期间先回答追问，再回传结果并完成预订。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/i0qgmh72ay57385zao82qmdyt"
-      }
-    },
-    {
-      "id": "imtdwufcpiipxlm50uvijmy6m",
-      "title": "AWS Quick 如何通过对话创建并修改仪表板",
-      "originalTitle": "Build and refine dashboards through conversation in AWS Quick",
-      "summary": "AWS Quick 演示如何通过对话创建并修改分析，从自然语言提示生成多工作表分析，再在分析编辑器旁的聊天面板中调整图表、筛选器、参数和计算字段。文中以零售销售样例数据为例，说明毛利率字段的聚合口径、零销售额行的处理方式，以及新增高管摘要工作表后需核对各表数字是否一致。",
-      "source": {
-        "name": "AWS Machine Learning Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/imtdwufcpiipxlm50uvijmy6m",
-        "original": "https://aws.amazon.com/blogs/machine-learning/build-and-refine-dashboards-through-conversation-in-aws-quick/"
-      },
-      "publishedAt": "2026-12-17T21:02:54.000Z",
-      "discoveredAt": "2026-12-17T21:07:21.733Z",
-      "category": "tip",
-      "score": 73,
-      "selected": true,
-      "reason": "运营或财务负责人可用一份零售销售样例数据，演示在 AWS Quick 对话里生成分析、修改图表与毛利率字段，再逐项核对口径和筛选是否一致。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/imtdwufcpiipxlm50uvijmy6m"
-      }
-    },
-    {
-      "id": "h8jkv9z15nz30udswehejb25n",
-      "title": "Anthropic 讲解企业如何起步迈向 AI 原生 SDLC",
-      "originalTitle": "The path to an AI-native SDLC: where and how to start",
-      "summary": "Anthropic 发布指南，讲解企业如何起步迈向 AI 原生 SDLC，建议先找出工作等待最久的环节，用一个团队修复后再推进下一环节。指南列出六项前置条件，包括团队每周在真实工作中使用 Claude Code、Agent 能读取代码库与工单系统、会话遥测接入现有监控，以及为 Agent 设定访问边界。",
-      "source": {
-        "name": "Claude 产品动态"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/h8jkv9z15nz30udswehejb25n",
-        "original": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start"
-      },
-      "publishedAt": "2026-12-17T00:00:00.000Z",
-      "discoveredAt": "2026-12-17T20:58:20.225Z",
-      "category": "tip",
-      "score": 63,
-      "selected": true,
-      "reason": "研发负责人可用近三个月工单到上线耗时数据找出最长等待环节，再选一个团队按原文步骤试跑一次改动并对比基线。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/h8jkv9z15nz30udswehejb25n"
-      }
     }
   ],
   "hotTopics": [
@@ -718,17 +718,18 @@
         "original": "http://mp.weixin.qq.com/s?__biz=MzI0NzU1NzI5NQ==&mid=2247547416&idx=1&sn=3ba619cdd722d91745f82c55ea0d9c77&chksm=e879465a0e4fdcb4590474a049b671347ede259685a83a775b280fe15efd570bb324ab3708c9&scene=126&sessionid=0#rd",
         "story": "https://aipick.news/story/54672467-0743-4846-a84d-d555cc9ef39d"
       },
-      "sourceCount": 10,
+      "sourceCount": 11,
       "signalCount": 0,
-      "participantCount": 10,
+      "participantCount": 11,
       "sourceNames": [
+        "发布页 · Recraft",
         "公众号 · APPSO",
         "公众号 · 智东西",
         "公众号 · 硅星人Pro",
         "抖音 · 话题 #Seedance",
         "抖音 · 话题 #即梦AI"
       ],
-      "latestAt": "2026-12-18T13:55:22.000Z"
+      "latestAt": "2026-12-18T19:01:46.000Z"
     },
     {
       "rank": 2,
@@ -783,7 +784,7 @@
       "rank": 4,
       "id": "vbvaqqvif56s89vwjrpdrqfcv",
       "storyPublicId": "11fa20ac-d4b8-4263-8beb-ea0c134f4202",
-      "title": "Meta 发布 Muse Video 2，创作者用其制作短片并实测",
+      "title": "Meta 发布 Muse Video 2 与 Muse Image 2，创作者实测短片",
       "source": {
         "name": "TikTok · Rowan Cheung"
       },
@@ -806,6 +807,29 @@
     },
     {
       "rank": 5,
+      "id": "ue32df5k99genmbvkgbo48o1r",
+      "storyPublicId": "9bc7fb90-0eca-4093-b6ff-180d53926435",
+      "title": "Google 将 Gemini Helium 引入 Workspace",
+      "source": {
+        "name": "Google Workspace · Gemini 更新"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/ue32df5k99genmbvkgbo48o1r",
+        "original": "https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html",
+        "story": "https://aipick.news/story/9bc7fb90-0eca-4093-b6ff-180d53926435"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "The Decoder",
+        "Google Workspace · Gemini 更新",
+        "Artificial Analysis 原创评测"
+      ],
+      "latestAt": "2026-12-18T18:34:29.000Z"
+    },
+    {
+      "rank": 6,
       "id": "mdpkc324svj1dggdf8uqbgds8",
       "storyPublicId": "2cac7b51-6792-4ff5-bc31-e4caa4ea086f",
       "title": "即梦网页版 AI 短剧演示查酒驾反转剧情",
@@ -826,7 +850,7 @@
       "latestAt": "2026-12-18T03:59:10.000Z"
     },
     {
-      "rank": 6,
+      "rank": 7,
       "id": "hh91yzsob8x2pwbqo34kxvu5u",
       "storyPublicId": "24733609-dbcb-4856-b79d-bd29ddf648d0",
       "title": "Meta 开放 Muse Realtime Voice 语音模型，LiveKit 已接入",
@@ -849,7 +873,7 @@
       "latestAt": "2026-12-18T11:05:32.000Z"
     },
     {
-      "rank": 7,
+      "rank": 8,
       "id": "dy6z7y9s5tx9q8astgftp9nj7",
       "storyPublicId": "7d86edce-aae7-4e03-89cc-07f393367d88",
       "title": "GPT-6.3 Astra 发布，用户演示与实测结果不一",
@@ -869,28 +893,6 @@
         "The Verge · AI"
       ],
       "latestAt": "2026-12-17T18:54:54.000Z"
-    },
-    {
-      "rank": 8,
-      "id": "ue32df5k99genmbvkgbo48o1r",
-      "storyPublicId": "9bc7fb90-0eca-4093-b6ff-180d53926435",
-      "title": "Google 将 Gemini Helium 引入 Workspace",
-      "source": {
-        "name": "Google Workspace · Gemini 更新"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/ue32df5k99genmbvkgbo48o1r",
-        "original": "https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html",
-        "story": "https://aipick.news/story/9bc7fb90-0eca-4093-b6ff-180d53926435"
-      },
-      "sourceCount": 2,
-      "signalCount": 0,
-      "participantCount": 2,
-      "sourceNames": [
-        "Google Workspace · Gemini 更新",
-        "Artificial Analysis 原创评测"
-      ],
-      "latestAt": "2026-12-18T16:41:46.000Z"
     },
     {
       "rank": 9,
@@ -937,8 +939,8 @@
       "latestAt": "2026-12-18T06:24:57.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-18T18:47:40+00:00",
-  "hotTopicsValidatedAt": "2026-12-18T18:47:40+00:00",
+  "itemsValidatedAt": "2026-12-18T19:32:38+00:00",
+  "hotTopicsValidatedAt": "2026-12-18T19:32:38+00:00",
   "unchanged": [],
   "errors": []
 }
