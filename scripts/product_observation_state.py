@@ -35,7 +35,7 @@ def correct_model_improvement(row):
 def retained_events(previous, now):
     """Keep historical events except retired sources and expired discovery reports."""
     return {e["id"]:correct_model_improvement(e) if e.get("sourceId")=="higgsfield-changelog" else e
-            for e in previous.get("events",[]) if e.get("sourceId") not in RETIRED_PRODUCT_SOURCE_IDS and (e.get("claimType")!="external-product-report" or (parse_stamp(e.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7))}
+            for e in previous.get("events",[]) if e.get("sourceId") not in RETIRED_PRODUCT_SOURCE_IDS and (e.get("claimType") not in {"external-product-report","first-party-product-video"} or (parse_stamp(e.get("videoPublishedAt") or e.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7))}
 
 
 def merge_source_observations(spec, old, entries, fresh, events, now):
@@ -66,7 +66,9 @@ def merge_source_observations(spec, old, entries, fresh, events, now):
                     updated.pop("summaryMethod",None)
                 events[eid]=updated
         if k not in entries:
-            if value.get("claimType")=="external-product-report":
+            if value.get("claimType")=="first-party-product-video":
+                kind="first-party-product-video"
+            elif value.get("claimType")=="external-product-report":
                 kind="external-product-report"
             elif value.get("claimType")=="first-party-store-version":
                 kind="store-version-or-notes-changed" if old.get("lastSuccessAt") else "baseline-store-version"
