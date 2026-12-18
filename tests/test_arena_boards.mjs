@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-const c={esc:String};
+const arenaBoards=JSON.parse(readFileSync(new URL('../site/data/arena-boards.json',import.meta.url),'utf8'));
+const c={esc:String,creatorOriginalUrl:String,state:{arenaBoards}};
 vm.createContext(c);
 vm.runInContext(readFileSync(new URL('../site/radar-rankings.js',import.meta.url),'utf8'),c);
 const higgsVideo=c.creatorArenaReferences("video","higgsfield");
@@ -16,21 +17,27 @@ assert.doesNotMatch(libImage,/<table/);
 assert.doesNotMatch(oiiImage,/<table/);
 assert.match(libImage,/未找到可核实的官方图片榜快照.*https:\/\/www\.libtv\.com\/arena/);
 assert.match(oiiImage,/未找到可核实的官方图片榜快照.*https:\/\/www\.oiioii\.tv\/arena/);
-assert.match(higgsVideo,/https:\/\/higgsfield\.ai\/arena/);
-assert.match(higgsVideo,/2026-12-18/);
-assert.match(higgsVideo,/#1.*Happy Wan.*1156±7.*60,070/);
-assert.match(higgsVideo,/#2.*Muse Video 2.*1122±13.*15,002/);
+assert.match(higgsVideo,/higgsfield\.ai\/zh\/arena\?board=video/);
 assert.match(higgsVideo,/Black Swan 已揭晓.*Muse Video 2/);
 assert.match(higgsVideo,/model=muse-video&amp;version=muse-video-2/);
-assert.match(libVideo,/LibTV.*3,956.*#1.*HappyWan.*1119.5±29.*#3.*MAGI-2/);
-assert.match(oiiVideo,/https:\/\/www\.oiioii\.tv\/arena/);
-assert.doesNotMatch(oiiVideo,/<table/);
+assert.match(libVideo,/文生视频榜.*参考生视频榜.*画质与美感/);
+assert.match(oiiVideo,/短漫剧.*动漫.*电商.*品牌广告.*<table/);
+for(const [i,board] of arenaBoards.libtv.entries()){
+ assert.equal(Object.keys(board.dimensions).length,10);
+ for(const [label,table] of Object.entries(board.dimensions)){
+  c.state.arenaChoice={libtv:i};c.state.libMetric=label;
+  const output=c.creatorArenaReferences('video','libtv');
+  assert.ok(output.includes(label+'得分'));
+  assert.equal(table.length,board.rows.length+1);
+  for(const row of table.slice(1))assert.ok(output.includes(row.map(x=>'<td>'+x+'</td>').join('')));
+ }
+}
 assert.doesNotMatch(higgsImage,/rank-oiioii|LibTV Arena/);
 Object.assign(c,{
  safeUrl:String,pageHead:(title,desc)=>'<header><h1>'+title+'</h1><p>'+desc+'</p></header>',
  matches:()=>true,empty:(v)=>'<div>'+v+'</div>',
  RANKING_VIEWS:[['video'],['image'],['coding'],['music']],
- state:{rankTab:'video',rankVideoTask:'text-to-video-audio',rankSource:'',unifiedRankings:{categories:[
+ state:{arenaBoards,rankTab:'video',rankVideoTask:'text-to-video-audio',rankSource:'',unifiedRankings:{categories:[
   {id:'video',primaryLeaderboards:{'text-to-video-audio':{rows:[],sourceName:'AA',sourceUrl:'https://example.com',snapshotDate:'2026-11-25'}}},
   {id:'image',primaryLeaderboard:{rows:[]}},{id:'coding',primaryLeaderboard:{rows:[]}},{id:'music',primaryLeaderboard:{rows:[]}}
  ]}}
