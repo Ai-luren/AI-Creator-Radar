@@ -1,6 +1,18 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-18",
   "cases": [
+    {
+      "id": "gpt-6-3-astra-av",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "kind": "官方演示",
+      "title": "听声音、看画面，检查对白与口型",
+      "summary": "查看官方音视频演示，了解如何结合声音与画面辨认说话人、分析镜头运动和音画同步。",
+      "tags": [
+        "音视频理解"
+      ],
+      "url": "https://openai.com/zh-Hans-CN/index/introducing-gpt-6-3-astra/"
+    },
     {
       "id": "pixverse-v7-official-examples",
       "model": "PixVerse V7",
@@ -254,6 +266,25 @@
     }
   ],
   "models": [
+    {
+      "id": "gpt-6-3-astra",
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "category": "大语言模型",
+      "modelFamilyId": "gpt",
+      "modelVersionId": "gpt-6-3-astra",
+      "alsoAudio": true,
+      "tags": [
+        "音频理解",
+        "视频理解",
+        "口型同步",
+        "说话人识别"
+      ],
+      "summary": "上传录音或视频，检查对白与口型是否同步，定位抢话、长停顿和背景杂音。支持音频输入，不能直接生成配音或音乐。",
+      "officialUrl": "https://openai.com/zh-Hans-CN/index/introducing-gpt-6-3-astra/",
+      "entryUrl": "https://chatgpt.com/",
+      "apiUrl": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+    },
     {
       "id": "pixverse-v7",
       "model": "PixVerse V7",
