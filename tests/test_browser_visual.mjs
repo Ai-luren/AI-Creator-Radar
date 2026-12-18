@@ -241,6 +241,21 @@ try{
    assert.equal(await page.locator('[data-briefing="competitors"]').getAttribute('aria-pressed'),'true');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'vendor briefing horizontal overflow');
    await page.screenshot({path:path.join(out,label+'-vendor-briefing.png'),animations:'disabled'});
+   await page.getByRole('button',{name:'OiiOii',exact:true}).click();
+   const weekly=page.locator('.vendor-week');
+   assert.equal(await weekly.count(),1);
+   assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/OiiOii · 近7天动态/);
+   assert.equal(await page.locator('.vendor-grid').count(),0);
+   assert.equal(new URL(page.url()).searchParams.get('brand'),'OiiOii');
+   assert.equal(await page.getByRole('button',{name:'OiiOii',exact:true}).getAttribute('aria-pressed'),'true');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+   await page.reload();await weekly.waitFor();
+   await page.getByRole('button',{name:'LibTV',exact:true}).click();
+   assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/LibTV · 近7天动态/);
+   await page.goBack();assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/OiiOii/);
+   await page.getByRole('button',{name:'全部',exact:true}).click();
+   assert.equal(await page.locator('.competitor-brand-section').count(),8);
+
   });
   await check('innovation opportunity responsive reading',async()=>{
    await page.goto(base+'?view=feeds&briefing=innovation',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
