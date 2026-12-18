@@ -79,6 +79,24 @@ def read_board(page, provider, board, index, seen):
     raise ValueError("unchanged tab or incomplete data")
 
 
+def read_dimensions(page, board, rows):
+    region = page.get_by_role("region", name="分项榜", exact=True)
+    expected = {r[1] for r in rows}
+    dimensions = {}
+    for name in board["dimensions"]:
+        region.get_by_role("button", name=name, exact=True).click()
+        target = region.get_by_role("table", name=name+"模型排名", exact=True)
+        target.wait_for(state="visible")
+        table = target.evaluate(TABLE)
+        if not table or table[0] != ["#", "模型", name] or len(table) != len(rows)+1:
+            raise ValueError("incomplete dimension")
+        if any(len(r)!=3 or r[0]!=str(i) or not re.fullmatch(r"\d{1,4}(?:,\d{3})?(?:\.\d+)?",r[2])
+               for i,r in enumerate(table[1:],1)) or {r[1] for r in table[1:]} != expected:
+            raise ValueError("dimension does not match active board")
+        dimensions[name] = table
+    return dimensions
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf8"))
     today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
@@ -92,6 +110,8 @@ def main():
             for index, board in enumerate(boards):
                 try:
                     rows = read_board(page, provider, board, index, seen)
+                    if provider == "libtv":
+                        board["dimensions"] = read_dimensions(page, board, rows)
                 except (Error, ValueError) as error:
                     print(provider, board["name"], "retained", board["date"], str(error)[:100])
                     if index == 0:
