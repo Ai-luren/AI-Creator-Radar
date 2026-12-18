@@ -268,8 +268,12 @@ try{
    assert.equal(await page.locator('[data-briefing="competitors"]').getAttribute('aria-pressed'),'true');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'vendor briefing horizontal overflow');
    await page.screenshot({path:path.join(out,label+'-vendor-briefing.png'),animations:'disabled'});
-   await page.getByRole('button',{name:'OiiOii',exact:true}).click();
+   await page.getByRole('button',{name:'Runway',exact:true}).click();
    const weekly=page.locator('.vendor-week');
+   assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/Runway · 近7天动态/);
+   assert.equal(new URL(page.url()).searchParams.get('brand'),'Runway');
+   await page.getByRole('button',{name:'全部',exact:true}).click();
+   await page.getByRole('button',{name:'OiiOii',exact:true}).click();
    assert.equal(await weekly.count(),1);
    assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/OiiOii · 近7天动态/);
    assert.equal(await page.locator('.vendor-grid').count(),0);
