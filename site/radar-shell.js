@@ -68,7 +68,7 @@ content.addEventListener('click',function(e){
  b=e.target.closest('[data-rank-video-task]');if(b){state.rankVideoTask=b.dataset.rankVideoTask;render();return}
 
  b=e.target.closest('[data-briefing-category]');if(b){state.briefingCategory=b.dataset.briefingCategory;render();return}
- b=e.target.closest('[data-creator-brand]');if(b){creatorBrand=b.dataset.creatorBrand;render();return}
+ b=e.target.closest('[data-creator-brand]');if(b){selectCreatorBrand(b);return}
  b=e.target.closest('[data-creator-refresh]');if(b){refreshCreatorIntel();return}
  b=e.target.closest('[data-creator-story]');if(b){refreshCreatorStory(b.dataset.creatorStory);return}
  b=e.target.closest('[data-briefing]');if(b){state.briefingTab=b.dataset.briefing;creatorBrand='';render();return}

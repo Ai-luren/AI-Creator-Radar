@@ -1874,3 +1874,23 @@ test('Arena product observations and separate OiiOii source surface without inve
  assert.equal(run("competitorEventType('OiiOii 上线视频模型竞技场')"),'产品 / 功能');
  assert.equal(run("competitorEventType('可灵登顶 LibTV 模型竞技场')"),'相关报道');
 });
+
+test('competitor tabs show only the selected vendor and all verified records from the past seven calendar days',async()=>{
+ const {run,node}=setup({query:'?view=feeds&briefing=competitors&brand=OiiOii',now:'2026-12-18T06:00:00Z'});
+ await run('loadAllForTests()');
+ const src='https://www.oiioii.tv/arena';
+ const rows=[
+  ...['18','17','16','15','12','11'].map(d=>({brand:'OiiOii',title:'单厂商样本'+d,sourceUrl:src,observedOn:'2026-12-'+d,kind:'产品 / 功能',releaseDate:null})),
+  {brand:'LibTV',title:'其他厂商样本',sourceUrl:'https://www.libtv.com/arena',observedOn:'2026-12-18',kind:'产品 / 功能',releaseDate:null}
+ ];
+ run('state.appUpdates={sources:[],events:[],reviewedObservations:'+JSON.stringify(rows)+'};render()');
+ const html=node('content').innerHTML;
+ assert.match(html,/OiiOii · 近7天动态/);
+ assert.match(html,/12-12 至 12-18/);
+ for(const d of ['18','17','16','15','12'])assert.match(html,new RegExp('单厂商样本'+d));
+ assert.doesNotMatch(html,/单厂商样本11|其他厂商样本|家有近7天记录/);
+ assert.match(run('routeQuery()'),/brand=OiiOii/);
+ run("applyRoute('?view=feeds&briefing=competitors&brand=bogus');render()");
+ assert.match(node('content').innerHTML,/近7天厂商动态/);
+ assert.doesNotMatch(run('routeQuery()'),/brand=/);
+});

@@ -2,6 +2,23 @@ var creatorBrands={competitors:['Higgsfield','LibTV','TapNow','OiiOii','Flova','
 var priorityCompetitors=['Higgsfield','LibTV','TapNow','OiiOii','Flova'],firstPartyProducts=['即梦','Dreamina','Gemini'];
 var trackingBrands=creatorBrands.competitors.concat(firstPartyProducts);
 var creatorBrand='',creatorPrivate={},creatorBusy=false,creatorLiveCache={},creatorLiveCooldown={};
+function readCreatorBrand(params){
+ var brand=params.get('brand')||'';
+ creatorBrand=state.view==='feeds'&&state.briefingTab==='competitors'&&creatorBrands.competitors.includes(brand)?brand:'';
+}
+function writeCreatorBrand(params){
+ if(state.view==='feeds'&&state.briefingTab==='competitors'&&creatorBrands.competitors.includes(creatorBrand))params.set('brand',creatorBrand);
+}
+function selectCreatorBrand(button){
+ var value=button.dataset.creatorBrand;
+ if(value===creatorBrand)return;
+ if(state.briefingTab==='competitors')saveRoute(false);
+ creatorBrand=value;
+ if(state.briefingTab==='competitors')saveRoute(true);
+ render();
+ var target=Array.from(content.querySelectorAll('[data-creator-brand]')).find(function(b){return b.dataset.creatorBrand===value});
+ if(target)target.focus({preventScroll:true});
+}
 function creatorOriginalUrl(value){
  try{var u=new URL(value);if(u.protocol==='http:'&&u.hostname==='mp.weixin.qq.com'&&!u.username&&!u.password&&!u.port&&/^\/s(?:\/|$)/.test(u.pathname))u.protocol='https:';if(u.protocol!=='https:'||u.username||u.password||u.port&&u.port!=='443')return '';return u.href}catch(e){return ''}
 }
@@ -275,7 +292,7 @@ function creatorIntelPage(tabs){
  var links=creatorLink('https://aihot.news/hot','AIHOT 实时热点')+creatorLink('https://aipick.news/hot','AIPick 实时热点');
  if(cases||hot)links+=creatorLink('https://www.revid.ai/search','Revid · 海外爆款搜索');
  if(term)links+=['aihot.news','aipick.news'].map(function(h){return creatorLink('https://'+h+'/api/v1/items?mode=all&window=7d&limit=20&q='+encodeURIComponent(term),h.split('.')[0]+' 查询')}).join('');
- var filters=brands.length?'<div class="filter-row briefing-category-filters" role="group" aria-label="关注厂商">'+['全部'].concat(brands).map(function(b){var v=b==='全部'?'':b;return '<button class="filter-chip '+(v===term?'active':'')+'" aria-pressed="'+(v===term)+'" data-creator-brand="'+esc(v)+'">'+esc(b)+'</button>'}).join('')+'</div>':'';
+ var filters=brands.length?'<div class="filter-row briefing-category-filters" role="group" aria-label="切换竞品">'+['全部'].concat(brands).map(function(b){var v=b==='全部'?'':b;return '<button class="filter-chip '+(v===term?'active':'')+'" aria-pressed="'+(v===term)+'" data-creator-brand="'+esc(v)+'">'+esc(b)+'</button>'}).join('')+'</div>':'';
  var live='<button type="button" class="tab" data-creator-refresh '+(creatorBusy?'disabled':'')+'>'+(creatorBusy?'读取中…':hot?'个人阅读 · 双源实时热点':'个人阅读 · 双源最新精选')+'</button>';
  var status=Object.keys(sources).map(function(n){var x=sources[n];return n+' '+(x.error?'读取失败，保留可用记录：'+x.error:x.observedAt?overviewTime(x.observedAt):'未读取')}).join(' · ');
  var toolbar='<div class="tabs briefing-tabs" role="group" aria-label="简报来源">'+tabs+'</div>'+filters+'<div class="news-toolbar"><p class="page-desc">'+(isLocalAihot()?'个人阅读实时查询，仅内存缓存。':'点击个人阅读，从你的浏览器直连双源，仅本次会话内存读取；不向本站服务器同步。失败可打开上游原站。')+'</p>'+live+'</div><div class="briefing-original-links">'+links+'</div>'+(status?'<p class="overview-notice">'+esc(status)+'</p>':'');

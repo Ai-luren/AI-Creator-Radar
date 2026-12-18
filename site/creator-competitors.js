@@ -387,6 +387,12 @@ function competitorBriefPage(head,toolbar,reports,now,term,diagnostics){
  var filtered=all.filter(function(r){return brands.includes(r.brand)&&matches([r.brand,r.title,productReadingTitle(r.title),r.kind,r.note].join(' '))});
  function event(r){return '<div class="vendor-event"><time>'+esc(r.day.slice(5))+'</time><div class="vendor-event-main"><strong>'+esc(productReadingTitle(r.title))+'</strong><small>'+esc(r.kind+' · '+r.proof)+'</small>'+(r.note?'<small class="reading-summary">'+esc(r.note)+'</small>':'')+(r.researchTask?'<details class="vendor-note"><summary>'+esc(r.researchTask.method)+' · 建议实验</summary>'+(r.designAnalysis?'<p><strong>潜在痛点：</strong>'+esc(r.designAnalysis.pain)+'</p><p><strong>Renoise 构想：</strong>'+esc(r.designAnalysis.idea)+'</p><p><strong>最小验证：</strong>'+esc(r.designAnalysis.test)+'</p>':'')+researchHandoffMarkup(r.researchTask.text)+'</details>':'')+((r.alternates||[]).length?'<details class="vendor-note"><summary>补充证据</summary>'+r.alternates.map(function(a){return creatorLink(a.url,a.proof)}).join(' · ')+'</details>':'')+'</div>'+creatorLink(r.url,'原文')+'</div>'}
  function recentFor(brand){return filtered.filter(function(r){return r.brand===brand&&withinDays(r.day,7,new Date(now))})}
+ if(term){
+  var week=recentFor(term),start=chinaDay(new Date(now-6*86400000)),end=chinaDay(new Date(now)),url=competitorSites[term];
+  return head+toolbar+'<section class="competitor-brand-section overview-panel vendor-week" aria-labelledby="vendorWeekTitle"><div class="section-head"><div><h2 id="vendorWeekTitle">'+esc(term)+' · 近7天动态</h2><p>'+esc(start.slice(5)+' 至 '+end.slice(5))+'</p></div><span class="head-meta">'+week.length+' 条已核实动态 · '+creatorLink(url,'官网')+'</span></div>'+
+  (week.map(event).join('')||'<p class="overview-empty">近7天没有可确认的动态；不代表该平台没更新。</p>')+
+  '<details class="source-health"><summary>数据与信源</summary>'+competitorSourceReadMarkup(app,term,now)+creatorCoverageMarkup('competitors',term)+creatorOfficialMarkup(now,term)+'</details></section>';
+ }
  var traceRows=competitorModelTrace(term?filtered:all.filter(function(r){return matches([r.brand,r.title,r.kind,r.note].join(' '))}),state.modelReleases||[],now);
  // An internally tracked lead never substitutes for a public model release.
  // Targeted queries publish counts only, never claims of actual integration.
