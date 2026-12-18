@@ -263,7 +263,7 @@ try{
    assert.ok(await page.locator('.competitor-brand-section').count()>=8);
    assert.ok(await page.getByRole('button',{name:'Runway',exact:true}).count()>0,'new official competitor vendors should be discovered');
    assert.ok(await page.getByRole('button',{name:'Recraft',exact:true}).count()>0,'new official competitor vendors should be discovered');
-   const brandOrder=await page.locator('[data-creator-brand]').evaluateAll(els=>els.map(el=>el.getAttribute('data-creator-brand')));
+   const brandOrder=await page.locator('[data-creator-brand]').evaluateAll(els=>els.map(el=>el.getAttribute('data-creator-brand')).filter(Boolean));
    assert.deepEqual(brandOrder.slice(0,5),['LibTV','Higgsfield','OiiOii','TapNow','Renoise']);
    assert.equal(await page.locator('.vendor-model details[open]').count(),0);
    assert.equal(await page.locator('.vendor-grid').count(),2);
