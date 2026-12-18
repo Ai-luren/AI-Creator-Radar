@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-18T09:16:16+00:00",
+  "checkedAt": "2026-12-18T09:32:58+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -5834,9 +5834,10 @@
       "lastSuccessAt": "2026-12-18T09:16:16+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-18T15:16:16.055628+00:00"
+      "nextAttemptAt": "2026-12-18T15:16:16.055628+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jimeng-ios-cn",
@@ -8855,7 +8856,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-18T09:16:16+00:00",
+    "checkedAt": "2026-12-18T09:32:58+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -20719,7 +20720,7 @@
   ],
   "summary": {
     "configuredSources": 44,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 26,
     "listedModels": 0,
     "reviewedObservations": 48
@@ -20728,27 +20729,26 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "awaiting-aggregate": 1,
-      "interval-cooldown": 21,
+      "interval-cooldown": 22,
       "navigation-only": 14,
-      "read-success": 1,
       "source-circuit-open": 7
     },
-    "attemptedDirectSources": 1,
-    "newObservedRecords": 21,
+    "attemptedDirectSources": 0,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
-    "newBaselineOrHistoricalRecords": 21,
+    "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-18T09:16:23+00:00",
+    "checkedAt": "2026-12-18T09:33:02+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-18T05:17:33+00:00",
-        "itemsValidatedAt": "2026-12-18T08:36:47+00:00",
+        "itemsValidatedAt": "2026-12-18T09:32:47+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -20756,8 +20756,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-18T09:07:06+00:00",
-        "itemsValidatedAt": "2026-12-18T09:07:06+00:00",
+        "fetchedAt": "2026-12-18T09:32:47+00:00",
+        "itemsValidatedAt": "2026-12-18T09:32:47+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -20769,7 +20769,7 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 5,
+        "originalCount": 4,
         "providers": [
           "AIPick"
         ],
