@@ -16,7 +16,8 @@ def feed(title,day="2026-12-17",channel=CHANNEL):
 
 class TapNowVideoTest(unittest.TestCase):
     def test_official_demo(self):
-        for title in ("SeedAudio 1.5","CreativeOS 2.0","Animation Studio","HappyWan Prime","Kling 4.5 Preview"):
+        for title in ("SeedAudio 1.5","CreativeOS 2.0","Animation Studio","HappyWan Prime","Kling 4.5 Preview",
+                      "Seedance 2.5", "Seedream 5.5", "可灵 3.0", "Seed_Audio 1.5", "KlingAI 3"):
             with self.subTest(title=title):
                 rows=parse_product_discovery_feed(feed(title),SOURCE,NOW)
                 events={}
@@ -31,7 +32,8 @@ class TapNowVideoTest(unittest.TestCase):
 
     def test_exclusions(self):
         for raw in (feed("CreativeOS",channel="other"),feed("SeedAudio","2026-12-01"),
-                    feed("Animation Studio","2026-12-19"),feed("Kling Giveaway"),feed("Travel diary")):
+                    feed("Animation Studio","2026-12-19"),feed("Kling Giveaway"),feed("Travel diary"),
+                    feed("Sparkling water"),feed("Seedance contest"),feed("Seedream discount")):
             self.assertFalse(parse_product_discovery_feed(raw,SOURCE,NOW))
         with self.assertRaises(ValueError):
             parse_product_discovery_feed(feed("CreativeOS").replace(CHANNEL.encode(),b"wrong"),SOURCE,NOW)
