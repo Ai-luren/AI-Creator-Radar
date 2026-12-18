@@ -384,11 +384,45 @@ def plugin_request(source_id="libtv-codex-plugin"):
 
 TAPNOW_CHANNEL="UCJseBI5X3K2D59uPGUMuJlg"
 PRODUCT_DISCOVERY_FEEDS={
+    "tapnow-bilibili":"https://rsshub.app/bilibili/user/video/492667734/0",
     "tapnow-youtube":"https://www.youtube.com/feeds/videos.xml?channel_id="+TAPNOW_CHANNEL,
     "aiguanchao-featured":"https://aiguanchao.com/feed/featured.xml",
     "kreatorflow-creator-news":"https://kreatorflow.ai/news/rss.xml",
 }
 DISCOVERY_BRANDS=MODEL_WATCH_BRANDS
+def tapnow_demo_title(title):
+    if not 4<=len(title)<=200 or re.search(r"giveaway|discount|coupon|black friday|contest|优惠|折扣",title,re.I):
+        return False
+    if not re.search(r"(?<![a-z])(?:seed[\s_-]*(?:audio|dance|dream)|seed(?:ance|ream)|kling(?:ai)?)(?![a-z])|可灵|creative\s*os|animation\s*studio|happy\s*wan|on\s+tapnow\b|workflow|introduc\w*|launch\w*|new feature|now available|integration|工作流|上线|接入|上新",title,re.I):
+        return False
+    return True
+
+
+def parse_tapnow_bilibili(root,now):
+    channel=root.find("channel")
+    if (root.tag!="rss" or channel is None or
+            channel.findtext("link","").strip().rstrip("/")!="https://space.bilibili.com/492667734"):
+        raise ValueError("Unexpected TapNow Bilibili account")
+    rows={}
+    for item in channel.findall("item")[:100]:
+        match=re.fullmatch(r"https://(?:www[.])?bilibili[.]com/video/(BV[a-zA-Z0-9]{10})/?(?:[?].*)?",item.findtext("link","").strip())
+        title=" ".join(item.findtext("title","").split())
+        if not match or not tapnow_demo_title(title):
+            continue
+        try:
+            published=parsedate_to_datetime(item.findtext("pubDate",""))
+        except (ValueError,TypeError,OverflowError):
+            continue
+        if not published.tzinfo or not now-timedelta(days=7)<=published<=now:
+            continue
+        video=match.group(1)
+        rows[video]={"featureName":title,"videoPublishedAt":published.isoformat(),
+                     "sourceUrl":"https://www.bilibili.com/video/"+video+"/",
+                     "category":"app","claimType":"first-party-product-video",
+                     "updateType":"product-demo","productArea":"官方视频"}
+    return rows
+
+
 def parse_tapnow_videos(root,now):
     atom="{http://www.w3.org/2005/Atom}"
     yt="{http://www.youtube.com/xml/schemas/2015}"
@@ -400,9 +434,7 @@ def parse_tapnow_videos(root,now):
         if entry.findtext(yt+"channelId")!=TAPNOW_CHANNEL or not re.fullmatch(r"[\w-]{11}",video,re.ASCII):
             continue
         title=" ".join(entry.findtext(atom+"title","").split())
-        if not 4<=len(title)<=200 or re.search(r"giveaway|discount|coupon|black friday|contest|优惠|折扣",title,re.I):
-            continue
-        if not re.search(r"seed[\s-]*audio|creative\s*os|animation\s*studio|happy\s*wan|kling|on\s+tapnow\b|workflow|introduc\w*|launch\w*|new feature|now available|integration|工作流|上线|接入|上新",title,re.I):
+        if not tapnow_demo_title(title):
             continue
         try:
             published=datetime.fromisoformat(entry.findtext(atom+"published","").replace("Z","+00:00"))
@@ -427,6 +459,8 @@ def parse_product_discovery_feed(raw,source,now):
         root=ET.fromstring(raw)
     except ET.ParseError as exc:
         raise ValueError("Invalid RSS XML") from exc
+    if source.get("id")=="tapnow-bilibili":
+        return parse_tapnow_bilibili(root,now)
     if source.get("id")=="tapnow-youtube":
         return parse_tapnow_videos(root,now)
     def tag(node):
