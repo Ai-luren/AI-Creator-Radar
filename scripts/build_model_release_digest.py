@@ -6,6 +6,7 @@ import argparse
 import json
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 try:
     from scripts.collect_models import non_release_title
@@ -208,6 +209,51 @@ def daily_research_focus(app,today,reviewed):
     return {"asOf":today.isoformat(),"competitorUpdates":chosen}
 
 
+# Exact publisher hosts. Third-party API providers and sightings are not product integrations.
+PLATFORM_EVIDENCE_HOSTS = {
+    "Higgsfield": {"higgsfield.ai", "www.higgsfield.ai"},
+    "LibTV": {"libtv.com", "www.libtv.com", "www.liblib.tv"},
+    "TapNow": {"tapnow.ai", "tapnow.media", "docs.tapnow.ai"},
+    "OiiOii": {"oiioii.ai", "www.oiioii.ai", "oiioii.tv", "www.oiioii.tv"},
+    "Flova": {"flova.ai", "www.flova.ai"},
+    "ShotLab": {"aigc.xinpianchang.com", "www.xinpianchang.com"},
+    "Updream": {"updream.cn", "www.updream.cn"},
+    "Renoise": {"renoise.ai", "renoise.tv"},
+    "即梦": {"jimeng.jianying.com"},
+    "Dreamina": {"dreamina.capcut.com"},
+}
+
+
+def verified_platform_integrations(families, start, today, stages=()):
+    """Project source-backed platform access without generating a new release."""
+    rows = {}
+    verified_versions = {(r["modelFamilyId"], r["modelVersionId"]) for r in stages if r.get("verifiedAt")}
+    for family in families:
+        for version in family.get("versions", []):
+            proof = version.get("releaseEvidence")
+            verified_release = isinstance(proof, dict) and proof.get("verifiedAt")
+            if not version.get("name") or not (verified_release or (family["id"], version["id"]) in verified_versions):
+                continue
+            for event in version.get("accessTimeline") or []:
+                if not isinstance(event, dict) or event.get("kind") != "platform":
+                    continue
+                brand, url, raw_day = event.get("surface"), event.get("sourceUrl"), event.get("date")
+                try:
+                    day = date.fromisoformat(raw_day)
+                    source = urlsplit(url)
+                    if (raw_day != day.isoformat() or not start <= day <= today or source.scheme != "https"
+                            or source.hostname not in PLATFORM_EVIDENCE_HOSTS.get(brand, ())
+                            or source.username or source.password or source.port not in (None, 443)):
+                        continue
+                except (TypeError, ValueError, AttributeError):
+                    continue
+                key = (raw_day, brand, family["id"], version["id"])
+                rows.setdefault(key, {"brand": brand, "date": raw_day, "modelFamilyId": family["id"],
+                    "modelVersionId": version["id"], "modelName": version["name"], "sourceUrl": url,
+                    "summary": event.get("detail") or ""})
+    return [rows[k] for k in sorted(rows, reverse=True)]
+
+
 def build(today: date) -> dict:
     families = json.loads(MODELS.read_text(encoding="utf-8"))
     start = today - timedelta(days=29)
@@ -262,6 +308,7 @@ def build(today: date) -> dict:
         and str(u.get("publishedAt") or "")[:10] == p["publishedAt"][:10]
         and (title_agrees(p["title"], u.get("title") or "") or title_agrees(u.get("title") or "", p["title"])) for u in updates)]
     stages = collect_verified_stages(families, today, json.loads((ROOT / "config/chronicle-release-links.json").read_text(encoding="utf-8")).get("modelOnlyStages", []))
+    integrations = verified_platform_integrations(families, start, today, stages)
     return {
         "schema": "model-release-digest/v2",
         "sourceOfTruth": "site/data/models.json",
@@ -272,6 +319,7 @@ def build(today: date) -> dict:
         "categories": list(CATEGORIES),
         "items": items,
         "verifiedStages": stages,
+        **({"platformIntegrations": integrations} if integrations else {}),
         "researchFocus":daily_research_focus(app,today,reviewed_descriptions()),
         "pending": collect_pending(families, updates + recovered, items, today, stages),
     }

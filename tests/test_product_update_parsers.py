@@ -72,3 +72,12 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
             self.assertEqual(product_query_lane(title, brand), "productFeature")
         self.assertIsNone(product_query_lane("可灵登顶 LibTV 模型竞技场", "LibTV"))
         self.assertIsNone(product_query_lane("LibTV 模型竞技场上线传闻", "LibTV"))
+
+    def test_cutting_room_official_guide_proves_visible_feature_not_launch_day(self):
+        src={"id":"renoise-cutting-room-guide","url":"https://renoise.tv/features/ai-video-editor"}
+        page="<main><h1>AI Video Editor</h1><h2>Cutting Room</h2><p>Renoise Agent works on the multitrack timeline.</p><p>Last reviewed December 14, 2026</p></main>"
+        rows=list(parsers.parse_product_surface(page,src).values())
+        self.assertEqual([r["featureName"] for r in rows],["Cutting Room"])
+        self.assertNotIn("publisherCalendarDay",rows[0])
+        with self.assertRaises(ValueError):
+            parsers.parse_product_surface("<main>Cutting Room coming soon</main>",src)
