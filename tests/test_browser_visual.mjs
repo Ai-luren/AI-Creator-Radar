@@ -70,13 +70,12 @@ try{
     assert.equal(await page.locator('.rank-model > .rank-original-link').count(),0,'no mixed provider rows on source-specific arena boards');
     assert.equal(await page.locator('.rank-row-evidence').count(),0);
     assert.equal(await page.locator('.creator-arena-references').count(),1);
-    assert.equal(await page.locator('.ranking-source-tabs [data-rank-source]').count(),3);
-    assert.equal(await page.locator('.rank-other-source [data-rank-source="main"]').count(),1);
+    assert.equal(await page.locator('.ranking-source-tabs [data-rank-source]').count(),4);
     assert.equal(await page.locator('[data-rank-source="higgsfield"]').getAttribute('aria-pressed'),'true');
     assert.ok(await page.locator('.rank-table:visible tbody tr').count()>0);
     const providerTop=await page.locator('[data-rank-source="higgsfield"]').evaluate(el=>el.getBoundingClientRect().top);
     const mediaTop=await page.locator('[data-rank-view="image"]').evaluate(el=>el.getBoundingClientRect().top);
-    assert.ok(providerTop<mediaTop,'provider tabs must appear before image/video selection');
+    assert.ok(mediaTop<providerTop,'category tabs must appear before source tabs');
     assert.match(await page.locator('.rank-principles').innerText(),/不混合分数/);
     const table=await page.locator('.rank-table:visible').evaluate(el=>({font:parseFloat(getComputedStyle(el).fontSize),header:getComputedStyle(el.querySelector('th')).position,numeric:getComputedStyle(el.querySelector('th:nth-child(3)')).textAlign}));
     assert.ok(table.font>=13);assert.equal(table.header,'sticky');assert.equal(table.numeric,'right');
@@ -125,13 +124,12 @@ try{
   await check('arena provider switching and image snapshot evidence',async()=>{
    await page.goto(base+'?view=rankings&category=video',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    const rankSources=page.getByRole('group',{name:'切换榜单来源'});
-   assert.equal(await rankSources.getByRole('button').count(),3);
+   assert.equal(await rankSources.getByRole('button').count(),4);
    assert.equal(await page.locator('[data-rank-source="higgsfield"]').getAttribute('aria-pressed'),'true');
    assert.equal(await page.locator('#rank-higgsfield table').isVisible(),true);
    assert.ok(await page.locator('#rank-higgsfield tbody tr').count()<=10);
    await page.screenshot({path:path.join(out,label+'-video-higgsfield.png')});
-   const otherSources=page.getByRole('group',{name:'其他评测来源'});
-   await otherSources.getByRole('button',{name:'Artificial Analysis',exact:true}).click();
+   await rankSources.getByRole('button',{name:'Artificial Analysis',exact:true}).click();
    assert.equal(new URL(page.url()).searchParams.get('source'),'main');
    assert.equal(await page.locator('#rank-main-source table:visible').count()>0,true);
    await rankSources.getByRole('button',{name:'Higgsfield',exact:true}).click();
