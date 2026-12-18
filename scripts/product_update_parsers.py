@@ -22,7 +22,7 @@ HIGGS_CHANGELOG="https://higgsfield.ai/creator-hub/changelog"
 DATED_CHANGELOGS={"flova-changelog":"https://www.flova.ai/en/docs/changelog/",
                   "tapnow-changelog":"https://docs.tapnow.ai/en/docs/changelog",
                   "oiioii-changelog-entry":"https://www.oiioii.ai/zh/changelog"}
-PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https://www.libtv.com/",
+PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https://www.liblib.tv/",
                   "oiioii-model-directory":"https://www.oiioii.ai/zh/explore/models",
                   "tapnow-agent-docs":"https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
                   "flova-agent-docs":"https://www.flova.ai/en/agent-mcp/",
@@ -33,6 +33,7 @@ PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https
                   "tapnow-app-catalog":"https://app.tapnow.media/home/app-store",
                   "tapnow-seed-audio-1-5-model-cn":"https://app.tapnow.media/models/seed-audio-1-5",
                   "tapnow-seed-audio-1-5-model-global":"https://app.tapnow.ai/tools",
+                  "tapnow-seed-audio-1-5-studio":"https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab",
                   "flova-public-home":"https://www.flova.ai/en/"}
 LIBTV_PLUGIN_REPO="https://github.com/liblib-ai/marketplace"
 LIBTV_PLUGIN_API="https://api.github.com/repos/liblib-ai/marketplace/commits?sha=main&per_page=30"
@@ -294,13 +295,17 @@ def parse_product_surface(page,source):
             if key in known and q.get("detail")==["skill"] and known[key] in " ".join(link["parts"]):
                 add(known[key],"应用市场",source["url"]+"?detail=skill&name="+key)
     elif source["id"]=="tapnow-seed-audio-1-5-model-cn":
-        if not all(x in text for x in ("Seed Audio 1.5","音频模型","试用")):
+        if not re.search(r"Seed\s*Audio\s*1\.5|SeedAudio\s*1\.5",text,re.I):
             raise ValueError("TapNow domestic Seed Audio 1.5 model page not readable")
         add("Seed Audio 1.5","音频模型目录",source["url"])
     elif source["id"]=="tapnow-seed-audio-1-5-model-global":
-        if "Seed Audio 1.5" not in text or not re.search(r"\bAudio\b",text,re.I):
+        if not re.search(r"Seed\s*Audio\s*1\.5|SeedAudio\s*1\.5",text,re.I):
             raise ValueError("TapNow global Seed Audio 1.5 model list not readable")
         add("Seed Audio 1.5","音频模型目录",source["url"])
+    elif source["id"]=="tapnow-seed-audio-1-5-studio":
+        if "Seed Audio 1.5 Studio" not in text:
+            raise ValueError("TapNow Seed Audio 1.5 Studio detail page not readable")
+        add("Seed Audio 1.5 Studio","应用市场",source["url"])
     elif source["id"]=="flova-public-home":
         if "Flova" not in text or not re.search(r"AI (?:Video |Creation )?(?:Agent|Generation)|Professional Video Agent",text,re.I):
             raise ValueError("Flova official homepage not readable")
