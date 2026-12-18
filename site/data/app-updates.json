@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-18T11:45:44+00:00",
+  "checkedAt": "2026-12-18T12:02:52+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -8775,13 +8775,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-18T11:45:44+00:00",
       "lastSuccessAt": "2026-12-18T11:45:44+00:00",
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-18T17:45:44.686797+00:00",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-cn",
@@ -8941,7 +8941,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-18T11:45:44+00:00",
+    "checkedAt": "2026-12-18T12:02:52+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -10299,7 +10299,7 @@
         "nextAttemptAt": "2026-12-18T11:41:57.317217+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -20803,7 +20803,7 @@
   ],
   "summary": {
     "configuredSources": 45,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 26,
     "listedModels": 0,
     "reviewedObservations": 48
@@ -20812,13 +20812,12 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 4,
-      "awaiting-aggregate": 3,
+      "awaiting-aggregate": 4,
       "interval-cooldown": 19,
       "navigation-only": 14,
-      "read-success": 1,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -20827,13 +20826,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-18T11:45:59+00:00",
+    "checkedAt": "2026-12-18T12:02:59+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-18T05:17:33+00:00",
-        "itemsValidatedAt": "2026-12-18T11:02:47+00:00",
+        "itemsValidatedAt": "2026-12-18T12:02:39+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
