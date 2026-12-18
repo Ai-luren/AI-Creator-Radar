@@ -178,7 +178,7 @@ try{
    assert.ok(Math.abs(startY-await sidebar.locator('[data-view="follow"]').evaluate(el=>el.getBoundingClientRect().y))<=2,'navigation items jump vertically');
    await page.screenshot({path:path.join(out,label+'-compact-nav.png')});
    await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await toggle.getAttribute('aria-expanded'),'false');await page.waitForFunction(()=>document.getElementById('sidebar').getBoundingClientRect().width<=66);
-   await sidebar.locator('[data-view="models"]').click();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.evaluate(()=>state.view),'models');
+   await sidebar.locator('[data-view="topics"]').click();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.evaluate(()=>state.view),'topics');
    await toggle.click();await page.waitForFunction(()=>document.getElementById('sidebar').getBoundingClientRect().width>=214);const group=sidebar.locator('[data-nav-group-toggle="resources"]');await group.click();assert.equal(await group.getAttribute('aria-expanded'),'false');assert.equal(await sidebar.locator('[data-view="practice"]').isVisible(),false);
    await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await group.getAttribute('aria-expanded'),'false');await group.click();
    assert.equal(await sidebar.locator('[data-view="practice"]').isVisible(),true);
@@ -196,8 +196,8 @@ try{
    await page.screenshot({path:path.join(out,label+'-mobile-nav.png')});
    await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false');
    await page.waitForFunction(()=>document.activeElement===document.getElementById('mobileMenu'),null,{timeout:2000});
-   await menu.click();await sidebar.locator('[data-view="models"]').click();await page.waitForFunction(()=>state.dataReady);
-   assert.equal(await page.evaluate(()=>state.view),'models');assert.equal(await menu.getAttribute('aria-expanded'),'false');
+   await menu.click();await sidebar.locator('[data-view="topics"]').click();await page.waitForFunction(()=>state.dataReady);
+   assert.equal(await page.evaluate(()=>state.view),'topics');assert.equal(await menu.getAttribute('aria-expanded'),'false');
    assert.equal(await page.locator('main').evaluate(el=>el.inert),false);
    await menu.click();await page.locator('#navBackdrop').click({position:{x:viewport.width-10,y:100}});assert.equal(await menu.getAttribute('aria-expanded'),'false');
   });

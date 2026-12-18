@@ -2054,7 +2054,7 @@ test('competitor follow page groups dated official features by brand and window'
  assert.match(out,/竞品功能/);assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/模型接入/);assert.match(out,/<span class="pill">视频<\/span>/);
  assert.match(out,/2026-12-17 观察到/);assert.match(out,/剪辑器/);assert.match(out,/Seed Audio 1\.5/);assert.match(out,/TapNow 1/);
  assert.doesNotMatch(out,/旧功能|基线入口|<img src=x|javascript:/);assert.match(out,/Renoise 1/);assert.match(out,/自家功能/);
- assert.match(out,/Flova 0/);assert.match(out,/不代表没有更新/);
+ assert.match(out,/Flova 0/);assert.match(out,/天没有读到官方记录/);
  assert.match(out,/ShotLab 1/);assert.match(out,/当前功能/);assert.match(out,/2026-12-16 观察到/);
  assert.match(out,/Updream 0/);assert.match(out,/更早的最近记录[\s\S]*白模预演台/);assert.match(out,/<time>2026-10-02<\/time>/);
  run("state.releaseWindow='30';render()");out=node('content').innerHTML;assert.match(out,/旧功能/);
@@ -2066,7 +2066,8 @@ test('competitor follow page groups dated official features by brand and window'
 test('model follow page lists verified releases by category with strengths',async()=>{
  const {run,node,requested}=setup({query:'?view=fresh',now:'2026-12-18T05:00:00Z'});await run('loadData()');
  assert.deepEqual([...new Set(requested)].sort(),['aihot-items.json','aipick-data.json','model-releases-30d.json']);
- const rows=[{modelName:'PixVerse V7',vendor:'PixVerse',category:'video',publishedAt:'2026-12-15',summary:'长镜头可原生生成音频',url:'https://pixverse.ai/en/blog/v7',access:'网页与 API'},
+ const rows=[{modelName:'PixVerse V7 Turbo',vendor:'PixVerse',category:'video',publishedAt:'2026-12-15',summary:'快',url:'https://example.com/t'},
+  {modelName:'PixVerse V7',vendor:'PixVerse',category:'video',publishedAt:'2026-12-15',summary:'长镜头可原生生成音频',url:'https://pixverse.ai/en/blog/v7',access:'网页与 API'},
   {modelName:'Midjourney V9',vendor:'Midjourney',category:'image',publishedAt:'2026-12-17',summary:'设定',url:'https://example.com/mj'},
   {modelName:'Hy Image 3.5',vendor:'腾讯混元',category:'image',publishedAt:'2026-12-17',summary:'图像生成与编辑',url:'https://example.com/hy'},
   {modelName:'Fish Audio S3',vendor:'Fish Audio',category:'audio',publishedAt:'2026-12-15',summary:'语音',url:'https://example.com/f'},
@@ -2078,7 +2079,7 @@ test('model follow page lists verified releases by category with strengths',asyn
  assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/<span class="pill">预览<\/span>/);assert.doesNotMatch(out,/Nemotron|Hy Image|Seed3D|Fish Audio/);
  assert.match(out,/最新线索 · 未经官方核实 <small>1 条/);assert.match(out,/Seedance 2\.6/);assert.match(out,/未核实/);assert.doesNotMatch(out,/财报|PixVerse V7 发布视频模型/);
  assert.match(out,/模型上新/);assert.match(out,/视频 2/);assert.match(out,/图片 1/);assert.match(out,/大语言模型 0/);
- assert.match(out,/PixVerse V7/);assert.match(out,/适合：卡点广告、剧情预告/);assert.match(out,/官方指南/);
+ assert.match(out,/PixVerse V7 \/ PixVerse V7 Turbo/);assert.match(out,/适合：卡点广告、剧情预告/);assert.match(out,/官方指南/);
  assert.doesNotMatch(out,/旧模型/);
  assert.ok(out.indexOf('id="fresh-video"')<out.indexOf('id="fresh-image"')&&out.indexOf('id="fresh-image"')<out.indexOf('id="fresh-audio"')&&out.indexOf('id="fresh-audio"')<out.indexOf('id="fresh-llm"'));
  run("state.releaseWindow='30';render()");assert.match(node('content').innerHTML,/旧模型/);
