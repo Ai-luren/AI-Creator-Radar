@@ -19,7 +19,7 @@ function render(){
   content.innerHTML='<div class="empty" role="status">'+(rankingRendererState==='error'?'能力榜单加载失败，请刷新重试。':'正在加载能力榜单…')+'</div>';
   loadRankingRenderer();return;
  }
- if(state.view==='follow')content.innerHTML=competitorFollowPage();
+ if(state.view==='brief')content.innerHTML=briefPage();else if(state.view==='follow')content.innerHTML=competitorFollowPage();
  else if(state.view==='fresh')content.innerHTML=modelFollowPage();
  else if(state.view==='overview')content.innerHTML=overviewPage();
  else if(state.view==='today')content.innerHTML=timelinePage();

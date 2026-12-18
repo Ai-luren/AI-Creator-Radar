@@ -20,7 +20,7 @@ try{
   let context,page;const errors=[];
   // Each scenario begins from a fresh browser context; within a scenario reloads
   // retain storage/history. A crashed renderer must not poison following scenarios.
-  const routes=['follow','fresh','overview','today','feeds','social','models','rankings','topics','practice','platforms','opportunities'];
+  const routes=['brief','follow','fresh','overview','today','feeds','social','models','rankings','topics','practice','platforms','opportunities'];
   async function check(name,fn){
    for(let attempt=0;attempt<2;attempt++){
     context=null;page=null;const errorStart=errors.length;let retry=false;
@@ -178,7 +178,7 @@ try{
    assert.ok(Math.abs(startY-await sidebar.locator('[data-view="follow"]').evaluate(el=>el.getBoundingClientRect().y))<=2,'navigation items jump vertically');
    await page.screenshot({path:path.join(out,label+'-compact-nav.png')});
    await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await toggle.getAttribute('aria-expanded'),'false');await page.waitForFunction(()=>document.getElementById('sidebar').getBoundingClientRect().width<=66);
-   await sidebar.locator('[data-view="models"]').click();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.evaluate(()=>state.view),'models');
+   await sidebar.locator('[data-view="topics"]').click();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.evaluate(()=>state.view),'topics');
    await toggle.click();await page.waitForFunction(()=>document.getElementById('sidebar').getBoundingClientRect().width>=214);const group=sidebar.locator('[data-nav-group-toggle="resources"]');await group.click();assert.equal(await group.getAttribute('aria-expanded'),'false');assert.equal(await sidebar.locator('[data-view="practice"]').isVisible(),false);
    await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await group.getAttribute('aria-expanded'),'false');await group.click();
    assert.equal(await sidebar.locator('[data-view="practice"]').isVisible(),true);
@@ -196,8 +196,8 @@ try{
    await page.screenshot({path:path.join(out,label+'-mobile-nav.png')});
    await page.keyboard.press('Escape');assert.equal(await menu.getAttribute('aria-expanded'),'false');
    await page.waitForFunction(()=>document.activeElement===document.getElementById('mobileMenu'),null,{timeout:2000});
-   await menu.click();await sidebar.locator('[data-view="models"]').click();await page.waitForFunction(()=>state.dataReady);
-   assert.equal(await page.evaluate(()=>state.view),'models');assert.equal(await menu.getAttribute('aria-expanded'),'false');
+   await menu.click();await sidebar.locator('[data-view="topics"]').click();await page.waitForFunction(()=>state.dataReady);
+   assert.equal(await page.evaluate(()=>state.view),'topics');assert.equal(await menu.getAttribute('aria-expanded'),'false');
    assert.equal(await page.locator('main').evaluate(el=>el.inert),false);
    await menu.click();await page.locator('#navBackdrop').click({position:{x:viewport.width-10,y:100}});assert.equal(await menu.getAttribute('aria-expanded'),'false');
   });
@@ -358,7 +358,7 @@ try{
    const progress=page.locator('[data-creator-progress]').first();await progress.selectOption('watch');await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.locator('[data-creator-progress]').first().inputValue(),'watch');
    await page.screenshot({path:path.join(out,label+'-programs.png')});
    await page.goto(base+'?view=platforms',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);const fav=page.locator('[data-platform-favorite]').first(),favoriteId=await fav.getAttribute('data-platform-favorite');await fav.click();await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.locator('[data-platform-favorite="'+favoriteId+'"]').getAttribute('aria-pressed'),'true');
-   await page.goto(base+'?view=practice&type=prompt',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);assert.ok(await page.locator('[data-copy-template="product-tvc"]').count());await page.screenshot({path:path.join(out,label+'-prompts.png')});
+   await page.goto(base+'?view=practice',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);assert.equal(await page.locator('[data-practice-type="prompt"]').count(),0);await page.screenshot({path:path.join(out,label+'-prompts.png')});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
   });
   if(viewport.width!==360)await check('public history and cold model navigation',async()=>{
