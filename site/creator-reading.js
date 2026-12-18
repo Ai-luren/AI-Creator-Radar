@@ -83,3 +83,20 @@ function latestDatedVersion(m){
 }
 var closedModelGroups=new Set();
 function historicalMilestoneLabel(s){return ({"release":"发布","early-access":"早期访问","general-availability":"全面开放","api-availability":"API 可用","preview":"预览","alpha":"Alpha 公开","announcement":"已官宣","official-introduction":"官方介绍","development-milestone":"研发阶段","documented-availability":"已有可用记录","model-update":"模型更新"})[s]||"历史节点"}
+
+// Keep curated examples and supplement missing language families from verified releases.
+function practiceModels(){
+ var cards=(state.modelPractice.models||[]).slice(),extra=[];
+ (state.models||[]).forEach(function(f){
+  if(f.category!=='llm')return;
+  var v=(f.versions||[]).filter(function(item){
+   var e=item.releaseEvidence;
+   return e&&e.evidenceType==='official-release'&&e.summary&&e.sourceUrl&&e.verifiedAt&&item.releaseDate;
+  }).sort(function(a,b){return b.releaseDate.localeCompare(a.releaseDate)})[0];
+  if(!v||cards.some(function(x){return x.modelVersionId===v.id||x.model===v.name}))return;
+  var e=v.releaseEvidence;
+  extra.push({model:e.modelName||v.name,vendor:f.vendor,category:'大语言模型',modelFamilyId:f.id,modelVersionId:v.id,
+   summary:e.summary,officialUrl:e.sourceUrl,apiUrl:v.modelCardUrl,tags:['官方发布'],date:v.releaseDate});
+ });
+ return cards.concat(extra.sort(function(a,b){return b.date.localeCompare(a.date)}));
+}
