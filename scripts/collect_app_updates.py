@@ -536,10 +536,6 @@ def parse_product_discovery_feed(raw,source,now):
         return parse_official_social_feed(raw,source,now)
     if PRODUCT_DISCOVERY_FEEDS.get(source.get("id"))!=source.get("url"):
         raise ValueError("Unapproved product discovery feed")
-def parse_product_discovery_feed(raw,source,now):
-    """Public RSS titles and source pointers only; report date is not launch."""
-    if PRODUCT_DISCOVERY_FEEDS.get(source.get("id"))!=source.get("url"):
-        raise ValueError("Unapproved product discovery feed")
     if b"<!doctype" in raw.lower() or b"<!entity" in raw.lower():
         raise ValueError("Unexpected feed document declaration")
     try:
