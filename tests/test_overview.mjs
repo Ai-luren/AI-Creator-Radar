@@ -2022,3 +2022,17 @@ test('video Arena subboards retain original metrics, independent selections and 
   }
  }
 });
+
+test('tool badges reflect local stars and Astra appears in audio understanding and language resources',async()=>{
+ const {run}=setup();await run('loadAllForTests()');
+ const card="platformCard({name:'Demo',id:'demo',url:'https://example.com',status:'常用'})";
+ assert.doesNotMatch(run(card),/常用|已收藏/);
+ run("localStorage.getItem=()=>JSON.stringify(['demo'])");
+ assert.match(run(card),/已收藏/);
+ for(const category of ['大语言模型','全部音频','综合音频','语音','音乐']){
+  const html=run("state.practiceCategory='"+category+"';state.modelPracticeType='all';modelPracticePage()");
+  if(['语音','音乐'].includes(category)){assert.doesNotMatch(html,/GPT-6.3 Astra/);continue}
+  assert.match(html,/GPT-6.3 Astra/);assert.match(html,/audio-understanding/);
+  assert.match(html,/口型同步/);assert.doesNotMatch(html,/大语言模型模型/);
+ }
+});
