@@ -51,7 +51,7 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
 
     def test_arena_links_on_approved_product_surfaces_are_observations(self):
         src = {"id": "libtv-home", "url": parsers.PRODUCT_SURFACES["libtv-home"]}
-        home = "<p>LibTV 版本更新记录 新建画布创作 画布创作 对话创作 代码成片 LibTV 画布</p>
+        home = "<p>LibTV 版本更新记录 新建画布创作 画布创作 对话创作 代码成片 LibTV 画布</p>"
         links = (
             '<a href="/arena">模型竞技场<span>New</span></a>'
             '<a href="/arena?ref=nav" aria-label="Model Arena">Arena</a>'
