@@ -1,0 +1,37 @@
+import unittest
+from datetime import datetime, timedelta, timezone
+from scripts.collect_app_updates import parse_product_discovery_feed, merge_source_observations, retained_events
+
+CHANNEL="UCJseBI5X3K2D59uPGUMuJlg"
+SOURCE={"id":"tapnow-youtube","url":"https://www.youtube.com/feeds/videos.xml?channel_id=UCJseBI5X3K2D59uPGUMuJlg"}
+NOW=datetime(2026,12,18,tzinfo=timezone.utc)
+
+
+def feed(title,day="2026-12-17",channel=CHANNEL):
+    return f"""<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+    <yt:channelId>{CHANNEL}</yt:channelId><entry><yt:channelId>{channel}</yt:channelId>
+    <yt:videoId>abc123_DEF4</yt:videoId><title>{title}</title>
+    <published>{day}T12:00:00Z</published><updated>2026-12-18T00:00:00Z</updated></entry></feed>""".encode()
+
+
+class TapNowVideoTest(unittest.TestCase):
+    def test_official_demo(self):
+        for title in ("SeedAudio 1.5","CreativeOS 2.0","Animation Studio","HappyWan Prime","Kling 4.5 Preview"):
+            with self.subTest(title=title):
+                rows=parse_product_discovery_feed(feed(title),SOURCE,NOW)
+                events={}
+                entries,_,_=merge_source_observations(SOURCE,{}, {},rows,events,NOW)
+                merge_source_observations(SOURCE,{},entries,rows,events,NOW+timedelta(hours=6))
+                event,=events.values()
+                self.assertEqual(event["sourceUrl"],"https://www.youtube.com/watch?v=abc123_DEF4")
+                self.assertEqual(event["videoPublishedAt"],"2026-12-17T12:00:00+00:00")
+                self.assertIsNone(event["releaseDate"])
+                self.assertNotIn("reportPublishedAt",event)
+                self.assertFalse(retained_events({"events":[event]},NOW+timedelta(days=8)))
+
+    def test_exclusions(self):
+        for raw in (feed("CreativeOS",channel="other"),feed("SeedAudio","2026-12-01"),
+                    feed("Animation Studio","2026-12-19"),feed("Kling Giveaway"),feed("Travel diary")):
+            self.assertFalse(parse_product_discovery_feed(raw,SOURCE,NOW))
+        with self.assertRaises(ValueError):
+            parse_product_discovery_feed(feed("CreativeOS").replace(CHANNEL.encode(),b"wrong"),SOURCE,NOW)

@@ -113,7 +113,9 @@ function competitorBriefRows(app,reports,social,now,integrations){
  }
  (app.events||[]).forEach(function(e){
   var s=sources.find(function(x){return x.id===e.sourceId}),brand=s&&(s.vendor==='字节跳动'&&/^jimeng/.test(s.id)?'即梦':s.vendor||(s.id==='higgsfield-changelog'?'Higgsfield':''));
-  if(e.claimType==='external-product-report'){
+  if(e.claimType==='first-party-product-video'){
+   if(s&&s.id==='tapnow-youtube'&&withinDays(e.videoPublishedAt,7,new Date(now)))add('TapNow',e.featureName,e.videoPublishedAt,'官方视频',e.sourceUrl,'视频发布日期 · 非上线日期',{note:'TapNow 官方频道发布，产品上线时间以更新日志为准。'});
+  }else if(e.claimType==='external-product-report'){
    if(s&&s.role==='discovery'&&withinDays(e.reportPublishedAt,7,new Date(now)))add(e.reportedBrand,e.featureName,e.reportPublishedAt,'第三方产品线索',e.sourceUrl,'第三方报道日期 · 非上线日期',{note:'独立来源补缺，需交叉确认事件实际日期。'});
   }else if(productDatedEvent(e)){
    var kinds={'model-integration':'模型接入','product-feature':'新功能','product-release':'产品发布','product-improvement':'能力改进','product-update':'功能更新'};
