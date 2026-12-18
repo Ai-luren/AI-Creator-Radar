@@ -1,4 +1,4 @@
-// Page dispatch, delegated interactions, navigation and accessibility.
+
 var RANKING_VIEWS=[['video','视频'],['image','图像'],['coding','编程'],['music','音乐生成'],['tts','语音合成'],['audio-other','综合音频']];
 var rankingRendererState='';
 function loadRankingRenderer(){
@@ -45,6 +45,15 @@ function render(){
 }
 
 content.addEventListener('click',function(e){
+ var strength=e.target.closest('[data-strength]');
+ if(strength){
+  state.strengthFilter=strength.dataset.strength;
+  var top=strength.getBoundingClientRect().top;
+  render();
+  var active=content.querySelector('.strength-filters [aria-pressed="true"]');
+  if(active){active.focus({preventScroll:true});window.scrollBy(0,active.getBoundingClientRect().top-top)}
+  return;
+ }
  var close=e.target.closest('[data-model-close]');if(close){closeModelDetails();return}
  var open=e.target.closest('[data-model-open]');if(open){openModelDetails(open.dataset.modelOpen,open.dataset.modelVersion);return}
  var groupToggle=e.target.closest('[data-model-group]');if(groupToggle){var key=groupToggle.dataset.modelGroup,expanded=groupToggle.getAttribute('aria-expanded')==='true';if(expanded)closedModelGroups.add(key);else closedModelGroups.delete(key);var next=groupToggle.closest('tr').nextElementSibling;while(next&&next.classList.contains('model-family-row')){next.hidden=expanded;next=next.nextElementSibling}groupToggle.setAttribute('aria-expanded',String(!expanded));var all=content.querySelector('[data-model-groups]');if(all)all.textContent=Array.from(content.querySelectorAll('[data-model-group]')).every(function(x){return x.getAttribute('aria-expanded')==='false'})?'全部展开':'全部收起';return}
@@ -116,7 +125,7 @@ function setMobileNav(open,restore){
  document.querySelector('main').inert=mobileNavOpen;
  sidebar.inert=mobileNavMedia.matches&&!mobileNavOpen;
  if(mobileNavOpen){
-  // Resolve the visibility/inert change before focusing, and retry after paint if necessary.
+
   var close=document.getElementById('mobileNavClose');close.getBoundingClientRect();close.focus({preventScroll:true});
   if(document.activeElement!==close)window.requestAnimationFrame(function(){if(mobileNavOpen)close.focus({preventScroll:true})});
  }else if(wasOpen&&restore&&mobileNavMedia.matches){

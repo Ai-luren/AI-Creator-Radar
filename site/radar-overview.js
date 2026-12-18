@@ -1,4 +1,4 @@
-// Daily overview, news identity, industry briefing and local reader.
+
 function selectedValidationStamp(){
  var fetched=state.aihot.updatedAt,checked=state.aihot.checkedAt,downloadTime=Date.parse(fetched||''),checkTime=Date.parse(checked||'');
  return Number.isFinite(downloadTime)&&Number.isFinite(checkTime)&&checkTime>=downloadTime?checked:fetched
@@ -20,15 +20,15 @@ function briefArticleLinks(item){
  entries.filter(function(x){return x.label===item.title||x.label==='资讯条目'}).slice(0,1).forEach(function(x){add(x.url,'资讯条目')});
  return out.slice(0,2);
 }
-// News identity is conservative: explicit primary article URLs, exact titles,
-// and audited equivalent official links. Never use nearby/related article links.
+
+
 var NEWS_EQUIVALENT_URLS=[
  ['https://claude.com/blog/install-as-app','https://claude.com/resources/articles/install-as-app'],
  ['https://x.com/AnthropicAI/status/2125341904644763678','https://safeguards.anthropic.com/2026/siren'],
  ['https://x.com/OpenAI/status/2125334383490105601','https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities'],
  ['https://x.com/_philschmid/status/2125296446459056156','https://developers.google.com/workspace/guides/workspace-cli']
 ];
-// Reviewed event stages, anchored to primary announcement URLs (not model-name guesses).
+
 var NEWS_EVENT_DATES=[
  ['2026-12-15','公开预览','https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/','https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/'],
  ['2026-12-15','正式发布','https://pixverse.ai/zh/blog/pixverse-unveils-v7','https://pixverse.ai/en/blog/pixverse-unveils-v7']
@@ -36,7 +36,7 @@ var NEWS_EVENT_DATES=[
 function newsUrlKey(value){
  try{var u=new URL(value);if(u.protocol!=='https:')return '';
   var keys=Array.from(u.searchParams.keys());keys.forEach(function(k){if(/^utm_/i.test(k)||/^(fbclid|gclid)$/.test(k))u.searchParams.delete(k)});u.searchParams.sort();
-  // Keep meaningful query parameters and fragments (e.g. release-note anchors).
+
   var host=u.hostname.toLowerCase().replace(/^www\./,'');
   if(host==='twitter.com')host='x.com';
   return host+u.pathname.replace(/\/+$/,'')+u.search+u.hash
@@ -71,7 +71,7 @@ function newsPriority(item){
  if(cat==='模型')return 3;
  return 4
 }
-// Latest shared source date is chosen before search or category filters.
+
 function latestBriefingDay(){
  var today=chinaDay(new Date()),days=[state.aihotDaily,state.juyaDaily].filter(function(d){return d&&((d.items||[]).some(function(x){return x.title})||d.editionStatus==='publisher-confirmed-empty'&&Array.isArray(d.items)&&!d.items.length)}).map(briefIssueDay);
  (state.aihot.items||[]).forEach(function(x){if(x.selected===true&&x.title)days.push(chinaDay(x.publishedAt))});
@@ -95,7 +95,7 @@ function combinedNews(day){
   matched.slice(1).forEach(function(g){target.rows.push.apply(target.rows,g.rows);g.keys.forEach(function(k){target.keys.add(k)});groups.splice(groups.indexOf(g),1)})
  });
  return groups.map(function(g){
-  // Prefer explicitly categorized reports over generic "要闻". Preserve all originals.
+
   var best=g.rows.slice().sort(function(a,b){return (a.category==='其他')-(b.category==='其他')||(a.category==='模型'?-1:0)-(b.category==='模型'?-1:0)||b.summary.length-a.summary.length})[0];
   var sources=Array.from(new Set(g.rows.map(function(x){return x.source}))),day=g.rows.map(function(x){return x.day||''}).sort().pop()||'';
   var known=NEWS_EVENT_DATES.filter(function(_,i){return g.keys.has('stage:'+i)}),official=known.length===1?known[0]:[];
@@ -121,7 +121,6 @@ function overviewSummary(now){
  return {confirmed:confirmed,selected:selected};
 }
 
-// Deliberately small, task-facing suggestions. These are proposed comparisons, not measured results.
 var OVERVIEW_NEXT_STEP={
  'pixverse-v7':'拿同一段 21:9 双人分镜试 15 秒，固定参考图，检查切镜时间和人物站位。',
  'lyria-4':'先试改一段配乐，比较修改前后其他乐器分轨有没有被带动。',
@@ -157,16 +156,30 @@ function overviewActionableEvents(events){
  }
  return out;
 }
-function overviewTaskGuide(action,sourceLink){
- var pilots='<details class="source-health"><summary>看试拍候选与教程</summary><p><strong>PixVerse V7</strong>：先用参考图固定站位，再用时间戳安排切镜；官网可用，长达 60 秒的连续模式仍是测试版。 '+sourceLink('https://app.pixverse.ai/','打开创作页')+' · '+sourceLink('https://pixverse.ai/en/blog/pixverse-v7-prompt-guide','官方指南')+'</p><p><strong>HappyWan</strong>：试参考图或参考视频保持两人相对位置；网页入口与百炼 API 是不同服务。 '+sourceLink('https://www.happywan.cn/','打开官方入口')+' · '+sourceLink('https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide','百炼官方指南')+'</p><p>先确认所选入口支持 21:9；不支持则单列，不把裁切当作等价结果。</p></details>';
- var tasks=[
-  ['人物一致性','同角色、同服装、换景别；看脸和服装有无漂移，记首轮可用率。','video'],
-  ['镜头站位','固定 21:9 双人分镜和机位，对照纯提示词与加一张粗模参考帧；记越轴、站位漂移和重试次数。','video'],
-  ['对白与节奏','固定台词与切镜时间，对照原生音频与后配；记唇形错位、点位偏差和修正耗时。','audio']
+function overviewStrengths(){
+ var rows=[
+  ['Kling 4.5 Preview',['动漫','长镜头'],'可灵用动画短片展示这一版的表现，单次生成最长 45 秒。','动漫短片、连续动作分镜','https://www.youtube.com/watch?v=PsKCdnXH3zY','官方样片'],
+  ['PixVerse V7',['多镜头叙事','音画同步','长镜头'],'可按 0.1 秒时间点安排切镜、动作与声音。60 秒连续模式仍在测试。','卡点广告、剧情预告','https://pixverse.ai/en/blog/pixverse-v7-prompt-guide','官方指南'],
+  ['HappyWan',['长镜头','首尾帧控制'],'支持指定起始和结束画面，单次可生成最长 45 秒的有声视频。','产品转场、一镜到底','https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide','官方指南'],
+  ['Muse Video 2',['视频编辑','原生音频'],'能延长已有镜头，也能生成和编辑带声音的短片。','补拍片尾、延长空镜','https://research.meta.ai/blog/muse-video2-and-image2','官方说明'],
+  ['FLUX 3.1 Video',['多模态参考','视频编辑'],'一次生成可同时参考图片、视频和音频。','按品牌素材改编短片','https://bfl.ai/blog/flux-3-1-video','官方说明']
  ];
- return '<section class="overview-panel overview-decision-panel"><header class="overview-panel-head"><div><h2>按拍片任务挑模型</h2><p>下面是建议的小测，不是实测结果。模型详情中的官方能力也不等于实拍表现。</p></div></header><div class="overview-list">'+tasks.map(function(t){return '<article class="overview-row"><div class="overview-row-main"><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p>'+(t[0]==='镜头站位'?pilots:'')+'</div>'+(t[0]==='镜头站位'?'':action('today','查候选与证据','data-release-target="'+t[2]+'" data-release-mode-target="confirmed" data-release-window-target="30"'))+'</article>'}).join('')+'</div></section>';
+ var rules=[['动漫',/动画风格|二次元|动漫/],['写实',/照片级写实|写实风格/],['动作',/动作控制|动作迁移/],['运镜',/运镜控制|镜头运动控制/],['人物一致性',/人物一致性|角色一致性/],['物理效果',/物理模拟|物理交互/],['长镜头',/长镜头|一镜到底/],['音画同步',/音画同步|声画同步/],['多镜头叙事',/多镜头叙事|多镜头生成/],['视频编辑',/视频编辑|编辑视频/],['原生音频',/原生音频|原生音视频/]];
+ (state.modelReleases||[]).forEach(function(x){
+  if(x.category!=='video'||x.evidenceType!=='official-release'||!x.verifiedAt||!x.modelName||!x.summary||!x.url||safeUrl(x.url)==='#'||rows.some(r=>r[0]===x.modelName))return;
+  var tags=rules.filter(function(pair){return x.summary.split(/[，。；！？]/).some(function(s){return pair[1].test(s)&&!/不|尚未|暂无|计划|将支持|即将|缺乏|未开放|待验证/.test(s)})}).map(pair=>pair[0]);
+  if(tags.length)rows.push([x.modelName,tags,x.summary,'',x.url,'发布依据']);
+ });
+ return rows;
 }
-
+function overviewStrengthPanel(sourceLink){
+ var rows=overviewStrengths(),tags=['全部'].concat(Array.from(new Set(rows.flatMap(r=>r[1]))));
+ var selected=tags.includes(state.strengthFilter)?state.strengthFilter:'全部';
+ var visible=rows.filter(r=>selected==='全部'||r[1].includes(selected));
+ return '<section class="overview-panel overview-decision-panel model-strengths"><header class="overview-panel-head"><div><h2>模型擅长什么</h2><p>标签来自样片和发布资料，场景仅供选型参考。</p></div></header>'+
+ '<div class="strength-filters tabs" role="group" aria-label="筛选视频模型能力">'+tags.map(t=>'<button class="tab'+(selected===t?' active':'')+'" data-strength="'+esc(t)+'" aria-pressed="'+(selected===t)+'">'+esc(t)+'</button>').join('')+'</div>'+
+ '<div aria-live="polite">'+visible.map(function(r){return '<article class="overview-row"><div class="overview-row-main"><div><h3>'+esc(r[0])+'</h3><small>'+esc(r[1].join(' · '))+'</small></div><div><p>'+esc(r[2])+'</p>'+(r[3]?'<small>适合 '+esc(r[3])+'</small>':'')+'</div></div>'+sourceLink(r[4],r[5])+'</article>'}).join('')+'</div></section>';
+}
 function overviewPage(){
  var now=new Date(),today=chinaDay(now),summary=overviewSummary(now),releaseData=state.modelReleaseData,monitor=state.modelMonitorStatus,allRecent=summary.confirmed;
  var releaseMissing=!releaseData||!Array.isArray(releaseData.items),dataDate=releaseData&&releaseData.windowEnd,releaseStale=!!dataDate&&dataDate<today;
@@ -180,7 +193,7 @@ function overviewPage(){
  var extraCounts=['3d','world'].map(function(c){var count=allRecent.filter(function(x){return categoryFilter(x,c)}).length;return '<button type="button" class="text-link" data-view="today" data-release-target="'+c+'" data-release-mode-target="confirmed" data-release-window-target="7" aria-label="'+esc(categoryName(c)+'：'+(releaseMissing?'正式发布数据暂缺':count+' 次正式发布'))+'">'+esc(categoryName(c)+' '+(releaseMissing?'—':count))+'</button>'}).join(' · ');
  var confirmed=allRecent.filter(releaseEventMatches),seen={},shortlist=confirmed.filter(function(x){var c=x.category;seen[c]=(seen[c]||0)+1;return seen[c]<=1}).slice(0,4);
  if(shortlist.length<4)shortlist=shortlist.concat(confirmed.filter(function(x){return !shortlist.includes(x)}).slice(0,4-shortlist.length));
- // Navigate only using canonical IDs already present in the verified release digest.
+
  function releaseModelButton(event){
   var target=releaseDetailTarget(event);
   return target?'<button type="button" class="overview-model-open"'+releaseDetailAttrs(target)+' aria-label="查看 '+esc(event.modelName)+' '+(target.version?'型号':'家族')+'详情">'+esc(event.modelName||'未命名记录')+'</button>':'';
@@ -188,8 +201,8 @@ function overviewPage(){
  var recentRows=shortlist.map(function(x){return row(x.modelName,[overviewDateLabel(x.publishedAt),categoryName(x.category),x.vendor].join(' · '),x.summary|| (x.versions.length>1?x.versions.length+' 个型号':''),sourceLink(x.url,'证据'),releaseModelButton(x))}).join('');
  var actionable=overviewActionableEvents(overviewDecisionEvidence(now,confirmed));
  var actionRows=actionable.map(function(x){return row(x.modelName,[overviewDateLabel(x.publishedAt),categoryName(x.category),x.vendor].join(' · '),'变化：'+x.summary+' 可用入口：'+x.access+' 下一步：'+x.nextStep,sourceLink(x.url,'官方证据'),releaseModelButton(x))}).join('');
- // Cross-module duplicates are removed only when the same release is visibly in the shortlist.
- // Exact reviewed article identities; keep the complete news event in the briefing.
+
+
  var confirmedUrls=new Set(shortlist.flatMap(function(e){return e.versions.map(function(v){return newsUrlKey(v.url)})}).filter(Boolean));
  actionable.forEach(function(e){confirmedUrls.add(newsUrlKey(e.url))});
  var coveredReleaseNews=[
@@ -214,7 +227,7 @@ function overviewPage(){
  '<section class="overview-metrics-panel"><div class="overview-section-heading"><h2>近 7 天 · 新模型发布</h2><span>'+(releaseMissing?'数据待同步':'共 '+allRecent.length+' 次发布')+'</span></div><div class="overview-category-grid" aria-label="近七天正式发布事件计数">'+counts+'</div><p class="page-desc">另计：'+extraCounts+'</p></section>'+
  '<div class="overview-grid overview-dashboard"><div class="overview-column">'+panel('模型重点','近 7 天 · 创作优先',recentRows,action('today','全部上新','data-release-target="all" data-release-mode-target="confirmed" data-release-window-target="7"'),releaseMissing?'发布数据暂不可用。':'近 7 天暂无符合条件的已核实发布证据。')+'</div><div class="overview-column">'+panel('今日行业简报',latestBriefingDay()||'日期待确认',newsRows,action('feeds','竞品总览','data-briefing-target="competitors"')+' '+action('feeds','行业资讯','data-briefing-target="combined"'),'暂无可展示的资讯。')+'</div></div>'+
 
- overviewTaskGuide(action,sourceLink)+
+ overviewStrengthPanel(sourceLink)+
  '<details class="source-health"><summary>数据状态 · V3.6 · '+(delayed.length?'部分信源延迟':monitor&&monitor.failedSources?'部分信源异常':'最近检查 '+esc(overviewTime(monitor&&monitor.checkedAt)))+'</summary>'+(delayed.length?'<p>同步延迟 · '+esc(delayed.map(function(x){return x[0]}).join('、'))+'；以下保留最近已采集数据。</p>':'')+'<p>模型信源最近尝试 '+esc(overviewTime(monitor&&monitor.checkedAt))+' · 最近成功读取 '+esc(overviewTime(monitorSuccess))+'。</p><p>发布清单生成 '+esc(overviewTime(releaseData&&releaseData.updatedAt))+' · '+(monitor?Number(monitor.failedSources||0)+' 个采集异常':'检查状态暂不可用')+'；类别为零表示当前清单没有对应正式发布证据，不代表没有新模型；服务开放不计入正式发布；未经核验的发现不进入正式信息流。</p><p>AIHOT 日报刊期 '+esc(briefIssueDay(state.aihotDaily)||'待确认')+' · 橘鸦早报刊期 '+esc(briefIssueDay(state.juyaDaily)||'待确认')+'。</p><p>最近成功读取或验证（北京时间）：'+freshness.map(function(x){return esc(x[0]+' '+overviewTime(x[1])+(x[2]?'（延迟或未记录）':''))}).join(' · ')+'</p></details>'+
  '<div class="footer"><span>本页仅整理已采集快照，不代表全网实时覆盖。</span></div>';
 }

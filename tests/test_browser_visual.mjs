@@ -106,15 +106,21 @@ try{
     assert.ok(fit.scroll<=fit.width+2,'model access timeline overflows '+JSON.stringify(fit));
    }
   });
-  await check('shot blocking creator entry points',async()=>{
+  await check('video model strength filters and evidence links',async()=>{
    await page.goto(base+'?view=overview',{waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>state.dataReady);
-   const group=page.locator('.overview-decision-panel article').filter({has:page.getByRole('heading',{name:'镜头站位',exact:true})});
-   await group.locator('summary').click();
-   assert.equal(await group.getByRole('link',{name:/打开创作页/}).getAttribute('href'),'https://app.pixverse.ai/');
-   assert.match(await group.getByRole('link',{name:/百炼官方指南/}).getAttribute('href'),/happywan-video-generation-prompt-guide/);
-   assert.match(await group.textContent(),/先确认所选入口支持 21:9/);
-   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'expanded shot cards cause page overflow');
+   const group=page.locator('.model-strengths');
+   const choose=name=>group.getByRole('button',{name,exact:true}).click();
+   await choose('动漫');
+   assert.equal(await group.getByRole('button',{name:'动漫',exact:true}).getAttribute('aria-pressed'),'true');
+   assert.equal(await group.getByRole('link',{name:/官方样片/}).getAttribute('href'),'https://www.youtube.com/watch?v=PsKCdnXH3zY');
+   assert.doesNotMatch(await group.textContent(),/PixVerse V7/);
+   await choose('长镜头');
+   assert.equal(await group.locator('a[href*="happywan-video-generation-prompt-guide"]').count(),1);
+   assert.equal(await group.locator('a[href*="pixverse-v7-prompt-guide"]').count(),1);
+   await choose('全部');
+   assert.match(await group.textContent(),/Muse Video 2/);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2),'strength filters cause page overflow');
   });
   await check('arena provider switching and image snapshot evidence',async()=>{
    await page.goto(base+'?view=rankings&category=video',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);

@@ -280,7 +280,6 @@ button,input{font:inherit}button{cursor:pointer}
 @media(max-width:1180px){.topic-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topic-events{padding-left:82px}.topic-events:before{left:65px}.topic-event{grid-template-columns:12px 42px minmax(0,1fr);gap:7px}.topic-event-day{left:-73px;width:48px}.topic-event-dot{margin-left:-22px}.topic-event-kind{grid-column:2}.topic-event a,.topic-event-summary{grid-column:3}.topic-year{margin-left:-82px}.topic-year:after{left:56px}}
 
-/* Shared design system: one control language across every section. */
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif}
 h1,h2,h3{letter-spacing:-.02em;text-wrap:balance}
 .page-title{font-size:28px;letter-spacing:-.025em;font-weight:700}
@@ -315,10 +314,8 @@ h1,h2,h3{letter-spacing:-.02em;text-wrap:balance}
 .brand-mark{background:transparent;box-shadow:none}.hero{background:#fff;border-radius:var(--radius-card)}.hero:after{display:none}.eyebrow,.hero-kicker{color:var(--blue)}
 @media(max-width:760px){.model-table-wrap{max-height:calc(100vh - 285px)}.model-table th:first-child,.model-table td:first-child{width:148px;min-width:148px;max-width:148px}.model-table th:nth-child(2),.model-table td:nth-child(2){left:148px;width:210px;min-width:210px;max-width:210px}.model-vendor-content{gap:6px}.model-row-open{max-width:200px}.model-row-note{max-width:190px}.model-table-footer{flex-direction:column;gap:3px}.model-detail-panel{inset:auto 0 0;width:100%;height:min(88vh,820px);border-radius:16px 16px 0 0;border:1px solid var(--line);box-shadow:0 -12px 40px rgba(25,35,48,.16)}.model-detail-header{padding:18px}.model-detail-body{padding:0 18px 24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
-/* Source health: compact and secondary to release content. */
 .source-health{margin:0 0 16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:12px;color:var(--muted)}.source-health summary{cursor:pointer;color:var(--ink);font-weight:650}.source-health p{margin:10px 0}.source-health-row{display:grid;grid-template-columns:minmax(120px,1.2fr) auto minmax(100px,1.5fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.source-health-row a{color:var(--blue);text-decoration:none}.source-health-row .pill{white-space:nowrap}@media(max-width:700px){.source-health-row{grid-template-columns:minmax(0,1fr) auto}.source-health-row span:nth-child(3),.source-health-row span:nth-child(4){font-size:11px}}
 
-/* Daily overview: compact scanning surfaces, existing palette and controls. */
 .release-view-controls{display:grid;gap:8px;margin-bottom:12px}.release-view-controls .tabs{margin:0}.release-mode-tabs{justify-self:start}
 .overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 16px;align-items:start}
 .overview-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-card);padding:15px 17px;margin:0 0 16px;min-width:0}
@@ -335,7 +332,6 @@ h1,h2,h3{letter-spacing:-.02em;text-wrap:balance}
 @media(max-width:760px){.global-search-trigger{font-size:12px;padding:7px 8px}.global-search-trigger kbd{display:none}.top-right{gap:6px;min-width:0}.top-right .search{width:min(175px,34vw);min-width:0}.global-search-dialog{margin:6vh auto auto;padding:12px}.global-result-type{width:48px}.global-result-action{font-size:10px}.global-search-results{max-height:52vh}}
 
 
-/* Shared readability layer for the active views. */
 body{font-size:var(--text-body);line-height:1.6}
 h1,h2,h3{text-wrap:initial;letter-spacing:-.015em}
 .page-title{font-size:var(--text-title);line-height:1.25;font-weight:700}.page-desc{font-size:var(--text-body);line-height:1.65}
@@ -411,7 +407,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:390px){.topic-grid{grid-template-columns:1fr}.overview-panel-head{flex-wrap:wrap}.global-result-action{font-size:11px}}
 
 
-/* Creator resources: grouped records, not a new card wall. */
 .creator-tabs{width:max-content;max-width:100%;margin-bottom:10px}.creator-note{font-size:12px;line-height:1.65;color:var(--muted);margin:8px 0 12px;overflow-wrap:anywhere}
 .creator-list{border:1px solid var(--line);border-radius:var(--radius-card);background:var(--paper);margin:12px 0 18px;overflow:hidden}
 .creator-row{display:grid;grid-template-columns:142px minmax(0,1fr) minmax(150px,.4fr);gap:16px;padding:15px 17px;border-bottom:1px solid var(--line);align-items:start;min-width:0}
@@ -422,7 +417,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:1000px){.creator-row{grid-template-columns:112px minmax(0,1fr);gap:9px 12px}.creator-actions{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center}.selection-row{grid-template-columns:minmax(0,1fr)}.selection-row .creator-actions{grid-column:1}}
 @media(max-width:760px){.creator-row{grid-template-columns:minmax(0,1fr);gap:7px;padding:14px}.creator-when{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px 10px}.creator-actions{grid-column:1}.prompt-row{padding:14px}.creator-tabs{width:100%}}
 
-/* Interaction and table polish: shared active-view controls. */
 .nav-backdrop,.mobile-nav-close{display:none}
 .model-table tbody tr:focus-within td,.rank-table tbody tr:focus-within td{background:var(--blue2)}
 .rank-table.rank-table-curated{border-collapse:separate;border-spacing:0}
@@ -440,7 +434,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
  .model-detail-body{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
  .rank-table.rank-table-curated td:first-child,.rank-table.rank-table-curated th:first-child{width:76px;min-width:76px}
 }
-/* Screenshot review: balance dashboard columns and expose useful rows sooner. */
 .overview-dashboard{align-items:start}
 .overview-column{display:grid;gap:16px;min-width:0}
 .overview-column>.overview-panel{margin:0}
@@ -510,7 +503,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .platform-card .card-top{align-items:center;gap:8px}.platform-card .card-brand{flex:1;min-width:0}.platform-favorite{border:1px solid var(--line);background:var(--paper);border-radius:8px;width:32px;height:32px;flex:none;color:var(--muted);display:grid;place-items:center;padding:0;box-sizing:border-box;cursor:pointer}.platform-favorite svg{display:block;width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.platform-favorite[aria-pressed="true"] svg{fill:currentColor}.platform-favorite[aria-pressed="true"]{color:var(--blue);background:var(--blue2);border-color:var(--blueLine)}
 @media(max-width:760px){.platform-favorite{min-width:44px;min-height:44px}}
 
-/* V3 desktop density and social matrix */
 @media(min-width:761px){
 :root:not(.nav-compact){--side:216px}.sidebar{padding:16px 12px}.brand{gap:7px;padding:3px 0 18px}.brand-mark{width:30px;height:30px}.brand-name{font-size:14px;white-space:nowrap}.brand-copy{min-width:0;flex:1}.sidebar .desktop-nav-toggle{width:28px;height:28px;border-color:transparent;background:transparent}.sidebar .desktop-nav-toggle svg{width:18px;height:18px}.nav-compact .brand{flex-direction:column;gap:8px;padding-bottom:14px}.nav-group{margin-bottom:14px}.nav button{padding:8px 10px}
 .topbar{height:48px;padding:0 20px}.content{max-width:none;padding:20px 20px 36px}.page-head{margin-bottom:12px}.page-title{font-size:24px}.page-desc{margin-top:4px;font-size:13px}.section-head{margin:16px 0 8px}.tabs{margin-bottom:10px;gap:6px}.tab{padding:5px 11px}
@@ -521,7 +513,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(max-width:760px){.social-matrix,.social-matrix tbody{display:block}.social-matrix thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.social-matrix tr:not(.social-matrix-detail){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px;gap:3px;border-bottom:1px solid var(--line)}.social-matrix tr.social-matrix-detail:not([hidden]){display:block}.social-matrix td,.social-matrix td:first-child,.social-matrix td:last-child{display:block;width:auto;text-align:left;padding:5px;border:0}.social-matrix td:first-child{grid-column:1/-1}.social-matrix td[data-platform]::before{content:attr(data-platform);display:block;font-size:11px;color:var(--muted)}.social-matrix td.social-total::before{content:"粉丝合计";display:block;font-size:11px;color:var(--muted)}.social-brand-button{min-height:44px}.social-matrix .social-matrix-detail td{width:100%}.social-matrix-footer button{min-height:44px}}
 @media(min-width:761px) and (max-width:1100px){.social-matrix th,.social-matrix td{font-size:11px;padding:7px 3px}.social-matrix th:first-child,.social-matrix td:first-child{width:18%}.social-matrix .social-record-brand .brand-box{display:none}.social-matrix .social-record-brand strong{font-size:12px}}
 
-/* V3 daily tracking: compact desktop hierarchy, readable mobile stack. */
 @media(min-width:761px){
 .overview-section-heading{margin-bottom:6px}.overview-section-heading h2,.overview-panel-head h2{font-size:16px}.overview-category-grid{gap:8px;margin-bottom:12px}
 .overview-dashboard{gap:12px;margin-bottom:12px}.overview-panel{padding:10px 13px}.overview-panel-head{margin-bottom:3px;gap:8px}.overview-panel-head p{margin-top:2px}.overview-row{padding:7px 0;gap:8px}.overview-row h3{font-size:14px;line-height:1.4;margin-top:1px}.overview-model-open{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;max-width:100%;overflow-wrap:anywhere;cursor:pointer}.overview-model-open:hover{color:var(--blue);text-decoration:underline}.overview-model-open:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.overview-row-meta{line-height:1.4}.overview-row-link{padding-top:8px}.overview-row p{margin-top:2px;font-size:12px;line-height:1.4}
@@ -534,7 +525,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 }
 @media(min-width:761px) and (max-width:1000px){.release-grid .release-card{grid-template-columns:90px minmax(0,1fr);gap:7px 10px}.release-grid .release-actions{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:baseline}}
 
-/* V3 model research — compare without hiding provenance. */
 @media(min-width:761px){
 .model-filter-toolbar{padding:5px 0;gap:8px}.model-table-guide{margin-top:0}.model-table-wrap{max-height:calc(100vh - 225px)}.model-table th,.model-table td{padding:5px 9px;height:40px}.model-row-note{line-height:1.3;margin-top:2px}.model-table-footer{padding:5px 2px}
 .topic-section{margin:12px 0 16px}.topic-section-head{margin:0 0 6px}.topic-section-head h2{font-size:16px}.topic-grid{gap:7px}.topic-card{min-height:64px;padding:9px 10px;gap:8px;align-items:center;border-radius:9px}.topic-card .brand-box{width:30px;height:30px;flex:none}.topic-card strong{font-size:14px;overflow-wrap:anywhere}.topic-card p{font-size:12px;line-height:1.4;margin-top:2px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.topic-count{margin-top:2px;line-height:1.4}.topic-arrow{flex:none}
@@ -548,7 +538,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .rank-video-dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.rank-video-dual .rank-task-panel{display:block}.ranking-task-tabs{display:none}.rank-video-dual .rank-table.rank-table-curated th:first-child,.rank-video-dual .rank-table.rank-table-curated td:first-child{width:50px}.rank-video-dual .rank-table.rank-table-curated td,.rank-video-dual .rank-table.rank-table-curated th{padding:5px 7px}.rank-video-dual .rank-table.rank-table-curated th:nth-child(3){width:22%}.rank-video-dual .rank-table.rank-table-curated th:nth-child(4){width:20%}
 }
 
-/* V3 creative resources and shared desktop controls */
 @media(min-width:761px){
  :root{--control-height:32px;--radius-control:8px;--radius-card:10px;--radius-panel:12px}
  .tab,.filter-chip,.practice-category-tab,.platform-tab{min-height:32px;padding:5px 10px}.tabs,.platform-tabs{margin-bottom:8px}.filter-row{gap:5px}.practice-category-tabs{margin:0 0 8px;padding:3px}.practice-toolbar{justify-content:flex-start;gap:8px;margin:0 0 8px}
@@ -559,7 +548,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 @media(min-width:1440px){.platform-grid,.practice-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:761px) and (max-width:1000px){.creator-row{grid-template-columns:100px minmax(0,1fr)}.creator-actions{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:baseline}.selection-row{grid-template-columns:minmax(0,1fr)}.selection-row .creator-actions{grid-column:1}}
 
-/* V3 screenshot review: fit the actual data, not just the nominal row height. */
 @media(min-width:761px){
 .social-filter-row{margin-bottom:6px;gap:8px}.social-filter-row .filter-row{margin:0}.social-platform-filter select{min-height:30px;padding:4px 8px}.social-v3-status{margin:4px 0 6px}.social-matrix th,.social-matrix td{padding-top:4px;padding-bottom:4px;line-height:1.3}.social-matrix .social-total small{margin-top:1px;line-height:1.2}.social-matrix .social-record-brand strong{line-height:1.3}.social-matrix .social-brand-button{min-height:27px}.social-matrix-footer{margin:5px 0}.social-matrix a{color:var(--ink);font-weight:550}.social-matrix a:hover,.social-matrix a:focus-visible{color:var(--blue)}.social-matrix .social-total{color:var(--blue)}.social-matrix tbody tr:not(.social-matrix-detail):hover td{background:var(--blue2)}
 .rank-table.rank-table-curated th,.rank-table.rank-table-curated td{padding-top:4px;padding-bottom:4px}.rank-snapshot-meta{line-height:1.4}.rank-task-heading{margin-bottom:5px}.rank-pagination{font-size:11px}.rank-snapshot{border:1px solid var(--line);border-radius:var(--radius-card)}
@@ -571,7 +559,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 
 
 
-/* V3.4: shared icon and compact reading system. */
 .ui-icon{display:inline-block;width:18px;height:18px;vertical-align:middle;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .v34-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .nav-icon,.nav-icon svg{width:20px;height:20px}.nav-icon svg{stroke-width:1.75}
@@ -623,7 +610,6 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
  .topic-event-disclosure>summary{min-height:44px;grid-template-columns:minmax(0,1fr) auto 15px;gap:5px}.topic-event-disclosure .topic-event-kind{display:none}.topic-event-disclosure .topic-event-title{font-size:13px}.topic-event-expanded{padding:8px}
 }
 
-/* V3.4 shared reading components. */
 .topic-year{display:flex;align-items:center;gap:8px}.topic-year-count{font-size:11px;color:var(--muted);font-weight:500;margin-left:auto;white-space:nowrap}.topic-year-track{width:44px;height:4px;background:var(--paper2);border-radius:3px;overflow:hidden;flex:none}.topic-year-track i{display:block;height:100%;background:var(--accent);border-radius:3px}
 .topic-arrow .ui-icon,.social-record-arrow .ui-icon{width:15px;height:15px;vertical-align:middle}
 .nav-group-toggle [data-icon]{display:grid;place-items:center}.global-search-icon{display:grid;place-items:center}.global-search-icon .ui-icon{width:16px;height:16px}
@@ -633,7 +619,6 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
 .model-group-toggle strong{overflow-wrap:anywhere}.model-group-toggle .brand-box{flex:none}
 @media(max-width:760px){.global-search-trigger .global-search-icon{display:none}.model-detail-close{width:44px;height:44px}.topic-year-track{width:26px}.topic-year-count{font-size:10px}.topic-event-review{font-size:10px}}
 
-/* V3.4.1 screenshot-based layout audit: explicit table columns, semantic filter groups, stable narrow layouts. */
 .model-table-grouped col.model-col-indent{width:32px}
 .model-table-grouped col.model-col-versions{width:72px}
 .model-table-grouped col.model-col-region{width:64px}
@@ -658,7 +643,6 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
  .release-mode-tabs .tab{padding-inline:8px}.release-view-controls .tabs{gap:3px}.release-view-controls .tab{padding-block:5px;min-height:40px}
 }
 
-/* Final reading pass: keep filter families together and use predictable card internals. */
 .opportunity-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 8px}.opportunity-toolbar .creator-tabs{margin:0}.opportunity-select{margin:0;min-width:0}.opportunity-select select{max-width:100%}
 .practice-card,.platform-card{gap:8px;min-width:0}.practice-card h3,.platform-card .card-title{line-height:1.45;overflow-wrap:anywhere}.practice-card p,.platform-card .card-note{line-height:1.55}.practice-card .practice-links{margin-top:auto;align-items:baseline}.platform-card .card-foot{margin-top:auto}
 .briefing-list .briefing-card h3{line-height:1.45;font-weight:650}.briefing-list .briefing-card p{line-height:1.6}.briefing-category-filters{gap:6px}.briefing-digest-section .section-head{align-items:baseline}
@@ -673,11 +657,9 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
  .summary-grid>div{grid-template-rows:2.6em auto;gap:3px}
 }
 
-/* Keep related selects on one baseline, including narrow screens. */
 .social-filter-selects{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:nowrap}.social-filter-selects .social-platform-filter{gap:6px;white-space:nowrap;min-width:0}.social-filter-selects .social-platform-filter select{box-sizing:border-box;height:34px;min-height:34px;min-width:108px;max-width:180px;padding:4px 8px}
 @media(max-width:760px){.social-filter-row{gap:8px}.social-filter-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}.social-filter-selects .social-platform-filter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px;font-size:11px}.social-filter-selects .social-platform-filter select{width:100%;min-width:0;max-width:none;height:40px;min-height:40px;padding:4px 4px;font-size:12px}}
 
-/* V3.5: quiet reading, one statistic surface, compact controls. */
 .overview-metrics-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-card);padding:12px 14px;margin-bottom:12px}
 .overview-metrics-panel .overview-section-heading{margin-bottom:10px}.overview-metrics-panel .overview-section-heading span{font-weight:600;color:var(--blue)}
 .overview-metrics-panel .overview-category-grid{gap:0;margin:0;grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -695,7 +677,6 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
  .briefing-card .briefing-headline{min-height:44px;font-size:13px}.briefing-list>.briefing-card{padding:0 10px}
 }
 
-/* V3.5 preview refinement */
 .briefing-digest-groups{display:grid;gap:18px;min-width:0}.briefing-digest-section{min-width:0}
 .briefing-digest-section .section-head{margin:0 0 7px;padding:0 1px;align-items:center}
 .briefing-digest-section .section-head h2{font-size:15px;line-height:1.45;font-weight:650;margin:0}
@@ -708,7 +689,6 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
 .model-filter-toolbar .model-filter-selects{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .model-filter-selects .compact-select{margin:0;gap:5px;font-size:12px;font-weight:500}
 .model-filter-selects select{height:34px;min-height:34px;min-width:100px;box-sizing:border-box;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius-control)}
-/* V3.5 R3: constrain content to its own cell, including long model names. */
 .model-table .model-row-open,.model-table .model-row-note{box-sizing:border-box;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.4}
 .model-table .model-vendor-content{max-width:100%;min-width:0}
 .model-table .model-row-open{width:100%;overflow:hidden;text-align:left}
@@ -731,12 +711,10 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
  .topic-events .topic-event{grid-template-columns:42px minmax(0,1fr);gap:8px}
  .topic-detail{padding:10px}.topic-detail-head{margin-bottom:8px}.topic-card{min-height:56px}.topic-card .topic-count{white-space:normal}
 }
-/* Four primary categories; audio uses contextual subcategories. */
 .overview-metrics-panel .overview-category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 .overview-metrics-panel .overview-category:nth-child(n){border-bottom:0;border-right:1px solid var(--line)}.overview-metrics-panel .overview-category:last-child{border-right:0}
 .audio-sub-tabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:0 0 8px;max-width:100%;width:max-content}.audio-sub-tabs .tab{font-size:12px;white-space:normal;min-width:0}.release-view-controls .audio-sub-tabs{margin:0}
 @media(max-width:760px){.overview-metrics-panel .overview-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-metrics-panel .overview-category:nth-child(2n){border-right:0}.overview-metrics-panel .overview-category:nth-child(-n+2){border-bottom:1px solid var(--line)}.model-category-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.audio-sub-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.audio-sub-tabs .tab{text-align:center;min-height:36px}.ranking-view-tabs{flex-wrap:wrap}}
-/* Evidence matrix: horizontal reading remains inside the table on narrow screens. */
 .competitor-matrix-wrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:12px;overscroll-behavior-inline:contain}
 .vendor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
 .vendor-grid .overview-panel{margin:0;min-width:0;padding:12px}
@@ -783,7 +761,6 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
 @media(max-width:760px){.matrix-scroll-hint{display:block;font-size:12px;color:var(--muted);margin:6px 0}.competitor-matrix th:first-child{width:90px}.overview-panel-actions{justify-content:flex-start}.overview-panel-head{flex-wrap:wrap}}
 
 
-/* Decision text must remain readable under narrow layouts. */
 .overview-decision-panel .overview-panel-head>div:first-child{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}.overview-decision-panel .overview-row p{display:block;overflow:visible;overflow-wrap:anywhere}
 
 .model-access-timeline{margin:12px 0;border-top:1px solid var(--line);padding-top:10px}
@@ -793,3 +770,9 @@ button.text-link:focus-visible,.rank-model-link:focus-visible,.v34-control:focus
 .model-access-timeline time{font-variant-numeric:tabular-nums;color:var(--muted)}
 .model-access-timeline li p{margin:2px 0 0;overflow-wrap:anywhere}
 .model-access-timeline a{color:var(--blue)}
+
+.model-strengths{min-width:0;overflow-wrap:anywhere}
+.model-strengths .tabs{margin:10px 0}
+.model-strengths .overview-row-main{display:grid;grid-template-columns:minmax(170px,28%) 1fr;gap:12px;flex:1}
+.model-strengths small{color:var(--blue)}
+@media(max-width:740px){.model-strengths .overview-row,.model-strengths .overview-row-main{display:block;min-width:0}.model-strengths .tab{min-width:0;max-width:100%}}
