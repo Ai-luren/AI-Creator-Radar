@@ -19,7 +19,9 @@ function render(){
   content.innerHTML='<div class="empty" role="status">'+(rankingRendererState==='error'?'能力榜单加载失败，请刷新重试。':'正在加载能力榜单…')+'</div>';
   loadRankingRenderer();return;
  }
- if(state.view==='overview')content.innerHTML=overviewPage();
+ if(state.view==='follow')content.innerHTML=competitorFollowPage();
+ else if(state.view==='fresh')content.innerHTML=modelFollowPage();
+ else if(state.view==='overview')content.innerHTML=overviewPage();
  else if(state.view==='today')content.innerHTML=timelinePage();
  else if(state.view==='models')content.innerHTML=modelPage();
  else if(state.view==='practice')content.innerHTML=modelPracticePage();

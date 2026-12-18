@@ -17,7 +17,7 @@ const runtimeSource=html+'\n'+activeScripts.join('\n');
 const releaseSnapshot=JSON.parse(fs.readFileSync(path.join(root,'site/data/model-releases-30d.json'),'utf8'));
 const snapshotTime=Date.parse(releaseSnapshot.windowEnd+'T23:59:59+08:00');
 assert.ok(Number.isFinite(snapshotTime),'release snapshot requires a valid windowEnd');
-function setup({query='',fail=[],defer,override,now=snapshotTime}={}){
+function setup({query='?view=overview',fail=[],defer,override,now=snapshotTime}={}){
  let fixedTime=typeof now==='number'?now:Date.parse(now);assert.ok(Number.isFinite(fixedTime));
  class SnapshotDate extends Date{constructor(...args){super(...(args.length?args:[fixedTime]))}static now(){return fixedTime}}
  const requested=[];
@@ -57,11 +57,12 @@ test('3D has its own release route and is not classified as video',async()=>{
 });
 
 test('default overview and original ranking entry are preserved',()=>{
+ assert.equal(setup({query:''}).run('state.view'),'follow');
  assert.equal(setup().run('state.view'),'overview');
  assert.equal(setup({query:'?view=rankings'}).run('state.view'),'rankings');
- assert.equal(setup({query:'?view=unknown'}).run('state.view'),'overview');
+ assert.equal(setup({query:'?view=unknown'}).run('state.view'),'follow');
  assert.equal(setup({query:'?view=evaluations'}).run('state.view'),'today');
- assert.equal((html.match(/<button[^>]*data-view="[^"]+"/g)||[]).filter(x=>!x.includes("'+")).length>=9,true);
+ assert.equal((html.match(/<button[^>]*data-view="[^"]+"/g)||[]).filter(x=>!x.includes("'+")).length>=8,true);
 });
 test('calendar windows, issue dates, and undated discoveries are distinct',()=>{
  const {run}=setup();
@@ -2035,4 +2036,37 @@ test('tool badges reflect local stars and Astra appears in audio understanding a
   assert.match(html,/GPT-6.3 Astra/);assert.match(html,/audio-understanding/);
   assert.match(html,/口型同步/);assert.doesNotMatch(html,/大语言模型模型/);
  }
+});
+test('competitor follow page groups dated official features by brand and window',async()=>{
+ const {run,node,requested}=setup({query:'?view=follow',now:'2026-12-18T05:00:00Z'});await run('loadData()');
+ assert.deepEqual([...new Set(requested)].sort(),['app-updates.json','model-releases-30d.json']);
+ const app={sources:[{id:'hf',vendor:'Higgsfield'},{id:'lib',vendor:'LibTV'},{id:'rn',vendor:'Renoise'}],events:[
+  {sourceId:'hf',featureName:'Kling 4.5 Preview',publisherCalendarDay:'2026-12-14',updateType:'model-integration',productArea:'视频',sourceUrl:'https://higgsfield.ai/creator-hub/changelog',semanticSummaryZh:'按故事大纲自动分镜'},
+  {sourceId:'hf',featureName:'旧功能',publisherCalendarDay:'2026-11-25',updateType:'product-update',sourceUrl:'https://higgsfield.ai/creator-hub/changelog'},
+  {sourceId:'lib',featureName:'剪辑器',kind:'new-product-surface',observedAt:'2026-12-17T03:00:00+00:00',updateType:'surface-observation',featureUrl:'https://www.libtv.com/'},
+  {sourceId:'lib',featureName:'基线入口',kind:'baseline-product-surface',observedAt:'2026-12-17T03:00:00+00:00',updateType:'surface-observation'},
+  {sourceId:'rn',featureName:'自家功能',publisherCalendarDay:'2026-12-17',updateType:'product-update'},
+  {sourceId:'hf',featureName:'<img src=x onerror=1>',publisherCalendarDay:'2026-12-16',updateType:'product-update',sourceUrl:'javascript:alert(1)'}]};
+ run('state.appUpdates='+JSON.stringify(app)+';state.modelReleaseData={platformIntegrations:[{brand:"TapNow（海外）",date:"2026-12-18",modelName:"Seed Audio 1.5",summary:"音频模型列表列出",sourceUrl:"https://app.tapnow.ai/tools"}]};render()');
+ let out=node('content').innerHTML;
+ assert.match(out,/竞品功能/);assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/模型接入/);assert.match(out,/<span class="pill">视频<\/span>/);
+ assert.match(out,/2026-12-17 观察到/);assert.match(out,/剪辑器/);assert.match(out,/Seed Audio 1\.5/);assert.match(out,/TapNow 1/);
+ assert.doesNotMatch(out,/旧功能|基线入口|自家功能|<img src=x|javascript:/);
+ assert.match(out,/Flova 0/);assert.match(out,/不代表没有更新/);
+ run("state.releaseWindow='30';render()");out=node('content').innerHTML;assert.match(out,/旧功能/);
+});
+test('model follow page lists verified releases by category with strengths',async()=>{
+ const {run,node,requested}=setup({query:'?view=fresh',now:'2026-12-18T05:00:00Z'});await run('loadData()');
+ assert.deepEqual([...new Set(requested)],['model-releases-30d.json']);
+ const rows=[{modelName:'PixVerse V7',vendor:'PixVerse',category:'video',publishedAt:'2026-12-15',summary:'长镜头可原生生成音频',url:'https://pixverse.ai/en/blog/v7',access:'网页与 API'},
+  {modelName:'Hy Image 3.5',vendor:'腾讯混元',category:'image',publishedAt:'2026-12-17',summary:'图像生成与编辑',url:'https://example.com/hy'},
+  {modelName:'旧模型',vendor:'X',category:'llm',publishedAt:'2026-11-25',summary:'旧',url:'https://example.com/old'},
+  {modelName:'Seed3D 3.0',vendor:'Seed',category:'3d',publishedAt:'2026-12-14',summary:'建模',url:'https://example.com/3d'}];
+ run('state.modelReleases='+JSON.stringify(rows)+';render()');
+ let out=node('content').innerHTML;
+ assert.match(out,/模型上新/);assert.match(out,/视频 1/);assert.match(out,/图片 1/);assert.match(out,/大语言模型 0/);
+ assert.match(out,/PixVerse V7/);assert.match(out,/适合：卡点广告、剧情预告/);assert.match(out,/官方指南/);
+ assert.match(out,/3D 与世界模型/);assert.doesNotMatch(out,/旧模型/);
+ assert.ok(out.indexOf('id="fresh-video"')<out.indexOf('id="fresh-image"')&&out.indexOf('id="fresh-image"')<out.indexOf('id="fresh-audio"')&&out.indexOf('id="fresh-audio"')<out.indexOf('id="fresh-llm"'));
+ run("state.releaseWindow='30';render()");assert.match(node('content').innerHTML,/旧模型/);
 });

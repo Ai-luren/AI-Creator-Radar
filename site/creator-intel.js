@@ -357,3 +357,35 @@ async function readCreatorSources(mode,term,request){
 }
 
 
+// V4.1 follow-up pages: one question per page, reusing loaded snapshots only.
+function followWindowSelect(){var w=state.releaseWindow==='30'?'30':'7';return '<label class="compact-select">范围<select data-release-window aria-label="时间范围"><option value="7" '+(w==='7'?'selected':'')+'>近 7 天</option><option value="30" '+(w==='30'?'selected':'')+'>近 30 天</option></select></label>'}
+function followKinds(text){return [['视频',/视频|video|镜头|运镜|分镜|seedance|kling|可灵|veo|pixverse|happywan|magi/i],['图片',/图片|图像|image|生图|seedream|banana|midjourney|flux/i],['音频',/音频|音效|配音|声音|语音|音乐|audio|voice|music|sfx|tts/i],['3D',/3D|白模|建模/i],['Agent',/agent|skill|mcp|cli|插件|智能体/i]].filter(function(p){return p[1].test(text)}).map(function(p){return p[0]})}
+function followEvents(app,release,days,now){
+ var vendor={},seen={},rows=[];((app||{}).sources||[]).forEach(function(s){vendor[s.id]=s.vendor});
+ var labels={'model-integration':'模型接入','product-release':'版本发布','product-improvement':'优化','surface-observation':'新入口'};
+ ((app||{}).events||[]).forEach(function(e){
+  var dated=chinaDay(e.publisherCalendarDay),day=dated||(/^new-/.test(e.kind||'')?chinaDay(e.observedAt):'');
+  rows.push({brand:vendor[e.sourceId]||'',day:day,observed:!dated,name:e.featureName||'',note:e.semanticSummaryZh||e.summaryZh||'',area:e.productArea||'',type:labels[e.updateType]||'功能更新',url:e.featureUrl||e.sourceUrl});
+ });
+ ((release||{}).platformIntegrations||[]).forEach(function(x){rows.push({brand:String(x.brand||'').replace(/（.*）$/,''),day:chinaDay(x.date),observed:true,name:x.modelName||'',note:x.summary||'',area:'',type:'模型接入',url:x.sourceUrl})});
+ return rows.filter(function(x){var key=x.brand+'|'+x.name.toLowerCase();if(!x.brand||x.brand==='Renoise'||!x.name||!x.day||!withinDays(x.day,days,now)||seen[key])return false;seen[key]=1;return true}).sort(function(a,b){return b.day.localeCompare(a.day)});
+}
+function followCard(x,meta){return '<article class="release-card"><div class="release-meta"><time>'+esc(x.day)+(x.observed?' 观察到':'')+'</time>'+meta+'</div><div class="release-main"><h3>'+esc(x.name)+'</h3>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div><div class="release-actions">'+(x.fit?'<p class="release-access">'+esc(x.fit)+'</p>':'')+(safeUrl(x.url)==='#'?'':'<a href="'+safeUrl(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.link||'官方原文')+' ↗</a>')+'</div></article>'}
+function followSection(id,title,cards,emptyText){var first=cards.slice(0,8),rest=cards.slice(8);return '<section class="topic-section" id="'+id+'"><h2>'+esc(title)+' <small>'+cards.length+' 条</small></h2>'+(cards.length?'<div class="release-grid">'+first.join('')+'</div>'+(rest.length?'<details><summary>其余 '+rest.length+' 条</summary><div class="release-grid">'+rest.join('')+'</div></details>':''):empty(emptyText))+'</section>'}
+function competitorFollowPage(now){
+ var days=state.releaseWindow==='30'?30:7,rows=followEvents(state.appUpdates,state.modelReleaseData,days,now).filter(function(x){return matches(x.brand+' '+x.name+' '+x.note+' '+x.area)});
+ var brands=creatorBrands.competitors.filter(function(b){return b!=='Renoise'});rows.forEach(function(x){if(!brands.includes(x.brand))brands.push(x.brand)});
+ var count=function(b){return rows.filter(function(x){return x.brand===b}).length};
+ var nav='<nav class="topic-index-nav tabs" aria-label="竞品">'+brands.map(function(b,i){return '<a class="tab" href="#follow-'+i+'">'+esc(b)+' '+count(b)+'</a>'}).join('')+'</nav>';
+ var body=brands.map(function(b,i){return followSection('follow-'+i,b,rows.filter(function(x){return x.brand===b}).map(function(x){var kinds=followKinds(x.name+' '+x.area);return followCard(x,'<span class="pill blue">'+esc(x.type)+'</span>'+kinds.map(function(k){return '<span class="pill">'+k+'</span>'}).join(''))}),'近 '+days+' 天没有读到带日期的官方记录；不代表没有更新。')}).join('');
+ return pageHead('竞品功能','别家上了什么功能，哪些可以用现有模型跟进','<span>共 '+rows.length+' 条 · 官方日志与入口观察</span>')+followWindowSelect()+nav+body+'<p class="page-desc">「观察到」是本站首次读到的日期，不是上线日期。完整证据见 <button type="button" class="text-link" data-view="feeds" data-briefing-target="matrix">功能矩阵</button> 和 <button type="button" class="text-link" data-view="topics">更早的历史</button>。</p>';
+}
+function modelFollowPage(now){
+ var days=state.releaseWindow==='30'?30:7,strength={};if(typeof overviewStrengths==='function')overviewStrengths().forEach(function(r){strength[r[0]]=r});
+ var rows=(state.modelReleases||[]).filter(function(x){return x.modelName&&withinDays(x.publishedAt,days,now)&&matches(x.modelName+' '+x.vendor+' '+x.summary)}).sort(function(a,b){return String(b.publishedAt).localeCompare(String(a.publishedAt))});
+ var groups=[['video','视频'],['image','图片'],['audio','音频'],['llm','大语言模型']],other=rows.filter(function(x){return !groups.some(function(g){return categoryFilter(x,g[0])})});
+ var card=function(x){var s=strength[x.modelName];return followCard({day:chinaDay(x.publishedAt),name:x.modelName,note:s?s[2]:x.summary,fit:s&&s[3]?'适合：'+s[3]:x.access,url:s?s[4]:x.url,link:s?s[5]:'官方发布'},'<small class="release-vendor">'+esc(x.vendor||'')+'</small>'+(s?s[1].map(function(t){return '<span class="pill blue">'+esc(t)+'</span>'}).join(''):''))};
+ var nav='<nav class="topic-index-nav tabs" aria-label="模型类别">'+groups.map(function(g){return '<a class="tab" href="#fresh-'+g[0]+'">'+g[1]+' '+rows.filter(function(x){return categoryFilter(x,g[0])}).length+'</a>'}).join('')+'</nav>';
+ var body=groups.map(function(g){return followSection('fresh-'+g[0],g[1],rows.filter(function(x){return categoryFilter(x,g[0])}).map(card),'近 '+days+' 天没有已核实的'+g[1]+'模型发布。')}).join('')+(other.length?followSection('fresh-other','3D 与世界模型',other.map(card),''):'');
+ return pageHead('模型上新','新模型擅长什么，能拿来做什么 demo','<span>共 '+rows.length+' 个 · 仅已核实的正式发布</span>')+followWindowSelect()+nav+body+'<p class="page-desc">玩法与提示词文档见 <button type="button" class="text-link" data-view="practice">案例与教程</button>；全部型号见 <button type="button" class="text-link" data-view="models">模型库</button>。</p>';
+}
