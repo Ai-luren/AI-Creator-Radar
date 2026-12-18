@@ -1853,3 +1853,24 @@ test('Muse model cards show version-specific official access milestones',async()
  assert.match(observed,/首次看到/);
  assert.doesNotMatch(observed,/平台可用|不安全|传闻/);
 });
+
+test('Arena product observations and separate OiiOii source surface without invented launch dates',async()=>{
+ const {run}=setup({query:'?view=feeds&briefing=competitors'});
+ await run('loadAllForTests()');
+ const cfg=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
+ const ids=['libtv-arena-public-observed-20261218','oiioii-arena-public-observed-20261218'];
+ const reviewed=cfg.reviewedObservations.filter(x=>ids.includes(x.id));
+ assert.equal(reviewed.length,2);
+ assert.ok(reviewed.every(x=>x.releaseDate===null));
+ for(const item of reviewed)assert.equal(run(`state.appUpdates.reviewedObservations.some(x=>x.id===${JSON.stringify(item.id)})`),true);
+ const next=JSON.stringify({sources:cfg.sources,events:[],reviewedObservations:reviewed});
+ const rows=JSON.parse(run(`JSON.stringify(competitorBriefRows(${next},[],{},Date.parse('2026-12-18T12:00:00+08:00')))`));
+ assert.equal(rows.length,2);
+ assert.ok(rows.every(x=>x.kind==='产品 / 功能'&&x.proof.includes('非发布日期')));
+ run("setView('rankings',{rankTab:'video'})");
+ await run('ensureViewData()');
+ assert.match(run("creatorArenaReferences('video')"),/id="rank-oiioii"[\s\S]*https:\/\/www\.oiioii\.tv\/arena/);
+ assert.doesNotMatch(run("creatorArenaReferences('image')"),/rank-oiioii/);
+ assert.equal(run("competitorEventType('OiiOii 上线视频模型竞技场')"),'产品 / 功能');
+ assert.equal(run("competitorEventType('可灵登顶 LibTV 模型竞技场')"),'相关报道');
+});

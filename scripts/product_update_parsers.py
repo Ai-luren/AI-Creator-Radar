@@ -396,6 +396,26 @@ def parse_product_surface(page,source):
                 candidates[url]=(old[0],stage)
         for url,(name,stage) in candidates.items():
             add(name,"公开产品入口",url,stage,identity="product-route|"+url)
+    # A competitor's named Arena route is a product surface, not a model or a dated launch.
+    official_host=urlsplit(source["url"]).hostname
+    hosts={official_host}
+    if official_host=="www.oiioii.ai":
+        hosts.add("www.oiioii.tv")
+    for link in parser.links:
+        try:
+            target=urlsplit(urljoin(source["url"],link["href"]))
+            if target.scheme!="https" or target.hostname not in hosts or target.username or target.password or target.port not in (None,443):
+                continue
+        except ValueError:
+            continue
+        route=target.path.rstrip("/")
+        label=" ".join(" ".join([link["label"],*link["parts"]]).split())
+        if (not re.fullmatch(r"/(?:(?:zh|en)/)?(?:arena|model-arena|leaderboard)",route,re.I)
+                or not re.search(r"模型竞技场|模型(?:评测|盲测|对战|排行)榜?|(?:model|video|image) (?:arena|leaderboard)|\b(?:Arena|Model Leaderboards?)\b",label,re.I)
+                or re.search(r"即将|预告|传闻|coming soon|rumou?r",label,re.I)):
+            continue
+        url="https://"+target.hostname+route
+        add("模型竞技场入口","模型竞技场",url,identity="model-arena|"+url)
     if not rows:
         raise ValueError("No explicit named public product capabilities")
     return dict(list(rows.items())[:60 if source["id"]=="flova-model-directory" else 40])

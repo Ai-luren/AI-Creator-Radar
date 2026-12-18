@@ -2,7 +2,7 @@ function rankingSourceNav(view, category){
  if(view!=='video'&&view!=='image')return '';
  var video=view==='video', dates=video?Object.values((category&&category.primaryLeaderboards)||{}).map(function(b){return b.snapshotDate}).filter(Boolean):[category&&category.primaryLeaderboard&&category.primaryLeaderboard.snapshotDate].filter(Boolean);
  var oldDates=[...new Set(dates.map(function(x){return x.slice(0,10)}))].join(' / ')||'未记录';
- var sources=[['rank-higgsfield','Higgsfield · 12月16日'],...(video?[['rank-libtv','LibTV · 12月16日']]:[]),['rank-main-source',(video?'Artificial Analysis':'Arena 文生图')+' · '+oldDates]];
+ var sources=[['rank-higgsfield','Higgsfield · 12月16日'],...(video?[['rank-libtv','LibTV · 12月16日'],['rank-oiioii','OiiOii']]:[]),['rank-main-source',(video?'Artificial Analysis':'Arena 文生图')+' · '+oldDates]];
  if(video)sources.unshift(['rank-blind','Black Swan · 官方盲测']);
  return '<nav class="rank-board-nav" aria-label="跳转到榜单来源"><p><strong>来源：</strong>'+sources.map(function(x){return '<a href="#'+x[0]+'">'+esc(x[1])+'</a>'}).join('　·　')+'</p></nav>';
 }
@@ -28,7 +28,8 @@ function creatorArenaReferences(view){
  return '<section class="rank-board-nav creator-arena-references" aria-label="创作者竞技场对照"><h2>创作者竞技场对照</h2><p>先按同类任务看，不合成总分。题库、投票者和参赛版本不同；刊例价只作为成本参考。</p><div class="rank-video-dual">'+
  '<div id="rank-higgsfield" tabindex="-1" style="scroll-margin-top:72px"><h3>Higgsfield Arena</h3><p>2026-12-16 官方视频总榜快照 · 215,399 票（全榜）</p><p>可看一致性、参考保持、运镜与口型同步；盲测人类偏好。</p><p>'+source('https://higgsfield.ai/arena')+'</p>'+
  '<details><summary>展开原榜名次、分数和票数</summary><p>保留总榜表原序号。限定文生视频的预览条目没有总榜序号；票数不是独立评审人数。</p><div class="rank-table-wrap" role="region" tabindex="0" aria-label="Higgsfield 官方快照"><table class="rank-table"><thead><tr><th scope="col">原榜</th><th scope="col">模型</th><th scope="col">原榜分数</th><th scope="col">胜率</th><th scope="col">对战票数</th></tr></thead><tbody>'+body+'</tbody></table></div></details></div>'+
- '<div id="rank-libtv" tabindex="-1" style="scroll-margin-top:72px"><h3>LibTV Arena</h3><p>2026-12-16 官方视频总榜快照 · 3,956 有效票（平台当时所示）</p><p>可查画面一致性、参考保持、镜头与运镜；声音效果和口型同步不是同一指标。创作者出题、专业创作者双向匿名评审。</p><p>'+source('https://www.libtv.com/arena')+'</p>'+arenaTop(libVideoRows,'LibTV 视频原榜快照')+'</div></div></section>';
+ '<div id="rank-libtv" tabindex="-1" style="scroll-margin-top:72px"><h3>LibTV Arena</h3><p>2026-12-16 官方视频总榜快照 · 3,956 有效票（平台当时所示）</p><p>可查画面一致性、参考保持、镜头与运镜；声音效果和口型同步不是同一指标。创作者出题、专业创作者双向匿名评审。</p><p>'+source('https://www.libtv.com/arena')+'</p>'+arenaTop(libVideoRows,'LibTV 视频原榜快照')+'</div>'+
+ '<div id="rank-oiioii" tabindex="-1" style="scroll-margin-top:72px"><h3>OiiOii 模型竞技场</h3><p>同题比较不同视频模型；可按业务场景选看案例和评分。当前仅提供官方原榜入口，不引用未复核的分数。</p><p>'+source('https://www.oiioii.tv/arena')+'</p></div></div></section>';
 }
 
 // Unified capability leaderboard presentation; no new score or ranking calculation.

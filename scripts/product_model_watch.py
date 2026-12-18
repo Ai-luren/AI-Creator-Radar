@@ -216,6 +216,15 @@ def product_query_lane(title,term):
     brand=r"(?<![A-Za-z0-9])"+re.escape(term)+r"(?![A-Za-z0-9])"
     if re.search(r"测评|实测|评测|教程|提示词|案例|体验|折扣|优惠|黑五|促销|抽奖|discount|coupon|black friday|review|tutorial|giveaway|hands[- ]on",title,re.I):
         return None
+    arena=r"(?:视频|图像)?模型竞技场|(?:model|video|image) arena|\barena\b"
+    if re.search(arena,title,re.I):
+        action=r"上线|推出|发布|开放|开启公测|launch(?:es|ed)?|introduc(?:es|ed)|goes live|now live|opens?(?: public beta)?"
+        noun=r"(?:"+arena+r")"
+        if re.search(r"^"+brand+r"\s*(?:正式|现已|宣布)?\s*(?:(?:"+action+r")\s*"+noun+r"|"+noun+r"\s*(?:正式|现已)?\s*(?:"+action+r"))",title,re.I) and not re.search(r"传闻|爆料|疑似|猜测|即将|预告|coming soon|rumou?r|leak",title,re.I):
+            return "productFeature"
+        # Do not let posts about a winner or an anonymous entrant claim an Arena launch.
+        if not re.search(r"接入|上架|available on|integrated into",title,re.I):
+            return None
     # Exclude content premieres, jobs, corporate deals, and tool comparisons.
     if re.search(r"短片|短剧|动画片|影片|作品|电影|预告片|招聘|融资|收购|对比|vs\.?\b|comparison|funding|acquisition",title,re.I) and not re.search(r"新功能|新增|功能上线|模型接入|feature update|now supports",title,re.I):
         return None

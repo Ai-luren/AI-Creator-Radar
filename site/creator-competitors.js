@@ -3,8 +3,13 @@
 var competitorSites={Higgsfield:'https://higgsfield.ai/',LibTV:'https://www.liblib.tv/',TapNow:'https://tapnow.ai/',OiiOii:'https://www.oiioii.ai/zh/',Flova:'https://www.flova.ai/',ShotLab:'https://aigc.xinpianchang.com/',Updream:'https://www.updream.cn/',Renoise:'https://renoise.tv/'};
 function productDatedEvent(e){return !!e&&['first-party-product-changelog','first-party-plugin-release','first-party-developer-change'].includes(e.claimType)}
 function productEventProof(e){return e.claimType==='first-party-developer-change'?'官方开发生态合并':e.claimType==='first-party-plugin-release'?(e.publisherLabel==='官方 GitHub Release'?'官方 GitHub Release':'官方插件发布提交'):'官方日志'}
+function arenaLaunchHeadline(title){
+ var t=String(title||'');
+ return !/传闻|爆料|疑似|即将|预告|coming soon|rumou?r|leak/i.test(t)&&/(?:上线|推出|发布|开放|launch(?:es|ed)?|introduc(?:es|ed))\s*(?:(?:视频|图像)?模型竞技场|(?:model|video|image) arena|Arena\b)|(?:模型竞技场|\bArena)\s*(?:正式|现已)?\s*(?:上线|开放|开启公测|goes live|now live)/i.test(t);
+}
 function competitorEventType(title){
  var v=String(title||'');
+ if(arenaLaunchHeadline(v))return '产品 / 功能';
  if(/已下架|正式下架|即将下架|计划下架|停止服务|停止支持|不再提供|\b(?:will be retired|has been retired|is discontinued|will be discontinued|end of support)\b/i.test(v)&&!/是否|会不会|可能|风险|如果|传闻|\?|？/.test(v))return '下架 / 停服通知';
  if(/融资|投资轮|募资|funding|raises?|series [a-f]\b/i.test(v))return '融资 / 公司动态';
  if(/宣传片|官方演示|宣传|预告|showcase|trailer|demo/i.test(v))return '宣发 / 演示';
@@ -38,6 +43,7 @@ function competitorUnselectedLead(item,brand,social){
  if(!item||!item.publishedAt||!creatorOriginalUrl((item.links||{}).original))return false;
  var title=String(item.title||'');
  if(/折扣|优惠|黑五|促销|赠送|抽奖|积分|价格|discount|coupon|black friday|giveaway|pricing/i.test(title))return false;
+ if(creatorSubject(title,brand)&&arenaLaunchHeadline(title))return true;
  var official=competitorOfficialXLead(item,social||{});
  if(official&&official.brand===brand)return true;
  return (creatorSubject(title,brand)||creatorIntegrationTarget(title,brand))&&
@@ -112,7 +118,8 @@ function competitorBriefRows(app,reports,social,now){
   }else if(e.claimType==='first-party-visible-label'&&e.kind==='new-visible-label'&&firstPartyProducts.includes(brand)){
    add(brand,e.modelName,e.observedAt,'模型可见',e.sourceUrl,'官网入口变化 · 非发布日期',{modelName:e.modelName});
   }else if(e.claimType==='first-party-product-surface'&&e.kind==='new-product-surface'){
-   if(e.surfaceStage!=='catalog-listed')add(brand,e.featureName,e.observedAt,competitorEventType(e.featureName),e.featureUrl||e.sourceUrl,'官网入口变化 · 非发布日期');
+   var arena=e.productArea==='模型竞技场',url=e.featureUrl||e.sourceUrl,known=arena&&(app.reviewedObservations||[]).some(function(r){return r.brand===brand&&newsUrlKey(r.sourceUrl)===newsUrlKey(url)&&withinDays(r.observedOn,30,new Date(now))});
+   if(!known&&e.surfaceStage!=='catalog-listed')add(brand,e.featureName,e.observedAt,arena?'产品 / 功能':competitorEventType(e.featureName),url,'官网入口变化 · 非发布日期');
   }
  });
  // Public model labels from a migration/baseline are not a product launch.
@@ -138,7 +145,8 @@ function competitorBriefRows(app,reports,social,now){
   if(reviewedProductHistoryClaim(e)||productCapabilityClaim(e))return;
   var s=sources.find(function(x){return x.id===e.sourceId}),brand=e.brand||(s&&s.vendor==='字节跳动'&&/^jimeng/.test(s.id)?'即梦':s&&s.vendor);
   if(!brand)return;
-  add(brand,e.title,e.releaseDate||e.observedOn,e.kind,e.sourceUrl,e.releaseDate?(e.observationMethod==='官方文章发布日期'?'官方文章':'官方文档所述日期'):'官网人工观察 · 非发布日期',{modelName:e.modelName||'',note:e.note||''});
+  var corroboration=e.observationMethod==='官方竞技场页面'&&creatorOriginalUrl(e.verificationUrl);
+  add(brand,e.title,e.releaseDate||e.observedOn,e.kind,e.sourceUrl,e.releaseDate?(e.observationMethod==='官方文章发布日期'?'官方文章':'官方文档所述日期'):'官网人工观察 · 非发布日期',{modelName:e.modelName||'',note:e.note||'',...(corroboration?{alternates:[{proof:'媒体报道 · 日期参考',url:corroboration}]}:{})});
  });
  (app.modelWatchSharedLeads||[]).forEach(function(e){
   if(e.claimType!=='aggregate-model-watch-lead'||!withinDays(e.reportPublishedAt,7,new Date(now)))return;
@@ -150,7 +158,7 @@ function competitorBriefRows(app,reports,social,now){
   var official=!r.story&&competitorOfficialXLead(x,social);
   if(official){
    var kind=competitorEventType(x.title);
-   if(/预告|内测|\b(?:preview|beta|coming soon)\b/i.test(x.title))kind='预告 / 内测';
+   if(!arenaLaunchHeadline(x.title)&&/预告|内测|\b(?:preview|beta|coming soon)\b/i.test(x.title))kind='预告 / 内测';
    else if(/下架|停用|\b(?:deprecat\w*|discontinu\w*)\b/i.test(x.title))kind='模型 / 功能停用线索';
    else if(kind==='模型接入')kind='模型接入 / 宣发';
    else if(kind==='相关报道')kind='官方产品宣发线索';
