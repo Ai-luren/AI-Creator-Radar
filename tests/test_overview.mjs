@@ -1980,6 +1980,28 @@ test('TapNow official social feed posts appear as attributed leads, not release 
  assert.ok(rows.every(x=>x.proof==='官方社媒原帖'));
 });
 
+test('TapNow page shows 8-30 day official social records separately from the weekly feed',async()=>{
+ const {run}=setup({now:'2026-12-18T16:00:00+08:00'});
+ await run('loadAllForTests()');
+ const app={
+  sources:[
+   {id:'tapnow-youtube-official',vendor:'TapNow',role:'competitor',type:'product-discovery-feed',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCJseBI5X3K2D59uPGUMuJlg',status:'observed',lastSuccessAt:'2026-12-18T06:00:00Z'},
+   {id:'tapnow-bilibili-official',vendor:'TapNow',role:'competitor',type:'product-discovery-feed',url:'https://rsshub.app/bilibili/user/video/492667734/0',status:'observed',lastSuccessAt:'2026-12-18T06:00:00Z'}
+  ],
+  events:[
+   {id:'yt-preview',sourceId:'tapnow-youtube-official',claimType:'first-party-social-post',featureName:'It Starts with a Seed | Kling 4.5 Preview on TapNow',publisherCalendarDay:'2026-12-17',sourceUrl:'https://www.youtube.com/watch?v=abcdefghijk',socialPlatform:'YouTube',publisherLabel:'官方 YouTube 账号',updateType:'model-integration-preview',summaryZh:'官方频道发布模型预览演示；不代表正式开放。',releaseDate:null},
+   {id:'bili-launch',sourceId:'tapnow-bilibili-official',claimType:'first-party-social-post',featureName:'TapNow 正式上线 MiniMax M4',publisherCalendarDay:'2026-12-18',sourceUrl:'https://www.bilibili.com/video/BV1uT1QzbEdZ/',socialPlatform:'B站',publisherLabel:'官方 B站 账号',updateType:'model-integration',summaryZh:'官方账号发布模型接入或上线宣传；只记录社媒发帖日，不推断正式全量开放。',releaseDate:null},
+   {id:'yt-seed-audio',sourceId:'tapnow-youtube-official',claimType:'first-party-social-post',featureName:'Give Your Video a Voice with SeedAudio 1.5 | TapNow CreativeOS 2.0',publisherCalendarDay:'2026-12-05',sourceUrl:'https://www.youtube.com/watch?v=lmnopqrstuv',socialPlatform:'YouTube',publisherLabel:'官方 YouTube 账号',updateType:'model-integration',summaryZh:'官方账号发布模型接入演示；社媒发帖日不等于正式上线日期。',releaseDate:null}
+  ]
+ };
+ run('state.appUpdates='+JSON.stringify(app)+';state.social={brands:[]};');
+ const markup=run('competitorBriefPage("","",[],Date.parse("2026-12-18T16:00:00+08:00"),"TapNow",{})');
+ assert.match(markup,/TapNow · 近7天动态/);
+ assert.match(markup,/近8–30天补充线索/);
+ assert.match(markup,/SeedAudio 1\.5/);
+ assert.match(markup,/接入模型 · 官方宣发/);
+});
+
 test('competitor tabs show only the selected vendor and all verified records from the past seven calendar days',async()=>{
  const {run,node}=setup({query:'?view=feeds&briefing=competitors&brand=OiiOii',now:'2026-12-18T06:00:00Z'});
  await run('loadAllForTests()');
