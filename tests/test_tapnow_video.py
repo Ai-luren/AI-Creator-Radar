@@ -47,3 +47,10 @@ class TapNowVideoTest(unittest.TestCase):
         self.assertEqual(event["kind"],"first-party-product-video")
         self.assertEqual(event["sourceId"],"tapnow-youtube")
         self.assertEqual(result["sources"][0]["status"],"observed")
+
+    def test_live_channel_prefix(self):
+        # YouTube omits UC at feed level but retains it in entries.
+        raw=feed("GPT 6.3 Astra on TapNow | From Code to Video")
+        short=raw.replace(CHANNEL.encode(),CHANNEL[2:].encode(),1)
+        self.assertEqual(len(parse_product_discovery_feed(short,SOURCE,NOW)),1)
+        self.assertFalse(parse_product_discovery_feed(short.replace(CHANNEL.encode(),CHANNEL[2:].encode()),SOURCE,NOW))

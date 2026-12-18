@@ -392,7 +392,7 @@ DISCOVERY_BRANDS=MODEL_WATCH_BRANDS
 def parse_tapnow_videos(root,now):
     atom="{http://www.w3.org/2005/Atom}"
     yt="{http://www.youtube.com/xml/schemas/2015}"
-    if root.tag!=atom+"feed" or root.findtext(yt+"channelId")!=TAPNOW_CHANNEL:
+    if root.tag!=atom+"feed" or root.findtext(yt+"channelId") not in {TAPNOW_CHANNEL,TAPNOW_CHANNEL[2:]}:
         raise ValueError("Unexpected TapNow channel")
     rows={}
     for entry in root.findall(atom+"entry")[:100]:
@@ -402,7 +402,7 @@ def parse_tapnow_videos(root,now):
         title=" ".join(entry.findtext(atom+"title","").split())
         if not 4<=len(title)<=200 or re.search(r"giveaway|discount|coupon|black friday|contest|优惠|折扣",title,re.I):
             continue
-        if not re.search(r"seed[\s-]*audio|creative\s*os|animation\s*studio|happy\s*wan|kling|workflow|introduc\w*|launch\w*|new feature|now available|integration|工作流|上线|接入|上新",title,re.I):
+        if not re.search(r"seed[\s-]*audio|creative\s*os|animation\s*studio|happy\s*wan|kling|on\s+tapnow\b|workflow|introduc\w*|launch\w*|new feature|now available|integration|工作流|上线|接入|上新",title,re.I):
             continue
         try:
             published=datetime.fromisoformat(entry.findtext(atom+"published","").replace("Z","+00:00"))
