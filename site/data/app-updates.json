@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-18T05:17:53+00:00",
+  "checkedAt": "2026-12-18T06:03:48+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -5107,8 +5107,7 @@
         "status": "awaiting-aggregate",
         "missingLanes": []
       },
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "skipReason": "interval-cooldown"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "higgsfield-home",
@@ -6548,8 +6547,7 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-18T08:03:06.164271+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "skipReason": "interval-cooldown"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "recraft-official-announcements",
@@ -8239,14 +8237,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-18T05:17:53+00:00",
       "lastSuccessAt": "2026-12-18T05:17:53+00:00",
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-18T11:17:53.722914+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-cn",
@@ -8262,9 +8259,10 @@
       "lastSuccessAt": null,
       "status": "probe-unavailable",
       "error": "ValueError: TapNow domestic Seed Audio 1.5 model page not readable",
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 2,
-      "nextAttemptAt": "2026-12-25T05:17:53.722914+00:00"
+      "nextAttemptAt": "2026-12-25T05:17:53.722914+00:00",
+      "skipReason": "source-circuit-open"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-global",
@@ -8280,9 +8278,10 @@
       "lastSuccessAt": null,
       "status": "probe-unavailable",
       "error": "ValueError: TapNow global Seed Audio 1.5 model list not readable",
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 2,
-      "nextAttemptAt": "2026-12-25T05:17:53.722914+00:00"
+      "nextAttemptAt": "2026-12-25T05:17:53.722914+00:00",
+      "skipReason": "source-circuit-open"
     },
     {
       "id": "tapnow-seed-audio-1-5-studio",
@@ -8297,9 +8296,10 @@
       "lastSuccessAt": null,
       "status": "probe-unavailable",
       "error": "ValueError: TapNow Seed Audio 1.5 Studio detail page not readable",
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 2,
-      "nextAttemptAt": "2026-12-25T05:17:53.722914+00:00"
+      "nextAttemptAt": "2026-12-25T05:17:53.722914+00:00",
+      "skipReason": "source-circuit-open"
     },
     {
       "id": "updream-home",
@@ -8346,7 +8346,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-18T05:17:53+00:00",
+    "checkedAt": "2026-12-18T06:03:48+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9287,27 +9287,27 @@
         "category": "ai-products",
         "provider": "AIHOT",
         "priority": 20,
-        "lastAttemptAt": "2026-12-15T03:47:53+00:00",
+        "lastAttemptAt": "2026-12-18T06:03:48+00:00",
         "counts": {
-          "items": 4,
-          "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 4,
+          "items": 15,
+          "wechatOriginalLinks": 1,
+          "otherOriginalLinks": 14,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 4,
+          "exactTitleMatches": 5,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-15T03:47:53+00:00",
+        "countsObservedAt": "2026-12-18T06:03:48+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-15T03:47:53+00:00",
+        "lastSuccessAt": "2026-12-18T06:03:48+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-16T03:47:53.425310+00:00",
+        "nextAttemptAt": "2026-12-19T06:03:48.907418+00:00",
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-314c38ac4ea16bc7\""
+        "etag": "W/\"v1-items-64b634db6820ca65\""
       },
       {
         "id": "hailuo-products-aihot",
@@ -9520,7 +9520,7 @@
         "modelVersionId": "pixverse-v7",
         "publisherCalendarDay": "2026-12-15",
         "queuedAt": "2026-12-16T02:46:42+00:00",
-        "lastAttemptAt": "2026-12-17T17:33:09+00:00",
+        "lastAttemptAt": "2026-12-18T06:03:48+00:00",
         "counts": {
           "items": 9,
           "wechatOriginalLinks": 6,
@@ -9547,11 +9547,11 @@
         },
         "countsObservedAt": "2026-12-17T17:33:09+00:00",
         "queryLaneVersion": 3,
-        "status": "observed",
+        "status": "unchanged",
         "etag": "W/\"v1-items-60e7179f7a704cc6\"",
-        "lastSuccessAt": "2026-12-17T17:33:09+00:00",
+        "lastSuccessAt": "2026-12-18T06:03:48+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-18T05:33:09.024363+00:00"
+        "nextAttemptAt": "2026-12-18T18:03:48.907418+00:00"
       },
       {
         "id": "model-watch-48444809857ecdc3c286-aihot",
@@ -9683,26 +9683,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-18T05:17:53+00:00",
-      "nextAttemptAt": "2026-12-18T05:42:53.722914+00:00"
+      "lastSuccessAt": "2026-12-18T06:03:48+00:00",
+      "nextAttemptAt": "2026-12-18T06:28:48.907418+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 4,
-        "error": "HTTPError",
-        "lastSuccessAt": "2026-12-17T12:18:05+00:00",
-        "nextAttemptAt": "2026-12-18T05:33:25.006600+00:00",
-        "errorCode": "server-error",
-        "httpStatus": 522
+        "consecutiveFailures": 0,
+        "error": null,
+        "lastSuccessAt": "2026-12-18T06:03:48+00:00",
+        "nextAttemptAt": "2026-12-18T06:28:48.907418+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-18T05:17:53+00:00",
-        "nextAttemptAt": "2026-12-18T05:42:53.722914+00:00"
+        "lastSuccessAt": "2026-12-18T06:03:48+00:00",
+        "nextAttemptAt": "2026-12-18T06:28:48.907418+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -19689,7 +19687,7 @@
   ],
   "summary": {
     "configuredSources": 42,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 24,
     "listedModels": 0,
     "reviewedObservations": 48
@@ -19697,14 +19695,12 @@
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "awaiting-aggregate": 2,
-      "interval-cooldown": 18,
+      "awaiting-aggregate": 5,
+      "interval-cooldown": 16,
       "navigation-only": 14,
-      "read-failed": 3,
-      "read-success": 1,
-      "source-circuit-open": 4
+      "source-circuit-open": 7
     },
-    "attemptedDirectSources": 4,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -19713,7 +19709,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-18T05:18:03+00:00",
+    "checkedAt": "2026-12-18T06:03:58+00:00",
     "window": "7d",
     "sources": [
       {
@@ -19727,8 +19723,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-18T05:17:33+00:00",
-        "itemsValidatedAt": "2026-12-18T05:17:33+00:00",
+        "fetchedAt": "2026-12-18T06:03:05+00:00",
+        "itemsValidatedAt": "2026-12-18T06:03:05+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
