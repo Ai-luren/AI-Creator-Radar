@@ -28,7 +28,8 @@ PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https
                   "flova-agent-docs":"https://www.flova.ai/en/agent-mcp/",
                   "flova-model-directory":"https://www.flova.ai/en/docs/features/generation/models/",
                   "oiioii-agent-home":"https://www.oiioii.ai/",
-                  "renoise-features":"https://renoise.ai/features"}
+                  "renoise-features":"https://renoise.ai/features",
+                  "renoise-cutting-room-guide":"https://renoise.tv/features/ai-video-editor"}
 LIBTV_PLUGIN_REPO="https://github.com/liblib-ai/marketplace"
 LIBTV_PLUGIN_API="https://api.github.com/repos/liblib-ai/marketplace/commits?sha=main&per_page=30"
 HIGGS_SKILLS_REPO="https://github.com/higgsfield-ai/skills"
@@ -270,6 +271,10 @@ def parse_product_surface(page,source):
             add("Flova 官方 Agent 插件 / MCP / Skills","公开开发生态",source["url"])
         if "Flova CLI" in text and "cli.flova.ai" in text:
             add("Flova CLI","公开开发生态",source["url"])
+    elif source["id"]=="renoise-cutting-room-guide":
+        if not all(re.search(pattern,text,re.I) for pattern in (r"AI Video Editor",r"Cutting Room",r"timeline",r"Renoise")):
+            raise ValueError("Renoise official editor guide not readable")
+        add("Cutting Room","剪辑工作流",source["url"])
     elif source["id"]=="renoise-features":
         if "Renoise Features" not in text or "Core Features" not in text or "Video Tools" not in text:
             raise ValueError("Renoise feature directory not readable")

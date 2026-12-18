@@ -934,7 +934,7 @@ test('official GitHub plugin releases are one shared dated product event, never 
  run('state.appUpdates='+JSON.stringify(app)+';render()');
  assert.match(node('content').innerHTML,/LibTV Codex 插件 1\.1\.0/);assert.match(node('content').innerHTML,/官方插件发布提交/);
  const rows=JSON.parse(run('JSON.stringify(competitorBriefRows(state.appUpdates,[],{},Date.now()))'));
- assert.equal(rows[0].proof,'官方插件发布提交');assert.equal(rows[0].kind,'产品发布');
+ assert.equal(rows[0].proof,'官方插件发布提交');assert.equal(rows[0].kind,'插件更新');
  const matrix=JSON.parse(run('JSON.stringify(competitorMatrixRows(state.appUpdates,Date.now(),[]))'));
  assert.ok(matrix[0].dimensions.includes('plugin'));assert.equal(matrix[0].kind,'官方插件发布提交');
  run("setView('today',{releaseMode:'apps'})");await run('ensureViewData()');assert.match(node('content').innerHTML,/LibTV Codex 插件 1\.1\.0/);
@@ -1893,4 +1893,31 @@ test('competitor tabs show only the selected vendor and all verified records fro
  run("applyRoute('?view=feeds&briefing=competitors&brand=bogus');render()");
  assert.match(node('content').innerHTML,/近7天厂商动态/);
  assert.doesNotMatch(run('routeQuery()'),/brand=/);
+});
+
+test('weekly views retain official plugin notes and platform-specific Muse integrations without mixing them with vendor release',async()=>{
+ const date='2026-12-18T05:00:00Z';
+ const {run,node}=setup({query:'?view=feeds&briefing=competitors&brand=Higgsfield',now:date});
+ await run('loadAllForTests()');
+ const plugin=(sourceId,featureName,sourceUrl,publisherCalendarDay)=>({sourceId,featureName,sourceUrl,publisherCalendarDay,claimType:'first-party-plugin-release',publisherLabel:'官方 GitHub Release',updateType:'product-feature'});
+ const app={sources:[{id:'renoise-plugin-releases',vendor:'Renoise'},{id:'shotlab-cli-releases',vendor:'ShotLab'}],events:[
+  plugin('renoise-plugin-releases','Renoise Agent 插件 1.39.0','https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.39.0','2026-12-15'),
+  plugin('shotlab-cli-releases','ShotLab CLI / Skill 1.0.18','https://github.com/rumtime/shotlab-cli/releases/tag/v1.0.18','2026-12-17')],
+  reviewedObservations:[{brand:'Renoise',title:'Cutting Room · Agent 多轨剪辑',kind:'产品 / 功能',observedOn:'2026-12-18',releaseDate:null,sourceUrl:'https://renoise.tv/features/ai-video-editor'}]};
+ const access=['video','image'].map(k=>({brand:'Higgsfield',date:'2026-12-16',modelFamilyId:'muse-'+k,modelVersionId:'muse-'+k+'-2',modelName:'Muse '+(k==='video'?'Video':'Image')+' 2',sourceUrl:'https://higgsfield.ai/zh/blog/muse-2-0-on-higgsfield'}));
+ run('state.appUpdates='+JSON.stringify(app)+';state.modelReleaseData.platformIntegrations='+JSON.stringify(access)+';render()');
+ const html=node('content').innerHTML;
+ for(const name of ['Muse Video 2','Muse Image 2'])assert.match(html,new RegExp(name));
+ assert.match(html,/官方平台公告/);
+ assert.match(html,/https:\/\/higgsfield\.ai\/zh\/blog\/muse-2-0-on-higgsfield/);
+ assert.doesNotMatch(html,/Meta Research 官宣|fal API/);
+ run("applyRoute('?view=feeds&briefing=competitors&brand=Renoise');render()");
+ assert.match(node('content').innerHTML,/Renoise Agent 插件 1\.39\.0/);
+ assert.match(node('content').innerHTML,/插件更新 · 官方 GitHub Release/);
+ assert.match(node('content').innerHTML,/Cutting Room/);
+ assert.doesNotMatch(node('content').innerHTML,/Muse Video 2|Muse Image 2/);
+ run("applyRoute('?view=feeds&briefing=competitors&brand=ShotLab');render()");
+ assert.match(node('content').innerHTML,/1\.0\.18/);
+ const synth=run("JSON.stringify(verifiedCompetitorFacts(competitorBriefRows({sources:[],events:[]},[],{},Date.parse('"+date+"'),[{brand:'Higgsfield',modelFamilyId:'bad',modelVersionId:'bad-2',modelName:'Fake',date:'2026-12-16',sourceUrl:'https://example.org/fake'}])))");
+ assert.doesNotMatch(synth,/Fake/);
 });
