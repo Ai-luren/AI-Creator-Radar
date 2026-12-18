@@ -9,6 +9,9 @@ function arenaLaunchHeadline(title){
 }
 function competitorKindLabel(kind){
  if(kind==='模型接入')return '接入模型';
+ if(kind==='模型接入 / 宣发')return '接入模型 · 官方宣发';
+ if(kind==='预告 / 内测')return '接入模型 · 预告';
+ if(kind==='新功能 / 演示')return '新功能 · 官方演示';
  if(kind==='产品 / 功能')return '新功能';
  if(kind==='竞技场 / 榜单')return '竞技场与榜单';
  return kind;
@@ -115,7 +118,11 @@ function competitorBriefRows(app,reports,social,now,integrations){
   var s=sources.find(function(x){return x.id===e.sourceId}),brand=s&&(s.vendor==='字节跳动'&&/^jimeng/.test(s.id)?'即梦':s.vendor||(s.id==='higgsfield-changelog'?'Higgsfield':''));
   if(e.claimType==='external-product-report'){
    if(s&&s.role==='discovery'&&withinDays(e.reportPublishedAt,7,new Date(now)))add(e.reportedBrand,e.featureName,e.reportPublishedAt,'第三方产品线索',e.sourceUrl,'第三方报道日期 · 非上线日期',{note:'独立来源补缺，需交叉确认事件实际日期。'});
-  }else if(productDatedEvent(e)){
+  }else if(e.claimType==='first-party-social-post'){
+    var socialKinds={'model-integration-preview':'预告 / 内测','model-integration':'模型接入 / 宣发','product-feature':'新功能 / 演示','product-promo':'宣发 / 演示'};
+    var socialNote=[e.publisherLabel||('官方 '+(e.socialPlatform||'社媒')+' 账号'),e.summaryZh||'官方账号发布产品相关内容。','社媒发布日期不等于产品或模型上线日期。'].join('；');
+    add(brand,e.featureName,e.publisherCalendarDay||e.publishedAt,socialKinds[e.updateType]||'宣发 / 演示',e.sourceUrl,'官方社媒原帖',{modelName:e.modelName||'',socialPlatform:e.socialPlatform||'',note:socialNote});
+   }else if(productDatedEvent(e)){
    var kinds={'model-integration':'模型接入','product-feature':'新功能','product-release':'产品发布','product-improvement':'能力改进','product-update':'功能更新'};
    var description=productReadingSummary(e,typeof state!=='undefined'?state.models:[]),analysis=productDesignHypothesis(app,e,brand,description,now);
    add(brand,e.featureName,e.publisherCalendarDay,e.claimType==='first-party-plugin-release'?'插件更新':kinds[e.updateType]||'官方产品更新',e.sourceUrl,productEventProof(e),{modelName:e.updateType==='model-integration'?e.featureName:'',note:description,designAnalysis:analysis,researchTask:competitorResearchTask(e,brand,description,analysis,now)});
@@ -419,9 +426,11 @@ function competitorBriefPage(head,toolbar,reports,now,term,diagnostics){
  function recentFor(brand){return filtered.filter(function(r){return r.brand===brand&&withinDays(r.day,7,new Date(now))})}
  function hasRecentFacts(brand){return all.some(function(r){return r.brand===brand&&withinDays(r.day,7,new Date(now))})}
  if(term){
-  var week=recentFor(term),start=chinaDay(new Date(now-6*86400000)),end=chinaDay(new Date(now)),url=competitorBrandUrl(app,term);
+  var week=recentFor(term),older=filtered.filter(function(r){return r.brand===term&&withinDays(r.day,30,new Date(now))&&!withinDays(r.day,7,new Date(now))}),start=chinaDay(new Date(now-6*86400000)),end=chinaDay(new Date(now)),url=competitorBrandUrl(app,term);
+  var olderMarkup=older.length?'<div class="vendor-week-older"><div class="section-head"><div><h3>近8–30天补充线索</h3><p>较早的记录单独展示，不计入近7天动态数量。</p></div><span class="head-meta">'+older.length+' 条</span></div>'+older.map(event).join('')+'</div>':'';
   return head+toolbar+'<section class="competitor-brand-section overview-panel vendor-week" aria-labelledby="vendorWeekTitle"><div class="section-head"><div><h2 id="vendorWeekTitle">'+esc(term)+' · 近7天动态</h2><p>'+esc(start.slice(5)+' 至 '+end.slice(5))+'</p></div><span class="head-meta">'+week.length+' 条已核实动态 · '+creatorLink(url,'官网')+'</span></div>'+
   (week.map(event).join('')||'<p class="overview-empty">近7天没有可确认的动态；不代表该平台没更新。</p>')+
+  olderMarkup+
   '<details class="source-health"><summary>数据与信源</summary>'+competitorSourceReadMarkup(app,term,now,hasRecentFacts(term))+creatorCoverageMarkup('competitors',term)+creatorOfficialMarkup(now,term)+'</details></section>';
  }
  var traceRows=competitorModelTrace(term?filtered:all.filter(function(r){return matches([r.brand,r.title,r.kind,r.note].join(' '))}),state.modelReleases||[],now);
