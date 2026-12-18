@@ -1075,11 +1075,11 @@ class AlternativeProductSourcesTests(unittest.TestCase):
         wrong_channel=atom.replace(b"UCJseBI5X3K2D59uPGUMuJlg",b"UC0000000000000000000000")
         self.assertEqual(parse_product_discovery_feed(wrong_channel,youtube,now),{})
         bilibili=sources["tapnow-bilibili-official"]
-        rss=b"""<rss version="2.0"><channel><title>TapNow</title><item>
+        rss="""<rss version="2.0"><channel><title>TapNow</title><item>
           <title>TapNow 全球首发上线 Kling 4.5 Preview！</title>
           <pubDate>Thu, 17 Dec 2026 10:00:00 GMT</pubDate>
           <link>https://www.bilibili.com/video/BV1uT1QzbEdZ/</link><author>TapNow</author>
-        </item></channel></rss>"""
+        </item></channel></rss>""".encode("utf-8")
         bili_rows=parse_product_discovery_feed(rss,bilibili,now)
         self.assertEqual(len(bili_rows),1)
         bili=next(iter(bili_rows.values()))
