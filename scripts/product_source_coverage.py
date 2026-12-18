@@ -594,13 +594,34 @@ def competitor_gap_diagnostics(config,result,now):
         sources=[s for s in result.get("sources",[]) if s.get("vendor")==brand or brand=="即梦" and s.get("vendor")=="字节跳动" and str(s.get("id","")).startswith("jimeng")]
         readable=[s for s in sources if s.get("type")!="navigation-only" and s.get("role")!="discovery"]
         successful=[s for s in readable if (stamp:=parse_stamp(s.get("lastSuccessAt"))) and now-timedelta(days=1)<=stamp<=now and s.get("status")=="observed"]
+        old_logs=[]
+        for source in successful:
+            if source.get("type") != "dated-changelog":
+                continue
+            entries=[e for e in (source.get("entries") or {}).values()
+                     if e.get("visibleInLatestRead") is not False]
+            dated=[e["publisherCalendarDay"] for e in entries
+                   if isinstance(e.get("publisherCalendarDay"), str)
+                   and (age:=release_calendar_age(e["publisherCalendarDay"],now)) is not None and age>=0]
+            if not dated:
+                continue
+            latest=max(dated)
+            # A month-only heading may supersede the last precise date.
+            if any(isinstance(e.get("publisherCalendarMonth"), str)
+                   and re.fullmatch(r"\d{4}-(?:0[1-9]|1[0-2])",e["publisherCalendarMonth"])
+                   and latest[:7] <= e["publisherCalendarMonth"] <= today[:7] for e in entries):
+                continue
+            if release_calendar_age(latest,now) >= 30:
+                old_logs.append({"sourceId":source["id"],"latestPublishedDay":latest})
         qrows=[q for q in queries if not q.get("modelWatch") and q.get("term")==brand]
         fresh=[q for q in qrows if q.get("status") in {"observed","unchanged"} and (stamp:=parse_stamp(q.get("lastSuccessAt"))) and now-timedelta(days=1)<=stamp<=now]
         gaps=[]
         if not readable:gaps.append("official-source-missing")
         elif not successful:gaps.append("official-read-stale-or-unavailable")
+        if old_logs:gaps.append("official-changelog-content-old")
         if not qrows:gaps.append("aggregate-query-missing")
         elif {q.get("provider","AIPick") for q in fresh}!={"AIHOT","AIPick"}:gaps.append("aggregate-query-incomplete")
         if fresh and not any((q.get("counts") or {}).get(k,0)>0 for q in fresh for k in ("selectedProductFeatures","selectedModelIntegrations","selectedCreatorSignals")):gaps.append("no-relevant-aggregate-sample")
-        rows.append({"brand":brand,"readableOfficialSources":len(readable),"freshOfficialReads":len(successful),"configuredQueries":len(qrows),"freshAggregateProviders":sorted({q.get("provider","AIPick") for q in fresh}),"gaps":gaps})
+        rows.append({"brand":brand,"readableOfficialSources":len(readable),"freshOfficialReads":len(successful),"configuredQueries":len(qrows),"freshAggregateProviders":sorted({q.get("provider","AIPick") for q in fresh}),"gaps":gaps,
+                     **({"oldOfficialChangelogs":old_logs} if old_logs else {})})
     return {"day":today,"brands":rows,"policy":"Source/query health sample only; not independent event recall, not evidence that no update exists."}

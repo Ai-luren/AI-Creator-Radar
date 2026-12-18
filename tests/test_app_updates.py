@@ -1,6 +1,7 @@
 import unittest
 from datetime import datetime, timedelta, timezone
 from scripts.collect_app_updates import parse_surface,collect
+from scripts.product_source_coverage import competitor_gap_diagnostics
 
 class AppUpdatesTests(unittest.TestCase):
     def setUp(self):
@@ -12,6 +13,26 @@ class AppUpdatesTests(unittest.TestCase):
     def run_collect(self,old=None,hours=0,page=None):
         return collect(self.cfg,old or {},self.now+timedelta(hours=hours),
                        lambda _:parse_surface(self.page if page is None else page,self.spec))
+    def test_readable_changelog_does_not_mask_old_content(self):
+        now=datetime(2026,12,18,8,tzinfo=timezone.utc)
+        for row,extra,expected in [
+            ({"publisherCalendarDay":"2026-10-13"}, {}, True),
+            ({"publisherCalendarDay":"2026-12-15"}, {}, False),
+            ({"publisherCalendarDay":"2026-10-13"}, {"recent":{"publisherCalendarMonth":"2026-12"}}, False),
+            ({"publisherCalendarDay":"2026-10-13","visibleInLatestRead":False}, {}, False),
+        ]:
+            with self.subTest(row=row, extra=extra):
+                source={"id":"tapnow-changelog","vendor":"TapNow","type":"dated-changelog",
+                        "status":"observed","lastSuccessAt":now.isoformat(),
+                        "entries":{"known":row,**extra}}
+                payload=competitor_gap_diagnostics({},{"sources":[source]},now)
+                result=next(x for x in payload["brands"] if x["brand"]=="TapNow")
+                self.assertEqual(result["freshOfficialReads"],1)
+                self.assertEqual("official-changelog-content-old" in result["gaps"],expected)
+                if expected:
+                    self.assertEqual(result["oldOfficialChangelogs"],[
+                        {"sourceId":"tapnow-changelog","latestPublishedDay":"2026-10-13"}])
+
     def test_only_visible_named_models(self):
         page=self.page+'<script>SeedAudio 2.0</script><div hidden>Seedream 8.0</div><span>Seedance 2.5 Pro</span>'
         self.assertEqual(list(parse_surface(page,self.spec)),["seedaudio1.5"])

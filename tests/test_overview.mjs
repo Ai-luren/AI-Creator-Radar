@@ -2002,3 +2002,11 @@ test('weekly views retain official plugin notes and platform-specific Muse integ
  const synth=run("JSON.stringify(verifiedCompetitorFacts(competitorBriefRows({sources:[],events:[]},[],{},Date.parse('"+date+"'),[{brand:'Higgsfield',modelFamilyId:'bad',modelVersionId:'bad-2',modelName:'Fake',date:'2026-12-16',sourceUrl:'https://example.org/fake'}])))");
  assert.doesNotMatch(synth,/Fake/);
 });
+
+test('competitor diagnostics distinguish a readable but old official changelog',()=>{
+ const {run}=setup({now:'2026-12-18T16:00:00+08:00'});
+ const app={competitorGapDiagnostics:{brands:[{brand:'TapNow',freshOfficialReads:1,readableOfficialSources:2,gaps:['official-changelog-content-old'],oldOfficialChangelogs:[{sourceId:'tapnow-changelog',latestPublishedDay:'2026-10-13'}]}]}};
+ const out=run('competitorGapMarkup('+JSON.stringify(app)+',"TapNow")');
+ assert.match(out,/官方日志能读取，但已有 30 天未见新内容（最新 2026-10-13）/);
+ assert.match(out,/1\/2 官方源/);
+});
