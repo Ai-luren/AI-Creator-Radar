@@ -2015,7 +2015,11 @@ test('competitor tabs show only the selected vendor and all verified records fro
  assert.match(html,/OiiOii · 近7天动态/);
  assert.match(html,/12-12 至 12-18/);
  for(const d of ['18','17','16','15','12'])assert.match(html,new RegExp('单厂商样本'+d));
- assert.doesNotMatch(html,/单厂商样本11|其他厂商样本|家有近7天记录/);
+ assert.match(html,/5 条已核实动态/);
+ assert.match(html,/近8–30天补充线索/);
+ const olderIndex=html.indexOf('近8–30天补充线索'),olderRecordIndex=html.indexOf('单厂商样本11');
+ assert.ok(olderIndex>=0&&olderRecordIndex>olderIndex);
+ assert.doesNotMatch(html,/其他厂商样本|家有近7天记录/);
  assert.match(run('routeQuery()'),/brand=OiiOii/);
  run("applyRoute('?view=feeds&briefing=competitors&brand=bogus');render()");
  assert.match(node('content').innerHTML,/近7天厂商动态/);
