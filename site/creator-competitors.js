@@ -9,6 +9,9 @@ function arenaLaunchHeadline(title){
 }
 function competitorKindLabel(kind){
  if(kind==='模型接入')return '接入模型';
+ if(kind==='模型接入 / 宣发')return '接入模型 · 官方宣发';
+ if(kind==='预告 / 内测')return '接入模型 · 预告';
+ if(kind==='新功能 / 演示')return '新功能 · 官方演示';
  if(kind==='产品 / 功能')return '新功能';
  if(kind==='竞技场 / 榜单')return '竞技场与榜单';
  return kind;
@@ -423,9 +426,11 @@ function competitorBriefPage(head,toolbar,reports,now,term,diagnostics){
  function recentFor(brand){return filtered.filter(function(r){return r.brand===brand&&withinDays(r.day,7,new Date(now))})}
  function hasRecentFacts(brand){return all.some(function(r){return r.brand===brand&&withinDays(r.day,7,new Date(now))})}
  if(term){
-  var week=recentFor(term),start=chinaDay(new Date(now-6*86400000)),end=chinaDay(new Date(now)),url=competitorBrandUrl(app,term);
+  var week=recentFor(term),older=filtered.filter(function(r){return r.brand===term&&withinDays(r.day,30,new Date(now))&&!withinDays(r.day,7,new Date(now))}),start=chinaDay(new Date(now-6*86400000)),end=chinaDay(new Date(now)),url=competitorBrandUrl(app,term);
+  var olderMarkup=older.length?'<div class="vendor-week-older"><div class="section-head"><div><h3>近8–30天补充线索</h3><p>较早的记录单独展示，不计入近7天动态数量。</p></div><span class="head-meta">'+older.length+' 条</span></div>'+older.map(event).join('')+'</div>':'';
   return head+toolbar+'<section class="competitor-brand-section overview-panel vendor-week" aria-labelledby="vendorWeekTitle"><div class="section-head"><div><h2 id="vendorWeekTitle">'+esc(term)+' · 近7天动态</h2><p>'+esc(start.slice(5)+' 至 '+end.slice(5))+'</p></div><span class="head-meta">'+week.length+' 条已核实动态 · '+creatorLink(url,'官网')+'</span></div>'+
   (week.map(event).join('')||'<p class="overview-empty">近7天没有可确认的动态；不代表该平台没更新。</p>')+
+  olderMarkup+
   '<details class="source-health"><summary>数据与信源</summary>'+competitorSourceReadMarkup(app,term,now,hasRecentFacts(term))+creatorCoverageMarkup('competitors',term)+creatorOfficialMarkup(now,term)+'</details></section>';
  }
  var traceRows=competitorModelTrace(term?filtered:all.filter(function(r){return matches([r.brand,r.title,r.kind,r.note].join(' '))}),state.modelReleases||[],now);
