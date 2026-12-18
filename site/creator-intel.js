@@ -1,13 +1,27 @@
 var creatorBrands={competitors:['Higgsfield','LibTV','TapNow','OiiOii','Flova','ShotLab','Updream','Renoise'],vendors:['Gemini','即梦','Dreamina','可灵','Kling','Seedance','Seedream','Sand.ai','MiniMax','海螺','Vidu','PixVerse','ElevenLabs','ElevenCreative','Midjourney','Niji','OpenAI','Google','Suno']};
-var priorityCompetitors=['Higgsfield','LibTV','TapNow','OiiOii','Flova'],firstPartyProducts=['即梦','Dreamina','Gemini'];
+var priorityCompetitors=['Higgsfield','LibTV','TapNow','OiiOii','Flova'],competitorBriefPriority=['LibTV','Higgsfield','OiiOii','TapNow','Renoise','Flova','ShotLab','Updream'],firstPartyProducts=['即梦','Dreamina','Gemini'];
 var trackingBrands=creatorBrands.competitors.concat(firstPartyProducts);
+function creatorTrackedBrands(app){
+ var sources=app&&Array.isArray(app.sources)?app.sources:((state.appUpdates||{}).sources||[]);
+ var discovered=sources.filter(function(s){return s&&s.role==='competitor'&&typeof s.vendor==='string'&&s.vendor.trim()}).map(function(s){return s.vendor.trim()});
+ return Array.from(new Set(trackingBrands.concat(discovered)));
+}
+function creatorCompetitorBrands(app){
+ var sources=app&&Array.isArray(app.sources)?app.sources:((state.appUpdates||{}).sources||[]);
+ var discovered=sources.filter(function(s){return s&&s.role==='competitor'&&typeof s.vendor==='string'&&s.vendor.trim()}).map(function(s){return s.vendor.trim()});
+ return Array.from(new Set(creatorBrands.competitors.concat(discovered)));
+}
 var creatorBrand='',creatorPrivate={},creatorBusy=false,creatorLiveCache={},creatorLiveCooldown={};
+function readRankSource(){
+ if(state.view!=='rankings')return;
+ if(!['','main','higgsfield','libtv','oiioii'].includes(state.rankSource))state.rankSource='';
+}
 function readCreatorBrand(params){
  var brand=params.get('brand')||'';
- creatorBrand=state.view==='feeds'&&state.briefingTab==='competitors'&&creatorBrands.competitors.includes(brand)?brand:'';
+ creatorBrand=state.view==='feeds'&&state.briefingTab==='competitors'&&creatorTrackedBrands(state.appUpdates).includes(brand)?brand:'';
 }
 function writeCreatorBrand(params){
- if(state.view==='feeds'&&state.briefingTab==='competitors'&&creatorBrands.competitors.includes(creatorBrand))params.set('brand',creatorBrand);
+ if(state.view==='feeds'&&state.briefingTab==='competitors'&&creatorTrackedBrands(state.appUpdates).includes(creatorBrand))params.set('brand',creatorBrand);
 }
 function selectCreatorBrand(button){
  var value=button.dataset.creatorBrand;
@@ -287,7 +301,7 @@ function creatorCoverageMarkup(mode,term){
  return ((mode==='competitors'||mode==='vendors')?creatorSourceLearningMarkup(app,mode,term):'')+(mode==='competitors'?coreCompetitorChannelMarkup(app,state.social,term)+competitorGapMarkup(app,term):'')+'<details class="source-health"><summary>实际信源覆盖'+(platforms.length?' · 社媒 '+hit+'/'+monitored.length:'')+'</summary><p class="page-desc">当前七天精选快照的独立原文链接；未观察不代表平台不可访问。热点来源提及不算原文覆盖。定向查询结果数量不是已确认事件数。</p><div class="briefing-original-links">'+(cov.sources||[]).map(function(s){return '<span class="head-meta">'+esc(s.provider+' '+(s.fetchedAt?overviewTime(s.fetchedAt):'未读取')+(s.stale?' · 快照较旧':''))+'</span>'}).join('')+'</div>'+platformRows+(queryRows?'<h3>关注厂商查询记录</h3>'+queryRows:'')+'</details>'
 }
 function creatorIntelPage(tabs){
- var mode=state.briefingTab,hot=mode==='hot',cases=mode==='cases',now=Date.now(),a=state.aipick||{},brands=creatorBrands[mode]||[],term=brands.includes(creatorBrand)?creatorBrand:'',priv=creatorPrivate[mode+'|'+term]||{},sources=priv.sources||{},from=function(name,key,fallback){return sources[name]&&sources[name].data?sources[name].data[key]||[]:fallback||[]},stamp=function(name,fallback){return sources[name]&&sources[name].data?sources[name].observedAt:fallback};
+ var mode=state.briefingTab,hot=mode==='hot',cases=mode==='cases',now=Date.now(),a=state.aipick||{},brands=mode==='competitors'?creatorCompetitorBrands(state.appUpdates).sort(function(a,b){var ai=competitorBriefPriority.indexOf(a),bi=competitorBriefPriority.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b)}):(creatorBrands[mode]||[]),term=brands.includes(creatorBrand)?creatorBrand:'',priv=creatorPrivate[mode+'|'+term]||{},sources=priv.sources||{},from=function(name,key,fallback){return sources[name]&&sources[name].data?sources[name].data[key]||[]:fallback||[]},stamp=function(name,fallback){return sources[name]&&sources[name].data?sources[name].observedAt:fallback};
  var head=pageHead('行业简报',hot?'近3天优先 · 按事件最近进展聚合发布、接入、功能与实测':cases?'最近7天 · 创作者精选与原帖，不冒充播放量排名':'最近7天 · '+(mode==='competitors'?'聚合平台与创作工具':'模型厂商及自有产品')+'相关动态','AIHOT + AIPick');
  var links=creatorLink('https://aihot.news/hot','AIHOT 实时热点')+creatorLink('https://aipick.news/hot','AIPick 实时热点');
  if(cases||hot)links+=creatorLink('https://www.revid.ai/search','Revid · 海外爆款搜索');

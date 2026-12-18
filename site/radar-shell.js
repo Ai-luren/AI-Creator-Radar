@@ -64,6 +64,7 @@ content.addEventListener('click',function(e){
 
  b=e.target.closest('[data-region]');if(b){state.regionFilter=b.dataset.region;render();return}
  b=e.target.closest('[data-access]');if(b){state.accessFilter=b.dataset.access;render();return}
+ b=e.target.closest('[data-rank-source]');if(b){selectRankSource(b);return}
  b=e.target.closest('[data-rank-view]');if(b){state.rankTab=b.dataset.rankView;render();return}
  b=e.target.closest('[data-rank-video-task]');if(b){state.rankVideoTask=b.dataset.rankVideoTask;render();return}
 

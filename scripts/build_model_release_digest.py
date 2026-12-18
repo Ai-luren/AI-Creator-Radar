@@ -214,6 +214,8 @@ PLATFORM_EVIDENCE_HOSTS = {
     "Higgsfield": {"higgsfield.ai", "www.higgsfield.ai"},
     "LibTV": {"libtv.com", "www.libtv.com", "www.liblib.tv"},
     "TapNow": {"tapnow.ai", "tapnow.media", "docs.tapnow.ai"},
+    "TapNow（国内）": {"app.tapnow.media"},
+    "TapNow（海外）": {"app.tapnow.ai"},
     "OiiOii": {"oiioii.ai", "www.oiioii.ai", "oiioii.tv", "www.oiioii.tv"},
     "Flova": {"flova.ai", "www.flova.ai"},
     "ShotLab": {"aigc.xinpianchang.com", "www.xinpianchang.com"},

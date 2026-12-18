@@ -51,7 +51,7 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
 
     def test_arena_links_on_approved_product_surfaces_are_observations(self):
         src = {"id": "libtv-home", "url": parsers.PRODUCT_SURFACES["libtv-home"]}
-        home = "<p>LibTV 版本更新记录 新建画布创作 LibTV 画布</p>"
+        home = "<p>LibTV 版本更新记录 新建画布创作 画布创作 对话创作 代码成片 LibTV 画布</p>"
         links = (
             '<a href="/arena">模型竞技场<span>New</span></a>'
             '<a href="/arena?ref=nav" aria-label="Model Arena">Arena</a>'
@@ -65,6 +65,10 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
         self.assertEqual(got[0]["featureUrl"], "https://www.libtv.com/arena")
         self.assertEqual(got[0]["claimType"], "first-party-product-surface")
         self.assertNotIn("publisherCalendarDay", got[0])
+        code_surface = [r for r in parsers.parse_product_surface(home, src).values() if r["featureName"] == "代码成片"]
+        self.assertEqual(len(code_surface), 1)
+        self.assertEqual(code_surface[0]["productArea"], "代码成片入口")
+        self.assertNotIn("publisherCalendarDay", code_surface[0])
 
     def test_arena_launch_headline_is_not_model_adoption_or_rank_churn(self):
         from scripts.product_model_watch import product_query_lane
@@ -81,3 +85,21 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
         self.assertNotIn("publisherCalendarDay",rows[0])
         with self.assertRaises(ValueError):
             parsers.parse_product_surface("<main>Cutting Room coming soon</main>",src)
+
+    def test_competitor_product_pages_respect_first_party_visible_labels(self):
+        tap={"id":"tapnow-app-catalog","url":"https://app.tapnow.media/home/app-store"}
+        html='<h1>Pick a scene. Ship the video.</h1><h2>Latest arrivals</h2><a href="?detail=skill&name=animation-studio">Animation Studio</a><a href="?detail=skill&name=astra-studio">Astra Studio GPT 6.3 Astra</a><a href="?detail=skill&name=seed-audio-1-5-lab">Seed Audio 1.5 Studio</a><a href="https://bad.example/?detail=skill&name=external">Fake</a>'
+        self.assertEqual({r["featureName"] for r in parsers.parse_product_surface(html,tap).values()},{"Animation Studio","Astra Studio","Seed Audio 1.5 Studio"})
+        flova={"id":"flova-public-home","url":"https://www.flova.ai/en/"}
+        html='<h1>Flova AI Video Agent</h1><p>PixVerse V7｜Kling 4.5 Preview</p><p>First on FlovaAI</p><a href="/en/video-models/kling-4-5-preview/">Kling 4.5 Preview</a>'
+        got=list(parsers.parse_product_surface(html,flova).values())
+        self.assertEqual({r["featureName"] for r in got},{"PixVerse V7","Kling 4.5 Preview"})
+        self.assertEqual(got[0]["productArea"],"官网模型说明")
+        self.assertNotIn("publisherCalendarDay",got[0])
+        tap_cn={"id":"tapnow-seed-audio-1-5-model-cn","url":"https://app.tapnow.media/models/seed-audio-1-5"}
+        cn=parsers.parse_product_surface('<h1>Seed Audio 1.5</h1><p>音频模型</p><a>试用 Seed Audio 1.5</a>',tap_cn)
+        self.assertEqual(next(iter(cn.values()))["featureName"],"Seed Audio 1.5")
+        self.assertEqual(next(iter(cn.values()))["productArea"],"音频模型目录")
+        tap_global={"id":"tapnow-seed-audio-1-5-model-global","url":"https://app.tapnow.ai/tools"}
+        glob=parsers.parse_product_surface('<h1>AI Video and Image Tools and Studios</h1><p>Audio · Seed Audio 1.5</p>',tap_global)
+        self.assertEqual(next(iter(glob.values()))["featureName"],"Seed Audio 1.5")
