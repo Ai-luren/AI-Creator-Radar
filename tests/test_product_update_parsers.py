@@ -48,3 +48,27 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
         self.assertTrue(scopes(["scripts/product_update_parsers.py"])["models"])
         workflow = (ROOT / ".github/workflows/update-site.yml").read_text(encoding="utf-8")
         self.assertIn("scripts/product_update_parsers.py", workflow)
+
+    def test_arena_links_on_approved_product_surfaces_are_observations(self):
+        src = {"id": "libtv-home", "url": parsers.PRODUCT_SURFACES["libtv-home"]}
+        home = "<p>LibTV 版本更新记录 新建画布创作 LibTV 画布</p>"
+        links = (
+            '<a href="/arena">模型竞技场<span>New</span></a>'
+            '<a href="/arena?ref=nav" aria-label="Model Arena">Arena</a>'
+            '<a href="/arena/preview">模型竞技场</a>'
+            '<a href="https://unrelated.example/arena">模型竞技场</a>'
+            '<a hidden href="/leaderboard">Model Leaderboard</a>'
+            '<a href="/leaderboard">模型竞技场 即将上线</a>'
+        )
+        got = [r for r in parsers.parse_product_surface(home + links, src).values() if r["productArea"] == "模型竞技场"]
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]["featureUrl"], "https://www.libtv.com/arena")
+        self.assertEqual(got[0]["claimType"], "first-party-product-surface")
+        self.assertNotIn("publisherCalendarDay", got[0])
+
+    def test_arena_launch_headline_is_not_model_adoption_or_rank_churn(self):
+        from scripts.product_model_watch import product_query_lane
+        for title, brand in [("OiiOii 上线模型竞技场", "OiiOii"), ("LibTV 模型竞技场开启公测", "LibTV"), ("Renoise launches Model Arena for short films", "Renoise")]:
+            self.assertEqual(product_query_lane(title, brand), "productFeature")
+        self.assertIsNone(product_query_lane("可灵登顶 LibTV 模型竞技场", "LibTV"))
+        self.assertIsNone(product_query_lane("LibTV 模型竞技场上线传闻", "LibTV"))

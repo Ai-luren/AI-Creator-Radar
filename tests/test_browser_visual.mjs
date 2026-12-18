@@ -118,6 +118,11 @@ try{
    await rankSources.getByRole('link',{name:/LibTV/}).click();
    assert.equal(new URL(page.url()).hash,'#rank-libtv');
    assert.equal(await page.locator('#rank-libtv h3').isVisible(),true);
+   await rankSources.getByRole('link',{name:/OiiOii/}).click();
+   assert.equal(new URL(page.url()).hash,'#rank-oiioii');
+   assert.equal(await page.locator('#rank-oiioii h3').isVisible(),true);
+   assert.equal(await page.locator('#rank-oiioii a').getAttribute('href'),'https://www.oiioii.tv/arena');
+   assert.equal(await page.locator('#rank-oiioii table').count(),0);
    await rankSources.getByRole('link',{name:/Black Swan/}).click();
    assert.equal(new URL(page.url()).hash,'#rank-blind');
    assert.equal(await page.locator('#rank-blind table').count(),0);
