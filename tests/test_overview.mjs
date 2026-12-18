@@ -2058,6 +2058,10 @@ test('competitor follow page groups dated official features by brand and window'
  assert.match(out,/ShotLab 1/);assert.match(out,/当前功能/);assert.match(out,/2026-12-16 观察到/);
  assert.match(out,/Updream 0/);assert.match(out,/更早的最近记录[\s\S]*白模预演台/);assert.match(out,/<time>2026-10-02<\/time>/);
  run("state.releaseWindow='30';render()");out=node('content').innerHTML;assert.match(out,/旧功能/);
+ run("state.followBrand='LibTV';render()");out=node('content').innerHTML;
+ assert.match(out,/aria-pressed="true" data-follow="LibTV"/);assert.match(out,/剪辑器/);assert.doesNotMatch(out,/Kling 4\.5 Preview|旧功能/);
+ assert.match(run('routeQuery()'),/brand=LibTV/);assert.equal(setup({query:'?view=follow&brand=LibTV&days=30'}).run('state.followBrand+state.releaseWindow'),'LibTV30');
+ run("state.followBrand='不存在';render()");assert.match(node('content').innerHTML,/aria-pressed="true" data-follow="all"/);
 });
 test('model follow page lists verified releases by category with strengths',async()=>{
  const {run,node,requested}=setup({query:'?view=fresh',now:'2026-12-18T05:00:00Z'});await run('loadData()');
@@ -2073,4 +2077,6 @@ test('model follow page lists verified releases by category with strengths',asyn
  assert.match(out,/3D 与世界模型/);assert.doesNotMatch(out,/旧模型/);
  assert.ok(out.indexOf('id="fresh-video"')<out.indexOf('id="fresh-image"')&&out.indexOf('id="fresh-image"')<out.indexOf('id="fresh-audio"')&&out.indexOf('id="fresh-audio"')<out.indexOf('id="fresh-llm"'));
  run("state.releaseWindow='30';render()");assert.match(node('content').innerHTML,/旧模型/);
+ run("state.releaseCategory='image';render()");out=node('content').innerHTML;
+ assert.match(out,/aria-pressed="true" data-release-cat="image"/);assert.match(out,/Hy Image 3\.5/);assert.doesNotMatch(out,/PixVerse V7<|Seed3D 3\.0/);
 });
