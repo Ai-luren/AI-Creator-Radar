@@ -29,7 +29,9 @@ PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https
                   "flova-model-directory":"https://www.flova.ai/en/docs/features/generation/models/",
                   "oiioii-agent-home":"https://www.oiioii.ai/",
                   "renoise-features":"https://renoise.ai/features",
-                  "renoise-cutting-room-guide":"https://renoise.tv/features/ai-video-editor"}
+                  "renoise-cutting-room-guide":"https://renoise.tv/features/ai-video-editor",
+                  "tapnow-app-catalog":"https://app.tapnow.media/home/app-store",
+                  "flova-public-home":"https://www.flova.ai/en/"}
 LIBTV_PLUGIN_REPO="https://github.com/liblib-ai/marketplace"
 LIBTV_PLUGIN_API="https://api.github.com/repos/liblib-ai/marketplace/commits?sha=main&per_page=30"
 HIGGS_SKILLS_REPO="https://github.com/higgsfield-ai/skills"
@@ -271,6 +273,31 @@ def parse_product_surface(page,source):
             add("Flova 官方 Agent 插件 / MCP / Skills","公开开发生态",source["url"])
         if "Flova CLI" in text and "cli.flova.ai" in text:
             add("Flova CLI","公开开发生态",source["url"])
+    elif source["id"]=="tapnow-app-catalog":
+        if "Latest arrivals" not in text or "Pick a scene" not in text:
+            raise ValueError("TapNow official app catalog not readable")
+        known={"animation-studio":"Animation Studio","astra-studio":"Astra Studio"}
+        for link in parser.links:
+            try:
+                target=urlsplit(urljoin(source["url"],link["href"]))
+                q=parse_qs(target.query)
+                if (target.scheme!="https" or target.hostname!="app.tapnow.media" or target.path!="/home/app-store"
+                        or target.username or target.password or target.port not in (None,443)):
+                    continue
+            except ValueError:
+                continue
+            key=(q.get("name") or [""])[0]
+            if key in known and q.get("detail")==["skill"] and known[key] in " ".join(link["parts"]):
+                add(known[key],"应用市场",source["url"]+"?detail=skill&name="+key)
+    elif source["id"]=="flova-public-home":
+        if "Flova" not in text or not re.search(r"AI (?:Video |Creation )?(?:Agent|Generation)|Professional Video Agent",text,re.I):
+            raise ValueError("Flova official homepage not readable")
+        if re.search(r"PixVerse V7\s*[｜|]\s*Kling 4\.5 Preview",text,re.I):
+            add("PixVerse V7","官网模型说明",source["url"])
+        known_kling="https://www.flova.ai/en/video-models/kling-4-5-preview/"
+        for link in parser.links:
+            if urljoin(source["url"],link["href"])==known_kling and "Kling 4.5 Preview" in " ".join(link["parts"]):
+                add("Kling 4.5 Preview","官网模型说明",known_kling)
     elif source["id"]=="renoise-cutting-room-guide":
         if not all(re.search(pattern,text,re.I) for pattern in (r"AI Video Editor",r"Cutting Room",r"timeline",r"Renoise")):
             raise ValueError("Renoise official editor guide not readable")

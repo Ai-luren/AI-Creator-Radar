@@ -81,3 +81,14 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
         self.assertNotIn("publisherCalendarDay",rows[0])
         with self.assertRaises(ValueError):
             parsers.parse_product_surface("<main>Cutting Room coming soon</main>",src)
+
+    def test_competitor_product_pages_respect_first_party_visible_labels(self):
+        tap={"id":"tapnow-app-catalog","url":"https://app.tapnow.media/home/app-store"}
+        html='<h1>Pick a scene. Ship the video.</h1><h2>Latest arrivals</h2><a href="?detail=skill&name=animation-studio">Animation Studio</a><a href="?detail=skill&name=astra-studio">Astra Studio GPT 6.3 Astra</a><a href="https://bad.example/?detail=skill&name=external">Fake</a>'
+        self.assertEqual({r["featureName"] for r in parsers.parse_product_surface(html,tap).values()},{"Animation Studio","Astra Studio"})
+        flova={"id":"flova-public-home","url":"https://www.flova.ai/en/"}
+        html='<h1>Flova AI Video Agent</h1><p>PixVerse V7｜Kling 4.5 Preview</p><p>First on FlovaAI</p><a href="/en/video-models/kling-4-5-preview/">Kling 4.5 Preview</a>'
+        got=list(parsers.parse_product_surface(html,flova).values())
+        self.assertEqual({r["featureName"] for r in got},{"PixVerse V7","Kling 4.5 Preview"})
+        self.assertEqual(got[0]["productArea"],"官网模型说明")
+        self.assertNotIn("publisherCalendarDay",got[0])

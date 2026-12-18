@@ -1869,7 +1869,7 @@ test('Arena product observations and separate OiiOii source surface without inve
  assert.ok(rows.every(x=>x.kind==='产品 / 功能'&&x.proof.includes('非发布日期')));
  run("setView('rankings',{rankTab:'video'})");
  await run('ensureViewData()');
- assert.match(run("creatorArenaReferences('video')"),/id="rank-oiioii"[\s\S]*https:\/\/www\.oiioii\.tv\/arena/);
+ assert.match(run("creatorArenaReferences('video','oiioii')"),/id="rank-oiioii"[\s\S]*https:\/\/www\.oiioii\.tv\/arena/);
  assert.doesNotMatch(run("creatorArenaReferences('image')"),/rank-oiioii/);
  assert.equal(run("competitorEventType('OiiOii 上线视频模型竞技场')"),'产品 / 功能');
  assert.equal(run("competitorEventType('可灵登顶 LibTV 模型竞技场')"),'相关报道');

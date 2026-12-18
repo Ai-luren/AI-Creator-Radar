@@ -118,8 +118,8 @@ function competitorBriefRows(app,reports,social,now,integrations){
   }else if(e.claimType==='first-party-visible-label'&&e.kind==='new-visible-label'&&firstPartyProducts.includes(brand)){
    add(brand,e.modelName,e.observedAt,'模型可见',e.sourceUrl,'官网入口变化 · 非发布日期',{modelName:e.modelName});
   }else if(e.claimType==='first-party-product-surface'&&e.kind==='new-product-surface'){
-   var arena=e.productArea==='模型竞技场',editor=e.sourceId==='renoise-cutting-room-guide',url=e.featureUrl||e.sourceUrl,known=(arena||editor)&&(app.reviewedObservations||[]).some(function(r){return r.brand===brand&&newsUrlKey(r.sourceUrl)===newsUrlKey(url)&&withinDays(r.observedOn,30,new Date(now))});
-   if(!known&&e.surfaceStage!=='catalog-listed')add(brand,e.featureName,e.observedAt,(arena||editor)?'产品 / 功能':competitorEventType(e.featureName),url,'官网入口变化 · 非发布日期');
+   var arena=e.productArea==='模型竞技场',editor=e.sourceId==='renoise-cutting-room-guide',appEntry=e.sourceId==='tapnow-app-catalog',flova=e.sourceId==='flova-public-home',url=e.featureUrl||e.sourceUrl,known=(arena||editor||appEntry||flova)&&(app.reviewedObservations||[]).some(function(r){return r.brand===brand&&newsUrlKey(r.sourceUrl)===newsUrlKey(url)&&withinDays(r.observedOn,30,new Date(now))});
+   if(!known&&e.surfaceStage!=='catalog-listed')add(brand,e.featureName,e.observedAt,(arena||editor||appEntry)?'产品 / 功能':flova?'模型接入':competitorEventType(e.featureName),url,'官网入口变化 · 非发布日期');
   }
  });
  // Public model labels from a migration/baseline are not a product launch.

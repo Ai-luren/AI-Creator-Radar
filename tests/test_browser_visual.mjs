@@ -67,9 +67,9 @@ try{
    if(view==='social'){const filters=await page.locator('.social-filter-selects select').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}));assert.equal(filters.length,2);assert.ok(Math.abs(filters[0].y-filters[1].y)<=1&&Math.abs(filters[0].h-filters[1].h)<=1&&filters[0].x+filters[0].w<=filters[1].x,'social filter alignment '+JSON.stringify(filters));}
    if(view==='feeds'){const list=page.locator('.combined-news-list').first();if(await list.count()){const layout=await list.evaluate(el=>({display:getComputedStyle(el).display,cols:getComputedStyle(el).gridTemplateColumns.split(' ').length}));if(viewport.width>=1280){assert.equal(layout.display,'grid');assert.equal(layout.cols,2)}else assert.equal(layout.display,'block');}}
    if(view==='rankings'){
-    assert.equal(await page.locator('.rank-model > .rank-original-link').count(),0,'source arrow must be grouped with provider');assert.ok(await page.locator('.rank-provider').count()>0);const linked=page.locator('.rank-model-link').first();if(await linked.count()){const style=await linked.evaluate(el=>({border:getComputedStyle(el).borderTopWidth,background:getComputedStyle(el).backgroundColor}));assert.equal(style.border,'0px');assert.equal(style.background,'rgba(0, 0, 0, 0)');}assert.equal(await page.locator('.rank-row-evidence').count(),0);const evidence=page.locator('details.rank-board-nav').filter({has:page.locator('summary').filter({hasText:'原榜分数区间与名次范围'})});assert.equal(await evidence.count(),1);assert.equal(await page.locator('.rank-table:visible tbody tr').count(),await page.evaluate(()=>Math.min(10,(state.unifiedRankings.categories.find(x=>x.id==='image').primaryLeaderboard.rows||[]).length)));if(viewport.width>=1200){const rect=await page.locator('.rank-table:visible').evaluate(el=>({bottom:el.getBoundingClientRect().bottom,viewport:window.innerHeight,width:el.scrollWidth,container:el.parentElement.clientWidth}));assert.ok(rect.bottom<=rect.viewport,'Top 10 must fit in viewport '+JSON.stringify(rect));assert.ok(rect.width<=rect.container+2,'rank table horizontal overflow');}
-    const arena=page.locator('.creator-arena-references');assert.match(await arena.textContent(),/Higgsfield Arena.*Seedream 5.5.*Nano Banana 3/);assert.doesNotMatch(await arena.textContent(),/HappyWan|Happy Wan/);
-    const principles=page.locator('.rank-principles details');assert.equal(await principles.evaluate(el=>el.open),false);await principles.locator('summary').click();assert.equal(await principles.evaluate(el=>el.open),true);await principles.locator('summary').click();
+    assert.equal(await page.locator('.rank-model > .rank-original-link').count(),0,'source arrow must be grouped with provider');assert.ok(await page.locator('.rank-provider').count()>0);const linked=page.locator('.rank-model-link').first();if(await linked.count()){const style=await linked.evaluate(el=>({border:getComputedStyle(el).borderTopWidth,background:getComputedStyle(el).backgroundColor}));assert.equal(style.border,'0px');assert.equal(style.background,'rgba(0, 0, 0, 0)');}assert.equal(await page.locator('.rank-row-evidence').count(),0);const evidence=page.locator('details.rank-board-nav').filter({has:page.locator('summary').filter({hasText:'口径、区间与筛选'})});assert.equal(await evidence.count(),1);assert.equal(await page.locator('.rank-table:visible tbody tr').count(),await page.evaluate(()=>Math.min(10,(state.unifiedRankings.categories.find(x=>x.id==='image').primaryLeaderboard.rows||[]).length)));if(viewport.width>=1200){const rect=await page.locator('.rank-table:visible').evaluate(el=>({bottom:el.getBoundingClientRect().bottom,viewport:window.innerHeight,width:el.scrollWidth,container:el.parentElement.clientWidth}));assert.ok(rect.bottom<=rect.viewport,'Top 10 must fit in viewport '+JSON.stringify(rect));assert.ok(rect.width<=rect.container+2,'rank table horizontal overflow');}
+    assert.equal(await page.locator('.creator-arena-references').count(),0);assert.ok(await page.locator('[data-rank-source="higgsfield"]').isVisible());
+    assert.match(await page.locator('.rank-principles').innerText(),/不混合分数/);
     const table=await page.locator('.rank-table:visible').evaluate(el=>({font:parseFloat(getComputedStyle(el).fontSize),header:getComputedStyle(el.querySelector('th')).position,numeric:getComputedStyle(el.querySelector('th:nth-child(3)')).textAlign}));
     assert.ok(table.font>=13);assert.equal(table.header,'sticky');assert.equal(table.numeric,'right');if(viewport.width<761){const fit=await page.locator('.rank-table:visible').evaluate(el=>({width:el.scrollWidth,container:el.parentElement.clientWidth}));assert.ok(fit.width<=fit.container+2,'mobile ranking must show score and samples without horizontal scroll');}
    }
@@ -109,24 +109,30 @@ try{
   });
   await check('video rankings responsive comparison',async()=>{
    await page.goto(base+'?view=rankings&category=video&task=image-to-video-audio',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
-   const panels=page.locator('.rank-task-panel');await panels.first().waitFor({state:'attached'});assert.equal(await panels.count(),2);const arena=page.locator('.creator-arena-references');assert.match(await arena.textContent(),/Higgsfield Arena.*LibTV Arena.*HappyWan/);
+   const panels=page.locator('.rank-task-panel');await panels.first().waitFor({state:'attached'});assert.equal(await panels.count(),2);assert.equal(await page.locator('.creator-arena-references').count(),0);
    const selected=page.locator('.rank-task-selected');assert.equal(await selected.getAttribute('aria-label'),'有声图生视频');
    if(viewport.width>=1440){assert.equal(await panels.first().isVisible(),true);assert.equal(await panels.last().isVisible(),true);assert.equal(await page.locator('.ranking-task-tabs').isVisible(),false);for(const panel of await panels.all()){const table=panel.locator('.rank-table');if(await table.count()){assert.ok(await table.locator('tbody tr').count()<=10);const fit=await table.evaluate(el=>({width:el.scrollWidth,container:el.parentElement.clientWidth,bottom:el.getBoundingClientRect().bottom,height:innerHeight}));assert.ok(fit.width<=fit.container+2,'video rank horizontal overflow '+JSON.stringify(fit));assert.ok(fit.bottom<=fit.height,'video top ten below fold '+JSON.stringify(fit));}}}
    else{assert.equal(await panels.first().isVisible(),false);assert.equal(await panels.last().isVisible(),true);await page.locator('[data-rank-video-task="text-to-video-audio"]').click();assert.equal(await panels.first().isVisible(),true);assert.equal(await panels.last().isVisible(),false);}
    await page.screenshot({path:path.join(out,label+'-video-dual-rank.png')});
-   const rankSources=page.getByRole('navigation',{name:'跳转到榜单来源'});
-   await rankSources.getByRole('link',{name:/LibTV/}).click();
-   assert.equal(new URL(page.url()).hash,'#rank-libtv');
-   assert.equal(await page.locator('#rank-libtv h3').isVisible(),true);
-   await rankSources.getByRole('link',{name:/OiiOii/}).click();
-   assert.equal(new URL(page.url()).hash,'#rank-oiioii');
-   assert.equal(await page.locator('#rank-oiioii h3').isVisible(),true);
+   const rankSources=page.getByRole('group',{name:'切换榜单来源'});
+   await rankSources.getByRole('button',{name:'LibTV',exact:true}).click();
+   assert.equal(new URL(page.url()).searchParams.get('source'),'libtv');
+   assert.equal(await page.locator('#rank-libtv table').isVisible(),true);
+   assert.equal(await page.locator('#rank-main-source').count(),0);
+   assert.equal(await page.locator('#rank-libtv details').count(),0);
+   await rankSources.getByRole('button',{name:'OiiOii',exact:true}).click();
+   assert.equal(new URL(page.url()).searchParams.get('source'),'oiioii');
    assert.equal(await page.locator('#rank-oiioii a').getAttribute('href'),'https://www.oiioii.tv/arena');
    assert.equal(await page.locator('#rank-oiioii table').count(),0);
-   await rankSources.getByRole('link',{name:/Black Swan/}).click();
-   assert.equal(new URL(page.url()).hash,'#rank-blind');
-   assert.equal(await page.locator('#rank-blind table').count(),0);
-   assert.match(await page.locator('#rank-blind').textContent(),/尚无公开名次/);
+   await rankSources.getByRole('button',{name:'Higgsfield',exact:true}).click();
+   assert.equal(await page.locator('#rank-higgsfield table').isVisible(),true);
+   assert.match(await page.locator('#rank-blind').textContent(),/Black Swan 已揭晓.*Muse Video 2/);
+   assert.equal(await page.locator('#rank-blind a').first().getAttribute('href'),'?view=models&category=video&model=muse-video&version=muse-video-2');
+   await page.reload();await page.locator('#rank-higgsfield table').waitFor();
+   await page.goto(base+'?view=rankings&category=video#rank-blind',{waitUntil:'domcontentloaded'});
+   await page.locator('#rank-blind').waitFor();
+   assert.equal(await rankSources.getByRole('button',{name:'Higgsfield',exact:true}).getAttribute('aria-pressed'),'true');
+
 
   });
   if(viewport.width===1440)await check('desktop folding navigation',async()=>{
