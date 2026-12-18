@@ -67,7 +67,7 @@ var dataFiles={
 };
 var viewData={
  follow:['appUpdates','release'],
- fresh:['release'],
+ fresh:['release','selected','aipick'],
  overview:['release','monitor','selected','aihot','juya','canonicalEvents'],
  today:['release','monitor','social','recall'],
  models:['models','reference','maomu','capabilities'],
