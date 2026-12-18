@@ -38,7 +38,7 @@ Object.assign(c,{
 for(const tab of ['video','image']){
  c.state.rankTab=tab;c.state.rankSource='';
  const page=c.rankingsPage();
- const providerNav=page.match(/class="tabs ranking-source-tabs"[^>]*>([\\s\\S]*?)<\\/div>/);
+ const providerNav=page.match(/class="tabs ranking-source-tabs"[^>]*>([\s\S]*?)<\/div>/);
  assert.ok(providerNav);
  const providers=[...providerNav[1].matchAll(/data-rank-source="([^"]+)"/g)].map(x=>x[1]);
  assert.deepEqual(Array.from(providers),['higgsfield','libtv','oiioii']);
