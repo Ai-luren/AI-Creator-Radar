@@ -19,7 +19,8 @@ except ModuleNotFoundError:
 
 MAX_CHANGELOG_ROWS=400
 HIGGS_CHANGELOG="https://higgsfield.ai/creator-hub/changelog"
-DATED_CHANGELOGS={"flova-changelog":"https://www.flova.ai/en/docs/changelog/",
+DATED_CHANGELOGS={"jimeng-web-changelog":"https://jimeng.jianying.com/tutorials/changelog",
+                  "flova-changelog":"https://www.flova.ai/en/docs/changelog/",
                   "tapnow-changelog":"https://docs.tapnow.ai/en/docs/changelog",
                   "oiioii-changelog-entry":"https://www.oiioii.ai/zh/changelog"}
 PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https://www.liblib.tv/",
@@ -647,8 +648,77 @@ def parse_month_changelog(page,source):
     return dict(list(output.items())[:MAX_CHANGELOG_ROWS])
 
 
+class JimengChangelogBlocks(VisibleText):
+    """Collect visible article headings and feature paragraphs, not TOC links."""
+    def __init__(self):
+        super().__init__()
+        self.blocks=[]
+        self.block=None
+
+    def handle_starttag(self,tag,attrs):
+        super().handle_starttag(tag,attrs)
+        if tag in {"h1","h2","p","li"} and self.block is None and not any(v for _,v in self.stack):
+            self.block=(tag,dict(attrs).get("id"),len(self.stack),[])
+
+    def handle_endtag(self,tag):
+        if self.block and tag==self.block[0] and len(self.stack)==self.block[2]:
+            kind,anchor,_,parts=self.block
+            value=" ".join("".join(parts).split())
+            if value:
+                self.blocks.append((kind,anchor,value))
+            self.block=None
+        super().handle_endtag(tag)
+
+    def handle_data(self,data):
+        if self.block and not any(v for _,v in self.stack):
+            self.block[3].append(data)
+
+
+def parse_jimeng_changelog(page):
+    parser=JimengChangelogBlocks()
+    parser.feed(page)
+    parser.close()
+    heading_seen=False
+    day=None
+    area=""
+    output={}
+    url=DATED_CHANGELOGS["jimeng-web-changelog"]
+    for tag,anchor,value in parser.blocks:
+        if tag=="h1":
+            heading_seen=bool(re.fullmatch(r"即梦网页版\s*更新日志",value))
+            day=None
+        elif tag=="h2":
+            day=None
+            match=re.fullmatch(r"(\d{4}\.\d{1,2}\.\d{1,2})\s*更新日志(?:\s*[｜|]\s*(.{1,50}))?",value)
+            if not heading_seen or not match:
+                continue
+            try:
+                dated=datetime.strptime(match[1],"%Y.%m.%d").date().isoformat()
+            except ValueError:
+                continue
+            if anchor==f"release-{dated}":
+                day=dated
+                area=match[2] or "网页版"
+        elif day and tag in {"p","li"}:
+            match=re.fullmatch(r"#\s*\d{1,2}\s+(.{4,115})",value)
+            if not match:
+                continue
+            title=match[1].rstrip("：:。")
+            if re.search(r"优惠|促销|充值|限时折扣|体验价|招募|其他体验优化",title):
+                continue
+            key=hashlib.sha256((day+"|"+title).encode()).hexdigest()
+            output[key]={"featureName":title,"publisherCalendarDay":day,"productArea":area,
+                         "updateType":"product-update","category":"app","publisherLabel":"即梦网页版更新日志",
+                         "claimType":"first-party-product-changelog","sourceUrl":f"{url}#release-{day}"}
+    if not output:
+        raise ValueError("No dated Jimeng product features")
+    return dict(sorted(output.items(),key=lambda item:item[1]["publisherCalendarDay"],reverse=True)[:MAX_CHANGELOG_ROWS])
+
+
 def parse_dated_changelog(page,source):
     """Dated first-party feature headings; keep source dates, not release guesses."""
+    if source["id"]=="jimeng-web-changelog":
+        return parse_jimeng_changelog(page)
     parser=ChangelogText()
     parser.feed(page)
     parser.close()
