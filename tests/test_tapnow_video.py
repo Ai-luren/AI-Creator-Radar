@@ -35,3 +35,15 @@ class TapNowVideoTest(unittest.TestCase):
             self.assertFalse(parse_product_discovery_feed(raw,SOURCE,NOW))
         with self.assertRaises(ValueError):
             parse_product_discovery_feed(feed("CreativeOS").replace(CHANNEL.encode(),b"wrong"),SOURCE,NOW)
+
+    def test_configured_collection(self):
+        import json
+        from scripts.collect_app_updates import ROOT, collect
+        config=json.loads((ROOT/"config/app-update-sources.json").read_text(encoding="utf-8"))
+        spec=next(s for s in config["sources"] if s["id"]==SOURCE["id"])
+        result=collect({"sources":[spec]}, {}, NOW,
+                       fetcher=lambda s:parse_product_discovery_feed(feed("SeedAudio 1.5"),s,NOW))
+        event,=result["events"]
+        self.assertEqual(event["kind"],"first-party-product-video")
+        self.assertEqual(event["sourceId"],"tapnow-youtube")
+        self.assertEqual(result["sources"][0]["status"],"observed")
