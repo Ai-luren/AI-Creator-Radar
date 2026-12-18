@@ -4,46 +4,53 @@ import vm from 'node:vm';
 const c={esc:String};
 vm.createContext(c);
 vm.runInContext(readFileSync(new URL('../site/radar-rankings.js',import.meta.url),'utf8'),c);
-const html=c.creatorArenaReferences("video","higgsfield");
-const lib=c.creatorArenaReferences("video","libtv");
-const oii=c.creatorArenaReferences("video","oiioii");
-const image=c.creatorArenaReferences("image");
-assert.match(image,/Higgsfield Arena.*43,413.*#1.*Seedream 5.5.*1055±15.*#2.*Nano Banana 3.*1051±18/);
-assert.doesNotMatch(image,/LibTV Arena|rank-oiioii/);
-assert.doesNotMatch(image,/Happy Wan|54,562/);
-assert.match(html,/https:\/\/higgsfield\.ai\/arena/);
-assert.match(lib,/https:\/\/www\.libtv\.com\/arena/);
-assert.match(html,/2026-12-18/);
-assert.match(html,/#1.*Happy Wan.*1156±7.*60,070/);
-assert.match(html,/#2.*Muse Video 2.*1122±13.*15,002/);
-assert.match(html,/Kling 4\.5 Preview.*仅文生视频/);
-assert.match(lib,/LibTV.*3,956.*#1.*HappyWan.*1119.5±29.*#3.*MAGI-2/);
-assert.match(html,/一致性.*参考保持.*运镜/);
-assert.match(html,/不合成总分/);
-assert.doesNotMatch(html,/<details|尚无公开名次|厂商与 API 未公布/);
-assert.match(html,/Black Swan 已揭晓.*Muse Video 2/);
-assert.match(html,/model=muse-video&amp;version=muse-video-2/);
-assert.match(oii,/https:\/\/www\.oiioii\.tv\/arena/);
-assert.doesNotMatch(oii,/<table/);
-assert.doesNotMatch(image,/rank-oiioii/);
-console.log('Arena source references verified');
-
-Object.assign(c,{safeUrl:String,pageHead:()=>'',matches:()=>true,empty:String,RANKING_VIEWS:[['video'],['image']],state:{
- rankTab:'video',rankVideoTask:'text-to-video-audio',unifiedRankings:{categories:[
- {id:'video',primaryLeaderboards:{'text-to-video-audio':{rows:[],sourceName:'AA',sourceUrl:'https://example.com',snapshotDate:'2026-11-25T10:00Z'}}},
- {id:'image',primaryLeaderboard:{rows:[]}}
- ]}}});
+const higgsVideo=c.creatorArenaReferences("video","higgsfield");
+const libVideo=c.creatorArenaReferences("video","libtv");
+const oiiVideo=c.creatorArenaReferences("video","oiioii");
+const higgsImage=c.creatorArenaReferences("image","higgsfield");
+const libImage=c.creatorArenaReferences("image","libtv");
+const oiiImage=c.creatorArenaReferences("image","oiioii");
+assert.match(higgsImage,/Higgsfield Arena.*43,413.*#1.*Seedream 5.5.*1055±15.*#2.*Nano Banana 3.*1051±18/);
+assert.match(higgsImage,/2026-12-16/);
+assert.doesNotMatch(libImage,/<table/);
+assert.doesNotMatch(oiiImage,/<table/);
+assert.match(libImage,/未找到可核实的官方图片榜快照.*https:\/\/www\.libtv\.com\/arena/);
+assert.match(oiiImage,/未找到可核实的官方图片榜快照.*https:\/\/www\.oiioii\.tv\/arena/);
+assert.match(higgsVideo,/https:\/\/higgsfield\.ai\/arena/);
+assert.match(higgsVideo,/2026-12-18/);
+assert.match(higgsVideo,/#1.*Happy Wan.*1156±7.*60,070/);
+assert.match(higgsVideo,/#2.*Muse Video 2.*1122±13.*15,002/);
+assert.match(higgsVideo,/Black Swan 已揭晓.*Muse Video 2/);
+assert.match(higgsVideo,/model=muse-video&amp;version=muse-video-2/);
+assert.match(libVideo,/LibTV.*3,956.*#1.*HappyWan.*1119.5±29.*#3.*MAGI-2/);
+assert.match(oiiVideo,/https:\/\/www\.oiioii\.tv\/arena/);
+assert.doesNotMatch(oiiVideo,/<table/);
+assert.doesNotMatch(higgsImage,/rank-oiioii|LibTV Arena/);
+Object.assign(c,{
+ safeUrl:String,pageHead:(title,desc)=>'<header><h1>'+title+'</h1><p>'+desc+'</p></header>',
+ matches:()=>true,empty:(v)=>'<div>'+v+'</div>',
+ RANKING_VIEWS:[['video'],['image'],['coding'],['music']],
+ state:{rankTab:'video',rankVideoTask:'text-to-video-audio',rankSource:'',unifiedRankings:{categories:[
+  {id:'video',primaryLeaderboards:{'text-to-video-audio':{rows:[],sourceName:'AA',sourceUrl:'https://example.com',snapshotDate:'2026-11-25'}}},
+  {id:'image',primaryLeaderboard:{rows:[]}},{id:'coding',primaryLeaderboard:{rows:[]}},{id:'music',primaryLeaderboard:{rows:[]}}
+ ]}}
+});
 for(const tab of ['video','image']){
- c.state.rankTab=tab;
- c.state.rankSource='main';
+ c.state.rankTab=tab;c.state.rankSource='';
  const page=c.rankingsPage();
- const targets=[...page.matchAll(/data-rank-source="([^"]+)"/g)].map(x=>x[1]);
- assert.deepEqual(Array.from(targets),tab==='video'?['main','higgsfield','libtv','oiioii']:['main','higgsfield']);
- assert.ok(page.indexOf('aria-label="切换榜单来源"') < page.indexOf('id="rank-main-source"'));
- assert.doesNotMatch(page,/Black Swan|id="rank-higgsfield"/);
- c.state.rankSource='higgsfield';
- const selected=c.rankingsPage();
- assert.match(selected,/id="rank-higgsfield"/);assert.doesNotMatch(selected,/id="rank-main-source"|<details/);
- assert.equal(selected.includes('Black Swan'),tab==='video');
+ const providers=[...page.matchAll(/data-rank-source="([^"]+)"/g)].map(x=>x[1]);
+ assert.deepEqual(Array.from(providers),['higgsfield','libtv','oiioii']);
+ assert.ok(page.indexOf('data-rank-source="higgsfield"')<page.indexOf('data-rank-view="image"'));
+ assert.match(page,/模型榜单/);assert.match(page,/各家竞技场原榜/);
+ assert.match(page,/aria-label="切换榜单来源"/);
+ assert.match(page,/data-rank-view="image"[^>]*>图片/);
+ assert.match(page,/rank-higgsfield/);
+ c.state.rankSource='libtv';const lib=c.rankingsPage();
+ assert.match(lib,/aria-pressed="true" data-rank-source="libtv"/);
+ if(tab==='video')assert.match(lib,/id="rank-libtv"[^]*<table/);else assert.doesNotMatch(lib,/<table/);
+ c.state.rankSource='oiioii';const oii=c.rankingsPage();
+ assert.match(oii,/aria-pressed="true" data-rank-source="oiioii"/);
+ assert.match(oii,/https:\/\/www\.oiioii\.tv\/arena/);
+ if(tab==='image')assert.doesNotMatch(oii,/<table/);
 }
-console.log('Arena tabs display one source without disclosure controls');
+console.log('Model leaderboard provider-first navigation and evidence-safe image states verified');

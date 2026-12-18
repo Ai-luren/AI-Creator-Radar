@@ -1073,7 +1073,7 @@ test('first-party hands-on reports are not new product or model launch records',
  const rows=JSON.parse(run('JSON.stringify(competitorBriefRows({},'+JSON.stringify(reports)+',{},Date.now()))'));
  assert.equal(rows.length,1);assert.equal(rows[0].kind,'实测 / 创作案例');assert.equal(rows[0].proof,'相关报道 · 非官方确认');
  assert.equal(run("competitorEventType('Higgsfield 接入 MAGI-2')"),'模型接入');
- assert.equal(run("competitorEventType('TapNow launches a workflow')"),'产品 / 功能');
+ assert.equal(run("competitorEventType('TapNow launches a workflow')"),'工作流 / 插件 / API');
 });
 test('recent App Store versions use the store date rather than observation time',()=>{
  const {run}=setup({now:'2026-11-28T12:00:00+08:00'});
@@ -1871,8 +1871,26 @@ test('Arena product observations and separate OiiOii source surface without inve
  await run('ensureViewData()');
  assert.match(run("creatorArenaReferences('video','oiioii')"),/id="rank-oiioii"[\s\S]*https:\/\/www\.oiioii\.tv\/arena/);
  assert.doesNotMatch(run("creatorArenaReferences('image')"),/rank-oiioii/);
- assert.equal(run("competitorEventType('OiiOii 上线视频模型竞技场')"),'产品 / 功能');
+ assert.equal(run("competitorEventType('OiiOii 上线视频模型竞技场')"),'竞技场 / 榜单');
  assert.equal(run("competitorEventType('可灵登顶 LibTV 模型竞技场')"),'相关报道');
+ assert.equal(run("competitorEventType('LibTV 代码成片')"),'工作流 / 插件 / API');
+});
+
+test('LibTV 代码成片 is a distinct official workflow observation, not a generic editor label',()=>{
+ const {run}=setup({now:'2026-12-18T06:00:00Z'});
+ const app={sources:[{id:'libtv-home',vendor:'LibTV',role:'competitor'}],events:[{
+  sourceId:'libtv-home',claimType:'first-party-product-surface',kind:'new-product-surface',
+  featureName:'代码成片',productArea:'代码成片入口',featureUrl:'https://www.libtv.com/',
+  sourceUrl:'https://www.libtv.com/',observedAt:'2026-12-18'
+ }],reviewedObservations:[]};
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows('+JSON.stringify(app)+',[],{},Date.now(),[]))'));
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].brand,'LibTV');
+ assert.equal(rows[0].title,'代码成片');
+ assert.equal(rows[0].kind,'工作流 / 插件 / API');
+ assert.match(rows[0].note,/代码成片.*画布创作.*对话创作.*独立创作入口/);
+ assert.match(rows[0].proof,/非发布日期/);
+ assert.equal(rows[0].url,'https://www.libtv.com/');
 });
 
 test('competitor tabs show only the selected vendor and all verified records from the past seven calendar days',async()=>{

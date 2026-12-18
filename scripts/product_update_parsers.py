@@ -204,6 +204,8 @@ def parse_product_surface(page,source):
     if source["id"]=="libtv-home":
         if not all(x in text for x in ("LibTV","版本更新记录","新建画布创作")):
             raise ValueError("LibTV public product surface not readable")
+        if "代码成片" in text:
+            add("代码成片","代码成片入口",source["url"])
         for name in ("LibTV 画布","LibTV Agent BETA","LibTV 3D-BOX","视频生成","图片生成","音频生成","剧本生成","智能剪辑"):
             if name in text:
                 add(name,"公开功能入口",source["url"])

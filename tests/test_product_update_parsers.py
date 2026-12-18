@@ -51,7 +51,7 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
 
     def test_arena_links_on_approved_product_surfaces_are_observations(self):
         src = {"id": "libtv-home", "url": parsers.PRODUCT_SURFACES["libtv-home"]}
-        home = "<p>LibTV 版本更新记录 新建画布创作 LibTV 画布</p>"
+        home = "<p>LibTV 版本更新记录 新建画布创作 画布创作 对话创作 代码成片 LibTV 画布</p>
         links = (
             '<a href="/arena">模型竞技场<span>New</span></a>'
             '<a href="/arena?ref=nav" aria-label="Model Arena">Arena</a>'
@@ -65,6 +65,10 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
         self.assertEqual(got[0]["featureUrl"], "https://www.libtv.com/arena")
         self.assertEqual(got[0]["claimType"], "first-party-product-surface")
         self.assertNotIn("publisherCalendarDay", got[0])
+        code_surface = [r for r in parsers.parse_product_surface(home, src).values() if r["featureName"] == "代码成片"]
+        self.assertEqual(len(code_surface), 1)
+        self.assertEqual(code_surface[0]["productArea"], "代码成片入口")
+        self.assertNotIn("publisherCalendarDay", code_surface[0])
 
     def test_arena_launch_headline_is_not_model_adoption_or_rank_churn(self):
         from scripts.product_model_watch import product_query_lane

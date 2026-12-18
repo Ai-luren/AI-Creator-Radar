@@ -3,7 +3,9 @@ var priorityCompetitors=['Higgsfield','LibTV','TapNow','OiiOii','Flova'],firstPa
 var trackingBrands=creatorBrands.competitors.concat(firstPartyProducts);
 var creatorBrand='',creatorPrivate={},creatorBusy=false,creatorLiveCache={},creatorLiveCooldown={};
 function readRankSource(){
- if(state.view==='rankings'&&!['main','higgsfield','libtv','oiioii'].includes(state.rankSource))state.rankSource='';
+ if(state.view!=='rankings')return;
+ if(state.rankSource==='main')state.rankSource='higgsfield';
+ if(!['','higgsfield','libtv','oiioii'].includes(state.rankSource))state.rankSource='';
 }
 function readCreatorBrand(params){
  var brand=params.get('brand')||'';

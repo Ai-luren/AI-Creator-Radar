@@ -9,12 +9,13 @@ function arenaLaunchHeadline(title){
 }
 function competitorEventType(title){
  var v=String(title||'');
- if(arenaLaunchHeadline(v))return '产品 / 功能';
+ if(arenaLaunchHeadline(v))return '竞技场 / 榜单';
  if(/已下架|正式下架|即将下架|计划下架|停止服务|停止支持|不再提供|\b(?:will be retired|has been retired|is discontinued|will be discontinued|end of support)\b/i.test(v)&&!/是否|会不会|可能|风险|如果|传闻|\?|？/.test(v))return '下架 / 停服通知';
  if(/融资|投资轮|募资|funding|raises?|series [a-f]\b/i.test(v))return '融资 / 公司动态';
  if(/宣传片|官方演示|宣传|预告|showcase|trailer|demo/i.test(v))return '宣发 / 演示';
  if(/实测|测评|评测|教程|案例|使用心得|上手|\breview\b|\btutorial\b|\bhands[- ]on\b/i.test(v))return '实测 / 创作案例';
  if(/接入|上架|独家首发|模型上新|model integration/i.test(v))return '模型接入';
+ if(/代码成片|Cutting Room|工作流|workflow|MCP|插件|\bAPI\b|\bCLI\b|\bSkills\b/i.test(v))return '工作流 / 插件 / API';
  if(/发布|上线|推出|launch|introduc/i.test(v))return '产品 / 功能';
  return '相关报道';
 }
@@ -118,8 +119,11 @@ function competitorBriefRows(app,reports,social,now,integrations){
   }else if(e.claimType==='first-party-visible-label'&&e.kind==='new-visible-label'&&firstPartyProducts.includes(brand)){
    add(brand,e.modelName,e.observedAt,'模型可见',e.sourceUrl,'官网入口变化 · 非发布日期',{modelName:e.modelName});
   }else if(e.claimType==='first-party-product-surface'&&e.kind==='new-product-surface'){
-   var arena=e.productArea==='模型竞技场',editor=e.sourceId==='renoise-cutting-room-guide',appEntry=e.sourceId==='tapnow-app-catalog',flova=e.sourceId==='flova-public-home',url=e.featureUrl||e.sourceUrl,known=(arena||editor||appEntry||flova)&&(app.reviewedObservations||[]).some(function(r){return r.brand===brand&&newsUrlKey(r.sourceUrl)===newsUrlKey(url)&&withinDays(r.observedOn,30,new Date(now))});
-   if(!known&&e.surfaceStage!=='catalog-listed')add(brand,e.featureName,e.observedAt,(arena||editor||appEntry)?'产品 / 功能':flova?'模型接入':competitorEventType(e.featureName),url,'官网入口变化 · 非发布日期');
+   var arena=e.productArea==='模型竞技场',editor=e.sourceId==='renoise-cutting-room-guide',appEntry=e.sourceId==='tapnow-app-catalog',flova=e.sourceId==='flova-public-home',libtvCode=e.sourceId==='libtv-home'&&e.featureName==='代码成片',url=e.featureUrl||e.sourceUrl,known=(arena||editor||appEntry||flova||libtvCode)&&(app.reviewedObservations||[]).some(function(r){return r.brand===brand&&newsUrlKey(r.sourceUrl)===newsUrlKey(url)&&withinDays(r.observedOn,30,new Date(now))});
+   if(!known&&e.surfaceStage!=='catalog-listed'){
+    if(libtvCode)add(brand,'代码成片',e.observedAt,'工作流 / 插件 / API',url,'官网入口变化 · 非发布日期',{note:'LibTV 官方首页将“代码成片”与“画布创作”“对话创作”并列为独立创作入口；目前只确认入口文案可见，未确认首次上线时间、具体能力或全量开放范围。'});
+    else add(brand,e.featureName,e.observedAt,arena?'竞技场 / 榜单':editor?'工作流 / 插件 / API':appEntry?'产品 / 功能':flova?'模型接入':competitorEventType(e.featureName),url,'官网入口变化 · 非发布日期');
+   }
   }
  });
  // Public model labels from a migration/baseline are not a product launch.
