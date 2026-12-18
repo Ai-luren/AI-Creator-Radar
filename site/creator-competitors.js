@@ -114,7 +114,7 @@ function competitorBriefRows(app,reports,social,now,integrations){
  (app.events||[]).forEach(function(e){
   var s=sources.find(function(x){return x.id===e.sourceId}),brand=s&&(s.vendor==='字节跳动'&&/^jimeng/.test(s.id)?'即梦':s.vendor||(s.id==='higgsfield-changelog'?'Higgsfield':''));
   if(e.claimType==='first-party-product-video'){
-   if(s&&s.id==='tapnow-youtube'&&withinDays(e.videoPublishedAt,7,new Date(now)))add('TapNow',e.featureName,e.videoPublishedAt,'官方视频',e.sourceUrl,'视频发布日期 · 非上线日期',{note:'TapNow 官方频道发布，产品上线时间以更新日志为准。'});
+   if(s&&['tapnow-youtube','tapnow-bilibili'].includes(s.id)&&withinDays(e.videoPublishedAt,7,new Date(now)))add('TapNow',e.featureName,e.videoPublishedAt,'官方视频',e.sourceUrl,'视频发布日期 · 非上线日期',{note:'TapNow 官方频道发布，产品上线时间以更新日志为准。'});
   }else if(e.claimType==='external-product-report'){
    if(s&&s.role==='discovery'&&withinDays(e.reportPublishedAt,7,new Date(now)))add(e.reportedBrand,e.featureName,e.reportPublishedAt,'第三方产品线索',e.sourceUrl,'第三方报道日期 · 非上线日期',{note:'独立来源补缺，需交叉确认事件实际日期。'});
   }else if(productDatedEvent(e)){
@@ -570,4 +570,3 @@ function competitorMatrixPage(tabs){
  var health=competitorMatrixBrands.map(function(brand){var ss=sources.filter(function(s){return s.vendor===brand&&s.role==='competitor'});return '<p>'+esc(brand+' · '+(ss.length?ss.map(function(s){return s.type==='navigation-only'?'官网入口 · 功能日志未读':s.lastSuccessAt?'最近成功 '+overviewTime(s.lastSuccessAt):'尚无成功采集'}).join(' / '):'暂无已配置官方日志'))+'</p>'}).join('');
  return pageHead('行业简报','从官方功能证据横向比较创作平台，发现值得进一步验证的能力。','功能矩阵 · '+competitorMatrixBrands.length+' 家')+'<div class="tabs briefing-tabs" role="group" aria-label="简报来源">'+tabs+'</div><p class="page-desc">整个平台的近30天官方功能更新 + 已核查官网能力，不限于画布。新增产品形态无法匹配时仍保留在其他产品功能。未观察不等于不支持；官网观察不是发布日期，也不是实际功能测试。</p><div class="matrix-controls">'+select+'<span class="head-meta">— 暂无证据 · 不代表不支持</span></div><p class="matrix-scroll-hint">左右滑动比较厂商，左侧能力维度保持可见。</p><div class="competitor-matrix-wrap" tabindex="0" role="region" aria-label="竞品功能矩阵，可横向滚动"><table class="competitor-matrix"><thead><tr><th scope="col">能力维度</th>'+competitorMatrixBrands.map(function(x){return '<th scope="col">'+esc(x)+'</th>'}).join('')+'</tr></thead><tbody>'+body+'</tbody></table></div><details class="source-health"><summary>来源覆盖与局限</summary>'+health+'<p>其他关注平台仍在竞品动态定向发现中；尚未进入本矩阵，不代表不关注。</p></details>'
 }
-
