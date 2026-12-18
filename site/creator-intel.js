@@ -369,13 +369,13 @@ function followEvents(app,release,days,now){
  });
  ((app||{}).reviewedObservations||[]).forEach(function(r){var dated=chinaDay(r.historicalEvidenceDate||r.publisherPublishedAt);rows.push({brand:r.brand||vendor[r.sourceId]||'',day:dated||chinaDay(r.observedOn),observed:!dated,name:r.title||r.featureName||'',note:r.note||'',area:r.productArea||'',type:r.kind||'功能更新',url:r.sourceUrl})});
  ((release||{}).platformIntegrations||[]).forEach(function(x){rows.push({brand:String(x.brand||'').replace(/（.*）$/,''),day:chinaDay(x.date),observed:true,name:x.modelName||'',note:x.summary||'',area:'',type:'模型接入',url:x.sourceUrl})});
- return rows.filter(function(x){var key=x.brand+'|'+x.name.toLowerCase();if(!x.brand||x.brand==='Renoise'||!x.name||!x.day||calendarAge(x.day,now)<0||seen[key])return false;seen[key]=1;x.recent=withinDays(x.day,days,now);return true}).sort(function(a,b){return b.day.localeCompare(a.day)});
+ return rows.filter(function(x){var key=x.brand+'|'+x.name.toLowerCase();if(!x.brand||!x.name||!x.day||calendarAge(x.day,now)<0||seen[key])return false;seen[key]=1;x.recent=withinDays(x.day,days,now);return true}).sort(function(a,b){return b.day.localeCompare(a.day)});
 }
 function followCard(x,meta){return '<article class="release-card"><div class="release-meta"><time>'+esc(x.day)+(x.observed?' 观察到':'')+'</time>'+meta+'</div><div class="release-main"><h3>'+esc(x.name)+'</h3>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div><div class="release-actions">'+(x.fit?'<p class="release-access">'+esc(x.fit)+'</p>':'')+(safeUrl(x.url)==='#'?'':'<a href="'+safeUrl(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.link||'官方原文')+' ↗</a>')+'</div></article>'}
 function followSection(id,title,cards,emptyText){var first=cards.slice(0,8),rest=cards.slice(8);return '<section class="topic-section" id="'+id+'"><h2>'+esc(title)+' <small>'+cards.length+' 条</small></h2>'+(cards.length?'<div class="release-grid">'+first.join('')+'</div>'+(rest.length?'<details><summary>其余 '+rest.length+' 条</summary><div class="release-grid">'+rest.join('')+'</div></details>':''):empty(emptyText))+'</section>'}
 function competitorFollowPage(now){
  var days=state.releaseWindow==='30'?30:7,rows=followEvents(state.appUpdates,state.modelReleaseData,days,now).filter(function(x){return matches(x.brand+' '+x.name+' '+x.note+' '+x.area)});
- var brands=creatorBrands.competitors.filter(function(b){return b!=='Renoise'});rows.forEach(function(x){if(!brands.includes(x.brand))brands.push(x.brand)});
+ var brands=creatorBrands.competitors.slice();rows.forEach(function(x){if(!brands.includes(x.brand))brands.push(x.brand)});
  var all=rows;rows=all.filter(function(x){return x.recent});var count=function(b){return rows.filter(function(x){return x.brand===b}).length};
  var item=function(x){var kinds=followKinds(x.name+' '+x.area);return followCard(x,'<span class="pill blue">'+esc(x.type)+'</span>'+kinds.map(function(k){return '<span class="pill">'+k+'</span>'}).join(''))};
  var pick=brands.includes(state.followBrand)?state.followBrand:'all';

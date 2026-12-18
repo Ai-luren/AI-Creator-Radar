@@ -2053,7 +2053,7 @@ test('competitor follow page groups dated official features by brand and window'
  let out=node('content').innerHTML;
  assert.match(out,/竞品功能/);assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/模型接入/);assert.match(out,/<span class="pill">视频<\/span>/);
  assert.match(out,/2026-12-17 观察到/);assert.match(out,/剪辑器/);assert.match(out,/Seed Audio 1\.5/);assert.match(out,/TapNow 1/);
- assert.doesNotMatch(out,/旧功能|基线入口|自家功能|<img src=x|javascript:/);
+ assert.doesNotMatch(out,/旧功能|基线入口|<img src=x|javascript:/);assert.match(out,/Renoise 1/);assert.match(out,/自家功能/);
  assert.match(out,/Flova 0/);assert.match(out,/不代表没有更新/);
  assert.match(out,/ShotLab 1/);assert.match(out,/当前功能/);assert.match(out,/2026-12-16 观察到/);
  assert.match(out,/Updream 0/);assert.match(out,/更早的最近记录[\s\S]*白模预演台/);assert.match(out,/<time>2026-10-02<\/time>/);
