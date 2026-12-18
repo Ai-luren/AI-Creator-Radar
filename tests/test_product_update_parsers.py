@@ -62,7 +62,7 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
         )
         got = [r for r in parsers.parse_product_surface(home + links, src).values() if r["productArea"] == "模型竞技场"]
         self.assertEqual(len(got), 1)
-        self.assertEqual(got[0]["featureUrl"], "https://www.libtv.com/arena")
+        self.assertEqual(got[0]["featureUrl"], "https://www.liblib.tv/arena")
         self.assertEqual(got[0]["claimType"], "first-party-product-surface")
         self.assertNotIn("publisherCalendarDay", got[0])
         code_surface = [r for r in parsers.parse_product_surface(home, src).values() if r["featureName"] == "代码成片"]

@@ -436,7 +436,7 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertEqual(item["sourceUrl"], canonical)
         self.assertIsNone(item["releaseDate"])
         with self.assertRaises(ValueError):
-            parse_product_surface(page, {**spec, "url": old["url"]})
+            parse_product_surface(page, {**spec, "url": "https://www.libtv.com/"})
 
     def test_libtv_explicit_lifecycle_notices_are_observations_not_inferred_withdrawals(self):
         from scripts.collect_app_updates import parse_product_surface
