@@ -36,7 +36,7 @@
 
 首页只统计正式发布事件；同批多型号可按明确证据合并展示。API 开放与已有服务上线不计入正式发布；待核验候选只保留在内部采集、补证与系统审计数据中，不进入正式页面或全站搜索。厂商发展史仅展示已审核节点；创作赛事仅展示已读官方原文；官方账号仅展示已核验主页。原始证据保留。旧链接兼容规则见[数据契约](docs/model-data-contract.md)。
 
-侧栏恢复“厂商发展史”（看每家完整历史，竞品功能页底部也有入口），“模型库”移出侧栏，仍可从模型上新页底部进入。同一厂商同一天发布的变体（如 HappyWan / HappyWan Prime）合并为一张卡。
+侧栏恢复“厂商发展史”（看每家完整历史，竞品功能页底部也有入口），“模型库”移出侧栏，仍可从模型上新页底部进入。竞品功能不再列 ShotLab、Updream；创作工具去掉“开源创新雷达”选项卡；教程与案例去掉“提示词”“模型选型”两类资料（官方提示词指南仍按教程显示）。同一厂商同一天发布的变体（如 HappyWan / HappyWan Prime）合并为一张卡。
 
 模型上新只列关注名单内的型号（视频：可灵、Seedance、海螺、Vidu、PixVerse、Wan/HappyWan、MAGI、Veo、Meta Muse、Grok Imagine；图像：Seedream/SeedEdit、Midjourney/Niji、GPT Image、Nano Banana/Imagen、Meta Muse；音频：Seed Audio、MiniMax、Mureka、ElevenLabs、Suno、Udio、Lyria、Gemini TTS、OpenAI 语音、Mirelo、Meta 语音；大语言模型：GPT、Claude、Gemini、DeepSeek、Kimi、MiniMax、Grok），名单在 `site/creator-intel.js` 的 `followWatch`。已核实的预览/官宣阶段带阶段标记；聚合源里尚未经官方核实的名单内发布放在“最新线索”区并标“未核实”。
 

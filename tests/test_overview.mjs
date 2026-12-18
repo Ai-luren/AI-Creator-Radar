@@ -172,15 +172,13 @@ test('creator opportunities distinguish date precision and program registration'
  assert.equal(run("contestStatus({deadlineDate:'2026-11-26'},new Date('2026-11-26T10:00:00Z')).key"),'unknown');
  run("state.opportunityTab='programs';render()");assert.match(node('content').innerHTML,/开放状态待确认/);assert.ok(run('creatorPrograms().length')>20);assert.equal(run("searchGlobal('Higgsfield Talent Contest','contest').length"),0);assert.ok(run("searchGlobal('Runway AI Festival','contest').length")>0);
 });
-test('prompt and selection views preserve source and avoid invented scores',async()=>{
- const {run,node}=setup();await run('loadAllForTests()');run("setView('practice',{practiceCategory:'视频',modelPracticeType:'prompt'})");assert.match(node('content').innerHTML,/data-copy-template="product-tvc"/);assert.match(node('content').innerHTML,/官方提示词指南/);assert.match(node('content').innerHTML,/提示词节选/);
- run("state.modelPracticeType='select';render()");assert.match(node('content').innerHTML,/对照能力原榜/);assert.match(node('content').innerHTML,/不生成主观评分/);
+test('practice page no longer offers prompt and model selection views',async()=>{
+ const {run,node}=setup();await run('loadAllForTests()');run("setView('practice',{practiceCategory:'视频',modelPracticeType:'prompt'})");
+ const out=node('content').innerHTML;assert.doesNotMatch(out,/data-practice-type="(prompt|select)"|对照能力原榜|data-copy-template/);
 });
 
-test('existing community repositories are reachable in prompt views and global search',async()=>{
- const {run,node}=setup();await run('loadAllForTests()');run("setView('practice',{practiceCategory:'视频',modelPracticeType:'prompt'})");
- assert.match(node('content').innerHTML,/开源提示词与 Skill 索引/);assert.match(node('content').innerHTML,/LearnPrompt\/awesome-seedance/);
- assert.ok(run("searchGlobal('Awesome Seedance','resource').length")>0);
+test('existing community repositories stay reachable in global search',async()=>{
+ const {run,node}=setup();await run('loadAllForTests()'); assert.ok(run("searchGlobal('Awesome Seedance','resource').length")>0);
  assert.equal(run("stableCreatorKey('https://example.com/apply')===stableCreatorKey('https://example.com/apply')"),true);
  run("setView('opportunities',{opportunityTab:'programs'})");assert.match(node('content').innerHTML,/creator-link-health/);
 });
