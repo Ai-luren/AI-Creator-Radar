@@ -129,12 +129,14 @@ try{
    assert.match(await page.locator('#rank-blind').textContent(),/Black Swan 已揭晓.*Muse Video 2/);
    assert.equal(await page.locator('#rank-blind a').first().getAttribute('href'),'?view=models&category=video&model=muse-video&version=muse-video-2');
    await page.reload();await page.locator('#rank-higgsfield table').waitFor();
+  });
+  await check('legacy ranking link resolves on cold load',async()=>{
    await page.goto(base+'?view=rankings&category=video#rank-blind',{waitUntil:'domcontentloaded'});
    await page.locator('#rank-blind').waitFor();
-   assert.equal(await rankSources.getByRole('button',{name:'Higgsfield',exact:true}).getAttribute('aria-pressed'),'true');
-
-
+   assert.equal(await page.locator('[data-rank-source="higgsfield"]').getAttribute('aria-pressed'),'true');
+   assert.match(await page.locator('#rank-blind').textContent(),/Black Swan 已揭晓.*Muse Video 2/);
   });
+
   if(viewport.width===1440)await check('desktop folding navigation',async()=>{
    await page.goto(base+'?view=overview',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    const sidebar=page.locator('#sidebar'),toggle=sidebar.locator('#desktopNavToggle');
