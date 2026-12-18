@@ -1908,6 +1908,25 @@ test('official Arena and Renoise workflow observations use distinct competitor c
  assert.equal(rows.find(x=>x.brand==='OiiOii').kind,'竞技场 / 榜单');
  assert.equal(rows.find(x=>x.brand==='Renoise').kind,'工作流 / 插件 / API');
 });
+test('new official competitor vendors are discovered and unreadable sources are not marked unchanged',()=>{
+ const {run}=setup({now:'2026-12-18T06:00:00Z'});
+ const eventApp={sources:[{id:'newbrand-home',vendor:'NewBrand',role:'competitor',type:'product-surface',status:'observed',lastSuccessAt:'2026-12-18T05:00:00Z',url:'https://newbrand.example/'}],events:[{
+  sourceId:'newbrand-home',claimType:'first-party-product-surface',kind:'new-product-surface',
+  featureName:'New Arena',productArea:'模型竞技场',observedAt:'2026-12-18',
+  sourceUrl:'https://newbrand.example/',featureUrl:'https://newbrand.example/'
+ }],reviewedObservations:[]};
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows('+JSON.stringify(eventApp)+',[],{},Date.now(),[]))'));
+ assert.equal(rows.length,1);assert.equal(rows[0].brand,'NewBrand');
+ assert.ok(JSON.parse(run('JSON.stringify(creatorCompetitorBrands('+JSON.stringify(eventApp)+'))')).includes('NewBrand'));
+ assert.ok(JSON.parse(run('JSON.stringify(creatorTrackedBrands('+JSON.stringify(eventApp)+'))')).includes('NewBrand'));
+ const checkedApp={sources:eventApp.sources,competitorGapDiagnostics:{brands:[{brand:'NewBrand',readableOfficialSources:1,freshOfficialReads:1}]}};
+ const ok=run('competitorSourceReadMarkup('+JSON.stringify(checkedApp)+',"NewBrand",Date.parse("2026-12-18T06:00:00Z"),false)');
+ assert.match(ok,/已检查，无新增可核实记录/);
+ const blocked={sources:[{id:'updream-home',vendor:'Updream',role:'competitor',type:'navigation-only',status:'navigation-only',url:'https://www.updream.cn/'}],competitorGapDiagnostics:{brands:[{brand:'Updream',readableOfficialSources:0,freshOfficialReads:0}]}};
+ const unavailable=run('competitorSourceReadMarkup('+JSON.stringify(blocked)+',"Updream",Date.parse("2026-12-18T06:00:00Z"),false)');
+ assert.match(unavailable,/官方可读信源缺失/);
+ assert.doesNotMatch(unavailable,/已检查，无新增可核实记录/);
+});
 test('competitor tabs show only the selected vendor and all verified records from the past seven calendar days',async()=>{
  const {run,node}=setup({query:'?view=feeds&briefing=competitors&brand=OiiOii',now:'2026-12-18T06:00:00Z'});
  await run('loadAllForTests()');
