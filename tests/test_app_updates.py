@@ -1035,6 +1035,88 @@ class AlternativeProductSourcesTests(unittest.TestCase):
         self.assertEqual({r["brand"] for r in result["observations"]},set(brands))
         self.assertEqual(result["candidates"][0]["distinctEvents"],3)
 
+    def test_tapnow_official_social_feeds_match_verified_accounts_and_keep_social_dates_separate(self):
+        import json
+        from pathlib import Path
+        from scripts.collect_app_updates import parse_product_discovery_feed, PRODUCT_DISCOVERY_FEEDS
+        now=datetime(2026,12,18,12,tzinfo=timezone.utc)
+        root=Path(__file__).resolve().parents[1]
+        config=json.loads((root/"config/app-update-sources.json").read_text(encoding="utf-8"))
+        social=json.loads((root/"site/data/social-accounts.json").read_text(encoding="utf-8"))
+        tapnow=next(x for x in social["brands"] if x["name"]=="TapNow")
+        sources={x["id"]:x for x in config["sources"] if x["id"] in {"tapnow-youtube-official","tapnow-bilibili-official"}}
+        self.assertEqual(set(sources),{"tapnow-youtube-official","tapnow-bilibili-official"})
+        for source_id,platform in (("tapnow-youtube-official","YouTube"),("tapnow-bilibili-official","B站")):
+            spec=sources[source_id]
+            account=next(a for a in tapnow["accounts"] if a["platform"]==platform and a["status"]=="verified")
+            self.assertEqual(spec["officialSocial"]["accountUrl"],account["url"])
+            self.assertEqual(spec["url"],PRODUCT_DISCOVERY_FEEDS[source_id])
+            self.assertEqual(spec["retentionDays"],30)
+        youtube=sources["tapnow-youtube-official"]
+        atom=b"""<feed xmlns="http://www.w3.org/2005/Atom" xmlns:yt="http://www.youtube.com/xml/schemas/2015">
+          <title>TapNow</title><entry><id>yt:video:abcdefghijk</id><yt:videoId>abcdefghijk</yt:videoId>
+          <yt:channelId>UCJseBI5X3K2D59uPGUMuJlg</yt:channelId>
+          <title>It Starts with a Seed | Kling 4.5 Preview on TapNow</title>
+          <link rel="alternate" href="https://www.youtube.com/watch?v=abcdefghijk"/>
+          <published>2026-12-05T10:00:00Z</published>
+          <author><name>TapNow</name><uri>https://www.youtube.com/channel/UCJseBI5X3K2D59uPGUMuJlg</uri></author>
+        </entry></feed>"""
+        yt_rows=parse_product_discovery_feed(atom,youtube,now)
+        self.assertEqual(len(yt_rows),1)
+        yt=next(iter(yt_rows.values()))
+        self.assertEqual(yt["claimType"],"first-party-social-post")
+        self.assertEqual(yt["socialPlatform"],"YouTube")
+        self.assertEqual(yt["publisherCalendarDay"],"2026-12-05")
+        self.assertEqual(yt["updateType"],"model-integration-preview")
+        self.assertEqual(yt["sourceUrl"],"https://www.youtube.com/watch?v=abcdefghijk")
+        self.assertIn("不代表正式开放",yt["summaryZh"])
+        self.assertNotIn("description",yt)
+        self.assertNotIn("transcript",yt)
+        wrong_channel=atom.replace(b"UCJseBI5X3K2D59uPGUMuJlg",b"UC0000000000000000000000")
+        self.assertEqual(parse_product_discovery_feed(wrong_channel,youtube,now),{})
+        bilibili=sources["tapnow-bilibili-official"]
+        rss=b"""<rss version="2.0"><channel><title>TapNow</title><item>
+          <title>TapNow 全球首发上线 Kling 4.5 Preview！</title>
+          <pubDate>Thu, 17 Dec 2026 10:00:00 GMT</pubDate>
+          <link>https://www.bilibili.com/video/BV1uT1QzbEdZ/</link><author>TapNow</author>
+        </item></channel></rss>"""
+        bili_rows=parse_product_discovery_feed(rss,bilibili,now)
+        self.assertEqual(len(bili_rows),1)
+        bili=next(iter(bili_rows.values()))
+        self.assertEqual(bili["socialPlatform"],"B站")
+        self.assertEqual(bili["updateType"],"model-integration-preview")
+        self.assertEqual(bili["sourceUrl"],"https://www.bilibili.com/video/BV1uT1QzbEdZ/")
+        wrong_source={**bilibili,"officialSocial":{**bilibili["officialSocial"],"accountId":"999"}}
+        with self.assertRaises(ValueError):
+            parse_product_discovery_feed(rss,wrong_source,now)
+
+    def test_tapnow_official_social_posts_deduplicate_and_never_become_release_dates(self):
+        from scripts.collect_app_updates import collect
+        now=datetime(2026,12,18,12,tzinfo=timezone.utc)
+        spec={
+            "id":"tapnow-youtube-official","name":"TapNow YouTube","vendor":"TapNow","role":"competitor",
+            "url":"https://www.youtube.com/feeds/videos.xml?channel_id=UCJseBI5X3K2D59uPGUMuJlg",
+            "type":"product-discovery-feed","minIntervalMinutes":360,"retentionDays":30,
+            "officialSocial":{"platform":"YouTube","accountUrl":"https://www.youtube.com/@tapnow_global","accountId":"UCJseBI5X3K2D59uPGUMuJlg","handle":"@tapnow_global","adapter":"native-atom"},
+            "links":[{"kind":"official","url":"https://www.youtube.com/@tapnow_global"}]
+        }
+        key="stable-social-post"
+        post={"featureName":"MiniMax M4 on TapNow | CreativeOS 2.0","publisherCalendarDay":"2026-12-05",
+              "publishedAt":"2026-12-05T10:00:00+00:00","reportPublishedAt":"2026-12-05T10:00:00+00:00",
+              "sourceUrl":"https://www.youtube.com/watch?v=abcdefghijk","claimType":"first-party-social-post",
+              "updateType":"model-integration","socialPlatform":"YouTube","summaryZh":"只确认官方宣发日期，不代表正式开放。"}
+        fetcher=lambda _: {key:post}
+        first=collect({"sources":[spec]}, {}, now, fetcher)
+        self.assertEqual(len(first["events"]),1)
+        self.assertEqual(first["events"][0]["kind"],"baseline-official-social-post")
+        self.assertIsNone(first["events"][0]["releaseDate"])
+        self.assertEqual(first["events"][0]["publisherCalendarDay"],"2026-12-05")
+        second=collect({"sources":[spec]},first,now+timedelta(hours=7),fetcher)
+        self.assertEqual(len(second["events"]),1)
+        self.assertEqual(second["events"][0]["id"],first["events"][0]["id"])
+        self.assertEqual(second["events"][0]["kind"],"baseline-official-social-post")
+        self.assertIn(key,second["sources"][0]["entries"])
+
     def test_repeated_failures_pause_only_the_unavailable_source(self):
         from scripts.collect_app_updates import collect,app_probe_retry_at
         from urllib.error import HTTPError

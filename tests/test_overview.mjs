@@ -1955,6 +1955,31 @@ test('TapNow Seed Audio 1.5 regional access and Studio are distinct verified com
  assert.equal(rows.filter(x=>x.kind==='产品 / 功能').length,1);
  assert.deepEqual(rows.map(x=>x.title).sort(),['Seed Audio 1.5 · 国内站','Seed Audio 1.5 · 海外站','Seed Audio 1.5 Studio'].sort());
 });
+test('TapNow official social feed posts appear as attributed leads, not release confirmation',()=>{
+ const {run}=setup({now:'2026-12-18T16:00:00+08:00'});
+ const app={
+  sources:[
+   {id:'tapnow-youtube-official',vendor:'TapNow',role:'competitor',type:'product-discovery-feed',url:'https://www.youtube.com/feeds/videos.xml?channel_id=UCJseBI5X3K2D59uPGUMuJlg'},
+   {id:'tapnow-bilibili-official',vendor:'TapNow',role:'competitor',type:'product-discovery-feed',url:'https://rsshub.app/bilibili/user/video/492667734/0'}
+  ],
+  events:[
+   {id:'yt-preview',sourceId:'tapnow-youtube-official',claimType:'first-party-social-post',featureName:'It Starts with a Seed | Kling 4.5 Preview on TapNow',publisherCalendarDay:'2026-12-17',sourceUrl:'https://www.youtube.com/watch?v=abcdefghijk',socialPlatform:'YouTube',publisherLabel:'官方 YouTube 账号',updateType:'model-integration-preview',summaryZh:'官方频道发布模型预览演示；不代表正式开放。',releaseDate:null},
+   {id:'bili-launch',sourceId:'tapnow-bilibili-official',claimType:'first-party-social-post',featureName:'TapNow 正式上线 MiniMax M4',publisherCalendarDay:'2026-12-18',sourceUrl:'https://www.bilibili.com/video/BV1uT1QzbEdZ/',socialPlatform:'B站',publisherLabel:'官方 B站 账号',updateType:'model-integration',summaryZh:'官方账号发布模型接入或上线宣传；只记录社媒发帖日，不推断正式全量开放。',releaseDate:null}
+  ]
+ };
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows('+JSON.stringify(app)+',[],{},Date.parse("2026-12-18T16:00:00+08:00"),[]))'));
+ assert.equal(rows.length,2);
+ const preview=rows.find(x=>x.title.includes('Kling 4.5'));
+ const launch=rows.find(x=>x.title.includes('MiniMax M4'));
+ assert.equal(preview.kind,'预告 / 内测');
+ assert.equal(preview.proof,'官方社媒原帖');
+ assert.match(preview.note,/社媒发布日期不等于产品或模型上线日期/);
+ assert.equal(launch.kind,'模型接入 / 宣发');
+ assert.equal(launch.proof,'官方社媒原帖');
+ assert.equal(competitorResponseStatus(rows).level,'observed');
+ assert.equal(verifiedCompetitorFacts(rows).length,2);
+});
+
 test('competitor tabs show only the selected vendor and all verified records from the past seven calendar days',async()=>{
  const {run,node}=setup({query:'?view=feeds&briefing=competitors&brand=OiiOii',now:'2026-12-18T06:00:00Z'});
  await run('loadAllForTests()');
