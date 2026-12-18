@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-18T16:32:57+00:00",
+  "checkedAt": "2026-12-18T17:18:06+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -2895,9 +2895,10 @@
       "lastSuccessAt": "2026-12-18T16:32:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-19T04:32:57.272881+00:00"
+      "nextAttemptAt": "2026-12-19T04:32:57.272881+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "gemini-app-updates",
@@ -8034,9 +8035,10 @@
       "lastSuccessAt": "2026-12-18T16:32:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-19T04:32:57.272881+00:00"
+      "nextAttemptAt": "2026-12-19T04:32:57.272881+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-youtube",
@@ -9163,7 +9165,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-18T16:32:57+00:00",
+    "checkedAt": "2026-12-18T17:18:06+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9904,27 +9906,27 @@
         "term": "Midjourney",
         "provider": "AIPick",
         "priority": 20,
-        "lastAttemptAt": "2026-12-17T15:18:20+00:00",
+        "lastAttemptAt": "2026-12-18T17:18:06+00:00",
         "counts": {
           "items": 18,
           "wechatOriginalLinks": 1,
           "otherOriginalLinks": 17,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 15,
+          "exactTitleMatches": 16,
           "hasNextCursor": false,
           "selectedProductFeatures": 1,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-17T15:18:20+00:00",
+        "countsObservedAt": "2026-12-18T17:18:06+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-17T15:18:20+00:00",
+        "lastSuccessAt": "2026-12-18T17:18:06+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-18T15:18:20.305923+00:00",
+        "nextAttemptAt": "2026-12-19T17:18:06.125733+00:00",
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-77f2b9756d4d6165\""
+        "etag": "W/\"v1-items-a01d04485b041aa8\""
       },
       {
         "id": "elevenlabs-aihot",
@@ -10073,7 +10075,7 @@
         "term": "SeedAudio",
         "provider": "AIHOT",
         "priority": 4,
-        "lastAttemptAt": "2026-12-17T14:48:36+00:00",
+        "lastAttemptAt": "2026-12-18T17:18:06+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -10086,16 +10088,14 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-06T19:02:51+00:00",
-        "status": "unavailable",
-        "lastSuccessAt": "2026-12-15T13:18:06+00:00",
-        "error": "HTTPError",
-        "nextAttemptAt": "2026-12-17T16:48:36.967331+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-18T17:18:06+00:00",
+        "error": null,
+        "nextAttemptAt": "2026-12-19T05:18:06.125733+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-f7711022748fb2d8\"",
-        "errorCode": "server-error",
-        "httpStatus": 522
+        "etag": "W/\"v1-items-f7711022748fb2d8\""
       },
       {
         "id": "kling-products-aihot",
@@ -10498,26 +10498,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-18T16:32:57+00:00",
-      "nextAttemptAt": "2026-12-18T16:57:57.272881+00:00"
+      "lastSuccessAt": "2026-12-18T17:18:06+00:00",
+      "nextAttemptAt": "2026-12-18T17:43:06.125733+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 1,
-        "error": "HTTPError",
-        "lastSuccessAt": "2026-12-18T15:02:43+00:00",
-        "nextAttemptAt": "2026-12-18T16:48:25.805866+00:00",
-        "errorCode": "server-error",
-        "httpStatus": 522
+        "consecutiveFailures": 0,
+        "error": null,
+        "lastSuccessAt": "2026-12-18T17:18:06+00:00",
+        "nextAttemptAt": "2026-12-18T17:43:06.125733+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-18T16:32:57+00:00",
-        "nextAttemptAt": "2026-12-18T16:57:57.272881+00:00"
+        "lastSuccessAt": "2026-12-18T17:18:06+00:00",
+        "nextAttemptAt": "2026-12-18T17:43:06.125733+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -11308,27 +11306,6 @@
       },
       {
         "result": {
-          "title": "火山引擎发布 Seedance 2.6 系列模型，新增 Flash 版本",
-          "summary": "据报道，火山引擎正式发布了 Seedance 2.6 系列模型，此次更新中特别新增了 Flash 版本以提升处理效率。",
-          "members": [
-            "AIPick:barevysvzfmz71sjtxoa9bt1k"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:barevysvzfmz71sjtxoa9bt1k",
-            "provider": "AIPick",
-            "itemId": "barevysvzfmz71sjtxoa9bt1k",
-            "title": "火山引擎发布 Seedance 2.6 系列，新增 Flash 版",
-            "url": "https://aipick.news/story/54672467-0743-4846-a84d-d555cc9ef39d",
-            "timestamp": "2026-12-18T11:41:52.000Z",
-            "story": true,
-            "description": ""
-          }
-        ]
-      },
-      {
-        "result": {
           "title": "Meta 开放 Muse Realtime Voice 语音模型，LiveKit 已接入",
           "summary": "据报道，Meta 宣布开放 Muse Realtime Voice 语音模型，目前 LiveKit 平台已完成对该模型的接入。",
           "members": [
@@ -11343,27 +11320,6 @@
             "title": "Meta 开放 Muse Realtime Voice 语音模型，LiveKit 已接入",
             "url": "https://aipick.news/story/24733609-dbcb-4856-b79d-bd29ddf648d0",
             "timestamp": "2026-12-18T11:05:32.000Z",
-            "story": true,
-            "description": ""
-          }
-        ]
-      },
-      {
-        "result": {
-          "title": "Physical Intelligence 发布机器人基础模型 π1",
-          "summary": "据报道，Physical Intelligence 公司正式发布了其研发的机器人基础模型 π1，旨在提升机器人的通用操作能力。",
-          "members": [
-            "AIPick:xvl4wnhio0vi175nw5jvqatcq"
-          ]
-        },
-        "inputs": [
-          {
-            "id": "AIPick:xvl4wnhio0vi175nw5jvqatcq",
-            "provider": "AIPick",
-            "itemId": "xvl4wnhio0vi175nw5jvqatcq",
-            "title": "Physical Intelligence 发布机器人基础模型 π1",
-            "url": "https://aipick.news/story/eeba49e6-f591-4333-8ee2-68aa5366bfe0",
-            "timestamp": "2026-12-18T08:57:39.000Z",
             "story": true,
             "description": ""
           }
@@ -21363,7 +21319,7 @@
   ],
   "summary": {
     "configuredSources": 45,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 26,
     "listedModels": 0,
     "reviewedObservations": 48
@@ -21372,12 +21328,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 4,
-      "interval-cooldown": 22,
+      "interval-cooldown": 24,
       "navigation-only": 14,
-      "read-success": 2,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 2,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -21386,13 +21341,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-18T16:33:06+00:00",
+    "checkedAt": "2026-12-18T17:18:12+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-18T16:32:39+00:00",
-        "itemsValidatedAt": "2026-12-18T16:32:39+00:00",
+        "fetchedAt": "2026-12-18T17:17:43+00:00",
+        "itemsValidatedAt": "2026-12-18T17:17:43+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -21400,8 +21355,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-18T16:32:39+00:00",
-        "itemsValidatedAt": "2026-12-18T16:32:39+00:00",
+        "fetchedAt": "2026-12-18T17:17:43+00:00",
+        "itemsValidatedAt": "2026-12-18T17:17:43+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -21417,7 +21372,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 4,
+        "hotSourceMentionCount": 3,
         "status": "original-observed"
       },
       {
@@ -21483,7 +21438,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 4,
+        "hotSourceMentionCount": 7,
         "status": "original-observed"
       },
       {
