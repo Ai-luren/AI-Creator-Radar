@@ -244,6 +244,7 @@ def collect_targeted(config,previous,now,fetcher=fetch_target,releases=None,snap
     if not config:
         return {}
     stamp=now.isoformat(timespec="seconds")
+    reviewed_observations=merge_reviewed_observations(previous,config)
     old={q["id"]:q for q in previous.get("queries",[])}
     rows=[]
     for spec in [*config["queries"],*model_watch_queries(releases,now)]:
@@ -517,6 +518,38 @@ def read_selected_snapshots(data_dir):
     return snapshots
 
 
+def merge_reviewed_observations(previous, config):
+    """Preserve manually reviewed product facts across automated collection runs.
+
+    The collector owns source statuses and events, but reviewed observations are
+    curated records. Keep prior records, let an explicitly configured record
+    with the same ID replace it, and deduplicate by stable ID.
+    """
+    merged = {}
+    for collection in (previous.get("reviewedObservations", []), config.get("reviewedObservations", [])):
+        if collection is None:
+            continue
+        if not isinstance(collection, list):
+            raise ValueError("reviewedObservations must be a list")
+        for row in collection:
+            if not isinstance(row, dict):
+                raise ValueError("reviewedObservation must be an object")
+            identity = str(row.get("id") or "").strip()
+            if not identity:
+                identity = hashlib.sha256(json.dumps(
+                    row, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+                ).encode("utf-8")).hexdigest()
+            merged[identity] = row
+    return sorted(
+        merged.values(),
+        key=lambda row: (
+            str(row.get("observedOn") or row.get("observedAt") or ""),
+            str(row.get("id") or ""),
+        ),
+        reverse=True,
+    )
+
+
 def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releases=None,snapshots=None,summary_queue=None):
     if previous and previous.get("schema")!="app-updates/v1":
         raise ValueError("Unexpected app updates schema")
@@ -598,7 +631,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                         "error":None,"deferred":False,"consecutiveFailures":0,
                         "nextAttemptAt":(now+timedelta(minutes=spec["minIntervalMinutes"])).isoformat()})
     result={"schema":"app-updates/v1","checkedAt":stamp,"sources":sources,"targetedDiscovery":targeted,
-            "reviewedObservations":config.get("reviewedObservations",[]),
+            "reviewedObservations":reviewed_observations,
             **({"semanticSummaryStatus":previous["semanticSummaryStatus"]} if "semanticSummaryStatus" in previous else {}),
             **({"semanticModelSummaries":previous["semanticModelSummaries"]} if "semanticModelSummaries" in previous else {}),
             **({k:previous[k] for k in ("productDesignAnalysis","productAnalysisStatus","semanticHotDigest","semanticPendingEvidence") if k in previous}),
@@ -607,7 +640,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
             "summary":{"configuredSources":len(config["sources"]),"successfulThisRun":sum(not s.get("deferred") and s["status"]=="observed" for s in sources),
                        "baselineSources":sum(bool(s.get("lastSuccessAt")) for s in sources),
                        "listedModels":sum(sum(v.get("visibleInLatestRead",False) and v.get("claimType")=="first-party-visible-label" for v in s["entries"].values()) for s in sources),
-                       "reviewedObservations":len(config.get("reviewedObservations",[]))},
+                       "reviewedObservations":len(reviewed_observations)},
             "policy":"App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only."}
 
     result["runDiagnostics"]=product_run_diagnostics(sources,previous,result["events"],now)
