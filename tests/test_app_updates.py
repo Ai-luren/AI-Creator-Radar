@@ -459,6 +459,33 @@ class AppUpdatesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_product_surface(page, {**spec, "url": "https://www.liblib.tv/"})
 
+    def test_libtv_canonical_home_recovers_once_from_persisted_redirect(self):
+        spec = {**self.spec, "id": "libtv-home", "url": "https://www.libtv.com/",
+                "type": "product-surface", "aggregateQueryIds": []}
+        old = {**spec, "status": "probe-unavailable", "surfaceParserVersion": 2,
+               "error": "HTTPError: HTTP Error 308: Cross-host article redirect rejected",
+               "checkedAt": (self.now-timedelta(hours=1)).isoformat(),
+               "nextAttemptAt": (self.now+timedelta(days=6)).isoformat(),
+               "consecutiveFailures": 3, "entries": {}}
+        config = {"sources": [spec]}
+        previous = {"schema":"app-updates/v1", "sources": [old], "events": []}
+        calls = []
+        def failed(source):
+            calls.append(source["url"])
+            raise ValueError("Current homepage unreadable")
+        first = collect(config, previous, self.now, failed)
+        second = collect(config, first, self.now+timedelta(hours=1), failed)
+        self.assertEqual(calls, [spec["url"]])
+        self.assertEqual(first["sources"][0]["checkedAt"], self.now.isoformat())
+        self.assertTrue(second["sources"][0]["deferred"])
+        from scripts.collect_app_updates import parse_product_surface
+        fresh = collect(config, previous, self.now, lambda _: parse_product_surface(
+            "<main>LibTV 版本更新记录 新建画布创作 <p>LibTV 画布</p></main>", spec))
+        self.assertEqual(fresh["sources"][0]["status"], "observed")
+        self.assertEqual(fresh["sources"][0]["consecutiveFailures"], 0)
+        self.assertEqual(fresh["events"][0]["kind"], "baseline-product-surface")
+        self.assertIsNone(fresh["events"][0]["releaseDate"])
+
     def test_libtv_explicit_lifecycle_notices_are_observations_not_inferred_withdrawals(self):
         from scripts.collect_app_updates import parse_product_surface
         spec={**self.spec,"id":"libtv-home","url":"https://www.libtv.com/","type":"product-surface"}

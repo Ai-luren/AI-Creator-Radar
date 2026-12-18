@@ -652,8 +652,16 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                 sources.append({**row,"entries":entries,"status":old.get("status","awaiting-aggregate"),"deferred":True,"skipReason":coverage["status"]})
                 continue
         row.pop("skipReason",None)
-        next_at=parse_stamp(old.get("nextAttemptAt"))
-        if int(old.get("consecutiveFailures",0))>=2 and old.get("status")=="probe-unavailable":
+        # The old LibTV host triggered a seven-day redirect cooldown. Try the
+        # already-migrated canonical host once without dropping observation history.
+        recover_libtv=(spec["id"]=="libtv-home" and spec["url"]=="https://www.libtv.com/"
+                       and old.get("status")=="probe-unavailable"
+                       and old.get("error")=="HTTPError: HTTP Error 308: Cross-host article redirect rejected"
+                       and not old.get("canonicalRedirectRetriedAt"))
+        next_at=None if recover_libtv else parse_stamp(old.get("nextAttemptAt"))
+        if recover_libtv:
+            row["canonicalRedirectRetriedAt"]=stamp
+        elif int(old.get("consecutiveFailures",0))>=2 and old.get("status")=="probe-unavailable":
             last_failure=parse_stamp(old.get("checkedAt"))
             if last_failure:
                 next_at=max(next_at or now,last_failure+timedelta(days=7))
