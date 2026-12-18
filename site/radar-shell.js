@@ -1,4 +1,4 @@
-// Page dispatch, delegated interactions, navigation and accessibility.
+
 var RANKING_VIEWS=[['video','视频'],['image','图像'],['coding','编程'],['music','音乐生成'],['tts','语音合成'],['audio-other','综合音频']];
 var rankingRendererState='';
 function loadRankingRenderer(){
@@ -125,7 +125,7 @@ function setMobileNav(open,restore){
  document.querySelector('main').inert=mobileNavOpen;
  sidebar.inert=mobileNavMedia.matches&&!mobileNavOpen;
  if(mobileNavOpen){
-  // Resolve the visibility/inert change before focusing, and retry after paint if necessary.
+
   var close=document.getElementById('mobileNavClose');close.getBoundingClientRect();close.focus({preventScroll:true});
   if(document.activeElement!==close)window.requestAnimationFrame(function(){if(mobileNavOpen)close.focus({preventScroll:true})});
  }else if(wasOpen&&restore&&mobileNavMedia.matches){
