@@ -35,6 +35,22 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertEqual(result["summary"]["successfulThisRun"],0)
         self.assertEqual(result["summary"]["reviewedObservations"],1)
 
+    def test_previous_manual_reviews_survive_collection_and_config_overrides_duplicates(self):
+        config={**self.cfg,"reviewedObservations":[
+            {"id":"manual","note":"config version"},
+            {"id":"manual-config","note":"new config record"}
+        ]}
+        previous={"schema":"app-updates/v1","reviewedObservations":[
+            {"id":"manual","note":"previous version"},
+            {"id":"manual-prior","note":"prior curated record"}
+        ]}
+        result=collect(config,previous,self.now,lambda _: {})
+        by_id={row["id"]:row for row in result["reviewedObservations"]}
+        self.assertEqual(set(by_id),{"manual","manual-config","manual-prior"})
+        self.assertEqual(by_id["manual"]["note"],"config version")
+        self.assertEqual(result["summary"]["successfulThisRun"],0)
+        self.assertEqual(result["summary"]["reviewedObservations"],3)
+
 
     def test_retired_source_events_do_not_reappear_from_stale_snapshot(self):
         first=self.run_collect()
