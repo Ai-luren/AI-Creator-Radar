@@ -348,3 +348,33 @@ class ProductCapabilityGroundingTests(unittest.TestCase):
         fixture.setUp()
         fixture.doc["productAnalysisStatus"]={"version":2,"attemptDay":"2026-11-29","accepted":0}
         self.assertFalse(enrich_product_analysis(fixture.doc,fixture.now,{},lambda _:self.fail("no extra migration call")))
+
+
+class TitleTranslationTests(unittest.TestCase):
+    def setUp(self):
+        from scripts.collect_semantic_summaries import enrich_titles
+        self.enrich=enrich_titles
+        self.now=datetime(2026,12,18,tzinfo=timezone.utc)
+        self.doc={"events":[
+            {"id":"v1","claimType":"first-party-product-video","featureName":"Big-Screen Looks from $0.01/sec | Kling 4.5 on TapNow","videoPublishedAt":"2026-12-15T10:04:12+00:00"},
+            {"id":"c1","claimType":"first-party-product-changelog","featureName":"Sign in with Apple","publisherCalendarDay":"2026-12-10"},
+            {"id":"old","claimType":"first-party-product-changelog","featureName":"Ancient feature title","publisherCalendarDay":"2026-01-10"},
+            {"id":"zh","claimType":"first-party-product-changelog","featureName":"支持中文","publisherCalendarDay":"2026-12-10"},
+        ]}
+
+    def test_translates_recent_titles_only_and_validates(self):
+        seen=[]
+        def provider(rows):
+            seen.extend(r["id"] for r in rows)
+            return [{"id":"v1","zh":"每秒 0.01 美元起的大屏质感 | TapNow 上的 Kling 4.5"},{"id":"c1","zh":"支持 99 种 Apple 登录"}]
+        self.assertTrue(self.enrich(self.doc,self.now,(),provider))
+        self.assertEqual(sorted(seen),["c1","v1"])
+        ev={e["id"]:e for e in self.doc["events"]}
+        self.assertIn("Kling 4.5",ev["v1"]["semanticTitleZh"])
+        self.assertNotIn("semanticTitleZh",ev["c1"])  # invented number rejected
+        self.assertEqual(self.doc["semanticTitleStatus"]["accepted"],1)
+
+    def test_no_repeat_after_zero_accepted_and_failure_is_safe(self):
+        self.enrich(self.doc,self.now,(),lambda rows:(_ for _ in ()).throw(OSError("x")))
+        self.assertEqual(self.doc["semanticTitleStatus"]["status"],"provider-unavailable")
+        self.assertFalse(self.enrich(self.doc,self.now,(),lambda rows:self.fail("retry after zero accepted")))

@@ -686,6 +686,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
     result={"schema":"app-updates/v1","checkedAt":stamp,"sources":sources,"targetedDiscovery":targeted,
             "reviewedObservations":config.get("reviewedObservations",[]),
             **({"semanticSummaryStatus":previous["semanticSummaryStatus"]} if "semanticSummaryStatus" in previous else {}),
+            **({"semanticTitleStatus":previous["semanticTitleStatus"]} if "semanticTitleStatus" in previous else {}),
             **({"semanticModelSummaries":previous["semanticModelSummaries"]} if "semanticModelSummaries" in previous else {}),
             **({k:previous[k] for k in ("productDesignAnalysis","productAnalysisStatus","semanticHotDigest","semanticPendingEvidence") if k in previous}),
             "propagationSources":propagation_source_learning(config,previous.get("propagationSources",{}),snapshots,releases,now),
