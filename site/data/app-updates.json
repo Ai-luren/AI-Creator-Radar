@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-18T11:03:06+00:00",
+  "checkedAt": "2026-12-18T11:16:57+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -8029,6 +8029,29 @@
       "skipReason": "interval-cooldown"
     },
     {
+      "id": "tapnow-bilibili",
+      "name": "TapNow · 官方 B 站投稿",
+      "vendor": "TapNow",
+      "url": "https://rsshub.app/bilibili/user/video/492667734/0",
+      "links": [
+        {
+          "kind": "官方视频",
+          "url": "https://space.bilibili.com/492667734",
+          "access": "视频发布日期不代表上线日期"
+        }
+      ],
+      "type": "product-discovery-feed",
+      "role": "competitor",
+      "entries": {},
+      "checkedAt": "2026-12-18T11:16:57+00:00",
+      "lastSuccessAt": null,
+      "status": "probe-unavailable",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-19T11:16:57.317217+00:00"
+    },
+    {
       "id": "tapnow-changelog",
       "name": "TapNow · 官方更新日志",
       "vendor": "TapNow",
@@ -8847,7 +8870,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-18T11:03:06+00:00",
+    "checkedAt": "2026-12-18T11:16:57+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -10151,7 +10174,7 @@
         "modelVersionId": "suno-v6-1",
         "publisherCalendarDay": "2026-12-14",
         "queuedAt": "2026-12-16T04:25:36+00:00",
-        "lastAttemptAt": "2026-12-17T23:03:29+00:00",
+        "lastAttemptAt": "2026-12-18T11:16:57+00:00",
         "counts": {
           "items": 2,
           "wechatOriginalLinks": 0,
@@ -10180,16 +10203,16 @@
         "queryLaneVersion": 3,
         "status": "unchanged",
         "etag": "W/\"v1-items-e61fb108243b784a\"",
-        "lastSuccessAt": "2026-12-17T23:03:29+00:00",
+        "lastSuccessAt": "2026-12-18T11:16:57+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-18T11:03:29.168799+00:00"
+        "nextAttemptAt": "2026-12-18T23:16:57.317217+00:00"
       }
     ],
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-18T11:03:06+00:00",
-      "nextAttemptAt": "2026-12-18T11:28:06.134052+00:00"
+      "lastSuccessAt": "2026-12-18T11:16:57+00:00",
+      "nextAttemptAt": "2026-12-18T11:41:57.317217+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -10201,8 +10224,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-18T10:18:21+00:00",
-        "nextAttemptAt": "2026-12-18T10:43:21.869941+00:00"
+        "lastSuccessAt": "2026-12-18T11:16:57+00:00",
+        "nextAttemptAt": "2026-12-18T11:41:57.317217+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -20708,7 +20731,7 @@
     }
   ],
   "summary": {
-    "configuredSources": 44,
+    "configuredSources": 45,
     "successfulThisRun": 0,
     "baselineSources": 26,
     "listedModels": 0,
@@ -20720,9 +20743,10 @@
       "awaiting-aggregate": 4,
       "interval-cooldown": 19,
       "navigation-only": 14,
+      "read-failed": 1,
       "source-circuit-open": 7
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -20731,7 +20755,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-18T11:03:16+00:00",
+    "checkedAt": "2026-12-18T11:17:05+00:00",
     "window": "7d",
     "sources": [
       {
@@ -20948,7 +20972,7 @@
       },
       {
         "brand": "TapNow",
-        "readableOfficialSources": 7,
+        "readableOfficialSources": 8,
         "freshOfficialReads": 4,
         "configuredQueries": 2,
         "freshAggregateProviders": [
