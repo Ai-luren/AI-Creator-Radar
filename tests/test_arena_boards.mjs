@@ -17,6 +17,10 @@ assert.match(html,/Kling 4\.5 Preview.*仅文生视频/);
 assert.match(html,/LibTV.*3,956.*#1.*HappyWan.*1119.5±29.*#3.*MAGI-2/);
 assert.match(html,/一致性.*参考保持.*运镜/);
 assert.match(html,/不合成总分/);
+const oii=html.slice(html.indexOf('id="rank-oiioii"'));
+assert.match(oii,/https:\/\/www\.oiioii\.tv\/arena/);
+assert.doesNotMatch(oii,/<table/);
+assert.doesNotMatch(image,/rank-oiioii/);
 console.log('Arena source references verified');
 
 Object.assign(c,{safeUrl:String,pageHead:()=>'',matches:()=>true,empty:String,RANKING_VIEWS:[['video'],['image']],state:{
@@ -28,7 +32,7 @@ for(const tab of ['video','image']){
  c.state.rankTab=tab;
  const page=c.rankingsPage();
  const targets=[...page.matchAll(/href="#([^"]+)"/g)].map(x=>x[1]);
- assert.deepEqual(Array.from(targets),tab==='video'?['rank-blind','rank-higgsfield','rank-libtv','rank-main-source']:['rank-higgsfield','rank-main-source']);
+ assert.deepEqual(Array.from(targets),tab==='video'?['rank-blind','rank-higgsfield','rank-libtv','rank-oiioii','rank-main-source']:['rank-higgsfield','rank-main-source']);
  for(const target of targets) assert.equal(page.split('id="'+target+'" tabindex="-1"').length,2);
  assert.ok(page.indexOf('aria-label="跳转到榜单来源"') < page.indexOf('id="rank-main-source"'));
  assert.equal(page.includes('Black Swan'),tab==='video');
