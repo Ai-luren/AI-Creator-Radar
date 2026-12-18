@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-18T03:48:06+00:00",
+  "checkedAt": "2026-12-18T04:12:41+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -2870,6 +2870,36 @@
       "skipReason": "interval-cooldown"
     },
     {
+      "id": "flova-public-home",
+      "name": "Flova · 官方产品首页",
+      "vendor": "Flova",
+      "url": "https://www.flova.ai/en/",
+      "links": [],
+      "type": "product-surface",
+      "role": "competitor",
+      "surfaceParserVersion": 2,
+      "entries": {
+        "37cebce52196f87c6f85d262353a6303ac09310ebee3d9f6f3ed622c7d61d5ac": {
+          "featureName": "Kling 4.5 Preview",
+          "productArea": "官网模型说明",
+          "featureUrl": "https://www.flova.ai/en/video-models/kling-4-5-preview/",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "firstObservedAt": "2026-12-18T04:12:41+00:00",
+          "lastObservedAt": "2026-12-18T04:12:41+00:00",
+          "visibleInLatestRead": true
+        }
+      },
+      "checkedAt": "2026-12-18T04:12:41+00:00",
+      "lastSuccessAt": "2026-12-18T04:12:41+00:00",
+      "status": "observed",
+      "error": null,
+      "deferred": false,
+      "consecutiveFailures": 0,
+      "nextAttemptAt": "2026-12-18T16:12:41.460607+00:00"
+    },
+    {
       "id": "gemini-app-updates",
       "name": "Gemini · 官方产品入口",
       "vendor": "Gemini",
@@ -5696,7 +5726,7 @@
       "id": "libtv-home",
       "name": "LibTV · 公开功能入口",
       "vendor": "LibTV",
-      "url": "https://www.libtv.com/",
+      "url": "https://www.liblib.tv/",
       "links": [
         {
           "kind": "3D-BOX 官方说明",
@@ -7457,6 +7487,47 @@
       "skipReason": "awaiting-aggregate"
     },
     {
+      "id": "tapnow-app-catalog",
+      "name": "TapNow · 官方应用市场（国内）",
+      "vendor": "TapNow",
+      "url": "https://app.tapnow.media/home/app-store",
+      "links": [],
+      "type": "product-surface",
+      "role": "competitor",
+      "surfaceParserVersion": 2,
+      "entries": {
+        "c9f6985ae4a1d668a6dad4e5362bb718c84f3350316dbc3d692e867a53fafac5": {
+          "featureName": "Animation Studio",
+          "productArea": "应用市场",
+          "featureUrl": "https://app.tapnow.media/home/app-store?detail=skill&name=animation-studio",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "firstObservedAt": "2026-12-18T04:12:41+00:00",
+          "lastObservedAt": "2026-12-18T04:12:41+00:00",
+          "visibleInLatestRead": true
+        },
+        "ff1cde9a813c73a90c5df35ff81b1a2c86fda013425251bf05b279511e71b169": {
+          "featureName": "Astra Studio",
+          "productArea": "应用市场",
+          "featureUrl": "https://app.tapnow.media/home/app-store?detail=skill&name=astra-studio",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "firstObservedAt": "2026-12-18T04:12:41+00:00",
+          "lastObservedAt": "2026-12-18T04:12:41+00:00",
+          "visibleInLatestRead": true
+        }
+      },
+      "checkedAt": "2026-12-18T04:12:41+00:00",
+      "lastSuccessAt": "2026-12-18T04:12:41+00:00",
+      "status": "observed",
+      "error": null,
+      "deferred": false,
+      "consecutiveFailures": 0,
+      "nextAttemptAt": "2026-12-18T16:12:41.460607+00:00"
+    },
+    {
       "id": "tapnow-changelog",
       "name": "TapNow · 官方更新日志",
       "vendor": "TapNow",
@@ -8183,7 +8254,15 @@
       "type": "product-surface",
       "url": "https://app.tapnow.media/models/seed-audio-1-5",
       "minIntervalMinutes": 720,
-      "links": []
+      "links": [],
+      "entries": {},
+      "checkedAt": "2026-12-18T04:12:41+00:00",
+      "lastSuccessAt": null,
+      "status": "probe-unavailable",
+      "error": "ValueError: TapNow domestic Seed Audio 1.5 model page not readable",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-18T05:12:41.460607+00:00"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-global",
@@ -8193,7 +8272,32 @@
       "type": "product-surface",
       "url": "https://app.tapnow.ai/tools",
       "minIntervalMinutes": 720,
-      "links": []
+      "links": [],
+      "entries": {},
+      "checkedAt": "2026-12-18T04:12:41+00:00",
+      "lastSuccessAt": null,
+      "status": "probe-unavailable",
+      "error": "ValueError: TapNow global Seed Audio 1.5 model list not readable",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-18T05:12:41.460607+00:00"
+    },
+    {
+      "id": "tapnow-seed-audio-1-5-studio",
+      "name": "TapNow · Seed Audio 1.5 Studio 官方详情页",
+      "vendor": "TapNow",
+      "url": "https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab",
+      "links": [],
+      "type": "product-surface",
+      "role": "competitor",
+      "entries": {},
+      "checkedAt": "2026-12-18T04:12:41+00:00",
+      "lastSuccessAt": null,
+      "status": "probe-unavailable",
+      "error": "ValueError: TapNow Seed Audio 1.5 Studio detail page not readable",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-18T05:12:41.460607+00:00"
     },
     {
       "id": "updream-home",
@@ -8240,7 +8344,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-18T03:48:06+00:00",
+    "checkedAt": "2026-12-18T04:12:41+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9596,7 +9700,7 @@
         "nextAttemptAt": "2026-12-18T04:13:06.857698+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -9789,7 +9893,7 @@
       "releaseDate": null,
       "sourceUrl": "https://app.tapnow.media/models/seed-audio-1-5",
       "observationMethod": "官方产品页",
-      "note": "TapNow 国内站官方模型页列出 Seed Audio 1.5，并提供直接试用入口；2026-12-18 是本工作台首次核实日，不倒推实际首次上线日。"
+      "note": "TapNow 国内站官方模型页列出 Seed Audio 1.5，并提供试用入口；2026-12-18 是本工作台首次核实日，不倒推实际首次上线日或 API 可用性。"
     },
     {
       "id": "tapnow-seed-audio-1-5-global-observed-20261218",
@@ -9802,11 +9906,11 @@
       "releaseDate": null,
       "sourceUrl": "https://app.tapnow.ai/tools",
       "observationMethod": "官方产品页",
-      "note": "TapNow 海外站官方工具页的音频模型列表列出 Seed Audio 1.5；2026-12-18 是本工作台首次核实日，不倒推实际首次上线日。"
+      "note": "TapNow 海外站官方工具页的音频模型列表列出 Seed Audio 1.5；2026-12-18 是本工作台首次核实日，不倒推实际首次上线日或 API 可用性。"
     },
     {
       "id": "tapnow-seed-audio-1-5-studio-observed-20261218",
-      "sourceId": "tapnow-app-catalog",
+      "sourceId": "tapnow-seed-audio-1-5-studio",
       "brand": "TapNow",
       "title": "Seed Audio 1.5 Studio",
       "kind": "产品 / 功能",
@@ -9814,8 +9918,8 @@
       "observedOn": "2026-12-18",
       "releaseDate": null,
       "sourceUrl": "https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab",
-      "observationMethod": "官方应用市场",
-      "note": "官方应用市场列出 Seed Audio 1.5 Studio，覆盖视频配音、有声书、播客和广播剧等声音工作流；首次观察日不等于正式上线日。"
+      "observationMethod": "官方应用市场详情页",
+      "note": "TapNow 官方应用市场详情页列出 Seed Audio 1.5 Studio，面向视频配音、有声书、播客和广播剧等声音工作流；观察日不等于正式上线日。"
     },
     {
       "id": "review-20261216-recraft-official-announcements",
@@ -10409,6 +10513,48 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
+    {
+      "id": "6a2f1d88d3a91386dee8ed2cef97cddf127c401291e86f596a25b8b53f56007f",
+      "sourceId": "flova-public-home",
+      "sourceUrl": "https://www.flova.ai/en/",
+      "kind": "baseline-product-surface",
+      "observedAt": "2026-12-18T04:12:41+00:00",
+      "releaseDate": null,
+      "featureName": "Kling 4.5 Preview",
+      "productArea": "官网模型说明",
+      "featureUrl": "https://www.flova.ai/en/video-models/kling-4-5-preview/",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation"
+    },
+    {
+      "id": "50bea8c22592f48f9685101cf32870cb1f9f29d6652baabf760dbdbc16f34914",
+      "sourceId": "tapnow-app-catalog",
+      "sourceUrl": "https://app.tapnow.media/home/app-store",
+      "kind": "baseline-product-surface",
+      "observedAt": "2026-12-18T04:12:41+00:00",
+      "releaseDate": null,
+      "featureName": "Animation Studio",
+      "productArea": "应用市场",
+      "featureUrl": "https://app.tapnow.media/home/app-store?detail=skill&name=animation-studio",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation"
+    },
+    {
+      "id": "2d0de0657eaece0cbf5ca6091a1dff18b6f16a239b7b0e6c4a318c1ca153587c",
+      "sourceId": "tapnow-app-catalog",
+      "sourceUrl": "https://app.tapnow.media/home/app-store",
+      "kind": "baseline-product-surface",
+      "observedAt": "2026-12-18T04:12:41+00:00",
+      "releaseDate": null,
+      "featureName": "Astra Studio",
+      "productArea": "应用市场",
+      "featureUrl": "https://app.tapnow.media/home/app-store?detail=skill&name=astra-studio",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation"
+    },
     {
       "id": "7ee73f9e56c54438d91e45b6e72ceef38123354ba91f654f15c5ea862b85cf5d",
       "sourceId": "renoise-cutting-room-guide",
@@ -19540,11 +19686,11 @@
     }
   ],
   "summary": {
-    "configuredSources": 37,
-    "successfulThisRun": 0,
-    "baselineSources": 22,
+    "configuredSources": 42,
+    "successfulThisRun": 2,
+    "baselineSources": 24,
     "listedModels": 0,
-    "reviewedObservations": 35
+    "reviewedObservations": 48
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
@@ -19552,18 +19698,20 @@
       "awaiting-aggregate": 2,
       "interval-cooldown": 17,
       "navigation-only": 14,
+      "read-failed": 3,
+      "read-success": 2,
       "source-circuit-open": 4
     },
-    "attemptedDirectSources": 0,
-    "newObservedRecords": 0,
+    "attemptedDirectSources": 5,
+    "newObservedRecords": 3,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
-    "newBaselineOrHistoricalRecords": 0,
+    "newBaselineOrHistoricalRecords": 3,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-18T03:48:11+00:00",
+    "checkedAt": "2026-12-18T04:12:54+00:00",
     "window": "7d",
     "sources": [
       {
@@ -19780,8 +19928,8 @@
       },
       {
         "brand": "TapNow",
-        "readableOfficialSources": 2,
-        "freshOfficialReads": 2,
+        "readableOfficialSources": 6,
+        "freshOfficialReads": 3,
         "configuredQueries": 2,
         "freshAggregateProviders": [
           "AIHOT",
@@ -19806,8 +19954,8 @@
       },
       {
         "brand": "Flova",
-        "readableOfficialSources": 3,
-        "freshOfficialReads": 2,
+        "readableOfficialSources": 4,
+        "freshOfficialReads": 3,
         "configuredQueries": 2,
         "freshAggregateProviders": [
           "AIPick"
