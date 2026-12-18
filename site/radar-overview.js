@@ -176,7 +176,7 @@ function overviewStrengthPanel(sourceLink){
  var rows=overviewStrengths(),tags=['全部'].concat(Array.from(new Set(rows.flatMap(r=>r[1]))));
  var selected=tags.includes(state.strengthFilter)?state.strengthFilter:'全部';
  var visible=rows.filter(r=>selected==='全部'||r[1].includes(selected));
- return '<section class="overview-panel model-strengths"><header class="overview-panel-head"><div><h2>模型擅长什么</h2><p>按创作场景选模型。标签来自样片和发布资料，场景为选型建议。</p></div></header>'+
+ return '<section class="overview-panel overview-decision-panel model-strengths"><header class="overview-panel-head"><div><h2>模型擅长什么</h2><p>标签来自样片和发布资料，场景仅供选型参考。</p></div></header>'+
  '<div class="strength-filters tabs" role="group" aria-label="筛选视频模型能力">'+tags.map(t=>'<button class="tab'+(selected===t?' active':'')+'" data-strength="'+esc(t)+'" aria-pressed="'+(selected===t)+'">'+esc(t)+'</button>').join('')+'</div>'+
  '<div aria-live="polite">'+visible.map(function(r){return '<article class="overview-row"><div class="overview-row-main"><div><h3>'+esc(r[0])+'</h3><small>'+esc(r[1].join(' · '))+'</small></div><div><p>'+esc(r[2])+'</p>'+(r[3]?'<small>适合 '+esc(r[3])+'</small>':'')+'</div></div>'+sourceLink(r[4],r[5])+'</article>'}).join('')+'</div></section>';
 }
