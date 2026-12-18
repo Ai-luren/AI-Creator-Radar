@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-18T08:37:07+00:00",
+  "checkedAt": "2026-12-18T09:07:36+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -1969,12 +1969,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-18T08:37:07+00:00",
       "lastSuccessAt": "2026-12-18T08:37:07+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-18T14:37:07.556434+00:00"
+      "nextAttemptAt": "2026-12-18T14:37:07.556434+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-model-directory",
@@ -2863,9 +2864,10 @@
       "lastSuccessAt": "2026-12-18T08:37:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-18T14:37:07.556434+00:00"
+      "nextAttemptAt": "2026-12-18T14:37:07.556434+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-public-home",
@@ -7562,6 +7564,186 @@
       "skipReason": "interval-cooldown"
     },
     {
+      "id": "tapnow-youtube",
+      "name": "TapNow · 官方 YouTube",
+      "vendor": "TapNow",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJseBI5X3K2D59uPGUMuJlg",
+      "links": [
+        {
+          "kind": "官方视频",
+          "url": "https://www.youtube.com/channel/UCJseBI5X3K2D59uPGUMuJlg",
+          "access": "视频发布日期不代表上线日期"
+        }
+      ],
+      "type": "product-discovery-feed",
+      "role": "competitor",
+      "entries": {
+        "NPH8uIOjg5I": {
+          "featureName": "A First Look at Meta Muse in TapNow CreativeOS",
+          "videoPublishedAt": "2026-12-18T07:37:14+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=NPH8uIOjg5I",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "y2FBmHBEoMc": {
+          "featureName": "A First Look at Meta Muse in TapNow CreativeOS",
+          "videoPublishedAt": "2026-12-18T07:23:38+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=y2FBmHBEoMc",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "mv1Hyg4CDB0": {
+          "featureName": "It Starts with a Seed | Kling 4.5 on TapNow",
+          "videoPublishedAt": "2026-12-15T11:50:19+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=mv1Hyg4CDB0",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "zRuyits4gR4": {
+          "featureName": "How Diffusion Builds an Image | GPT 6.3 Astra on TapNow",
+          "videoPublishedAt": "2026-12-15T11:49:33+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=zRuyits4gR4",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "OKrCksCg0BM": {
+          "featureName": "Code Your Year in Review | MiniMax M4 on TapNow",
+          "videoPublishedAt": "2026-12-15T11:49:30+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=OKrCksCg0BM",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "X0zF2r4gmxg": {
+          "featureName": "Encore | One Continuous Shot with HappyWan",
+          "videoPublishedAt": "2026-12-15T11:49:19+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=X0zF2r4gmxg",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "LVU4Fu91F6Y": {
+          "featureName": "One Shot, Two Worlds | Kling 4.5 on TapNow",
+          "videoPublishedAt": "2026-12-15T11:48:53+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=LVU4Fu91F6Y",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "TC5X5FiV3P8": {
+          "featureName": "After Hours | One Continuous Shot with HappyWan",
+          "videoPublishedAt": "2026-12-15T11:47:14+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=TC5X5FiV3P8",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "qLcF3CKlmN4": {
+          "featureName": "One Take, Up to 45 Seconds | HappyWan Prime on TapNow",
+          "videoPublishedAt": "2026-12-15T11:21:55+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=qLcF3CKlmN4",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "a34r9is2jr4": {
+          "featureName": "One Voice Prompt, Three Jobs | TapNow CreativeOS 2.0",
+          "videoPublishedAt": "2026-12-15T11:20:57+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=a34r9is2jr4",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "HH5b7plrWIw": {
+          "featureName": "Big-Screen Looks from $0.01/sec | Kling 4.5 Preview on TapNow",
+          "videoPublishedAt": "2026-12-15T10:04:12+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=HH5b7plrWIw",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "FIKKeCJ10A8": {
+          "featureName": "GPT 6.3 Astra on TapNow | From Code to Video",
+          "videoPublishedAt": "2026-12-15T09:49:43+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=FIKKeCJ10A8",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        },
+        "ON5aSmcTEpI": {
+          "featureName": "It Starts with a Seed | Kling 4.5 Preview on TapNow",
+          "videoPublishedAt": "2026-12-14T16:09:46+00:00",
+          "sourceUrl": "https://www.youtube.com/watch?v=ON5aSmcTEpI",
+          "category": "app",
+          "claimType": "first-party-product-video",
+          "updateType": "product-demo",
+          "productArea": "官方视频",
+          "firstObservedAt": "2026-12-18T09:07:36+00:00",
+          "lastObservedAt": "2026-12-18T09:07:36+00:00",
+          "visibleInLatestRead": true
+        }
+      },
+      "checkedAt": "2026-12-18T09:07:36+00:00",
+      "lastSuccessAt": "2026-12-18T09:07:36+00:00",
+      "status": "observed",
+      "error": null,
+      "deferred": false,
+      "consecutiveFailures": 0,
+      "nextAttemptAt": "2026-12-18T15:07:36.898026+00:00"
+    },
+    {
       "id": "tapnow-changelog",
       "name": "TapNow · 官方更新日志",
       "vendor": "TapNow",
@@ -8381,7 +8563,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-18T08:37:07+00:00",
+    "checkedAt": "2026-12-18T09:07:36+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9506,25 +9688,25 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-17T21:03:27+00:00",
+        "lastAttemptAt": "2026-12-18T09:07:36+00:00",
         "counts": {
-          "items": 30,
+          "items": 29,
           "wechatOriginalLinks": 2,
-          "otherOriginalLinks": 28,
+          "otherOriginalLinks": 27,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 29,
-          "hasNextCursor": true,
+          "exactTitleMatches": 27,
+          "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-17T21:03:27+00:00",
+        "countsObservedAt": "2026-12-18T09:07:36+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-17T21:03:27+00:00",
+        "lastSuccessAt": "2026-12-18T09:07:36+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-18T09:03:27.155008+00:00",
+        "nextAttemptAt": "2026-12-18T21:07:36.898026+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-ad62cce9caed5789\""
+        "etag": "W/\"v1-items-3be30e06985faa55\""
       },
       {
         "id": "model-watch-4b6513ca88de3d2823a1-aihot",
@@ -9722,8 +9904,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-18T08:37:07+00:00",
-      "nextAttemptAt": "2026-12-18T09:02:07.556434+00:00"
+      "lastSuccessAt": "2026-12-18T09:07:36+00:00",
+      "nextAttemptAt": "2026-12-18T09:32:36.898026+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -9737,8 +9919,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-18T08:37:07+00:00",
-        "nextAttemptAt": "2026-12-18T09:02:07.556434+00:00"
+        "lastSuccessAt": "2026-12-18T09:07:36+00:00",
+        "nextAttemptAt": "2026-12-18T09:32:36.898026+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -10554,6 +10736,188 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
+    {
+      "id": "f5e305b2ebba317bb44343265d42cd485256834b61822a5c022be707d5346ad9",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=qLcF3CKlmN4",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "One Take, Up to 45 Seconds | HappyWan Prime on TapNow",
+      "videoPublishedAt": "2026-12-15T11:21:55+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
+    {
+      "id": "eb6938a6983aee58f7020e472e0bd1ed7361a7af095c2acb663dd13384efdd66",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=y2FBmHBEoMc",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "A First Look at Meta Muse in TapNow CreativeOS",
+      "videoPublishedAt": "2026-12-18T07:23:38+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
+    {
+      "id": "e6dd9ffc566122b2fa4ef34b4d67a24d1bc7c0670380883bc8a9d8212be50000",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=a34r9is2jr4",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "One Voice Prompt, Three Jobs | TapNow CreativeOS 2.0",
+      "videoPublishedAt": "2026-12-15T11:20:57+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
+    {
+      "id": "d9d2d13cbf3ee67cbcc2578a617f698228f1669d06e8686e4473de166c127ac6",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=HH5b7plrWIw",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "Big-Screen Looks from $0.01/sec | Kling 4.5 Preview on TapNow",
+      "videoPublishedAt": "2026-12-15T10:04:12+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
+    {
+      "id": "a26a4c3cda8b5d91cd8a84dffe6ce94a4404252f0ececf3c85cdcb04b118bc50",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=TC5X5FiV3P8",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "After Hours | One Continuous Shot with HappyWan",
+      "videoPublishedAt": "2026-12-15T11:47:14+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
+    {
+      "id": "81c94a3a07f67390a90caefde87365723c8c0d12e31a09113cf5f5a652ea7cbf",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=FIKKeCJ10A8",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "GPT 6.3 Astra on TapNow | From Code to Video",
+      "videoPublishedAt": "2026-12-15T09:49:43+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
+    {
+      "id": "7bf69a8a80d803879f4a17707c2b466291e2dca2ac45c4a735345c6e3e12f5ad",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=zRuyits4gR4",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "How Diffusion Builds an Image | GPT 6.3 Astra on TapNow",
+      "videoPublishedAt": "2026-12-15T11:49:33+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
+    {
+      "id": "5c717590ae25ac94f7866d25515069edeb8a3f0a090c58c4e46fcafdd0e80fb2",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=mv1Hyg4CDB0",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "It Starts with a Seed | Kling 4.5 on TapNow",
+      "videoPublishedAt": "2026-12-15T11:50:19+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
+    {
+      "id": "4635f30d0fce8351c385002ef3cd1bdc05cb344be2b1d036cd117ccb45f6797b",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=ON5aSmcTEpI",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "It Starts with a Seed | Kling 4.5 Preview on TapNow",
+      "videoPublishedAt": "2026-12-14T16:09:46+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
+    {
+      "id": "438b3809fb16875f490a7da40e1a86b83d305bf69e0d59d3049fbaf7b1758cff",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=OKrCksCg0BM",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "Code Your Year in Review | MiniMax M4 on TapNow",
+      "videoPublishedAt": "2026-12-15T11:49:30+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
+    {
+      "id": "42e54a9397f4de6438f98c2b145f734636cb54f03d8d17bb944bf86bbb79b1ef",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=X0zF2r4gmxg",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "Encore | One Continuous Shot with HappyWan",
+      "videoPublishedAt": "2026-12-15T11:49:19+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
+    {
+      "id": "40bda8ecbe3f8bb6446113aebee3ff9e3b87e791823ce5c0826c6bce2875c01a",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=NPH8uIOjg5I",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "A First Look at Meta Muse in TapNow CreativeOS",
+      "videoPublishedAt": "2026-12-18T07:37:14+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
+    {
+      "id": "00faf8667e710ff9bd057ceb05ca69b91452a9e4cee798e28605112b28b03200",
+      "sourceId": "tapnow-youtube",
+      "sourceUrl": "https://www.youtube.com/watch?v=LVU4Fu91F6Y",
+      "kind": "first-party-product-video",
+      "observedAt": "2026-12-18T09:07:36+00:00",
+      "releaseDate": null,
+      "featureName": "One Shot, Two Worlds | Kling 4.5 on TapNow",
+      "videoPublishedAt": "2026-12-15T11:48:53+00:00",
+      "category": "app",
+      "claimType": "first-party-product-video",
+      "updateType": "product-demo",
+      "productArea": "官方视频"
+    },
     {
       "id": "03a387bd3ecd2f1b69f024cf8558e6d28a13454052ddf3c4d9a681504f06e65e",
       "sourceId": "renoise-plugin-releases",
@@ -19747,9 +20111,9 @@
     }
   ],
   "summary": {
-    "configuredSources": 42,
-    "successfulThisRun": 2,
-    "baselineSources": 24,
+    "configuredSources": 43,
+    "successfulThisRun": 1,
+    "baselineSources": 25,
     "listedModels": 0,
     "reviewedObservations": 48
   },
@@ -19757,13 +20121,13 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "awaiting-aggregate": 1,
-      "interval-cooldown": 18,
+      "interval-cooldown": 20,
       "navigation-only": 14,
-      "read-success": 2,
+      "read-success": 1,
       "source-circuit-open": 7
     },
-    "attemptedDirectSources": 2,
-    "newObservedRecords": 0,
+    "attemptedDirectSources": 1,
+    "newObservedRecords": 13,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -19771,7 +20135,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-18T08:38:24+00:00",
+    "checkedAt": "2026-12-18T09:07:42+00:00",
     "window": "7d",
     "sources": [
       {
@@ -19785,8 +20149,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-18T08:36:47+00:00",
-        "itemsValidatedAt": "2026-12-18T08:36:47+00:00",
+        "fetchedAt": "2026-12-18T09:07:06+00:00",
+        "itemsValidatedAt": "2026-12-18T09:07:06+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -19987,8 +20351,8 @@
       },
       {
         "brand": "TapNow",
-        "readableOfficialSources": 6,
-        "freshOfficialReads": 3,
+        "readableOfficialSources": 7,
+        "freshOfficialReads": 4,
         "configuredQueries": 2,
         "freshAggregateProviders": [
           "AIHOT",
