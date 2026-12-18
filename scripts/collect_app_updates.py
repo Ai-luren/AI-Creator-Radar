@@ -402,7 +402,7 @@ def parse_tapnow_videos(root,now):
         title=" ".join(entry.findtext(atom+"title","").split())
         if not 4<=len(title)<=200 or re.search(r"giveaway|discount|coupon|black friday|contest|优惠|折扣",title,re.I):
             continue
-        if not re.search(r"seed[\s-]*audio|creative\s*os|animation\s*studio|happy\s*wan|kling|on\s+tapnow\b|workflow|introduc\w*|launch\w*|new feature|now available|integration|工作流|上线|接入|上新",title,re.I):
+        if not re.search(r"(?<![a-z])(?:seed[\s_-]*(?:audio|dance|dream)|kling(?:ai)?)(?![a-z])|可灵|creative\s*os|animation\s*studio|happy\s*wan|on\s+tapnow\b|workflow|introduc\w*|launch\w*|new feature|now available|integration|工作流|上线|接入|上新",title,re.I):
             continue
         try:
             published=datetime.fromisoformat(entry.findtext(atom+"published","").replace("Z","+00:00"))
