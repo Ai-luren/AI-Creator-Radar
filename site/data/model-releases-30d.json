@@ -2,9 +2,9 @@
   "schema": "model-release-digest/v2",
   "sourceOfTruth": "site/data/models.json",
   "windowDays": 30,
-  "windowStart": "2026-11-19",
-  "windowEnd": "2026-12-18",
-  "updatedAt": "2026-12-18T23:48:04Z",
+  "windowStart": "2026-11-20",
+  "windowEnd": "2026-12-19",
+  "updatedAt": "2026-12-19T00:18:42Z",
   "categories": [
     "video",
     "image",
@@ -465,81 +465,6 @@
       "modelVersionId": "gpt-6-2-chat",
       "evidenceType": "official-model-card",
       "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "ovhcloud-olala-olala-v1-0-translate-20261119",
-      "publishedAt": "2026-11-19",
-      "category": "llm",
-      "vendor": "OVHcloud",
-      "modelName": "Olala-v1.0-translate",
-      "summary": "面向多语言翻译及金融文档的专用语言模型。",
-      "access": "Apache 2.0 公开权重，OVHcloud AI Endpoints 提供 API",
-      "url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-translate",
-      "sourceName": "OVHai LLM 官方模型卡",
-      "modelFamilyId": "ovhcloud-olala",
-      "modelVersionId": "olala-v1-0-translate",
-      "evidenceType": "official-model-card",
-      "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "ovhcloud-olala-olala-v1-0-summarise-20261119",
-      "publishedAt": "2026-11-19",
-      "category": "llm",
-      "vendor": "OVHcloud",
-      "modelName": "Olala-v1.0-summarise",
-      "summary": "面向长文档摘要的专用语言模型。",
-      "access": "Apache 2.0 公开权重，OVHcloud AI Endpoints 提供 API",
-      "url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-summarise",
-      "sourceName": "OVHai LLM 官方模型卡",
-      "modelFamilyId": "ovhcloud-olala",
-      "modelVersionId": "olala-v1-0-summarise",
-      "evidenceType": "official-model-card",
-      "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "ovhcloud-olala-olala-v1-0-mini-7a1b-base-20261119",
-      "publishedAt": "2026-11-19",
-      "category": "llm",
-      "vendor": "OVHcloud",
-      "modelName": "Olala-v1.0-mini-7A1B-base",
-      "summary": "同系列预训练检查点，可用于进一步训练。",
-      "access": "Apache 2.0 公开权重",
-      "url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B-base",
-      "sourceName": "OVHai LLM 官方模型卡",
-      "modelFamilyId": "ovhcloud-olala",
-      "modelVersionId": "olala-v1-0-mini-7a1b-base",
-      "evidenceType": "official-model-card",
-      "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "ovhcloud-olala-olala-v1-0-mini-7a1b-sft-20261119",
-      "publishedAt": "2026-11-19",
-      "category": "llm",
-      "vendor": "OVHcloud",
-      "modelName": "Olala-v1.0-mini-7A1B-SFT",
-      "summary": "监督微调检查点，面向研究及后续训练。",
-      "access": "Apache 2.0 公开权重",
-      "url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B-SFT",
-      "sourceName": "OVHai LLM 官方模型卡",
-      "modelFamilyId": "ovhcloud-olala",
-      "modelVersionId": "olala-v1-0-mini-7a1b-sft",
-      "evidenceType": "official-model-card",
-      "verifiedAt": "2026-11-25"
-    },
-    {
-      "id": "ovhcloud-olala-olala-v1-0-mini-7a1b-20261119",
-      "publishedAt": "2026-11-19",
-      "category": "llm",
-      "vendor": "OVHcloud",
-      "modelName": "Olala-v1.0-mini-7A1B",
-      "summary": "约 68 亿参数的文本推理模型，支持对话、指令跟随与工具调用。",
-      "access": "Apache 2.0 公开权重，OVHcloud AI Endpoints 提供 API",
-      "url": "https://huggingface.co/OVHaiLLM/Olala-v1.0-mini-7A1B",
-      "sourceName": "OVHai LLM 官方模型卡",
-      "modelFamilyId": "ovhcloud-olala",
-      "modelVersionId": "olala-v1-0-mini-7a1b",
-      "evidenceType": "official-model-card",
-      "verifiedAt": "2026-11-25"
     }
   ],
   "verifiedStages": [
@@ -732,7 +657,7 @@
     }
   ],
   "researchFocus": {
-    "asOf": "2026-12-18",
+    "asOf": "2026-12-19",
     "competitorUpdates": [
       {
         "id": "607f930c68fd00af2f665654ca0c14779718e9fa5e675a4f01e44cc331baf209",
@@ -741,14 +666,6 @@
         "title": "Kling 4.5 Preview",
         "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
         "basis": "Kling 4.5预览版支持根据故事大纲自动分镜并生成长达45秒的视频，同时提供音效、对话及唇形同步功能。"
-      },
-      {
-        "id": "f97c112ee6ea80c1bec73d75636e5716fe5a0ce9794835bd2329e6cdaa7bbc43",
-        "day": "2026-12-12",
-        "brand": "Higgsfield",
-        "title": "Mirelo SFX 2.0",
-        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "Mirelo SFX 2.0模型可分析上传视频的内容，并自动为其添加匹配的音效、环境音和背景音乐。"
       }
     ]
   },
@@ -973,20 +890,6 @@
       "sourceName": "智谱国内官网研究动态",
       "publishedAt": "2026-11-22T00:00:00Z",
       "discoveredAt": "2026-11-27T04:31:45Z",
-      "modelFamilyId": "glm",
-      "updateType": "model-card",
-      "verificationStatus": "pending"
-    },
-    {
-      "id": "5a535246782e7978fb",
-      "category": "llm",
-      "vendor": "智谱 / Z.ai",
-      "title": "GLM-5.3-Flash: More Intelligence with Less Compute",
-      "summary": "GLM-5.3-Flash is our first natively multimodal model in the GLM-5 family. With 320B total parameters and only 18B active parameters, it delivers strong performance across complex tasks, agentic workflows, visual understanding, and professional work. AutoClaw Team Nov 19 2026",
-      "url": "https://autoclaw.z.ai/en/blog/model/glm-5.3-flash/",
-      "sourceName": "智谱 Z.ai 官方博客",
-      "publishedAt": "2026-11-19T05:23:56Z",
-      "discoveredAt": "2026-11-26T19:15:43Z",
       "modelFamilyId": "glm",
       "updateType": "model-card",
       "verificationStatus": "pending"
