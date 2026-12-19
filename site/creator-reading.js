@@ -64,6 +64,10 @@ function modelAccessTimeline(version){
  var rows=Array.isArray(version.accessTimeline)?version.accessTimeline.slice():[];
  var proof=version.releaseEvidence;
  if(proof&&proof.publishedAt&&proof.sourceUrl)rows.unshift({kind:'announced',date:proof.publishedAt,surface:proof.sourceName||'厂商原文',sourceUrl:proof.sourceUrl});
+ else if(Array.isArray(version.historicalMilestones))version.historicalMilestones.forEach(function(m){
+  if(m&&m.stage==='announcement'&&m.datePrecision==='day'&&m.verifiedAt)
+   rows.push({kind:'announced',date:m.date,surface:m.sourceName||'厂商原文',sourceUrl:m.sourceUrl});
+ });
  var seen=new Set();
  rows=rows.filter(function(r){
   if(!r||!Object.prototype.hasOwnProperty.call(labels,r.kind)||!r.surface||!/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')||safeUrl(r.sourceUrl)==='#')return false;
@@ -74,7 +78,7 @@ function modelAccessTimeline(version){
  if(!rows.length)return '';
  return '<div class="model-access-timeline"><h4>接入时间线</h4><ol>'+rows.map(function(r){
   var link=function(url,label){return '<a href="'+esc(safeUrl(url))+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'};
-  return '<li><time datetime="'+esc(r.date)+'">'+esc(r.date)+'</time><div><strong>'+esc(labels[r.kind])+' · '+esc(r.surface)+'</strong><p>'+(r.detail?esc(r.detail)+' ':'')+link(r.sourceUrl,'原文')+(safeUrl(r.policyUrl)!=='#'?' · '+link(r.policyUrl,'地区政策'):'')+'</p></div></li>';
+  return '<li><time datetime="'+esc(r.date)+'">'+esc(r.date)+'</time><div><strong>'+esc(labels[r.kind])+' · '+esc(r.surface)+'</strong><p>'+(r.detail?esc(r.detail)+' ':'')+link(r.sourceUrl,'原文')+(safeUrl(r.trialUrl)!=='#'?' · '+link(r.trialUrl,'打开体验'):'')+(safeUrl(r.policyUrl)!=='#'?' · '+link(r.policyUrl,'地区政策'):'')+'</p></div></li>';
  }).join('')+'</ol></div>';
 }
 

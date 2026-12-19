@@ -1847,6 +1847,27 @@ test('Muse model cards show version-specific official access milestones',async()
  assert.doesNotMatch(observed,/平台可用|不安全|传闻/);
 });
 
+test('Seedance model timelines separate the launch, creation platforms and mainland/overseas APIs',async()=>{
+ const {run}=setup({query:'?view=models'});
+ await run('loadAllForTests()');
+ for(const v of ['seedance-2-6','seedance-2-6-flash']){
+  const html=run(`modelAccessTimeline(state.models.find(m=>m.id==='seedance').versions.find(row=>row.id==='${v}'))`);
+  assert.match(html,/厂商官宣/);
+  assert.match(html,/平台可用 · Higgsfield/);
+  assert.match(html,/21:9/);
+  assert.match(html,/平台可用 · Dreamina（海外版）/);
+  assert.match(html,/首次看到 · 即梦官网会员说明（中国大陆）/);
+  assert.match(html,/首次看到 · LibTV/);
+  assert.match(html,/higgsfield\.ai\/ai\/video\?model=seedance-2-6/);
+  if(v.endsWith('flash')) assert.doesNotMatch(html,/API 可调用/);
+  else {
+   assert.match(html,/API 可调用 · 火山方舟 API（中国大陆）/);
+   assert.match(html,/API 可调用 · BytePlus ModelArk API（海外）/);
+   assert.match(html,/dreamina-seedance-2-6-261215/);
+  }
+ }
+});
+
 test('Arena product observations and separate OiiOii source surface without invented launch dates',async()=>{
  const {run}=setup({query:'?view=feeds&briefing=competitors'});
  await run('loadAllForTests()');
