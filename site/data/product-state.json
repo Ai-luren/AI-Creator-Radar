@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-19T02:18:13+00:00",
+  "checkedAt": "2026-12-19T03:03:42+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2294,12 +2294,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-19T01:36:56+00:00",
-      "lastSuccessAt": "2026-12-19T01:36:56+00:00",
+      "checkedAt": "2026-12-19T03:03:42+00:00",
+      "lastSuccessAt": "2026-12-19T03:03:42+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-19T02:36:56.590665+00:00",
+      "nextAttemptAt": "2026-12-19T04:03:42.174488+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -5649,7 +5649,7 @@
             "providerRecordCreatedAt": "2025-07-25T19:22:27+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "z-ai|z-ai/glm-4.5v": {
           "product": {
@@ -5659,7 +5659,7 @@
             "providerRecordCreatedAt": "2025-08-11T14:24:48+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "z-ai|z-ai/glm-5-turbo": {
           "product": {
@@ -5669,7 +5669,7 @@
             "providerRecordCreatedAt": "2026-03-15T14:06:13+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
-          "missingChecks": 1
+          "missingChecks": 2
         },
         "z-ai|z-ai/glm-5.2:batch": {
           "product": {
@@ -5692,12 +5692,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-19T01:36:56+00:00",
-      "lastSuccessAt": "2026-12-19T01:36:56+00:00",
+      "checkedAt": "2026-12-19T03:03:42+00:00",
+      "lastSuccessAt": "2026-12-19T03:03:42+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-19T02:36:56.590665+00:00",
+      "nextAttemptAt": "2026-12-19T04:03:42.174488+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -6060,16 +6060,82 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-19T01:36:56+00:00",
-      "lastSuccessAt": "2026-12-19T01:36:56+00:00",
+      "checkedAt": "2026-12-19T03:03:42+00:00",
+      "lastSuccessAt": "2026-12-19T03:03:42+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-19T02:36:56.590665+00:00",
+      "nextAttemptAt": "2026-12-19T04:03:42.174488+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "d088d5717c71348ed36fbbb51cd364977c6654b1e17aecae193b8f4ccc6bea10",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-19T03:03:42+00:00",
+      "productKey": "z-ai|z-ai/glm-4.5v",
+      "product": {
+        "providerId": "z-ai",
+        "productId": "z-ai/glm-4.5v",
+        "name": "Z.ai: GLM 4.5V",
+        "providerRecordCreatedAt": "2025-08-11T14:24:48+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "99254b64fe2f33c1573ba01689198f411804c603e559241e8a54a1771833d4ca",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-19T03:03:42+00:00",
+      "productKey": "z-ai|z-ai/glm-5-turbo",
+      "product": {
+        "providerId": "z-ai",
+        "productId": "z-ai/glm-5-turbo",
+        "name": "Z.ai: GLM 5 Turbo",
+        "providerRecordCreatedAt": "2026-03-15T14:06:13+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "1265aa52597c711db7ad3437c0b46db5edf727872620be7a625d86eee8c7e117",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "absent-from-catalog",
+      "observedAt": "2026-12-19T03:03:42+00:00",
+      "productKey": "z-ai|z-ai/glm-4.5",
+      "product": {
+        "providerId": "z-ai",
+        "productId": "z-ai/glm-4.5",
+        "name": "Z.ai: GLM 4.5",
+        "providerRecordCreatedAt": "2025-07-25T19:22:27+00:00"
+      },
+      "previousProduct": null,
+      "identity": {
+        "modelFamilyId": "glm",
+        "modelVersionId": "glm-4-5"
+      },
+      "claimType": "catalog-observation"
+    },
     {
       "id": "c855660fd3d540632704e750b534791af91607666fa67027e8977a262fddb0ee",
       "sourceId": "openrouter-models",
@@ -9223,9 +9289,9 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 132,
+    "successfulThisRun": 3,
+    "newEvents": 3,
+    "retainedEvents": 135,
     "listedEntries": 555
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
