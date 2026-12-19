@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-19T08:18:21+00:00",
+  "checkedAt": "2026-12-19T09:03:06+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -8049,8 +8049,15 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -8406,8 +8413,15 @@
       "type": "dated-changelog",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "entries": {
         "7749cf504651c0af364fca62be798bc0ce4450444bdf2de93789b5a7a1bf9cae": {
@@ -9272,7 +9286,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-19T08:18:21+00:00",
+    "checkedAt": "2026-12-19T09:03:06+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9587,7 +9601,7 @@
         "term": "TapNow",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-12-18T18:48:06+00:00",
+        "lastAttemptAt": "2026-12-19T09:03:06+00:00",
         "counts": {
           "items": 2,
           "wechatOriginalLinks": 0,
@@ -9600,10 +9614,10 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-18T18:48:06+00:00",
-        "status": "observed",
-        "lastSuccessAt": "2026-12-18T18:48:06+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-19T09:03:06+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-19T06:48:06.126297+00:00",
+        "nextAttemptAt": "2026-12-19T21:03:06.992570+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -10119,27 +10133,27 @@
         "term": "Dreamina",
         "provider": "AIPick",
         "priority": 4,
-        "lastAttemptAt": "2026-12-18T20:48:25+00:00",
+        "lastAttemptAt": "2026-12-19T09:03:06+00:00",
         "counts": {
-          "items": 2,
+          "items": 3,
           "wechatOriginalLinks": 0,
-          "otherOriginalLinks": 2,
+          "otherOriginalLinks": 3,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 1,
+          "exactTitleMatches": 2,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-18T20:48:25+00:00",
+        "countsObservedAt": "2026-12-19T09:03:06+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-18T20:48:25+00:00",
+        "lastSuccessAt": "2026-12-19T09:03:06+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-19T08:48:25.864087+00:00",
+        "nextAttemptAt": "2026-12-19T21:03:06.992570+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-4df8d148ca0e45c3\""
+        "etag": "W/\"v1-items-34eb9a23bc26743e\""
       },
       {
         "id": "jimeng-products-aihot",
@@ -10655,21 +10669,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-19T08:18:21+00:00",
-      "nextAttemptAt": "2026-12-19T08:43:21.176112+00:00"
+      "lastSuccessAt": "2026-12-19T09:03:06+00:00",
+      "nextAttemptAt": "2026-12-19T09:28:06.992570+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-19T08:18:21+00:00",
-        "nextAttemptAt": "2026-12-19T08:43:21.176112+00:00"
+        "lastSuccessAt": "2026-12-19T09:03:06+00:00",
+        "nextAttemptAt": "2026-12-19T09:28:06.992570+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-19T08:18:21+00:00",
-        "nextAttemptAt": "2026-12-19T08:43:21.176112+00:00"
+        "lastSuccessAt": "2026-12-19T09:03:06+00:00",
+        "nextAttemptAt": "2026-12-19T09:28:06.992570+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -21566,13 +21580,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-19T08:18:32+00:00",
+    "checkedAt": "2026-12-19T09:03:21+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-19T02:17:37+00:00",
-        "itemsValidatedAt": "2026-12-19T08:17:45+00:00",
+        "itemsValidatedAt": "2026-12-19T09:02:37+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -21580,8 +21594,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-19T08:17:45+00:00",
-        "itemsValidatedAt": "2026-12-19T08:17:45+00:00",
+        "fetchedAt": "2026-12-19T09:02:37+00:00",
+        "itemsValidatedAt": "2026-12-19T09:02:37+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -21597,7 +21611,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 6,
+        "hotSourceMentionCount": 5,
         "status": "original-observed"
       },
       {
@@ -21662,7 +21676,7 @@
         "providers": [
           "AIHOT"
         ],
-        "hotSourceMentionCount": 6,
+        "hotSourceMentionCount": 5,
         "status": "original-observed"
       },
       {
@@ -21678,10 +21692,12 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 0,
-        "providers": [],
+        "originalCount": 1,
+        "providers": [
+          "AIPick"
+        ],
         "hotSourceMentionCount": 2,
-        "status": "hot-mention-only"
+        "status": "original-observed"
       },
       {
         "id": "instagram",
