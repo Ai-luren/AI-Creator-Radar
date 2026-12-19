@@ -6,13 +6,59 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-19T09:02:37+00:00",
-  "checkedAt": "2026-12-19T09:02:37+00:00",
+  "fetchedAt": "2026-12-19T09:47:39+00:00",
+  "checkedAt": "2026-12-19T09:47:39+00:00",
   "etags": {
-    "items": "W/\"v1-items-f99e3a6e6344c1df\"",
-    "hotTopics": "W/\"v1-hot-29927cfa57ae9e17\""
+    "items": "W/\"v1-items-4f9e559fc45f64b9\"",
+    "hotTopics": "W/\"v1-hot-56a70bb1fd2526a7\""
   },
   "items": [
+    {
+      "id": "gm5lduy6oioivbkmgz68os2ns",
+      "title": "Claude 浏览器任务支持保存登录信息",
+      "originalTitle": "Saved logins for Claude's browser tasks",
+      "summary": "Claude 的云浏览器现在支持保存登录信息，下次访问该站点时可自动登录，密码字段对 Claude 隐藏。默认情况下保存的密码由 passkey 锁定，每次登录需用户批准，也可设为 Always allow 让 Claude 在多数情况下免询问登录，此时 Anthropic 持有加密密钥。",
+      "source": {
+        "name": "Claude · 发布说明"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/gm5lduy6oioivbkmgz68os2ns",
+        "original": "https://claude.com/changelog/saved-logins-for-browser-tasks"
+      },
+      "publishedAt": "2026-12-18T20:51:21.000Z",
+      "discoveredAt": "2026-12-19T09:21:27.295Z",
+      "category": "ai-products",
+      "score": 60,
+      "selected": true,
+      "reason": "运营或行政可演示在浏览器任务中保存一次登录，再核对每次登录是否需 passkey 批准，以及哪些站点无法保存。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/gm5lduy6oioivbkmgz68os2ns"
+      }
+    },
+    {
+      "id": "vqnynxlje1kg179neojpz0gel",
+      "title": "Claude Code 自托管 Agent Proxy 进入 beta",
+      "originalTitle": "The self-hosted Agent Proxy for Claude Code is now available in beta",
+      "summary": "Claude Code 的自托管 Agent Proxy 进入 beta，可在自托管 runner 的会话与内部服务之间运行，逐条校验请求并为允许的请求附加凭据，无需把服务凭据交给会话。",
+      "source": {
+        "name": "Claude · 发布说明"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/vqnynxlje1kg179neojpz0gel",
+        "original": "https://claude.com/changelog/proxy-for-self-hosted-claude-code"
+      },
+      "publishedAt": "2026-12-18T21:13:12.000Z",
+      "discoveredAt": "2026-12-19T09:21:27.170Z",
+      "category": "ai-products",
+      "score": 65,
+      "selected": true,
+      "reason": "IT 管理员可用自托管 runner 的会话演示代理如何按请求校验并附加内部 API 凭据，同时核对哪些请求详情仍会发往 Anthropic。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/vqnynxlje1kg179neojpz0gel"
+      }
+    },
     {
       "id": "ezjqwcpa5sfli6uhfnks19zva",
       "title": "Teamly 演示把多个 AI 智能体放进同一群聊协作写 AI 周报",
@@ -656,52 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/nmhs4l9o5ox62165l1w64ciqz"
       }
-    },
-    {
-      "id": "ue32df5k99genmbvkgbo48o1r",
-      "title": "Google 将 Gemini Helium 模型引入 Google Workspace",
-      "originalTitle": "Introducing Gemini Helium in Google Workspace",
-      "summary": "Google 从今天起把 Gemini Helium 模型提供给 Google Workspace 客户，覆盖 Gemini 应用以及 Google Docs、Sheets、Slides 和 Apps Script 的部分功能。",
-      "source": {
-        "name": "Google Workspace · Gemini 更新"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/ue32df5k99genmbvkgbo48o1r",
-        "original": "https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html"
-      },
-      "publishedAt": "2026-12-18T16:41:46.000Z",
-      "discoveredAt": "2026-12-18T17:08:25.054Z",
-      "category": "ai-products",
-      "score": 62,
-      "selected": true,
-      "reason": "行政或运营人员可用季度复盘材料演示让 Gemini Helium 生成高管摘要并列出待办负责人和截止日期，再逐条核对是否遗漏。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/ue32df5k99genmbvkgbo48o1r"
-      }
-    },
-    {
-      "id": "mb4uix6lc6wzk1ahhh6znhwnk",
-      "title": "Hamel 团队审计 DeepSWE、OSWorld 等公开 AI 基准，发现评分器与答案键多处问题",
-      "originalTitle": "Lies, damned lies, and AI benchmarks",
-      "summary": "Hamel 团队审计了 DeepSWE、OSWorld、RTEB、NVIDIA Open-SWE-Traces 和 GDPx 等公开基准的轨迹，发现评分器拒绝正确答案、覆盖智能体代码、答案键错误、智能体从 GitHub 下载答案键等问题。作者建议在依赖第三方基准前先花一小时读几条轨迹，并最终用自建的产品评测替代公开基准分数。",
-      "source": {
-        "name": "Hacker News · AI 高分帖"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/mb4uix6lc6wzk1ahhh6znhwnk",
-        "original": "https://hamel.dev/blog/posts/benchmarks/"
-      },
-      "publishedAt": "2026-12-18T08:44:07.000Z",
-      "discoveredAt": "2026-12-18T16:37:55.976Z",
-      "category": "opinion",
-      "score": 78,
-      "selected": true,
-      "reason": "技术负责人可挑一个公开基准的几条轨迹，用自建查看器核对评分是否公平，再对照团队任务决定是否自建评测。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/mb4uix6lc6wzk1ahhh6znhwnk"
-      }
     }
   ],
   "hotTopics": [
@@ -876,6 +876,28 @@
     },
     {
       "rank": 8,
+      "id": "f4er5pd0l9ec4eg4jr3r5w168",
+      "storyPublicId": "f7c27570-897a-4e9f-8213-ea3913cda349",
+      "title": "即梦上线 Seedance 2.6 及 flash 轻量模型",
+      "source": {
+        "name": "抖音 · 话题 #即梦AI"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/f4er5pd0l9ec4eg4jr3r5w168",
+        "original": "https://www.douyin.com/video/7720628103810256169",
+        "story": "https://aipick.news/story/f7c27570-897a-4e9f-8213-ea3913cda349"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "抖音 · 话题 #即梦AI",
+        "抖音 · 话题 #Seedance"
+      ],
+      "latestAt": "2026-12-18T13:00:25.000Z"
+    },
+    {
+      "rank": 9,
       "id": "eeltn5q4nwfmsyvzqoiro8z8f",
       "storyPublicId": "3e9ea48b-b93d-40a5-a440-4f09d7959942",
       "title": "即梦接入HappyWan等第三方模型，建多模型创作平台",
@@ -896,7 +918,7 @@
       "latestAt": "2026-12-18T08:22:56.000Z"
     },
     {
-      "rank": 9,
+      "rank": 10,
       "id": "vbvaqqvif56s89vwjrpdrqfcv",
       "storyPublicId": "11fa20ac-d4b8-4263-8beb-ea0c134f4202",
       "title": "Meta 发布 Muse Video 2 与 Muse Image 2，创作者实测短片",
@@ -917,32 +939,10 @@
         "TikTok · Rowan Cheung"
       ],
       "latestAt": "2026-12-18T17:53:36.000Z"
-    },
-    {
-      "rank": 10,
-      "id": "f4er5pd0l9ec4eg4jr3r5w168",
-      "storyPublicId": "f7c27570-897a-4e9f-8213-ea3913cda349",
-      "title": "即梦上线 Seedance 2.6 及 flash 轻量模型",
-      "source": {
-        "name": "抖音 · 话题 #即梦AI"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/f4er5pd0l9ec4eg4jr3r5w168",
-        "original": "https://www.douyin.com/video/7720628103810256169",
-        "story": "https://aipick.news/story/f7c27570-897a-4e9f-8213-ea3913cda349"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "抖音 · 话题 #即梦AI",
-        "抖音 · 话题 #Seedance"
-      ],
-      "latestAt": "2026-12-18T13:00:25.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-19T09:02:37+00:00",
-  "hotTopicsValidatedAt": "2026-12-19T09:02:37+00:00",
+  "itemsValidatedAt": "2026-12-19T09:47:39+00:00",
+  "hotTopicsValidatedAt": "2026-12-19T09:47:39+00:00",
   "unchanged": [],
   "errors": []
 }
