@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-19T13:33:43+00:00",
+  "checkedAt": "2026-12-19T14:01:13+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -6618,13 +6618,14 @@
       "lastSuccessAt": "2026-12-19T13:33:43+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-20T13:33:43.358759+00:00",
       "modelWatchGap": [
         "Suno v6.1",
         "Suno v6.1-wild"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-changelog-entry",
@@ -6720,14 +6721,15 @@
       },
       "lastSuccessAt": "2026-12-19T13:33:43+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-19T13:33:43+00:00",
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-20T13:33:43.358759+00:00",
       "modelWatchGap": [
         "Suno v6.1",
         "Suno v6.1-wild"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-model-directory",
@@ -8091,13 +8093,14 @@
       "lastSuccessAt": "2026-12-19T13:33:43+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-20T13:33:43.358759+00:00",
       "modelWatchGap": [
         "Suno v6.1",
         "Suno v6.1-wild"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-app-catalog",
@@ -9274,7 +9277,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-19T13:33:43+00:00",
+    "checkedAt": "2026-12-19T14:01:13+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -10556,7 +10559,7 @@
         "modelVersionId": "suno-v6-1-wild",
         "publisherCalendarDay": "2026-12-14",
         "queuedAt": "2026-12-16T04:25:36+00:00",
-        "lastAttemptAt": "2026-12-19T01:36:49+00:00",
+        "lastAttemptAt": "2026-12-19T14:01:13+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -10585,9 +10588,9 @@
         "queryLaneVersion": 3,
         "status": "unchanged",
         "etag": "W/\"v1-items-a56c55f17629be01\"",
-        "lastSuccessAt": "2026-12-19T01:36:49+00:00",
+        "lastSuccessAt": "2026-12-19T14:01:13+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-19T13:36:49.600898+00:00"
+        "nextAttemptAt": "2026-12-20T02:01:13.980331+00:00"
       },
       {
         "id": "model-watch-078b6ee63d1f6c49aed7-aihot",
@@ -10657,12 +10660,10 @@
       }
     ],
     "service": {
-      "consecutiveFailures": 1,
-      "error": "HTTPError",
-      "lastSuccessAt": "2026-12-19T13:33:43+00:00",
-      "nextAttemptAt": "2026-12-19T14:33:43.358759+00:00",
-      "errorCode": "server-error",
-      "httpStatus": 522
+      "consecutiveFailures": 0,
+      "error": null,
+      "lastSuccessAt": "2026-12-19T14:01:13+00:00",
+      "nextAttemptAt": "2026-12-19T14:26:13.980331+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -10676,11 +10677,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-19T13:33:43+00:00",
-        "nextAttemptAt": "2026-12-19T13:58:43.358759+00:00"
+        "lastSuccessAt": "2026-12-19T14:01:13+00:00",
+        "nextAttemptAt": "2026-12-19T14:26:13.980331+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -21552,7 +21553,7 @@
   ],
   "summary": {
     "configuredSources": 45,
-    "successfulThisRun": 3,
+    "successfulThisRun": 0,
     "baselineSources": 26,
     "listedModels": 0,
     "reviewedObservations": 48
@@ -21561,12 +21562,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 4,
-      "interval-cooldown": 21,
+      "interval-cooldown": 24,
       "navigation-only": 14,
-      "read-success": 3,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 3,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -21575,13 +21575,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-19T13:34:06+00:00",
+    "checkedAt": "2026-12-19T14:01:19+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-19T02:17:37+00:00",
-        "itemsValidatedAt": "2026-12-19T12:47:46+00:00",
+        "itemsValidatedAt": "2026-12-19T14:00:44+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -21589,8 +21589,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-19T13:33:03+00:00",
-        "itemsValidatedAt": "2026-12-19T13:33:03+00:00",
+        "fetchedAt": "2026-12-19T14:00:44+00:00",
+        "itemsValidatedAt": "2026-12-19T14:00:44+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
