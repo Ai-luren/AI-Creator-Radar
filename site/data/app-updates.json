@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-19T14:33:04+00:00",
+  "checkedAt": "2026-12-19T15:18:40+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -7159,21 +7159,20 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T02:44:29+00:00",
-          "lastObservedAt": "2026-12-19T03:03:28+00:00",
+          "lastObservedAt": "2026-12-19T15:18:40+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-19T03:03:28+00:00",
-      "lastSuccessAt": "2026-12-19T03:03:28+00:00",
+      "checkedAt": "2026-12-19T15:18:40+00:00",
+      "lastSuccessAt": "2026-12-19T15:18:40+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-19T15:03:28.189497+00:00",
+      "nextAttemptAt": "2026-12-20T03:18:40.295025+00:00",
       "modelWatchGap": [
         "Suno v6.1"
-      ],
-      "skipReason": "interval-cooldown"
+      ]
     },
     {
       "id": "renoise-features",
@@ -9261,7 +9260,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-19T14:33:04+00:00",
+    "checkedAt": "2026-12-19T15:18:40+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9351,7 +9350,7 @@
         "label": "海螺",
         "term": "海螺",
         "category": "ai-products",
-        "lastAttemptAt": "2026-12-18T14:33:14+00:00",
+        "lastAttemptAt": "2026-12-19T15:18:40+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -9365,9 +9364,9 @@
         },
         "countsObservedAt": "2026-11-30T00:17:51+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-18T14:33:14+00:00",
+        "lastSuccessAt": "2026-12-19T15:18:40+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-19T14:33:14.704425+00:00",
+        "nextAttemptAt": "2026-12-20T15:18:40.295025+00:00",
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
@@ -9519,7 +9518,7 @@
         "label": "Flova",
         "term": "Flova",
         "provider": "AIHOT",
-        "lastAttemptAt": "2026-12-19T03:03:28+00:00",
+        "lastAttemptAt": "2026-12-19T15:18:40+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -9533,9 +9532,9 @@
         },
         "countsObservedAt": "2026-12-18T15:02:43+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-19T03:03:28+00:00",
+        "lastSuccessAt": "2026-12-19T15:18:40+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-19T15:03:28.189497+00:00",
+        "nextAttemptAt": "2026-12-20T03:18:40.295025+00:00",
         "priority": 0,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
@@ -10646,26 +10645,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-19T14:33:04+00:00",
-      "nextAttemptAt": "2026-12-19T14:58:04.743512+00:00"
+      "lastSuccessAt": "2026-12-19T15:18:40+00:00",
+      "nextAttemptAt": "2026-12-19T15:43:40.295025+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 1,
-        "error": "HTTPError",
-        "lastSuccessAt": "2026-12-19T12:48:27+00:00",
-        "nextAttemptAt": "2026-12-19T14:33:43.358759+00:00",
-        "errorCode": "server-error",
-        "httpStatus": 522
+        "consecutiveFailures": 0,
+        "error": null,
+        "lastSuccessAt": "2026-12-19T15:18:40+00:00",
+        "nextAttemptAt": "2026-12-19T15:43:40.295025+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-19T14:33:04+00:00",
-        "nextAttemptAt": "2026-12-19T14:58:04.743512+00:00"
+        "lastSuccessAt": "2026-12-19T15:18:40+00:00",
+        "nextAttemptAt": "2026-12-19T15:43:40.295025+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -21537,7 +21534,7 @@
   ],
   "summary": {
     "configuredSources": 45,
-    "successfulThisRun": 0,
+    "successfulThisRun": 1,
     "baselineSources": 26,
     "listedModels": 0,
     "reviewedObservations": 48
@@ -21546,11 +21543,12 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 4,
-      "interval-cooldown": 24,
+      "interval-cooldown": 23,
       "navigation-only": 14,
+      "read-success": 1,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -21559,13 +21557,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-19T14:33:09+00:00",
+    "checkedAt": "2026-12-19T15:18:53+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-19T02:17:37+00:00",
-        "itemsValidatedAt": "2026-12-19T14:32:37+00:00",
+        "itemsValidatedAt": "2026-12-19T15:17:57+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -21573,8 +21571,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-19T14:32:37+00:00",
-        "itemsValidatedAt": "2026-12-19T14:32:37+00:00",
+        "fetchedAt": "2026-12-19T15:17:57+00:00",
+        "itemsValidatedAt": "2026-12-19T15:17:57+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
