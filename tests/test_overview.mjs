@@ -1408,7 +1408,7 @@ test('removed minor platforms stay out of history while reviewed evidence guards
  const app={sources:cfg.sources,events:[],reviewedObservations:cfg.reviewedObservations};
  run('state.appUpdates='+JSON.stringify(app)+';render()');
  assert.doesNotMatch(JSON.stringify(cfg),/shotlab|updream|dreamina/i);
- for(const id of ['product-shotlab','product-updream','product-dreamina'])assert.equal(run('currentChronicleTopics().some(t=>t.id==='+JSON.stringify(id)+')'),false);
+ for(const id of ['product-shotlab','product-updream','product-dreamina','cursor','zhipu','tencent'])assert.equal(run('currentChronicleTopics().some(t=>t.id==='+JSON.stringify(id)+')'),false);
  const good=cfg.reviewedObservations.find(x=>x.id==='oiioii-2-0-20260616-reviewed');
  const bad={...app,reviewedObservations:[{...good,sourceUrl:'https://www.bilibili.com/video/unrelated/'},{...good,releaseDate:'2026-06-16'}]};
  assert.equal(run('productChronicleTopics('+JSON.stringify(bad)+',[]).find(t=>t.id==="product-oiioii").indexedEvidence.length'),0);

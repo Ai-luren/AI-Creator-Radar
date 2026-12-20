@@ -28,8 +28,6 @@ STATUS_FILE = ROOT / "site/data/chronicle-updates-status.json"
 CONFIG_FILE = ROOT / "config/chronicle-release-links.json"
 ALLOWED_UPDATE_TYPES = {"release", "model-release", "announcement"}
 PENDING_STATUS = "官方一手来源自动收录 · 待复核"
-# Removed from the vendor history page on purpose; dropped on the next run.
-RETIRED_TOPIC_IDS = {"cursor", "zhipu", "tencent"}
 
 def vendor_topics() -> dict:
     config = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
@@ -316,7 +314,7 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="Report changes without writing files.")
     args = parser.parse_args()
 
-    topics = [t for t in read_json(TOPICS_FILE) if t.get("id") not in RETIRED_TOPIC_IDS]
+    topics = read_json(TOPICS_FILE)
     update_doc = read_json(UPDATES_FILE)
     checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     resolution_file = ROOT / "site/data/lead-resolution.json"
