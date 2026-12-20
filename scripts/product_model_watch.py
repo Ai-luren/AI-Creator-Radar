@@ -29,7 +29,8 @@ def release_calendar_age(day, now):
     except (TypeError,ValueError):
         return None
 
-RETIRED_PRODUCT_SOURCE_IDS=frozenset({"xiaoyunque-manual","xiaoyunque-ios-cn","pippit-product","pippit-ios-sg"})
+RETIRED_PRODUCT_SOURCE_IDS=frozenset({"xiaoyunque-manual","xiaoyunque-ios-cn","pippit-product","pippit-ios-sg",
+    "dreamina-ios-sg","dreamina-july-newsroom","dreamina-seedance-docs","shotlab-app-description","shotlab-cli-releases","shotlab-h3-official-post","shotlab-open-platform","updream-home","updream-performance-post","updream-previs-post"})
 RETIRED_PRODUCT_BRANDS=frozenset({"小云雀","Pippit"})
 MODEL_WATCH_BRANDS=("Higgsfield","LibTV","TapNow","OiiOii","Flova","即梦","Dreamina","Gemini","Renoise","Updream","ShotLab")
 MODEL_WATCH_NAME=re.compile(r"^(?:Seedance|Seedream|Seed[\s-]*Audio|MAGI|Kling|可灵|Vidu|Wan|HappyHorse|Veo|Gemini|GPT[- ]Image|Nano Banana|Hailuo|海螺|PixVerse|MiniMax|Niji|Midjourney|Suno|ElevenLabs|Scribe|Eleven|HY[- ]?3D|SenseNova)(?:[ -]|\d|$)",re.I)

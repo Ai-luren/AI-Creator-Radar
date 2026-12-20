@@ -1,5 +1,5 @@
-var creatorBrands={competitors:['Higgsfield','LibTV','TapNow','OiiOii','Flova','ShotLab','Updream','Renoise'],vendors:['Gemini','即梦','Dreamina','可灵','Kling','Seedance','Seedream','Sand.ai','MiniMax','海螺','Vidu','PixVerse','ElevenLabs','ElevenCreative','Midjourney','Niji','OpenAI','Google','Suno']};
-var priorityCompetitors=['Higgsfield','LibTV','TapNow','OiiOii','Flova'],competitorBriefPriority=['LibTV','Higgsfield','OiiOii','TapNow','Renoise','Flova','ShotLab','Updream'],firstPartyProducts=['即梦','Dreamina','Gemini'];
+var creatorBrands={competitors:['Higgsfield','LibTV','TapNow','OiiOii','Flova','Renoise'],vendors:['Gemini','即梦','可灵','Kling','Seedance','Seedream','Sand.ai','MiniMax','海螺','Vidu','PixVerse','ElevenLabs','ElevenCreative','Midjourney','Niji','OpenAI','Google','Suno']};
+var priorityCompetitors=['Higgsfield','LibTV','TapNow','OiiOii','Flova'],competitorBriefPriority=['LibTV','Higgsfield','OiiOii','TapNow','Renoise','Flova'],firstPartyProducts=['即梦','Gemini'];
 var trackingBrands=creatorBrands.competitors.concat(firstPartyProducts);
 function creatorTrackedBrands(app){
  var sources=app&&Array.isArray(app.sources)?app.sources:((state.appUpdates||{}).sources||[]);
