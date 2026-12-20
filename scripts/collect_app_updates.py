@@ -32,26 +32,26 @@ try:
     from scripts.product_update_parsers import (
         MAX_CHANGELOG_ROWS, HIGGS_CHANGELOG, DATED_CHANGELOGS, PRODUCT_SURFACES,
         LIBTV_PLUGIN_REPO, LIBTV_PLUGIN_API, HIGGS_SKILLS_REPO, HIGGS_SKILLS_API,
-        RENOISE_PLUGIN_REPO, RENOISE_PLUGIN_API, SHOTLAB_CLI_REPO, SHOTLAB_CLI_API,
+        RENOISE_PLUGIN_REPO, RENOISE_PLUGIN_API,
         GITHUB_PRODUCT_APIS, VOID, VisibleText, parse_surface, ProductLinks,
         ModelTableRows, flova_platform_specs, parse_product_surface, ChangelogText,
         summary_body_fields, changelog_body_summary, parse_higgs_changelog,
         parse_month_changelog, parse_dated_changelog, parse_runway_dev_feed, APPLE_LOOKUP, APPLE_STORES,
         approved_store_url, parse_store, parse_libtv_plugin_releases,
-        parse_renoise_plugin_releases, parse_shotlab_cli_releases,
+        parse_renoise_plugin_releases,
         parse_higgs_skills_features,
     )
 except ModuleNotFoundError:
     from product_update_parsers import (
         MAX_CHANGELOG_ROWS, HIGGS_CHANGELOG, DATED_CHANGELOGS, PRODUCT_SURFACES,
         LIBTV_PLUGIN_REPO, LIBTV_PLUGIN_API, HIGGS_SKILLS_REPO, HIGGS_SKILLS_API,
-        RENOISE_PLUGIN_REPO, RENOISE_PLUGIN_API, SHOTLAB_CLI_REPO, SHOTLAB_CLI_API,
+        RENOISE_PLUGIN_REPO, RENOISE_PLUGIN_API,
         GITHUB_PRODUCT_APIS, VOID, VisibleText, parse_surface, ProductLinks,
         ModelTableRows, flova_platform_specs, parse_product_surface, ChangelogText,
         summary_body_fields, changelog_body_summary, parse_higgs_changelog,
         parse_month_changelog, parse_dated_changelog, parse_runway_dev_feed, APPLE_LOOKUP, APPLE_STORES,
         approved_store_url, parse_store, parse_libtv_plugin_releases,
-        parse_renoise_plugin_releases, parse_shotlab_cli_releases,
+        parse_renoise_plugin_releases,
         parse_higgs_skills_features,
     )
 
@@ -527,7 +527,7 @@ def fetch(source):
     is_plugin=source.get("type") in {"github-plugin-release","github-feature-merge","github-tag-release"}
     if is_plugin:
         approved=GITHUB_PRODUCT_APIS.get(source.get("id"))
-        expected={"shotlab-cli-releases":"github-tag-release","renoise-plugin-releases":"github-tag-release","libtv-codex-plugin":"github-plugin-release","higgsfield-skills-features":"github-feature-merge"}
+        expected={"renoise-plugin-releases":"github-tag-release","libtv-codex-plugin":"github-plugin-release","higgsfield-skills-features":"github-feature-merge"}
         if not approved or source.get("url")!=approved[0] or source.get("type")!=expected.get(source.get("id")):
             raise ValueError("Unapproved GitHub product repository")
         url=approved[1]
@@ -564,7 +564,7 @@ def fetch(source):
     if is_feed:
         return parse_product_discovery_feed(data,source,datetime.now(timezone.utc))
     if is_plugin:
-        return {'shotlab-cli-releases':parse_shotlab_cli_releases,'renoise-plugin-releases':parse_renoise_plugin_releases,'higgsfield-skills-features':parse_higgs_skills_features,'libtv-codex-plugin':parse_libtv_plugin_releases}[source['id']](json.loads(data),source)
+        return {'renoise-plugin-releases':parse_renoise_plugin_releases,'higgsfield-skills-features':parse_higgs_skills_features,'libtv-codex-plugin':parse_libtv_plugin_releases}[source['id']](json.loads(data),source)
     if source.get("type")=="higgs-changelog":
         return parse_higgs_changelog(data.decode("utf-8"),source)
     if source.get("type")=="dated-changelog":

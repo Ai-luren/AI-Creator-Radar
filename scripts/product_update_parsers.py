@@ -47,9 +47,7 @@ HIGGS_SKILLS_REPO="https://github.com/higgsfield-ai/skills"
 HIGGS_SKILLS_API="https://api.github.com/repos/higgsfield-ai/skills/pulls?state=closed&base=main&sort=updated&direction=desc&per_page=30"
 RENOISE_PLUGIN_REPO="https://github.com/renoise-ai/renoise-plugins-official"
 RENOISE_PLUGIN_API="https://api.github.com/repos/renoise-ai/renoise-plugins-official/releases?per_page=30"
-SHOTLAB_CLI_REPO="https://github.com/shotlab/shotlab-cli"
-SHOTLAB_CLI_API="https://api.github.com/repos/shotlab/shotlab-cli/releases?per_page=30"
-GITHUB_PRODUCT_APIS={"shotlab-cli-releases":(SHOTLAB_CLI_REPO,SHOTLAB_CLI_API),"renoise-plugin-releases":(RENOISE_PLUGIN_REPO,RENOISE_PLUGIN_API),"libtv-codex-plugin":(LIBTV_PLUGIN_REPO,LIBTV_PLUGIN_API),"higgsfield-skills-features":(HIGGS_SKILLS_REPO,HIGGS_SKILLS_API)}
+GITHUB_PRODUCT_APIS={"renoise-plugin-releases":(RENOISE_PLUGIN_REPO,RENOISE_PLUGIN_API),"libtv-codex-plugin":(LIBTV_PLUGIN_REPO,LIBTV_PLUGIN_API),"higgsfield-skills-features":(HIGGS_SKILLS_REPO,HIGGS_SKILLS_API)}
 VOID={"area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"}
 
 class VisibleText(HTMLParser):
@@ -875,7 +873,6 @@ APPLE_LOOKUP="https://itunes.apple.com/lookup?id=6503676563&country=cn&entity=so
 # Fixed app identities and store regions; never accept arbitrary lookup URLs.
 APPLE_STORES={
     "jimeng-ios-cn":(6503676563,"cn","即梦"),
-    "dreamina-ios-sg":(6749606485,"sg","Dreamina"),
     "gemini-ios-us":(6477489729,"us","Google Gemini"),
 }
 
@@ -989,40 +986,6 @@ def parse_renoise_plugin_releases(payload,source):
                    "category":"app","claimType":"first-party-plugin-release","sourceUrl":item["html_url"],**summary_body_fields(features[:3])}
     if not rows:
         raise ValueError("No explicit stable Renoise feature releases")
-    return rows
-
-
-def parse_shotlab_cli_releases(payload,source):
-    """Only published stable CLI/Skill versions from the official distribution repo."""
-    if source.get("id")!="shotlab-cli-releases" or source.get("url")!=SHOTLAB_CLI_REPO or not isinstance(payload,list):
-        raise ValueError("Unexpected Shotlab release source")
-    rows={}
-    for item in payload[:30]:
-        if not isinstance(item,dict) or item.get("draft") is not False or item.get("prerelease") is not False:
-            continue
-        tag=item.get("tag_name")
-        match=re.fullmatch(r"v(\d+\.\d+\.\d+)",tag) if isinstance(tag,str) else None
-        stamp=parse_stamp(item.get("published_at"))
-        if not match or not stamp or item.get("html_url")!=SHOTLAB_CLI_REPO+"/releases/tag/"+tag:
-            continue
-        version=match.group(1)
-        body=str(item.get("body") or "").strip()
-        # The stable distribution record is not a website launch or model launch.
-        # Current releases provide only a version label. Do not invent a capability.
-        if not re.search(r"Shotlab\s+CLI\s*\+\s*Skill",body,re.I):
-            continue
-        notes=re.sub(r"^\s*Shotlab\s+CLI\s*\+\s*Skill\s+v?"+re.escape(version)+r"(?:\s*正式版)?\s*(?:\n|$)","",body,count=1,flags=re.I).strip()
-        key=hashlib.sha256(("shotlab-cli-releases|"+version).encode()).hexdigest()
-        evidence=summary_body_fields([notes]) if len(notes)>=40 else {}
-        if not evidence:
-            evidence={"summaryZh":"Shotlab CLI 与 Skill 正式发行 "+version+"；日志未说明具体功能变化。","summaryMethod":"official-version-only"}
-        rows[key]={"featureName":"Shotlab CLI / Skill "+version,
-                   "publisherCalendarDay":stamp.date().isoformat(),"publisherReleaseAt":stamp.isoformat(),
-                   "productVersion":version,"productArea":"CLI / Agent / Skills",
-                   "publisherLabel":"官方 GitHub Release","updateType":"product-release",
-                   "category":"app","claimType":"first-party-plugin-release","sourceUrl":item["html_url"],**evidence}
-    if not rows:
-        raise ValueError("No explicit stable Shotlab CLI and Skill releases")
     return rows
 
 

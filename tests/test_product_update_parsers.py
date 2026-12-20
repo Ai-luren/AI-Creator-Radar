@@ -18,7 +18,7 @@ class ProductUpdateParserBoundaryTests(unittest.TestCase):
             "parse_surface", "parse_product_surface", "parse_higgs_changelog",
             "parse_month_changelog", "parse_dated_changelog", "parse_store",
             "approved_store_url", "parse_libtv_plugin_releases",
-            "parse_renoise_plugin_releases", "parse_shotlab_cli_releases",
+            "parse_renoise_plugin_releases",
             "parse_higgs_skills_features", "summary_body_fields",
             "changelog_body_summary", "flova_platform_specs",
         ):

@@ -762,7 +762,7 @@ test('vendor-first briefing groups actual product updates and cross-platform mod
  assert.ok(requested.includes('model-releases-30d.json'));assert.ok(requested.includes('social-accounts.json'));
  run("state.appUpdates={sources:[{id:'hf',vendor:'Higgsfield',role:'competitor'},{id:'lib',vendor:'LibTV',role:'competitor'},{id:'flova',vendor:'Flova',role:'competitor'}],events:[{sourceId:'hf',claimType:'first-party-product-changelog',featureName:'MAGI-2',updateType:'model-integration',publisherCalendarDay:'2026-11-24',sourceUrl:'https://higgsfield.ai/creator-hub/changelog'},{sourceId:'flova',claimType:'first-party-product-changelog',featureName:'Audio track separation',publisherCalendarDay:'2026-11-24',sourceUrl:'https://www.flova.ai/en/docs/changelog/'}],reviewedObservations:[{sourceId:'lib',brand:'LibTV',title:'MAGI-2 官网宣传',modelName:'MAGI-2',kind:'模型接入 / 宣发',observedOn:'2026-11-28',releaseDate:null,sourceUrl:'https://www.liblib.tv/'}]};state.modelReleases=[{modelName:'MAGI-2',vendor:'Sand.ai',publishedAt:'2026-11-24',modelFamilyId:'magi',modelVersionId:'v2',verifiedAt:'2026-11-26',evidenceType:'official-release',url:'https://sand.ai/blog/magi-2/'}];state.aihot.items=[];state.aipick={items:[]};state.social={posts:[],brands:[]};render()");
  const out=node('content').innerHTML;
- assert.match(out,/重点模型 · 各平台接入与宣发/);assert.match(out,/2 家有相关证据/);assert.match(out,/Audio track separation/);assert.match(out,/官网人工观察 · 非发布日期/);assert.match(out,/TapNow/);assert.match(out,/Updream/);assert.doesNotMatch(out,/data-creator-brand="Lovart"/);
+ assert.match(out,/重点模型 · 各平台接入与宣发/);assert.match(out,/2 家有相关证据/);assert.match(out,/Audio track separation/);assert.match(out,/官网人工观察 · 非发布日期/);assert.match(out,/TapNow/);assert.doesNotMatch(out,/Updream|ShotLab/);assert.doesNotMatch(out,/data-creator-brand="Lovart"/);
  assert.ok(out.indexOf('近7天厂商动态')<out.indexOf('数据与信源诊断'));
  const rows=JSON.parse(run("JSON.stringify(competitorBriefRows(state.appUpdates,[],state.social,Date.now()))"));
  assert.equal(rows.find(x=>x.brand==='LibTV').proof,'官网人工观察 · 非发布日期');
@@ -804,9 +804,9 @@ test('dated official comparison article is evidence of promotion, not first mode
 
 test('priority platform tracking includes official product responses without treating them as competitors',async()=>{
  const {run,node}=setup({query:'?view=feeds&briefing=competitors',now:'2026-11-28T12:00:00+08:00'});await run('loadData()');
- run("state.appUpdates={sources:[{id:'dreamina-ios-sg',vendor:'Dreamina',role:'first-party'}],events:[{sourceId:'dreamina-ios-sg',claimType:'first-party-product-changelog',featureName:'MAGI-2',updateType:'model-integration',publisherCalendarDay:'2026-11-25',sourceUrl:'https://dreamina.capcut.com/updates'}]};state.modelReleases=[{modelName:'MAGI-2',vendor:'Sand.ai',publishedAt:'2026-11-24',modelFamilyId:'magi',modelVersionId:'v2',verifiedAt:'2026-11-26',evidenceType:'official-release',url:'https://sand.ai/blog/magi-2/'}];state.aihot.items=[];state.aipick={items:[]};render()");
- const out=node('content').innerHTML;assert.match(out,/一手产品动态/);assert.match(out,/Dreamina/);assert.doesNotMatch(out,/<h2>(?:Pippit|小云雀)<\/h2>/);assert.match(out,/Gemini/);
- assert.equal((out.match(/class="competitor-brand-section overview-panel"/g)||[]).length,8);
+ run("state.appUpdates={sources:[{id:'jimeng-ios-cn',vendor:'即梦',role:'first-party'}],events:[{sourceId:'jimeng-ios-cn',claimType:'first-party-product-changelog',featureName:'MAGI-2',updateType:'model-integration',publisherCalendarDay:'2026-11-25',sourceUrl:'https://jimeng.jianying.com/updates'}]};state.modelReleases=[{modelName:'MAGI-2',vendor:'Sand.ai',publishedAt:'2026-11-24',modelFamilyId:'magi',modelVersionId:'v2',verifiedAt:'2026-11-26',evidenceType:'official-release',url:'https://sand.ai/blog/magi-2/'}];state.aihot.items=[];state.aipick={items:[]};render()");
+ const out=node('content').innerHTML;assert.match(out,/一手产品动态/);assert.match(out,/即梦/);assert.doesNotMatch(out,/Dreamina/);assert.doesNotMatch(out,/<h2>(?:Pippit|小云雀)<\/h2>/);assert.match(out,/Gemini/);
+ assert.equal((out.match(/class="competitor-brand-section overview-panel"/g)||[]).length,6);
  assert.ok(out.indexOf('<h2>LibTV</h2>')<out.indexOf('<h2>Flova</h2>'));
  assert.match(out,/1 家有相关证据/);assert.match(out,/重点平台尚无相关证据/);
 });
@@ -1301,7 +1301,7 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  const rows=JSON.parse(run("JSON.stringify(productChronicleTopics("+JSON.stringify(app)+",[]).find(t=>t.id==='product-jimeng').milestones)"));
  assert.equal(rows.length,1);assert.equal(rows[0].date,'2026-10-26');assert.match(rows[0].verificationStatus,/媒体交叉报道/);
  assert.equal(run('competitorBriefRows('+JSON.stringify(app)+',[],{},Date.now()).length'),0);
- assert.equal(run("productChronicleTopics("+JSON.stringify(app)+",[]).find(t=>t.id==='product-dreamina').milestones.length"),0);
+ assert.equal(run("productChronicleTopics("+JSON.stringify(app)+",[]).some(t=>t.id==='product-dreamina')"),false);
  });
 
  test('official X account links recover unbranded product leads without confirming availability',()=>{
@@ -1316,7 +1316,7 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
 
  test('existing daily snapshots join competitor discovery with issue dates and original URLs only',()=>{
  const {run}=setup({now:'2026-11-29T15:00:00+08:00'});
- const digest={title:'AI 早报 2026-11-29',source:'橘鸦',fetchedAt:'2026-11-29T02:00:00Z',items:[{title:'Updream 发布新功能',url:'https://example.org/updream'},{title:'LibTV 新功能',links:[{label:'原文',url:'https://example.org/libtv'}]},{title:'ShotLab 新功能',url:'https://daily.juya.uk/issues/2026-11-29/#1'}]};
+ const digest={title:'AI 早报 2026-11-29',source:'橘鸦',fetchedAt:'2026-11-29T02:00:00Z',items:[{title:'TapNow 发布新功能',url:'https://example.org/tapnow'},{title:'LibTV 新功能',links:[{label:'原文',url:'https://example.org/libtv'}]},{title:'OiiOii 新功能',url:'https://daily.juya.uk/issues/2026-11-29/#1'}]};
  const items=JSON.parse(run('JSON.stringify(competitorDigestItems('+JSON.stringify(digest)+',Date.now()))'));
  assert.equal(items.length,2);assert.ok(items.every(x=>x.digestReportedOn==='2026-11-29'&&!x.publishedAt));
  const rows=JSON.parse(run('JSON.stringify(competitorBriefRows({},creatorRows([{name:"橘鸦早报",items:'+JSON.stringify(items)+'}],Date.now()),{},Date.now()))'));
@@ -1327,10 +1327,10 @@ test('overseas creative reading is visible from overview and competitor tabs, wi
  test('P0 targeted all-mode recalls substantive non-selected product updates only',()=>{
  const {run}=setup({now:'2026-11-29T16:30:00+08:00'});
  const make=(title,id,day='2026-11-28T06:00:00Z')=>({item:{title,publishedAt:day,selected:false,links:{original:'https://example.org/'+id}},providers:['AIPick']});
- const reports=[make('Updream 新功能：表演迁移',1),make('ShotLab 接入 MAGI-2 模型',2),make('Updream 模型优惠活动',3),make('Updream 创作案例：视频制作',4),make('Updream 新功能教程',5),make('Updreamer 新功能上线',6),make('Renoise 发布新功能',7,null)];
+ const reports=[make('TapNow 新功能：表演迁移',1),make('OiiOii 接入 MAGI-2 模型',2),make('TapNow 模型优惠活动',3),make('TapNow 创作案例：视频制作',4),make('TapNow 新功能教程',5),make('TapNower 新功能上线',6),make('Renoise 发布新功能',7,null)];
  const rows=JSON.parse(run('JSON.stringify(competitorBriefRows({},'+JSON.stringify(reports)+',{},Date.now()))'));
  assert.equal(rows.length,2);assert.ok(rows.every(r=>r.proof==='相关报道 · 非官方确认'));
- assert.equal(new URL(run("creatorApiUrl('AIPick','competitors','Updream')")).searchParams.get('mode'),'all');
+ assert.equal(new URL(run("creatorApiUrl('AIPick','competitors','TapNow')")).searchParams.get('mode'),'all');
  assert.equal(new URL(run("creatorApiUrl('AIPick','competitors','')")).searchParams.get('mode'),'selected');
  assert.equal(new URL(run("creatorApiUrl('AIPick','vendors','')")).searchParams.get('mode'),'selected');
  });
@@ -1402,29 +1402,25 @@ test('missing capability snapshot is not reported as unsupported; overview stays
  assert.match(run("versionCapabilityMarkup({category:'video',id:'seedance'},{id:'seedance-2-5'})"),/暂未读取成功/);
 });
 
-test('previously empty platform profiles show dated evidence and documented capabilities without inventing launch dates',async()=>{
+test('removed minor platforms stay out of history while reviewed evidence guards still hold',async()=>{
  const {run,node}=setup({query:'?view=topics',now:'2026-11-29T20:00:00+08:00'});await run('loadAllForTests()');
  const cfg=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
  const app={sources:cfg.sources,events:[],reviewedObservations:cfg.reviewedObservations};
  run('state.appUpdates='+JSON.stringify(app)+';render()');
- for(const [brand,id,n,c,pending] of [['ShotLab','product-shotlab',0,2,1],['Updream','product-updream',1,2,2],['Dreamina','product-dreamina',1,2,0]]){
-  assert.equal(run('productChronicleTopics(state.appUpdates,[]).find(t=>t.id==='+JSON.stringify(id)+').milestones.length'),n);
-  assert.equal(run('productChronicleCurrentRows(state.appUpdates,'+JSON.stringify(brand)+').length'),c);
-  assert.equal(run('productChronicleTopics(state.appUpdates,[]).find(t=>t.id==='+JSON.stringify(id)+').indexedEvidence.length'),pending);
-  assert.match(run('topicCard(currentChronicleTopics().find(t=>t.id==='+JSON.stringify(id)+'))'),/(历史 [1-9] 条|暂无已核实历史) · 能力 [1-9] 条/);
- }
- const good=cfg.reviewedObservations.find(x=>x.id==='shotlab-h3-20260805');
- const bad={...app,reviewedObservations:[{...good,sourceUrl:'https://www.bilibili.com/video/unrelated/'},{...good,releaseDate:'2026-08-05'}]};
- assert.equal(run('productChronicleTopics('+JSON.stringify(bad)+',[]).find(t=>t.id==="product-shotlab").indexedEvidence.length'),0);
+ assert.doesNotMatch(JSON.stringify(cfg),/shotlab|updream|dreamina/i);
+ for(const id of ['product-shotlab','product-updream','product-dreamina'])assert.equal(run('currentChronicleTopics().some(t=>t.id==='+JSON.stringify(id)+')'),false);
+ const good=cfg.reviewedObservations.find(x=>x.id==='oiioii-2-0-20260616-reviewed');
+ const bad={...app,reviewedObservations:[{...good,sourceUrl:'https://www.bilibili.com/video/unrelated/'},{...good,releaseDate:'2026-06-16'}]};
+ assert.equal(run('productChronicleTopics('+JSON.stringify(bad)+',[]).find(t=>t.id==="product-oiioii").indexedEvidence.length'),0);
  assert.ok(run('competitorBriefRows(state.appUpdates,[],{},Date.now()).every(r=>r.title!=="MiniMax H3 接入公告")'));
  // The reviewed configuration is persisted on main only after collection;
  // exercise it before deployment, not only with the old committed snapshot.
  run('buildGlobalIndex()');
  assert.equal(run("globalIndex.some(x=>['release','topic','social'].includes(x.type)&&/待复核|待核验/.test(x.meta))"),false);
  assert.equal(run("globalIndex.some(x=>x.type==='topic'&&x.title==='MiniMax H3 接入公告')"),false);
- assert.ok(run("globalIndex.some(x=>x.type==='topic'&&x.title==='ShotLab')"));
- assert.ok(run("globalIndex.some(x=>x.type==='topic'&&x.title==='Seedance 2.5 与 Seedream 5.0 Pro 创作能力更新')"));
- run("setView('topics',{activeTopic:'product-shotlab'});render()");assert.doesNotMatch(node('content').innerHTML,/原页待复核|MiniMax H3 接入公告/);
+ assert.ok(run("globalIndex.some(x=>x.type==='topic'&&x.title==='Renoise')"));assert.equal(run("globalIndex.some(x=>x.type==='topic'&&/^(ShotLab|Updream|Dreamina)$/.test(x.title))"),false);
+ assert.ok(run("globalIndex.some(x=>x.type==='topic'&&x.title==='OiiOii 2.0：智能画布、拉片复刻与 Skill 库')"));
+ run("setView('topics',{activeTopic:'product-renoise'});render()");assert.doesNotMatch(node('content').innerHTML,/原页待复核|MiniMax H3 接入公告/);
  assert.equal(run("publishedChronicleNode({title:'Mixed status',date:'2026-11-28',url:'https://example.com/a',verificationStatus:'已核实 · 原页待复核'})"),false);
 });
 
