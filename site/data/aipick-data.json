@@ -6,13 +6,36 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-20T22:33:04+00:00",
-  "checkedAt": "2026-12-20T22:33:04+00:00",
+  "fetchedAt": "2026-12-20T23:02:53+00:00",
+  "checkedAt": "2026-12-20T23:02:53+00:00",
   "etags": {
-    "items": "W/\"v1-items-689d1b84616b5b02\"",
+    "items": "W/\"v1-items-d300f471cd5d52e3\"",
     "hotTopics": "W/\"v1-hot-98feacc58e82fee9\""
   },
   "items": [
+    {
+      "id": "nu8fqpwumjzfc3i2vs4hv70sy",
+      "title": "Berkeley RDI 研究：AI 智能体可从 PHP2Shell 补丁二进制自动生成可用利用",
+      "originalTitle": "From Patch to Exploit: Automated Exploit Generation for PHP2Shell",
+      "summary": "Berkeley RDI 在 CyberBinGym 框架下测试 AI 智能体能否仅凭漏洞版与补丁版 PHP 二进制自动生成远程利用，GPT-6.2 Astra 在最高推理强度下 19 种设置全部成功。",
+      "source": {
+        "name": "Berkeley RDI 原创研究"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/nu8fqpwumjzfc3i2vs4hv70sy",
+        "original": "https://rdi.berkeley.edu/blog/cyberbingym-php2shell"
+      },
+      "publishedAt": "2026-12-20T00:00:00.000Z",
+      "discoveredAt": "2026-12-20T22:33:42.125Z",
+      "category": "paper",
+      "score": 76,
+      "selected": true,
+      "reason": "安全负责人可用补丁发布到公开利用的时间线，演示如何从补丁二进制评估自动生成利用的耗时，并据此安排补丁窗口。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/nu8fqpwumjzfc3i2vs4hv70sy"
+      }
+    },
     {
       "id": "sqafzve6a7zt57fxftj9f1ajt",
       "title": "豆包工作上线财务行政工作台，可自动更新门店经营分析报告",
@@ -679,29 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/aoqkqmg2313m8eilfffok06mq"
       }
-    },
-    {
-      "id": "duv8ajvbk2crumvwwh6s7dspr",
-      "title": "Browser Use 复盘生产监控 Agent：上下文压缩会丢规则，改用 Go 程序监控",
-      "originalTitle": "The Software Factory, Part 2: Don't Make an Agent Watch Production",
-      "summary": "Browser Use 复盘其生产监控 Agent 的失败经验：单个长会话 Agent 连续四天上下文压缩，每天 74% 到 81% 的消耗用于重读自身历史，压缩还可能丢掉数小时前下达的规则。团队随后改用无模型的 Go 程序每分钟读取约 60 个生产信号，仅在指标越线时唤醒一个新 Agent 判断原因，单次约 $1.71，并可在确认回归时自动回滚相关服务。",
-      "source": {
-        "name": "Browser Use"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/duv8ajvbk2crumvwwh6s7dspr",
-        "original": "https://browser-use.com/posts/software-factory-part-2"
-      },
-      "publishedAt": "2026-12-18T08:00:00.000Z",
-      "discoveredAt": "2026-12-18T19:14:57.692Z",
-      "category": "tip",
-      "score": 65,
-      "selected": true,
-      "reason": "运维负责人可对比两种做法，用模拟告警记录演示常驻 Agent 上下文压缩后丢失规则，再核对改为程序监控加按需唤醒 Agent 的触发条件。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/duv8ajvbk2crumvwwh6s7dspr"
-      }
     }
   ],
   "hotTopics": [
@@ -933,10 +933,10 @@
       "latestAt": "2026-12-19T00:38:55.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-20T22:33:04+00:00",
-  "hotTopicsValidatedAt": "2026-12-20T22:33:04+00:00",
+  "itemsValidatedAt": "2026-12-20T23:02:53+00:00",
+  "hotTopicsValidatedAt": "2026-12-20T23:02:53+00:00",
   "unchanged": [
-    "items"
+    "hotTopics"
   ],
   "errors": []
 }
