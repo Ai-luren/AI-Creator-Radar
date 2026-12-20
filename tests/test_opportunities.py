@@ -88,3 +88,29 @@ class OpportunityCardTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CapabilityHookTests(unittest.TestCase):
+    def setUp(self):
+        self.doc = b.load_studios()
+
+    def test_long_duration_audio_and_timing(self):
+        row = {"modelName": "PixVerse V7", "category": "video", "modelFamilyId": "pixverse-v6",
+               "summary": "长镜头可原生生成音频。60 秒连续生成仍为测试模式；支持按 0.1 秒时间戳安排镜头。"}
+        hooks = b.capability_hooks(row, self.doc)
+        self.assertEqual([h["id"] for h in hooks], ["long-duration", "native-audio", "shot-timing"])
+        self.assertEqual(hooks[0]["sell"], "一键出一分钟视频")
+        self.assertIn("测试中", hooks[0]["label"])
+
+    def test_anime_hint_leads_with_duration(self):
+        row = {"modelName": "Kling 4.5 Preview", "category": "video", "modelFamilyId": "kling", "summary": "单次可生成最长 45 秒。"}
+        hooks = b.capability_hooks(row, self.doc)
+        self.assertEqual((hooks[0]["id"], hooks[0]["studioId"], hooks[0]["sell"]), ("anime", "anime-studio", "一键出 45 秒有声动漫"))
+        self.assertIn("Arena", hooks[0]["label"])
+        self.assertTrue(hooks[0]["evidence"] and all(e["url"].startswith("https://") for e in hooks[0]["evidence"]))
+        self.assertNotIn("anime", [h["id"] for h in b.capability_hooks(dict(row, modelName="Kling 3.0"), self.doc)])
+
+    def test_short_platform_duration_and_category_fallback(self):
+        self.assertEqual(b.capability_hooks({"modelName": "M", "category": "video", "summary": "平台提供 4–30 秒。"}, self.doc), [])
+        music = b.capability_hooks({"modelName": "Lyria 4", "category": "music", "summary": ""}, self.doc)
+        self.assertEqual((music[0]["basis"], music[0]["studioId"]), ("category", "agent-editing-room"))

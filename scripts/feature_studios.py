@@ -48,6 +48,21 @@ def validate(doc: dict, model_ids: set[str], topic_ids: set[str], skill_ids: set
                 for skill in step.get("renoiseSkills", []):
                     if skill not in skill_ids:
                         problems.append(sid + ": unknown Renoise skill " + skill)
+        for hint in studio.get("modelHints", []):
+            if hint.get("modelFamilyId") not in model_ids or not hint.get("note") or not hint.get("hook"):
+                problems.append(sid + ": model hint needs known modelFamilyId, hook and note")
+            for ev in hint.get("evidence", []):
+                if not str(ev.get("url", "")).startswith("https://") or not ev.get("title"):
+                    problems.append(sid + ": model hint evidence needs title and https url")
+            try:
+                re.compile(hint.get("versionPattern", ""))
+            except re.error:
+                problems.append(sid + ": bad versionPattern")
+        presets = studio.get("presets") or {}
+        if skill_ids is not None:
+            for style in presets.get("styles", []):
+                if style.get("skill") not in skill_ids:
+                    problems.append(sid + ": unknown Renoise style skill " + str(style.get("skill")))
         for ref in studio.get("competitorRefs", []):
             parts = urlsplit(ref.get("url", ""))
             if parts.scheme != "https" or not parts.hostname or not ref.get("brand") or not ref.get("feature"):

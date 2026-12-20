@@ -250,7 +250,7 @@
     {
       "id": "anime-studio",
       "name": "Anime 工作室",
-      "pitch": "短故事 → 指定画风的动漫成片；新动漫向视频模型上线时第一时间包装。",
+      "pitch": "短故事、剧本或漫画 → 按日漫类型和画风出有声动漫成片；新动漫向视频模型上线时第一时间包装。",
       "surfaces": [
         "canvas",
         "cutting-room"
@@ -307,9 +307,9 @@
       "competitorRefs": [
         {
           "brand": "Higgsfield",
-          "feature": "Anime Studio（短故事到动漫视频）",
+          "feature": "Anime Studio：剧本/漫画 → 3–45 秒 1080p 有声动漫，31 种画风，类型 Fight/Romance/Family/Thriller，可调节奏与帧率",
           "url": "https://higgsfield.ai/blog/meet-higgsfield-anime-studio",
-          "observedOn": "2026-12-19"
+          "observedOn": "2026-12-20"
         },
         {
           "brand": "TapNow",
@@ -317,7 +317,113 @@
           "url": "https://app.tapnow.media/home/app-store?detail=skill&name=animation-studio",
           "observedOn": "2026-12-18"
         }
-      ]
+      ],
+      "modelHints": [
+        {
+          "modelFamilyId": "kling",
+          "versionPattern": "4\\.5",
+          "hook": "anime",
+          "label": "Higgsfield Arena 动画榜第一",
+          "note": "Kling 4.5 Preview 于 2026-12-14 首次进入 Higgsfield Arena 视频榜 Animation 类目即排第一（1174 分、盲测胜率 72.7%，领先第二名 HappyWan 81 分，之后报道为 1223 分 / 80.4%）；Higgsfield 官方把它主打为 anime、2D 与风格化 3D 动画，单次最长 45 秒，与 Anime Studio 单段 3–45 秒上限一致（Anime Studio 博客未写明底层模型）。",
+          "evidence": [
+            {
+              "title": "Kling 4.5 Preview 登顶 Higgsfield Arena Animation 榜",
+              "url": "https://alphasignal.ai/news/kuaishou-s-kling-4-5-tops-animation-leaderboard-beating-every-rival-by-81-points",
+              "day": "2026-12-14"
+            },
+            {
+              "title": "Higgsfield 官方：Kling 4.5 Preview 上线，主打 anime / 2D / 风格化 3D",
+              "url": "https://x.com/higgsfield/status/2132490420454326661",
+              "day": "2026-12-14"
+            },
+            {
+              "title": "Higgsfield 博客：Kling 4.5 New Benchmark for AI Animation",
+              "url": "https://higgsfield.ai/@higgsfield.studio/blogs/kling-4-5-anime-claude",
+              "day": "2026-12-14"
+            }
+          ]
+        }
+      ],
+      "presets": {
+        "genres": [
+          {
+            "id": "fight",
+            "name": "热血战斗"
+          },
+          {
+            "id": "romance",
+            "name": "恋爱"
+          },
+          {
+            "id": "family",
+            "name": "家庭日常"
+          },
+          {
+            "id": "thriller",
+            "name": "悬疑惊悚"
+          }
+        ],
+        "styles": [
+          {
+            "name": "动作番",
+            "skill": "renoise-character-series-anime-action"
+          },
+          {
+            "name": "抒情光影番",
+            "skill": "renoise-luminous-lyric-anime-2d"
+          },
+          {
+            "name": "90 年代魔法少女",
+            "skill": "renoise-magical-girl-90s"
+          },
+          {
+            "name": "70 年代剧画",
+            "skill": "renoise-gekiga-70s-tv-2d"
+          },
+          {
+            "name": "昭和宫廷恋爱",
+            "skill": "renoise-showa-court-romance-2d"
+          },
+          {
+            "name": "1988 手绘霓虹都市",
+            "skill": "renoise-neo-city-cel-1988-2d"
+          },
+          {
+            "name": "霓虹赛博朋克",
+            "skill": "renoise-neon-cel-cyberpunk-2d"
+          },
+          {
+            "name": "夜蓝妖怪",
+            "skill": "renoise-yokai-blue-night-cel-2d"
+          },
+          {
+            "name": "水彩赛璐珞",
+            "skill": "renoise-hand-painted-cel-2d"
+          },
+          {
+            "name": "Q 版",
+            "skill": "renoise-chibi-2d"
+          },
+          {
+            "name": "和纸浮世绘",
+            "skill": "renoise-ukiyoe-washi-flat-2d"
+          }
+        ],
+        "controls": [
+          "类型",
+          "色调",
+          "节奏（一镜到底 / 慢 / 稳 / 快 / 急）",
+          "帧率（8 / 12 / 16 / 24）",
+          "语言（中 / 英 / 日）"
+        ],
+        "howTo": [
+          "上传故事、剧本或漫画，拆成分集和分镜",
+          "角色三视图锁定长相（renoise-character-turnaround）",
+          "选类型、画风和节奏",
+          "逐镜生成有声动漫镜头（单段时长以模型上限为准）",
+          "配音、配乐后在剪辑台合成整集"
+        ]
+      }
     },
     {
       "id": "code-to-video",
