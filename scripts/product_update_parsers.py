@@ -7,6 +7,8 @@ Keep source-specific evidence rules here; orchestration stays in collect_app_upd
 from __future__ import annotations
 
 from datetime import datetime
+from email.utils import parsedate_to_datetime
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 import hashlib
 import re
@@ -19,7 +21,10 @@ except ModuleNotFoundError:
 
 MAX_CHANGELOG_ROWS=400
 HIGGS_CHANGELOG="https://higgsfield.ai/creator-hub/changelog"
-DATED_CHANGELOGS={"jimeng-web-changelog":"https://jimeng.jianying.com/tutorials/changelog",
+RUNWAY_DEV_LOG="https://docs.dev.runwayml.com/changelog/"
+RUNWAY_DEV_FEED=RUNWAY_DEV_LOG.rstrip("/")+".xml"
+DATED_CHANGELOGS={"runway-dev-official-log":RUNWAY_DEV_FEED,
+                  "jimeng-web-changelog":"https://jimeng.jianying.com/tutorials/changelog",
                   "flova-changelog":"https://www.flova.ai/en/docs/changelog/",
                   "tapnow-changelog":"https://docs.tapnow.ai/en/docs/changelog",
                   "oiioii-changelog-entry":"https://www.oiioii.ai/zh/changelog"}
@@ -613,6 +618,49 @@ def parse_higgs_changelog(page,source):
     if not output:
         raise ValueError("No relevant dated product changelog entries")
     return dict(list(output.items())[:MAX_CHANGELOG_ROWS])
+
+
+def parse_runway_dev_feed(raw,source):
+    """Publisher-dated API integrations and model upgrades, not original releases."""
+    if source.get("id")!="runway-dev-official-log" or source.get("url")!=RUNWAY_DEV_FEED:
+        raise ValueError("Unapproved Runway feed")
+    if b"<!doctype" in raw.lower() or b"<!entity" in raw.lower():
+        raise ValueError("Unexpected Runway feed declaration")
+    try:
+        root=ET.fromstring(raw)
+    except ET.ParseError as exc:
+        raise ValueError("Invalid Runway RSS") from exc
+    channel=root.find("channel")
+    if root.tag!="rss" or channel is None or channel.findtext("link","").strip()!=RUNWAY_DEV_LOG:
+        raise ValueError("Unexpected Runway RSS channel")
+    rows={}
+    for entry in channel.findall("item")[:MAX_CHANGELOG_ROWS]:
+        if entry.findtext("category","").strip()!="Models":
+            continue
+        title=" ".join(entry.findtext("title","").split())
+        link=entry.findtext("link","").strip()
+        anchor=re.fullmatch(re.escape(RUNWAY_DEV_LOG)+r"#(\d{4}-\d{2}-\d{2})-[a-z0-9-]+",link)
+        if not anchor or not 4<=len(title)<=180:
+            continue
+        try:
+            stamp=parsedate_to_datetime(entry.findtext("pubDate",""))
+        except (ValueError,TypeError,OverflowError):
+            continue
+        day=anchor.group(1)
+        if stamp.tzinfo is None or stamp.date().isoformat()!=day:
+            continue
+        key=hashlib.sha256(link.encode()).hexdigest()
+        integration=bool(re.search(r"\bon Runway Dev$",title,re.I))
+        note=VisibleText()
+        note.feed(entry.findtext("description","")[:4000])
+        rows[key]={"featureName":title,"publisherCalendarDay":day,
+                   "updateType":"model-integration" if integration else "product-improvement",
+                   "productArea":"API","publisherLabel":"Models","category":"app",
+                   "claimType":"first-party-product-changelog","sourceUrl":link,
+                   **summary_body_fields(note.parts)}
+    if not rows:
+        raise ValueError("No dated Runway model changes")
+    return rows
 
 
 def parse_month_changelog(page,source):
