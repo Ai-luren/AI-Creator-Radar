@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>新模型机会</title>
+  <style>
+    :root{color-scheme:light;--bg:#f5f5f7;--surface:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#e3e3e8;--blue:#1764c0;--blue2:#2676df;--soft:#f1f2f4}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+    main{max-width:1080px;margin:0 auto;padding:32px 20px 64px}
+    header{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:14px}
+    h1{font-size:26px;line-height:1.25;margin:0 0 8px}h2{font-size:18px;line-height:1.35;margin:0}p{margin:6px 0}
+    a{color:var(--blue);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+    .meta{color:var(--muted);font-size:13px}
+    .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+    .bar button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}
+    .bar button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .bar .sep{flex:1}
+    #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+    article{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+    .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .score{flex:none;text-align:center;min-width:52px;border-radius:10px;background:var(--soft);padding:4px 8px}
+    .score b{display:block;font-size:20px;line-height:1.2}.score span{font-size:11px;color:var(--muted)}
+    .pill{display:inline-block;font-size:12px;line-height:1.5;border-radius:999px;padding:1px 9px;border:1px solid var(--line);color:var(--muted);margin:0 4px 4px 0}
+    .pill.ok{color:#1a7f37;border-color:#b7dfc2;background:#f0faf2}.pill.hook{color:var(--ink);background:var(--soft);border-color:var(--soft)}
+    .suggest{background:#eef4fc;border-radius:8px;padding:8px 12px;color:#0f3f7a;font-size:14px}
+    .row{font-size:14px}.row strong{font-weight:600;margin-right:4px}
+    ul{margin:4px 0 0;padding-left:18px}li{margin:2px 0;font-size:14px}
+    details{font-size:14px}summary{cursor:pointer;color:var(--muted)}
+    .empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
+    footer{margin-top:18px}
+    @media(max-width:600px){main{padding:16px 12px 40px}header{padding:18px}h1{font-size:22px}#cards{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>新模型机会</h1>
+    <p>最近 7 天已核实的新模型（含厂商官方单源发布）：亮点是什么、哪些竞品已经接入、Renoise 有没有跟上，再附一句可考虑的方向。做什么由你定。</p>
+    <p class="meta" id="meta">加载中…</p>
+    <p class="meta"><a href="./index.html?view=fresh">返回模型上新 ↗</a> · <a href="../docs/opportunities.md">生成规则 ↗</a></p>
+  </header>
+  <div class="bar" role="toolbar" aria-label="筛选与排序">
+    <span id="cats"></span><span class="sep"></span>
+    <button type="button" data-sort="score" aria-pressed="true">按机会分</button>
+    <button type="button" data-sort="day" aria-pressed="false">按日期</button>
+  </div>
+  <section id="cards" aria-live="polite"></section>
+  <footer class="meta" id="guide"></footer>
+</main>
+<script>
+(function(){
+  var CAT={all:'全部',video:'视频',image:'图片',audio:'音频',music:'音乐',tts:'语音',llm:'大语言模型','3d':'3D',world:'世界模型'};
+  var VER={'verified':['已核实','ok'],'verified-stage':['阶段已核实','ok'],'single-source':['官方单源','ok']};
+  var LEVEL={version:'Renoise 已接入此版本',family:'Renoise 已接入同系列旧版本',none:'Renoise 尚未接入'};
+  var SURF={canvas:'画布','cutting-room':'剪辑台',mcp:'MCP'};
+  var data=null,cat='all',sort='score';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function safe(u){return /^https:\/\//.test(u||'')?esc(u):''}
+  function link(x){var u=safe(x.url);var t=esc(x.title||x.url);return u?'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>':t}
+  function signals(list){return list&&list.length?'<ul>'+list.map(function(x){return '<li>'+(x.brand?'<strong>'+esc(x.brand)+'</strong>':'')+link(x)+(x.day?' <span class="meta">'+esc(x.day)+'</span>':'')+'</li>'}).join('')+'</ul>':''}
+  function card(c){
+    var s=c.signals||{},sc=c.scores||{},v=VER[c.verification]||['已核实','ok'];
+    var hooks=(c.hooks||[]).filter(function(h){return h.label});
+    var ev=hooks.filter(function(h){return h.evidence&&h.evidence.length});
+    var sug=c.suggestion||(c.idea?'可考虑：'+c.idea:'');
+    var comps=s.competitors||[];
+    return '<article>'+
+      '<div class="top"><div><h2>'+esc(c.modelName)+'</h2><div class="meta">'+esc(c.vendor)+' · '+esc(CAT[c.category]||c.category)+' · '+esc(c.day)+'</div></div>'+
+      '<div class="score" title="相关度 '+(sc.relevance|0)+' + Renoise 就绪 '+(sc.readiness|0)+' + 竞品 '+(sc.competitor|0)+'"><b>'+(sc.total|0)+'</b><span>机会分</span></div></div>'+
+      '<div><span class="pill '+v[1]+'">'+v[0]+'</span>'+hooks.map(function(h){return '<span class="pill hook">'+esc(h.label)+'</span>'}).join('')+'</div>'+
+      '<p>'+esc(c.summaryZh||c.summary)+'</p>'+
+      (sug?'<div class="suggest">'+esc(sug)+'</div>':'')+
+      '<div class="row"><strong>'+esc(LEVEL[s.renoiseLevel]||LEVEL.none)+'</strong>'+signals(s.renoise)+'</div>'+
+      '<div class="row"><strong>竞品'+(comps.length?'已接入 '+comps.length+' 家':'暂无接入记录')+'</strong>'+signals(comps)+'</div>'+
+      (ev.length?'<details><summary>亮点证据</summary>'+ev.map(function(h){return '<p>'+esc(h.note||h.label)+'</p>'+signals(h.evidence)}).join('')+'</details>':'')+
+      ((c.studios||[]).length?'<div class="meta">相关方向：'+c.studios.map(function(x){return esc(x.name)+((x.surfaces||[]).length?'（'+x.surfaces.map(function(k){return SURF[k]||k}).join(' / ')+'）':'')}).join('、')+'</div>':'')+
+      '<div class="meta">来源：'+link({url:c.sourceUrl,title:c.sourceName||'官方原文'})+'</div>'+
+    '</article>';
+  }
+  function render(){
+    var list=(data.cards||[]).filter(function(c){return cat==='all'||c.category===cat});
+    list.sort(sort==='day'?function(a,b){return (b.day||'').localeCompare(a.day||'')}:function(a,b){return ((b.scores||{}).total|0)-((a.scores||{}).total|0)||(b.day||'').localeCompare(a.day||'')});
+    document.getElementById('cards').innerHTML=list.length?list.map(card).join(''):'<div class="empty">这个类别最近 7 天没有新模型。</div>';
+  }
+  function cats(){
+    var have={};(data.cards||[]).forEach(function(c){have[c.category]=(have[c.category]||0)+1});
+    var keys=['all'].concat(Object.keys(have).sort(function(a,b){return have[b]-have[a]}));
+    document.getElementById('cats').innerHTML=keys.map(function(k){return '<button type="button" data-cat="'+esc(k)+'" aria-pressed="'+(k===cat)+'">'+esc(CAT[k]||k)+(k==='all'?' '+(data.cards||[]).length:' '+have[k])+'</button>'}).join(' ');
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||!data)return;
+    if(b.dataset.cat){cat=b.dataset.cat;cats();render()}
+    if(b.dataset.sort){sort=b.dataset.sort;document.querySelectorAll('[data-sort]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});render()}
+  });
+  fetch('./data/opportunities.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+    data=d;
+    document.getElementById('meta').textContent='更新于 '+String(d.updatedAt||'').replace('T',' ').replace(/:\d\dZ$/,' UTC')+' · 截至 '+(d.windowEnd||'')+' · 共 '+(d.cards||[]).length+' 条';
+    var g=d.scoreGuide||{};
+    document.getElementById('guide').textContent='机会分 = 相关度（'+(g.relevance||'')+'）+ Renoise 就绪（'+(g.readiness||'')+'）+ 竞品（'+(g.competitor||'')+'）。';
+    cats();render();
+  }).catch(function(){document.getElementById('meta').textContent='数据暂时加载失败，请稍后刷新。';document.getElementById('cards').innerHTML='<div class="empty">没有读到机会数据。</div>'});
+})();
+</script>
+</body>
+</html>

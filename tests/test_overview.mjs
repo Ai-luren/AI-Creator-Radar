@@ -2094,7 +2094,7 @@ test('model follow page lists verified releases by category with strengths',asyn
  let out=node('content').innerHTML;
  assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/<span class="pill">预览<\/span>/);assert.doesNotMatch(out,/Nemotron|Hy Image|Seed3D|Fish Audio/);
  assert.doesNotMatch(out,/未经官方核实|未核实|火山引擎发布 Seedance|财报|PixVerse V7 发布视频模型/);
- assert.match(out,/GPT-Live-1\.2/);assert.match(out,/<span class="pill">官方单源<\/span>/);
+ assert.match(out,/GPT-Live-1\.2/);assert.match(out,/<span class="pill">官方单源<\/span>/);assert.match(out,/href="\.\/opportunities\.html"/);
  assert.match(out,/模型上新/);assert.match(out,/视频 2/);assert.match(out,/图片 1/);assert.match(out,/大语言模型 0/);
  assert.match(out,/PixVerse V7 \/ PixVerse V7 Turbo/);assert.match(out,/适合：卡点广告、剧情预告/);assert.match(out,/官方指南/);
  assert.doesNotMatch(out,/旧模型/);
@@ -2123,4 +2123,30 @@ test('official workflow guides remain visible without inventing model records',a
  assert.match(page('视频','tutorial'),/higgsfield\.ai\/guides\/itokiri-anime/);
  assert.doesNotMatch(page('视频','model'),/itokiri-anime/);
  assert.doesNotMatch(page('图片','tutorial'),/itokiri-anime/);
+});
+
+test('opportunities page is self-contained, escapes data and shows no unverified wording',()=>{
+ const page=fs.readFileSync(path.join(root,'site/opportunities.html'),'utf8');
+ assert.match(page,/fetch\('\.\/data\/opportunities\.json'/);
+ assert.doesNotMatch(page,/<script src=|<link rel="stylesheet"|未核实|待核实/);
+ const script=page.match(/<script>([\s\S]*)<\/script>/)[1];
+ const nodes={};const el=id=>nodes[id]||(nodes[id]={innerHTML:'',textContent:'',setAttribute(){}});
+ let resolveDone;const done=new Promise(r=>resolveDone=r);
+ const data={updatedAt:'2026-12-20T15:19:00Z',windowEnd:'2026-12-20',scoreGuide:{},cards:[
+  {id:'a',modelName:'<img src=x onerror=1>',vendor:'V',category:'video',day:'2026-12-15',verification:'single-source',summary:'s',summaryZh:'中文摘要',
+   suggestion:'可考虑：一键出一分钟视频',hooks:[{id:'long-duration',label:'单次最长 60 秒'}],scores:{total:9},sourceUrl:'javascript:alert(1)',
+   signals:{renoiseLevel:'version',renoise:[],competitors:[{brand:'Runway',title:'t',url:'https://r.example/x',day:'2026-12-20'}]}},
+  {id:'b',modelName:'Old',vendor:'V',category:'music',day:'2026-12-16',verification:'verified',summary:'旧格式',idea:'旧点子',scores:{total:3},signals:{}}]};
+ const ctx={document:{getElementById:el,addEventListener(){},querySelectorAll:()=>[]},
+  fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve(data)}).finally(()=>setTimeout(resolveDone,0)),setTimeout,String,Object,Promise};
+ vm.runInNewContext(script,ctx);
+ return done.then(()=>{
+  const out=nodes.cards.innerHTML;
+  assert.doesNotMatch(out,/<img/);assert.match(out,/&lt;img/);
+  assert.doesNotMatch(out,/javascript:/);
+  assert.match(out,/官方单源/);assert.match(out,/中文摘要/);assert.match(out,/可考虑：一键出一分钟视频/);
+  assert.match(out,/Renoise 已接入此版本/);assert.match(out,/竞品已接入 1 家/);assert.match(out,/可考虑：旧点子/);
+  assert.ok(out.indexOf('&lt;img')<out.indexOf('Old'),'sorted by score');
+  assert.match(nodes.meta.textContent,/共 2 条/);assert.match(nodes.cats.innerHTML,/音乐 1/);
+ });
 });

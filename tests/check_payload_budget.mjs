@@ -9,6 +9,7 @@ export const OVERVIEW_FILES=['model-releases-30d.json','model-monitor-status.jso
 export const HTML_LIMIT=320*1024;
 export const OVERVIEW_LIMIT=256*1024;
 export const CREATOR_LIMIT=260*1024;
+export const OPPORTUNITY_PAGE_LIMIT=120*1024;
 export function checkPayloadBudget(directory=root){
  const htmlBytes=fs.statSync(path.join(directory,'site/index.html')).size;
  const cssBytes=fs.statSync(path.join(directory,'site/radar.css')).size;
@@ -30,6 +31,10 @@ export function checkPayloadBudget(directory=root){
  console.log('BUDGET HTML '+htmlBytes+' + CSS '+cssBytes+' + JS '+jsBytes+' / '+HTML_LIMIT+' bytes; overview JSON '+(overviewBytes+canonicalBytes)+' / '+OVERVIEW_LIMIT+' bytes');
  assert.ok(htmlBytes+cssBytes+jsBytes<=HTML_LIMIT,'HTML + CSS + JS exceeds 320 KiB; review initial payload growth');
  assert.ok(overviewBytes+canonicalBytes<=OVERVIEW_LIMIT,'overview snapshots exceed 256 KiB; review data growth');
- return {htmlBytes,cssBytes,jsBytes,creatorBytes,overviewBytes};
+ const oppPath=path.join(directory,'site/opportunities.html');
+ const oppBytes=fs.existsSync(oppPath)?fs.statSync(oppPath).size:0;
+ if(oppBytes){const opp=fs.readFileSync(oppPath,'utf8');assert.ok(!/<script src=|<link rel="stylesheet"/.test(opp),'opportunities page must stay self-contained');assert.ok(oppBytes<=OPPORTUNITY_PAGE_LIMIT,'opportunities page exceeds 120 KiB')}
+ console.log('BUDGET opportunities page '+oppBytes+' / '+OPPORTUNITY_PAGE_LIMIT+' bytes');
+ return {htmlBytes,cssBytes,jsBytes,creatorBytes,overviewBytes,oppBytes};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))checkPayloadBudget();
