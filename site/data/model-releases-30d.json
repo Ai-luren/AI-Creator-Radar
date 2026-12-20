@@ -4,7 +4,7 @@
   "windowDays": 30,
   "windowStart": "2026-11-21",
   "windowEnd": "2026-12-20",
-  "updatedAt": "2026-12-20T16:35:08Z",
+  "updatedAt": "2026-12-20T16:53:45Z",
   "categories": [
     "video",
     "image",
@@ -29,7 +29,16 @@
       "modelVersionId": "gpt-live-1-2",
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-20",
-      "verificationMethod": "automatic-single-official"
+      "verificationMethod": "automatic-single-official",
+      "strength": {
+        "tags": [
+          "语音配音",
+          "多语言",
+          "实时低延迟",
+          "情感表达"
+        ],
+        "bestFor": "适合实时语音交互、视频配音及多语言场景的智能对话。"
+      }
     },
     {
       "id": "official-meta-muse-video-2-20261216",
@@ -44,7 +53,14 @@
       "modelFamilyId": "muse-video",
       "modelVersionId": "muse-video-2",
       "evidenceType": "official-release",
-      "verifiedAt": "2026-12-17"
+      "verifiedAt": "2026-12-17",
+      "strength": {
+        "tags": [
+          "长镜头",
+          "原生音频"
+        ],
+        "bestFor": "适合生成和编辑带原生音频的短片，支持延长已有镜头。"
+      }
     },
     {
       "id": "official-meta-muse-image-2-20261216",
@@ -59,7 +75,16 @@
       "modelFamilyId": "muse-image",
       "modelVersionId": "muse-image-2",
       "evidenceType": "official-release",
-      "verifiedAt": "2026-12-17"
+      "verifiedAt": "2026-12-17",
+      "strength": {
+        "tags": [
+          "图像编辑",
+          "多图参考",
+          "写实质感",
+          "高分辨率"
+        ],
+        "bestFor": "适合图像生成、局部编辑与多图合成，支持高分辨率输出。"
+      }
     },
     {
       "id": "official-happyoyster-1-5-20261215",
@@ -74,7 +99,13 @@
       "modelFamilyId": "happyoyster",
       "modelVersionId": "happyoyster-1-5",
       "evidenceType": "official-release",
-      "verifiedAt": "2026-12-16"
+      "verifiedAt": "2026-12-16",
+      "strength": {
+        "tags": [
+          "长镜头"
+        ],
+        "bestFor": "适合实时交互生成，支持边看视频边用文字修改剧情。"
+      }
     },
     {
       "id": "official-pixverse-v7-20261215",
@@ -89,7 +120,16 @@
       "modelFamilyId": "pixverse-v6",
       "modelVersionId": "pixverse-v7",
       "evidenceType": "official-release",
-      "verifiedAt": "2026-12-16"
+      "verifiedAt": "2026-12-16",
+      "strength": {
+        "tags": [
+          "长镜头",
+          "原生音频",
+          "人物一致性",
+          "高清"
+        ],
+        "bestFor": "适合商业视频制作，支持长镜头生成与精准时间控制。"
+      }
     },
     {
       "id": "review-20261216-nemotron-3-5-decision-8b",
@@ -104,7 +144,15 @@
       "modelFamilyId": "nemotron-decision",
       "modelVersionId": "nemotron-3-5-decision-8b",
       "evidenceType": "official-release",
-      "verifiedAt": "2026-12-16"
+      "verifiedAt": "2026-12-16",
+      "strength": {
+        "tags": [
+          "推理",
+          "智能体",
+          "快速低成本"
+        ],
+        "bestFor": "适合 AI Agent 的路由决策与结构化判断任务。"
+      }
     },
     {
       "id": "review-20261216-mirelo-sfx-2-1",
@@ -119,7 +167,13 @@
       "modelFamilyId": "mirelo-sfx",
       "modelVersionId": "mirelo-sfx-2-1",
       "evidenceType": "official-release",
-      "verifiedAt": "2026-12-16"
+      "verifiedAt": "2026-12-16",
+      "strength": {
+        "tags": [
+          "音效"
+        ],
+        "bestFor": "适合根据视频画面同步生成具有空间感的立体声音效。"
+      }
     },
     {
       "id": "official-lyria-4-20261215",
@@ -195,7 +249,15 @@
       "modelVersionId": "fish-audio-realtime1-mini",
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-16",
-      "audioSubtype": "实时语音"
+      "audioSubtype": "实时语音",
+      "strength": {
+        "tags": [
+          "语音配音",
+          "多语言",
+          "实时低延迟"
+        ],
+        "bestFor": "适合构建实时语音交互系统，提供高性能的音频推理。"
+      }
     },
     {
       "id": "openai-gpt-6-3-astra-20261211",
