@@ -1,5 +1,5 @@
 """Daily opportunity cards: what new model launched, what stands out, who already adopted it,
-and whether Renoise has it. Facts and signals only; which feature to build is the user's call.
+and whether Renoise has it, plus one optional idea; which feature to build is the user's call.
 
 Rule-based cards always build (no network). An optional Gemini pass only condenses a
 non-Chinese official summary into one Chinese sentence (validated; never changes facts,
@@ -130,6 +130,30 @@ def studios_for_category(studios_doc: dict, category) -> list:
     return [s for s in studios_doc.get("studios", []) if any(cats & set(step.get("modelCategories", [])) for step in s.get("chain", []))]
 
 
+SUGGEST = {"native-audio": "有声短片一次成片", "shot-timing": "剧本直接出分镜成片", "anime": "一键出有声动漫",
+           "extend-edit": "一键续拍、改镜头", "lipsync": "照片一键变口播", "three-d": "虚拟片场一键搭景",
+           "realtime": "实时互动数字人 / 直播口播"}
+CATEGORY_SUGGEST = {"music": "按画面一键配乐 / 做 MV", "tts": "一键配音、多语种口播", "audio": "一键补音效和配音",
+                    "image": "角色 / 商品设定图一键出", "llm": "一键写剧本和分镜", "video": "一键短片"}
+
+
+def suggestion_line(row: dict, hooks: list, studio: dict) -> str:
+    """One optional idea for the user to weigh; which feature to build stays the user's call."""
+    secs = [int(n) for h in hooks if h["id"] == "long-duration" for n in re.findall(r"\d+", h["label"])]
+    idea = None
+    if hooks and hooks[0]["id"] == "anime" and secs:
+        idea = "一键出 " + str(secs[0]) + " 秒有声动漫"
+    elif hooks and hooks[0]["id"] == "long-duration" and secs:
+        idea = "一键出" + ("一分钟" if secs[0] == 60 else " " + str(secs[0]) + " 秒") + "视频"
+    elif hooks and hooks[0]["id"] in SUGGEST:
+        idea = SUGGEST[hooks[0]["id"]]
+    else:
+        idea = CATEGORY_SUGGEST.get(row.get("category"))
+    if not idea:
+        return ""
+    return "可考虑：" + idea + ("" if idea == studio["name"] else "（相关方向：" + studio["name"] + "）")
+
+
 def opportunity_line(model_name: str, hooks: list, competitors: list, renoise_level: str) -> str:
     """Facts only: standout capability, who already adopted it, Renoise status. No feature proposal."""
     parts = [model_name]
@@ -164,6 +188,7 @@ def capability_hooks(row: dict, studios_doc: dict) -> list:
         ("extend-edit", r"延长|续写镜头|视频编辑|局部重绘|extend", "可延长和编辑已有镜头", "agent-editing-room"),
         ("lipsync", r"口型|对口型|lip-?sync|数字人", "口型同步", "lipsync-avatar"),
         ("three-d", r"\b3D\b|三维|世界模型|实时交互", "3D / 可交互场景", "cinema-3d-set"),
+        ("realtime", r"实时(?:语音|视频|对话)|real-?time|full-duplex|全双工", "实时语音 / 视频对话", "lipsync-avatar"),
     )
     for hook_id, pattern, label, studio_id in rules:
         if re.search(pattern, text, re.I):
@@ -228,6 +253,7 @@ def build_cards(releases: dict, app_updates: dict, models: list, studios_doc: di
             "sourceName": row.get("sourceName"),
             "studios": [{"id": s["id"], "name": s["name"], "surfaces": s["surfaces"]} for s in studios[:3]],
             "hooks": hooks,
+            "suggestion": suggestion_line(row, hooks, studios[0]),
             "opportunity": opportunity_line(row["modelName"], hooks, competitors, "version" if routed else "family" if family_routed else "none"),
             "scores": {"relevance": relevance, "readiness": readiness, "competitor": competitor,
                        "total": relevance + readiness + competitor},
@@ -324,7 +350,7 @@ def main() -> int:
         provider = lambda prompt: request_json(prompt, model, key, timeout=30)
     status = apply_llm(cards, previous, studios_doc, provider, today)
     doc = {"schema": "opportunities/v1",
-           "policy": "机会卡只摆事实与信号：新模型亮点（附证据）、哪些竞品已接入、Renoise 是否已接入；做什么功能由用户决定。Gemini 只把英文官方摘要压成一句中文。",
+           "policy": "机会卡先摆事实与信号：新模型亮点（附证据）、哪些竞品已接入、Renoise 是否已接入；再附一句「可考虑」的功能建议，做什么由用户决定。Gemini 只把英文官方摘要压成一句中文。",
            "updatedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
            "windowEnd": today.isoformat(), "windowDays": WINDOW_DAYS,
            "scoreGuide": {"relevance": "模型类别与创作主题命中（0-3）", "readiness": "Renoise 插件已路由此版本 3 / 同系列 2 / 无 0",

@@ -44,6 +44,7 @@ class OpportunityCardTests(unittest.TestCase):
         self.assertEqual([c["brand"] for c in card["signals"]["competitors"]], ["Higgsfield"])
         self.assertEqual(card["opportunity"], "Demo 3；已接入或上线：Higgsfield；Renoise 已接入此版本")
         self.assertNotIn("idea", card)
+        self.assertEqual(card["suggestion"], "可考虑：一键短片")
 
     def test_category_fallback_single_source_and_vendor_not_competitor(self):
         rel = releases(items=[], platformIntegrations=[], pending=[
@@ -104,15 +105,23 @@ class CapabilityHookTests(unittest.TestCase):
         hooks = b.capability_hooks(row, self.doc)
         self.assertEqual([h["id"] for h in hooks], ["long-duration", "native-audio", "shot-timing"])
         self.assertIn("测试中", hooks[0]["label"])
+        self.assertEqual(b.suggestion_line(row, hooks, {"name": "一键短片"}), "可考虑：一键出一分钟视频（相关方向：一键短片）")
 
     def test_anime_hint_leads_with_duration(self):
         row = {"modelName": "Kling 4.5 Preview", "category": "video", "modelFamilyId": "kling", "summary": "单次可生成最长 45 秒。"}
         hooks = b.capability_hooks(row, self.doc)
         self.assertEqual((hooks[0]["id"], hooks[0]["studioId"]), ("anime", "anime-studio"))
         self.assertNotIn("sell", hooks[0])
+        self.assertEqual(b.suggestion_line(row, hooks, {"name": "Anime 工作室"}), "可考虑：一键出 45 秒有声动漫（相关方向：Anime 工作室）")
         self.assertIn("Arena", hooks[0]["label"])
         self.assertTrue(hooks[0]["evidence"] and all(e["url"].startswith("https://") for e in hooks[0]["evidence"]))
         self.assertNotIn("anime", [h["id"] for h in b.capability_hooks(dict(row, modelName="Kling 3.0"), self.doc)])
+
+    def test_realtime_model_is_not_treated_as_sound_effects(self):
+        row = {"modelName": "GPT-Live-1.2", "category": "audio", "summary": "brings full-duplex video to ChatGPT"}
+        hooks = b.capability_hooks(row, self.doc)
+        self.assertEqual(hooks[0]["id"], "realtime")
+        self.assertIn("实时互动数字人", b.suggestion_line(row, hooks, {"name": "数字人口播"}))
 
     def test_short_platform_duration_and_category_fallback(self):
         self.assertEqual(b.capability_hooks({"modelName": "M", "category": "video", "summary": "平台提供 4–30 秒。"}, self.doc), [])
