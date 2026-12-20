@@ -945,13 +945,14 @@
     "url": "https://community.openai.com/c/announcements/6.rss",
     "vendor": "OpenAI",
     "official": true,
-    "active": true,
+    "active": false,
     "updateType": "announcement",
     "modelMatches": {
       "gpt-live": [
         "re:\\bGPT[- ]Live[- ]?\\d+(?:\\.\\d+)*\\b"
       ]
-    }
+    },
+    "inactiveReason": "社区公告源反复 429 限流；OpenAI 官方新闻源（openai-news）持续可用，不再重试此源。"
   },
   {
     "id": "elevenlabs-changelog",
@@ -1134,7 +1135,7 @@
     "url": "https://ir.kuaishou.com/news-events/company-news/",
     "vendor": "Kling AI",
     "official": true,
-    "active": true,
+    "active": false,
     "titleModelOnly": true,
     "articleDateCheck": true,
     "articleHosts": [
@@ -1147,7 +1148,8 @@
       "kling": [
         "re:\\bKling\\s+(?:AI\\s+)?\\d+(?:\\.\\d+)*\\b"
       ]
-    }
+    },
+    "inactiveReason": "生产运行持续 403 拒绝访问；不再重试。可灵发布由 AIHOT/AIPick/AI观潮 等聚合源发现，再用官方原文核实。"
   },
   {
     "id": "zai-official-blog",
@@ -1239,5 +1241,35 @@
       ]
     },
     "titleModelOnly": true
+  },
+  {
+    "id": "minimax-release-notes",
+    "name": "MiniMax 开放平台模型更新记录",
+    "type": "markdown-dated-cards",
+    "url": "https://platform.minimax.io/docs/release-notes/models.md",
+    "vendor": "MiniMax",
+    "official": true,
+    "active": true,
+    "updateType": "model-card",
+    "modelMatches": {
+      "hailuo": [
+        "re:\\bHailuo[- ]?\\d+(?:\\.\\d+)*\\b"
+      ],
+      "minimax-h3-image": [
+        "re:\\bH\\d+(?:\\.\\d+)*[- ]Image\\b"
+      ],
+      "minimax-h3": [
+        "re:\\bMiniMax[- ]H\\d+(?:\\.\\d+)*\\b"
+      ],
+      "minimax-music": [
+        "re:\\bMusic[- ]?\\d+(?:\\.\\d+)*\\b"
+      ],
+      "minimax-llm": [
+        "re:\\bMiniMax[- ]M\\d+(?:\\.\\d+)*\\b"
+      ]
+    },
+    "articleHosts": [
+      "www.minimax.io"
+    ]
   }
 ]

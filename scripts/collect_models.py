@@ -77,6 +77,7 @@ try:
         model_card_items,
         dated_heading_items,
         markdown_dated_model_items,
+        markdown_dated_card_items,
         version_document_items,
         markdown_dated_release_headings,
         version_document_json_items,
@@ -112,6 +113,7 @@ except ModuleNotFoundError:
         model_card_items,
         dated_heading_items,
         markdown_dated_model_items,
+        markdown_dated_card_items,
         version_document_items,
         markdown_dated_release_headings,
         version_document_json_items,
@@ -371,6 +373,8 @@ def fetch_source_once(source: dict, article_cache=None, conditional=None) -> tup
                 if not re.search(r"(?m)^\*\*20\d{2}-\d{2}-\d{2}\*\*\s*$", page):
                     raise ValueError("Expected explicit Markdown date sections")
                 items = markdown_dated_model_items(page, source)
+            elif source_type == "markdown-dated-cards":
+                items = markdown_dated_card_items(page, source)
             elif source_type == "markdown-dated-release-headings":
                 items = markdown_dated_release_headings(page, source)
             elif source_type == "version-document-json":
