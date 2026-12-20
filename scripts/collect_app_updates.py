@@ -397,6 +397,8 @@ PRODUCT_DISCOVERY_FEEDS={
     "testingcatalog-news":"https://www.testingcatalog.com/rss/",
     "the-decoder-news":"https://the-decoder.com/feed/",
     "qbitai-news":"https://www.qbitai.com/feed",
+    "aiera-news":"https://aiera.com.cn/feed/",
+    "rundown-ai-news":"https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml",
 }
 DISCOVERY_BRANDS=MODEL_WATCH_BRANDS
 def tapnow_demo_title(title):
@@ -510,6 +512,21 @@ def parse_product_discovery_feed(raw,source,now):
                        "category":"app","claimType":"external-product-report","updateType":"discovery-report","productArea":"第三方报道"}
     return rows
 
+def discovery_report_rows(rows,source):
+    """Aggregator list rows become brand-scoped discovery reports, never first-party facts."""
+    out={}
+    for value in rows.values():
+        title=value["featureName"]
+        for brand in DISCOVERY_BRANDS:
+            if not re.search(r"(?<![A-Za-z0-9])"+re.escape(brand)+r"(?![A-Za-z0-9])",title,re.I):
+                continue
+            key=hashlib.sha256((brand+"|"+value["sourceUrl"]).encode()).hexdigest()
+            out[key]={"featureName":title,"reportedBrand":brand,"reportPublishedAt":value["publisherCalendarDay"]+"T00:00:00+08:00",
+                      "sourceUrl":value["sourceUrl"],"category":"app","claimType":"external-product-report",
+                      "updateType":"discovery-report","productArea":"第三方报道"}
+    return out
+
+
 def app_probe_retry_at(exc, now, count):
     delay=timedelta(minutes=min(720,60*2**min(count-1,3)))
     if isinstance(exc,urllib.error.HTTPError) and exc.code in (403,429,503):
@@ -571,7 +588,7 @@ def fetch(source):
         if not rules.can_fetch(USER_AGENT,url):
             raise ValueError("Changelog robots policy disallows access")
     is_json_list=source.get("type")=="config-list" and source["listConfig"]["parseMode"]=="json"
-    req=plugin_request(source['id']) if is_plugin else urllib.request.Request(url,headers={"Accept":"application/rss+xml, application/atom+xml, application/xml" if (is_feed or source["id"]=="runway-dev-official-log") else "application/json" if (is_store or is_json_list) else "text/html","User-Agent":USER_AGENT})
+    req=plugin_request(source['id']) if is_plugin else urllib.request.Request(url,headers={"Accept":"application/rss+xml, application/atom+xml, application/xml" if (is_feed or source["id"]=="runway-dev-official-log") else "application/json" if (is_store or is_json_list) else "text/html,application/xhtml+xml,*/*;q=0.8" if source.get("type")=="config-list" else "text/html","User-Agent":USER_AGENT})
     with urllib.request.build_opener(PluginNoRedirect() if is_plugin else SameHostRedirect()).open(req,timeout=18) as response:
         data=response.read(MAX_BYTES+1)
     if len(data)>MAX_BYTES:
@@ -580,7 +597,8 @@ def fetch(source):
         return parse_product_discovery_feed(data,source,datetime.now(timezone.utc))
     if source.get("type")=="config-list":
         now=datetime.now(timezone.utc)
-        return parse_json_list(json.loads(data),source,now) if is_json_list else parse_web_list(data.decode("utf-8","replace"),source,now)
+        rows=parse_json_list(json.loads(data),source,now) if is_json_list else parse_web_list(data.decode("utf-8","replace"),source,now)
+        return discovery_report_rows(rows,source) if source.get("role")=="discovery" else rows
     if is_plugin:
         return {'renoise-plugin-releases':parse_renoise_plugin_releases,'higgsfield-skills-features':parse_higgs_skills_features,'libtv-codex-plugin':parse_libtv_plugin_releases}[source['id']](json.loads(data),source)
     if source.get("type")=="higgs-changelog":
@@ -639,7 +657,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
             sources.append({**row,"status":"navigation-only","entries":{},"lastSuccessAt":None,"error":None,"deferred":True})
             continue
         entries=old.get("entries",{})
-        is_feed=spec.get("type")=="product-discovery-feed"
+        is_feed=spec.get("type")=="product-discovery-feed" or (spec.get("type")=="config-list" and spec.get("role")=="discovery")
         if is_feed:
             entries={k:v for k,v in entries.items() if (parse_stamp(v.get("videoPublishedAt") or v.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7)}
         if spec["id"]=="higgsfield-changelog" and spec.get("type")=="higgs-changelog":

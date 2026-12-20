@@ -3,7 +3,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from scripts.collect_app_updates import collect
+from scripts.collect_app_updates import collect, discovery_report_rows
 from scripts.config_list_adapter import parse_day, parse_json_list, parse_web_list, validate_list_spec
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,7 +95,44 @@ class ConfigListAdapterTests(unittest.TestCase):
         for s in lists:
             validate_list_spec(s)
             host = s["url"].split("/")[2]
-            self.assertTrue(all(p.split("/")[2] == host for p in s["listConfig"]["allowUrlPrefixes"]), s["id"])
+            if s.get("role") != "discovery":
+                self.assertTrue(all(p.split("/")[2] == host for p in s["listConfig"]["allowUrlPrefixes"]), s["id"])
+        self.assertTrue({"aibase-news", "aibase-daily", "ai-bot-daily-news"} <= {s["id"] for s in lists})
+
+
+class AggregatorListTests(unittest.TestCase):
+    PAGE = """<div class="news-list">
+      <div class="news-date">12月18·周五</div>
+      <div class="news-item"><h2><a href="https://mp.weixin.qq.com/s/abc">LibTV 推出「代码成片」</a></h2></div>
+      <div class="news-item"><h2><a href="https://x.com.evil/s/1">LibTV 假链接</a></h2></div>
+      <div class="news-item"><h2><a href="https://www.ithome.com/0/1.htm">某手机发布</a></h2></div>
+      <div class="news-date">1月2·周五</div>
+      <div class="news-item"><h2><a href="https://mp.weixin.qq.com/s/old">TapNow 旧闻</a></h2></div>
+    </div>"""
+
+    def aggregator(self):
+        return {"id": "agg", "name": "Agg", "vendor": "Agg", "role": "discovery", "type": "config-list",
+                "url": "https://agg.example/daily/", "links": [], "minIntervalMinutes": 60,
+                "listConfig": {"parseMode": "html", "itemSelector": "div.news-item", "linkSelector": "a", "titleSelector": "h2",
+                               "dateHeaderSelector": "div.news-date", "maxAgeDays": 7,
+                               "allowUrlPrefixes": ["https://mp.weixin.qq.com/s", "https://www.ithome.com/", "https://x.com"]}}
+
+    def test_date_headers_and_original_links(self):
+        rows = parse_web_list(self.PAGE, self.aggregator(), NOW)
+        got = sorted((v["publisherCalendarDay"], v["featureName"], v["sourceUrl"]) for v in rows.values())
+        self.assertEqual(got, [("2026-12-18", "LibTV 推出「代码成片」", "https://mp.weixin.qq.com/s/abc"),
+                               ("2026-12-18", "某手机发布", "https://www.ithome.com/0/1.htm")])
+
+    def test_discovery_rows_are_brand_scoped_reports(self):
+        rows = discovery_report_rows(parse_web_list(self.PAGE, self.aggregator(), NOW), self.aggregator())
+        self.assertEqual([(v["reportedBrand"], v["claimType"], v["sourceUrl"]) for v in rows.values()],
+                         [("LibTV", "external-product-report", "https://mp.weixin.qq.com/s/abc")])
+
+    def test_first_party_cannot_claim_other_hosts(self):
+        bad = spec(allowUrlPrefixes=["https://mp.weixin.qq.com/s"])
+        with self.assertRaises(ValueError):
+            validate_list_spec(bad)
+        validate_list_spec(self.aggregator())
 
 
 if __name__ == "__main__":

@@ -331,6 +331,122 @@
       ]
     },
     {
+      "id": "aibase-news",
+      "name": "AIbase · AI 快讯",
+      "vendor": "AIbase",
+      "role": "discovery",
+      "type": "config-list",
+      "url": "https://news.aibase.com/zh/news",
+      "minIntervalMinutes": 120,
+      "listConfig": {
+        "parseMode": "html",
+        "itemSelector": "a[href^=/zh/news/]",
+        "titleSelector": "h3",
+        "publishedAtSelector": "time",
+        "allowUrlPrefixes": [
+          "https://news.aibase.com/zh/news/"
+        ],
+        "maxAgeDays": 7,
+        "label": "AI 快讯"
+      },
+      "links": [
+        {
+          "kind": "发现线索",
+          "access": "第三方汇总只作发现线索；只存标题与原文链接，日期、身份与阶段以官方原文为准。",
+          "url": "https://news.aibase.com/zh/news"
+        }
+      ]
+    },
+    {
+      "id": "aibase-daily",
+      "name": "AIbase · AI 日报",
+      "vendor": "AIbase",
+      "role": "discovery",
+      "type": "config-list",
+      "url": "https://news.aibase.com/zh/daily",
+      "minIntervalMinutes": 360,
+      "listConfig": {
+        "parseMode": "html",
+        "itemSelector": "a[href^=/zh/daily/]",
+        "titleSelector": "h3",
+        "publishedAtSelector": "time",
+        "allowUrlPrefixes": [
+          "https://news.aibase.com/zh/daily/"
+        ],
+        "maxAgeDays": 7,
+        "label": "AI 日报"
+      },
+      "links": [
+        {
+          "kind": "发现线索",
+          "access": "第三方汇总只作发现线索；只存标题与原文链接，日期、身份与阶段以官方原文为准。",
+          "url": "https://news.aibase.com/zh/daily"
+        }
+      ]
+    },
+    {
+      "id": "ai-bot-daily-news",
+      "name": "AI 工具集 · 每日 AI 快讯（公众号原文汇总）",
+      "vendor": "AI 工具集",
+      "role": "discovery",
+      "type": "config-list",
+      "url": "https://ai-bot.cn/daily-ai-news/",
+      "minIntervalMinutes": 360,
+      "listConfig": {
+        "parseMode": "html",
+        "itemSelector": "div.news-item",
+        "linkSelector": "a",
+        "titleSelector": "h2",
+        "dateHeaderSelector": "div.news-date",
+        "allowUrlPrefixes": [
+          "https://mp.weixin.qq.com/s",
+          "https://www.ithome.com/",
+          "https://ai-bot.cn/"
+        ],
+        "maxAgeDays": 7,
+        "label": "每日 AI 快讯"
+      },
+      "links": [
+        {
+          "kind": "发现线索",
+          "access": "第三方汇总只作发现线索；只存标题与原文链接，日期、身份与阶段以官方原文为准。",
+          "url": "https://ai-bot.cn/daily-ai-news/"
+        }
+      ]
+    },
+    {
+      "id": "aiera-news",
+      "name": "新智元 · 官网 RSS（公众号同步）",
+      "vendor": "新智元",
+      "role": "discovery",
+      "type": "product-discovery-feed",
+      "url": "https://aiera.com.cn/feed/",
+      "minIntervalMinutes": 120,
+      "links": [
+        {
+          "kind": "发现线索",
+          "access": "第三方汇总只作发现线索；只存标题与原文链接，日期、身份与阶段以官方原文为准。",
+          "url": "https://aiera.com.cn/feed/"
+        }
+      ]
+    },
+    {
+      "id": "rundown-ai-news",
+      "name": "The Rundown AI · 日报 RSS",
+      "vendor": "The Rundown AI",
+      "role": "discovery",
+      "type": "product-discovery-feed",
+      "url": "https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml",
+      "minIntervalMinutes": 360,
+      "links": [
+        {
+          "kind": "发现线索",
+          "access": "第三方汇总只作发现线索；只存标题与原文链接，日期、身份与阶段以官方原文为准。",
+          "url": "https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml"
+        }
+      ]
+    },
+    {
       "id": "libtv-codex-plugin",
       "name": "LibTV · 官方 Codex 插件版本",
       "vendor": "LibTV",
