@@ -142,7 +142,7 @@ def feature_trends(events: list, brand_of: dict, studios_doc: dict, today: date)
         for event in events:
             if not str(event.get("claimType", "")).startswith("first-party") or not pattern.search(event.get("featureName", "")):
                 continue
-            d = day_of(event.get("releaseDate") or event.get("videoPublishedAt") or event.get("observedAt"))
+            d = day_of(event.get("releaseDate") or event.get("publisherCalendarDay") or event.get("videoPublishedAt") or event.get("observedAt"))
             url = event.get("sourceUrl") or event.get("featureUrl")
             if not d or not start <= d <= today or not str(url or "").startswith("https://"):
                 continue

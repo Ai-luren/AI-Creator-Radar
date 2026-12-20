@@ -129,6 +129,11 @@ class CapabilityHookTests(unittest.TestCase):
         trend = b.feature_trends(two, brand_of, doc, TODAY)[0]
         self.assertEqual((trend["brandCount"], trend["lastDay"], trend["renoiseLevel"], trend["studio"]), (2, "2026-12-18", "none", "Agent 剪辑台"))
         self.assertEqual([c["brand"] for c in trend["competitors"]], ["LibTV", "TapNow"])
+        jimeng = two + [{"sourceId": "jimeng-web-changelog", "featureName": "动效工作室 · 风格模板", "claimType": "first-party-product-changelog",
+                         "publisherCalendarDay": "2026-12-16", "observedAt": "2026-12-20T00:00:00Z", "sourceUrl": "https://jimeng.jianying.com/tutorials/changelog#release-2026-12-16"}]
+        doc["trends"][0]["pattern"] += "|动效工作室"
+        trend = b.feature_trends(jimeng, dict(brand_of, **{"jimeng-web-changelog": "即梦"}), doc, TODAY)[0]
+        self.assertEqual({c["brand"]: c["day"] for c in trend["competitors"]}["即梦"], "2026-12-16")
         with_renoise = two + [ev("renoise-plugin", "Code to video skill", "2026-12-19", "first-party-plugin-release")]
         trend = b.feature_trends(with_renoise, brand_of, doc, TODAY)[0]
         self.assertEqual((trend["brandCount"], trend["renoiseLevel"]), (2, "feature"))
