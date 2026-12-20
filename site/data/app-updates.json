@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-20T11:32:03+00:00",
+  "checkedAt": "2026-12-20T12:03:09+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -5164,16 +5164,10 @@
       "nextAttemptAt": "2026-12-20T16:33:43.718598+00:00",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "interval-cooldown"
     },
     {
@@ -5185,15 +5179,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "entries": {
         "a412ad57b350085eb4a084f6d4b37e5275cc1d5b164f0f73fdd8c3506967a4cd": {
@@ -5536,6 +5523,7 @@
       "consecutiveFailures": 4,
       "nextAttemptAt": "2026-12-25T12:17:55.287271+00:00",
       "surfaceParserVersion": 2,
+      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "source-circuit-open"
     },
     {
@@ -10381,7 +10369,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-20T11:32:03+00:00",
+    "checkedAt": "2026-12-20T12:03:09+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -10415,7 +10403,7 @@
         "id": "jimeng-seedaudio",
         "label": "SeedAudio",
         "term": "SeedAudio",
-        "lastAttemptAt": "2026-12-19T23:48:07+00:00",
+        "lastAttemptAt": "2026-12-20T12:03:09+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -10429,9 +10417,9 @@
         },
         "countsObservedAt": "2026-12-18T23:03:04+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-19T23:48:07+00:00",
+        "lastSuccessAt": "2026-12-20T12:03:09+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-20T11:48:07.305190+00:00",
+        "nextAttemptAt": "2026-12-21T00:03:09.734810+00:00",
         "priority": 4,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
@@ -11798,8 +11786,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-20T11:03:39+00:00",
-      "nextAttemptAt": "2026-12-20T11:28:39.691971+00:00"
+      "lastSuccessAt": "2026-12-20T12:03:09+00:00",
+      "nextAttemptAt": "2026-12-20T12:28:09.734810+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -11813,11 +11801,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-20T11:03:39+00:00",
-        "nextAttemptAt": "2026-12-20T11:28:39.691971+00:00"
+        "lastSuccessAt": "2026-12-20T12:03:09+00:00",
+        "nextAttemptAt": "2026-12-20T12:28:09.734810+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -24225,7 +24213,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-20T11:48:07+00:00",
+    "checkedAt": "2026-12-20T12:09:14+00:00",
     "window": "7d",
     "sources": [
       {
@@ -24239,8 +24227,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-20T11:31:37+00:00",
-        "itemsValidatedAt": "2026-12-20T11:31:37+00:00",
+        "fetchedAt": "2026-12-20T12:02:37+00:00",
+        "itemsValidatedAt": "2026-12-20T12:02:37+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -24256,7 +24244,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 4,
+        "hotSourceMentionCount": 3,
         "status": "original-observed"
       },
       {
@@ -24342,7 +24330,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 2,
+        "hotSourceMentionCount": 1,
         "status": "original-observed"
       },
       {
