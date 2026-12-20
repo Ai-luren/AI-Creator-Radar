@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-20T12:50:12+00:00",
+  "checkedAt": "2026-12-20T13:07:25+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -45,7 +45,18 @@
       "name": "Flova · 官方开发生态入口",
       "vendor": "Flova",
       "url": "https://www.flova.ai/en/agent-mcp/",
-      "links": [],
+      "links": [
+        {
+          "kind": "替代信源",
+          "url": "https://www.flova.ai/en/docs/changelog/",
+          "access": "Flova · 官方更新日志"
+        },
+        {
+          "kind": "替代信源",
+          "url": "https://www.flova.ai/en/docs/features/generation/models/",
+          "access": "Flova · 官方可选模型目录"
+        }
+      ],
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
@@ -79,8 +90,12 @@
       "error": "ValueError: No explicit named public product capabilities",
       "deferred": true,
       "consecutiveFailures": 4,
-      "nextAttemptAt": "2026-12-26T12:48:27.715206+00:00",
-      "skipReason": "source-circuit-open"
+      "skipReason": "alternative-sources",
+      "retiredReason": "Agent 文档页连续 4 次解析失败；改读官方更新日志与模型目录。",
+      "alternativeSourceIds": [
+        "flova-changelog",
+        "flova-model-directory"
+      ]
     },
     {
       "id": "flova-changelog",
@@ -5106,7 +5121,18 @@
       "name": "Higgsfield · 公开产品入口",
       "vendor": "Higgsfield",
       "url": "https://higgsfield.ai/",
-      "links": [],
+      "links": [
+        {
+          "kind": "替代信源",
+          "url": "https://higgsfield.ai/creator-hub/changelog",
+          "access": "Higgsfield · 官方更新日志"
+        },
+        {
+          "kind": "替代信源",
+          "url": "https://github.com/higgsfield-ai/skills",
+          "access": "Higgsfield · 官方 Skills 功能合并"
+        }
+      ],
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
@@ -5452,10 +5478,14 @@
       "error": "ValueError: Higgsfield public product surface not readable",
       "deferred": true,
       "consecutiveFailures": 4,
-      "nextAttemptAt": "2026-12-25T12:17:55.287271+00:00",
       "surfaceParserVersion": 2,
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "skipReason": "source-circuit-open"
+      "skipReason": "alternative-sources",
+      "retiredReason": "首页结构变化，连续 4 次解析失败；改读官方更新日志与 Skills 仓库。",
+      "alternativeSourceIds": [
+        "higgsfield-changelog",
+        "higgsfield-skills-features"
+      ]
     },
     {
       "id": "higgsfield-skills-features",
@@ -5525,6 +5555,16 @@
           "kind": "官方教程专区",
           "url": "https://bytedance.larkoffice.com/wiki/F95cwC8nniilgbkmUX6cSJLengh",
           "access": "读取时跳转登录，保留入口"
+        },
+        {
+          "kind": "替代信源",
+          "url": "https://jimeng.jianying.com/tutorials/changelog",
+          "access": "即梦 · 官方网页版更新日志"
+        },
+        {
+          "kind": "替代信源",
+          "url": "https://apps.apple.com/cn/app/id6503676563",
+          "access": "即梦 AI · iOS 中国区"
         }
       ],
       "entries": {},
@@ -5534,9 +5574,13 @@
       "checkedAt": "2026-12-19T05:48:05+00:00",
       "deferred": true,
       "consecutiveFailures": 9,
-      "nextAttemptAt": "2026-12-26T05:48:05.862365+00:00",
       "type": "visible-model-labels",
-      "skipReason": "source-circuit-open"
+      "skipReason": "alternative-sources",
+      "retiredReason": "首页需要登录，连续 9 次失败；改读即梦网页更新日志与 App Store 版本记录。",
+      "alternativeSourceIds": [
+        "jimeng-web-changelog",
+        "jimeng-ios-cn"
+      ]
     },
     {
       "id": "jimeng-web-changelog",
@@ -5915,6 +5959,142 @@
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-20T17:03:10.427989+00:00",
       "skipReason": "interval-cooldown"
+    },
+    {
+      "id": "testingcatalog-news",
+      "name": "TestingCatalog · AI 产品上新报道",
+      "vendor": "TestingCatalog",
+      "url": "https://www.testingcatalog.com/rss/",
+      "links": [
+        {
+          "kind": "发现线索",
+          "url": "https://www.testingcatalog.com/rss/",
+          "access": "第三方报道只作发现线索；日期、身份与阶段以官方原文为准。"
+        }
+      ],
+      "type": "product-discovery-feed",
+      "role": "discovery",
+      "entries": {
+        "bdd8cd921a765cc8b15f96b432d2f0b85d2334cf511d9fe3679ba5b5bc6ae00f": {
+          "featureName": "Google launches Gemini 4 Helium on Gemini apps and APIs",
+          "reportedBrand": "Gemini",
+          "reportPublishedAt": "2026-12-18T17:08:49+00:00",
+          "sourceUrl": "https://www.testingcatalog.com/google-launches-gemini-4-helium-on-gemini-apps-and-apis/",
+          "category": "app",
+          "claimType": "external-product-report",
+          "updateType": "discovery-report",
+          "productArea": "第三方报道",
+          "firstObservedAt": "2026-12-20T13:07:25+00:00",
+          "lastObservedAt": "2026-12-20T13:07:25+00:00",
+          "visibleInLatestRead": true
+        },
+        "a2459cc2c6987527601ffa4b36336d11ddfa7421c28227b5cebfb1fca38be0b4": {
+          "featureName": "Google releases Gemini Live Duplex 1 and Gemini Live 1",
+          "reportedBrand": "Gemini",
+          "reportPublishedAt": "2026-12-16T23:52:18+00:00",
+          "sourceUrl": "https://www.testingcatalog.com/google-releases-gemini-live-duplex-1-and-gemini-live-1/",
+          "category": "app",
+          "claimType": "external-product-report",
+          "updateType": "discovery-report",
+          "productArea": "第三方报道",
+          "firstObservedAt": "2026-12-20T13:07:25+00:00",
+          "lastObservedAt": "2026-12-20T13:07:25+00:00",
+          "visibleInLatestRead": true
+        },
+        "9c53494921bafaac01bfbfbd0f32b9291b241a6dd5a40dd253889abb7dd6c06b": {
+          "featureName": "Google releases Gemini Decision 2 with faster scoring",
+          "reportedBrand": "Gemini",
+          "reportPublishedAt": "2026-12-16T10:31:29+00:00",
+          "sourceUrl": "https://www.testingcatalog.com/google-releases-gemini-decision-2-with-faster-scoring/",
+          "category": "app",
+          "claimType": "external-product-report",
+          "updateType": "discovery-report",
+          "productArea": "第三方报道",
+          "firstObservedAt": "2026-12-20T13:07:25+00:00",
+          "lastObservedAt": "2026-12-20T13:07:25+00:00",
+          "visibleInLatestRead": true
+        },
+        "550f5e3a8d6e667009141dea4aad3e128127cde40141eedd947c0f984a7a8a5b": {
+          "featureName": "Google launches proactive Gemini agent in the Gemini app",
+          "reportedBrand": "Gemini",
+          "reportPublishedAt": "2026-12-14T21:26:52+00:00",
+          "sourceUrl": "https://www.testingcatalog.com/google-launches-proactive-gemini-agent-in-the-gemini-app/",
+          "category": "app",
+          "claimType": "external-product-report",
+          "updateType": "discovery-report",
+          "productArea": "第三方报道",
+          "firstObservedAt": "2026-12-20T13:07:25+00:00",
+          "lastObservedAt": "2026-12-20T13:07:25+00:00",
+          "visibleInLatestRead": true
+        }
+      },
+      "checkedAt": "2026-12-20T13:07:25+00:00",
+      "lastSuccessAt": "2026-12-20T13:07:25+00:00",
+      "status": "observed",
+      "error": null,
+      "deferred": false,
+      "consecutiveFailures": 0,
+      "nextAttemptAt": "2026-12-20T15:07:25.031634+00:00"
+    },
+    {
+      "id": "the-decoder-news",
+      "name": "The Decoder · AI 新闻",
+      "vendor": "The Decoder",
+      "url": "https://the-decoder.com/feed/",
+      "links": [
+        {
+          "kind": "发现线索",
+          "url": "https://the-decoder.com/feed/",
+          "access": "第三方报道只作发现线索；日期、身份与阶段以官方原文为准。"
+        }
+      ],
+      "type": "product-discovery-feed",
+      "role": "discovery",
+      "entries": {},
+      "checkedAt": "2026-12-20T13:07:25+00:00",
+      "lastSuccessAt": "2026-12-20T13:07:25+00:00",
+      "status": "observed",
+      "error": null,
+      "deferred": false,
+      "consecutiveFailures": 0,
+      "nextAttemptAt": "2026-12-20T15:07:25.031634+00:00"
+    },
+    {
+      "id": "qbitai-news",
+      "name": "量子位 · AI 资讯",
+      "vendor": "量子位",
+      "url": "https://www.qbitai.com/feed",
+      "links": [
+        {
+          "kind": "发现线索",
+          "url": "https://www.qbitai.com/feed",
+          "access": "第三方报道只作发现线索；日期、身份与阶段以官方原文为准。"
+        }
+      ],
+      "type": "product-discovery-feed",
+      "role": "discovery",
+      "entries": {
+        "d8adf325fc945dcb85cc8e70e10dfe305fea7bd68c83b77eade66218d8a47e70": {
+          "featureName": "刚刚，谷歌发布新一代Gemini：为并行开发而生",
+          "reportedBrand": "Gemini",
+          "reportPublishedAt": "2026-12-19T00:38:55+00:00",
+          "sourceUrl": "https://www.qbitai.com/2026/12/517989.html",
+          "category": "app",
+          "claimType": "external-product-report",
+          "updateType": "discovery-report",
+          "productArea": "第三方报道",
+          "firstObservedAt": "2026-12-20T13:07:25+00:00",
+          "lastObservedAt": "2026-12-20T13:07:25+00:00",
+          "visibleInLatestRead": true
+        }
+      },
+      "checkedAt": "2026-12-20T13:07:25+00:00",
+      "lastSuccessAt": "2026-12-20T13:07:25+00:00",
+      "status": "observed",
+      "error": null,
+      "deferred": false,
+      "consecutiveFailures": 0,
+      "nextAttemptAt": "2026-12-20T15:07:25.031634+00:00"
     },
     {
       "id": "libtv-codex-plugin",
@@ -8956,8 +9136,15 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 1,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -9002,7 +9189,7 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-20T13:33:43.358759+00:00",
-      "skipReason": "awaiting-aggregate"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-app-catalog",
@@ -9286,7 +9473,8 @@
       "alternativeSourceIds": [
         "tapnow-youtube",
         "tapnow-changelog"
-      ]
+      ],
+      "retiredReason": "第三方中转返回 403；改读 TapNow 官方 YouTube 与更新日志。"
     },
     {
       "id": "tapnow-changelog",
@@ -9303,8 +9491,15 @@
       "type": "dated-changelog",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 1,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "entries": {
         "7749cf504651c0af364fca62be798bc0ce4450444bdf2de93789b5a7a1bf9cae": {
@@ -10004,7 +10199,6 @@
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-20T14:18:34.609183+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
       "skipReason": "interval-cooldown"
     },
     {
@@ -10043,7 +10237,8 @@
       "alternativeSourceIds": [
         "tapnow-app-catalog",
         "tapnow-agent-docs"
-      ]
+      ],
+      "retiredReason": "单模型专项页解析持续失败；改读官方应用市场与 Agent 文档。"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-global",
@@ -10081,7 +10276,8 @@
       "alternativeSourceIds": [
         "tapnow-agent-docs",
         "tapnow-changelog"
-      ]
+      ],
+      "retiredReason": "单模型专项页解析持续失败；改读官方 Agent 文档与更新日志。"
     },
     {
       "id": "tapnow-seed-audio-1-5-studio",
@@ -10118,12 +10314,13 @@
       "alternativeSourceIds": [
         "tapnow-app-catalog",
         "tapnow-youtube"
-      ]
+      ],
+      "retiredReason": "单模型专项页解析持续失败；改读官方应用市场与 YouTube。"
     }
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-20T12:50:12+00:00",
+    "checkedAt": "2026-12-20T13:07:25+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -10438,7 +10635,7 @@
         "term": "TapNow",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-12-19T21:33:06+00:00",
+        "lastAttemptAt": "2026-12-20T13:07:25+00:00",
         "counts": {
           "items": 2,
           "wechatOriginalLinks": 0,
@@ -10451,14 +10648,16 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-18T18:48:06+00:00",
-        "status": "unchanged",
+        "status": "unavailable",
         "lastSuccessAt": "2026-12-19T21:33:06+00:00",
-        "error": null,
-        "nextAttemptAt": "2026-12-20T09:33:06.923144+00:00",
+        "error": "HTTPError",
+        "nextAttemptAt": "2026-12-20T21:07:25.031634+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-0fd23e84e4326604\""
+        "etag": "W/\"v1-items-0fd23e84e4326604\"",
+        "errorCode": "server-error",
+        "httpStatus": 522
       },
       {
         "id": "tapnow-aipick",
@@ -11370,17 +11569,19 @@
       }
     ],
     "service": {
-      "consecutiveFailures": 0,
-      "error": null,
+      "consecutiveFailures": 4,
+      "error": "HTTPError",
       "lastSuccessAt": "2026-12-20T12:48:08+00:00",
-      "nextAttemptAt": "2026-12-20T13:13:08.032574+00:00"
+      "nextAttemptAt": "2026-12-20T21:07:25.031634+00:00",
+      "errorCode": "server-error",
+      "httpStatus": 522
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 3,
+        "consecutiveFailures": 4,
         "error": "HTTPError",
         "lastSuccessAt": "2026-12-20T05:03:10+00:00",
-        "nextAttemptAt": "2026-12-20T13:03:38.925604+00:00",
+        "nextAttemptAt": "2026-12-20T21:07:25.031634+00:00",
         "errorCode": "server-error",
         "httpStatus": 522
       },
@@ -11391,7 +11592,7 @@
         "nextAttemptAt": "2026-12-20T13:13:08.032574+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -12118,6 +12319,81 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
+    {
+      "id": "fcc5224c2ba49e51d3116504e4b03ea24a4b32c55500b30544c21b229c6fcbbb",
+      "sourceId": "qbitai-news",
+      "sourceUrl": "https://www.qbitai.com/2026/12/517989.html",
+      "kind": "external-product-report",
+      "observedAt": "2026-12-20T13:07:25+00:00",
+      "releaseDate": null,
+      "featureName": "刚刚，谷歌发布新一代Gemini：为并行开发而生",
+      "reportedBrand": "Gemini",
+      "reportPublishedAt": "2026-12-19T00:38:55+00:00",
+      "category": "app",
+      "claimType": "external-product-report",
+      "updateType": "discovery-report",
+      "productArea": "第三方报道"
+    },
+    {
+      "id": "f4041d57864dda36e59c602aecdb4eb967fa332d60b933d0ce37717e5068328d",
+      "sourceId": "testingcatalog-news",
+      "sourceUrl": "https://www.testingcatalog.com/google-releases-gemini-decision-2-with-faster-scoring/",
+      "kind": "external-product-report",
+      "observedAt": "2026-12-20T13:07:25+00:00",
+      "releaseDate": null,
+      "featureName": "Google releases Gemini Decision 2 with faster scoring",
+      "reportedBrand": "Gemini",
+      "reportPublishedAt": "2026-12-16T10:31:29+00:00",
+      "category": "app",
+      "claimType": "external-product-report",
+      "updateType": "discovery-report",
+      "productArea": "第三方报道"
+    },
+    {
+      "id": "f2c2a573922a819086d1d934c9fc7fcff80e861d8e2a4e3344e547a253f1c0b7",
+      "sourceId": "testingcatalog-news",
+      "sourceUrl": "https://www.testingcatalog.com/google-launches-proactive-gemini-agent-in-the-gemini-app/",
+      "kind": "external-product-report",
+      "observedAt": "2026-12-20T13:07:25+00:00",
+      "releaseDate": null,
+      "featureName": "Google launches proactive Gemini agent in the Gemini app",
+      "reportedBrand": "Gemini",
+      "reportPublishedAt": "2026-12-14T21:26:52+00:00",
+      "category": "app",
+      "claimType": "external-product-report",
+      "updateType": "discovery-report",
+      "productArea": "第三方报道"
+    },
+    {
+      "id": "f00d3fa1e80ef638da8dd45e9fdf444c9ad54449db82c6649e4992779e809439",
+      "sourceId": "testingcatalog-news",
+      "sourceUrl": "https://www.testingcatalog.com/google-releases-gemini-live-duplex-1-and-gemini-live-1/",
+      "kind": "external-product-report",
+      "observedAt": "2026-12-20T13:07:25+00:00",
+      "releaseDate": null,
+      "featureName": "Google releases Gemini Live Duplex 1 and Gemini Live 1",
+      "reportedBrand": "Gemini",
+      "reportPublishedAt": "2026-12-16T23:52:18+00:00",
+      "category": "app",
+      "claimType": "external-product-report",
+      "updateType": "discovery-report",
+      "productArea": "第三方报道"
+    },
+    {
+      "id": "41484e38c8e54eda096886f39b8ed7a2bd64543f5aa3be0c19fc2a2ff43ead0b",
+      "sourceId": "testingcatalog-news",
+      "sourceUrl": "https://www.testingcatalog.com/google-launches-gemini-4-helium-on-gemini-apps-and-apis/",
+      "kind": "external-product-report",
+      "observedAt": "2026-12-20T13:07:25+00:00",
+      "releaseDate": null,
+      "featureName": "Google launches Gemini 4 Helium on Gemini apps and APIs",
+      "reportedBrand": "Gemini",
+      "reportPublishedAt": "2026-12-18T17:08:49+00:00",
+      "category": "app",
+      "claimType": "external-product-report",
+      "updateType": "discovery-report",
+      "productArea": "第三方报道"
+    },
     {
       "id": "fb41ee560e48c9b0a888dbcb0010d872cbda134efd4e98b321d4c7efe792d96d",
       "sourceId": "runway-dev-official-log",
@@ -23497,23 +23773,22 @@
     }
   ],
   "summary": {
-    "configuredSources": 35,
-    "successfulThisRun": 0,
-    "baselineSources": 25,
+    "configuredSources": 38,
+    "successfulThisRun": 3,
+    "baselineSources": 28,
     "listedModels": 0,
     "reviewedObservations": 37
   },
   "policy": "App visible model label or public feature entry is a product observation, not launch date, availability guarantee or withdrawal. Manual observations separate from automated counts. Private notice and guide links are navigation only.",
   "runDiagnostics": {
     "sourceDispositions": {
-      "alternative-sources": 4,
-      "awaiting-aggregate": 1,
-      "interval-cooldown": 22,
+      "alternative-sources": 7,
+      "interval-cooldown": 23,
       "navigation-only": 5,
-      "source-circuit-open": 3
+      "read-success": 3
     },
-    "attemptedDirectSources": 0,
-    "newObservedRecords": 0,
+    "attemptedDirectSources": 3,
+    "newObservedRecords": 5,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -23521,7 +23796,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-20T12:50:16+00:00",
+    "checkedAt": "2026-12-20T13:07:45+00:00",
     "window": "7d",
     "sources": [
       {
@@ -23744,11 +24019,11 @@
         "freshOfficialReads": 4,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
         "gaps": [
           "official-changelog-content-old",
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ],
         "oldOfficialChangelogs": [
