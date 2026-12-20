@@ -150,6 +150,31 @@
       ]
     },
     {
+      "id": "higgsfield-blog",
+      "name": "Higgsfield · 官方博客",
+      "vendor": "Higgsfield",
+      "role": "competitor",
+      "type": "config-list",
+      "url": "https://higgsfield.ai/blog",
+      "minIntervalMinutes": 360,
+      "links": [],
+      "listConfig": {
+        "parseMode": "html",
+        "itemSelector": "a[href^=/blog/]",
+        "titleSelector": "h3, span.text-q-text-primary",
+        "publishedAtSelector": "time",
+        "publishedAtUtcOffset": 0,
+        "allowUrlPrefixes": [
+          "https://higgsfield.ai/blog/"
+        ],
+        "label": "Blog",
+        "productArea": "官方博客",
+        "titleAllowPattern": "^(?:Introducing|Meet)\\b|\\bStudio\\b|\\bSkills?\\b|\\bLaunch Partner\\b",
+        "maxAgeDays": 60,
+        "modelIntegrationPattern": "^(?:Introducing|Meet)\\s+(?!Higgsfield\\b).+\\bon Higgsfield\\b"
+      }
+    },
+    {
       "id": "higgsfield-home",
       "name": "Higgsfield · 公开产品入口",
       "vendor": "Higgsfield",
@@ -164,6 +189,7 @@
       ],
       "retiredFor": [
         "higgsfield-changelog",
+        "higgsfield-blog",
         "higgsfield-skills-features"
       ],
       "retiredReason": "首页结构变化，连续 4 次解析失败；改读官方更新日志与 Skills 仓库。"

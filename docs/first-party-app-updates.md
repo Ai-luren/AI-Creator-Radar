@@ -68,3 +68,16 @@ Story 上游 latest、digest、storyline、related 仅按需展示，综述明�
 ### 模型接入专项触发补缺
 
 依据 2026-11-30 已核实模型目录，SenseNova U1.6 进入已有最多三个模型的监控槽位。近7天有效模型、两家配置存在时，若双源近期尝试仍不齐备，可由任一家近期成功查询中精确型号及指定品牌的正向提及计数触发该品牌既有官方补读；过期、错误、未来时间或零命中不能触发此单源兜底。提及计数仅是待查线索，不作官方接入或首发认定；仍遵守原单源间隔及熔断，不增加搜索槽位或请求上限。已有同型号官方日志证据则不重复触发。
+
+## 配置式列表源（config-list）
+
+借鉴 AIHOT 的 `web_list` / `json_list`：普通公开列表页或 JSON 接口只需在 `config/app-update-sources.json` 加一条 `type: "config-list"` 配置，不再写专用解析器。实现见 `scripts/config_list_adapter.py`（纯函数，标准库）。
+
+- `listConfig.parseMode`：`html` 或 `json`。
+- `html`：`itemSelector` 选中**每一条**（不是外层容器）；`linkSelector`（默认 `a`，可匹配条目自身）、`titleSelector`、`publishedAtSelector`（默认 `time`，依次读 `datetime`/`content`/`title` 属性再读文字）、`summarySelector`。选择器只支持单个复合选择器：标签、`.class`、`[attr=value]`、`[attr^=value]`，逗号表示按优先级的备选。不执行 JavaScript；原始响应里没有的内容不能靠选择器得到。
+- `json`：`itemsPath`（点分路径）、`titlePaths`、`urlTemplate`（`{raw:字段}`）、`publishedAtPath`、`publishedAtUnit`（`epoch_s`/`epoch_ms`）、`summaryPaths`。
+- 通用：`allowUrlPrefixes`（必须 https 且与列表同主机）、`publishedAtUtcOffset`（默认 +8，决定发布方日历日）、`titleAllowPattern` / `titleDenyPattern`、`modelIntegrationPattern`、`maxAgeDays`（默认 120）。
+- 安全沿用现有规则：robots、同主机跳转、体积上限、失败退避与七天熔断；配置本身经 PR 审核即为白名单。`role: "discovery"` 的列表只算第三方发现线索。
+- 已接入：`higgsfield-blog`（官方博客的上新/工作室/合作文章）。
+
+反复失败的源在配置里写 `retiredFor`（替代源 ID）和 `retiredReason`，采集器不再探测，历史条目保留。

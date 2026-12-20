@@ -382,6 +382,12 @@ def plugin_request(source_id="libtv-codex-plugin"):
     return urllib.request.Request(GITHUB_PRODUCT_APIS[source_id][1],headers=headers)
 
 
+try:
+    from scripts.config_list_adapter import parse_json_list, parse_web_list, validate_list_spec
+except ModuleNotFoundError:
+    from config_list_adapter import parse_json_list, parse_web_list, validate_list_spec
+
+
 TAPNOW_CHANNEL="UCJseBI5X3K2D59uPGUMuJlg"
 PRODUCT_DISCOVERY_FEEDS={
     "tapnow-bilibili":"https://rsshub.app/bilibili/user/video/492667734/0",
@@ -540,11 +546,16 @@ def fetch(source):
         url=source["url"]
     elif is_store:
         url=approved_store_url(source)
+    elif source.get("type")=="config-list":
+        # The reviewed config entry is the allowlist: credential-free https URL,
+        # same-host article prefixes and supported selectors only.
+        validate_list_spec(source)
+        url=source["url"]
     else:
         if source["url"] not in ALLOWED:
             raise ValueError("Unapproved app surface")
         url=source["url"]
-    if source.get("type") in {"higgs-changelog","dated-changelog","product-surface"}:
+    if source.get("type") in {"higgs-changelog","dated-changelog","product-surface","config-list"}:
         if source.get("type")=="product-surface" and PRODUCT_SURFACES.get(source["id"])!=url:
             raise ValueError("Unapproved public product surface")
         if source.get("type")=="dated-changelog" and DATED_CHANGELOGS.get(source["id"])!=url:
@@ -559,13 +570,17 @@ def fetch(source):
         rules.parse(raw.decode("utf-8").splitlines())
         if not rules.can_fetch(USER_AGENT,url):
             raise ValueError("Changelog robots policy disallows access")
-    req=plugin_request(source['id']) if is_plugin else urllib.request.Request(url,headers={"Accept":"application/rss+xml, application/atom+xml, application/xml" if (is_feed or source["id"]=="runway-dev-official-log") else "application/json" if is_store else "text/html","User-Agent":USER_AGENT})
+    is_json_list=source.get("type")=="config-list" and source["listConfig"]["parseMode"]=="json"
+    req=plugin_request(source['id']) if is_plugin else urllib.request.Request(url,headers={"Accept":"application/rss+xml, application/atom+xml, application/xml" if (is_feed or source["id"]=="runway-dev-official-log") else "application/json" if (is_store or is_json_list) else "text/html","User-Agent":USER_AGENT})
     with urllib.request.build_opener(PluginNoRedirect() if is_plugin else SameHostRedirect()).open(req,timeout=18) as response:
         data=response.read(MAX_BYTES+1)
     if len(data)>MAX_BYTES:
         raise ValueError("App surface exceeds byte limit")
     if is_feed:
         return parse_product_discovery_feed(data,source,datetime.now(timezone.utc))
+    if source.get("type")=="config-list":
+        now=datetime.now(timezone.utc)
+        return parse_json_list(json.loads(data),source,now) if is_json_list else parse_web_list(data.decode("utf-8","replace"),source,now)
     if is_plugin:
         return {'renoise-plugin-releases':parse_renoise_plugin_releases,'higgsfield-skills-features':parse_higgs_skills_features,'libtv-codex-plugin':parse_libtv_plugin_releases}[source['id']](json.loads(data),source)
     if source.get("type")=="higgs-changelog":
