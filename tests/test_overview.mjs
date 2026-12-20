@@ -2065,16 +2065,17 @@ test('competitor follow page groups dated official features by brand and window'
   {brand:'ShotLab',title:'CLI / MCP',kind:'当前功能',observedOn:'2026-12-16',sourceUrl:'https://shotlab.example/cli',note:'Agent 调用画布'},
   {brand:'LibTV',title:'画布模板',kind:'当前功能',observedOn:'2026-12-16',sourceUrl:'https://libtv.example/t',note:'模板'}];
  run('state.appUpdates='+JSON.stringify(app)+';state.modelReleaseData={platformIntegrations:[{brand:"TapNow（海外）",date:"2026-12-18",modelName:"Seed Audio 1.5",summary:"音频模型列表列出",sourceUrl:"https://app.tapnow.ai/tools"}]};render()');
- let out=node('content').innerHTML;
- assert.match(out,/竞品功能/);assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/模型接入/);assert.match(out,/<span class="pill">视频<\/span>/);
- assert.match(out,/2026-12-17 观察到/);assert.match(out,/剪辑器/);assert.match(out,/Seed Audio 1\.5/);assert.match(out,/TapNow 1/);
- assert.doesNotMatch(out,/旧功能|基线入口|<img src=x|javascript:/);assert.match(out,/Renoise 1/);assert.match(out,/自家功能/);
- assert.match(out,/Flova 0/);assert.match(out,/天没有读到官方记录/);
- assert.doesNotMatch(out,/ShotLab|Updream/);assert.match(out,/当前功能/);assert.match(out,/2026-12-16 观察到/);
- assert.match(out,/更早的最近记录[\s\S]*白模预演台/);assert.match(out,/<time>2026-10-02<\/time>/);
+ let out=node('content').innerHTML;const seen=out.slice(out.indexOf('新发现的入口')),main=out.slice(0,out.indexOf('新发现的入口'));
+ assert.match(out,/竞品功能/);assert.match(main,/<b>视频<\/b><span>接入 Kling 4\.5 Preview<\/span>/);assert.match(main,/<p>按故事大纲自动分镜/);
+ assert.match(main,/Higgsfield <small>2 条 · 视频 1、其他 1<\/small>/);
+ assert.doesNotMatch(main,/剪辑器|画布模板|Seed Audio/);assert.match(seen,/剪辑器/);assert.match(seen,/Seed Audio 1\.5/);assert.match(seen,/画布模板/);
+ assert.match(out,/TapNow 0/);assert.match(out,/Renoise 1/);assert.match(main,/自家功能/);
+ assert.match(out,/近 14 天没有官方记录：[^<]*Flova/);
+ assert.doesNotMatch(out,/旧功能|基线入口|<img src=x|javascript:|ShotLab|Updream/);
+ assert.match(main,/OiiOii <small>近 14 天没有官方记录[\s\S]*更早的记录[\s\S]*<span>白模预演台<\/span><small>10-02/);
  run("state.releaseWindow='30';render()");out=node('content').innerHTML;assert.match(out,/旧功能/);
  run("state.followBrand='LibTV';render()");out=node('content').innerHTML;
- assert.match(out,/aria-pressed="true" data-follow="LibTV"/);assert.match(out,/剪辑器/);assert.doesNotMatch(out,/Kling 4\.5 Preview|旧功能/);
+ assert.match(out,/aria-pressed="true" data-follow="LibTV"/);assert.match(out,/新发现的入口[\s\S]*剪辑器/);assert.doesNotMatch(out,/Kling 4\.5 Preview|旧功能/);
  assert.match(run('routeQuery()'),/brand=LibTV/);assert.equal(setup({query:'?view=follow&brand=LibTV&days=30'}).run('state.followBrand+state.releaseWindow'),'LibTV30');
  run("state.followBrand='不存在';render()");assert.match(node('content').innerHTML,/aria-pressed="true" data-follow="all"/);
 });
