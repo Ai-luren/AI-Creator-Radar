@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>新模型机会</title>
+  <title>新模型与竞品机会</title>
   <style>
     :root{color-scheme:light;--bg:#f5f5f7;--surface:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#e3e3e8;--blue:#1764c0;--blue2:#2676df;--soft:#f1f2f4}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
@@ -30,17 +30,21 @@
     details{font-size:14px}summary{cursor:pointer;color:var(--muted)}
     .empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
     footer{margin-top:18px}
+    .sec{font-size:17px;margin:18px 0 10px}#trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+    #trends article{border-color:#c9dcf3}#trends .sec{grid-column:1/-1;margin:4px 0 0}
     @media(max-width:600px){main{padding:16px 12px 40px}header{padding:18px}h1{font-size:22px}#cards{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>新模型机会</h1>
-    <p>最近 7 天已核实的新模型（含厂商官方单源发布）：亮点是什么、哪些竞品已经接入、Renoise 有没有跟上，再附一句可考虑的方向。做什么由你定。</p>
+    <h1>新模型与竞品机会</h1>
+    <p>两类机会：多家竞品同期上线的同类功能（竞品趋势），以及最近 7 天已核实的新模型（含厂商官方单源发布）。先摆事实和 Renoise 现状，再附一句可考虑的方向；做什么由你定。</p>
     <p class="meta" id="meta">加载中…</p>
     <p class="meta"><a href="./index.html?view=fresh">返回模型上新 ↗</a> · <a href="../docs/opportunities.md">生成规则 ↗</a></p>
   </header>
+  <section id="trends" aria-label="竞品趋势"></section>
+  <h2 class="sec">新模型</h2>
   <div class="bar" role="toolbar" aria-label="筛选与排序">
     <span id="cats"></span><span class="sep"></span>
     <button type="button" data-sort="score" aria-pressed="true">按机会分</button>
@@ -79,6 +83,18 @@
       '<div class="meta">来源：'+link({url:c.sourceUrl,title:c.sourceName||'官方原文'})+'</div>'+
     '</article>';
   }
+  function trend(t){
+    var n=(t.renoise||[]).length;
+    return '<article><div class="top"><div><h2>'+esc(t.name)+'</h2><div class="meta">'+(t.brandCount|0)+' 家竞品已上线 · 最近 '+esc(t.lastDay)+'</div></div>'+
+      '<div class="score"><b>'+(t.brandCount|0)+'</b><span>家竞品</span></div></div>'+
+      (t.suggestion?'<div class="suggest">'+esc(t.suggestion)+(t.studio?'（相关方向：'+esc(t.studio)+'）':'')+'</div>':'')+
+      '<div class="row"><strong>'+(n?'Renoise 已有同类记录':'Renoise 暂未见同类功能')+'</strong>'+signals(t.renoise)+'</div>'+
+      '<div class="row"><strong>竞品上线记录</strong>'+signals(t.competitors)+'</div></article>';
+  }
+  function trends(){
+    var list=data.trends||[];
+    document.getElementById('trends').innerHTML=list.length?'<h2 class="sec">竞品趋势 <span class="meta">'+esc(data.trendGuide||'')+'</span></h2>'+list.map(trend).join(''):'';
+  }
   function render(){
     var list=(data.cards||[]).filter(function(c){return cat==='all'||c.category===cat});
     list.sort(sort==='day'?function(a,b){return (b.day||'').localeCompare(a.day||'')}:function(a,b){return ((b.scores||{}).total|0)-((a.scores||{}).total|0)||(b.day||'').localeCompare(a.day||'')});
@@ -99,7 +115,7 @@
     document.getElementById('meta').textContent='更新于 '+String(d.updatedAt||'').replace('T',' ').replace(/:\d\dZ$/,' UTC')+' · 截至 '+(d.windowEnd||'')+' · 共 '+(d.cards||[]).length+' 条';
     var g=d.scoreGuide||{};
     document.getElementById('guide').textContent='机会分 = 相关度（'+(g.relevance||'')+'）+ Renoise 就绪（'+(g.readiness||'')+'）+ 竞品（'+(g.competitor||'')+'）。';
-    cats();render();
+    trends();cats();render();
   }).catch(function(){document.getElementById('meta').textContent='数据暂时加载失败，请稍后刷新。';document.getElementById('cards').innerHTML='<div class="empty">没有读到机会数据。</div>'});
 })();
 </script>
