@@ -2117,3 +2117,12 @@ test('brief page lists competitor, model and daily news in one screen',async()=>
  assert.match(out,/今日速览/);assert.match(out,/画布支持模板/);assert.doesNotMatch(out,/不该出现/);assert.match(out,/HappyWan \/ HappyWan Prime/);
  assert.match(out,/AIHOT 日报/);assert.match(out,/Mistral 发布新模型/);assert.match(out,/橘鸦早报/);assert.match(out,/Claude 测试语音输入/);assert.match(out,/data-view="follow"/);
 });
+
+test('official workflow guides remain visible without inventing model records',async()=>{
+ const {run}=setup();await run('loadAllForTests()');
+ const page=(category,type)=>run("state.practiceCategory='"+category+"';state.modelPracticeType='"+type+"';modelPracticePage()");
+ assert.match(page('视频','tutorial'),/官方教程与工作流/);
+ assert.match(page('视频','tutorial'),/higgsfield\.ai\/guides\/itokiri-anime/);
+ assert.doesNotMatch(page('视频','model'),/itokiri-anime/);
+ assert.doesNotMatch(page('图片','tutorial'),/itokiri-anime/);
+});

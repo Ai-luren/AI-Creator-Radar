@@ -607,7 +607,7 @@ def parse_higgs_changelog(page,source):
         body=" ".join(row["tags"][2:])
         # A model-area tag alone cannot turn an explicit version improvement
         # into a new integration. Audio/Supercomputer can also announce models.
-        improvement=stage=="Improvement" or bool(re.search(r"\b(?:update|upgrades?|improvements?|now supports|new build)\b",title,re.I)) or bool(re.search(r"\breplaced the previous version\b",body,re.I))
+        improvement=stage=="Improvement" or bool(re.search(r"\b(?:update|upgrades?|improvements?|now supports|now generates from reference images|new build)\b",title,re.I)) or bool(re.search(r"\breplaced the previous version\b",body,re.I))
         explicit_model=bool(re.search(r"\bmodel\b.{0,180}\bnow (?:available|on|in)\b",body,re.I))
         integration=stage=="Feature" and (product=="Models" or (product in {"Audio","Supercomputer","Video Tools","Image Tools"} and explicit_model))
         kind="product-improvement" if improvement else "model-integration" if integration else "product-feature" if stage=="Feature" else "product-release"
