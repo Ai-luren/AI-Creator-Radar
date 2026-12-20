@@ -48,7 +48,6 @@ function opportunitiesPage(){
 }
 function practiceLeaf(x){if(x.category==='音乐')return '音乐';if(x.category!=='音频')return x.category;var f=state.models.find(function(m){return m.id===x.modelFamilyId});return f&&audioLeaf(f)==='speech'||/\b(?:speech|tts)\b/i.test(x.model||'')?'语音':'综合音频'}
 function practiceMatches(x,c){if(x.alsoAudio&&['综合音频','全部音频'].includes(c))return true;return c==='全部音频'?['音乐','音频'].includes(x.category):c==='语音'||c==='综合音频'?practiceLeaf(x)===c:x.category===c}
-function practiceSourceCategories(c){return c==='全部音频'?['音乐','音频']:['语音','综合音频'].includes(c)?['音频']:[c]}
 
 function modelPracticePage(){
  var models=practiceModels(),allCases=state.modelPractice.cases||[],tutorialTypes=/教程|指南|skill|工作流|course|academy/i,category=state.practiceCategory||'视频';

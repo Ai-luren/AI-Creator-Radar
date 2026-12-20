@@ -359,7 +359,8 @@ async function readCreatorSources(mode,term,request){
 
 function followWindowSelect(){var w=state.releaseWindow==='30'?'30':'14';return '<label class="compact-select">范围<select data-release-window aria-label="时间范围"><option value="14" '+(w==='14'?'selected':'')+'>近 14 天</option><option value="30" '+(w==='30'?'selected':'')+'>近 30 天</option></select></label>'}
 function followKinds(text){return [['视频',/视频|video|镜头|运镜|分镜|seedance|kling|可灵|veo|pixverse|happywan|magi/i],['图片',/图片|图像|image|生图|seedream|banana|midjourney|flux/i],['音频',/音频|音效|配音|声音|语音|音乐|audio|voice|music|sfx|tts/i],['3D',/3D|白模|建模/i],['Agent',/agent|skill|mcp|cli|插件|智能体/i]].filter(function(p){return p[1].test(text)}).map(function(p){return p[0]})}
-var followLiteral={'Skill is introduced':'推出 Skill 功能','Manual editing opened up across the project':'全项目可手动编辑','All-new four-panel workspace':'全新的四栏工作区','One-click migration for older projects':'旧项目可一键迁移','Choose media before signing in':'登录前可选素材','Turn a sample into a 4K final':'样片可出 4K 成片','Sign in with Apple':'支持 Apple 登录','Standalone video subtitle removal':'独立视频去字幕工具','Standalone video color grading':'独立视频调色工具','Standalone video extender':'独立视频延长工具','Personal model prices for subscribers':'订阅者可见个人模型价格','Multilingual Skill sharing':'Skill 分享支持多语言','Choose credit deduction order':'可选积分扣除顺序','Flova for Agents inspiration page update':'Agents 灵感页更新','Changes to chat model and allowance settings':'对话模型与额度设置有调整'};
+// Only titles the collector has no Chinese title for; the rest come from semanticTitleZh.
+var followLiteral={'Skill is introduced':'推出 Skill 功能','Manual editing opened up across the project':'全项目可手动编辑','All-new four-panel workspace':'全新的四栏工作区','One-click migration for older projects':'旧项目可一键迁移'};
 function followZh(e){
  var name=e.featureName||'',t=typeof productReadingSummary==='function'?productReadingSummary(e,state.models||[]):e.semanticSummaryZh||e.summaryZh||'';
  if(t&&!/^暂无可靠/.test(t))return t;
@@ -392,7 +393,7 @@ function briefCut(s,n){s=String(s||'').trim();return s.length>n?s.slice(0,n-1)+'
 function briefTitle(x){
  var z=/[\u4e00-\u9fff]/,n=x.name.replace(/^(Introducing|Meet)\s+/i,'').replace(/\s+on\s+[A-Z]\w*\b.*$/,'').replace(/\s+(and|&)\s+/g,' / '),s=(x.note||'').split(/[。；;，,]/)[0];
  if(x.type==='模型接入')return '接入 '+briefCut(n,36);
- return briefCut(x.t||(z.test(x.name)&&!/[A-Za-z]+ [A-Za-z]+ [A-Za-z]+/.test(x.name)?x.name:z.test(s)?s:n),32);
+ return briefCut(String(x.t||(z.test(x.name)&&!/[A-Za-z]+ [A-Za-z]+ [A-Za-z]+/.test(x.name)?x.name:z.test(s)&&!/官方|官网|应用页|页面|列出|确认/.test(s)?s:n)).replace(x.brand+' ',''),40);
 }
 function briefKind(x,title){var s=title+' '+x.name+' '+x.area;return /工作室|studio|agent|智能体|skill|插件|画布|canvas|剪辑/i.test(s)?'工作室 / 智能体':followKinds(s).filter(function(k){return k!=='Agent'})[0]||'其他'}
 function briefGram(s){var t=String(s).toLowerCase().replace(/[^a-z0-9.\u4e00-\u9fff]/g,''),g=new Set();for(var i=0;i<t.length-1;i++)g.add(t.substr(i,2));return g}
@@ -410,9 +411,11 @@ function briefNews(t){
 function followCard(x,meta){return '<article class="release-card"><div class="release-meta"><time>'+esc(x.day)+(x.observed?' 观察到':'')+'</time>'+meta+'</div><div class="release-main"><h3>'+esc(x.name)+'</h3>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div><div class="release-actions">'+(x.fit?'<p class="release-access">'+esc(x.fit)+'</p>':'')+(safeUrl(x.url)==='#'?'':'<a href="'+safeUrl(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.link||'官方原文')+' ↗</a>')+'</div></article>'}
 function followSection(id,title,cards,emptyText){var first=cards.slice(0,8),rest=cards.slice(8);return '<section class="topic-section" id="'+id+'"><h2>'+esc(title)+' <small>'+cards.length+' 条</small></h2>'+(cards.length?'<div class="release-grid">'+first.join('')+'</div>'+(rest.length?'<details><summary>其余 '+rest.length+' 条</summary><div class="release-grid">'+rest.join('')+'</div></details>':''):empty(emptyText))+'</section>'}
 var followBrands=['Higgsfield','LibTV','TapNow','OiiOii','Flova','Renoise','即梦'];
+// Model-directory sightings of one brand read as one row; the model names sit behind a click.
+function briefSeenBlock(seen){var rows=[],m={};seen.forEach(function(x){if(x.type!=='模型接入'&&!/平台页面列出该项/.test(x.note))return rows.push(x);if(!m[x.brand])rows.push(m[x.brand]={brand:x.brand,day:x.day,v:[]});m[x.brand].v.push(x)});
+ return rows.length?'<details class="topic-section brief-block"><summary>新发现的入口 <small>'+rows.length+' 条 · 官方没标日期，日期是首次看到的那天</small></summary><ul class="bl">'+rows.map(function(r){var x=r.v&&r.v.length<2?r.v[0]:r;return x.v?briefLi(0,x.brand,'官网列出 '+x.v.length+' 个模型',x.v[0].url,x.day.slice(5),'<p>'+esc(Array.from(new Set(x.v.map(function(v){return v.name}))).join('、'))+'</p>'):briefLi(0,x.brand,briefTitle(x),x.url,x.day.slice(5))}).join('')+'</ul></details>':''}
 function briefLink(url,text){return safeUrl(url)==='#'?'<span>'+esc(text)+'</span>':'<a href="'+safeUrl(url)+'" target="_blank" rel="noopener noreferrer">'+esc(text)+'</a>'}
 function briefLi(fresh,label,title,url,extra,detail){var h=(fresh?'<span class="pill blue">新</span>':'')+'<b>'+esc(label)+'</b>',e=extra?'<small>'+esc(extra)+'</small>':'';return '<li>'+(detail?'<details><summary>'+h+'<span>'+esc(title)+'</span>'+e+'</summary>'+detail+'</details>':h+briefLink(url,title)+e)+'</li>'}
-function briefList(rows,n){if(rows.length<n+2)n=rows.length;return rows.length?'<ul class="bl">'+rows.slice(0,n).join('')+'</ul>'+(rows.length>n?'<details class="more"><summary>其余 '+(rows.length-n)+' 条</summary><ul class="bl">'+rows.slice(n).join('')+'</ul></details>':''):''}
 // One row per thing a competitor did: demo videos of one brand fold into one row, as do same-day updates of one product area.
 function briefItems(c){
  var items=[],demo={},ov=function(a,b){a=briefGram(a);b=briefGram(b);var n=0;a.forEach(function(v){if(b.has(v))n++});return n/Math.min(a.size,b.size)>.8};

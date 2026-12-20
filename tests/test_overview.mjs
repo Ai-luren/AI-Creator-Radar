@@ -2200,3 +2200,16 @@ test('model cards show official strengths read from the release page, hand-writt
  assert.match(out,/动漫短片、连续动作分镜/,'hand-written Kling reading stays');assert.doesNotMatch(out,/写实广告/);
  assert.doesNotMatch(out,/近 7 天/);assert.match(out,/近 14 天/);
 });
+
+test('undated model-directory sightings of one brand fold into one row; window labels say the real range',async()=>{
+ const {run,node}=setup({query:'',now:'2026-12-18T05:00:00Z'});await run('loadData()');
+ run(`state.appUpdates={sources:[{id:'oi',vendor:'OiiOii'}],events:[
+  {sourceId:'oi',featureName:'Kling 4.5',kind:'new-model',updateType:'surface-observation',observedAt:'2026-12-17T01:00:00Z'},
+  {sourceId:'oi',featureName:'Magi 2',kind:'new-model',updateType:'surface-observation',observedAt:'2026-12-17T01:00:00Z'},
+  {sourceId:'oi',featureName:'Animation Studio',kind:'new-surface',updateType:'product-release',summaryZh:'官方应用页列为最新。',observedAt:'2026-12-17T01:00:00Z'}]};
+  state.modelReleases=[{modelName:'Kling 4.5',vendor:'快手',category:'video',publishedAt:'2026-12-10',summary:'长镜头',url:'https://example.com/k'}];state.modelReleaseData={};render()`);
+ const out=node('content').innerHTML,seen=out.slice(out.indexOf('新发现的入口'));
+ assert.match(seen,/新发现的入口 <small>2 条/);assert.match(seen,/<b>OiiOii<\/b><span>官网列出 2 个模型<\/span>/);assert.match(seen,/<p>Kling 4\.5、Magi 2<\/p>/);
+ assert.match(seen,/Animation Studio/,'evidence wording never becomes the headline');assert.doesNotMatch(seen,/>官方应用页列为最新/);
+ assert.match(out,/模型上新 <small>近 14 天（这两天没有）/);
+});
