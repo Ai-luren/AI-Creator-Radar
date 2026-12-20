@@ -2,16 +2,10 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-12-20T12:19:29+00:00",
-      "lastSuccessAt": "2026-12-20T09:48:28+00:00",
-      "status": "degraded",
-      "consecutiveFailures": 4,
-      "failureRunIds": [
-        "50613824854",
-        "50616689164",
-        "50621036740",
-        "50624113375"
-      ]
+      "lastAttemptAt": "2026-12-20T12:50:16+00:00",
+      "lastSuccessAt": "2026-12-20T12:50:16+00:00",
+      "status": "healthy",
+      "consecutiveFailures": 0
     },
     "aihot-daily": {
       "lastAttemptAt": "2026-12-20T00:18:26+00:00",
@@ -38,8 +32,8 @@
       "consecutiveFailures": 0
     },
     "recovery-batch": {
-      "lastAttemptAt": "2026-12-20T02:17:55+00:00",
-      "lastSuccessAt": "2026-12-20T02:17:55+00:00",
+      "lastAttemptAt": "2026-12-20T12:50:16+00:00",
+      "lastSuccessAt": "2026-12-20T12:50:16+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -983,20 +977,23 @@
           "trigger": "push"
         }
       ],
-      "closedAt": null,
-      "lastFailedAt": "2026-12-20T12:19:29+00:00"
+      "closedAt": "2026-12-20T12:50:16+00:00",
+      "lastFailedAt": "2026-12-20T12:19:29+00:00",
+      "recoveryRunId": "50627128989",
+      "recoveryRunAttempt": "1",
+      "recoveryTrigger": "schedule"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
   "incidentSummary": {
     "observedIncidents": 28,
-    "openIncidents": 1,
-    "closedIncidents": 27,
-    "scheduledRecoveries": 2,
+    "openIncidents": 0,
+    "closedIncidents": 28,
+    "scheduledRecoveries": 3,
     "otherOrUnknownTriggerRecoveries": 25,
     "leftCensoredIncidents": 0,
-    "scheduledRecoveryShareOfClosed": 0.07407407407407407,
-    "durationMeasured": 27,
+    "scheduledRecoveryShareOfClosed": 0.10714285714285714,
+    "durationMeasured": 28,
     "maxRecoverySeconds": 43962.0,
     "policy": "Observed workflow-level failure episodes only. A scheduled successful run proves scheduled recovery, not that the root cause was repaired without human intervention. Dispatch/push excluded from scheduled numerator; no denominator of independently adjudicated recoverable failures. Empty cohort is not 100%."
   }
