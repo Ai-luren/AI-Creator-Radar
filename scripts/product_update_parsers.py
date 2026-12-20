@@ -40,7 +40,8 @@ PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https
                   "tapnow-seed-audio-1-5-model-cn":"https://app.tapnow.media/models/seed-audio-1-5",
                   "tapnow-seed-audio-1-5-model-global":"https://app.tapnow.ai/tools",
                   "tapnow-seed-audio-1-5-studio":"https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab",
-                  "flova-public-home":"https://www.flova.ai/en/"}
+                  "flova-public-home":"https://www.flova.ai/en/",
+                  "jimeng-tutorial-nav":"https://jimeng.jianying.com/tutorials"}
 LIBTV_PLUGIN_REPO="https://github.com/liblib-ai/marketplace"
 LIBTV_PLUGIN_API="https://api.github.com/repos/liblib-ai/marketplace/commits?sha=main&per_page=30"
 HIGGS_SKILLS_REPO="https://github.com/higgsfield-ai/skills"
@@ -287,6 +288,21 @@ def parse_product_surface(page,source):
                     label=re.split(r"[·|｜，,；;]",label,maxsplit=1)[0].strip()
                     if re.search(r"新增|上新|上线|接入|升级|更新|优化|支持|已开放|正式开放|全新|功能发布|独家首发|\bnew\b|(?<=[\u4e00-\u9fff])New$|\b(?:launch(?:ed)?|introducing|now supports|now available)\b",label,re.I):
                         add(label,"首页近期推荐",source["url"])
+    elif source["id"]=="jimeng-tutorial-nav":
+        # Public, server-rendered doc navigation: one entry per official manual (studios, CLI, plugins,
+        # model guides). A new manual here is how new Jimeng studios/tools surface without login.
+        if not all(x in text for x in ("教程中心","更新日志")):
+            raise ValueError("Jimeng tutorial navigation not readable")
+        skip=re.compile(r"^(?:更新日志|网页版|桌面客户端|即梦网页版产品手册|团队版本|即梦网页版更新日志)$|上一篇|下一篇|查看《|→|←")
+        areas=((r"^/tutorials/drama-studio/","短剧工作室"),(r"-studio$","工作室"),(r"cli","CLI / Agent"),
+               (r"plugin|skill|tool|whitebox","插件 / 技能"),(r"prompt-guide|seedream|seedance|video-|image-","模型手册"))
+        for link in parser.links:
+            href=link["href"].split("#")[0].rstrip("/")
+            label=" ".join("".join(link["parts"]).split())
+            if not re.fullmatch(r"/tutorials/[a-z0-9-]+(?:/[a-z0-9-]+)?",href) or not label or skip.search(label):
+                continue
+            area=next((name for pattern,name in areas if re.search(pattern,href)),"教程目录")
+            add(label,"官方教程 · "+area,"https://jimeng.jianying.com"+href,identity="jimeng-tutorial|"+href)
     elif source["id"]=="tapnow-agent-docs":
         if not all(x in text for x in ("Use TapNow in other Agents","TapNow","MCP")):
             raise ValueError("TapNow official MCP guide not readable")
