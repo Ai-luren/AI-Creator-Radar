@@ -1,13 +1,13 @@
 {
   "schema": "scheduler-health/v1",
-  "generatedAt": "2026-12-20T16:11:11.915014+00:00",
-  "nextDueAt": "2026-12-20T16:11:11.915014+00:00",
+  "generatedAt": "2026-12-20T16:33:31.420799+00:00",
+  "nextDueAt": "2026-12-20T16:35:31.420799+00:00",
   "trigger": {
-    "event": "push",
-    "runId": "50648400209",
+    "event": "workflow_dispatch",
+    "runId": "50650821605",
     "attempt": "1",
     "schedule": "",
-    "scope": ""
+    "scope": "due"
   },
   "groups": {
     "models": {
@@ -17,13 +17,13 @@
       "retryAfter": null
     },
     "selected": {
-      "oldestSnapshotAt": "2026-12-20T15:29:10+00:00",
-      "due": true,
-      "eligible": true,
+      "oldestSnapshotAt": "2026-12-20T16:32:33+00:00",
+      "due": false,
+      "eligible": false,
       "retryAfter": null
     },
     "aipick": {
-      "oldestSnapshotAt": "2026-12-20T15:59:26+00:00",
+      "oldestSnapshotAt": "2026-12-20T16:32:33+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
