@@ -741,21 +741,50 @@ class JimengChangelogBlocks(VisibleText):
             self.block[3].append(data)
 
 
+JIMENG_SKIP=r"优惠|促销|充值|限时折扣|体验价|招募|其他体验优化"
+
+
+def jimeng_section_rows(day,area,blocks):
+    """One dated section -> feature titles.
+
+    Most sections number features ("#01 ..."). Studio sections (e.g. 2026.11.17 动效工作室) use
+    a "产品名（去体验）" lead line, a description paragraph and bullets instead; read those
+    only when the section has no numbered features, so numbered sections are unchanged.
+    """
+    numbered=[m[1].rstrip("：:。") for tag,value in blocks for m in [re.fullmatch(r"#\s*\d{1,2}\s+(.{4,115})",value)] if m]
+    if numbered:
+        return numbered
+    titles=[]
+    lead=None
+    for i,(tag,value) in enumerate(blocks):
+        head=re.fullmatch(r"(.{2,40}?)\s*[（(]\s*去体验\s*[)）]",value)
+        if tag=="p" and head:
+            lead=head[1].strip()
+            nxt=blocks[i+1] if i+1<len(blocks) else None
+            desc=nxt[1].rstrip("～~。") if nxt and nxt[0]=="p" and 12<=len(nxt[1])<=110 and not re.search(r"去体验",nxt[1]) else ""
+            if desc or lead!=area:
+                titles.append(lead+("：" + desc if desc else ""))
+        elif tag=="li" and lead and 6<=len(value)<=110:
+            # Prefix with the section's product area only; a later caption line may sit between bullets.
+            titles.append((area+" · " if area!="网页版" else "")+value.rstrip("。"))
+    return titles
+
+
 def parse_jimeng_changelog(page):
     parser=JimengChangelogBlocks()
     parser.feed(page)
     parser.close()
     heading_seen=False
-    day=None
-    area=""
     output={}
     url=DATED_CHANGELOGS["jimeng-web-changelog"]
+    sections=[]
+    current=None
     for tag,anchor,value in parser.blocks:
         if tag=="h1":
             heading_seen=bool(re.fullmatch(r"即梦网页版\s*更新日志",value))
-            day=None
+            current=None
         elif tag=="h2":
-            day=None
+            current=None
             match=re.fullmatch(r"(\d{4}\.\d{1,2}\.\d{1,2})\s*更新日志(?:\s*[｜|]\s*(.{1,50}))?",value)
             if not heading_seen or not match:
                 continue
@@ -764,14 +793,14 @@ def parse_jimeng_changelog(page):
             except ValueError:
                 continue
             if anchor==f"release-{dated}":
-                day=dated
-                area=match[2] or "网页版"
-        elif day and tag in {"p","li"}:
-            match=re.fullmatch(r"#\s*\d{1,2}\s+(.{4,115})",value)
-            if not match:
-                continue
-            title=match[1].rstrip("：:。")
-            if re.search(r"优惠|促销|充值|限时折扣|体验价|招募|其他体验优化",title):
+                current=(dated,(match[2] or "网页版").strip(),[])
+                sections.append(current)
+        elif current and tag in {"p","li"}:
+            current[2].append((tag,value))
+    for day,area,blocks in sections:
+        for title in jimeng_section_rows(day,area,blocks):
+            title=title[:115]
+            if re.search(JIMENG_SKIP,title):
                 continue
             key=hashlib.sha256((day+"|"+title).encode()).hexdigest()
             output[key]={"featureName":title,"publisherCalendarDay":day,"productArea":area,

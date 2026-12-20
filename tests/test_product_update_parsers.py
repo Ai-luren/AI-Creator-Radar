@@ -156,6 +156,34 @@ class JimengOfficialChangelogTests(unittest.TestCase):
         self.assertTrue(rows[0]["sourceUrl"].endswith("#release-2026-12-16"))
         self.assertNotIn("modelName", rows[0])
 
+    def test_jimeng_studio_sections_without_numbered_features(self):
+        page = """
+        <h1>即梦网页版 更新日志</h1>
+        <h2 id="release-2026-11-24">2026.11.24 更新日志｜动效工作室</h2>
+        <p><strong>动效工作室（</strong><strong>去体验</strong><strong>）</strong></p>
+        <ul><li>支持用户上传风格视频>后台反解>保存至个人风格库并复用</li></ul>
+        <p>新上高质量模板</p>
+        <ul><li>充值限时优惠赠积分</li></ul>
+        <h2 id="release-2026-11-17">2026.11.17 更新日志｜动效工作室</h2>
+        <p>动效工作室（去体验）</p>
+        <p>用文字描述创意，结合风格模板与素材，通过代码编译画面，生成有声有色的动效视频～</p>
+        <ul><li>多场景创作：支持品牌营销、知识讲解、视觉特效、动态图表和叙事动画等创作。</li></ul>
+        <h2 id="release-2026-11-16">2026.11.16 更新日志</h2>
+        <p>音频音乐模型上新（去体验）</p>
+        <ul><li>音乐生成模型：Minimax Music 3.0</li></ul>
+        <h2 id="release-2026-11-13">2026.11.13 更新日志｜画布</h2>
+        <p><strong>#01 画布支持多选</strong></p><ul><li>不应作为单独条目</li></ul>
+        """
+        rows = [(r["publisherCalendarDay"], r["featureName"]) for r in parsers.parse_dated_changelog(page, {"id": "jimeng-web-changelog"}).values()]
+        self.assertEqual(rows, [
+            ("2026-11-24", "动效工作室 · 支持用户上传风格视频>后台反解>保存至个人风格库并复用"),
+            ("2026-11-17", "动效工作室：用文字描述创意，结合风格模板与素材，通过代码编译画面，生成有声有色的动效视频"),
+            ("2026-11-17", "动效工作室 · 多场景创作：支持品牌营销、知识讲解、视觉特效、动态图表和叙事动画等创作"),
+            ("2026-11-16", "音频音乐模型上新"),
+            ("2026-11-16", "音乐生成模型：Minimax Music 3.0"),
+            ("2026-11-13", "画布支持多选"),
+        ])
+
     def test_jimeng_source_is_configured_as_dated_changelog(self):
         import json
         cfg = json.loads((ROOT / "config/app-update-sources.json").read_text())
