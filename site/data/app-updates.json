@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-20T23:03:18+00:00",
+  "checkedAt": "2026-12-20T23:48:31+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -1908,14 +1908,14 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-20T23:03:18+00:00",
       "lastSuccessAt": "2026-12-20T23:03:18+00:00",
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00",
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-model-directory",
@@ -2797,11 +2797,11 @@
       "lastSuccessAt": "2026-12-20T23:03:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00",
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-public-home",
@@ -5093,7 +5093,7 @@
       "lastSuccessAt": "2026-12-20T23:03:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00",
       "role": "competitor",
@@ -5107,7 +5107,8 @@
         "readableLanes": [],
         "successfulProviders": 1,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-blog",
@@ -6377,9 +6378,10 @@
       "lastSuccessAt": "2026-12-20T23:03:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00"
+      "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jimeng-tutorial-nav",
@@ -6893,9 +6895,10 @@
       "lastSuccessAt": "2026-12-20T23:03:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00"
+      "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7013,14 +7016,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-20T21:18:24+00:00",
-      "lastSuccessAt": "2026-12-20T21:18:24+00:00",
+      "checkedAt": "2026-12-20T23:48:31+00:00",
+      "lastSuccessAt": "2026-12-20T23:48:31+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-20T23:18:24.698994+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-21T01:48:31.524324+00:00"
     },
     {
       "id": "qbitai-news",
@@ -7723,11 +7725,12 @@
       "lastSuccessAt": "2026-12-20T23:03:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00",
       "surfaceParserVersion": 4,
-      "canonicalRedirectRetriedAt": "2026-12-18T15:02:43+00:00"
+      "canonicalRedirectRetriedAt": "2026-12-18T15:02:43+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-agent-home",
@@ -8344,11 +8347,11 @@
       "lastSuccessAt": "2026-12-20T23:03:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00",
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "recraft-official-announcements",
@@ -9090,9 +9093,10 @@
       "lastSuccessAt": "2026-12-20T23:03:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00"
+      "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "runway-dev-official-log",
@@ -9113,7 +9117,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-18-seedance-2-6-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "642c55438278f4fc37d52dca0c4f8e453732f362550dcd83c4d3096f51661688": {
@@ -9126,7 +9130,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-18-happywan-prime-4k-sdr-and-hdr-output",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "7cce1f6d35b09f81cbab2d10047ca9a34329fbe1487042601bc71604692b0713": {
@@ -9139,7 +9143,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-17-krea-image-3-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "549ea49e6731be9553747a5733fcb66f12c36588276388f4c4cdd9d4253499ca": {
@@ -9152,7 +9156,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-17-fish-audio-s2-1-pro-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "3a5a2e50ce1b8f34e341fbad2eec253a132022155361da1dad666020bdc48b2b": {
@@ -9165,7 +9169,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-17-fish-audio-drama-3-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "d3e148705451668418821800507f18abe145c7ae946f945476f6b2574066cb11": {
@@ -9178,7 +9182,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-15-mirelo-sfx-2-1-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "db1b23fc2befd3828f31c35290eabcc7474979f91d2651193d2d16b77f251c57": {
@@ -9191,7 +9195,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-15-pixverse-v7-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "68e4fc3d4fd03b5a72d2c004ff69dfdc4af518a92aaec193e7dfa35cc138ba45": {
@@ -9204,7 +9208,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-14-kling-4-5-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "426102e58fdc8011894fa6a27f33b8271110cb84a203427efa696e3e07f20849": {
@@ -9217,7 +9221,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-11-nano-banana-3-mask-edits-backgrounds-and-svg-designs",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "d18f5eb965d896ad8ac35855f888b1a6d17c4d981d4edd3991b08e18c412f26d": {
@@ -9230,7 +9234,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-08-nano-banana-3-layers-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "69d6045d5a5938d1bf1e439e34c4d12406d2ff1d6a2f5ae2b5b06af5154c8009": {
@@ -9243,7 +9247,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-08-nano-banana-3-upscale-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "c4b4fd02b67b18879f8c3f1a3e1dce33293fe0c4205a6fb3a60e4a82fd65f7f9": {
@@ -9256,7 +9260,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-08-nano-banana-3-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "0e1a4641e2a54e8db7c33b2b3bc57e34cb47b6860abf69b3b4a7885a1d6c371d": {
@@ -9269,7 +9273,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-07-happywan-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "9e7b4bcc6e50b22ca63af8c9c69047224dd055a037945585ae96f1cdfc018477": {
@@ -9282,7 +9286,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-07-happywan-prime-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "181059e38ab7fbc671105e298563272907877a537392949a69c4d2b87a18432e": {
@@ -9295,7 +9299,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-12-01-kling-4-0-4k-and-hdr",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "fd22079bf26f58863da863dc09aef88e5d953b98acd71b7a469edc00e5144525": {
@@ -9308,7 +9312,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-23-hunyuan-3d-3-1-pro-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "e2baf0140022e35b7827033e69516bd6b306b458c6ae3650d625209fd9d7fef4": {
@@ -9321,7 +9325,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-23-trellis-2-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "3255d343a9c9bbd9fa877a10c9dddca94f6fc90c0c06987e82ba8ac6f54c7a42": {
@@ -9334,7 +9338,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-20-tripo-h3-1-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "f6215b04a4bb8a800e3bda477d4956ce189a3cf49c83c1d112abc4ef560c6e5d": {
@@ -9347,7 +9351,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-20-minimax-h3-image-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "cfaffbccacf7771bbdcd8780574fd60b808910952caa5ddcf3227949fe4f6374": {
@@ -9360,7 +9364,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-16-seedance-2-5-flash-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "5f26f140a4e97dce2215f1d1f02ed6450b571c048e91c5b4ab6aa2cf2040e9e2": {
@@ -9373,7 +9377,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-12-seedream-5-5-and-seedream-5-5-layers-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "db5166ded56c2ffbcb43690d6a761c37dc7a3377bf175cba695096be22f136d2": {
@@ -9386,7 +9390,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-11-custom-voices-for-text-to-speech",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "3d84a38840a4ed3523081499dcd7ec2492e6b0952a4fbc2def26179b50081449": {
@@ -9399,7 +9403,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-11-seedance-2-5-4k",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "9c7e6f48c5b9fc3de45c9569b28478807342c5a488ab916c27ba2dc6d1b3ae13": {
@@ -9412,7 +9416,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-11-seedream-5-pro-layers-billed-per-returned-image",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "91c8c6b1b309fe531b5ac7068e9b26f164b7adbfdc13587ce02d142f89e6f347": {
@@ -9425,7 +9429,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-10-eleven-v4-turbo-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "516214863138316f698db3bdcb9e8ea4971d109a14dec6ba5fb422cf258aa393": {
@@ -9438,7 +9442,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-10-seedream-5-pro-layers-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "508bff0fca1cec6dd8c6a891bb814fc50ef8d1bbbb4cac5fc52710a44685097f": {
@@ -9451,7 +9455,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-05-kling-4-0-flash-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "3eee560e391656e73668e6021b68f7e8cd3540138305b1c75925ed25ced1a64a": {
@@ -9464,7 +9468,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-05-gpt-image-2-6-flare-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "9635eee118b15a57e687acc8fb8ea16c42d45ed0e07f22f608e193c164ea2fca": {
@@ -9477,7 +9481,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-05-gpt-image-2-6-sunburst-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "6cda640cac2c27df2c0a777a9c550c5f49d83100a2f50727b1bda3c716e6e6ea": {
@@ -9490,7 +9494,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-11-05-gemini-omni-1-2-flash-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "0e350e309a2ee046d18811c661c59326875dd2d90a66ee72377238d66ad11649": {
@@ -9503,7 +9507,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-28-ideogram-vector-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "dcb2e09f4c9fb5a84d80a271763c02e4262b10dbf3809b1367d15d0bc4431275": {
@@ -9516,7 +9520,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-27-seedance-2-0-bitrate",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "4adfde39e5a56d0ae578a1774e0f719e6905fb1a9ad2c0803dd09714b177ee27": {
@@ -9529,7 +9533,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-26-eleven-music-v2-5-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "5f143d4d332a180dcd245b3551d29f8eddde5efdc55dbbe692a035b5f2d0f53d": {
@@ -9542,7 +9546,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-23-mirelo-sfx-2-0-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "9033461d85c30e21217759c0e618bb448f7dbf05759d6bc19ff048050a2a1544": {
@@ -9555,7 +9559,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-23-kling-4-0-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "58aacc61a69b57388cabbd4b823085479642b90da2f72e711264db6b24f88d41": {
@@ -9568,7 +9572,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-21-nano-banana-2-lite-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "12834a3ac71c881c27177036b1b975ef6a144c35062122b4f58a30d045803aa2": {
@@ -9581,7 +9585,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-21-seedance-2-5-mov-output",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "2b434cc703bf111501d6fd8527e6dcc9106f7239985a29aa8003b32fcb60f301": {
@@ -9594,7 +9598,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-15-seedream-5-0-flash-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "304ee996fa844a3a88c39a6d7e337086a71933877466baf6f6b7bf51926150a8": {
@@ -9607,7 +9611,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-13-kling-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "2f80341f0b01fe70dc4cc1586b58a218cd9ca363b72c1c713a2f609f379c94ab": {
@@ -9620,7 +9624,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-12-ideogram-4-5-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "9a541c41ed3a7dd8f522108023ca762ec7fa3cb6a0fa80407d81387239b1f03e": {
@@ -9633,7 +9637,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-12-ideogram-4-0-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "16308dd7c3e0143b821450d91a7da2fa4c31bbdb953d52d8bfdddc0393a346a4": {
@@ -9646,7 +9650,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-08-fibo-1-5-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "b6a7fbf89c987df221b36c8616e9d27c91ca3886a4fa4419b176e7544669e0e2": {
@@ -9659,7 +9663,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-06-nano-banana-2-1-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "017fc7bab4c70ad1ddcd8cebbad9f57e8a2d4f6b7907da657a75924d228f904a": {
@@ -9672,7 +9676,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-10-01-grok-imagine-video-1-5-lite-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "9fb5be0921e773583dc8fe2c64bea62f8c8d48e3e6c602eee6749d66e5c7e104": {
@@ -9685,7 +9689,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-09-30-eleven-v4-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "6f9e800b1905771eb5b394847a5f17a0f393320f95cccab1b1f02f00c4baf901": {
@@ -9698,7 +9702,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-09-28-seedance-2-5-draft-mode",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "70050b51ba34c88fc8bfde22a4728b6dd5d508ce2c6b237afdcbeb454c4bf673": {
@@ -9711,7 +9715,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-09-17-enhance-frame-rate-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "d211f9b45599668cdd8955470871c29aa3f7f5cfda14742d95731817b676a866": {
@@ -9724,7 +9728,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-09-12-ruby-acescg-sequences-are-now-referenced-to-the-source",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "084fdd4de8c0b335a28df7d5dc13d827339e7102ba361fb15ccf4d446f8084ba": {
@@ -9737,7 +9741,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-09-11-alpha-channel-support-on-v1-video-to-hdr",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "9d53adb34250b42a13901ba2d81a47340a4aab5f6630a6e79430813cbb058b98": {
@@ -9750,7 +9754,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-09-08-gpt-image-2-5-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "c4d57425a113b38dd5ebb186208b29aec32e107a7fa12bc881f475b59d1a8d85": {
@@ -9763,7 +9767,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-09-03-minimax-h3-max-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "e4992dcc58f10504cd3fe6527a04583730c0621fe6b6e9996f526b26a8944bf1": {
@@ -9776,7 +9780,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-09-01-seedance-2-5-edit-mode",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "b5d76336670285890647a7e10a0752e6df9d5a276a60493cb363b058382117e9": {
@@ -9789,7 +9793,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-08-31-acescg-exr-delivery",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "728ff486c181d9ef81b7fd855b9c09b4b0005e8986b3cad6d713bc6734be0832": {
@@ -9802,7 +9806,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-08-26-wan-3-0-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "580143036f22df76b56d11bca6ea5d724330990db0b93c014269c00dc9699f8f": {
@@ -9815,7 +9819,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-08-26-muse-image-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "78afff1f94ef509da3fc12f9bbe1ecde0ee91de18c8266e4fb35e8d6c4b5fb7e": {
@@ -9828,7 +9832,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-08-20-sdr-to-hdr-in-runway-api",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "5b715645617f113e59064ab7b20f67422bfbbdb5d3aa7316306623d2f4993b90": {
@@ -9841,7 +9845,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-08-20-hdr-output-formats-for-gen-4-5-and-aleph-2-0",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "d86d94a4946746d8bc1ba9826efcf34014d2ce83b9b5814825717c0926a281e9": {
@@ -9854,7 +9858,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-08-15-seedance-2-5-1080p",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "29def67e167ca87a85b427282ca018b0a1333842b32df0f6a05057ca9c5d8b14": {
@@ -9867,7 +9871,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-08-11-grok-imagine-image-2-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "fc442c7e89db14556677c711c25e099a2d688ef78a896667f076a79caccbb902": {
@@ -9880,7 +9884,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-08-07-grok-imagine-video-1-5-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "34162b9c365ce536a9ab9ec9ad1947142199eeccb22c115a3f78ba582f64bee6": {
@@ -9893,7 +9897,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-08-07-seedance-2-5-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "381a9630dafc174f7b9007522621ed3d009f4012328370b9bb29d072e9d206d8": {
@@ -9906,7 +9910,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-08-05-hailuo-3-0-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "69f4dcfa25e8d5faaf277964d01e4359167622a086cd44c209ab274be40882d8": {
@@ -9919,7 +9923,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-07-30-gen-3-alpha-turbo-and-gen-4-aleph-sunset",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "cb0bdc458b6649d7a799226062a598eeb3380ea3661ae5ce89b3dce439cc7e2e": {
@@ -9932,7 +9936,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-07-30-eleven-v3-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "21a217db5004cd3213959d9089de592cdf32cd84f56a7b5d2d59ebbaa4c0157c": {
@@ -9945,7 +9949,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-07-10-veo-negative-prompt",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "16a95a6e721439c4b0be25994b5f90bab9fba3a04f5225de1b117961a41ebb2d": {
@@ -9958,7 +9962,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-07-10-seedream-5-0-lite-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "776338f287ad94a7085fe876122127dce8390d525929cf11282b99db58a67c95": {
@@ -9971,7 +9975,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-07-08-seedream-5-0-pro-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "526fd9cc6a7bc87b0159a3a56b55e2fd88821196e99b9b150f176b317db14b04": {
@@ -9984,7 +9988,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-07-01-gemini-omni-flash-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "57b7b8ca37e01e093fdb2ce7b67db47f229fdd328bd86840cd92b2e946e20e63": {
@@ -9997,7 +10001,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-06-30-seed-audio-1-0-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "a600c9a8b04f05306afe35d13f0a4d5ae86a760eaa9c70af71fb3dd9afbdae59": {
@@ -10010,7 +10014,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-06-26-seedance-2-0-mini-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "0ebea2b4d2007690b69038c507579c2fa30a52d01b3b115b93544852796480f6": {
@@ -10023,7 +10027,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-06-24-4k-support-for-seedance-2-0",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "e0ffa44e1512a9b5ef4835fe892b997ce7192c013f85f366f98ef180d81caf9e": {
@@ -10036,7 +10040,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-06-11-magnific-video-upscaler",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "c3fdbb83f1d28c1dc87c57933533cb662d5a2a68e94b9dc4d6d96b0df3125ca3": {
@@ -10049,7 +10053,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-06-05-seedance-2-0-fast-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "e4c5df8ba18a40d1eba4a2d7e9182b119b0477261877352e27f21f6023598240": {
@@ -10062,7 +10066,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-06-02-aleph-2-0-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "d48205562e24c3138eacc8159383cd5f829c7988cedb92b099071af0869a5dba": {
@@ -10075,7 +10079,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-05-29-happyhorse-1-0",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "50fa28d9fcb4d891fa71b47be208891381dc3cadfc59d555abc0673d9f40967c": {
@@ -10088,7 +10092,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-05-28-seedance-2-0-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "e81445fa843a77bc2b37c0f28679fd96a598085f731f7900e375b877aec8e6fe": {
@@ -10101,7 +10105,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-04-30-gemini-3-pro-image-nano-banana-pro",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "f052d2dc050f042ab4502958213fcff22e0a7d308f95847d0c6980e81781e71c": {
@@ -10114,7 +10118,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-04-23-gpt-image-2",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "ec18812901e942ff873dfae7aa32a3611bae105037ff3de60b607990e163d2fc": {
@@ -10127,7 +10131,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2026-02-10-gen-4-5-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "2af5b8b587f5d5301ba2c0b2fab9495693548199c3d003e83a713720a8aad2f4": {
@@ -10140,7 +10144,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2025-10-16-elevenlabs-clean-audio",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "28a5d7bc9b18516c572a3e05bdcae3777b57016a278223ec185b6fb81b17c8ce": {
@@ -10153,7 +10157,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2025-10-16-elevenlabs-voice-dubbing",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "6e22a16495508808a37c0db86418a7864cc5664eed909eadf8576b12833a2062": {
@@ -10166,7 +10170,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2025-10-15-google-veo-3-1",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "a19bcc12a639b3c5bda639ff41a9b2a284d8054a65ce0e754a4aeddba302065c": {
@@ -10179,7 +10183,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2025-10-08-elevenlabs-text-to-sound-effects",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "de1632ddc7d8e443152819e93e0708cf7b5a54ee9ad47518dbae0c8abc3f5e0a": {
@@ -10192,7 +10196,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2025-10-08-flexible-generation-length",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "5cab74e86bef2d4d3f6f84da010790145880206cdce66f999ad53b5693a91707": {
@@ -10205,7 +10209,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2025-09-25-text-to-speech",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "ffebada2ba8091458e8bcf8dbade116d23810485f03d10c368941e11415bcb6c": {
@@ -10218,7 +10222,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2025-09-23-third-party-models",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "824cd5a0840781153fe34132bbc04cb904682682b569639a0368f385fc3093f8": {
@@ -10231,7 +10235,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2025-08-19-launch-gen-4-image-turbo-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "eff5c5988fbab1acb23c098a878098d63ace5d62d9e17df89f3f3887d89ff751": {
@@ -10244,7 +10248,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2025-08-01-aleph-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "bff1091d338d493b672f04beceb6845c299476769bd2265df6cf499215f2a6c5": {
@@ -10257,7 +10261,7 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2025-07-21-act-two-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         },
         "bf08e910f08a19609b60196b8a4a9d9f860943ceceb3e094d44f8815b32cbfd3": {
@@ -10270,18 +10274,17 @@
           "claimType": "first-party-product-changelog",
           "sourceUrl": "https://docs.dev.runwayml.com/changelog/#2025-05-16-launch-gen-4-image-on-runway-dev",
           "firstObservedAt": "2026-12-20T11:09:55+00:00",
-          "lastObservedAt": "2026-12-20T11:09:55+00:00",
+          "lastObservedAt": "2026-12-20T23:48:31+00:00",
           "visibleInLatestRead": true
         }
       },
       "status": "observed",
-      "lastSuccessAt": "2026-12-20T11:09:55+00:00",
+      "lastSuccessAt": "2026-12-20T23:48:31+00:00",
       "error": null,
-      "deferred": true,
-      "checkedAt": "2026-12-20T11:09:55+00:00",
+      "deferred": false,
+      "checkedAt": "2026-12-20T23:48:31+00:00",
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-20T23:09:55.220580+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-21T11:48:31.524324+00:00"
     },
     {
       "id": "tapnow-agent-docs",
@@ -10589,9 +10592,10 @@
       "lastSuccessAt": "2026-12-20T23:03:18+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00"
+      "nextAttemptAt": "2026-12-21T05:03:18.796463+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-bilibili",
@@ -11475,14 +11479,14 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-20T23:03:18+00:00",
+    "checkedAt": "2026-12-20T23:48:31+00:00",
     "queries": [
       {
         "id": "jimeng-products",
         "label": "即梦",
         "term": "即梦",
         "category": "ai-products",
-        "lastAttemptAt": "2026-12-20T11:03:39+00:00",
+        "lastAttemptAt": "2026-12-20T23:48:31+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -11494,16 +11498,16 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-19T23:03:19+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-12-20T11:03:39+00:00",
+        "countsObservedAt": "2026-12-20T23:48:31+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-20T23:48:31+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-20T23:03:39.691971+00:00",
+        "nextAttemptAt": "2026-12-21T11:48:31.524324+00:00",
         "priority": 4,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-fd7b35268e2e8a84\""
+        "etag": "W/\"v1-items-7046bafcfbefd654\""
       },
       {
         "id": "jimeng-seedaudio",
@@ -12546,8 +12550,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-20T23:03:18+00:00",
-      "nextAttemptAt": "2026-12-20T23:28:18.796463+00:00"
+      "lastSuccessAt": "2026-12-20T23:48:31+00:00",
+      "nextAttemptAt": "2026-12-21T00:13:31.524324+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -12561,11 +12565,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-20T23:03:18+00:00",
-        "nextAttemptAt": "2026-12-20T23:28:18.796463+00:00"
+        "lastSuccessAt": "2026-12-20T23:48:31+00:00",
+        "nextAttemptAt": "2026-12-21T00:13:31.524324+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -26015,7 +26019,7 @@
   ],
   "summary": {
     "configuredSources": 45,
-    "successfulThisRun": 9,
+    "successfulThisRun": 2,
     "baselineSources": 35,
     "listedModels": 0,
     "reviewedObservations": 39
@@ -26025,11 +26029,11 @@
     "sourceDispositions": {
       "alternative-sources": 7,
       "awaiting-aggregate": 1,
-      "interval-cooldown": 23,
+      "interval-cooldown": 30,
       "navigation-only": 5,
-      "read-success": 9
+      "read-success": 2
     },
-    "attemptedDirectSources": 9,
+    "attemptedDirectSources": 2,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -26038,7 +26042,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-20T23:03:50+00:00",
+    "checkedAt": "2026-12-20T23:48:36+00:00",
     "window": "7d",
     "sources": [
       {
@@ -26052,8 +26056,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-20T23:02:53+00:00",
-        "itemsValidatedAt": "2026-12-20T23:02:53+00:00",
+        "fetchedAt": "2026-12-20T23:48:02+00:00",
+        "itemsValidatedAt": "2026-12-20T23:48:02+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
