@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-20T02:03:26+00:00",
+  "checkedAt": "2026-12-20T02:17:49+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -9119,7 +9119,7 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-20T02:03:26+00:00",
       "lastSuccessAt": "2026-12-20T02:03:26+00:00",
       "error": null,
@@ -9128,7 +9128,8 @@
       "modelWatchGap": [
         "PixVerse V7",
         "Suno v6.1"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-cn",
@@ -9288,7 +9289,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-20T02:03:26+00:00",
+    "checkedAt": "2026-12-20T02:17:49+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -10720,7 +10721,7 @@
         "nextAttemptAt": "2026-12-20T02:28:26.366554+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -21670,7 +21671,7 @@
   ],
   "summary": {
     "configuredSources": 45,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 26,
     "listedModels": 0,
     "reviewedObservations": 48
@@ -21679,12 +21680,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 4,
-      "interval-cooldown": 23,
+      "interval-cooldown": 24,
       "navigation-only": 14,
-      "read-success": 1,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -21693,7 +21693,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-20T02:03:43+00:00",
+    "checkedAt": "2026-12-20T02:17:56+00:00",
     "window": "7d",
     "sources": [
       {
