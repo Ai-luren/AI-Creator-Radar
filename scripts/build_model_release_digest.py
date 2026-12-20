@@ -289,7 +289,8 @@ def build(today: date) -> dict:
                 "evidenceType": evidence.get("evidenceType", "official-release"),
                 "verifiedAt": evidence.get("verifiedAt", ""),
                 **({"verificationMethod": evidence["verificationMethod"], "corroboratingSources": evidence["corroboratingSources"]}
-                   if evidence.get("verificationMethod") == "automatic-dual-official" else {}),
+                   if evidence.get("verificationMethod") == "automatic-dual-official" else
+                   {"verificationMethod": evidence["verificationMethod"]} if evidence.get("verificationMethod") == "automatic-single-official" else {}),
                 **({"audioSubtype": evidence["audioSubtype"]} if evidence.get("audioSubtype") else {}),
             })
     items.sort(key=lambda item: (item["publishedAt"], item["vendor"], item["modelName"]), reverse=True)

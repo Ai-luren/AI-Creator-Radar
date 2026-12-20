@@ -2086,13 +2086,15 @@ test('model follow page lists verified releases by category with strengths',asyn
   {modelName:'Midjourney V9',vendor:'Midjourney',category:'image',publishedAt:'2026-12-17',summary:'设定',url:'https://example.com/mj'},
   {modelName:'Hy Image 3.5',vendor:'腾讯混元',category:'image',publishedAt:'2026-12-17',summary:'图像生成与编辑',url:'https://example.com/hy'},
   {modelName:'Fish Audio S3',vendor:'Fish Audio',category:'audio',publishedAt:'2026-12-15',summary:'语音',url:'https://example.com/f'},
+  {modelName:'GPT-Live-1.2',vendor:'OpenAI',category:'audio',publishedAt:'2026-12-16',summary:'全双工视频',url:'https://openai.com/index/introducing-gpt-live-1-2',verificationMethod:'automatic-single-official'},
   {modelName:'Nemotron',vendor:'NVIDIA',category:'llm',publishedAt:'2026-12-15',summary:'路由',url:'https://example.com/n'},
   {modelName:'GPT 旧模型',vendor:'OpenAI',category:'llm',publishedAt:'2026-11-25',summary:'旧',url:'https://example.com/old'},
   {modelName:'Seed3D 3.0',vendor:'Seed',category:'3d',publishedAt:'2026-12-14',summary:'建模',url:'https://example.com/3d'}];
  run('state.modelReleases='+JSON.stringify(rows)+';state.modelReleaseData={verifiedStages:[{modelName:"Kling 4.5 Preview",vendor:"快手可灵",category:"video",stage:"preview",stageDate:"2026-12-14",summary:"预览",url:"https://example.com/k"}]};state.aihot.items=[];state.aipick={items:[{title:"火山引擎发布 Seedance 2.6 系列，新增 Flash 版",latestAt:"2026-12-18T03:00:00Z",links:{story:"https://aipick.news/story/1",original:"https://mp.weixin.qq.com/s/x"}},{title:"PixVerse V7 发布视频模型",latestAt:"2026-12-18T03:00:00Z",links:{story:"https://aipick.news/story/2"}},{title:"某公司发布财报",latestAt:"2026-12-18T03:00:00Z",links:{story:"https://aipick.news/story/3"}}]};render()');
  let out=node('content').innerHTML;
  assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/<span class="pill">预览<\/span>/);assert.doesNotMatch(out,/Nemotron|Hy Image|Seed3D|Fish Audio/);
- assert.match(out,/最新线索 · 未经官方核实 <small>1 条/);assert.match(out,/Seedance 2\.6/);assert.match(out,/未核实/);assert.doesNotMatch(out,/财报|PixVerse V7 发布视频模型/);
+ assert.doesNotMatch(out,/未经官方核实|未核实|火山引擎发布 Seedance|财报|PixVerse V7 发布视频模型/);
+ assert.match(out,/GPT-Live-1\.2/);assert.match(out,/<span class="pill">官方单源<\/span>/);
  assert.match(out,/模型上新/);assert.match(out,/视频 2/);assert.match(out,/图片 1/);assert.match(out,/大语言模型 0/);
  assert.match(out,/PixVerse V7 \/ PixVerse V7 Turbo/);assert.match(out,/适合：卡点广告、剧情预告/);assert.match(out,/官方指南/);
  assert.doesNotMatch(out,/旧模型/);

@@ -6,10 +6,10 @@ import re
 from datetime import date, datetime, timedelta
 
 try:
-    from scripts.model_release_evidence import (release_name, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
+    from scripts.model_release_evidence import (release_name, launch_name, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
     from scripts.model_observation_normalization import normalize_url
 except ModuleNotFoundError:
-    from model_release_evidence import (release_name, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
+    from model_release_evidence import (release_name, launch_name, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
     from model_observation_normalization import normalize_url
 
 def collect_release_proofs(families, updates, sources, status, vendor_topics, today, previous=None, outcomes=None):
@@ -47,7 +47,7 @@ def collect_release_proofs(families, updates, sources, status, vendor_topics, to
         if item.get("official") is not True or source.get("official") is not True or not source.get("active"):
             report(item, "source-not-approved")
             continue
-        name = release_name(item.get("title"))
+        name = launch_name(item.get("title"))
         if not name:
             title = str(item.get("title") or "")
             reason = ("needs-release-stage-review" if re.search(
