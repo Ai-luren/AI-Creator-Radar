@@ -58,11 +58,6 @@ def validate(doc: dict, model_ids: set[str], topic_ids: set[str], skill_ids: set
                 re.compile(hint.get("versionPattern", ""))
             except re.error:
                 problems.append(sid + ": bad versionPattern")
-        presets = studio.get("presets") or {}
-        if skill_ids is not None:
-            for style in presets.get("styles", []):
-                if style.get("skill") not in skill_ids:
-                    problems.append(sid + ": unknown Renoise style skill " + str(style.get("skill")))
         for ref in studio.get("competitorRefs", []):
             parts = urlsplit(ref.get("url", ""))
             if parts.scheme != "https" or not parts.hostname or not ref.get("brand") or not ref.get("feature"):

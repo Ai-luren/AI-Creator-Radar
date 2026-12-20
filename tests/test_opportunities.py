@@ -42,8 +42,8 @@ class OpportunityCardTests(unittest.TestCase):
         self.assertEqual((card["modelName"], card["verification"], card["priority"]), ("Demo 3", "verified", True))
         self.assertEqual(card["scores"], {"relevance": 3, "readiness": 3, "competitor": 3, "total": 9})
         self.assertEqual([c["brand"] for c in card["signals"]["competitors"]], ["Higgsfield"])
-        self.assertEqual(card["ideaSource"], "rule")
-        self.assertIn("一键短片", card["idea"])
+        self.assertEqual(card["opportunity"], "Demo 3；已接入或上线：Higgsfield；Renoise 已接入此版本")
+        self.assertNotIn("idea", card)
 
     def test_category_fallback_single_source_and_vendor_not_competitor(self):
         rel = releases(items=[], platformIntegrations=[], pending=[
@@ -58,27 +58,31 @@ class OpportunityCardTests(unittest.TestCase):
         self.assertEqual([c["brand"] for c in card["signals"]["competitors"]], ["LibTV"])
         self.assertEqual(card["scores"]["readiness"], 0)
 
-    def test_valid_idea_rules(self):
-        card = cards()[0]
-        ok = {"id": card["id"], "studioId": "short", "idea": "用 Demo 3 在画布上做一键短片，直接出 1080p 成片"}
-        self.assertTrue(b.valid_idea(ok, card))
-        for bad in (dict(ok, studioId="voice"), dict(ok, idea="用 Demo 3 做 4K 成片，一键短片画布上线"), dict(ok, idea="short"),
-                    dict(ok, idea="访问 https://x.example 看一键短片画布"), dict(ok, extra=1)):
-            self.assertFalse(b.valid_idea(bad, card), bad)
+    def test_valid_summary_rules(self):
+        card = dict(cards()[0], summary="Generates 1080p clips with native audio.")
+        ok = {"id": card["id"], "summaryZh": "生成带原生音频的 1080p 短片。"}
+        self.assertTrue(b.valid_summary(ok, card))
+        for bad in (dict(ok, summaryZh="生成带原生音频的 4K 短片。"), dict(ok, summaryZh="短"),
+                    dict(ok, summaryZh="建议 Renoise 做一键短片功能，生成短片"), dict(ok, summaryZh="详见 https://x.example 生成短片"),
+                    dict(ok, extra=1)):
+            self.assertFalse(b.valid_summary(bad, card), bad)
 
-    def test_apply_llm_accepts_reuses_and_caps(self):
-        out = cards()
+    def test_apply_llm_only_translates_and_caps(self):
+        out = [dict(cards()[0], summary="Generates clips with native audio.")]
         cid = out[0]["id"]
-        status = b.apply_llm(out, {}, STUDIOS, lambda prompt: [{"id": cid, "studioId": "short", "idea": "用 Demo 3 在画布里做一键短片的新玩法"}], TODAY)
-        self.assertEqual((status["attempts"], status["accepted"], out[0]["ideaSource"]), (1, 1, "gemini"))
-        again = cards()
+        prompts = []
+        status = b.apply_llm(out, {}, STUDIOS, lambda p: prompts.append(p) or [{"id": cid, "summaryZh": "生成带原生音频的短片。"}], TODAY)
+        self.assertEqual((status["attempts"], status["accepted"], out[0]["summaryZh"]), (1, 1, "生成带原生音频的短片。"))
+        self.assertIn("never suggest products or features", prompts[0])
+        again = [dict(cards()[0], summary="Generates clips with native audio.")]
         calls = []
         b.apply_llm(again, {"cards": out, "llmStatus": status}, STUDIOS, lambda p: calls.append(p) or [], TODAY)
-        self.assertEqual((again[0]["ideaSource"], calls), ("gemini", []))
-        fresh = cards()
-        capped = b.apply_llm(fresh, {"llmStatus": {"day": "2026-12-20", "attempts": 3, "accepted": 0}}, STUDIOS, lambda p: 1 / 0, TODAY)
-        self.assertEqual((capped["attempts"], fresh[0]["ideaSource"]), (3, "rule"))
-        failed = b.apply_llm(cards(), {}, STUDIOS, lambda p: 1 / 0, TODAY)
+        self.assertEqual((again[0]["summaryZh"], calls), ("生成带原生音频的短片。", []))
+        chinese = cards()
+        self.assertEqual(b.apply_llm(chinese, {}, STUDIOS, lambda p: 1 / 0, TODAY)["attempts"], 0)
+        capped = b.apply_llm([dict(cards()[0], summary="English only.")], {"llmStatus": {"day": "2026-12-20", "attempts": 3, "accepted": 0}}, STUDIOS, lambda p: 1 / 0, TODAY)
+        self.assertEqual(capped["attempts"], 3)
+        failed = b.apply_llm([dict(cards()[0], summary="English only.")], {}, STUDIOS, lambda p: 1 / 0, TODAY)
         self.assertEqual(failed["errorCode"], "ZeroDivisionError")
 
     def test_short_name(self):
@@ -99,13 +103,13 @@ class CapabilityHookTests(unittest.TestCase):
                "summary": "长镜头可原生生成音频。60 秒连续生成仍为测试模式；支持按 0.1 秒时间戳安排镜头。"}
         hooks = b.capability_hooks(row, self.doc)
         self.assertEqual([h["id"] for h in hooks], ["long-duration", "native-audio", "shot-timing"])
-        self.assertEqual(hooks[0]["sell"], "一键出一分钟视频")
         self.assertIn("测试中", hooks[0]["label"])
 
     def test_anime_hint_leads_with_duration(self):
         row = {"modelName": "Kling 4.5 Preview", "category": "video", "modelFamilyId": "kling", "summary": "单次可生成最长 45 秒。"}
         hooks = b.capability_hooks(row, self.doc)
-        self.assertEqual((hooks[0]["id"], hooks[0]["studioId"], hooks[0]["sell"]), ("anime", "anime-studio", "一键出 45 秒有声动漫"))
+        self.assertEqual((hooks[0]["id"], hooks[0]["studioId"]), ("anime", "anime-studio"))
+        self.assertNotIn("sell", hooks[0])
         self.assertIn("Arena", hooks[0]["label"])
         self.assertTrue(hooks[0]["evidence"] and all(e["url"].startswith("https://") for e in hooks[0]["evidence"]))
         self.assertNotIn("anime", [h["id"] for h in b.capability_hooks(dict(row, modelName="Kling 3.0"), self.doc)])
@@ -113,4 +117,4 @@ class CapabilityHookTests(unittest.TestCase):
     def test_short_platform_duration_and_category_fallback(self):
         self.assertEqual(b.capability_hooks({"modelName": "M", "category": "video", "summary": "平台提供 4–30 秒。"}, self.doc), [])
         music = b.capability_hooks({"modelName": "Lyria 4", "category": "music", "summary": ""}, self.doc)
-        self.assertEqual((music[0]["basis"], music[0]["studioId"]), ("category", "agent-editing-room"))
+        self.assertEqual((music[0]["basis"], music[0]["studioId"], music[0]["label"]), ("category", "agent-editing-room", ""))
