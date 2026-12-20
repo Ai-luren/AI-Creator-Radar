@@ -1,0 +1,674 @@
+{
+  "schema": "feature-studios/v1",
+  "policy": "可售卖功能（工作室）清单：每个功能串起哪些模型、走画布/剪辑台/MCP 哪条路、竞品对标与 Renoise 已有 skill。竞品条目只记录官方或报道链接与观察日期；模型族只表示候选，不代表已接入或已实测。",
+  "surfaces": {
+    "canvas": "画布",
+    "cutting-room": "Cutting Room 剪辑台",
+    "mcp": "MCP / 外部 Agent"
+  },
+  "studios": [
+    {
+      "id": "one-click-short-film",
+      "name": "一键短片",
+      "pitch": "一句话或一段故事 → 剧本、分镜、角色与场景设定、成片和配乐一次完成。",
+      "surfaces": [
+        "canvas",
+        "cutting-room",
+        "mcp"
+      ],
+      "focusTopics": [
+        "timeline-canvas",
+        "multiview",
+        "ai-edit"
+      ],
+      "chain": [
+        {
+          "stage": "剧本与分镜",
+          "modelCategories": [
+            "llm"
+          ],
+          "modelFamilies": [
+            "claude",
+            "gemini",
+            "gpt"
+          ],
+          "renoiseSkills": [
+            "renoise-script-storyboard",
+            "director"
+          ]
+        },
+        {
+          "stage": "角色与场景设定",
+          "modelCategories": [
+            "image"
+          ],
+          "modelFamilies": [
+            "nano-banana",
+            "gpt-image",
+            "seedream"
+          ],
+          "renoiseSkills": [
+            "renoise-character-turnaround",
+            "renoise-scene-multi-angle"
+          ]
+        },
+        {
+          "stage": "镜头生成",
+          "modelCategories": [
+            "video"
+          ],
+          "modelFamilies": [
+            "seedance",
+            "kling",
+            "veo",
+            "happywan"
+          ],
+          "renoiseSkills": [
+            "model-routing"
+          ]
+        },
+        {
+          "stage": "配音配乐",
+          "modelCategories": [
+            "audio",
+            "tts",
+            "music"
+          ],
+          "modelFamilies": [
+            "seed-audio",
+            "eleven-tts",
+            "suno"
+          ],
+          "renoiseSkills": [
+            "renoise-video-voiceover"
+          ]
+        },
+        {
+          "stage": "剪辑合成",
+          "modelCategories": [
+            "agent"
+          ],
+          "modelFamilies": [],
+          "renoiseSkills": [
+            "talking-head-editor"
+          ],
+          "note": "Cutting Room 多轨剪辑收尾"
+        }
+      ],
+      "competitorRefs": [
+        {
+          "brand": "Higgsfield",
+          "feature": "Shorts Studio",
+          "url": "https://higgsfield.ai/shorts-studio",
+          "observedOn": "2026-11-28"
+        },
+        {
+          "brand": "LibTV",
+          "feature": "LibTV 1.5：TV Director 与全链路创作",
+          "url": "https://timeline.sohu.com/news/DnLQKsRUqg",
+          "observedOn": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "one-click-script",
+      "name": "一键剧本 / 分镜",
+      "pitch": "把创意、小说片段或产品卖点写成可直接生成的剧本和分镜表，导入画布逐镜生成。",
+      "surfaces": [
+        "canvas",
+        "mcp"
+      ],
+      "focusTopics": [
+        "timeline-canvas"
+      ],
+      "chain": [
+        {
+          "stage": "剧本",
+          "modelCategories": [
+            "llm"
+          ],
+          "modelFamilies": [
+            "claude",
+            "gemini",
+            "gpt"
+          ],
+          "renoiseSkills": [
+            "renoise-script-storyboard"
+          ]
+        },
+        {
+          "stage": "分镜图",
+          "modelCategories": [
+            "image"
+          ],
+          "modelFamilies": [
+            "nano-banana",
+            "seedream"
+          ],
+          "renoiseSkills": [
+            "renoise-blockout-previs"
+          ]
+        }
+      ],
+      "competitorRefs": [
+        {
+          "brand": "即梦",
+          "feature": "导演台支持 Agent 搭建",
+          "url": "https://jimeng.jianying.com/tutorials/changelog#release-2026-11-20",
+          "observedOn": "2026-11-20"
+        }
+      ]
+    },
+    {
+      "id": "short-drama-studio",
+      "name": "短剧 / 漫剧工作室",
+      "pitch": "按集生产短剧或漫剧：角色一致、多集分镜、批量生成与成片剪辑。",
+      "surfaces": [
+        "canvas",
+        "cutting-room"
+      ],
+      "focusTopics": [
+        "multiview",
+        "style",
+        "ai-edit",
+        "subtitle"
+      ],
+      "chain": [
+        {
+          "stage": "剧本分集",
+          "modelCategories": [
+            "llm"
+          ],
+          "modelFamilies": [
+            "claude",
+            "gemini"
+          ],
+          "renoiseSkills": [
+            "renoise-script-storyboard"
+          ]
+        },
+        {
+          "stage": "角色三视图与画风",
+          "modelCategories": [
+            "image"
+          ],
+          "modelFamilies": [
+            "nano-banana",
+            "gpt-image",
+            "midjourney"
+          ],
+          "renoiseSkills": [
+            "renoise-character-turnaround",
+            "renoise-style-extract"
+          ]
+        },
+        {
+          "stage": "镜头生成",
+          "modelCategories": [
+            "video"
+          ],
+          "modelFamilies": [
+            "seedance",
+            "kling",
+            "hailuo",
+            "vidu"
+          ],
+          "renoiseSkills": [
+            "model-routing"
+          ]
+        },
+        {
+          "stage": "配音字幕",
+          "modelCategories": [
+            "audio",
+            "tts"
+          ],
+          "modelFamilies": [
+            "seed-audio",
+            "eleven-tts"
+          ],
+          "renoiseSkills": [
+            "renoise-video-voiceover"
+          ]
+        }
+      ],
+      "competitorRefs": [
+        {
+          "brand": "即梦",
+          "feature": "短剧工作室：剧本、资产、分镜与后期一体化",
+          "url": "https://www.ithome.com/1/017/943.htm",
+          "observedOn": "2026-11-29"
+        },
+        {
+          "brand": "Higgsfield",
+          "feature": "Short Drama Studio",
+          "url": "https://higgsfield.ai/creator-hub/changelog",
+          "observedOn": "2026-11-16"
+        }
+      ]
+    },
+    {
+      "id": "anime-studio",
+      "name": "Anime 工作室",
+      "pitch": "短故事 → 指定画风的动漫成片；新动漫向视频模型上线时第一时间包装。",
+      "surfaces": [
+        "canvas",
+        "cutting-room"
+      ],
+      "focusTopics": [
+        "style",
+        "multiview"
+      ],
+      "chain": [
+        {
+          "stage": "画风与角色",
+          "modelCategories": [
+            "image"
+          ],
+          "modelFamilies": [
+            "nano-banana",
+            "midjourney"
+          ],
+          "renoiseSkills": [
+            "renoise-style-extract",
+            "renoise-character-turnaround",
+            "renoise-character-series-anime-action"
+          ]
+        },
+        {
+          "stage": "动漫镜头",
+          "modelCategories": [
+            "video"
+          ],
+          "modelFamilies": [
+            "kling",
+            "seedance",
+            "vidu"
+          ],
+          "renoiseSkills": [
+            "model-routing"
+          ]
+        },
+        {
+          "stage": "配音配乐",
+          "modelCategories": [
+            "audio",
+            "music"
+          ],
+          "modelFamilies": [
+            "seed-audio",
+            "suno"
+          ],
+          "renoiseSkills": [
+            "renoise-video-voiceover"
+          ]
+        }
+      ],
+      "competitorRefs": [
+        {
+          "brand": "Higgsfield",
+          "feature": "Anime Studio（短故事到动漫视频）",
+          "url": "https://higgsfield.ai/blog/meet-higgsfield-anime-studio",
+          "observedOn": "2026-12-19"
+        },
+        {
+          "brand": "TapNow",
+          "feature": "Animation Studio",
+          "url": "https://app.tapnow.media/home/app-store?detail=skill&name=animation-studio",
+          "observedOn": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "code-to-video",
+      "name": "代码成片 / 动效工作室",
+      "pitch": "用代码动画做说明片、数据片、UI 演示和标题动效，可与生成镜头混剪。",
+      "surfaces": [
+        "canvas",
+        "mcp"
+      ],
+      "focusTopics": [
+        "ai-edit",
+        "packaging"
+      ],
+      "chain": [
+        {
+          "stage": "脚本与结构",
+          "modelCategories": [
+            "llm"
+          ],
+          "modelFamilies": [
+            "claude",
+            "gpt",
+            "gemini"
+          ],
+          "renoiseSkills": [
+            "director"
+          ]
+        },
+        {
+          "stage": "代码动画",
+          "modelCategories": [
+            "agent"
+          ],
+          "modelFamilies": [
+            "claude-code",
+            "codex"
+          ],
+          "renoiseSkills": [
+            "promo-video",
+            "renoise-app-launch-video",
+            "renoise-animated-explainer-remake"
+          ]
+        },
+        {
+          "stage": "配音",
+          "modelCategories": [
+            "tts"
+          ],
+          "modelFamilies": [
+            "eleven-tts",
+            "seed-audio"
+          ],
+          "renoiseSkills": [
+            "renoise-video-narration"
+          ]
+        }
+      ],
+      "competitorRefs": [
+        {
+          "brand": "LibTV",
+          "feature": "代码成片（Coding to Video）",
+          "url": "https://mp.weixin.qq.com/s/xyXwUuZRQVqgKcWavDARHg",
+          "observedOn": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "marketing-ads-studio",
+      "name": "营销 / 广告工作室",
+      "pitch": "商品图 → 多版本广告片、带货视频与投放素材。",
+      "surfaces": [
+        "canvas",
+        "cutting-room",
+        "mcp"
+      ],
+      "focusTopics": [
+        "packaging",
+        "multiview"
+      ],
+      "chain": [
+        {
+          "stage": "产品资产",
+          "modelCategories": [
+            "image"
+          ],
+          "modelFamilies": [
+            "nano-banana",
+            "gpt-image",
+            "flux"
+          ],
+          "renoiseSkills": [
+            "renoise-product-turnaround",
+            "renoise-product-relight"
+          ]
+        },
+        {
+          "stage": "广告镜头",
+          "modelCategories": [
+            "video"
+          ],
+          "modelFamilies": [
+            "seedance",
+            "veo",
+            "kling"
+          ],
+          "renoiseSkills": [
+            "director",
+            "video-fission"
+          ]
+        },
+        {
+          "stage": "口播数字人",
+          "modelCategories": [
+            "video",
+            "tts"
+          ],
+          "modelFamilies": [
+            "eleven-tts"
+          ],
+          "renoiseSkills": [
+            "ai-avatar",
+            "talking-head-editor"
+          ]
+        }
+      ],
+      "competitorRefs": [
+        {
+          "brand": "Higgsfield",
+          "feature": "Ads Studio",
+          "url": "https://higgsfield.ai/ads-studio",
+          "observedOn": "2026-11-28"
+        },
+        {
+          "brand": "Higgsfield",
+          "feature": "Marketing Studio",
+          "url": "https://higgsfield.ai/creator-hub/changelog",
+          "observedOn": "2026-04-13"
+        }
+      ]
+    },
+    {
+      "id": "cinema-3d-set",
+      "name": "电影镜头 / 3D 虚拟片场",
+      "pitch": "白模预演锁定构图与运镜，再按镜头生成电影感画面；可接 3D 模型。",
+      "surfaces": [
+        "canvas"
+      ],
+      "focusTopics": [
+        "multiview",
+        "timeline-canvas"
+      ],
+      "chain": [
+        {
+          "stage": "白模预演",
+          "modelCategories": [
+            "3d",
+            "agent"
+          ],
+          "modelFamilies": [
+            "seed3d"
+          ],
+          "renoiseSkills": [
+            "renoise-blockout-previs"
+          ]
+        },
+        {
+          "stage": "场景多机位",
+          "modelCategories": [
+            "image"
+          ],
+          "modelFamilies": [
+            "nano-banana"
+          ],
+          "renoiseSkills": [
+            "renoise-scene-multi-angle"
+          ]
+        },
+        {
+          "stage": "镜头生成与重拍",
+          "modelCategories": [
+            "video"
+          ],
+          "modelFamilies": [
+            "seedance",
+            "kling",
+            "veo"
+          ],
+          "renoiseSkills": [
+            "renoise-video-multi-angle"
+          ]
+        }
+      ],
+      "competitorRefs": [
+        {
+          "brand": "Higgsfield",
+          "feature": "Cinema Studio 4.0",
+          "url": "https://higgsfield.ai/creator-hub/changelog",
+          "observedOn": "2026-08-12"
+        },
+        {
+          "brand": "即梦",
+          "feature": "画布支持生成 3D 模型",
+          "url": "https://jimeng.jianying.com/tutorials/changelog#release-2026-12-03",
+          "observedOn": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "agent-editing-room",
+      "name": "Agent 剪辑台",
+      "pitch": "素材到成片：口播粗剪、字幕、包装、配乐由 Agent 在 Cutting Room 完成。",
+      "surfaces": [
+        "cutting-room",
+        "mcp"
+      ],
+      "focusTopics": [
+        "ai-edit",
+        "subtitle",
+        "packaging"
+      ],
+      "chain": [
+        {
+          "stage": "粗剪与字幕",
+          "modelCategories": [
+            "llm",
+            "audio"
+          ],
+          "modelFamilies": [
+            "gemini",
+            "claude"
+          ],
+          "renoiseSkills": [
+            "talking-head-editor"
+          ]
+        },
+        {
+          "stage": "包装与配乐",
+          "modelCategories": [
+            "music"
+          ],
+          "modelFamilies": [
+            "suno",
+            "minimax-music"
+          ],
+          "renoiseSkills": [
+            "renoise-video-voiceover"
+          ]
+        }
+      ],
+      "competitorRefs": [
+        {
+          "brand": "TapNow",
+          "feature": "Monta · Agent 剪辑（预告）",
+          "url": "https://app.tapnow.media/home?open=create-team&spa=1",
+          "observedOn": "2026-12-18"
+        },
+        {
+          "brand": "LibTV",
+          "feature": "剪辑器入口",
+          "url": "https://www.libtv.com/",
+          "observedOn": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "lipsync-avatar",
+      "name": "数字人口播",
+      "pitch": "照片或 AI 主播按脚本说话，自动剪成口播成片。",
+      "surfaces": [
+        "canvas",
+        "cutting-room"
+      ],
+      "focusTopics": [
+        "subtitle",
+        "ai-edit"
+      ],
+      "chain": [
+        {
+          "stage": "数字人",
+          "modelCategories": [
+            "video",
+            "tts"
+          ],
+          "modelFamilies": [
+            "eleven-tts",
+            "seed-audio"
+          ],
+          "renoiseSkills": [
+            "ai-avatar"
+          ]
+        },
+        {
+          "stage": "口播剪辑",
+          "modelCategories": [
+            "agent"
+          ],
+          "modelFamilies": [],
+          "renoiseSkills": [
+            "talking-head-editor"
+          ]
+        }
+      ],
+      "competitorRefs": [
+        {
+          "brand": "Higgsfield",
+          "feature": "Lipsync Studio",
+          "url": "https://higgsfield.ai/lipsync-studio",
+          "observedOn": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "id": "skill-mcp-hub",
+      "name": "Skill / MCP 生态",
+      "pitch": "把上面的工作流做成可在 Claude/Codex 等外部 Agent 里调用的 skill 与 MCP 工具。",
+      "surfaces": [
+        "mcp"
+      ],
+      "focusTopics": [
+        "skill"
+      ],
+      "chain": [
+        {
+          "stage": "工具化",
+          "modelCategories": [
+            "agent"
+          ],
+          "modelFamilies": [
+            "claude-code",
+            "codex"
+          ],
+          "renoiseSkills": [
+            "director",
+            "model-routing"
+          ]
+        }
+      ],
+      "competitorRefs": [
+        {
+          "brand": "LibTV",
+          "feature": "Agent 与 Skill Hub",
+          "url": "https://elsewhere.news/zh/crossing/libtv-agent",
+          "observedOn": "2026-11-28"
+        },
+        {
+          "brand": "TapNow",
+          "feature": "从画布连接外部 Agent（MCP）",
+          "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
+          "observedOn": "2026-11-28"
+        }
+      ]
+    }
+  ]
+}
