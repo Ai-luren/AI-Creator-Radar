@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-20T11:09:55+00:00",
+  "checkedAt": "2026-12-20T11:32:03+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -9022,10 +9022,11 @@
       "status": "observed",
       "lastSuccessAt": "2026-12-20T11:09:55+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-20T11:09:55+00:00",
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-20T23:09:55.220580+00:00"
+      "nextAttemptAt": "2026-12-20T23:09:55.220580+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "shotlab-app-description",
@@ -10380,7 +10381,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-20T11:09:55+00:00",
+    "checkedAt": "2026-12-20T11:32:03+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -24201,7 +24202,7 @@
   ],
   "summary": {
     "configuredSources": 45,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 27,
     "listedModels": 0,
     "reviewedObservations": 48
@@ -24211,21 +24212,20 @@
     "sourceDispositions": {
       "alternative-sources": 4,
       "awaiting-aggregate": 1,
-      "interval-cooldown": 23,
+      "interval-cooldown": 24,
       "navigation-only": 13,
-      "read-success": 1,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 1,
-    "newObservedRecords": 90,
+    "attemptedDirectSources": 0,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
-    "newBaselineOrHistoricalRecords": 90,
+    "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-20T11:10:01+00:00",
+    "checkedAt": "2026-12-20T11:32:10+00:00",
     "window": "7d",
     "sources": [
       {
@@ -24239,8 +24239,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-20T11:03:07+00:00",
-        "itemsValidatedAt": "2026-12-20T11:03:07+00:00",
+        "fetchedAt": "2026-12-20T11:31:37+00:00",
+        "itemsValidatedAt": "2026-12-20T11:31:37+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
