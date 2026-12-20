@@ -2121,7 +2121,7 @@ test('brief page lists competitor, model and daily news in one screen',async()=>
 test('official workflow guides remain visible without inventing model records',async()=>{
  const {run}=setup();await run('loadAllForTests()');
  const page=(category,type)=>run("state.practiceCategory='"+category+"';state.modelPracticeType='"+type+"';modelPracticePage()");
- assert.match(page('视频','tutorial'),/官方制作拆解与工作流/);
+ assert.match(page('视频','tutorial'),/官方教程与工作流/);
  assert.match(page('视频','tutorial'),/higgsfield\.ai\/guides\/itokiri-anime/);
  assert.doesNotMatch(page('视频','model'),/itokiri-anime/);
  assert.doesNotMatch(page('图片','tutorial'),/itokiri-anime/);
