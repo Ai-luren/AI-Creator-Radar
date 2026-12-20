@@ -39,6 +39,10 @@ TITLE_FORMS = (
     r"(.+?)\s*(?:正式发布|正式推出)",
     r"(?:正式发布|正式推出)\s*(.+?)",
 )
+SINGLE_METHOD = "automatic-single-official"
+# Vendor launch headlines ("Introducing GPT-Live-1.2 with full-duplex video"). Used only by the
+# automatic release gate; event-claim classification keeps "Introducing" as an announcement.
+LAUNCH_FORM = r"(?:introducing|announcing|meet|say hello to)\s+(.+?)(?:\s+(?:with|and)\s+.+|\s*[:：,，—–].*)?"
 
 
 def release_name(title):
@@ -49,6 +53,20 @@ def release_name(title):
             name = match.group(1).strip()
             if len(name) <= 80 and re.search(r"\d", name) and not STAGE_WARNING.search(name):
                 return name
+    return None
+
+
+def launch_name(title):
+    """release_name, plus a vendor launch headline naming a numbered model."""
+    name = release_name(title)
+    if name:
+        return name
+    title = str(title or "").strip().rstrip("!.！。").strip()
+    match = re.fullmatch(LAUNCH_FORM, title, re.I)
+    if match:
+        name = match.group(1).strip()
+        if len(name) <= 80 and re.search(r"\d", name) and not STAGE_WARNING.search(name):
+            return name
     return None
 
 
@@ -94,9 +112,12 @@ def evidence_rejection(item, source, status, today):
             and o.get("publishedAt") == item.get("publishedAt") and normalize_url(o.get("url") or "") == normalize_url(item.get("url") or "")
             for o in status["publicationObservations"]):
         return "publisher-observation-does-not-match"
-    if STAGE_WARNING.search(str(item.get("summary") or "")):
+    stage_words = {m.group(0).casefold() for m in STAGE_WARNING.finditer(str(item.get("summary") or ""))}
+    # A launch headline whose summary only names where it is available ("ChatGPT and the API")
+    # is a first release; any other stage word still needs review.
+    if stage_words and not (stage_words == {"api"} and re.match(r"(?:introducing|announcing|meet|say hello to)\b", str(item.get("title") or ""), re.I)):
         return "needs-release-stage-review"
-    name = release_name(item.get("title"))
+    name = launch_name(item.get("title"))
     if not name or not item.get("id"):
         return "needs-explicit-release-title"
     try:
@@ -120,7 +141,7 @@ def evidence_rejection(item, source, status, today):
 def evidence_item(item, source, status, today):
     if evidence_rejection(item, source, status, today):
         return None
-    name = release_name(item["title"])
+    name = launch_name(item["title"])
     day = date.fromisoformat(str(item["publishedAt"])[:10])
     url = normalize_url(item["url"])
     return {"sourceId": source["id"], "sourceUrl": url, "sourceName": source["name"],
@@ -163,8 +184,8 @@ def prior_eligible(entry, source, family, vendor_group, today):
     return (today - timedelta(days=29) <= published <= today
             and observed.tzinfo is not None and published <= observed.date() <= today
             and proof.get("publicationDateKind") in DATE_KINDS
-            and bool(proof.get("sourceUpdateId")) and bool(release_name(proof.get("title")))
-            and key(release_name(proof["title"])) == key(proof.get("modelName"))
+            and bool(proof.get("sourceUpdateId")) and bool(launch_name(proof.get("title")))
+            and key(launch_name(proof["title"])) == key(proof.get("modelName"))
             and host_for(proof.get("sourceUrl")) in allowed and bool(host_for(proof.get("sourceUrl")))
             and proof["sourceUrl"] not in {normalize_url(u) for u in endpoints})
 

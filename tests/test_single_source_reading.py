@@ -44,22 +44,3 @@ class SingleSourceReadingTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-
-class ConfirmedItemsTests(unittest.TestCase):
-    def test_confirmed_item_shape(self):
-        from scripts.single_source_reading import confirmed_items
-        items = confirmed_items([row(title="Introducing GPT-Live-1.2 with full-duplex video", vendor="OpenAI", category="audio",
-                                     discoveredAt="2026-12-19T01:00:00Z")], date(2026, 12, 20))
-        self.assertEqual(len(items), 1)
-        item = items[0]
-        self.assertEqual((item["modelName"], item["modelVersionId"], item["evidenceType"]), ("GPT-Live-1.2", "gpt-live-1-2", "official-single-source"))
-        self.assertEqual((item["publishedAt"], item["verifiedAt"]), ("2026-12-19", "2026-12-19"))
-
-    def test_digest_promotes_gpt_live_and_dedupes(self):
-        data = json.loads((ROOT / "site/data/model-releases-30d.json").read_text(encoding="utf-8"))
-        singles = [i for i in data["items"] if i.get("evidenceType") == "official-single-source"]
-        self.assertIn("GPT-Live-1.2", {i["modelName"] for i in singles})
-        confirmed = {(i["modelFamilyId"], i["publishedAt"]) for i in data["items"] if i.get("evidenceType") != "official-single-source"}
-        self.assertFalse({(i["modelFamilyId"], i["publishedAt"]) for i in singles} & confirmed)
-        self.assertFalse({i["sourceUpdateId"] for i in singles} & {p["id"] for p in data["pending"]})

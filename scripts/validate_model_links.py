@@ -49,11 +49,6 @@ def main() -> int:
         fid, vid = item.get("modelFamilyId"), item.get("modelVersionId")
         if fid not in family_map:
             errors.append(f"release {item.get('id')}: unresolved modelFamilyId {fid}")
-        elif item.get("evidenceType") == "official-single-source":
-            # Day-one vendor release (AGENTS.md single-source exception): never in models.json,
-            # so it must not shadow a catalogued version.
-            if (fid, vid) in versions or item.get("verificationMethod") != "automatic-single-official":
-                errors.append(f"release {item.get('id')}: single-source release must be an uncatalogued version")
         elif (fid, vid) not in versions:
             errors.append(f"release {item.get('id')}: modelVersionId {vid} does not belong to {fid}")
         if not item.get("url") or not item.get("verifiedAt"):

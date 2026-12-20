@@ -13,13 +13,11 @@ try:
     from scripts.collect_resolve_model_leads import candidate_rows, reconcile_candidate_dates, title_agrees
     from scripts.collect_release_recall import url_key
     from scripts.collect_semantic_summaries import cached_model_reading, analysis_candidates, reviewed_descriptions
-    from scripts.single_source_reading import confirmed_items
 except ModuleNotFoundError:
     from collect_models import non_release_title
     from collect_resolve_model_leads import candidate_rows, reconcile_candidate_dates, title_agrees
     from collect_release_recall import url_key
     from collect_semantic_summaries import cached_model_reading, analysis_candidates, reviewed_descriptions
-    from single_source_reading import confirmed_items
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ROOT / "site/data/models.json"
@@ -291,7 +289,8 @@ def build(today: date) -> dict:
                 "evidenceType": evidence.get("evidenceType", "official-release"),
                 "verifiedAt": evidence.get("verifiedAt", ""),
                 **({"verificationMethod": evidence["verificationMethod"], "corroboratingSources": evidence["corroboratingSources"]}
-                   if evidence.get("verificationMethod") == "automatic-dual-official" else {}),
+                   if evidence.get("verificationMethod") == "automatic-dual-official" else
+                   {"verificationMethod": evidence["verificationMethod"]} if evidence.get("verificationMethod") == "automatic-single-official" else {}),
                 **({"audioSubtype": evidence["audioSubtype"]} if evidence.get("audioSubtype") else {}),
             })
     items.sort(key=lambda item: (item["publishedAt"], item["vendor"], item["modelName"]), reverse=True)
@@ -313,19 +312,6 @@ def build(today: date) -> dict:
         and (title_agrees(p["title"], u.get("title") or "") or title_agrees(u.get("title") or "", p["title"])) for u in updates)]
     stages = collect_verified_stages(families, today, json.loads((ROOT / "config/chronicle-release-links.json").read_text(encoding="utf-8")).get("modelOnlyStages", []))
     integrations = verified_platform_integrations(families, start, today, stages)
-    pending = collect_pending(families, updates + recovered, items, today, stages)
-    # Vendor's own dated release article with explicit release wording confirms on day one
-    # (user decision 2026-12-20); labelled official-single-source, never merged into models.json.
-    known_versions = {(f["id"], v.get("id")) for f in families for v in f.get("versions", [])}
-    taken = {(i["modelFamilyId"], str(i["publishedAt"])[:10]) for i in items}
-    single = [i for i in confirmed_items(pending, today)
-              if (i["modelFamilyId"], i["publishedAt"]) not in taken
-              and (i["modelFamilyId"], i["modelVersionId"]) not in known_versions
-              and not any(st.get("modelFamilyId") == i["modelFamilyId"] and st.get("modelVersionId") == i["modelVersionId"] for st in stages)]
-    promoted = {i["sourceUpdateId"] for i in single}
-    pending = [p for p in pending if p["id"] not in promoted and not any(
-        p["modelFamilyId"] == i["modelFamilyId"] and str(p.get("publishedAt") or "")[:10] == i["publishedAt"] for i in single)]
-    items = sorted(items + single, key=lambda item: (item["publishedAt"], item["vendor"] or "", item["modelName"]), reverse=True)
     return {
         "schema": "model-release-digest/v2",
         "sourceOfTruth": "site/data/models.json",
@@ -338,7 +324,7 @@ def build(today: date) -> dict:
         "verifiedStages": stages,
         **({"platformIntegrations": integrations} if integrations else {}),
         "researchFocus":daily_research_focus(app,today,reviewed_descriptions()),
-        "pending": pending,
+        "pending": collect_pending(families, updates + recovered, items, today, stages),
     }
 
 

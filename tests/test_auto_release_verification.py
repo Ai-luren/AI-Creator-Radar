@@ -28,6 +28,15 @@ class AutoReleaseVerificationTests(unittest.TestCase):
     def run_gate(self):
         return reconcile(self.models, self.updates, self.sources, self.status, {"vendor": ["Vendor"]}, self.today)
 
+    def methods(self, result, models=None):
+        """verificationMethod of each confirmed version (single-source is allowed, dual must be earned)."""
+        fam = {f["id"]: f for f in (models or self.models)}
+        return [next(v for v in fam[c["modelFamilyId"]]["versions"] if v["id"] == c["modelVersionId"])["releaseEvidence"]["verificationMethod"]
+                for c in result["confirmed"]]
+
+    def assert_not_dual(self, result, label=None, models=None):
+        self.assertNotIn("automatic-dual-official", self.methods(result, models), label)
+
     def test_prefilter_losses_explain_why_candidates_cannot_auto_confirm(self):
         self.updates[0]["title"] = "Seedance 3 Preview is Now Live"
         self.updates[1]["publicationDateKind"] = "article-explicit-date"
@@ -42,12 +51,22 @@ class AutoReleaseVerificationTests(unittest.TestCase):
         self.assertEqual(result["confirmed"], [])
         self.assertEqual(result["candidateOutcomes"][0]["reason"], "needs-primary-release-article")
 
-    def test_good_primary_proof_without_second_source_has_outcome(self):
+    def test_good_primary_proof_without_second_source_confirms_as_single_source(self):
         self.updates = self.updates[:1]
         result = self.run_gate()
-        self.assertEqual(result["confirmed"], [])
-        self.assertEqual(result["candidateOutcomes"][0]["reason"],
-                         "independent-official-publication-required")
+        self.assertEqual(self.methods(result), ["automatic-single-official"])
+        self.assertEqual(result["candidateOutcomes"][0]["reason"], "canonical-release-auto-confirmed")
+        evidence = self.models[0]["versions"][-1]["releaseEvidence"]
+        self.assertEqual((evidence["evidenceType"], len(evidence["corroboratingSources"])), ("official-release", 1))
+        self.assertEqual(self.models[0]["versions"][-1]["status"], "官方发布 · 自动单源核验")
+
+    def test_launch_headline_confirms_but_partner_listing_does_not(self):
+        self.updates = [dict(self.updates[0], title="Introducing Seedance 3 with native audio",
+                             summary="Available in the app and the API.")]
+        self.assertEqual(self.methods(self.run_gate()), ["automatic-single-official"])
+        self.models[0]["versions"] = self.models[0]["versions"][:1]
+        self.updates = [dict(self.updates[0], title="Introducing Seedance 3 in PartnerApp", summary="")]
+        self.assertEqual(self.run_gate()["confirmed"], [])
 
     def test_proof_projection_does_not_mutate_canonical_or_source_inputs(self):
         args = (self.models, self.updates, self.sources, self.status, {"vendor": ["Vendor"]}, self.today)
@@ -79,14 +98,16 @@ class AutoReleaseVerificationTests(unittest.TestCase):
                            ("updateType", "api")]:
             old = self.updates[1].get(field)
             self.updates[1][field] = bad
-            self.assertEqual(self.run_gate()["confirmed"], [], field)
+            models = copy.deepcopy(self.models)
+            result = reconcile(models, self.updates, self.sources, self.status, {"vendor": ["Vendor"]}, self.today)
+            self.assert_not_dual(result, field, models)
             self.updates[1][field] = old
         self.assertEqual(len(self.models[0]["versions"]), 1)
 
     def test_same_host_is_not_two_independent_official_sites(self):
         self.sources[1]["url"] = "https://a.example/other"
         self.updates[1]["url"] = "https://a.example/other/model-3"
-        self.assertEqual(self.run_gate()["confirmed"], [])
+        self.assert_not_dual(self.run_gate())
 
     def test_existing_evidence_and_stage_are_protected(self):
         version = self.models[0]["versions"][0]
@@ -142,14 +163,16 @@ class AutoReleaseVerificationTests(unittest.TestCase):
 
     def test_same_article_path_and_www_alias_are_not_independent(self):
         self.updates[1]["url"]="https://b.example/news/a-model-3"
-        self.assertEqual(self.run_gate()["confirmed"],[])
+        self.assert_not_dual(self.run_gate())
         self.updates[1]["url"]="https://www.a.example/news/b-model-3"
         self.sources[1]["url"]="https://www.a.example/news"
-        self.assertEqual(self.run_gate()["confirmed"],[])
+        self.assert_not_dual(self.run_gate())
 
     def test_cached_structured_date_requires_actual_raw_observation(self):
         self.status["sources"][0]["publicationObservations"]=[]
-        self.assertEqual(self.run_gate()["confirmed"],[])
+        result=self.run_gate()
+        self.assert_not_dual(result)
+        self.assertEqual(self.models[0]["versions"][-1]["releaseEvidence"]["sourceUpdateIds"],["b"])
 
 
     def raw_status(self, active, stamp):
@@ -162,15 +185,16 @@ class AutoReleaseVerificationTests(unittest.TestCase):
     def test_cross_run_proofs_can_confirm_without_simultaneous_source_success(self):
         first = reconcile(self.models,self.updates,self.sources,self.raw_status({"a"},self.stamp),
                           {"vendor":["Vendor"]},self.today,{})
-        self.assertEqual(first["confirmed"],[])
+        self.assertEqual(self.methods(first),["automatic-single-official"])
         self.assertEqual(first["proofLedgerSummary"]["records"],1)
         next_stamp="2026-11-27T03:00:00Z"
         self.updates[1]["publicationObservedAt"]=next_stamp
         second=reconcile(self.models,self.updates,self.sources,self.raw_status({"b"},next_stamp),
                          {"vendor":["Vendor"]},self.today,first)
-        self.assertEqual(len(second["confirmed"]),1)
+        self.assertEqual(self.methods(second),["automatic-dual-official"])
         self.assertEqual(second["proofLedgerSummary"]["records"],2)
         v=self.models[0]["versions"][-1]
+        self.assertEqual(v["status"],"官方发布 · 自动双源核验")
         self.assertTrue(automatic_evidence_valid(self.models[0],v))
         self.assertEqual({p["observedAt"] for p in v["releaseEvidence"]["corroboratingSources"]},{self.stamp,next_stamp})
 
@@ -232,7 +256,7 @@ class AutoReleaseVerificationTests(unittest.TestCase):
         state=self.raw_status({"a","b"},self.stamp)
         state["sources"][1]["deferred"]=True
         result=reconcile(self.models,self.updates,self.sources,state,{"vendor":["Vendor"]},self.today,{})
-        self.assertEqual(result["confirmed"],[])
+        self.assert_not_dual(result)
         self.assertEqual(result["proofLedgerSummary"]["records"],1)
 
     def test_later_stage_warning_quarantines_matching_headline(self):

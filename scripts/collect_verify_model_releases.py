@@ -39,6 +39,7 @@ try:
         ledger_record,
         prior_eligible,
         automatic_evidence_valid,
+        SINGLE_METHOD,
     )
 except ModuleNotFoundError:
     from model_release_evidence import (
@@ -57,6 +58,7 @@ except ModuleNotFoundError:
         ledger_record,
         prior_eligible,
         automatic_evidence_valid,
+        SINGLE_METHOD,
     )
 
 try:
@@ -65,6 +67,18 @@ except ModuleNotFoundError:
     from model_release_ledger import collect_release_proofs
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+def family_prefixes(family):
+    """ASCII lead of the family name/aliases, e.g. 'GPT-Live' -> 'gptlive', '通义千问 Qwen' -> 'qwen'."""
+    out = set()
+    for value in [family.get("name")] + list(family.get("aliases") or []):
+        match = re.search(r"[A-Za-z][A-Za-z\- ]*", str(value or ""))
+        if match and len(key(match.group(0))) >= 3:
+            out.add(key(match.group(0)))
+    return out
+
+
 def reconcile(families, updates, sources, status, vendor_topics, today, previous=None):
     outcomes = {}
     groups, conflicts, fam_by_id, ledger, current_keys = collect_release_proofs(
@@ -84,21 +98,27 @@ def reconcile(families, updates, sources, status, vendor_topics, today, previous
         reason = None
         if len(dates) != 1 or len(conflicts[(fid, identity)]) > 1:
             reason = "conflicting-publication-dates"
-        elif not pairs:
-            reason = "independent-official-publication-required"
+        # A vendor's own dated release article confirms on its own (user decision 2026-12-20);
+        # a second independent official article upgrades it to dual-source verification.
+        single = not pairs
         versions = family.get("versions", [])
         matches = [v for v in versions if key(v.get("name")) == identity]
         if len(matches) > 1:
             reason = "ambiguous-canonical-identity"
         version = matches[0] if len(matches) == 1 else None
-        if version and version.get("releaseEvidence"):
+        upgrade = bool(version and (version.get("releaseEvidence") or {}).get("verificationMethod") == SINGLE_METHOD
+                       and pairs and version.get("releaseDate") in dates and len(dates) == 1)
+        if version and version.get("releaseEvidence") and not upgrade:
             report_group(records, "canonical-release-already-verified")
             continue
-        if version and (version.get("recordKind") or version.get("historicalMilestones") or version.get("derivedFrom") or version.get("provider")):
+        if version and not upgrade and (version.get("recordKind") or version.get("historicalMilestones") or version.get("derivedFrom") or version.get("provider")):
             reason = "existing-stage-or-identity-needs-review"
         if version and version.get("releaseDate") and str(version["releaseDate"])[:10] not in dates:
             reason = "existing-release-date-conflict"
-        if not version and not re.fullmatch(NEW_NAMES.get(fid, r"(?!)"), label, re.I):
+        if not version and not re.fullmatch(NEW_NAMES.get(fid, r"(?!)"), label, re.I) and not (
+                re.search(r"\d", label) and len(label.split()) <= 4
+                and not re.search(r"\b(?:in|on|for|with|via|to|at|by|and)\b|[\u3400-\u9fff]", label, re.I)
+                and any(key(label).startswith(p) for p in family_prefixes(family))):
             reason = "new-identity-needs-review"
         vid = re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
         numeric_suffix = re.search(r"\d+(?:\.\d+)*$", label)
@@ -111,24 +131,33 @@ def reconcile(families, updates, sources, status, vendor_topics, today, previous
             report_group(records, reason)
             pending.append({"modelFamilyId": fid, "modelName": label, "reason": reason, "evidence": records})
             continue
-        a, b = sorted(pairs, key=lambda pair: tuple(sorted(p["sourceId"] for p in pair)))[0]
-        a, b = sorted([a, b], key=lambda p: (p["sourceId"], p["sourceUrl"]))
+        if single:
+            a = sorted(records, key=lambda p: (p["sourceId"], p["sourceUrl"]))[0]
+            proofs = [a]
+        else:
+            a, b = sorted(pairs, key=lambda pair: tuple(sorted(p["sourceId"] for p in pair)))[0]
+            a, b = sorted([a, b], key=lambda p: (p["sourceId"], p["sourceUrl"]))
+            proofs = [a, b]
         if version is None:
             version = {"id": vid, "name": label, "legacyIds": [], "leaderboardAliases": [],
-                       "status": "官方发布 · 自动双源核验"}
+                       "status": "官方发布 · 自动单源核验" if single else "官方发布 · 自动双源核验"}
             family.setdefault("versions", []).append(version)
             family["version"] = " / ".join(dict.fromkeys(v["name"] for v in family["versions"]))
         day = a["publishedAt"]
+        if upgrade and str(version.get("status", "")).endswith("自动单源核验"):
+            version["status"] = "官方发布 · 自动双源核验"
         version["releaseDate"] = day
         version["releaseUrl"] = a["sourceUrl"]
         version["releaseEvidence"] = {
             "eventId": "auto-" + hashlib.sha256(f"{fid}|{version['id']}|{day}".encode()).hexdigest()[:20],
             "publishedAt": day, "modelName": version["name"], "category": family["category"],
             "sourceUrl": a["sourceUrl"], "sourceName": a["sourceName"],
-            "evidenceType": METHOD, "verificationMethod": METHOD, "verifiedAt": today.isoformat(),
-            "sourceUpdateIds": [a["sourceUpdateId"], b["sourceUpdateId"]],
-            "corroboratingSources": [a, b],
-            "summary": "两条不同官方站点的明确发布标题及结构化发布日期一致；未自动推断许可或可用性。",
+            "evidenceType": "official-release" if single else METHOD,
+            "verificationMethod": SINGLE_METHOD if single else METHOD, "verifiedAt": today.isoformat(),
+            "sourceUpdateIds": [p["sourceUpdateId"] for p in proofs],
+            "corroboratingSources": proofs,
+            "summary": ("厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。" if single
+                        else "两条不同官方站点的明确发布标题及结构化发布日期一致；未自动推断许可或可用性。"),
         }
         report_group(records, "canonical-release-auto-confirmed")
         confirmed.append({"modelFamilyId": fid, "modelVersionId": version["id"], "eventId": version["releaseEvidence"]["eventId"]})
