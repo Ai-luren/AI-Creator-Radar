@@ -410,7 +410,7 @@ function modelFollowPage(now){
  var t=now||Date.now(),label=(groups.find(function(g){return g[0]===cat})||[])[1];
 
  var body=groups.filter(function(g){return cat==='all'||g[0]===cat}).map(function(g){return followSection('fresh-'+g[0],g[1],rows.filter(function(x){return categoryFilter(x,g[0])}).map(card),'近 '+days+' 天没有'+g[1]+'模型发布')}).join('');
- return pageHead('模型上新','新模型擅长什么，能拿来做什么 demo','<span>共 '+rows.length+' 个 · 只列关注名单</span>')+followWindowSelect()+nav+body+'<p class="page-desc">玩法与提示词文档见 <button type="button" class="text-link" data-view="practice">案例与教程</button>；全部型号见 <button type="button" class="text-link" data-view="models">模型库</button>。</p>';
+ return pageHead('模型上新','新模型擅长什么，能拿来做什么 demo','<span>共 '+rows.length+' 个 · 只列关注名单</span>')+followWindowSelect()+nav+body+'<p class="page-desc"><a href="./opportunities.html">新模型机会：亮点、竞品接入与 Renoise 状态 ↗</a></p><p class="page-desc">玩法与提示词文档见 <button type="button" class="text-link" data-view="practice">案例与教程</button>；全部型号见 <button type="button" class="text-link" data-view="models">模型库</button>。</p>';
 }
 var briefSeen;
 function briefPrev(){if(briefSeen==null)try{var t=chinaDay(Date.now()),v=JSON.parse(localStorage.getItem('radarBrief')||'{}');if(v.last!==t){v.prev=v.last;v.last=t;localStorage.setItem('radarBrief',JSON.stringify(v))}briefSeen=v.prev||''}catch(e){briefSeen=''}return briefSeen}
