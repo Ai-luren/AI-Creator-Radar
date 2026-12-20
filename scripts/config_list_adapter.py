@@ -142,6 +142,23 @@ def parse_day(value: str, offset_hours: float = 8.0) -> str | None:
     return None
 
 
+def header_month_day(text: str, now: datetime | None) -> str | None:
+    """Group headings such as `12月18·周五` carry no year: take the latest past year."""
+    full = parse_day(text)
+    if full:
+        return full
+    match = re.search(r"(\d{1,2})月\s*(\d{1,2})", text or "")
+    if not match or now is None:
+        return None
+    try:
+        day = datetime(now.year, int(match.group(1)), int(match.group(2))).date()
+        if day > (now + timedelta(days=1)).date():
+            day = datetime(now.year - 1, int(match.group(1)), int(match.group(2))).date()
+        return day.isoformat()
+    except ValueError:
+        return None
+
+
 def node_day(node: Node | None, offset: float) -> str | None:
     if node is None:
         return None
@@ -159,7 +176,8 @@ def allowed_url(url: str, spec: dict) -> bool:
     prefixes = spec["listConfig"].get("allowUrlPrefixes") or []
     if not prefixes:
         return parts.hostname == urlsplit(spec["url"]).hostname
-    return any(url.startswith(p) for p in prefixes)
+    # Prefixes end at a path boundary so https://x.com/ cannot admit https://x.com.evil/.
+    return any(url.startswith(p) and (p.endswith(("/", "?", "=")) or url[len(p):len(p) + 1] in ("", "/", "?")) for p in prefixes)
 
 
 def classify(title: str) -> str:
@@ -210,8 +228,15 @@ def parse_web_list(page: str, spec: dict, now: datetime | None = None) -> dict:
     builder = TreeBuilder()
     builder.feed(page)
     builder.close()
+    header_sel = compile_selectors(cfg["dateHeaderSelector"]) if cfg.get("dateHeaderSelector") else None
     rows = {}
-    for item in (n for n in builder.root.walk() if matches(n, item_sel)):
+    header_day = None
+    for item in builder.root.walk():
+        if header_sel and any(matches(item, h) for h in header_sel):
+            header_day = header_month_day(item.text(), now)
+            continue
+        if not matches(item, item_sel):
+            continue
         link = first(item, link_sel)
         if link is None or not link.attrs.get("href"):
             continue
@@ -220,7 +245,7 @@ def parse_web_list(page: str, spec: dict, now: datetime | None = None) -> dict:
             continue
         title_node = first(item, title_sel) if title_sel else next((n for n in item.walk() if n.tag in {"h1", "h2", "h3", "h4"}), link)
         title = title_node.text() if title_node is not None else ""
-        day = node_day(first(item, date_sel), offset)
+        day = node_day(first(item, date_sel), offset) or header_day
         if not keep(title, day, now, spec):
             continue
         summary = first(item, summary_sel, False).text() if summary_sel and first(item, summary_sel, False) else ""
@@ -282,13 +307,16 @@ def validate_list_spec(spec: dict) -> None:
     if parts.scheme != "https" or not parts.hostname or parts.username or parts.password or parts.query and "token" in parts.query.lower():
         raise ValueError("config-list URL must be a credential-free https URL")
     for prefix in cfg.get("allowUrlPrefixes") or []:
-        if not prefix.startswith("https://"):
+        if not prefix.startswith("https://") or not urlsplit(prefix).hostname:
             raise ValueError("allowUrlPrefixes must be https URLs")
+        # First-party lists only claim their own site; discovery lists may point to originals.
+        if spec.get("role") != "discovery" and urlsplit(prefix).hostname != parts.hostname:
+            raise ValueError("first-party allowUrlPrefixes must stay on the list host")
     for key in ("titleAllowPattern", "titleDenyPattern", "modelIntegrationPattern"):
         if cfg.get(key):
             re.compile(cfg[key])
     if cfg["parseMode"] == "html":
         compile_selector(cfg.get("itemSelector", ""))
-        for key in ("linkSelector", "titleSelector", "publishedAtSelector", "summarySelector"):
+        for key in ("linkSelector", "titleSelector", "publishedAtSelector", "summarySelector", "dateHeaderSelector"):
             if cfg.get(key):
                 compile_selectors(cfg[key])

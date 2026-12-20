@@ -78,6 +78,8 @@ Story 上游 latest、digest、storyline、related 仅按需展示，综述明�
 - `json`：`itemsPath`（点分路径）、`titlePaths`、`urlTemplate`（`{raw:字段}`）、`publishedAtPath`、`publishedAtUnit`（`epoch_s`/`epoch_ms`）、`summaryPaths`。
 - 通用：`allowUrlPrefixes`（必须 https 且与列表同主机）、`publishedAtUtcOffset`（默认 +8，决定发布方日历日）、`titleAllowPattern` / `titleDenyPattern`、`modelIntegrationPattern`、`maxAgeDays`（默认 120）。
 - 安全沿用现有规则：robots、同主机跳转、体积上限、失败退避与七天熔断；配置本身经 PR 审核即为白名单。`role: "discovery"` 的列表只算第三方发现线索。
-- 已接入：`higgsfield-blog`（官方博客的上新/工作室/合作文章）。
+- `dateHeaderSelector`：日期写在分组标题（如 `12月18·周五`）而不在条目内时使用；无年份按最近的过去日期补年。
+- `role: "discovery"` 的聚合列表：`allowUrlPrefixes` 可以列出原文所在站点（公众号、IT之家等），条目只保留命中竞品品牌的，转成 `external-product-report` 发现线索，七天后过期；只存标题与原文链接，不转载正文。第一方列表的前缀必须与列表同主机。
+- 已接入：`higgsfield-blog`（官方博客的上新/工作室/合作文章）；聚合发现 `aibase-news`、`aibase-daily`、`ai-bot-daily-news`（公众号原文汇总）。另有 RSS 发现源 `aiera-news`（新智元）、`rundown-ai-news`。
 
 反复失败的源在配置里写 `retiredFor`（替代源 ID）和 `retiredReason`，采集器不再探测，历史条目保留。
