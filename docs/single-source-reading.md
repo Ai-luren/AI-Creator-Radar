@@ -15,4 +15,5 @@
   - 已有核实过的服务阶段（避免把服务上线当成首发）。
 - 「模型上新」卡片显示「官方单源」标签，`access` 写明「第二个独立官方来源尚未出现」。
 - 不写入 `models.json`，聚合站标题单独出现永远不算核实。
+- `validate_model_links.py` 对单源条目单独校验：模型族必须存在，版本号不能和目录里已有的版本重名，`verificationMethod` 必须是 `automatic-single-official`。
 - 不放行的例子：「MiniMax M4 上线后，超 60 家企业接入」（报道性标题）、Forge V2.0 技术文、「GLM-5.4 Is Live in AutoClaw」（伙伴上架），以及没有发布方日期的条目。
