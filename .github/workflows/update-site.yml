@@ -206,6 +206,16 @@ jobs:
           RADAR_SUMMARY_API_KEY: ${{ secrets.RADAR_SUMMARY_API_KEY }}
         run: python scripts/collect_semantic_summaries.py
 
+      - name: Optional daily opportunity cards (new model to Renoise feature)
+        if: steps.plan.outputs.collect == 'true'
+        continue-on-error: true
+        timeout-minutes: 2
+        env:
+          RADAR_SUMMARY_ENABLED: ${{ vars.RADAR_SUMMARY_ENABLED }}
+          RADAR_SUMMARY_MODEL: ${{ vars.RADAR_SUMMARY_MODEL }}
+          RADAR_SUMMARY_API_KEY: ${{ secrets.RADAR_SUMMARY_API_KEY }}
+        run: python scripts/build_opportunities.py
+
       - name: Reconcile derived release digest after all upstream writes
         if: steps.plan.outputs.collect == 'true'
         run: python scripts/preflight.py --digest-only --repair-digest

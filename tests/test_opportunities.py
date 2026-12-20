@@ -1,0 +1,90 @@
+import json
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_opportunities as b  # noqa: E402
+
+TODAY = date(2026, 12, 20)
+STUDIOS = {"schema": "feature-studios/v1", "studios": [
+    {"id": "short", "name": "一键短片", "pitch": "一句话变成片。", "surfaces": ["canvas"], "focusTopics": ["ai-edit"],
+     "chain": [{"modelCategories": ["video"], "modelFamilies": ["demo"]}], "competitorRefs": [{"brand": "X"}]},
+    {"id": "voice", "name": "配音", "pitch": "自动配音。", "surfaces": ["mcp"], "focusTopics": [],
+     "chain": [{"modelCategories": ["tts"], "modelFamilies": []}]}]}
+TOPICS = {"schema": "focus-topics/v1", "topics": [{"id": "ai-edit", "label": "AI 剪辑", "keywords": ["剪辑"]}]}
+MODELS = [{"id": "demo", "name": "Demo", "aliases": [], "category": "video"}, {"id": "other", "name": "Other", "aliases": [], "category": "video"}]
+
+
+def releases(**extra):
+    doc = {"windowEnd": "2026-12-20", "items": [
+        {"publishedAt": "2026-12-19", "category": "video", "vendor": "DemoLab", "modelName": "Demo 3", "summary": "支持剪辑和 1080p。",
+         "url": "https://demo.example/blog", "sourceName": "官方", "modelFamilyId": "demo", "modelVersionId": "demo-3"},
+        {"publishedAt": "2026-12-01", "category": "video", "vendor": "Old", "modelName": "Old 1", "modelFamilyId": "demo"}],
+        "verifiedStages": [], "pending": [], "platformIntegrations": [
+            {"brand": "Renoise", "modelVersionId": "demo-3", "modelName": "Demo 3", "date": "2026-12-19", "sourceUrl": "https://renoise.example"},
+            {"brand": "Higgsfield", "modelVersionId": "demo-3", "modelName": "Demo 3", "date": "2026-12-19", "sourceUrl": "https://h.example"}]}
+    doc.update(extra)
+    return doc
+
+
+def cards(rel=None, events=()):
+    return b.build_cards(rel or releases(), {"events": list(events)}, MODELS, STUDIOS, TOPICS, {"lib": "LibTV", "own": "DemoLab"}, TODAY)
+
+
+class OpportunityCardTests(unittest.TestCase):
+    def test_card_scores_and_signals(self):
+        out = cards()
+        self.assertEqual(len(out), 1)
+        card = out[0]
+        self.assertEqual((card["modelName"], card["verification"], card["priority"]), ("Demo 3", "verified", True))
+        self.assertEqual(card["scores"], {"relevance": 3, "readiness": 3, "competitor": 3, "total": 9})
+        self.assertEqual([c["brand"] for c in card["signals"]["competitors"]], ["Higgsfield"])
+        self.assertEqual(card["ideaSource"], "rule")
+        self.assertIn("一键短片", card["idea"])
+
+    def test_category_fallback_single_source_and_vendor_not_competitor(self):
+        rel = releases(items=[], platformIntegrations=[], pending=[
+            {"id": "p", "vendor": "DemoLab", "modelFamilyId": "other", "verificationStatus": "pending", "updateType": "release", "category": "video",
+             "title": "Introducing Other 2 with sound", "url": "https://o.example/a", "publishedAt": "2026-12-18"}])
+        events = [{"sourceId": "own", "featureName": "Other 2 launch", "observedAt": "2026-12-18"},
+                  {"sourceId": "lib", "featureName": "Other 2 上线", "observedAt": "2026-12-18"}]
+        card = cards(rel, events)[0]
+        self.assertEqual((card["modelName"], card["verification"]), ("Other 2", "single-source"))
+        self.assertEqual(card["readingLabel"], "官方单源·待复核")
+        self.assertEqual([s["id"] for s in card["studios"]], ["short"])
+        self.assertEqual([c["brand"] for c in card["signals"]["competitors"]], ["LibTV"])
+        self.assertEqual(card["scores"]["readiness"], 0)
+
+    def test_valid_idea_rules(self):
+        card = cards()[0]
+        ok = {"id": card["id"], "studioId": "short", "idea": "用 Demo 3 在画布上做一键短片，直接出 1080p 成片"}
+        self.assertTrue(b.valid_idea(ok, card))
+        for bad in (dict(ok, studioId="voice"), dict(ok, idea="用 Demo 3 做 4K 成片，一键短片画布上线"), dict(ok, idea="short"),
+                    dict(ok, idea="访问 https://x.example 看一键短片画布"), dict(ok, extra=1)):
+            self.assertFalse(b.valid_idea(bad, card), bad)
+
+    def test_apply_llm_accepts_reuses_and_caps(self):
+        out = cards()
+        cid = out[0]["id"]
+        status = b.apply_llm(out, {}, STUDIOS, lambda prompt: [{"id": cid, "studioId": "short", "idea": "用 Demo 3 在画布里做一键短片的新玩法"}], TODAY)
+        self.assertEqual((status["attempts"], status["accepted"], out[0]["ideaSource"]), (1, 1, "gemini"))
+        again = cards()
+        calls = []
+        b.apply_llm(again, {"cards": out, "llmStatus": status}, STUDIOS, lambda p: calls.append(p) or [], TODAY)
+        self.assertEqual((again[0]["ideaSource"], calls), ("gemini", []))
+        fresh = cards()
+        capped = b.apply_llm(fresh, {"llmStatus": {"day": "2026-12-20", "attempts": 3, "accepted": 0}}, STUDIOS, lambda p: 1 / 0, TODAY)
+        self.assertEqual((capped["attempts"], fresh[0]["ideaSource"]), (3, "rule"))
+        failed = b.apply_llm(cards(), {}, STUDIOS, lambda p: 1 / 0, TODAY)
+        self.assertEqual(failed["errorCode"], "ZeroDivisionError")
+
+    def test_short_name(self):
+        self.assertEqual(b.short_name("Introducing GPT-Live-1.2 with full-duplex video"), "GPT-Live-1.2")
+        self.assertEqual(b.short_name("v6.1 and v6.1-wild, based on your feedback"), "v6.1 and v6.1-wild")
+
+
+if __name__ == "__main__":
+    unittest.main()
