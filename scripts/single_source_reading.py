@@ -37,6 +37,39 @@ def eligible(row: dict) -> bool:
     return bool(RELEASE_TITLE.search(title))
 
 
+def short_name(title: str) -> str:
+    """'Introducing GPT-Live-1.2 with full-duplex video' -> 'GPT-Live-1.2'."""
+    name = re.sub(r"^(?:introducing|announcing|meet|launching|releasing|say hello to|正式)?\s*(?:发布|推出|上线|开源)?\s*", "", " ".join(str(title).replace("\u200b", "").split()), flags=re.I)
+    name = re.split(r"\s+(?:with|on|for|in|now|is|and)\s+|[:：,，]", name, maxsplit=1, flags=re.I)[0].strip()
+    return name[:40] or str(title)[:40]
+
+
+def confirmed_items(pending: list, today: date, days: int = 30) -> list:
+    """Digest items for single-source official releases (evidenceType official-single-source)."""
+    items = []
+    for row in day_one_rows(pending, today, days):
+        name = row.get("modelVersion") or short_name(row["title"])
+        slug = re.sub(r"[^a-z0-9]+", "-", name.casefold()).strip("-")
+        items.append({
+            "id": "single-" + str(row["id"]),
+            "publishedAt": str(row["publishedAt"])[:10],
+            "category": row.get("category"),
+            "vendor": row.get("vendor"),
+            "modelName": name,
+            "summary": row.get("summary") or row.get("title"),
+            "access": "官方单源：厂商官方发布原文已确认，第二个独立官方来源尚未出现。",
+            "url": row["url"],
+            "sourceName": row.get("sourceName"),
+            "modelFamilyId": row.get("modelFamilyId"),
+            "modelVersionId": slug,
+            "evidenceType": "official-single-source",
+            "verificationMethod": "automatic-single-official",
+            "verifiedAt": str(row.get("discoveredAt") or row["publishedAt"])[:10],
+            "sourceUpdateId": row["id"],
+        })
+    return items
+
+
 def day_one_rows(pending: list, today: date, days: int = 7) -> list:
     """Eligible pending rows from the last `days` days, newest first, one per model+day."""
     start = today - timedelta(days=days - 1)
