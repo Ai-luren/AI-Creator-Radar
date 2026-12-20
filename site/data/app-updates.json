@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-20T05:33:31+00:00",
+  "checkedAt": "2026-12-20T06:03:37+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -2910,14 +2910,15 @@
       "lastSuccessAt": "2026-12-20T05:33:31+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-20T17:33:31.846417+00:00",
       "modelWatchGap": [
         "PixVerse V7",
         "Suno v6.1",
         "Suno v6.1-wild"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "gemini-app-updates",
@@ -8164,14 +8165,15 @@
       "lastSuccessAt": "2026-12-20T05:33:31+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-20T17:33:31.846417+00:00",
       "modelWatchGap": [
         "PixVerse V7",
         "Suno v6.1",
         "Suno v6.1-wild"
-      ]
+      ],
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-youtube",
@@ -9303,7 +9305,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-20T05:33:31+00:00",
+    "checkedAt": "2026-12-20T06:03:37+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9365,7 +9367,7 @@
         "label": "可灵",
         "term": "可灵",
         "category": "ai-products",
-        "lastAttemptAt": "2026-12-19T05:48:05+00:00",
+        "lastAttemptAt": "2026-12-20T06:03:37+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -9377,16 +9379,16 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-19T05:48:05+00:00",
+        "countsObservedAt": "2026-12-20T06:03:37+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-19T05:48:05+00:00",
+        "lastSuccessAt": "2026-12-20T06:03:37+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-20T05:48:05.862365+00:00",
+        "nextAttemptAt": "2026-12-21T06:03:37.103483+00:00",
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-35731496f34a17be\""
+        "etag": "W/\"v1-items-3085c5c8461d4160\""
       },
       {
         "id": "hailuo-products",
@@ -10714,12 +10716,10 @@
       }
     ],
     "service": {
-      "consecutiveFailures": 1,
-      "error": "HTTPError",
-      "lastSuccessAt": "2026-12-20T05:33:31+00:00",
-      "nextAttemptAt": "2026-12-20T06:33:31.846417+00:00",
-      "errorCode": "server-error",
-      "httpStatus": 522
+      "consecutiveFailures": 0,
+      "error": null,
+      "lastSuccessAt": "2026-12-20T06:03:37+00:00",
+      "nextAttemptAt": "2026-12-20T06:28:37.103483+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -10733,11 +10733,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-20T05:33:31+00:00",
-        "nextAttemptAt": "2026-12-20T05:58:31.846417+00:00"
+        "lastSuccessAt": "2026-12-20T06:03:37+00:00",
+        "nextAttemptAt": "2026-12-20T06:28:37.103483+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -21687,7 +21687,7 @@
   ],
   "summary": {
     "configuredSources": 45,
-    "successfulThisRun": 2,
+    "successfulThisRun": 0,
     "baselineSources": 26,
     "listedModels": 0,
     "reviewedObservations": 48
@@ -21696,12 +21696,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 4,
-      "interval-cooldown": 22,
+      "interval-cooldown": 24,
       "navigation-only": 14,
-      "read-success": 2,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 2,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -21710,7 +21709,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-20T05:51:49+00:00",
+    "checkedAt": "2026-12-20T06:03:41+00:00",
     "window": "7d",
     "sources": [
       {
@@ -21724,8 +21723,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-20T05:33:10+00:00",
-        "itemsValidatedAt": "2026-12-20T05:33:10+00:00",
+        "fetchedAt": "2026-12-20T06:03:02+00:00",
+        "itemsValidatedAt": "2026-12-20T06:03:02+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
