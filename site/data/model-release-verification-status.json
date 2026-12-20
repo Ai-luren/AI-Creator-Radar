@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-20T21:47:56.141124+00:00",
+  "checkedAt": "2026-12-20T22:33:12.486563+00:00",
   "confirmed": [],
   "pending": [
     {
@@ -16,7 +16,7 @@
           "modelName": "GPT‑6.3 Astra",
           "publishedAt": "2026-12-11",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-20T21:47:34Z"
+          "observedAt": "2026-12-20T22:33:05Z"
         }
       ]
     },
@@ -34,7 +34,7 @@
           "modelName": "Lyria 4 in Google Flow Music",
           "publishedAt": "2026-12-15",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-20T21:47:34Z"
+          "observedAt": "2026-12-20T22:33:05Z"
         }
       ]
     }
@@ -432,7 +432,7 @@
         "observedAt": "2026-12-20T21:47:34Z"
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
-      "quarantineReason": null
+      "quarantineReason": "later-publisher-observation-conflict"
     },
     {
       "id": "54a4a2a3a3dc113c2cf8d70498e946fb46e7b8375ef253fc906b785bcbb9b063",
@@ -639,6 +639,23 @@
       "quarantineReason": "later-publisher-observation-conflict"
     },
     {
+      "id": "dff36243366e2ef10cc4d92bded08e62d4c0205755b9bdcdd0909b1998e60c7b",
+      "modelFamilyId": "gpt-live",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "994643a07b1826d457",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "modelName": "GPT-Live-1.2",
+        "publishedAt": "2026-12-18",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-20T22:33:05Z"
+      },
+      "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
+      "quarantineReason": null
+    },
+    {
       "id": "ef6ccf5c64aac824c3de62bd12da2e1b740305affe08a9a9ac08b00bf1f0ad02",
       "modelFamilyId": "gpt",
       "proof": {
@@ -674,8 +691,8 @@
     }
   ],
   "proofLedgerSummary": {
-    "records": 16,
-    "quarantined": 13,
+    "records": 17,
+    "quarantined": 14,
     "currentValidatedProofs": 3
   }
 }
