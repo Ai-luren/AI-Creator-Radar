@@ -2169,3 +2169,12 @@ test('the same launch from a blog post and a changelog entry is one competitor i
  assert.equal(anime.length,1);assert.match(anime[0].note,/3至45秒/);assert.equal(anime[0].url,'https://higgsfield.ai/changelog');
  assert.equal(rows.filter(r=>/canvas/i.test(r.name)).length,2,'short names are never merged');
 });
+
+test('brief blocks show up to ten rows before folding, never fold a single leftover',async()=>{
+ const {run,node}=setup({query:'',now:'2026-12-18T05:00:00Z'});await run('loadData()');
+ const page=n=>{run(`state.aihotDaily={fetchedAt:'2026-12-18T00:47:32Z',items:[]};state.juyaDaily={fetchedAt:'2026-12-18T02:17:33Z',items:Array.from({length:${n}},(_, i)=>({category:'要闻',title:'早报条目 '+i,url:'https://example.com/'+i}))};render()`);return node('content').innerHTML};
+ const juya=n=>{const out=page(n);return out.slice(out.indexOf('橘鸦早报')).split('</section>')[0]};
+ assert.doesNotMatch(juya(9),/其余/);assert.match(juya(9),/早报条目 8/);
+ assert.doesNotMatch(juya(10),/其余/);
+ assert.match(juya(12),/其余 4 条/);
+});
