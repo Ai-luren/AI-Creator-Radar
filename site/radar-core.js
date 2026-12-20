@@ -66,7 +66,7 @@ var dataFiles={
  creatorDiscovery:['creator-opportunity-discovery.json',function(x){if(x)state.opportunityDiscovery=x}]
 };
 var viewData={
- brief:['appUpdates','release','aihot','juya'],follow:['appUpdates','release'],
+ brief:['appUpdates','release','selected','aipick','juya'],follow:['appUpdates','release'],
  fresh:['release','selected','aipick'],
  overview:['release','monitor','selected','aihot','juya','canonicalEvents'],
  today:['release','monitor','social','recall'],
