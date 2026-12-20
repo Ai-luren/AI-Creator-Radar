@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-20T03:17:56+00:00",
+  "checkedAt": "2026-12-20T03:48:02+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -125,7 +125,7 @@
         ],
         "queryLanes": [],
         "readableLanes": [],
-        "successfulProviders": 2,
+        "successfulProviders": 1,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "surfaceParserVersion": 2,
@@ -183,7 +183,7 @@
         ],
         "queryLanes": [],
         "readableLanes": [],
-        "successfulProviders": 2,
+        "successfulProviders": 1,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "entries": {
@@ -2009,7 +2009,7 @@
         ],
         "queryLanes": [],
         "readableLanes": [],
-        "successfulProviders": 2,
+        "successfulProviders": 1,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "surfaceParserVersion": 2,
@@ -7193,23 +7193,22 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T02:44:29+00:00",
-          "lastObservedAt": "2026-12-19T15:18:40+00:00",
+          "lastObservedAt": "2026-12-20T03:48:02+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-19T15:18:40+00:00",
-      "lastSuccessAt": "2026-12-19T15:18:40+00:00",
+      "checkedAt": "2026-12-20T03:48:02+00:00",
+      "lastSuccessAt": "2026-12-20T03:48:02+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-20T03:18:40.295025+00:00",
+      "nextAttemptAt": "2026-12-20T15:48:02.513131+00:00",
       "modelWatchGap": [
         "PixVerse V7",
         "Suno v6.1",
         "Suno v6.1-wild"
-      ],
-      "skipReason": "interval-cooldown"
+      ]
     },
     {
       "id": "renoise-features",
@@ -9305,7 +9304,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-20T03:17:56+00:00",
+    "checkedAt": "2026-12-20T03:48:02+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -9563,7 +9562,7 @@
         "label": "Flova",
         "term": "Flova",
         "provider": "AIHOT",
-        "lastAttemptAt": "2026-12-19T15:18:40+00:00",
+        "lastAttemptAt": "2026-12-20T03:48:02+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -9576,15 +9575,17 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-18T15:02:43+00:00",
-        "status": "unchanged",
+        "status": "unavailable",
         "lastSuccessAt": "2026-12-19T15:18:40+00:00",
-        "error": null,
-        "nextAttemptAt": "2026-12-20T03:18:40.295025+00:00",
+        "error": "HTTPError",
+        "nextAttemptAt": "2026-12-20T04:48:02.513131+00:00",
         "priority": 0,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-69c3e22d6957d74f\""
+        "etag": "W/\"v1-items-69c3e22d6957d74f\"",
+        "errorCode": "server-error",
+        "httpStatus": 522
       },
       {
         "id": "flova-aipick",
@@ -9874,7 +9875,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-19T03:03:28+00:00",
+        "lastAttemptAt": "2026-12-20T03:48:02+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -9888,9 +9889,9 @@
         },
         "countsObservedAt": "2026-12-05T02:33:14+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-19T03:03:28+00:00",
+        "lastSuccessAt": "2026-12-20T03:48:02+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-20T03:03:28.189497+00:00",
+        "nextAttemptAt": "2026-12-21T03:48:02.513131+00:00",
         "queryLaneVersion": 2,
         "etag": "W/\"v1-items-7adecd3b4fbe7696\""
       },
@@ -10716,21 +10717,23 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-20T03:17:56+00:00",
-      "nextAttemptAt": "2026-12-20T03:42:56.739035+00:00"
+      "lastSuccessAt": "2026-12-20T03:48:02+00:00",
+      "nextAttemptAt": "2026-12-20T04:13:02.513131+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 0,
-        "error": null,
+        "consecutiveFailures": 1,
+        "error": "HTTPError",
         "lastSuccessAt": "2026-12-20T03:17:56+00:00",
-        "nextAttemptAt": "2026-12-20T03:42:56.739035+00:00"
+        "nextAttemptAt": "2026-12-20T04:48:02.513131+00:00",
+        "errorCode": "server-error",
+        "httpStatus": 522
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-20T03:17:56+00:00",
-        "nextAttemptAt": "2026-12-20T03:42:56.739035+00:00"
+        "lastSuccessAt": "2026-12-20T03:48:02+00:00",
+        "nextAttemptAt": "2026-12-20T04:13:02.513131+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -21683,7 +21686,7 @@
   ],
   "summary": {
     "configuredSources": 45,
-    "successfulThisRun": 0,
+    "successfulThisRun": 1,
     "baselineSources": 26,
     "listedModels": 0,
     "reviewedObservations": 48
@@ -21692,11 +21695,12 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 4,
-      "interval-cooldown": 24,
+      "interval-cooldown": 23,
       "navigation-only": 14,
+      "read-success": 1,
       "source-circuit-open": 3
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -21705,13 +21709,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-20T03:18:07+00:00",
+    "checkedAt": "2026-12-20T03:48:20+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-19T23:47:36+00:00",
-        "itemsValidatedAt": "2026-12-20T03:17:37+00:00",
+        "itemsValidatedAt": "2026-12-20T03:47:35+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -21719,8 +21723,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-20T03:17:37+00:00",
-        "itemsValidatedAt": "2026-12-20T03:17:37+00:00",
+        "fetchedAt": "2026-12-20T03:47:35+00:00",
+        "itemsValidatedAt": "2026-12-20T03:47:35+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -21960,10 +21964,10 @@
         "freshOfficialReads": 3,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
         "gaps": [
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
@@ -22025,11 +22029,11 @@
         "freshOfficialReads": 0,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
-          "AIPick"
+          "AIHOT"
         ],
         "gaps": [
           "official-source-missing",
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
@@ -22039,10 +22043,10 @@
         "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT"
+          "AIHOT",
+          "AIPick"
         ],
         "gaps": [
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       }
