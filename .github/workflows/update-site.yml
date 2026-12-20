@@ -206,6 +206,16 @@ jobs:
           RADAR_SUMMARY_API_KEY: ${{ secrets.RADAR_SUMMARY_API_KEY }}
         run: python scripts/collect_semantic_summaries.py
 
+      - name: Optional model strengths from official release pages
+        if: steps.plan.outputs.collect == 'true'
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          RADAR_SUMMARY_ENABLED: ${{ vars.RADAR_SUMMARY_ENABLED }}
+          RADAR_SUMMARY_MODEL: ${{ vars.RADAR_SUMMARY_MODEL }}
+          RADAR_SUMMARY_API_KEY: ${{ secrets.RADAR_SUMMARY_API_KEY }}
+        run: python scripts/collect_model_strengths.py
+
       - name: Optional daily opportunity cards (new model to Renoise feature)
         if: steps.plan.outputs.collect == 'true'
         continue-on-error: true
