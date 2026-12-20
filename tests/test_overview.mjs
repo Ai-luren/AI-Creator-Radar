@@ -2158,3 +2158,14 @@ test('competitor rows without a Chinese summary fall back to the original title,
  assert.equal(run("followZh({featureName:'Meet Higgsfield Anime Studio: Short Story to Anime Video',updateType:'product-release'})"),'');
  assert.doesNotMatch(fs.readFileSync(path.join(root,'site/creator-intel.js'),'utf8'),/暂无中文说明/);
 });
+
+test('the same launch from a blog post and a changelog entry is one competitor item',async()=>{
+ const {run}=setup();await run('loadAllForTests()');
+ const rows=JSON.parse(run(`JSON.stringify(followEvents({sources:[{id:'hb',vendor:'Higgsfield'},{id:'hc',vendor:'Higgsfield'}],events:[
+  {sourceId:'hb',featureName:'Meet Higgsfield Anime Studio: Short Story to Anime Video',semanticTitleZh:'推出 Higgsfield Anime Studio：把短故事变成动漫视频',publisherCalendarDay:'2026-12-19',sourceUrl:'https://higgsfield.ai/blog/anime'},
+  {sourceId:'hc',featureName:'Anime Studio',semanticSummaryZh:'Higgsfield推出的Anime Studio工具支持根据脚本、漫画或创意生成3至45秒的带声音动画视频。',publisherCalendarDay:'2026-12-19',sourceUrl:'https://higgsfield.ai/changelog'},
+  {sourceId:'hc',featureName:'Canvas',publisherCalendarDay:'2026-12-19'},{sourceId:'hc',featureName:'Canvas templates',publisherCalendarDay:'2026-12-19'}]},null,7,Date.parse('2026-12-20T00:00:00Z')))`));
+ const anime=rows.filter(r=>/anime/i.test(r.name));
+ assert.equal(anime.length,1);assert.match(anime[0].note,/3至45秒/);assert.equal(anime[0].url,'https://higgsfield.ai/changelog');
+ assert.equal(rows.filter(r=>/canvas/i.test(r.name)).length,2,'short names are never merged');
+});
