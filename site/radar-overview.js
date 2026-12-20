@@ -279,7 +279,7 @@ function isLocalAihot(){return location.protocol==='http:'&&/^(localhost|127\.0\
 var briefSeen;
 function briefPrev(){if(briefSeen==null)try{var t=chinaDay(Date.now()),v=JSON.parse(localStorage.getItem('radarBrief')||'{}');if(v.last!==t){v.prev=v.last;v.last=t;localStorage.setItem('radarBrief',JSON.stringify(v))}briefSeen=v.prev||''}catch(e){briefSeen=''}return briefSeen}
 function briefPage(now){
- var t=now||Date.now(),prev=briefPrev(),win=function(d){return d<3?'今天和昨天':'近 7 天（这两天没有）'};
+ var t=now||Date.now(),prev=briefPrev(),win=function(d){return d<3?'今天和昨天':'近 '+d+' 天（这两天没有）'};
  var block=function(title,meta,inner,view,none){return '<section class="topic-section brief-block"><h2>'+esc(title)+' <small>'+esc(meta)+'</small>'+(view?'<button type="button" class="text-link" data-view="'+view+'">查看全部 →</button>':'')+'</h2>'+(inner||empty(none))+'</section>'};
  var week=followEvents(state.appUpdates,state.modelReleaseData,7,t).filter(function(x){return x.recent&&followBrands.includes(x.brand)&&matches(x.brand+' '+x.name+' '+x.note)});
  // Items without an official date only show when we first saw them, so they never sit under today or yesterday.
@@ -308,4 +308,4 @@ function competitorFollowPage(now){
  var seen=all.filter(function(x){return x.recent&&x.observed&&shown.includes(x.brand)});
  return pageHead('竞品功能','各家最近在做什么','<span>近 '+days+' 天 · '+total+' 条官方记录</span>')+followWindowSelect()+nav+body+(quiet.length?'<p class="page-desc">近 '+days+' 天没有官方记录：'+esc(quiet.join('、'))+'</p>':'')+briefSeenBlock(seen)+'<p class="page-desc">每家完整历史见 <button type="button" class="text-link" data-view="topics">厂商发展史</button>。</p>';
 }
-function briefSeenBlock(seen){return seen.length?'<details class="topic-section brief-block"><summary>新发现的入口 <small>'+seen.length+' 条 · 官方没标日期，日期是首次看到的那天</small></summary><ul class="bl">'+seen.map(function(x){return briefLi(0,x.brand,briefTitle(x),x.url,x.day.slice(5))}).join('')+'</ul></details>':''}
+function briefList(rows,n){if(rows.length<n+2)n=rows.length;return rows.length?'<ul class="bl">'+rows.slice(0,n).join('')+'</ul>'+(rows.length>n?'<details class="more"><summary>其余 '+(rows.length-n)+' 条</summary><ul class="bl">'+rows.slice(n).join('')+'</ul></details>':''):''}
