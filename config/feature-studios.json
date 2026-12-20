@@ -250,7 +250,7 @@
     {
       "id": "anime-studio",
       "name": "Anime 工作室",
-      "pitch": "短故事 → 指定画风的动漫成片；新动漫向视频模型上线时第一时间包装。",
+      "pitch": "短故事、剧本或漫画 → 动漫成片；新的动漫向视频模型上线时值得关注。",
       "surfaces": [
         "canvas",
         "cutting-room"
@@ -307,15 +307,41 @@
       "competitorRefs": [
         {
           "brand": "Higgsfield",
-          "feature": "Anime Studio（短故事到动漫视频）",
+          "feature": "Anime Studio：剧本/漫画 → 3–45 秒 1080p 有声动漫，31 种画风，类型 Fight/Romance/Family/Thriller，可调节奏与帧率",
           "url": "https://higgsfield.ai/blog/meet-higgsfield-anime-studio",
-          "observedOn": "2026-12-19"
+          "observedOn": "2026-12-20"
         },
         {
           "brand": "TapNow",
           "feature": "Animation Studio",
           "url": "https://app.tapnow.media/home/app-store?detail=skill&name=animation-studio",
           "observedOn": "2026-12-18"
+        }
+      ],
+      "modelHints": [
+        {
+          "modelFamilyId": "kling",
+          "versionPattern": "4\\.5",
+          "hook": "anime",
+          "label": "Higgsfield Arena 动画榜第一",
+          "note": "Kling 4.5 Preview 于 2026-12-14 首次进入 Higgsfield Arena 视频榜 Animation 类目即排第一（1174 分、盲测胜率 72.7%，领先第二名 HappyWan 81 分，之后报道为 1223 分 / 80.4%）；Higgsfield 官方把它主打为 anime、2D 与风格化 3D 动画，单次最长 45 秒，与 Anime Studio 单段 3–45 秒上限一致（Anime Studio 博客未写明底层模型）。",
+          "evidence": [
+            {
+              "title": "Kling 4.5 Preview 登顶 Higgsfield Arena Animation 榜",
+              "url": "https://alphasignal.ai/news/kuaishou-s-kling-4-5-tops-animation-leaderboard-beating-every-rival-by-81-points",
+              "day": "2026-12-14"
+            },
+            {
+              "title": "Higgsfield 官方：Kling 4.5 Preview 上线，主打 anime / 2D / 风格化 3D",
+              "url": "https://x.com/higgsfield/status/2132490420454326661",
+              "day": "2026-12-14"
+            },
+            {
+              "title": "Higgsfield 博客：Kling 4.5 New Benchmark for AI Animation",
+              "url": "https://higgsfield.ai/@higgsfield.studio/blogs/kling-4-5-anime-claude",
+              "day": "2026-12-14"
+            }
+          ]
         }
       ]
     },
