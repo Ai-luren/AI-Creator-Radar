@@ -184,6 +184,27 @@ class JimengOfficialChangelogTests(unittest.TestCase):
             ("2026-11-13", "画布支持多选"),
         ])
 
+    def test_jimeng_tutorial_navigation_lists_official_manuals(self):
+        page = """<main><h1>即梦 AI 教程中心</h1><a href="#motion-studio">动效工作室</a>
+        <a href="/tutorials/motion-studio">即梦动效工作室使用手册</a>
+        <a href="/tutorials/comic-studio">即梦｜漫画工作室产品介绍</a>
+        <a href="/tutorials/drama-studio/director">即梦短剧导演台使用手册</a>
+        <a href="/tutorials/canvas-cli">即梦画布 CLI 使用指南</a>
+        <a href="/tutorials/seedance-2-5-whitebox">即梦 Seedance 2.5 白模渲染插件使用手册</a>
+        <a href="/tutorials/changelog">即梦网页版更新日志</a><a href="/tutorials/x">← 上一篇</a>
+        <a href="https://evil.example/tutorials/a">外链</a><p>更新日志</p></main>"""
+        source = {"id": "jimeng-tutorial-nav", "url": "https://jimeng.jianying.com/tutorials"}
+        rows = {r["featureName"]: (r["productArea"], r["featureUrl"]) for r in parsers.parse_product_surface(page, source).values()}
+        self.assertEqual(rows, {
+            "即梦动效工作室使用手册": ("官方教程 · 工作室", "https://jimeng.jianying.com/tutorials/motion-studio"),
+            "即梦｜漫画工作室产品介绍": ("官方教程 · 工作室", "https://jimeng.jianying.com/tutorials/comic-studio"),
+            "即梦短剧导演台使用手册": ("官方教程 · 短剧工作室", "https://jimeng.jianying.com/tutorials/drama-studio/director"),
+            "即梦画布 CLI 使用指南": ("官方教程 · CLI / Agent", "https://jimeng.jianying.com/tutorials/canvas-cli"),
+            "即梦 Seedance 2.5 白模渲染插件使用手册": ("官方教程 · 插件 / 技能", "https://jimeng.jianying.com/tutorials/seedance-2-5-whitebox"),
+        })
+        with self.assertRaisesRegex(ValueError, "not readable"):
+            parsers.parse_product_surface("<p>登录</p>", source)
+
     def test_jimeng_source_is_configured_as_dated_changelog(self):
         import json
         cfg = json.loads((ROOT / "config/app-update-sources.json").read_text())
