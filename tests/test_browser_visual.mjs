@@ -212,7 +212,7 @@ try{
    assert.equal(result.pending,0,'internal pending lead does not render');
    assert.equal(result.verified,0,'pending lead cannot enter the verified event section');
    assert.doesNotMatch(result.text,/待核验|Seed Audio 1.5/);
-   assert.match(result.text,/最近 7 天没有符合当前筛选的已核实模型动态/);
+   assert.match(result.text,/最近 14 天没有符合当前筛选的已核实模型动态/);
   });
   await check('verified preview preserves limited access',async()=>{
    await page.goto(base+'?view=today',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
@@ -229,7 +229,7 @@ try{
    // This scenario asserts a specific historical product observation stays inside the 7-day window.
    await page.clock.setFixedTime(new Date('2026-12-03T14:00:00+08:00'));
    await page.goto(base+'?view=today',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
-   if(viewport.width<761){assert.equal(await page.locator('[data-release-category-select]').isVisible(),true);await page.locator('[data-release-category-select]').selectOption('video');assert.equal(await page.evaluate(()=>state.releaseCategory),'video');await page.locator('[data-release-category-select]').selectOption('all')}assert.deepEqual(await page.locator('[data-release-mode]').evaluateAll(els=>els.map(el=>el.dataset.releaseMode)),['confirmed','apps']);await page.locator('[data-release-window]').selectOption('7');assert.equal(await page.evaluate(()=>state.releaseWindow),'7');
+   if(viewport.width<761){assert.equal(await page.locator('[data-release-category-select]').isVisible(),true);await page.locator('[data-release-category-select]').selectOption('video');assert.equal(await page.evaluate(()=>state.releaseCategory),'video');await page.locator('[data-release-category-select]').selectOption('all')}assert.deepEqual(await page.locator('[data-release-mode]').evaluateAll(els=>els.map(el=>el.dataset.releaseMode)),['confirmed','apps']);await page.locator('[data-release-window]').selectOption('14');assert.equal(await page.evaluate(()=>state.releaseWindow),'14');
    await page.locator('[data-release-sort-select]').selectOption('date');assert.equal(await page.evaluate(()=>state.releaseSort),'date');
    await page.screenshot({path:path.join(out,label+'-release-controls.png')});
    await page.goto(base+'?view=today&status=pending',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
@@ -238,18 +238,18 @@ try{
    assert.ok(await page.evaluate(()=>Array.isArray(state.modelReleaseData.pending)),'internal queue retained even when empty');
    await page.goto(base+'?view=today&status=announcements&days=3',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    assert.equal(await page.evaluate(()=>state.releaseMode),'confirmed');
-   assert.equal(await page.evaluate(()=>state.releaseWindow),'7');
+   assert.equal(await page.evaluate(()=>state.releaseWindow),'14');
    assert.equal(await page.locator('.release-review-label,[data-release-mode="announcements"]').count(),0);
    assert.equal(await page.evaluate(()=>Boolean(dataSettled.announcements)),false);
    await page.locator('[data-release-mode="apps"]').click();await page.waitForFunction(()=>state.dataReady&&state.appUpdates);
    assert.equal(await page.locator('[data-release-mode="apps"]').getAttribute('aria-pressed'),'true');
    assert.ok(new URL(page.url()).searchParams.get('status')==='apps');
    assert.equal(await page.locator('[data-release-window]').isVisible(),true);
-   assert.equal(await page.locator('[data-release-window]').inputValue(),'7');
+   assert.equal(await page.locator('[data-release-window]').inputValue(),'14');
    await page.locator('[data-release-window]').selectOption('30');
    assert.equal(await page.evaluate(()=>state.releaseWindow),'30');
-   await page.locator('[data-release-window]').selectOption('7');
-   assert.equal(await page.evaluate(()=>state.releaseWindow),'7');
+   await page.locator('[data-release-window]').selectOption('14');
+   assert.equal(await page.evaluate(()=>state.releaseWindow),'14');
    assert.ok(await page.evaluate(()=>Array.from(document.querySelectorAll('.source-health-row a')).filter(a=>a.textContent.includes(' · AIHOT')).every(a=>new URL(a.href).hostname==='aihot.news')));
    await page.locator('details.source-health').filter({has:page.locator('summary',{hasText:'数据与信源诊断'})}).locator(':scope > summary').click();
    assert.equal(await page.getByRole('link',{name:'官方更新日志 ↗',exact:true}).and(page.locator('a[href="https://bytedance.larkoffice.com/wiki/QxMCwlqmhisbwhklwPLctMyNncb"]')).count(),1,'即梦官方更新日志入口必须唯一');

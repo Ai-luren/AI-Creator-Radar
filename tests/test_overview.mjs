@@ -268,7 +268,7 @@ test('overview exposes all modules without duplicating raw daily feeds',async()=
 });
 
 test('release range and order persist in route',async()=>{
- const {run,node}=setup({query:'?view=today&days=7&sort=date'});await run('loadAllForTests()');assert.equal(run('state.releaseWindow'),'7');assert.equal(run('state.releaseSort'),'date');assert.match(node('content').innerHTML,/data-release-window/);
+ const {run,node}=setup({query:'?view=today&days=14&sort=date'});await run('loadAllForTests()');assert.equal(run('state.releaseWindow'),'14');assert.equal(run('state.releaseSort'),'date');assert.match(node('content').innerHTML,/data-release-window/);
 });
 
 test('briefing category and practice links keep full resources accessible',async()=>{
@@ -625,7 +625,7 @@ test('platform coverage displays measured originals, hot mentions and unexecuted
 
 
 test('recent release view defaults to seven days in reverse publication order',async()=>{
- const {run}=setup({query:'?view=today'});await run('loadAllForTests()');assert.equal(run('state.releaseWindow'),'7');assert.equal(run('state.releaseSort'),'date');
+ const {run}=setup({query:'?view=today'});await run('loadAllForTests()');assert.equal(run('state.releaseWindow'),'14');assert.equal(run('state.releaseSort'),'date');
 });
 
  test('product updates use publisher dates instead of fresh observation clocks and preserve provider links',async()=>{const {run,node}=setup({query:'?view=today&status=apps&days=7',now:'2026-11-28T12:00:00+08:00'});await run('loadAllForTests()');run(`state.appUpdates={events:[{featureName:'Old imported feature',publisherCalendarDay:'2026-11-01',claimType:'first-party-product-changelog',observedAt:'2026-11-28T00:00:00Z',sourceUrl:'https://example.com/old'},{featureName:'Newer publisher feature',publisherCalendarDay:'2026-11-27',claimType:'first-party-product-changelog',observedAt:'2026-11-27T00:00:00Z',sourceUrl:'https://example.com/new'},{featureName:'Earlier publisher feature',publisherCalendarDay:'2026-11-24',claimType:'first-party-product-changelog',observedAt:'2026-11-28T01:00:00Z',sourceUrl:'https://example.com/earlier'},{modelName:'Undated visible model',observedAt:'2026-11-28T00:00:00Z',sourceUrl:'https://example.com/model'}],targetedDiscovery:{queries:[{label:'Higgsfield',term:'Higgsfield',provider:'AIHOT'},{label:'Higgsfield',term:'Higgsfield',provider:'AIPick'}]}};render()`);let out=node('content').innerHTML;assert.doesNotMatch(out,/Old imported feature/);assert.ok(out.indexOf('Newer publisher feature')<out.indexOf('Earlier publisher feature'));assert.match(out,/日期待确认的近期自动观察/);assert.match(out,/观察时间 · 非发布日期/);assert.match(out,/https:\/\/aihot\.news\/api\/v1\/items[^"]*q=Higgsfield[^"]*"[^>]*>Higgsfield · AIHOT/);assert.match(out,/https:\/\/aipick\.news\/api\/v1\/items[^"]*q=Higgsfield[^"]*"[^>]*>Higgsfield · AIPick/);run("state.releaseWindow='30';render()");assert.match(node('content').innerHTML,/Old imported feature/);});
@@ -1268,7 +1268,7 @@ test('competitor card freshness is source coverage, not event or availability co
 
 test('legacy 3-day announcement URLs converge on seven-day model dynamics',async()=>{
  const {run,node}=setup({query:'?view=today&days=3&status=announcements',now:'2026-11-29T12:00:00+08:00'});await run('loadAllForTests()');
- assert.equal(run('state.releaseWindow'),'7');assert.equal(run('state.releaseMode'),'confirmed');assert.match(node('content').innerHTML,/模型动态/);
+ assert.equal(run('state.releaseWindow'),'14');assert.equal(run('state.releaseMode'),'confirmed');assert.match(node('content').innerHTML,/模型动态/);
  assert.doesNotMatch(node('content').innerHTML,/data-release-mode="announcements"|<option value="3"/);
  assert.equal(run("currentChronicleTopics().some(t=>t.id==='product-gemini')"),false);assert.equal(run("currentChronicleTopics().some(t=>t.id==='google')"),true);
  run("setView('overview')");assert.match(node('content').innerHTML,/今日研究入口|竞品功能与工作流/);
@@ -2177,4 +2177,14 @@ test('brief blocks show up to ten rows before folding, never fold a single lefto
  assert.doesNotMatch(juya(9),/其余/);assert.match(juya(9),/早报条目 8/);
  assert.doesNotMatch(juya(10),/其余/);
  assert.match(juya(12),/其余 4 条/);
+});
+
+test('model cards show official strengths read from the release page, hand-written readings win',async()=>{
+ const {run,node}=setup({query:'?view=fresh',now:'2026-12-20T05:00:00Z'});await run('loadAllForTests()');
+ run(`state.releaseWindow='14';state.modelReleases=[{modelName:'Midjourney V9',vendor:'Midjourney',category:'image',publishedAt:'2026-12-09',summary:'成为默认图像模型。',url:'https://example.com/mj',evidenceType:'official-release',verifiedAt:'x',strength:{tags:['文字渲染','高分辨率'],bestFor:'适合做带文字的海报和高清大图。'}},{modelName:'Kling 4.5 Preview',vendor:'快手',category:'video',publishedAt:'2026-12-14',summary:'s',url:'https://example.com/k',strength:{tags:['写实质感'],bestFor:'适合做写实广告。'}}];state.modelReleaseData={items:state.modelReleases};render()`);
+ const out=node('content').innerHTML;
+ assert.match(out,/Midjourney V9/,'12 days old is inside the default 14-day window');
+ assert.match(out,/文字渲染/);assert.match(out,/适合：做带文字的海报和高清大图。/);
+ assert.match(out,/动漫短片、连续动作分镜/,'hand-written Kling reading stays');assert.doesNotMatch(out,/写实广告/);
+ assert.doesNotMatch(out,/近 7 天/);assert.match(out,/近 14 天/);
 });

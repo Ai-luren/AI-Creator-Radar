@@ -304,6 +304,13 @@ def build(today: date) -> dict:
         reading=cached_model_reading(row,updates,reading_cache)
         if reading:
             row["readingSummaryZh"]=reading
+    # What the model is good at: tags and a line read from the official page by collect_model_strengths.py.
+    strengths_path=MODELS.parent / "model-strengths.json"
+    strengths=(json.loads(strengths_path.read_text(encoding="utf-8")).get("items") or {}) if strengths_path.exists() else {}
+    for row in items:
+        s=strengths.get(row["id"]) or {}
+        if s.get("tags") and s.get("bestFor") and s.get("source")==row["url"] and s.get("modelName")==row["modelName"]:
+            row["strength"]={"tags":s["tags"][:4],"bestFor":s["bestFor"]}
     updates, _ = reconcile_candidate_dates(updates, resolution)
     recovered = [p for p in candidate_rows(resolution) if not any(
         u.get("official") is True and u.get("modelId") == p["modelId"]

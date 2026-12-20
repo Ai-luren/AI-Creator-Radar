@@ -357,7 +357,7 @@ async function readCreatorSources(mode,term,request){
 }
 
 
-function followWindowSelect(){var w=state.releaseWindow==='30'?'30':'7';return '<label class="compact-select">范围<select data-release-window aria-label="时间范围"><option value="7" '+(w==='7'?'selected':'')+'>近 7 天</option><option value="30" '+(w==='30'?'selected':'')+'>近 30 天</option></select></label>'}
+function followWindowSelect(){var w=state.releaseWindow==='30'?'30':'14';return '<label class="compact-select">范围<select data-release-window aria-label="时间范围"><option value="14" '+(w==='14'?'selected':'')+'>近 14 天</option><option value="30" '+(w==='30'?'selected':'')+'>近 30 天</option></select></label>'}
 function followKinds(text){return [['视频',/视频|video|镜头|运镜|分镜|seedance|kling|可灵|veo|pixverse|happywan|magi/i],['图片',/图片|图像|image|生图|seedream|banana|midjourney|flux/i],['音频',/音频|音效|配音|声音|语音|音乐|audio|voice|music|sfx|tts/i],['3D',/3D|白模|建模/i],['Agent',/agent|skill|mcp|cli|插件|智能体/i]].filter(function(p){return p[1].test(text)}).map(function(p){return p[0]})}
 var followLiteral={'Skill is introduced':'推出 Skill 功能','Manual editing opened up across the project':'全项目可手动编辑','All-new four-panel workspace':'全新的四栏工作区','One-click migration for older projects':'旧项目可一键迁移','Choose media before signing in':'登录前可选素材','Turn a sample into a 4K final':'样片可出 4K 成片','Sign in with Apple':'支持 Apple 登录','Standalone video subtitle removal':'独立视频去字幕工具','Standalone video color grading':'独立视频调色工具','Standalone video extender':'独立视频延长工具','Personal model prices for subscribers':'订阅者可见个人模型价格','Multilingual Skill sharing':'Skill 分享支持多语言','Choose credit deduction order':'可选积分扣除顺序','Flova for Agents inspiration page update':'Agents 灵感页更新','Changes to chat model and allowance settings':'对话模型与额度设置有调整'};
 function followZh(e){
@@ -390,7 +390,7 @@ function followCard(x,meta){return '<article class="release-card"><div class="re
 function followSection(id,title,cards,emptyText){var first=cards.slice(0,8),rest=cards.slice(8);return '<section class="topic-section" id="'+id+'"><h2>'+esc(title)+' <small>'+cards.length+' 条</small></h2>'+(cards.length?'<div class="release-grid">'+first.join('')+'</div>'+(rest.length?'<details><summary>其余 '+rest.length+' 条</summary><div class="release-grid">'+rest.join('')+'</div></details>':''):empty(emptyText))+'</section>'}
 var followBrands=['Higgsfield','LibTV','TapNow','OiiOii','Flova','Renoise','即梦'];
 function competitorFollowPage(now){
- var days=state.releaseWindow==='30'?30:7,rows=followEvents(state.appUpdates,state.modelReleaseData,days,now).filter(function(x){return matches(x.brand+' '+x.name+' '+x.note+' '+x.area)});
+ var days=state.releaseWindow==='30'?30:14,rows=followEvents(state.appUpdates,state.modelReleaseData,days,now).filter(function(x){return matches(x.brand+' '+x.name+' '+x.note+' '+x.area)});
  var brands=followBrands;rows=rows.filter(function(x){return brands.includes(x.brand)});
  var all=rows;rows=all.filter(function(x){return x.recent});var count=function(b){return rows.filter(function(x){return x.brand===b}).length};
  var item=function(x){var kinds=followKinds(x.name+' '+x.area);return followCard(x,'<span class="pill blue">'+esc(x.type)+'</span>'+kinds.map(function(k){return '<span class="pill">'+k+'</span>'}).join(''))};
@@ -407,9 +407,9 @@ function freshRows(days,now){
  return {rows:rows,also:also,watch:watch,groups:groups};
 }
 function modelFollowPage(now){
- var days=state.releaseWindow==='30'?30:7,strength={};if(typeof overviewStrengths==='function')overviewStrengths().forEach(function(r){strength[r[0]]=r});
+ var days=state.releaseWindow==='30'?30:14,strength={};if(typeof overviewStrengths==='function')overviewStrengths().forEach(function(r){strength[r[0]]=r});
  var f=freshRows(days,now),rows=f.rows,also=f.also,watch=f.watch,groups=f.groups;
- var card=function(x){var s=strength[x.modelName];return followCard({day:chinaDay(x.publishedAt),name:[x.modelName].concat(also[x.modelName]||[]).join(' / '),note:s?s[2]:x.summary,fit:s&&s[3]?'适合：'+s[3]:x.access,url:s?s[4]:x.url,link:s?s[5]:'官方发布'},'<small class="release-vendor">'+esc(x.vendor||'')+'</small>'+(x.stage?'<span class="pill">'+esc(releaseStageLabel(x.stage))+'</span>':'')+(x.verificationMethod==='automatic-single-official'?'<span class="pill">官方单源</span>':'')+(s?s[1].map(function(t){return '<span class="pill blue">'+esc(t)+'</span>'}).join(''):''))};
+ var card=function(x){var s=strength[x.modelName],g=x.strength;if(!s&&g&&g.tags)s=[x.modelName,g.tags,x.summary,g.bestFor.replace(/^适合[：:]?/,''),x.url,'官方发布'];return followCard({day:chinaDay(x.publishedAt),name:[x.modelName].concat(also[x.modelName]||[]).join(' / '),note:s?s[2]:x.summary,fit:s&&s[3]?'适合：'+s[3]:x.access,url:s?s[4]:x.url,link:s?s[5]:'官方发布'},'<small class="release-vendor">'+esc(x.vendor||'')+'</small>'+(x.stage?'<span class="pill">'+esc(releaseStageLabel(x.stage))+'</span>':'')+(x.verificationMethod==='automatic-single-official'?'<span class="pill">官方单源</span>':'')+(s?s[1].map(function(t){return '<span class="pill blue">'+esc(t)+'</span>'}).join(''):''))};
  var cat=groups.some(function(g){return g[0]===state.releaseCategory})?state.releaseCategory:'all';
  var nav='<div class="tabs" role="group" aria-label="模型类别">'+[['all','全部 '+rows.length]].concat(groups.map(function(g){return [g[0],g[1]+' '+rows.filter(function(x){return categoryFilter(x,g[0])}).length]})).map(function(t){return '<button type="button" class="tab '+(cat===t[0]?'active':'')+'" aria-pressed="'+(cat===t[0])+'" data-release-cat="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>';
  var t=now||Date.now(),label=(groups.find(function(g){return g[0]===cat})||[])[1];
@@ -420,11 +420,11 @@ function modelFollowPage(now){
 var briefSeen;
 function briefPrev(){if(briefSeen==null)try{var t=chinaDay(Date.now()),v=JSON.parse(localStorage.getItem('radarBrief')||'{}');if(v.last!==t){v.prev=v.last;v.last=t;localStorage.setItem('radarBrief',JSON.stringify(v))}briefSeen=v.prev||''}catch(e){briefSeen=''}return briefSeen}
 function briefPage(now){
- var t=now||Date.now(),prev=briefPrev(),win=function(d){return d<3?'今天和昨天':'近 7 天（这两天没有）'};
+ var t=now||Date.now(),prev=briefPrev(),win=function(d){return d<3?'今天和昨天':'近 14 天（这两天没有）'};
  var row=function(fresh,label,text,url,extra){return '<li>'+(fresh?'<span class="pill blue">新</span>':'')+'<b>'+esc(label)+'</b>'+(safeUrl(url)==='#'?'<span>'+esc(text)+'</span>':'<a href="'+safeUrl(url)+'" target="_blank" rel="noopener noreferrer">'+esc(text)+'</a>')+(extra?'<small>'+esc(extra)+'</small>':'')+'</li>'};
  var block=function(title,meta,rows,view,none){var n=rows.length>10?8:10;return '<section class="topic-section brief-block"><h2>'+esc(title)+' <small>'+esc(meta)+'</small>'+(view?'<button type="button" class="text-link" data-view="'+view+'">查看全部 →</button>':'')+'</h2>'+(rows.length?'<ul class="bl">'+rows.slice(0,n).join('')+'</ul>'+(rows.length>n?'<details><summary>其余 '+(rows.length-n)+' 条</summary><ul class="bl">'+rows.slice(n).join('')+'</ul></details>':''):empty(none))+'</section>'};
  var comp=function(d){return followEvents(state.appUpdates,state.modelReleaseData,d,t).filter(function(x){return x.recent&&followBrands.includes(x.brand)&&matches(x.brand+' '+x.name+' '+x.note)})},cd=2,c=comp(2);if(!c.length){cd=7;c=comp(7)}
- var md=2,f=freshRows(2,t);if(!f.rows.length){md=7;f=freshRows(7,t)}
+ var md=2,f=freshRows(2,t);if(!f.rows.length){md=14;f=freshRows(14,t)}
  var news=[['AIHOT 日报',state.aihotDaily],['橘鸦早报',state.juyaDaily]].map(function(n){var d=n[1]||{};return [n[0],d.fetchedAt,(d.items||[]).filter(function(x){return x.title&&matches(x.title+' '+(x.summary||''))})]}),total=news[0][2].length+news[1][2].length;
  return pageHead('今日速览',chinaDay(t)+' · 竞品、模型和 AI 资讯一屏看完','<span>竞品 '+c.length+' · 模型 '+f.rows.length+' · 资讯 '+total+'</span>')
   +block('竞品动态',win(cd),c.map(function(x){return row(prev&&x.day>=prev,x.brand,x.note||x.name,x.url,x.day+(x.observed?' 观察到':''))}),'follow','这几天没有读到竞品官方记录')
