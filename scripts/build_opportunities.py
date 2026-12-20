@@ -124,6 +124,45 @@ def competitor_signals(releases: dict, events: list, brand_of: dict, row: dict, 
     return unique[:4]
 
 
+TREND_DAYS = 30
+TREND_MIN_BRANDS = 2
+
+
+def feature_trends(events: list, brand_of: dict, studios_doc: dict, today: date) -> list:
+    """Same kind of feature shipped by >=2 competitors within TREND_DAYS (first-party records only).
+
+    Facts first (who shipped what, when, with links), Renoise status, then one optional suggestion.
+    """
+    start = today - timedelta(days=TREND_DAYS - 1)
+    names = {s["id"]: s["name"] for s in studios_doc.get("studios", [])}
+    out = []
+    for trend in studios_doc.get("trends", []):
+        pattern = re.compile(trend["pattern"], re.I)
+        hits, renoise = {}, []
+        for event in events:
+            if not str(event.get("claimType", "")).startswith("first-party") or not pattern.search(event.get("featureName", "")):
+                continue
+            d = day_of(event.get("releaseDate") or event.get("videoPublishedAt") or event.get("observedAt"))
+            url = event.get("sourceUrl") or event.get("featureUrl")
+            if not d or not start <= d <= today or not str(url or "").startswith("https://"):
+                continue
+            hit = {"title": event.get("featureName", "")[:120], "url": url, "day": d.isoformat()}
+            if is_renoise(event.get("sourceId")):
+                renoise.append(hit)
+                continue
+            brand = brand_of.get(event.get("sourceId"))
+            if brand and (brand not in hits or hits[brand]["day"] < hit["day"]):
+                hits[brand] = dict(hit, brand=brand)
+        if len(hits) < TREND_MIN_BRANDS:
+            continue
+        brands = sorted(hits.values(), key=lambda h: h["day"], reverse=True)
+        out.append({"id": trend["id"], "name": trend["name"], "brandCount": len(brands), "lastDay": brands[0]["day"],
+                    "competitors": brands[:6], "renoise": sorted(renoise, key=lambda h: h["day"], reverse=True)[:3],
+                    "renoiseLevel": "feature" if renoise else "none", "suggestion": trend.get("suggestion", ""),
+                    "studio": names.get(trend.get("studioId"), "")})
+    return sorted(out, key=lambda t: (t["renoiseLevel"] == "none", t["brandCount"], t["lastDay"]), reverse=True)
+
+
 def studios_for_category(studios_doc: dict, category) -> list:
     """Fallback when no studio names this family: studios whose chain uses its category."""
     cats = {"tts": {"tts", "audio"}, "music": {"music", "audio"}, "audio": {"audio", "tts", "music"}}.get(category, {category})
@@ -342,6 +381,7 @@ def main() -> int:
     studios_doc = load_studios()
     cards = build_cards(releases, read_json(data / "app-updates.json", {}), read_json(data / "models.json", []),
                         studios_doc, load_topics(), brand_of, today)
+    trends = feature_trends(read_json(data / "app-updates.json", {}).get("events", []), brand_of, studios_doc, today)
     previous = read_json(OUT, {})
     provider = None
     if os.environ.get("RADAR_SUMMARY_ENABLED") == "true" and os.environ.get("RADAR_SUMMARY_API_KEY") and os.environ.get("RADAR_SUMMARY_MODEL"):
@@ -355,14 +395,15 @@ def main() -> int:
            "windowEnd": today.isoformat(), "windowDays": WINDOW_DAYS,
            "scoreGuide": {"relevance": "模型类别与创作主题命中（0-3）", "readiness": "Renoise 插件已路由此版本 3 / 同系列 2 / 无 0",
                           "competitor": "竞品已接入或上线同类 3 / 仅有同类功能对标 1 / 无 0"},
-           "llmStatus": status, "cards": cards}
+           "trendGuide": "近 " + str(TREND_DAYS) + " 天至少 " + str(TREND_MIN_BRANDS) + " 家竞品在官方渠道上线同类功能",
+           "llmStatus": status, "trends": trends, "cards": cards}
     if {k: v for k, v in doc.items() if k != "updatedAt"} == {k: v for k, v in previous.items() if k != "updatedAt"}:
         print("Opportunity cards unchanged:", len(cards))
         return 0
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, OUT)
-    print("Opportunity cards:", len(cards), "llm:", json.dumps(status, ensure_ascii=False))
+    print("Opportunity cards:", len(cards), "trends:", len(trends), "llm:", json.dumps(status, ensure_ascii=False))
     return 0
 
 

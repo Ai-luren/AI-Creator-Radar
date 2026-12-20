@@ -117,6 +117,28 @@ class CapabilityHookTests(unittest.TestCase):
         self.assertTrue(hooks[0]["evidence"] and all(e["url"].startswith("https://") for e in hooks[0]["evidence"]))
         self.assertNotIn("anime", [h["id"] for h in b.capability_hooks(dict(row, modelName="Kling 3.0"), self.doc)])
 
+    def test_feature_trend_needs_two_first_party_brands(self):
+        doc = {"studios": [{"id": "agent-editing-room", "name": "Agent 剪辑台"}],
+               "trends": [{"id": "code-to-video", "name": "代码成片", "pattern": "code.?to.?video|代码成片", "suggestion": "可考虑：代码成片", "studioId": "agent-editing-room"}]}
+        brand_of = {"libtv-home": "LibTV", "tapnow-youtube": "TapNow", "renoise-plugin": "Renoise"}
+        ev = lambda sid, name, day, claim="first-party-product-surface": {"sourceId": sid, "featureName": name, "observedAt": day + "T00:00:00Z",
+                                                                         "claimType": claim, "sourceUrl": "https://x.example/" + sid}
+        one = [ev("libtv-home", "代码成片", "2026-12-18"), ev("tapnow-youtube", "From Code to Video", "2026-12-15", "external-product-report")]
+        self.assertEqual(b.feature_trends(one, brand_of, doc, TODAY), [])
+        two = one + [ev("tapnow-youtube", "From Code to Video", "2026-12-15", "first-party-product-video"), ev("libtv-home", "代码成片", "2026-10-01")]
+        trend = b.feature_trends(two, brand_of, doc, TODAY)[0]
+        self.assertEqual((trend["brandCount"], trend["lastDay"], trend["renoiseLevel"], trend["studio"]), (2, "2026-12-18", "none", "Agent 剪辑台"))
+        self.assertEqual([c["brand"] for c in trend["competitors"]], ["LibTV", "TapNow"])
+        with_renoise = two + [ev("renoise-plugin", "Code to video skill", "2026-12-19", "first-party-plugin-release")]
+        trend = b.feature_trends(with_renoise, brand_of, doc, TODAY)[0]
+        self.assertEqual((trend["brandCount"], trend["renoiseLevel"]), (2, "feature"))
+
+    def test_shipped_trends_config_compiles(self):
+        import re as _re
+        for t in b.load_studios()["trends"]:
+            _re.compile(t["pattern"])
+            self.assertTrue(t["suggestion"].startswith("可考虑："))
+
     def test_realtime_model_is_not_treated_as_sound_effects(self):
         row = {"modelName": "GPT-Live-1.2", "category": "audio", "summary": "brings full-duplex video to ChatGPT"}
         hooks = b.capability_hooks(row, self.doc)

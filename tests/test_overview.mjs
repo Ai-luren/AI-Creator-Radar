@@ -2136,7 +2136,8 @@ test('opportunities page is self-contained, escapes data and shows no unverified
   {id:'a',modelName:'<img src=x onerror=1>',vendor:'V',category:'video',day:'2026-12-15',verification:'single-source',summary:'s',summaryZh:'中文摘要',
    suggestion:'可考虑：一键出一分钟视频',hooks:[{id:'long-duration',label:'单次最长 60 秒'}],scores:{total:9},sourceUrl:'javascript:alert(1)',
    signals:{renoiseLevel:'version',renoise:[],competitors:[{brand:'Runway',title:'t',url:'https://r.example/x',day:'2026-12-20'}]}},
-  {id:'b',modelName:'Old',vendor:'V',category:'music',day:'2026-12-16',verification:'verified',summary:'旧格式',idea:'旧点子',scores:{total:3},signals:{}}]};
+  {id:'b',modelName:'Old',vendor:'V',category:'music',day:'2026-12-16',verification:'verified',summary:'旧格式',idea:'旧点子',scores:{total:3},signals:{}}],
+  trendGuide:'近 30 天至少 2 家',trends:[{name:'代码成片 / 动效（MG）',brandCount:2,lastDay:'2026-12-18',renoise:[],suggestion:'可考虑：代码成片',studio:'Agent 剪辑台',competitors:[{brand:'LibTV',title:'代码成片',url:'https://www.libtv.com/',day:'2026-12-18'},{brand:'TapNow',title:'<b>x</b>',url:'https://y.example',day:'2026-12-15'}]}]};
  const ctx={document:{getElementById:el,addEventListener(){},querySelectorAll:()=>[]},
   fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve(data)}).finally(()=>setTimeout(resolveDone,0)),setTimeout,String,Object,Promise};
  vm.runInNewContext(script,ctx);
@@ -2147,6 +2148,7 @@ test('opportunities page is self-contained, escapes data and shows no unverified
   assert.match(out,/官方单源/);assert.match(out,/中文摘要/);assert.match(out,/可考虑：一键出一分钟视频/);
   assert.match(out,/Renoise 已接入此版本/);assert.match(out,/竞品已接入 1 家/);assert.match(out,/可考虑：旧点子/);
   assert.ok(out.indexOf('&lt;img')<out.indexOf('Old'),'sorted by score');
+  const tr=nodes.trends.innerHTML;assert.match(tr,/竞品趋势/);assert.match(tr,/2 家竞品已上线/);assert.match(tr,/Renoise 暂未见同类功能/);assert.doesNotMatch(tr,/<b>x/);
   assert.match(nodes.meta.textContent,/共 2 条/);assert.match(nodes.cats.innerHTML,/音乐 1/);
  });
 });
