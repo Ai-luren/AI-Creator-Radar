@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-20T15:29:24+00:00",
+  "checkedAt": "2026-12-20T15:59:46+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -7593,18 +7593,17 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T02:44:29+00:00",
-          "lastObservedAt": "2026-12-20T03:48:02+00:00",
+          "lastObservedAt": "2026-12-20T15:59:46+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-20T03:48:02+00:00",
-      "lastSuccessAt": "2026-12-20T03:48:02+00:00",
+      "checkedAt": "2026-12-20T15:59:46+00:00",
+      "lastSuccessAt": "2026-12-20T15:59:46+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-20T15:48:02.513131+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-21T03:59:46.856132+00:00"
     },
     {
       "id": "renoise-features",
@@ -10682,7 +10681,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-20T15:29:24+00:00",
+    "checkedAt": "2026-12-20T15:59:46+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -11804,7 +11803,7 @@
         "modelVersionId": "suno-v6-1-wild",
         "publisherCalendarDay": "2026-12-14",
         "queuedAt": "2026-12-16T04:25:36+00:00",
-        "lastAttemptAt": "2026-12-20T03:17:56+00:00",
+        "lastAttemptAt": "2026-12-20T15:59:46+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -11833,9 +11832,9 @@
         "queryLaneVersion": 3,
         "status": "unchanged",
         "etag": "W/\"v1-items-a56c55f17629be01\"",
-        "lastSuccessAt": "2026-12-20T03:17:56+00:00",
+        "lastSuccessAt": "2026-12-20T15:59:46+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-20T15:17:56.739035+00:00"
+        "nextAttemptAt": "2026-12-21T03:59:46.856132+00:00"
       },
       {
         "id": "model-watch-078b6ee63d1f6c49aed7-aihot",
@@ -11933,8 +11932,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-20T15:19:35+00:00",
-      "nextAttemptAt": "2026-12-20T15:44:35.217795+00:00"
+      "lastSuccessAt": "2026-12-20T15:59:46+00:00",
+      "nextAttemptAt": "2026-12-20T16:24:46.856132+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -11948,11 +11947,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-20T15:19:35+00:00",
-        "nextAttemptAt": "2026-12-20T15:44:35.217795+00:00"
+        "lastSuccessAt": "2026-12-20T15:59:46+00:00",
+        "nextAttemptAt": "2026-12-20T16:24:46.856132+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -12504,10 +12503,39 @@
   },
   "semanticTitleStatus": {
     "attemptDay": "2026-12-20",
-    "attempts": 1,
-    "requested": 1,
-    "accepted": 0,
-    "status": "no-valid-output"
+    "attempts": 2,
+    "requested": 27,
+    "requestedIds": [
+      "08e0b3c700d6d33c579c9771e0e2aeff5243ef3ff58ad8226aa7e5ac3d0211d7",
+      "10aa3effe3b5b1e443b3224931ecd21ee1a71b258d116dc28585d27237f78d4d",
+      "1289fd782be0072786ce037f7abe88152b61e94199fcb8346bb774bf58545609",
+      "15ec8eace06940c67f85a278d9869d27ad3bacf99db5ccd3e201a422e057158b",
+      "1dee4cc2e8471eb4626e72032002733d4a560bf3dd7dcb34dca7ff5df069725d",
+      "1e8c8023d1a4d52ce0510e9902abe06d1513b3e2142dcbc0dba62e96e21d13d0",
+      "3482ac0c7eea3af5441b06613b9f286e0264fb2fc9639e06b82dba931deaccd4",
+      "34edae73b7ffc5423607b387046ced5bcf94047e3b44bc1b557ddb1ed552cb3e",
+      "3c0b399cb6b2c6f340ef468ba40c4ef004a36795d0ef0540a94658b1c302c729",
+      "425454117b58b5b678af7d8263f362be1dbd1fa232f9b48ab7d9b98a815277c5",
+      "460fd589f0f7acd9d8dbfcbbf33efb968e673500c0041f34b42b42fad961a003",
+      "622bed6c371c693ae75aca6cb93c83e1dcebb92e42a650e2a5eddb90eb33d0e3",
+      "67b119d6717aa8a4083bb9371e135fd1e98b19beb7577b4fb8e7b68a5e543a2f",
+      "6dbaca2bd6ffc93b7d2a5d101a37def3fcaaa6f04795244816896a555c6daf26",
+      "753a7c3c200d31581a45c199e8c4d7435cf21641dab8f177ddc874acf7fdd5a7",
+      "8208c439ff0740a3243534c5be03bb446d0ed80148be7430f25f02e91cb28bfe",
+      "84a6c2008b2d90f9afdf20023c98a70c7af8bb4e779e4a34e4a3c5f66244afe0",
+      "9a9caba510751067e4c1fadba4b3924c7224542bfe5a85a7c945c9fdee51304d",
+      "9b267be4cb36cf68baa5576c5c4e0b6299a87081b87cc3d430b00c5e223738f1",
+      "a8e1924986051940e08d3414ef9e1c3c6a0d67747ae437ab61dd4dc696f22b23",
+      "af96225342f08561a92143c517a5464c98783e7b0fb0a83971972cb773c24570",
+      "b210c55de51b44c2556e5ab07887faa4b6433af6ce9fed8e06ec7d79e63df76e",
+      "bea7a585423c2f3d4767df06c0c86e6b8771ebc177216836d52849f15a28ffea",
+      "db116c22501dca4e68cbade3ec613e5279950783604f3fa23c666dabf93b7e87",
+      "f2ae2d7d31cc5abf4ead6f67cb7a4248a4b8b7c56e32096633bd729d72a35fb3",
+      "f90b9fb6c05ae9e23c69b86614e6907e1256425e7a986fcdffa1eb5b17150e80",
+      "fb41ee560e48c9b0a888dbcb0010d872cbda134efd4e98b321d4c7efe792d96d"
+    ],
+    "accepted": 25,
+    "status": "generated"
   },
   "semanticModelSummaries": {},
   "productDesignAnalysis": {
@@ -12799,7 +12827,8 @@
       "category": "app",
       "claimType": "first-party-product-changelog",
       "publisherCalendarDay": "2026-12-19",
-      "extractionMethod": "config-list-v1"
+      "extractionMethod": "config-list-v1",
+      "semanticTitleZh": "推出 Higgsfield Anime Studio：把短故事变成动漫视频"
     },
     {
       "id": "af96225342f08561a92143c517a5464c98783e7b0fb0a83971972cb773c24570",
@@ -12816,7 +12845,8 @@
       "category": "app",
       "claimType": "first-party-product-changelog",
       "publisherCalendarDay": "2026-12-18",
-      "extractionMethod": "config-list-v1"
+      "extractionMethod": "config-list-v1",
+      "semanticTitleZh": "Higgsfield 成为 OpenAI ChatGPT 营销合作伙伴"
     },
     {
       "id": "9a9caba510751067e4c1fadba4b3924c7224542bfe5a85a7c945c9fdee51304d",
@@ -12833,7 +12863,8 @@
       "category": "app",
       "claimType": "first-party-product-changelog",
       "publisherCalendarDay": "2026-12-08",
-      "extractionMethod": "config-list-v1"
+      "extractionMethod": "config-list-v1",
+      "semanticTitleZh": "推出 Higgsfield 上的 Nano Banana 3"
     },
     {
       "id": "84a6c2008b2d90f9afdf20023c98a70c7af8bb4e779e4a34e4a3c5f66244afe0",
@@ -12850,7 +12881,8 @@
       "category": "app",
       "claimType": "first-party-product-changelog",
       "publisherCalendarDay": "2026-12-03",
-      "extractionMethod": "config-list-v1"
+      "extractionMethod": "config-list-v1",
+      "semanticTitleZh": "推出 Higgsfield Isekai：把照片变成动漫礼物"
     },
     {
       "id": "1e8c8023d1a4d52ce0510e9902abe06d1513b3e2142dcbc0dba62e96e21d13d0",
@@ -12867,7 +12899,8 @@
       "category": "app",
       "claimType": "first-party-product-changelog",
       "publisherCalendarDay": "2026-12-18",
-      "extractionMethod": "config-list-v1"
+      "extractionMethod": "config-list-v1",
+      "semanticTitleZh": "推出 Higgsfield 上的 Seedance 2.6"
     },
     {
       "id": "1dee4cc2e8471eb4626e72032002733d4a560bf3dd7dcb34dca7ff5df069725d",
@@ -12884,7 +12917,8 @@
       "category": "app",
       "claimType": "first-party-product-changelog",
       "publisherCalendarDay": "2026-12-07",
-      "extractionMethod": "config-list-v1"
+      "extractionMethod": "config-list-v1",
+      "semanticTitleZh": "推出 Higgsfield 上的 HappyWan：功能与介绍"
     },
     {
       "id": "15ec8eace06940c67f85a278d9869d27ad3bacf99db5ccd3e201a422e057158b",
@@ -12901,7 +12935,8 @@
       "category": "app",
       "claimType": "first-party-product-changelog",
       "publisherCalendarDay": "2026-12-16",
-      "extractionMethod": "config-list-v1"
+      "extractionMethod": "config-list-v1",
+      "semanticTitleZh": "推出 Higgsfield 上的 Muse 2：Meta 新模型系列"
     },
     {
       "id": "00eea68d106d7fb1d0476af572a6ef0e899a4bbd91acb561786b3b58d22f6c9e",
@@ -13009,7 +13044,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "93bb9724de433f86142bb69c46f22dd00bb7f69e1332cdc33d4239e6a11bb864"
+      "semanticEvidenceHash": "93bb9724de433f86142bb69c46f22dd00bb7f69e1332cdc33d4239e6a11bb864",
+      "semanticTitleZh": "Runway Dev 上的 HappyWan"
     },
     {
       "id": "f90b9fb6c05ae9e23c69b86614e6907e1256425e7a986fcdffa1eb5b17150e80",
@@ -13201,7 +13237,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "5ebd114c0231f592f021239f096052cfb99cb148336d63d47ac13628ed7d458c"
+      "semanticEvidenceHash": "5ebd114c0231f592f021239f096052cfb99cb148336d63d47ac13628ed7d458c",
+      "semanticTitleZh": "Runway Dev 上的 Hunyuan 3D 3.1 Pro"
     },
     {
       "id": "d9823083bed76954c4c5a16da0946293352ad138522a3d855262f42f4eceb4d4",
@@ -13361,7 +13398,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "e11e4dc76da6a2eb852d8ac79d3c1a9140e1ee93cede72c62643f5079b76b5b6"
+      "semanticEvidenceHash": "e11e4dc76da6a2eb852d8ac79d3c1a9140e1ee93cede72c62643f5079b76b5b6",
+      "semanticTitleZh": "Runway Dev 上的 Trellis 2"
     },
     {
       "id": "ba79dbe8b1cf39ec715b48f72cdc24962f2c9498b347a581b48c22a0db82ebb5",
@@ -13441,7 +13479,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "53126075e391614008f03dcf7a1ae342b4c78036215ec82ecfa0b2b6005653db"
+      "semanticEvidenceHash": "53126075e391614008f03dcf7a1ae342b4c78036215ec82ecfa0b2b6005653db",
+      "semanticTitleZh": "HappyWan Prime 4K SDR 和 HDR 输出"
     },
     {
       "id": "b0e94718951dc1c289862a7166322a591c857372f697f78ed4d43aef1c1b15c2",
@@ -13505,7 +13544,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "caf4ad3c6975e4273405e7c41dcbcfb90a61df558d2dc471ec13ad3ac5d8a20b"
+      "semanticEvidenceHash": "caf4ad3c6975e4273405e7c41dcbcfb90a61df558d2dc471ec13ad3ac5d8a20b",
+      "semanticTitleZh": "Runway Dev 上的 Seedance 2.6"
     },
     {
       "id": "a48de2795864e7a624486157ac52d82aaedba1f549511d59bd7e2fd25ca463b8",
@@ -13553,7 +13593,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "87fb0102b7e69158611fdb056e0a84e600c05aba800ae3cff7b5f5f62fea6a44"
+      "semanticEvidenceHash": "87fb0102b7e69158611fdb056e0a84e600c05aba800ae3cff7b5f5f62fea6a44",
+      "semanticTitleZh": "Runway Dev 上的 Tripo H3.1"
     },
     {
       "id": "919ca91655ed5801107b39e639e601bb2c22800fb4d17658beff00c8e0f35a8c",
@@ -13649,7 +13690,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "db2bb36415669ef2d9447816176935d09094bf506fcb4216e7f21548f25a60fb"
+      "semanticEvidenceHash": "db2bb36415669ef2d9447816176935d09094bf506fcb4216e7f21548f25a60fb",
+      "semanticTitleZh": "Runway Dev 上的 Krea Image 3"
     },
     {
       "id": "753a7c3c200d31581a45c199e8c4d7435cf21641dab8f177ddc874acf7fdd5a7",
@@ -13665,7 +13707,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "72e5524ed11276dc48d924f97035c388182b46362daf0083aeaf21b2f31ea4e2"
+      "semanticEvidenceHash": "72e5524ed11276dc48d924f97035c388182b46362daf0083aeaf21b2f31ea4e2",
+      "semanticTitleZh": "Runway Dev 上的 Fish Audio S2.1 Pro"
     },
     {
       "id": "7221695cc4858cbc6e36bbbe74d7a9618618514373cd62a451e9f0b868a46222",
@@ -13713,7 +13756,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "3c87600a58d0c96d46de8f3f96b88456ce795e1cae0bc26a7ac35a67ba4bddda"
+      "semanticEvidenceHash": "3c87600a58d0c96d46de8f3f96b88456ce795e1cae0bc26a7ac35a67ba4bddda",
+      "semanticTitleZh": "Runway Dev 上的 Mirelo SFX 2.1"
     },
     {
       "id": "67b119d6717aa8a4083bb9371e135fd1e98b19beb7577b4fb8e7b68a5e543a2f",
@@ -13729,7 +13773,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "4be15af186cc9c75264996662aae3c580d613e028d83f50a24beaa6885fed673"
+      "semanticEvidenceHash": "4be15af186cc9c75264996662aae3c580d613e028d83f50a24beaa6885fed673",
+      "semanticTitleZh": "Runway Dev 上的 Nano Banana 3 图层"
     },
     {
       "id": "666bbf139e5ab7148f8eb526f457a7a7f1dac832e8bff54e4275bd653878d943",
@@ -13793,7 +13838,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "2c144b848cf80990e50587bc66248404b79f3260c616e2526ca22547d765a5a8"
+      "semanticEvidenceHash": "2c144b848cf80990e50587bc66248404b79f3260c616e2526ca22547d765a5a8",
+      "semanticTitleZh": "Runway Dev 上的 Nano Banana 3 超分"
     },
     {
       "id": "61f7f33d91c66d70b2cfef8f5ff9ba933fdc47402dc7d819aca8adc5875aa9d7",
@@ -13969,7 +14015,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "a646c086a9a26a7e6a0c3d5de67298ff77d4f8d16cffe60403feaad2d634db88"
+      "semanticEvidenceHash": "a646c086a9a26a7e6a0c3d5de67298ff77d4f8d16cffe60403feaad2d634db88",
+      "semanticTitleZh": "Runway Dev 上的 Nano Banana 3"
     },
     {
       "id": "4367b5d911fd1c6e87047406327866c630b8d2ba9150f3df3b883acba69e3adc",
@@ -14017,7 +14064,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "f966ca2c802e1dcdb3cb2d2d14f792e5e82ed8538b9876fe8b55133b96f8233b"
+      "semanticEvidenceHash": "f966ca2c802e1dcdb3cb2d2d14f792e5e82ed8538b9876fe8b55133b96f8233b",
+      "semanticTitleZh": "Runway Dev 上的 HappyWan Prime"
     },
     {
       "id": "37e66c5293bc3a2d3e7ef07c0b1d24885a495e1c4d1d133fafcd5e05fc826c2e",
@@ -14049,7 +14097,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "436879baa9ab93cc54847439b93d1fbb6b4e4d88d2cfbb256b4fd9994d334a54"
+      "semanticEvidenceHash": "436879baa9ab93cc54847439b93d1fbb6b4e4d88d2cfbb256b4fd9994d334a54",
+      "semanticTitleZh": "Runway Dev 上的 MiniMax H3 Image"
     },
     {
       "id": "3482ac0c7eea3af5441b06613b9f286e0264fb2fc9639e06b82dba931deaccd4",
@@ -14065,7 +14114,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "94e02c639aaa08b032f540b0df05ef89473a229296997942b625e327c9441dcb"
+      "semanticEvidenceHash": "94e02c639aaa08b032f540b0df05ef89473a229296997942b625e327c9441dcb",
+      "semanticTitleZh": "Runway Dev 上的 PixVerse V7"
     },
     {
       "id": "33c0ac95e3925fa928c4fc95589275aa70306f62fd856b3ee337653a0c0c1df6",
@@ -14289,7 +14339,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "cde76dd922c5e3a03057aff195c3e395ee026005eea6a01cc59f37868a75dd51"
+      "semanticEvidenceHash": "cde76dd922c5e3a03057aff195c3e395ee026005eea6a01cc59f37868a75dd51",
+      "semanticTitleZh": "Runway Dev 上的 Kling 4.5"
     },
     {
       "id": "12352d415fd81688822b2854fe3e6a81299fd02d5e9ab5ea54660e4650fb325a",
@@ -14321,7 +14372,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "bdeb0725b26ac0160096cc34eab02e4b7165121dd50d5bb3e3dd820ef4b1102a"
+      "semanticEvidenceHash": "bdeb0725b26ac0160096cc34eab02e4b7165121dd50d5bb3e3dd820ef4b1102a",
+      "semanticTitleZh": "Nano Banana 3 蒙版编辑、背景和 SVG 设计"
     },
     {
       "id": "0e82ada6409c36e828938f3ac377f8b492db5a0c88ac393fa8cf0213e190a112",
@@ -14385,7 +14437,8 @@
       "publisherLabel": "Models",
       "category": "app",
       "claimType": "first-party-product-changelog",
-      "semanticEvidenceHash": "924a07a9d11dd28f3d52796e42eac57db596b667a1f5c377f76a8aa20fa59cd4"
+      "semanticEvidenceHash": "924a07a9d11dd28f3d52796e42eac57db596b667a1f5c377f76a8aa20fa59cd4",
+      "semanticTitleZh": "Runway Dev 上的 Fish Audio Drama 3"
     },
     {
       "id": "069b341d5d318044b3edb2550fd25dc5d28bd849d588e1570c5e6ba65ecaa085",
@@ -24375,7 +24428,7 @@
   ],
   "summary": {
     "configuredSources": 44,
-    "successfulThisRun": 0,
+    "successfulThisRun": 1,
     "baselineSources": 34,
     "listedModels": 0,
     "reviewedObservations": 37
@@ -24384,10 +24437,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 32,
-      "navigation-only": 5
+      "interval-cooldown": 31,
+      "navigation-only": 5,
+      "read-success": 1
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -24396,7 +24450,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-20T15:29:31+00:00",
+    "checkedAt": "2026-12-20T15:59:52+00:00",
     "window": "7d",
     "sources": [
       {
@@ -24410,8 +24464,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-20T15:18:57+00:00",
-        "itemsValidatedAt": "2026-12-20T15:18:57+00:00",
+        "fetchedAt": "2026-12-20T15:59:26+00:00",
+        "itemsValidatedAt": "2026-12-20T15:59:26+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
