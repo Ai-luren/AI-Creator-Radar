@@ -388,6 +388,9 @@ PRODUCT_DISCOVERY_FEEDS={
     "tapnow-youtube":"https://www.youtube.com/feeds/videos.xml?channel_id="+TAPNOW_CHANNEL,
     "aiguanchao-featured":"https://aiguanchao.com/feed/featured.xml",
     "kreatorflow-creator-news":"https://kreatorflow.ai/news/rss.xml",
+    "testingcatalog-news":"https://www.testingcatalog.com/rss/",
+    "the-decoder-news":"https://the-decoder.com/feed/",
+    "qbitai-news":"https://www.qbitai.com/feed",
 }
 DISCOVERY_BRANDS=MODEL_WATCH_BRANDS
 def tapnow_demo_title(title):
@@ -600,13 +603,10 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
         row["type"]=spec.get("type","visible-model-labels")
         if spec.get("role"): row["role"]=spec["role"]
         # Preserve original links and failure history without scheduling dead endpoints.
-        alternatives={
-            "tapnow-bilibili":("tapnow-youtube","tapnow-changelog"),
-            "tapnow-seed-audio-1-5-model-cn":("tapnow-app-catalog","tapnow-agent-docs"),
-            "tapnow-seed-audio-1-5-model-global":("tapnow-agent-docs","tapnow-changelog"),
-            "tapnow-seed-audio-1-5-studio":("tapnow-app-catalog","tapnow-youtube"),
-        }.get(spec["id"],())
-        if alternatives and old.get("status")=="probe-unavailable" and not old.get("entries"):
+        # Retired endpoints (persistent 403/404/login walls/changed pages) are never
+        # probed again; the configured independent alternatives carry coverage.
+        alternatives=tuple(spec.get("retiredFor") or ())
+        if alternatives:
             configured={s["id"]:s for s in config["sources"]}
             backups=[configured[k] for k in alternatives if k in configured]
             if backups:
@@ -617,6 +617,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                                   "access":"第三方实操展示模型选择、参考音频与人声分离，不能确认首发日期或各站点可用性。"})
                 row.pop("nextAttemptAt",None)
                 sources.append({**row,"links":links,"deferred":True,"skipReason":"alternative-sources",
+                                "retiredReason":spec.get("retiredReason"),
                                 "alternativeSourceIds":[s["id"] for s in backups]})
                 continue
         if spec.get("type")=="navigation-only":

@@ -405,6 +405,40 @@ def markdown_dated_model_items(page: str, source: dict) -> list[dict]:
     return dedupe_candidates(results)
 
 
+def markdown_dated_card_items(page: str, source: dict) -> list[dict]:
+    """Read official dated release-note headings and the card titles directly under them."""
+    results = []
+    current_date = None
+    host = urlsplit(source["url"]).hostname
+    allowed = {host, *source.get("articleHosts", [])}
+    for raw in page.splitlines():
+        line = raw.strip()
+        heading = re.fullmatch(r"#{2,6}\s+([A-Z][a-z]{2,8})\.?\s+(\d{1,2}),\s+(20\d{2})", line)
+        if heading:
+            month, day, year = heading.groups()
+            try:
+                stamp = datetime.strptime(f"{month[:3]} {day} {year}", "%b %d %Y").replace(tzinfo=timezone.utc)
+                current_date = stamp.isoformat(timespec="seconds").replace("+00:00", "Z")
+            except ValueError:
+                current_date = None
+            continue
+        if line.startswith("#"):
+            current_date = None
+            continue
+        card = re.fullmatch(r">\s*\[card\]\s*\[([^\]]{2,160})\]\((https://[^)\s]+)\)", line)
+        if not current_date or not card:
+            continue
+        title, url = clean_text(card.group(1)), card.group(2)
+        if urlsplit(url).hostname not in allowed:
+            url = source["url"]
+        model_id = match_model(title, source)
+        if model_id:
+            results.append({"title": title, "summary": "官方模型更新记录的日期条目；发布阶段待核验。",
+                            "url": url, "publishedAt": current_date,
+                            "modelId": model_id, "updateType": "model-card"})
+    return dedupe_candidates(results)
+
+
 def version_document_items(blocks: list[dict], source: dict) -> list[dict]:
     """Official version reference: accept named sections and explicit local launch dates only."""
     results = []

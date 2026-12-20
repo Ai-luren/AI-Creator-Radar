@@ -29,7 +29,12 @@
       "aggregateQueryIds": [
         "flova-aihot",
         "flova-aipick"
-      ]
+      ],
+      "retiredFor": [
+        "flova-changelog",
+        "flova-model-directory"
+      ],
+      "retiredReason": "Agent 文档页连续 4 次解析失败；改读官方更新日志与模型目录。"
     },
     {
       "id": "flova-changelog",
@@ -156,7 +161,12 @@
       "aggregateQueryIds": [
         "higgsfield-aihot",
         "higgsfield-aipick"
-      ]
+      ],
+      "retiredFor": [
+        "higgsfield-changelog",
+        "higgsfield-skills-features"
+      ],
+      "retiredReason": "首页结构变化，连续 4 次解析失败；改读官方更新日志与 Skills 仓库。"
     },
     {
       "id": "higgsfield-skills-features",
@@ -201,7 +211,12 @@
           "url": "https://bytedance.larkoffice.com/wiki/F95cwC8nniilgbkmUX6cSJLengh",
           "access": "读取时跳转登录，保留入口"
         }
-      ]
+      ],
+      "retiredFor": [
+        "jimeng-web-changelog",
+        "jimeng-ios-cn"
+      ],
+      "retiredReason": "首页需要登录，连续 9 次失败；改读即梦网页更新日志与 App Store 版本记录。"
     },
     {
       "id": "jimeng-web-changelog",
@@ -238,6 +253,54 @@
           "kind": "创作资讯",
           "url": "https://kreatorflow.ai/news",
           "access": "第三方发现，非独立官方证据"
+        }
+      ]
+    },
+    {
+      "id": "testingcatalog-news",
+      "name": "TestingCatalog · AI 产品上新报道",
+      "vendor": "TestingCatalog",
+      "role": "discovery",
+      "type": "product-discovery-feed",
+      "url": "https://www.testingcatalog.com/rss/",
+      "minIntervalMinutes": 120,
+      "links": [
+        {
+          "kind": "发现线索",
+          "url": "https://www.testingcatalog.com/rss/",
+          "access": "第三方报道只作发现线索；日期、身份与阶段以官方原文为准。"
+        }
+      ]
+    },
+    {
+      "id": "the-decoder-news",
+      "name": "The Decoder · AI 新闻",
+      "vendor": "The Decoder",
+      "role": "discovery",
+      "type": "product-discovery-feed",
+      "url": "https://the-decoder.com/feed/",
+      "minIntervalMinutes": 120,
+      "links": [
+        {
+          "kind": "发现线索",
+          "url": "https://the-decoder.com/feed/",
+          "access": "第三方报道只作发现线索；日期、身份与阶段以官方原文为准。"
+        }
+      ]
+    },
+    {
+      "id": "qbitai-news",
+      "name": "量子位 · AI 资讯",
+      "vendor": "量子位",
+      "role": "discovery",
+      "type": "product-discovery-feed",
+      "url": "https://www.qbitai.com/feed",
+      "minIntervalMinutes": 120,
+      "links": [
+        {
+          "kind": "发现线索",
+          "url": "https://www.qbitai.com/feed",
+          "access": "第三方报道只作发现线索；日期、身份与阶段以官方原文为准。"
         }
       ]
     },
@@ -498,7 +561,12 @@
           "url": "https://space.bilibili.com/492667734",
           "access": "视频发布日期不代表上线日期"
         }
-      ]
+      ],
+      "retiredFor": [
+        "tapnow-youtube",
+        "tapnow-changelog"
+      ],
+      "retiredReason": "第三方中转返回 403；改读 TapNow 官方 YouTube 与更新日志。"
     },
     {
       "id": "tapnow-changelog",
@@ -528,7 +596,12 @@
       "type": "product-surface",
       "url": "https://app.tapnow.media/models/seed-audio-1-5",
       "minIntervalMinutes": 720,
-      "links": []
+      "links": [],
+      "retiredFor": [
+        "tapnow-app-catalog",
+        "tapnow-agent-docs"
+      ],
+      "retiredReason": "单模型专项页解析持续失败；改读官方应用市场与 Agent 文档。"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-global",
@@ -538,7 +611,12 @@
       "type": "product-surface",
       "url": "https://app.tapnow.ai/tools",
       "minIntervalMinutes": 720,
-      "links": []
+      "links": [],
+      "retiredFor": [
+        "tapnow-agent-docs",
+        "tapnow-changelog"
+      ],
+      "retiredReason": "单模型专项页解析持续失败；改读官方 Agent 文档与更新日志。"
     },
     {
       "id": "tapnow-seed-audio-1-5-studio",
@@ -548,7 +626,12 @@
       "type": "product-surface",
       "url": "https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab",
       "minIntervalMinutes": 720,
-      "links": []
+      "links": [],
+      "retiredFor": [
+        "tapnow-app-catalog",
+        "tapnow-youtube"
+      ],
+      "retiredReason": "单模型专项页解析持续失败；改读官方应用市场与 YouTube。"
     }
   ],
   "reviewedObservations": [
