@@ -1,6 +1,6 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-20T15:19:18+00:00",
+  "checkedAt": "2026-12-20T15:21:39+00:00",
   "service": {
     "lastAttemptAt": "2026-12-20T00:46:23+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
@@ -16,11 +16,11 @@
     "nextAttemptAt": "2026-12-21T03:19:18.297542+00:00"
   },
   "aipickService": {
-    "lastAttemptAt": "2026-12-20T14:04:13+00:00",
-    "lastSuccessAt": "2026-12-20T14:04:13+00:00",
+    "lastAttemptAt": "2026-12-20T15:21:39+00:00",
+    "lastSuccessAt": "2026-12-20T15:21:39+00:00",
     "error": null,
     "consecutiveFailures": 0,
-    "nextAttemptAt": "2026-12-20T14:34:13.457426+00:00"
+    "nextAttemptAt": "2026-12-20T15:51:39.066056+00:00"
   },
   "targets": [
     {
@@ -507,7 +507,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:19:09+00:00",
+          "lastObservedAt": "2026-12-20T15:21:36+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -727,7 +727,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:18:59Z",
+          "lastObservedAt": "2026-12-20T15:21:26Z",
           "provenance": "existing-discovery"
         },
         {
@@ -1389,6 +1389,106 @@
       "nextAttemptAt": "2026-12-18T19:02:52.268341+00:00"
     },
     {
+      "id": "5c39a95e19c18d9de5845c75a2e13d12c95245fefbd33a52891158bf8aa6831b",
+      "query": "GPT-Live-1.2",
+      "identity": {
+        "modelFamilyId": "gpt-live",
+        "modelVersionId": "gpt-live-1-2"
+      },
+      "originIds": [
+        "task-5401ae01b7c47926751c0b290b459368425f54a8aeab8faca31c44cde3127a15",
+        "task-7cf356c9f44004652b7ab622b32c59a6092a38293b9f906ca3e95f465a4b1cfb"
+      ],
+      "firstDetectedAt": "2026-12-20T15:19:39+00:00",
+      "priorityDay": "2026-12-19",
+      "repositoryBacked": false,
+      "active": true,
+      "aipickLastAttemptAt": "2026-12-20T15:21:39+00:00",
+      "results": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-live-1-2",
+          "title": "GPT-Live-1.2",
+          "domain": "openai.com",
+          "indexSeenAt": null,
+          "officialCandidateUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+          "claimType": "index-discovery",
+          "provider": "aipick-targeted",
+          "attribution": {
+            "name": "AIPick",
+            "url": "https://aipick.news"
+          },
+          "discoveryPointer": "https://aipick.news/items/uev9lfm978c29zqkbosc373o1",
+          "firstObservedAt": "2026-12-20T15:21:39+00:00",
+          "lastObservedAt": "2026-12-20T15:21:39+00:00"
+        }
+      ],
+      "aipickETag": "W/\"v1-items-28a5e95ef83db58e\"",
+      "aipickLastSuccessAt": "2026-12-20T15:21:39+00:00",
+      "aipickStatus": "index-candidates",
+      "aipickNextAttemptAt": "2026-12-21T15:21:39.066056+00:00",
+      "localContext": [
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+          "sourceRecordId": "evidence-508ca2c355acff7126b61314653956999ca857701a14da2c379a08bfe024f602",
+          "assertedDate": "2026-12-18",
+          "originalVerificationAt": "2026-12-20",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        },
+        {
+          "kind": "original-url-pointer",
+          "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+          "sourceRecordId": "1045419b5e365f894227",
+          "sourceId": "local-aihot-daily",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-19T00:17:30Z",
+          "provenance": "existing-discovery"
+        },
+        {
+          "kind": "original-url-pointer",
+          "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+          "sourceRecordId": "2859ea1af4b93aa2cd06",
+          "sourceId": "local-aipick-selected",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-19T08:17:45Z",
+          "provenance": "existing-discovery"
+        },
+        {
+          "kind": "original-url-pointer",
+          "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+          "sourceRecordId": "2ad566745026ee17f401",
+          "sourceId": "local-aihot-selected",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-20T12:50:02Z",
+          "provenance": "existing-discovery"
+        },
+        {
+          "kind": "original-url-pointer",
+          "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "sourceRecordId": "1cd54282c7c313703def",
+          "sourceId": "isitsota-releases",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-20T15:19:09+00:00",
+          "provenance": "existing-discovery"
+        },
+        {
+          "kind": "original-url-pointer",
+          "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2/",
+          "sourceRecordId": "43be3d5cf2a3cade6d58",
+          "sourceId": "isitsota-releases",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-20T15:19:09+00:00",
+          "provenance": "existing-discovery"
+        }
+      ]
+    },
+    {
       "id": "5c3b5f94e724f62a94c3da5fe348c0f58de3a3e8462002b77db21ba060a18ad3",
       "query": "Muse Image 2",
       "identity": {
@@ -1503,7 +1603,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:19:09+00:00",
+          "lastObservedAt": "2026-12-20T15:21:36+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -1741,7 +1841,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:18:59Z",
+          "lastObservedAt": "2026-12-20T15:21:26Z",
           "provenance": "existing-discovery"
         },
         {
@@ -1957,7 +2057,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:18:59Z",
+          "lastObservedAt": "2026-12-20T15:21:26Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2210,7 +2310,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:18:59Z",
+          "lastObservedAt": "2026-12-20T15:21:26Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2351,7 +2451,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:19:09+00:00",
+          "lastObservedAt": "2026-12-20T15:21:36+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2371,7 +2471,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:18:59Z",
+          "lastObservedAt": "2026-12-20T15:21:26Z",
           "provenance": "existing-discovery"
         }
       ],
@@ -2511,7 +2611,7 @@
           "sourceId": "hf-qwen",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:19:09+00:00",
+          "lastObservedAt": "2026-12-20T15:21:36+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -2723,7 +2823,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:18:59Z",
+          "lastObservedAt": "2026-12-20T15:21:26Z",
           "provenance": "existing-discovery"
         }
       ],
@@ -2849,7 +2949,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:18:59Z",
+          "lastObservedAt": "2026-12-20T15:21:26Z",
           "provenance": "existing-discovery"
         },
         {
@@ -3340,7 +3440,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:19:09+00:00",
+          "lastObservedAt": "2026-12-20T15:21:36+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3618,7 +3718,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:18:59Z",
+          "lastObservedAt": "2026-12-20T15:21:26Z",
           "provenance": "existing-discovery"
         }
       ]
@@ -3763,7 +3863,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-20T15:18:59Z",
+          "lastObservedAt": "2026-12-20T15:21:26Z",
           "provenance": "existing-discovery"
         }
       ],
@@ -3783,29 +3883,29 @@
     }
   ],
   "summary": {
-    "activeTargets": 74,
+    "activeTargets": 75,
     "attemptedThisRun": 1,
     "targetStates": {
-      "awaiting-search": 56,
+      "awaiting-search": 57,
       "index-unavailable": 17,
       "no-matching-index-results": 1
     },
     "priorityTargetCounts": {
-      "latestThreeDays": 6,
+      "latestThreeDays": 7,
       "remainingSevenDays": 15,
       "outsideHotWindowOrUnknown": 53
     },
     "broadDeferredForAggregators": 0,
     "broadDeadlineSeconds": 8,
-    "targetsWithLocalContext": 38,
-    "localContextRecords": 165,
-    "officialCandidates": 2,
+    "targetsWithLocalContext": 39,
+    "localContextRecords": 171,
+    "officialCandidates": 3,
     "indexReports": 0,
-    "aipickAttemptedThisRun": 0,
-    "aipickLastSuccessAt": "2026-12-20T14:04:13+00:00",
+    "aipickAttemptedThisRun": 1,
+    "aipickLastSuccessAt": "2026-12-20T15:21:39+00:00",
     "aipickError": null,
-    "aipickPointers": 2,
-    "aihotAttemptedThisRun": 1,
+    "aipickPointers": 3,
+    "aihotAttemptedThisRun": 0,
     "aihotLastSuccessAt": "2026-12-20T08:18:17+00:00",
     "aihotError": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
     "aihotPointers": 0,

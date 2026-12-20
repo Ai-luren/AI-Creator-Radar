@@ -1,12 +1,6 @@
 {
-  "checkedAt": "2026-12-20T15:19:08.802407+00:00",
-  "confirmed": [
-    {
-      "modelFamilyId": "gpt-live",
-      "modelVersionId": "gpt-live-1-2",
-      "eventId": "auto-9d0f62750c31f556833f"
-    }
-  ],
+  "checkedAt": "2026-12-20T15:21:35.427632+00:00",
+  "confirmed": [],
   "pending": [
     {
       "modelFamilyId": "gpt",
@@ -22,7 +16,7 @@
           "modelName": "GPT‑6.3 Astra",
           "publishedAt": "2026-12-11",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-20T15:18:59Z"
+          "observedAt": "2026-12-20T15:21:26Z"
         }
       ]
     },
@@ -40,7 +34,7 @@
           "modelName": "Lyria 4 in Google Flow Music",
           "publishedAt": "2026-12-15",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-20T15:18:59Z"
+          "observedAt": "2026-12-20T15:21:26Z"
         }
       ]
     }
@@ -254,7 +248,7 @@
       "modelFamilyId": "gpt-live",
       "sourceId": "openai-news",
       "candidateDay": "2026-12-18",
-      "reason": "canonical-release-auto-confirmed"
+      "reason": "canonical-release-already-verified"
     },
     {
       "sourceUpdateId": "9fccf412d3d725eece",
@@ -407,6 +401,23 @@
   "proofLedgerSchema": "release-proof-ledger/v1",
   "proofLedger": [
     {
+      "id": "92045570e4615f43ca01aea0f306d8a4304dbac3540ded98c906c836ad17fd5b",
+      "modelFamilyId": "gpt-live",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "994643a07b1826d457",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "modelName": "GPT-Live-1.2",
+        "publishedAt": "2026-12-18",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-20T15:21:26Z"
+      },
+      "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
+      "quarantineReason": null
+    },
+    {
       "id": "b87696dd3bf296702e664d47ce876977d20e85c9c142e0c99c8aa00523e8c82d",
       "modelFamilyId": "lyria",
       "proof": {
@@ -438,7 +449,7 @@
         "observedAt": "2026-12-20T15:18:59Z"
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
-      "quarantineReason": null
+      "quarantineReason": "later-publisher-observation-conflict"
     },
     {
       "id": "ef6ccf5c64aac824c3de62bd12da2e1b740305affe08a9a9ac08b00bf1f0ad02",
@@ -459,8 +470,8 @@
     }
   ],
   "proofLedgerSummary": {
-    "records": 3,
-    "quarantined": 0,
+    "records": 4,
+    "quarantined": 1,
     "currentValidatedProofs": 3
   }
 }
