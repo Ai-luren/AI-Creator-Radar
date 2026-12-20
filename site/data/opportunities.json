@@ -1,0 +1,1171 @@
+{
+  "schema": "opportunities/v1",
+  "policy": "机会卡只做选题参考：模型事实与链接来自已核实发布或「官方单源·待复核」条目；一句话点子可由 Gemini 改写，不改变事实、分数和链接。",
+  "updatedAt": "2026-12-20T14:36:22Z",
+  "windowEnd": "2026-12-20",
+  "windowDays": 7,
+  "scoreGuide": {
+    "relevance": "模型类别与创作主题命中（0-3）",
+    "readiness": "Renoise 插件已路由此版本 3 / 同系列 2 / 无 0",
+    "competitor": "竞品已接入或上线同类 3 / 仅有同类功能对标 1 / 无 0"
+  },
+  "llmStatus": {
+    "day": "2026-12-20",
+    "attempts": 1,
+    "accepted": 6
+  },
+  "cards": [
+    {
+      "id": "seedanceseedance2620261218",
+      "day": "2026-12-18",
+      "priority": true,
+      "category": "video",
+      "vendor": "字节跳动 Seed / 即梦",
+      "modelName": "Seedance 2.6",
+      "modelFamilyId": "seedance",
+      "verification": "verified-stage",
+      "summary": "Seedance 2.6 旗舰版在中国大陆火山方舟公开上线，支持 API 和在线体验。",
+      "sourceUrl": "https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh",
+      "sourceName": "火山方舟官方 API 文档",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "Seedance 2.6旗舰版支持API调用，可在画布、剪辑台与MCP中实现一键短片创作。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "gemini",
+      "scores": {
+        "relevance": 3,
+        "readiness": 2,
+        "competitor": 3,
+        "total": 8
+      },
+      "signals": {
+        "renoise": [
+          {
+            "title": "Renoise Agent 插件 1.35.0 · person swaps route to Seedance 2.5 Flash at 720p",
+            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
+            "day": "2026-11-30"
+          }
+        ],
+        "renoiseLevel": "family",
+        "competitors": [
+          {
+            "brand": "Higgsfield",
+            "title": "Introducing Seedance 2.6 on Higgsfield",
+            "url": "https://higgsfield.ai/blog/seedance-2-6-on-higgsfield",
+            "day": "2026-12-20"
+          },
+          {
+            "brand": "Runway",
+            "title": "Seedance 2.6 on Runway Dev",
+            "url": "https://docs.dev.runwayml.com/changelog/#2026-12-18-seedance-2-6-on-runway-dev",
+            "day": "2026-12-20"
+          },
+          {
+            "brand": "LibTV",
+            "title": "LibTV 首发上线 Seedance 2.6 & 2.6 Flash",
+            "url": "https://mp.weixin.qq.com/s/PcLnCF-TkwOmHNp8FOJ2EA",
+            "day": "2026-12-18"
+          },
+          {
+            "brand": "TapNow",
+            "title": "What Would You Shoot with Seedance 2.6? | Day0 in TapNow CreativeOS 2.0",
+            "url": "https://www.youtube.com/watch?v=c8ll0kNynoE",
+            "day": "2026-12-18"
+          }
+        ]
+      },
+      "stage": "api-availability"
+    },
+    {
+      "id": "gptlivegptlive1220261218",
+      "day": "2026-12-18",
+      "priority": true,
+      "category": "audio",
+      "vendor": "OpenAI",
+      "modelName": "GPT-Live-1.2",
+      "modelFamilyId": "gpt-live",
+      "verification": "single-source",
+      "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+      "sourceName": "OpenAI 官方新闻 RSS",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "GPT-Live-1.2支持实时全双工视频交互，助力短剧工作室在画布与剪辑台实现高效创作。",
+      "ideaStudioId": "short-drama-studio",
+      "ideaSource": "gemini",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 3
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      },
+      "readingLabel": "官方单源·待复核"
+    },
+    {
+      "id": "pixversev6pixversev720261215",
+      "day": "2026-12-15",
+      "priority": false,
+      "category": "video",
+      "vendor": "PixVerse / 爱诗科技",
+      "modelName": "PixVerse V7",
+      "modelFamilyId": "pixverse-v6",
+      "verification": "verified",
+      "summary": "长镜头可原生生成音频。60 秒连续生成仍为测试模式；支持按 0.1 秒时间戳安排镜头、动作和声音。",
+      "sourceUrl": "https://pixverse.ai/zh/blog/pixverse-unveils-v7",
+      "sourceName": "PixVerse 官方公告",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "PixVerse V7支持长镜头原生音频生成与精准时间戳控制，可在画布与剪辑台制作动漫。",
+      "ideaStudioId": "anime-studio",
+      "ideaSource": "gemini",
+      "scores": {
+        "relevance": 3,
+        "readiness": 3,
+        "competitor": 3,
+        "total": 9
+      },
+      "signals": {
+        "renoise": [
+          {
+            "title": "Renoise 已接入 PixVerse V7",
+            "url": "https://renoise.ai/models/pixverse-v7",
+            "day": "2026-12-15"
+          }
+        ],
+        "renoiseLevel": "version",
+        "competitors": [
+          {
+            "brand": "Runway",
+            "title": "PixVerse V7 on Runway Dev",
+            "url": "https://docs.dev.runwayml.com/changelog/#2026-12-15-pixverse-v7-on-runway-dev",
+            "day": "2026-12-20"
+          },
+          {
+            "brand": "LibTV",
+            "title": "PixVerse V7",
+            "url": "https://www.libtv.com/",
+            "day": "2026-12-18"
+          }
+        ]
+      }
+    },
+    {
+      "id": "klingkling45preview20261214",
+      "day": "2026-12-14",
+      "priority": false,
+      "category": "video",
+      "vendor": "快手",
+      "modelName": "Kling 4.5 Preview",
+      "modelFamilyId": "kling",
+      "verification": "verified-stage",
+      "summary": "单次可生成最长 45 秒，提供 480p 草稿预览。API 仅向部分企业客户和开发者开放。",
+      "sourceUrl": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access?tab=all",
+      "sourceName": "Kling 官方公告",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "Kling 4.5预览版支持单次生成45秒长视频，可在画布、剪辑台与MCP中快速完成短片。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "gemini",
+      "scores": {
+        "relevance": 3,
+        "readiness": 3,
+        "competitor": 3,
+        "total": 9
+      },
+      "signals": {
+        "renoise": [
+          {
+            "title": "Renoise 已接入 Kling 4.5 Preview",
+            "url": "https://renoise.ai/models/kling-4-5",
+            "day": "2026-12-15"
+          }
+        ],
+        "renoiseLevel": "version",
+        "competitors": [
+          {
+            "brand": "Higgsfield",
+            "title": "Kling 4.5 Preview now generates from reference images",
+            "url": "https://higgsfield.ai/creator-hub/changelog",
+            "day": "2026-12-19"
+          },
+          {
+            "brand": "LibTV",
+            "title": "Kling 4.5 Preview",
+            "url": "https://www.libtv.com/",
+            "day": "2026-12-18"
+          },
+          {
+            "brand": "TapNow",
+            "title": "Big-Screen Looks from $0.01/sec | Kling 4.5 Preview on TapNow",
+            "url": "https://www.youtube.com/watch?v=HH5b7plrWIw",
+            "day": "2026-12-18"
+          },
+          {
+            "brand": "Flova",
+            "title": "Kling 4.5 Preview",
+            "url": "https://www.flova.ai/en/",
+            "day": "2026-12-18"
+          }
+        ]
+      },
+      "stage": "preview"
+    },
+    {
+      "id": "seedanceseedance26flash20261216",
+      "day": "2026-12-16",
+      "priority": false,
+      "category": "video",
+      "vendor": "字节跳动 Seed / 即梦",
+      "modelName": "Seedance 2.6 Flash",
+      "modelFamilyId": "seedance",
+      "verification": "verified-stage",
+      "summary": "12 月 16 日火山引擎 FORCE 大会公布 Seedance 2.6 Flash。",
+      "sourceUrl": "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh",
+      "sourceName": "火山引擎 FORCE 大会官方实录",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "Seedance 2.6 Flash模型上线，助力短剧工作室在画布与剪辑台高效批量生成内容。",
+      "ideaStudioId": "short-drama-studio",
+      "ideaSource": "gemini",
+      "scores": {
+        "relevance": 3,
+        "readiness": 2,
+        "competitor": 3,
+        "total": 8
+      },
+      "signals": {
+        "renoise": [
+          {
+            "title": "Renoise Agent 插件 1.35.0 · person swaps route to Seedance 2.5 Flash at 720p",
+            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
+            "day": "2026-11-30"
+          }
+        ],
+        "renoiseLevel": "family",
+        "competitors": [
+          {
+            "brand": "Higgsfield",
+            "title": "Seedance 2.6 and Seedance 2.6 Flash",
+            "url": "https://higgsfield.ai/creator-hub/changelog",
+            "day": "2026-12-19"
+          }
+        ]
+      },
+      "stage": "announcement"
+    },
+    {
+      "id": "seedanceseedance2620261216",
+      "day": "2026-12-16",
+      "priority": false,
+      "category": "video",
+      "vendor": "字节跳动 Seed / 即梦",
+      "modelName": "Seedance 2.6",
+      "modelFamilyId": "seedance",
+      "verification": "verified-stage",
+      "summary": "12 月 16 日火山引擎 FORCE 大会公布 Seedance 2.6 旗舰版。",
+      "sourceUrl": "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh",
+      "sourceName": "火山引擎 FORCE 大会官方实录",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "Seedance 2.6旗舰版正式发布，为动漫工作室在画布与剪辑台提供高质量视频生成能力。",
+      "ideaStudioId": "anime-studio",
+      "ideaSource": "gemini",
+      "scores": {
+        "relevance": 3,
+        "readiness": 2,
+        "competitor": 3,
+        "total": 8
+      },
+      "signals": {
+        "renoise": [
+          {
+            "title": "Renoise Agent 插件 1.35.0 · person swaps route to Seedance 2.5 Flash at 720p",
+            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
+            "day": "2026-11-30"
+          }
+        ],
+        "renoiseLevel": "family",
+        "competitors": [
+          {
+            "brand": "Higgsfield",
+            "title": "Introducing Seedance 2.6 on Higgsfield",
+            "url": "https://higgsfield.ai/blog/seedance-2-6-on-higgsfield",
+            "day": "2026-12-20"
+          },
+          {
+            "brand": "Runway",
+            "title": "Seedance 2.6 on Runway Dev",
+            "url": "https://docs.dev.runwayml.com/changelog/#2026-12-18-seedance-2-6-on-runway-dev",
+            "day": "2026-12-20"
+          },
+          {
+            "brand": "LibTV",
+            "title": "LibTV 首发上线 Seedance 2.6 & 2.6 Flash",
+            "url": "https://mp.weixin.qq.com/s/PcLnCF-TkwOmHNp8FOJ2EA",
+            "day": "2026-12-18"
+          },
+          {
+            "brand": "TapNow",
+            "title": "What Would You Shoot with Seedance 2.6? | Day0 in TapNow CreativeOS 2.0",
+            "url": "https://www.youtube.com/watch?v=c8ll0kNynoE",
+            "day": "2026-12-18"
+          }
+        ]
+      },
+      "stage": "announcement"
+    },
+    {
+      "id": "musevideomusevideo220261216",
+      "day": "2026-12-16",
+      "priority": false,
+      "category": "video",
+      "vendor": "Meta Superintelligence Labs",
+      "modelName": "Muse Video 2",
+      "modelFamilyId": "muse-video",
+      "verification": "verified",
+      "summary": "可生成和编辑带原生音频的短片，支持延长已有镜头；Higgsfield 提供 4–30 秒、720p 和 21:9。",
+      "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+      "sourceName": "Meta Research 官宣",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "用 Muse Video 2 升级「一键短片」：一句话或一段故事 → 剧本、分镜、角色与场景设定、成片和配乐一次完成。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "rule",
+      "scores": {
+        "relevance": 3,
+        "readiness": 0,
+        "competitor": 3,
+        "total": 6
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": [
+          {
+            "brand": "Higgsfield",
+            "title": "Muse Video 2 & Muse Image 2",
+            "url": "https://higgsfield.ai/creator-hub/changelog",
+            "day": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "museimagemuseimage220261216",
+      "day": "2026-12-16",
+      "priority": false,
+      "category": "image",
+      "vendor": "Meta Superintelligence Labs",
+      "modelName": "Muse Image 2",
+      "modelFamilyId": "muse-image",
+      "verification": "verified",
+      "summary": "图像生成、局部编辑与多图合成；在 Higgsfield 支持最多 10 张参考图，可输出 1K 或 2K。",
+      "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+      "sourceName": "Meta Research 官宣",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "one-click-script",
+          "name": "一键剧本 / 分镜",
+          "surfaces": [
+            "canvas",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "用 Muse Image 2 升级「一键短片」：一句话或一段故事 → 剧本、分镜、角色与场景设定、成片和配乐一次完成。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "rule",
+      "scores": {
+        "relevance": 3,
+        "readiness": 0,
+        "competitor": 3,
+        "total": 6
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": [
+          {
+            "brand": "Higgsfield",
+            "title": "Muse Video 2 & Muse Image 2",
+            "url": "https://higgsfield.ai/creator-hub/changelog",
+            "day": "2026-12-19"
+          }
+        ]
+      }
+    },
+    {
+      "id": "mirelosfxmirelosfx2120261215",
+      "day": "2026-12-15",
+      "priority": false,
+      "category": "audio",
+      "vendor": "Mirelo",
+      "modelName": "Mirelo SFX 2.1",
+      "modelFamilyId": "mirelo-sfx",
+      "verification": "verified",
+      "summary": "根据视频同步生成立体声音效、环境声；不是音乐生成模型。",
+      "sourceUrl": "https://mirelo.ai/blog/mirelo-sfx-2-1-runway",
+      "sourceName": "Mirelo 官方博客",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "用 Mirelo SFX 2.1 升级「一键短片」：一句话或一段故事 → 剧本、分镜、角色与场景设定、成片和配乐一次完成。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "rule",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 3,
+        "total": 5
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": [
+          {
+            "brand": "Runway",
+            "title": "Mirelo SFX 2.1 on Runway Dev",
+            "url": "https://docs.dev.runwayml.com/changelog/#2026-12-15-mirelo-sfx-2-1-on-runway-dev",
+            "day": "2026-12-20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lyrialyria420261215",
+      "day": "2026-12-15",
+      "priority": false,
+      "category": "music",
+      "vendor": "Google",
+      "modelName": "Lyria 4",
+      "modelFamilyId": "lyria",
+      "verification": "verified",
+      "summary": "生成前先规划曲式和配器，可围绕自有录音编曲，并定点修改段落、歌词或乐器而不重做整首。",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/",
+      "sourceName": "Google 官方发布博客",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "用 Lyria 4 升级「一键短片」：一句话或一段故事 → 剧本、分镜、角色与场景设定、成片和配乐一次完成。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "rule",
+      "scores": {
+        "relevance": 2,
+        "readiness": 2,
+        "competitor": 1,
+        "total": 5
+      },
+      "signals": {
+        "renoise": [
+          {
+            "title": "Renoise Agent 插件 1.9.6 · refresh model routing — Lyria 3 Pro, Wan 3.0, drop Nano Banana Lite/Pro",
+            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.9.6",
+            "day": "2026-11-28"
+          }
+        ],
+        "renoiseLevel": "family",
+        "competitors": []
+      }
+    },
+    {
+      "id": "seed3dseed3d3020261214",
+      "day": "2026-12-14",
+      "priority": false,
+      "category": "3d",
+      "vendor": "字节跳动 Seed",
+      "modelName": "Seed3D 3.0",
+      "modelFamilyId": "seed3d",
+      "verification": "verified",
+      "summary": "支持输入 1–6 张多视图参考图，可拆分部件并单独精修；官方规格最高为 4K 级几何和 8K 纹理。",
+      "sourceUrl": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control",
+      "sourceName": "字节跳动 Seed 官方公告",
+      "studios": [
+        {
+          "id": "cinema-3d-set",
+          "name": "电影镜头 / 3D 虚拟片场",
+          "surfaces": [
+            "canvas"
+          ]
+        }
+      ],
+      "idea": "用 Seed3D 3.0 升级「电影镜头 / 3D 虚拟片场」：白模预演锁定构图与运镜，再按镜头生成电影感画面；可接 3D 模型。",
+      "ideaStudioId": "cinema-3d-set",
+      "ideaSource": "rule",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 3,
+        "total": 5
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": [
+          {
+            "brand": "即梦",
+            "title": "Seed3D 3.0 支持单图和多视角建模",
+            "url": "https://jimeng.jianying.com/tutorials/changelog#release-2026-12-16",
+            "day": "2026-12-18"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sunosunov61wild20261214",
+      "day": "2026-12-14",
+      "priority": false,
+      "category": "music",
+      "vendor": "Suno",
+      "modelName": "Suno v6.1-wild",
+      "modelFamilyId": "suno",
+      "verification": "verified",
+      "summary": "沿用 v6.1 的提升，以更高的旋律和演绎多样性换取较低的可预测性。",
+      "sourceUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+      "sourceName": "Suno 官方公告",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "agent-editing-room",
+          "name": "Agent 剪辑台",
+          "surfaces": [
+            "cutting-room",
+            "mcp"
+          ]
+        }
+      ],
+      "idea": "用 Suno v6.1-wild 升级「一键短片」：一句话或一段故事 → 剧本、分镜、角色与场景设定、成片和配乐一次完成。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "rule",
+      "scores": {
+        "relevance": 2,
+        "readiness": 2,
+        "competitor": 1,
+        "total": 5
+      },
+      "signals": {
+        "renoise": [
+          {
+            "title": "Renoise Agent 插件 1.31.0 · route Suno V6",
+            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.0",
+            "day": "2026-11-28"
+          },
+          {
+            "title": "Renoise Agent 插件 1.31.1 · all music goes to Suno V6",
+            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.1",
+            "day": "2026-11-28"
+          },
+          {
+            "title": "Renoise Agent 插件 1.32.0 · route Suno V6 Replace Section",
+            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.32.0",
+            "day": "2026-11-28"
+          }
+        ],
+        "renoiseLevel": "family",
+        "competitors": []
+      }
+    },
+    {
+      "id": "sunosunov6120261214",
+      "day": "2026-12-14",
+      "priority": false,
+      "category": "music",
+      "vendor": "Suno",
+      "modelName": "Suno v6.1",
+      "modelFamilyId": "suno",
+      "verification": "verified",
+      "summary": "改善长曲音质、人声清晰度和分轨隔离，对 MIDI 与段落提示跟随更稳定。",
+      "sourceUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
+      "sourceName": "Suno 官方公告",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "agent-editing-room",
+          "name": "Agent 剪辑台",
+          "surfaces": [
+            "cutting-room",
+            "mcp"
+          ]
+        }
+      ],
+      "idea": "用 Suno v6.1 升级「一键短片」：一句话或一段故事 → 剧本、分镜、角色与场景设定、成片和配乐一次完成。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "rule",
+      "scores": {
+        "relevance": 2,
+        "readiness": 2,
+        "competitor": 1,
+        "total": 5
+      },
+      "signals": {
+        "renoise": [
+          {
+            "title": "Renoise Agent 插件 1.31.0 · route Suno V6",
+            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.0",
+            "day": "2026-11-28"
+          },
+          {
+            "title": "Renoise Agent 插件 1.31.1 · all music goes to Suno V6",
+            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.1",
+            "day": "2026-11-28"
+          },
+          {
+            "title": "Renoise Agent 插件 1.32.0 · route Suno V6 Replace Section",
+            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.32.0",
+            "day": "2026-11-28"
+          }
+        ],
+        "renoiseLevel": "family",
+        "competitors": []
+      }
+    },
+    {
+      "id": "happyoysterhappyoyster1520261215",
+      "day": "2026-12-15",
+      "priority": false,
+      "category": "video",
+      "vendor": "阿里巴巴",
+      "modelName": "HappyOyster 1.5",
+      "modelFamilyId": "happyoyster",
+      "verification": "verified",
+      "summary": "实时交互世界模型更新：可在场景持续生成时用文字改变角色行为或场景，提升画面清晰度和长时间探索的一致性。",
+      "sourceUrl": "https://www.sina.cn/news/detail/5376441476188322.html",
+      "sourceName": "HappyOyster 认证官方微博（新浪直载）",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "用 HappyOyster 1.5 升级「一键短片」：一句话或一段故事 → 剧本、分镜、角色与场景设定、成片和配乐一次完成。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "rule",
+      "scores": {
+        "relevance": 3,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 4
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      }
+    },
+    {
+      "id": "nemotrondecisionnvidianemotron35decision8b20261215",
+      "day": "2026-12-15",
+      "priority": false,
+      "category": "llm",
+      "vendor": "NVIDIA",
+      "modelName": "NVIDIA Nemotron 3.5 Decision 8B",
+      "modelFamilyId": "nemotron-decision",
+      "verification": "verified",
+      "summary": "用于 Agent 路由和结构化判断，返回选项概率而非生成文本；有快速与准确两种模式。",
+      "sourceUrl": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "sourceName": "NVIDIA Technical Blog",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "one-click-script",
+          "name": "一键剧本 / 分镜",
+          "surfaces": [
+            "canvas",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "用 NVIDIA Nemotron 3.5 Decision 8B 升级「一键短片」：一句话或一段故事 → 剧本、分镜、角色与场景设定、成片和配乐一次完成。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "rule",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 3
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      }
+    },
+    {
+      "id": "geminigeminidecision220261215",
+      "day": "2026-12-15",
+      "priority": false,
+      "category": "llm",
+      "vendor": "Google",
+      "modelName": "Gemini Decision 2",
+      "modelFamilyId": "gemini",
+      "verification": "verified-stage",
+      "summary": "专用多模态决策模型，可对文本、图像、音频、视频和 PDF 做结构化判定，不生成输出 token。",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "sourceName": "Google 官方公告",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "one-click-script",
+          "name": "一键剧本 / 分镜",
+          "surfaces": [
+            "canvas",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "用 Gemini Decision 2 升级「一键短片」：一句话或一段故事 → 剧本、分镜、角色与场景设定、成片和配乐一次完成。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "rule",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 3
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      },
+      "stage": "preview"
+    },
+    {
+      "id": "fishaudiorealtimefishaudiorealtime1mini20261214",
+      "day": "2026-12-14",
+      "priority": false,
+      "category": "audio",
+      "vendor": "Fish Audio",
+      "modelName": "Fish Audio Realtime1-Mini",
+      "modelFamilyId": "fish-audio-realtime",
+      "verification": "verified",
+      "summary": "公开音频推理 Thinker 和轮次检测 ATD 的权重；官方托管语音对话结合 Fish Audio Live 3。",
+      "sourceUrl": "https://fish.audio/blog/fish-audio-realtime1-mini/",
+      "sourceName": "Fish Audio 官方博客",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "用 Fish Audio Realtime1-Mini 升级「一键短片」：一句话或一段故事 → 剧本、分镜、角色与场景设定、成片和配乐一次完成。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "rule",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 3
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      }
+    },
+    {
+      "id": "deepseekdeepseekv41flash121420261214",
+      "day": "2026-12-14",
+      "priority": false,
+      "category": "llm",
+      "vendor": "DeepSeek",
+      "modelName": "DeepSeek V4.1 Flash 1214",
+      "modelFamilyId": "deepseek",
+      "verification": "verified-stage",
+      "summary": "V4.1 Flash 升级至 1214 检查点，增强长任务与并行工具调用；不是新家族。",
+      "sourceUrl": "https://api-docs.deepseek.com/updates/",
+      "sourceName": "DeepSeek 官方更新日志",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "one-click-script",
+          "name": "一键剧本 / 分镜",
+          "surfaces": [
+            "canvas",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "idea": "用 DeepSeek V4.1 Flash 1214 升级「一键短片」：一句话或一段故事 → 剧本、分镜、角色与场景设定、成片和配乐一次完成。",
+      "ideaStudioId": "one-click-short-film",
+      "ideaSource": "rule",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 3
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      },
+      "stage": "model-update"
+    }
+  ]
+}

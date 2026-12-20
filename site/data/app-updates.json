@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-20T14:32:52+00:00",
+  "checkedAt": "2026-12-20T14:36:15+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -10555,12 +10555,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-20T14:32:52+00:00",
       "lastSuccessAt": "2026-12-20T14:32:52+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-20T20:32:52.855569+00:00"
+      "nextAttemptAt": "2026-12-20T20:32:52.855569+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-cn",
@@ -10681,7 +10682,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-20T14:32:52+00:00",
+    "checkedAt": "2026-12-20T14:36:15+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -24374,7 +24375,7 @@
   ],
   "summary": {
     "configuredSources": 44,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 34,
     "listedModels": 0,
     "reviewedObservations": 37
@@ -24383,11 +24384,10 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 31,
-      "navigation-only": 5,
-      "read-success": 1
+      "interval-cooldown": 32,
+      "navigation-only": 5
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -24396,7 +24396,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-20T14:32:58+00:00",
+    "checkedAt": "2026-12-20T14:36:20+00:00",
     "window": "7d",
     "sources": [
       {
