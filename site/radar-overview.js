@@ -233,11 +233,6 @@ function overviewPage(){
 }
 
 
-function fetchLocalAihot(path){
- var urls=[path];if(location.protocol==='http:'&&location.port==='8080'&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname))urls.push('http://127.0.0.1:8081'+path);
- function readAt(index,lastError){return fetch(urls[index],{cache:'no-store'}).then(function(response){return response.text().then(function(text){var data;try{data=JSON.parse(text)}catch(e){throw new Error('当前网页服务器没有 AIHOT 本机接口')}if(!response.ok)throw new Error(data.error||('HTTP '+response.status));return data})}).catch(function(error){if(index+1<urls.length)return readAt(index+1,error);throw new Error(error&&error.message?error.message:(lastError&&lastError.message)||'本机 AIHOT 服务不可用')})}
- return readAt(0,null)
-}
 function aihotCategoryName(v){return {'ai-models':'人工智能模型','ai-products':'人工智能产品',industry:'行业动态',paper:'论文',tip:'教程',opinion:'观点'}[v]||v||'行业动态'}
 
 
@@ -281,3 +276,33 @@ function feedsPage(){
 }
 
 function isLocalAihot(){return location.protocol==='http:'&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname||'')&&['8080','8081'].includes(location.port)}
+var briefSeen;
+function briefPrev(){if(briefSeen==null)try{var t=chinaDay(Date.now()),v=JSON.parse(localStorage.getItem('radarBrief')||'{}');if(v.last!==t){v.prev=v.last;v.last=t;localStorage.setItem('radarBrief',JSON.stringify(v))}briefSeen=v.prev||''}catch(e){briefSeen=''}return briefSeen}
+function briefPage(now){
+ var t=now||Date.now(),prev=briefPrev(),win=function(d){return d<3?'今天和昨天':'近 7 天（这两天没有）'};
+ var link=function(url,text){return safeUrl(url)==='#'?'<span>'+esc(text)+'</span>':'<a href="'+safeUrl(url)+'" target="_blank" rel="noopener noreferrer">'+esc(text)+'</a>'};
+ var li=function(fresh,label,title,url,extra,detail){var h=(fresh?'<span class="pill blue">新</span>':'')+'<b>'+esc(label)+'</b>',e=extra?'<small>'+esc(extra)+'</small>':'';return '<li>'+(detail?'<details><summary>'+h+'<span>'+esc(title)+'</span>'+e+'</summary>'+detail+'</details>':h+link(url,title)+e)+'</li>'};
+ var list=function(rows,n){if(rows.length<n+2)n=rows.length;return rows.length?'<ul class="bl">'+rows.slice(0,n).join('')+'</ul>'+(rows.length>n?'<details class="more"><summary>其余 '+(rows.length-n)+' 条</summary><ul class="bl">'+rows.slice(n).join('')+'</ul></details>':''):''};
+ var block=function(title,meta,inner,view,none){return '<section class="topic-section brief-block"><h2>'+esc(title)+' <small>'+esc(meta)+'</small>'+(view?'<button type="button" class="text-link" data-view="'+view+'">查看全部 →</button>':'')+'</h2>'+(inner||empty(none))+'</section>'};
+ var week=followEvents(state.appUpdates,state.modelReleaseData,7,t).filter(function(x){return x.recent&&followBrands.includes(x.brand)&&matches(x.brand+' '+x.name+' '+x.note)});
+ // Items without an official date only show when we first saw them, so they never sit under today or yesterday.
+ var dated=week.filter(function(x){return !x.observed}),seen=week.filter(function(x){return x.observed}),cd=2,c=dated.filter(function(x){return withinDays(x.day,2,t)});if(!c.length){cd=7;c=dated}
+ var items=[],demo={},ov=function(a,b){a=briefGram(a);b=briefGram(b);var n=0;a.forEach(function(v){if(b.has(v))n++});return n/Math.min(a.size,b.size)>.8};
+ c.forEach(function(x){
+  if(x.type==='官方视频'){if(!demo[x.brand])items.push(demo[x.brand]={brand:x.brand,day:x.day,v:[]});return demo[x.brand].v.push(x)}
+  // Same brand, day and product area (e.g. four 3D updates in one changelog) read as one row.
+  var title=briefTitle(x),area=/[\u4e00-\u9fff]/.test(x.area)&&x.type!=='模型接入'&&!/官方/.test(x.area)?x.area:'',d=items.find(function(y){return y.x&&y.brand===x.brand&&y.day===x.day&&(area&&y.area===area||ov(y.title,title))});
+  if(!d)return items.push({brand:x.brand,day:x.day,title:title,x:x,area:area,more:[]});if(area&&d.area===area&&!ov(d.title,title))return d.more.push(x);if(title.length>d.title.length)d.title=title;if((x.note||'').length>(d.x.note||'').length)d.x=x});
+ var row=function(y){var fresh=prev&&y.day>=prev;if(y.v)return li(fresh,y.brand,'发了 '+y.v.length+' 条官方演示视频',y.v[0].url,y.day.slice(5),'<ul>'+y.v.map(function(v){return '<li>'+link(v.url,briefCut((v.note||v.name).replace(/^官方演示视频：/,''),48))+'</li>'}).join('')+'</ul>');
+  if(y.more.length)return li(fresh,y.brand,y.area+' · '+(y.more.length+1)+' 项更新',y.x.url,y.day.slice(5),'<ul>'+[y.x].concat(y.more).map(function(v){return '<li>'+link(v.url,briefTitle(v))+'</li>'}).join('')+'</ul>');
+  var x=y.x,note=/尚无可靠|平台页面列出该项/.test(x.note)||x.note===y.title?'':x.note;return li(fresh,y.brand,y.title,x.url,y.day.slice(5),note?'<p>'+esc(note)+' '+link(x.url,'原文 ↗')+'</p>':'')};
+ var groups=['视频','图片','音频','3D','工作室 / 智能体','其他'].map(function(k){var r=items.filter(function(y){return (y.v?'视频':(y.more.length?briefKind({name:'',area:''},y.area):briefKind(y.x,y.title)))===k});return r.length?'<h3 class="bk">'+k+' <small>'+r.length+'</small></h3>'+list(r.map(row),4):''}).join('');
+ var md=2,f=freshRows(2,t);if(!f.rows.length){md=14;f=freshRows(14,t)}
+ var mseen={},models=f.rows.filter(function(x){return !mseen[x.modelName]&&(mseen[x.modelName]=1)}).map(function(x){var day=chinaDay(x.publishedAt),s=x.strength&&x.strength.bestFor||(/官方发布原文|独立官方来源/.test(x.summary)?'':x.summary);return li(prev&&day>=prev,x.modelName,briefCut((f.also[x.modelName]?'另有 '+f.also[x.modelName].join('、')+'。':'')+String(s||x.vendor).split(/[。；;]/)[0],44),x.url,day.slice(5)+(x.stage?' · '+releaseStageLabel(x.stage):''))});
+ var news=briefNews(t);
+ return pageHead('今日速览',chinaDay(t)+' · 竞品、模型、资讯','<span>竞品 '+items.length+' · 模型 '+f.rows.length+' · 资讯 '+news.length+'</span>')
+  +block('竞品动态',win(cd)+' · 点开看详情',groups,'follow','这几天没有读到竞品官方记录')
+  +block('模型上新',win(md),list(models,6),'fresh','关注名单内这几天没有新模型')
+  +block('资讯',(news.length?'近两天 · ':'')+'只留模型和创作相关',list(news.map(function(p){return li(0,p.c,p.title,p.url,p.src.join(' / '))}),8),'','近两天没有和模型、创作相关的资讯')
+  +(seen.length?'<details class="topic-section brief-block"><summary>新发现的入口 <small>'+seen.length+' 条 · 官方没标日期，日期是首次看到的那天</small></summary><ul class="bl">'+seen.map(function(x){return li(0,x.brand,briefTitle(x),x.url,x.day.slice(5))}).join('')+'</ul></details>':'');
+}

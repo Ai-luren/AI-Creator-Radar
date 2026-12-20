@@ -2104,16 +2104,29 @@ test('model follow page lists verified releases by category with strengths',asyn
  assert.match(out,/aria-pressed="true" data-release-cat="image"/);assert.match(out,/Midjourney V9/);assert.doesNotMatch(out,/PixVerse V7<|Hy Image/);
 });
 
-test('brief page lists competitor, model and daily news in one screen',async()=>{
+test('brief page groups competitors by kind, keeps undated finds apart and keeps only creative news',async()=>{
  const {run,node,requested}=setup({query:'',now:'2026-12-18T05:00:00Z'});await run('loadData()');
- for(const f of ['app-updates.json','model-releases-30d.json','aihot-daily.json','juya-daily.json'])assert.ok(requested.includes(f),f);
- run(`state.appUpdates={sources:[{id:'libtv-home',vendor:'LibTV'},{id:'shot',vendor:'ShotLab'}],events:[{sourceId:'libtv-home',featureName:'画布模板',summaryZh:'画布支持模板',publisherCalendarDay:'2026-12-17',featureUrl:'https://www.libtv.com/'},{sourceId:'shot',featureName:'X',summaryZh:'不该出现',publisherCalendarDay:'2026-12-17',featureUrl:'https://shot.example/'}]};
+ for(const f of ['app-updates.json','model-releases-30d.json','aihot-items.json','aipick-data.json','juya-daily.json'])assert.ok(requested.includes(f),f);
+ run(`state.appUpdates={sources:[{id:'libtv-home',vendor:'LibTV'},{id:'shot',vendor:'ShotLab'},{id:'tap',vendor:'TapNow'},{id:'jm',vendor:'即梦'}],events:[
+  {sourceId:'libtv-home',featureName:'画布模板',summaryZh:'画布支持模板，长说明放在详情里。',publisherCalendarDay:'2026-12-17',featureUrl:'https://www.libtv.com/'},
+  {sourceId:'libtv-home',featureName:'Introducing Kling 4.5 on LibTV',updateType:'model-integration',summaryZh:'可灵 4.5 生成 45 秒视频。',publisherCalendarDay:'2026-12-17',featureUrl:'https://www.libtv.com/k'},
+  {sourceId:'tap',featureName:'Demo A',updateType:'product-demo',semanticTitleZh:'演示甲',publisherCalendarDay:'2026-12-17'},{sourceId:'tap',featureName:'Demo B',updateType:'product-demo',semanticTitleZh:'演示乙',publisherCalendarDay:'2026-12-17'},
+  {sourceId:'jm',featureName:'3D 换配色',productArea:'3D 生成',publisherCalendarDay:'2026-12-17'},{sourceId:'jm',featureName:'Seed3D 多视角建模',productArea:'3D 生成',publisherCalendarDay:'2026-12-17'},
+  {sourceId:'jm',featureName:'新入口',kind:'new-surface',observedAt:'2026-12-18T01:00:00Z'},
+  {sourceId:'shot',featureName:'X',summaryZh:'不该出现',publisherCalendarDay:'2026-12-17',featureUrl:'https://shot.example/'}]};
   state.modelReleases=[{modelName:'HappyWan',vendor:'阿里巴巴',category:'video',publishedAt:'2026-12-18',summary:'长镜头',url:'https://example.com/w'},{modelName:'HappyWan Prime',vendor:'阿里巴巴',category:'video',publishedAt:'2026-12-18',summary:'优速',url:'https://example.com/p'}];state.modelReleaseData={};
-  state.aihotDaily={fetchedAt:'2026-12-18T00:47:32Z',items:[{category:'头条',title:'Mistral 发布新模型',links:[{url:'https://aihot.news/items/1'}]}]};
-  state.juyaDaily={fetchedAt:'2026-12-18T02:17:33Z',items:[{category:'要闻',title:'Claude 测试语音输入',url:'https://example.com/j'}]};render()`);
+  state.aihot.items=[{id:'1',category:'paper',title:'大模型数学证明论文',publishedAt:'2026-12-18T01:00:00Z',links:{original:'https://a.example/1'}},{id:'2',category:'ai-models',title:'Mistral 发布新模型',publishedAt:'2026-12-18T01:00:00Z',links:{original:'https://a.example/2'}},{id:'3',category:'industry',title:'某公司发布视频生成工具',publishedAt:'2026-12-17T01:00:00Z',links:{original:'https://a.example/3'}}];
+  state.aipick={items:[{id:'4',category:'ai-models',title:'Mistral 发布新模型',publishedAt:'2026-12-18T02:00:00Z',links:{original:'https://b.example/4'}},{id:'5',category:'industry',title:'芯片融资新闻',publishedAt:'2026-12-18T02:00:00Z',links:{}}],hotTopics:[{title:'Seedance 2.6 实测',latestAt:'2026-12-18T03:00:00Z',links:{story:'https://b.example/s'}}]};
+  state.juyaDaily={fetchedAt:'2026-12-18T02:17:33Z',items:[{category:'要闻',title:'OpenAI 重置额度',url:'https://example.com/j'}]};render()`);
  const out=node('content').innerHTML;
- assert.match(out,/今日速览/);assert.match(out,/画布支持模板/);assert.doesNotMatch(out,/不该出现/);assert.match(out,/HappyWan \/ HappyWan Prime/);
- assert.match(out,/AIHOT 日报/);assert.match(out,/Mistral 发布新模型/);assert.match(out,/橘鸦早报/);assert.match(out,/Claude 测试语音输入/);assert.match(out,/data-view="follow"/);
+ assert.match(out,/今日速览/);assert.doesNotMatch(out,/不该出现/);assert.match(out,/<b>HappyWan<\/b>[^<]*<a[^>]*>另有 HappyWan Prime。长镜头/);
+ assert.match(out,/<h3 class="bk">视频 <small>2<\/small>/);assert.match(out,/接入 Kling 4\.5/);assert.match(out,/TapNow<\/b><span>发了 2 条官方演示视频/);
+ assert.match(out,/<h3 class="bk">3D <small>1<\/small>/);assert.match(out,/3D 生成 · 2 项更新/);
+ assert.match(out,/<h3 class="bk">工作室 \/ 智能体 <small>1<\/small>/);assert.match(out,/<span>画布模板<\/span>/);assert.match(out,/<p>画布支持模板，长说明放在详情里。/);
+ const today=out.split('新发现的入口')[0];assert.doesNotMatch(today,/新入口/);assert.match(out,/<details class="topic-section brief-block"><summary>新发现的入口 <small>1 条/);
+ const news=out.slice(out.indexOf('<h2>资讯'));
+ assert.match(news,/Mistral 发布新模型<\/a><small>AIHOT \/ AIPick<\/small>/);assert.match(news,/某公司发布视频生成工具/);assert.match(news,/Seedance 2\.6 实测/);
+ assert.doesNotMatch(news,/数学证明|芯片融资|重置额度/);assert.match(out,/data-view="follow"/);
 });
 
 test('official workflow guides remain visible without inventing model records',async()=>{
@@ -2170,13 +2183,11 @@ test('the same launch from a blog post and a changelog entry is one competitor i
  assert.equal(rows.filter(r=>/canvas/i.test(r.name)).length,2,'short names are never merged');
 });
 
-test('brief blocks show up to ten rows before folding, never fold a single leftover',async()=>{
+test('brief news shows up to eight rows before folding, never fold a single leftover',async()=>{
  const {run,node}=setup({query:'',now:'2026-12-18T05:00:00Z'});await run('loadData()');
- const page=n=>{run(`state.aihotDaily={fetchedAt:'2026-12-18T00:47:32Z',items:[]};state.juyaDaily={fetchedAt:'2026-12-18T02:17:33Z',items:Array.from({length:${n}},(_, i)=>({category:'要闻',title:'早报条目 '+i,url:'https://example.com/'+i}))};render()`);return node('content').innerHTML};
- const juya=n=>{const out=page(n);return out.slice(out.indexOf('橘鸦早报')).split('</section>')[0]};
- assert.doesNotMatch(juya(9),/其余/);assert.match(juya(9),/早报条目 8/);
- assert.doesNotMatch(juya(10),/其余/);
- assert.match(juya(12),/其余 4 条/);
+ const news=n=>{run(`state.aihot.items=[];state.aipick={};state.juyaDaily={fetchedAt:'2026-12-18T02:17:33Z',items:Array.from({length:${n}},(_, i)=>({category:'产品应用',title:'视频工具'+'甲乙丙丁戊己庚辛壬癸子丑'[i]+'上线第'+i+'号',url:'https://example.com/'+i}))};render()`);const out=node('content').innerHTML;return out.slice(out.indexOf('<h2>资讯')).split('</section>')[0]};
+ assert.doesNotMatch(news(9),/其余/);assert.match(news(9),/第8号/);
+ assert.match(news(10),/其余 2 条/);
 });
 
 test('model cards show official strengths read from the release page, hand-written readings win',async()=>{
