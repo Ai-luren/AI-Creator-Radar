@@ -2149,6 +2149,8 @@ test('opportunities page is self-contained, escapes data and shows no unverified
   assert.ok(out.indexOf('&lt;img')<out.indexOf('Old'),'sorted by score');
   assert.match(nodes.meta.textContent,/共 2 条/);assert.match(nodes.cats.innerHTML,/音乐 1/);
  });
+});
+
 test('competitor rows without a Chinese summary fall back to the original title, never a placeholder',async()=>{
  const {run}=setup();await run('loadAllForTests()');
  assert.equal(run("followZh({featureName:'Meet Higgsfield Anime Studio: Short Story to Anime Video',updateType:'product-release'})"),'');

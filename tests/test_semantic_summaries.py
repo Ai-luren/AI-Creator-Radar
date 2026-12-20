@@ -378,3 +378,13 @@ class TitleTranslationTests(unittest.TestCase):
         self.enrich(self.doc,self.now,(),lambda rows:(_ for _ in ()).throw(OSError("x")))
         self.assertEqual(self.doc["semanticTitleStatus"]["status"],"provider-unavailable")
         self.assertFalse(self.enrich(self.doc,self.now,(),lambda rows:self.fail("retry after zero accepted")))
+
+    def test_new_titles_after_a_failed_attempt_are_retried_same_day(self):
+        self.enrich(self.doc,self.now,(),lambda rows:[])
+        self.assertEqual(self.doc["semanticTitleStatus"]["status"],"no-valid-output")
+        self.assertFalse(self.enrich(self.doc,self.now,(),lambda rows:self.fail("same batch retried")))
+        self.doc["events"].append({"id":"b1","claimType":"first-party-product-changelog",
+                                   "featureName":"Meet Higgsfield Anime Studio: Short Story to Anime Video","publisherCalendarDay":"2026-12-17"})
+        self.assertTrue(self.enrich(self.doc,self.now,(),lambda rows:[{"id":"b1","zh":"推出 Higgsfield Anime Studio：把短故事变成动漫视频"}]))
+        self.assertEqual((self.doc["semanticTitleStatus"]["attempts"],self.doc["semanticTitleStatus"]["accepted"]),(2,1))
+        self.assertIn("动漫视频",{e["id"]:e for e in self.doc["events"]}["b1"]["semanticTitleZh"])
