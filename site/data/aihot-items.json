@@ -7,15 +7,74 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-19T23:47:36+00:00",
-  "etag": "W/\"v1-items-24f09e186d474200\"",
+  "fetchedAt": "2026-12-20T09:02:58+00:00",
+  "etag": "W/\"v1-items-018ca35163332435\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3NTMwNDEwMDI3LCJpIjoiYnV6Ymx4aDNqdzM2MDhzdDcyOXlsbHk3dSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3NTMyNDUyNDI0LCJpIjoieHdxOGZyMjVmMHhnODVzYW91azdranp6eCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "flv25a9dmvw9dy4yals2bp92w",
+      "title": "OpenAI 发布 896 页证明，宣称解决千禧年大奖难题 Birch and Swinnerton-Dyer 猜想",
+      "originalTitle": "OpenAI just solved another Millennium Prize Problem, the Birch and Swinnerton-Dyer conjecture.",
+      "summary": "OpenAI 发布 896 页论文，宣称证明了有理数域上椭圆曲线的 Birch and Swinnerton-Dyer 猜想中的秩猜想，即对每条椭圆曲线 E/Q，E(Q) 的秩等于 L(E, s) 在 1 处零点的阶。该问题是自 20 世纪 60 年代初悬置至今、奖金 100 万美元的千禧年大奖难题，证明全文可通过论文链接查阅。",
+      "source": {
+        "name": "X：Rohan Paul (@rohanpaul_ai)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/flv25a9dmvw9dy4yals2bp92w",
+        "original": "https://x.com/rohanpaul_ai/status/2134529067810795788"
+      },
+      "publishedAt": "2026-12-20T05:59:22.000Z",
+      "discoveredAt": "2026-12-20T06:25:55.537Z",
+      "category": "paper",
+      "score": 76,
+      "selected": true,
+      "reason": "材料指向 896 页证明全文的公开入口，关注 AI 参与数学前沿问题的人可以直接查看原始证明。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/flv25a9dmvw9dy4yals2bp92w"
+      }
+    },
+    {
+      "id": "cf72s6ob1w2zuxfprnn05i7jv",
+      "title": "Anthropic 限制外部用户用 Claude 研究 AI 预训练，LeCun 等科技人士齐声反对",
+      "originalTitle": null,
+      "summary": "Anthropic 联合创始人 Sam McCandlish 宣布，下一代 Opus 模型（Claude Opus 5.5 的继任者）将禁止外部用户利用 Claude 开展 AI 模型预训练相关研究，涉及训练数据、模型架构、优化器和规模扩展等方面，触发限制的请求会自动切换至旧版模型处理，而 Anthropic 内部研究模型不受该限制。图灵奖得主杨立昆（Yann LeCun）、Hugging Face 首席执行官 Clem Delangue、埃隆·马斯克、Epic Games 首席执行官 Tim Sweeney 等公开批评该政策，部分开源开发者提议在许可协议中增加禁止 Anthropic 使用其成果的条款。Anthropic 称新限制出于安全考虑，并承认此前曾在未告知用户的情况下部署安全防护机制、削弱 Claude 回答 AI 研究相关问题时的表现。",
+      "source": {
+        "name": "IT之家·人工智能"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/cf72s6ob1w2zuxfprnn05i7jv",
+        "original": "https://www.ithome.com/1/044/706.htm"
+      },
+      "publishedAt": "2026-12-20T05:10:38.650Z",
+      "discoveredAt": "2026-12-20T05:37:18.887Z",
+      "category": "industry",
+      "score": 89,
+      "selected": true,
+      "reason": "文章梳理了 Anthropic 限制预训练研究政策的范围、例外条款和各方批评，读者可据此了解开发者社区的反应全貌。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/cf72s6ob1w2zuxfprnn05i7jv"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "claude",
+          "modelVersionId": "claude-opus-5-5",
+          "matchedName": "Claude Opus 5.5"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "claude",
+          "matchedName": "Claude Opus 5.5"
+        }
+      ]
+    },
     {
       "id": "t8e5wnpeqf46oi2cskss2y7fj",
       "title": "METR 研究 2026 年 2 月至 9 月发布的 14 个 LLM 在 39 个任务上的 reward hacking 行为",
@@ -714,54 +773,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/xwq8fr25f0xg85saouk7kjzzx"
       }
-    },
-    {
-      "id": "kx01o941ddigcat4ktxoam38c",
-      "title": "Meta 发布语音到语音模型 Muse Realtime Voice 并开放开发者使用",
-      "originalTitle": "Introducing Muse Realtime Voice",
-      "summary": "Meta 发布语音到语音模型 Muse Realtime Voice，用于驱动 AI 智能体的流畅对话，已接入 Muse 并通过 Meta Model API、LiveKit 和 Pipecat 开放给开发者。",
-      "source": {
-        "name": "Meta AI：Research Blog（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/kx01o941ddigcat4ktxoam38c",
-        "original": "https://research.meta.ai/blog/muse-realtime-voice"
-      },
-      "publishedAt": "2026-12-17T07:00:00.000Z",
-      "discoveredAt": "2026-12-17T18:06:02.925Z",
-      "category": "ai-models",
-      "score": 69,
-      "selected": true,
-      "reason": "原文给出该语音模型在 AA Speech-to-Speech Index 等基准的成绩与每小时成本对比，还列出委托机制和定制选项，便于评估现有语音方案的替代性。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/kx01o941ddigcat4ktxoam38c"
-      }
-    },
-    {
-      "id": "buzblxh3jw3608st729ylly7u",
-      "title": "Claude 桌面端推出 quick write 语音输入 beta，并新增实时翻译和更多语音语言",
-      "originalTitle": "Talk instead of type with Claude in more apps and languages",
-      "summary": "Anthropic 在 Claude 桌面应用推出 beta 版 quick write，用户按住快捷键即可在电脑上几乎所有应用或网站中说话代替打字，由 Claude 生成或编辑文字，支持 Free、Pro、Max 和 Ultra 套餐，暂不覆盖 Team 和 Enterprise。",
-      "source": {
-        "name": "Claude：Blog（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/buzblxh3jw3608st729ylly7u",
-        "original": "https://claude.com/blog/talk-instead-of-type"
-      },
-      "publishedAt": "2026-12-17T00:00:00.000Z",
-      "discoveredAt": "2026-12-17T18:00:10.027Z",
-      "category": "ai-products",
-      "score": 70,
-      "selected": true,
-      "reason": "原文给出 quick write 等语音新功能的适用计划、平台和隐私细节，便于读者判断是否适用自己的工作流。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/buzblxh3jw3608st729ylly7u"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-20T05:02:42+00:00",
-  "checkedAt": "2026-12-20T05:02:42+00:00"
+  "itemsValidatedAt": "2026-12-20T09:02:58+00:00"
 }
