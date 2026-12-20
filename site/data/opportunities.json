@@ -1,7 +1,7 @@
 {
   "schema": "opportunities/v1",
   "policy": "机会卡先摆事实与信号：新模型亮点（附证据）、哪些竞品已接入、Renoise 是否已接入；再附一句「可考虑」的功能建议，做什么由用户决定。Gemini 只把英文官方摘要压成一句中文。",
-  "updatedAt": "2026-12-20T16:02:40Z",
+  "updatedAt": "2026-12-20T16:10:45Z",
   "windowEnd": "2026-12-20",
   "windowDays": 7,
   "scoreGuide": {
@@ -19,7 +19,7 @@
     {
       "id": "code-to-video",
       "name": "代码成片 / 动效（MG）",
-      "brandCount": 4,
+      "brandCount": 3,
       "lastDay": "2026-12-18",
       "competitors": [
         {
@@ -39,17 +39,41 @@
           "url": "https://www.oiioii.ai/",
           "day": "2026-11-30",
           "brand": "OiiOii"
-        },
-        {
-          "title": "AI Motion Designer",
-          "url": "https://higgsfield.ai/creator-hub/changelog",
-          "day": "2026-11-28",
-          "brand": "Higgsfield"
         }
       ],
       "renoise": [],
       "renoiseLevel": "none",
       "suggestion": "可考虑：代码 / HTML 动效成片（MG 动画、数据可视化、知识讲解），可走 MCP 让 Agent 直接出片",
+      "studio": "Agent 剪辑台"
+    },
+    {
+      "id": "agent-mcp",
+      "name": "Agent / MCP 接入",
+      "brandCount": 3,
+      "lastDay": "2026-11-28",
+      "competitors": [
+        {
+          "title": "MCP",
+          "url": "https://higgsfield.ai/",
+          "day": "2026-11-28",
+          "brand": "Higgsfield"
+        },
+        {
+          "title": "TapNow MCP 外部 Agent 创作入口",
+          "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
+          "day": "2026-11-28",
+          "brand": "TapNow"
+        },
+        {
+          "title": "Flova 官方 Agent 插件 / MCP / Skills",
+          "url": "https://www.flova.ai/en/agent-mcp/",
+          "day": "2026-11-28",
+          "brand": "Flova"
+        }
+      ],
+      "renoise": [],
+      "renoiseLevel": "none",
+      "suggestion": "可考虑：在 Codex / Claude Code 等 Agent 里直接调用 Renoise",
       "studio": "Agent 剪辑台"
     },
     {
@@ -75,42 +99,6 @@
       "renoiseLevel": "none",
       "suggestion": "可考虑：剧本到短剧 / 漫剧的一站式工作室",
       "studio": "短剧 / 漫剧工作室"
-    },
-    {
-      "id": "agent-mcp",
-      "name": "Agent / MCP 接入",
-      "brandCount": 3,
-      "lastDay": "2026-11-28",
-      "competitors": [
-        {
-          "title": "Adobe After Effects plugin in Supercomputer and Higgsfield MCP",
-          "url": "https://higgsfield.ai/creator-hub/changelog",
-          "day": "2026-11-28",
-          "brand": "Higgsfield"
-        },
-        {
-          "title": "Flova MCP connects external tools",
-          "url": "https://www.flova.ai/en/docs/changelog/",
-          "day": "2026-11-28",
-          "brand": "Flova"
-        },
-        {
-          "title": "TapNow MCP 外部 Agent 创作入口",
-          "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
-          "day": "2026-11-28",
-          "brand": "TapNow"
-        }
-      ],
-      "renoise": [
-        {
-          "title": "Renoise Agent 插件 1.10.0 · run Renoise through the remote MCP on every host",
-          "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.10.0",
-          "day": "2026-11-28"
-        }
-      ],
-      "renoiseLevel": "feature",
-      "suggestion": "可考虑：在 Codex / Claude Code 等 Agent 里直接调用 Renoise",
-      "studio": "Agent 剪辑台"
     }
   ],
   "cards": [
