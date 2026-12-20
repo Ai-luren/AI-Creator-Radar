@@ -1,7 +1,50 @@
 {
-  "checkedAt": "2026-12-20T14:36:04.899971+00:00",
-  "confirmed": [],
-  "pending": [],
+  "checkedAt": "2026-12-20T15:19:08.802407+00:00",
+  "confirmed": [
+    {
+      "modelFamilyId": "gpt-live",
+      "modelVersionId": "gpt-live-1-2",
+      "eventId": "auto-9d0f62750c31f556833f"
+    }
+  ],
+  "pending": [
+    {
+      "modelFamilyId": "gpt",
+      "modelName": "GPT‑6.3 Astra",
+      "reason": "new-identity-collides-with-existing-version",
+      "evidence": [
+        {
+          "sourceId": "openai-news",
+          "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "sourceName": "OpenAI 官方新闻 RSS",
+          "sourceUpdateId": "b10c58ddf52f7acf71",
+          "title": "Introducing GPT‑6.3 Astra",
+          "modelName": "GPT‑6.3 Astra",
+          "publishedAt": "2026-12-11",
+          "publicationDateKind": "feed-published",
+          "observedAt": "2026-12-20T15:18:59Z"
+        }
+      ]
+    },
+    {
+      "modelFamilyId": "lyria",
+      "modelName": "Lyria 4 in Google Flow Music",
+      "reason": "new-identity-needs-review",
+      "evidence": [
+        {
+          "sourceId": "google-official-feed",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+          "sourceName": "Google 官方 AI 新闻 RSS",
+          "sourceUpdateId": "75d879d341d4d248fe",
+          "title": "Introducing Lyria 4 in Google Flow Music",
+          "modelName": "Lyria 4 in Google Flow Music",
+          "publishedAt": "2026-12-15",
+          "publicationDateKind": "feed-published",
+          "observedAt": "2026-12-20T15:18:59Z"
+        }
+      ]
+    }
+  ],
   "candidateOutcomes": [
     {
       "sourceUpdateId": "00e3df16ab3b162965",
@@ -29,7 +72,7 @@
       "modelFamilyId": "suno",
       "sourceId": "suno-release",
       "candidateDay": "2026-11-26",
-      "reason": "needs-explicit-release-title"
+      "reason": "needs-structured-publication-date"
     },
     {
       "sourceUpdateId": "0adb7b98b07b1cdcf1",
@@ -57,7 +100,7 @@
       "modelFamilyId": "gemini",
       "sourceId": "deepmind-news",
       "candidateDay": "2026-12-02",
-      "reason": "needs-explicit-release-title"
+      "reason": "needs-structured-publication-date"
     },
     {
       "sourceUpdateId": "278520a79760031305",
@@ -141,7 +184,7 @@
       "modelFamilyId": "gemini",
       "sourceId": "google-official-feed",
       "candidateDay": "2026-12-02",
-      "reason": "needs-explicit-release-title"
+      "reason": "source-observation-not-current"
     },
     {
       "sourceUpdateId": "730dd1f3dd15fd1c9b",
@@ -155,7 +198,7 @@
       "modelFamilyId": "lyria",
       "sourceId": "google-official-feed",
       "candidateDay": "2026-12-15",
-      "reason": "needs-explicit-release-title"
+      "reason": "new-identity-needs-review"
     },
     {
       "sourceUpdateId": "7dd2b777e4a186de5b",
@@ -183,7 +226,7 @@
       "modelFamilyId": "suno",
       "sourceId": "suno-release",
       "candidateDay": "2026-11-26",
-      "reason": "needs-explicit-release-title"
+      "reason": "needs-structured-publication-date"
     },
     {
       "sourceUpdateId": "909083f3ab5b69baab",
@@ -211,7 +254,7 @@
       "modelFamilyId": "gpt-live",
       "sourceId": "openai-news",
       "candidateDay": "2026-12-18",
-      "reason": "needs-explicit-release-title"
+      "reason": "canonical-release-auto-confirmed"
     },
     {
       "sourceUpdateId": "9fccf412d3d725eece",
@@ -225,21 +268,21 @@
       "modelFamilyId": "gemini",
       "sourceId": "deepmind-news",
       "candidateDay": "2026-11-26",
-      "reason": "needs-explicit-release-title"
+      "reason": "needs-structured-publication-date"
     },
     {
       "sourceUpdateId": "ab398ce00903a3bc47",
       "modelFamilyId": "suno",
       "sourceId": "suno-release",
       "candidateDay": "2026-11-24",
-      "reason": "needs-explicit-release-title"
+      "reason": "needs-structured-publication-date"
     },
     {
       "sourceUpdateId": "af4d0f19fa8b56e83f",
       "modelFamilyId": "gemini",
       "sourceId": "deepmind-news",
       "candidateDay": "2026-11-26",
-      "reason": "needs-explicit-release-title"
+      "reason": "needs-structured-publication-date"
     },
     {
       "sourceUpdateId": "b0c8996d004f1fa2e8",
@@ -253,7 +296,7 @@
       "modelFamilyId": "gpt",
       "sourceId": "openai-news",
       "candidateDay": "2026-12-11",
-      "reason": "needs-explicit-release-title"
+      "reason": "new-identity-collides-with-existing-version"
     },
     {
       "sourceUpdateId": "b88188622f1dc1cc88",
@@ -281,7 +324,7 @@
       "modelFamilyId": "suno",
       "sourceId": "suno-release",
       "candidateDay": "2026-11-26",
-      "reason": "needs-explicit-release-title"
+      "reason": "needs-structured-publication-date"
     },
     {
       "sourceUpdateId": "cc8f6b1eca4a2689ab",
@@ -295,7 +338,7 @@
       "modelFamilyId": "glm",
       "sourceId": "zai-official-blog",
       "candidateDay": "2026-11-23",
-      "reason": "needs-primary-release-article"
+      "reason": "not-formal-release-classification"
     },
     {
       "sourceUpdateId": "d5e70a91af36b0e9b2",
@@ -316,14 +359,14 @@
       "modelFamilyId": "gemini",
       "sourceId": "deepmind-news",
       "candidateDay": "2026-11-26",
-      "reason": "needs-explicit-release-title"
+      "reason": "needs-structured-publication-date"
     },
     {
       "sourceUpdateId": "e9050b86b978f082d4",
       "modelFamilyId": "glm",
       "sourceId": "zai-official-blog",
       "candidateDay": "2026-11-23",
-      "reason": "needs-primary-release-article"
+      "reason": "not-formal-release-classification"
     },
     {
       "sourceUpdateId": "f55b05423a659db05b",
@@ -344,7 +387,7 @@
       "modelFamilyId": "nano-banana",
       "sourceId": "google-official-feed",
       "candidateDay": "2026-12-08",
-      "reason": "needs-explicit-release-title"
+      "reason": "source-observation-not-current"
     },
     {
       "sourceUpdateId": "f816f4e30440de4c53",
@@ -362,10 +405,62 @@
     }
   ],
   "proofLedgerSchema": "release-proof-ledger/v1",
-  "proofLedger": [],
+  "proofLedger": [
+    {
+      "id": "b87696dd3bf296702e664d47ce876977d20e85c9c142e0c99c8aa00523e8c82d",
+      "modelFamilyId": "lyria",
+      "proof": {
+        "sourceId": "google-official-feed",
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+        "sourceName": "Google 官方 AI 新闻 RSS",
+        "sourceUpdateId": "75d879d341d4d248fe",
+        "title": "Introducing Lyria 4 in Google Flow Music",
+        "modelName": "Lyria 4 in Google Flow Music",
+        "publishedAt": "2026-12-15",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-20T15:18:59Z"
+      },
+      "sourceConfigHash": "0d79ed9314144ce06e14eb0394a6c3c570861b8c477b4673a068ea6904957106",
+      "quarantineReason": null
+    },
+    {
+      "id": "cd3b845da8042c4c660b68a96b9b465ca75185c5de8394a2bcf62d7cbe3db981",
+      "modelFamilyId": "gpt-live",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "994643a07b1826d457",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "modelName": "GPT-Live-1.2",
+        "publishedAt": "2026-12-18",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-20T15:18:59Z"
+      },
+      "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
+      "quarantineReason": null
+    },
+    {
+      "id": "ef6ccf5c64aac824c3de62bd12da2e1b740305affe08a9a9ac08b00bf1f0ad02",
+      "modelFamilyId": "gpt",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "b10c58ddf52f7acf71",
+        "title": "Introducing GPT‑6.3 Astra",
+        "modelName": "GPT‑6.3 Astra",
+        "publishedAt": "2026-12-11",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-20T15:18:59Z"
+      },
+      "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
+      "quarantineReason": null
+    }
+  ],
   "proofLedgerSummary": {
-    "records": 0,
+    "records": 3,
     "quarantined": 0,
-    "currentValidatedProofs": 0
+    "currentValidatedProofs": 3
   }
 }
