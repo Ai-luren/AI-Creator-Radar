@@ -36,7 +36,7 @@ try:
         GITHUB_PRODUCT_APIS, VOID, VisibleText, parse_surface, ProductLinks,
         ModelTableRows, flova_platform_specs, parse_product_surface, ChangelogText,
         summary_body_fields, changelog_body_summary, parse_higgs_changelog,
-        parse_month_changelog, parse_dated_changelog, APPLE_LOOKUP, APPLE_STORES,
+        parse_month_changelog, parse_dated_changelog, parse_runway_dev_feed, APPLE_LOOKUP, APPLE_STORES,
         approved_store_url, parse_store, parse_libtv_plugin_releases,
         parse_renoise_plugin_releases, parse_shotlab_cli_releases,
         parse_higgs_skills_features,
@@ -49,7 +49,7 @@ except ModuleNotFoundError:
         GITHUB_PRODUCT_APIS, VOID, VisibleText, parse_surface, ProductLinks,
         ModelTableRows, flova_platform_specs, parse_product_surface, ChangelogText,
         summary_body_fields, changelog_body_summary, parse_higgs_changelog,
-        parse_month_changelog, parse_dated_changelog, APPLE_LOOKUP, APPLE_STORES,
+        parse_month_changelog, parse_dated_changelog, parse_runway_dev_feed, APPLE_LOOKUP, APPLE_STORES,
         approved_store_url, parse_store, parse_libtv_plugin_releases,
         parse_renoise_plugin_releases, parse_shotlab_cli_releases,
         parse_higgs_skills_features,
@@ -556,7 +556,7 @@ def fetch(source):
         rules.parse(raw.decode("utf-8").splitlines())
         if not rules.can_fetch(USER_AGENT,url):
             raise ValueError("Changelog robots policy disallows access")
-    req=plugin_request(source['id']) if is_plugin else urllib.request.Request(url,headers={"Accept":"application/rss+xml, application/atom+xml, application/xml" if is_feed else "application/json" if is_store else "text/html","User-Agent":USER_AGENT})
+    req=plugin_request(source['id']) if is_plugin else urllib.request.Request(url,headers={"Accept":"application/rss+xml, application/atom+xml, application/xml" if (is_feed or source["id"]=="runway-dev-official-log") else "application/json" if is_store else "text/html","User-Agent":USER_AGENT})
     with urllib.request.build_opener(PluginNoRedirect() if is_plugin else SameHostRedirect()).open(req,timeout=18) as response:
         data=response.read(MAX_BYTES+1)
     if len(data)>MAX_BYTES:
@@ -568,6 +568,8 @@ def fetch(source):
     if source.get("type")=="higgs-changelog":
         return parse_higgs_changelog(data.decode("utf-8"),source)
     if source.get("type")=="dated-changelog":
+        if source["id"]=="runway-dev-official-log":
+            return parse_runway_dev_feed(data,source)
         return (parse_month_changelog if source["id"]=="oiioii-changelog-entry" else parse_dated_changelog)(data.decode("utf-8"),source)
     if source.get("type")=="product-surface":
         return parse_product_surface(data.decode("utf-8"),source)
