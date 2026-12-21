@@ -57,6 +57,7 @@ var dataFiles={
  chronicle:['chronicle-updates-status.json',function(x){if(x)state.chronicleSync=x}],
  resourceStatus:['model-resource-status.json',function(x){if(x)state.modelResourceStatus=x}],
  arenaBoards:['arena-boards.json',function(x){if(x)state.arenaBoards=x}],
+ packaging:['scene-packaging.json',function(x){if(x&&x.schema==='scene-packaging/v1')state.scenePackaging=x}],
  ranking:['unified-rankings.json',function(x){if(x)state.unifiedRankings=x}],
  contests:['creator-contests.json',function(x){if(x)state.opportunityData=x}],
  prompts:['creator-prompts.json',function(x){if(x)state.promptTemplates=x}],
@@ -66,7 +67,7 @@ var dataFiles={
  creatorDiscovery:['creator-opportunity-discovery.json',function(x){if(x)state.opportunityDiscovery=x}]
 };
 var viewData={
- brief:['appUpdates','release','selected','aipick','juya'],follow:['appUpdates','release'],
+ brief:['appUpdates','release','selected','aipick','juya','arenaBoards','packaging'],follow:['appUpdates','release','arenaBoards','packaging'],
  fresh:['release','selected','aipick'],
  overview:['release','monitor','selected','aihot','juya','canonicalEvents'],
  today:['release','monitor','social','recall'],

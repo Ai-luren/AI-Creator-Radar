@@ -279,6 +279,26 @@ function isLocalAihot(){return location.protocol==='http:'&&/^(localhost|127\.0\
 var briefSeen;
 function briefPrev(){if(briefSeen==null)try{var t=chinaDay(Date.now()),v=JSON.parse(localStorage.getItem('radarBrief')||'{}');if(v.last!==t){v.prev=v.last;v.last=t;localStorage.setItem('radarBrief',JSON.stringify(v))}briefSeen=v.prev||''}catch(e){briefSeen=''}return briefSeen}
 var briefGroups=['视频','图片','音频','3D','工作室 / 智能体','合作 / 营销','其他'];
+// Scenes: same words as scripts/collect_scene_packaging.py SCENES; keep in step.
+var sceneWords=[['广告营销',/广告|营销|带货|投放|品牌|商品|电商|\bads?\b|marketing|commercial|ugc/i],['短剧',/短剧|短漫剧|drama/i],['动漫',/动漫|动画|二次元|anime|animation|cartoon/i],['电影短片',/电影|短片|影片|大片|film|cinematic|movie/i],['数字人口播',/数字人|口播|对口型|avatar|talking|lip.?sync/i],['音乐 MV',/音乐|\bmv\b|music/i],['游戏 3D',/游戏|3d|game/i],['自媒体',/频道|账号|博主|无脸|faceless|youtube|tiktok|涨粉/i]];
+function sceneOf(s){return sceneWords.filter(function(w){return w[1].test(s||'')}).map(function(w){return w[0]})}
+// Arena category boards that speak for a scene.
+var sceneBoards={'广告营销':[['higgsfield','商业广告'],['higgsfield','爆款 / 社交内容'],['oiioii','品牌广告'],['oiioii','电商']],'短剧':[['higgsfield','短剧'],['oiioii','短漫剧']],'动漫':[['higgsfield','动画'],['oiioii','动漫']],'电影短片':[['higgsfield','电影']],'数字人口播':[['higgsfield','数字人']]};
+function arenaName(n){return String(n).split('\n').filter(function(l){return !/^(新|仅)/.test(l)}).pop().replace(/ · 仅.*$/,'')}
+function sceneLeaders(){var A=state.arenaBoards||{},B={higgsfield:'Higgsfield',oiioii:'OiiOii'};
+ return Object.keys(sceneBoards).map(function(s){return {scene:s,boards:sceneBoards[s].map(function(p){var b=(A[p[0]]||[]).find(function(x){return x.name===p[1]}),top=b?b.rows.filter(function(r){return /^\d+$/.test(r[0])}).slice(0,3).map(function(r){return arenaName(r[1])}):[];return top.length?{brand:B[p[0]],board:p[1],date:b.date,url:b.url,top:top}:null}).filter(Boolean)}}).filter(function(x){return x.boards.length})}
+function sceneKey(n){return String(n).toLowerCase().replace(/\s+/g,'')}
+// Where a model places top 3 on a scene board, e.g. 'Higgsfield 商业广告 #3'.
+function modelScenePlaces(name,scene){var k=sceneKey(name),out=[];sceneLeaders().forEach(function(s){if(scene&&s.scene!==scene)return;s.boards.forEach(function(b){var i=b.top.map(sceneKey).indexOf(k);if(i>=0)out.push(b.brand+' '+b.board+' #'+(i+1))})});return out}
+function packagingItems(days,t){var d=state.scenePackaging&&state.scenePackaging.items||[];return d.filter(function(x){return !x.baseline&&withinDays(x.day,days,t)})}
+function packagingTraits(x){return [x.oneClick&&'一键开始',x.loop&&'每周循环',x.files&&'可下载技能 / 模板'].filter(Boolean)}
+function packagingRow(x,prev,label){var tr=packagingTraits(x);return briefLi(prev&&x.day>=prev,label||x.brand,x.kind+'：'+x.title,x.url,x.day.slice(5)+(x.observed?' 发现':''),'<p>'+esc([x.scenes.length?'面向 '+x.scenes.join('、'):'',x.models.length?'用到 '+x.models.join('、'):'',tr.join(' · ')].filter(Boolean).join('；'))+' '+briefLink(x.url,'原文 ↗')+'</p>')}
+// Scene chance: a competitor packaged a model for a scene; show the arena evidence and whether Renoise has an official move there.
+function sceneChanceBlock(t){var mine=followEvents(state.appUpdates,state.modelReleaseData,30,t).filter(function(x){return x.brand==='Renoise'}),rows=[];
+ packagingItems(14,t).forEach(function(x){x.scenes.forEach(function(s){var ev=[];x.models.forEach(function(m){var p=modelScenePlaces(m,s);if(p.length)ev.push(m+'：'+p.join('、'))});var r=mine.filter(function(y){return sceneOf(briefTitle(y)+' '+y.area).includes(s)});
+  rows.push([!!ev.length,briefLi(0,s,x.brand+' 把 '+(x.models[0]||'模型')+' 做成'+s+'方案'+(packagingTraits(x).length?'（'+packagingTraits(x).join(' · ')+'）':''),x.url,x.day.slice(5),'<p>'+esc(x.kind+'：'+x.title)+' '+briefLink(x.url,'原文 ↗')+'</p>'+(ev.length?'<p>榜单依据：'+esc(ev.join('；'))+'</p>':'')+'<p>'+(r.length?'Renoise 近 30 天也有：'+esc(r.slice(0,2).map(function(y){return y.day.slice(5)+' '+briefTitle(y)}).join('；')):'Renoise 近 30 天没有这个场景的官方动作')+'</p>')])})});
+ rows.sort(function(a,b){return b[0]-a[0]});
+ return rows.length?'<section class="topic-section brief-block"><h2>场景机会 <small>近 14 天竞品把模型做成了哪些场景方案</small></h2>'+briefList(rows.map(function(r){return r[1]}),4)+'</section>':''}
 function briefTogetherBlock(t){var r=briefTogether(followEvents(state.appUpdates,state.modelReleaseData,30,t).filter(function(x){return x.recent&&matches(x.brand+' '+x.name+' '+x.note)}),t);return r.length?'<section class="topic-section brief-block"><h2>几家同时在做 <small>近 30 天 3 家及以上做了同一件事，最近一家在本周</small></h2>'+briefList(r,5)+'</section>':''}
 function briefPage(now){
  var t=now||Date.now(),prev=briefPrev(),win=function(d){return d<3?'今天和昨天':'近 '+d+' 天（这两天没有）'};
@@ -292,25 +312,32 @@ function briefPage(now){
  var news=briefNews(t);
  return pageHead('今日速览',chinaDay(t)+' · 竞品、模型、资讯','<span>竞品 '+items.length+' · 模型 '+f.rows.length+' · 资讯 '+news.length+'</span>')
   +briefTogetherBlock(t)
+  +sceneChanceBlock(t)
   +block('竞品动态',win(cd)+' · 点开看详情',groups,'follow','这几天没有读到竞品官方记录')
   +block('模型上新',win(md),briefList(models,6),'fresh','关注名单内这几天没有新模型')
   +block('资讯',(news.length?'近两天 · ':'')+'只留模型和创作相关',briefList(news.map(function(p){return briefLi(0,p.c,p.title,p.url,p.src.join(' / '))}),8),'','近两天没有和模型、创作相关的资讯')
   +briefSeenBlock(seen);
 }
+// One section per scene: which brands moved there, plus their packaged use cases.
+function followSceneBody(rows,pk,prev,days){var items=briefItems(rows);return sceneWords.map(function(w){var s=w[0],r=items.filter(function(y){return sceneOf(y.title+' '+y.area).includes(s)}),p=pk.filter(function(x){return x.scenes.includes(s)}),brands=Array.from(new Set(r.map(function(y){return y.brand}).concat(p.map(function(x){return x.brand}))));
+ if(!brands.length)return '';var lead=sceneLeaders().find(function(x){return x.scene===s});
+ return '<section class="topic-section brief-block"><h2>'+esc(s)+' <small>'+brands.length+' 家 · '+esc(brands.join('、'))+'</small></h2>'+(lead?'<p class="page-desc">榜单前三：'+esc(lead.boards.map(function(b){return b.brand+' '+b.board+' '+b.top.join(' > ')}).join('；'))+'</p>':'')+briefList(p.map(function(x){return packagingRow(x,prev,x.brand+' · 场景包装')}).concat(r.map(function(y){return briefRow(y,prev,y.brand)})),5)+'</section>'}).join('')||'<p class="page-desc">近 '+days+' 天没有能归到场景的官方记录。</p>'}
 function competitorFollowPage(now){
  var t=now||Date.now(),days=state.releaseWindow==='30'?30:14,prev=briefPrev(),pick=followBrands.includes(state.followBrand)?state.followBrand:'all';
  var all=followEvents(state.appUpdates,state.modelReleaseData,days,t).filter(function(x){return followBrands.includes(x.brand)&&matches(x.brand+' '+x.name+' '+x.note+' '+x.area)}),mine=function(b){return all.filter(function(x){return x.brand===b&&x.recent&&!x.observed})},seen={};
- var by={},total=0;// Entries first seen on a brand's own site belong with that brand, so a busy brand never reads as quiet.
- followBrands.forEach(function(b){by[b]=briefItems(mine(b));seen[b]=briefSeenRows(all.filter(function(x){return x.brand===b&&x.recent&&x.observed}),'新发现');total+=by[b].length+seen[b].length});
- var nav='<div class="tabs" role="group" aria-label="竞品">'+[['all','全部 '+total]].concat(followBrands.map(function(b){return [b,b+' '+(by[b].length+seen[b].length)]})).map(function(x){return '<button type="button" class="tab '+(pick===x[0]?'active':'')+'" aria-pressed="'+(pick===x[0])+'" data-follow="'+esc(x[0])+'">'+esc(x[1])+'</button>'}).join('')+'</div>';
+ var by={},pack={},total=0,n=function(b){return by[b].length+seen[b].length+pack[b].length};// Entries first seen on a brand's own site belong with that brand, so a busy brand never reads as quiet.
+ var pk=packagingItems(days,t);followBrands.forEach(function(b){by[b]=briefItems(mine(b));pack[b]=pk.filter(function(x){return x.brand===b}).map(function(x){return packagingRow(x,prev,'场景包装')});seen[b]=briefSeenRows(all.filter(function(x){return x.brand===b&&x.recent&&x.observed}),'新发现');total+=by[b].length+seen[b].length+pack[b].length});
+ var nav='<div class="tabs" role="group" aria-label="竞品">'+[['all','全部 '+total]].concat(followBrands.map(function(b){return [b,b+' '+n(b)]})).map(function(x){return '<button type="button" class="tab '+(pick===x[0]?'active':'')+'" aria-pressed="'+(pick===x[0])+'" data-follow="'+esc(x[0])+'">'+esc(x[1])+'</button>'}).join('')+'</div>';
  var shown=followBrands.filter(function(b){return pick==='all'||b===pick}),quiet=[];
  // Busy brands first; each brand reads as a few one-line rows labelled by kind.
- var body=shown.slice().sort(function(a,b){return by[b].length+seen[b].length-by[a].length-seen[a].length}).map(function(b){var items=by[b],k={};
-  if(!items.length&&!seen[b].length){var old=briefItems(all.filter(function(x){return x.brand===b&&!x.recent&&!x.observed})).slice(0,2);if(pick==='all'&&!old.length){quiet.push(b);return ''}return '<section class="topic-section brief-block"><h2>'+esc(b)+' <small>近 '+days+' 天没有官方记录</small></h2>'+(old.length?'<p class="page-desc">更早的记录</p>'+briefList(old.map(function(y){return briefRow(y,'',briefGroup(y))}),2):'')+'</section>'}
+ var body=shown.slice().sort(function(a,b){return n(b)-n(a)}).map(function(b){var items=by[b],k={};
+  if(!n(b)){var old=briefItems(all.filter(function(x){return x.brand===b&&!x.recent&&!x.observed})).slice(0,2);if(pick==='all'&&!old.length){quiet.push(b);return ''}return '<section class="topic-section brief-block"><h2>'+esc(b)+' <small>近 '+days+' 天没有官方记录</small></h2>'+(old.length?'<p class="page-desc">更早的记录</p>'+briefList(old.map(function(y){return briefRow(y,'',briefGroup(y))}),2):'')+'</section>'}
   items.forEach(function(y){var g=briefGroup(y);k[g]=(k[g]||0)+1});
-  if(seen[b].length)k['新发现']=seen[b].length;
-  return '<section class="topic-section brief-block"><h2>'+esc(b)+' <small>'+(items.length+seen[b].length)+' 条 · '+esc(briefGroups.concat('新发现').filter(function(g){return k[g]}).map(function(g){return g+' '+k[g]}).join('、'))+'</small></h2>'+briefList(items.map(function(y){return briefRow(y,prev,briefGroup(y))}).concat(seen[b]),5)+'</section>'}).join('');
- return pageHead('竞品功能','各家最近在做什么','<span>近 '+days+' 天 · '+total+' 条</span>')+followWindowSelect()+briefTogetherBlock(t)+nav+body+(quiet.length?'<p class="page-desc">近 '+days+' 天没有官方记录：'+esc(quiet.join('、'))+'</p>':'')+'<p class="page-desc">每家完整历史见 <button type="button" class="text-link" data-view="topics">厂商发展史</button>。</p>';
+  if(pack[b].length)k['场景包装']=pack[b].length;if(seen[b].length)k['新发现']=seen[b].length;
+  return '<section class="topic-section brief-block"><h2>'+esc(b)+' <small>'+n(b)+' 条 · '+esc(briefGroups.concat('场景包装','新发现').filter(function(g){return k[g]}).map(function(g){return g+' '+k[g]}).join('、'))+'</small></h2>'+briefList(items.map(function(y){return briefRow(y,prev,briefGroup(y))}).concat(pack[b],seen[b]),5)+'</section>'}).join('');
+ if(state.followBy==='scene')body=followSceneBody(all.filter(function(x){return x.recent&&!x.observed&&shown.includes(x.brand)}),pk.filter(function(x){return shown.includes(x.brand)}),prev,days),quiet=[];
+ var by2='<div class="tabs" role="group" aria-label="查看方式">'+[['brand','按厂商'],['scene','按场景']].map(function(x){var on=(state.followBy==='scene'?'scene':'brand')===x[0];return '<button type="button" class="tab '+(on?'active':'')+'" aria-pressed="'+on+'" data-follow-by="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
+ return pageHead('竞品功能','各家最近在做什么','<span>近 '+days+' 天 · '+total+' 条</span>')+followWindowSelect()+briefTogetherBlock(t)+by2+nav+body+(quiet.length?'<p class="page-desc">近 '+days+' 天没有官方记录：'+esc(quiet.join('、'))+'</p>':'')+'<p class="page-desc">每家完整历史见 <button type="button" class="text-link" data-view="topics">厂商发展史</button>。</p>';
 }
 function briefList(rows,n){if(rows.length<n+2)n=rows.length;return rows.length?'<ul class="bl">'+rows.slice(0,n).join('')+'</ul>'+(rows.length>n?'<details class="more"><summary>其余 '+(rows.length-n)+' 条</summary><ul class="bl">'+rows.slice(n).join('')+'</ul></details>':''):''}
 function briefNews(t){

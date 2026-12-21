@@ -2071,7 +2071,7 @@ test('tool badges reflect local stars and Astra appears in audio understanding a
 });
 test('competitor follow page groups dated official features by brand and window',async()=>{
  const {run,node,requested}=setup({query:'?view=follow',now:'2026-12-18T05:00:00Z'});await run('loadData()');
- assert.deepEqual([...new Set(requested)].sort(),['app-updates.json','model-releases-30d.json']);
+ assert.deepEqual([...new Set(requested)].sort(),['app-updates.json','arena-boards.json','model-releases-30d.json','scene-packaging.json']);
  const app={sources:[{id:'hf',vendor:'Higgsfield'},{id:'lib',vendor:'LibTV'},{id:'rn',vendor:'Renoise'}],events:[
   {sourceId:'hf',featureName:'Kling 4.5 Preview',publisherCalendarDay:'2026-12-14',updateType:'model-integration',productArea:'视频',sourceUrl:'https://higgsfield.ai/creator-hub/changelog',semanticSummaryZh:'按故事大纲自动分镜'},
   {sourceId:'hf',featureName:'旧功能',publisherCalendarDay:'2026-11-25',updateType:'product-update',sourceUrl:'https://higgsfield.ai/creator-hub/changelog'},
@@ -2278,4 +2278,33 @@ test('follow page names demo models, keeps half-clause and symbol titles readabl
  assert.match(out,/<span>2 条演示视频：Kling 4\.5、Seedance 2\.6<\/span>/);
  assert.doesNotMatch(out,/>在新的编辑器中</);assert.match(out,/调整字幕时间轴/);
  assert.match(out,/>WorkBuddy 连接器</);assert.match(out,/OiiOii <small>1 条 · 新发现 1/,'one arena find, not two');assert.match(out,/<b>合作 \/ 营销<\/b>/);
+});
+
+test('scene radar: arena category leaders, competitor packaging and the scene view of the follow page',async()=>{
+ const {run,node}=setup({query:'',now:'2026-12-21T05:00:00Z'});await run('loadData()');
+ run(`state.arenaBoards={higgsfield:[{name:'商业广告',url:'https://higgsfield.ai/zh/arena?board=video&case=marketing',date:'2026-12-21',rows:[['1','Happy Wan','1168±45'],['2','Seedance 2.5','1130±46'],['—','Kling 4.5 Preview','校准中'],['3','Muse Video 2','1119±48']]},{name:'爆款 / 社交内容',url:'u',date:'2026-12-21',rows:[['1','Black Swan\\nMuse Video 2','1148±25'],['—','Kling 4.5 Preview\\n仅 T2V','1088±19'],['2','Happy Wan','1078±27']]},{name:'数字人',url:'u',date:'2026-12-21',rows:[['—','Happy Wan','校准中']]}]};
+ state.scenePackaging={schema:'scene-packaging/v1',items:[
+  {id:'higgsfield:meta-video-ads',brand:'Higgsfield',kind:'指南',title:'用 Meta Muse Video 2 和 Higgsfield 打造更多爆款广告',summary:'',url:'https://higgsfield.ai/zh/guides/meta-video-ads',day:'2026-12-16',observed:false,scenes:['广告营销'],models:['Muse Video 2'],oneClick:true,loop:true,files:true},
+  {id:'higgsfield:old-course',brand:'Higgsfield',kind:'课程',title:'用 AI 创建品牌视觉',summary:'',url:'https://higgsfield.ai/zh/academy/courses/brand-visuals-ai',day:'2026-12-21',observed:true,baseline:true,scenes:['广告营销'],models:[],oneClick:false,loop:false,files:false}]};
+ state.appUpdates={sources:[{id:'h',vendor:'Higgsfield'},{id:'n',vendor:'Renoise'}],events:[
+  {sourceId:'h',featureName:'Anime Studio',featureDescription:'把短故事变成动漫视频',publisherCalendarDay:'2026-12-19',updateType:'product-release'},
+  {sourceId:'h',featureName:'GPT-6.3 Astra',featureDescription:'可理解动画和音乐',publisherCalendarDay:'2026-12-18',updateType:'model-integration'},
+  {sourceId:'n',featureName:'数字人工作台',publisherCalendarDay:'2026-12-18',updateType:'product-release'}]};state.modelReleaseData={}`);
+ const leaders=JSON.parse(run('JSON.stringify(sceneLeaders())'));
+ assert.deepEqual(leaders.map(x=>x.scene),['广告营销'],'a board with only calibrating models has no leaders');
+ assert.deepEqual(leaders[0].boards.map(b=>b.top),[['Happy Wan','Seedance 2.5','Muse Video 2'],['Muse Video 2','Happy Wan']]);
+ assert.deepEqual(JSON.parse(run("JSON.stringify(modelScenePlaces('Muse Video 2','广告营销'))")),['Higgsfield 商业广告 #3','Higgsfield 爆款 / 社交内容 #1']);
+ run('render()');let out=node('content').innerHTML;
+ assert.match(out,/场景机会/);
+ assert.match(out,/Higgsfield 把 Muse Video 2 做成广告营销方案（一键开始 · 每周循环 · 可下载技能 \/ 模板）/);
+ assert.match(out,/榜单依据：Muse Video 2：Higgsfield 商业广告 #3、Higgsfield 爆款 \/ 社交内容 #1/);
+ assert.match(out,/Renoise 近 30 天没有这个场景的官方动作/);
+ assert.doesNotMatch(out,/品牌视觉/,'courses already there on the first run are a baseline, not news');
+ run("state.view='follow';render()");out=node('content').innerHTML;
+ assert.match(out,/场景包装 1/);assert.match(out,/指南：用 Meta Muse Video 2/);
+ run("state.followBy='scene';render()");out=node('content').innerHTML;
+ assert.match(out,/<h2>广告营销 <small>1 家 · Higgsfield<\/small><\/h2>/);
+ assert.match(out,/<h2>动漫 <small>1 家 · Higgsfield<\/small><\/h2>/);
+ assert.match(out,/<h2>数字人口播 <small>1 家 · Renoise<\/small><\/h2>/);
+ assert.doesNotMatch(out,/<h2>音乐 MV/,'a long note mentioning music does not file a model under music');
 });

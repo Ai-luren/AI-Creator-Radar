@@ -75,11 +75,12 @@ def read_board(page, provider, board, index, seen):
         raise ValueError("unexpected address")
     if not index or provider == "higgsfield":
         page.goto(board["url"], wait_until="domcontentloaded", timeout=25000)
-    if provider == "higgsfield":
-        want = {k: v for k, v in parse_qs(url.query).items() if k in ("board", "case", "kind")}
-        page.wait_for_timeout(1500)
+    want = {k: v for k, v in parse_qs(url.query).items() if k in ("board", "case", "kind")}
+
+    def check_redirect():
+        # Retired categories redirect client-side, sometimes seconds after load.
         got = {k: v for k, v in parse_qs(urlsplit(page.url).query).items() if k in ("board", "case", "kind")}
-        if want != got:
+        if provider == "higgsfield" and want != got:
             raise Gone("category redirected to " + page.url)
     if index and provider == "libtv":
         page.get_by_text(board["name"], exact=True).click()
@@ -90,6 +91,7 @@ def read_board(page, provider, board, index, seen):
     previous = None
     for _ in range(10):
         page.wait_for_timeout(750)
+        check_redirect()
         try:
             rows = normalize(target.evaluate(TABLE), board, provider)
         except ValueError:
@@ -97,9 +99,12 @@ def read_board(page, provider, board, index, seen):
             continue
         key = signature(rows)
         if key not in seen and previous == rows:
+            check_redirect()
             seen.add(key)
             return rows
         previous = rows
+    page.wait_for_timeout(3000)
+    check_redirect()
     raise ValueError("unchanged tab or incomplete data")
 
 

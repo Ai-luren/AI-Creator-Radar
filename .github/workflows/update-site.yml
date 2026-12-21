@@ -216,6 +216,12 @@ jobs:
           RADAR_SUMMARY_API_KEY: ${{ secrets.RADAR_SUMMARY_API_KEY }}
         run: python scripts/collect_model_strengths.py
 
+      - name: Optional competitor use-case packaging (guides, courses)
+        if: steps.plan.outputs.collect == 'true'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python scripts/collect_scene_packaging.py
+
       - name: Optional daily opportunity cards (new model to Renoise feature)
         if: steps.plan.outputs.collect == 'true'
         continue-on-error: true

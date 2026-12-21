@@ -68,3 +68,7 @@ for(const tab of ['video','image']){
  if(tab==='image')assert.doesNotMatch(oii,/<table/);
 }
 console.log('Model leaderboard provider-first navigation and evidence-safe image states verified');
+
+assert.equal(c.sceneRankBlock(),'','no scene section without leaders');
+c.sceneLeaders=()=>[{scene:'广告营销',boards:[{brand:'Higgsfield',board:'商业广告',top:['Happy Wan','Seedance 2.5','Muse Video 2']}]}];
+assert.match(c.sceneRankBlock(),/按场景看谁最强.*广告营销.*Higgsfield 商业广告.*1\. Happy Wan  2\. Seedance 2\.5  3\. Muse Video 2/);
