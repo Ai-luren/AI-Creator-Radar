@@ -2231,3 +2231,21 @@ test('undated model-directory sightings of one brand fold into one row; window l
  assert.match(seen,/Animation Studio/,'evidence wording never becomes the headline');assert.doesNotMatch(seen,/>官方应用页列为最新/);
  assert.match(out,/模型上新 <small>近 14 天（这两天没有）/);
 });
+
+test('brief puts three or more brands doing the same model or feature on one line, earliest first',async()=>{
+ const {run,node}=setup({query:'',now:'2026-12-19T05:00:00Z'});await run('loadData()');
+ run(`state.appUpdates={sources:[{id:'h',vendor:'Higgsfield'},{id:'r',vendor:'Runway'},{id:'t',vendor:'TapNow'},{id:'n',vendor:'Renoise'},{id:'l',vendor:'LibTV'}],events:[
+  {sourceId:'h',featureName:'Introducing Seedance 2.6 on Higgsfield',publisherCalendarDay:'2026-12-18',publisherReleaseAt:'2026-12-18T13:05:00Z',updateType:'model-integration'},
+  {sourceId:'r',featureName:'Seedance 2.6 on Runway Dev',publisherCalendarDay:'2026-12-18',publisherReleaseAt:'2026-12-18T13:01:00Z',updateType:'model-integration'},
+  {sourceId:'t',featureName:'What Would You Shoot with Seedance?',videoPublishedAt:'2026-12-18T13:09:00Z',updateType:'product-demo'},
+  {sourceId:'n',featureName:'Seedance 2.6 默认上线',publisherCalendarDay:'2026-12-18',updateType:'product-release'},
+  {sourceId:'h',featureName:'Anime Studio',publisherCalendarDay:'2026-12-17',updateType:'product-release'},
+  {sourceId:'l',featureName:'动漫工作室上线',publisherCalendarDay:'2026-12-18',updateType:'product-release'},
+  {sourceId:'r',featureName:'Kling 4.5 on Runway Dev',publisherCalendarDay:'2026-12-18',updateType:'model-integration'},
+  {sourceId:'h',featureName:'Kling 4.5 Preview',publisherCalendarDay:'2026-12-18',updateType:'model-integration'}]};state.modelReleaseData={};render()`);
+ const out=node('content').innerHTML;
+ assert.ok(out.indexOf('几家同时在做')<out.indexOf('竞品动态'),'the shared move comes first');
+ assert.match(out,/<b>3 家<\/b><span>都上了 Seedance 2\.6：Runway、Higgsfield、TapNow<\/span><small>8 分钟内<\/small>/);
+ assert.match(out,/<p>Renoise 12-18 也有<\/p>/);
+ assert.doesNotMatch(out,/都在做动漫工作室/,'two brands may be chance');assert.doesNotMatch(out,/都上了 Kling/);
+});

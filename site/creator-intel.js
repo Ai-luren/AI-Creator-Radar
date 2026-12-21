@@ -376,7 +376,7 @@ function followEvents(app,release,days,now){
  var labels={'model-integration':'模型接入','product-release':'版本发布','product-improvement':'优化','surface-observation':'新入口','product-demo':'官方视频'};
  ((app||{}).events||[]).forEach(function(e){
   var dated=chinaDay(e.publisherCalendarDay||e.videoPublishedAt),day=dated||(/^new-/.test(e.kind||'')?chinaDay(e.observedAt):'');
-  rows.push({brand:vendor[e.sourceId]||'',day:day,observed:!dated,name:e.featureName||'',t:e.semanticTitleZh,note:followZh(e),area:e.productArea||'',type:labels[e.updateType]||'功能更新',url:e.featureUrl||e.sourceUrl});
+  rows.push({brand:vendor[e.sourceId]||'',day:day,observed:!dated,name:e.featureName||'',t:e.semanticTitleZh,note:followZh(e),area:e.productArea||'',type:labels[e.updateType]||'功能更新',url:e.featureUrl||e.sourceUrl,at:e.publisherReleaseAt||e.videoPublishedAt});
  });
  ((app||{}).reviewedObservations||[]).forEach(function(r){var dated=chinaDay(r.historicalEvidenceDate||r.publisherPublishedAt);rows.push({brand:r.brand||vendor[r.sourceId]||'',day:dated||chinaDay(r.observedOn),observed:!dated,name:r.title||r.featureName||'',note:r.note||'',area:r.productArea||'',type:r.kind||'功能更新',url:r.sourceUrl})});
  ((release||{}).platformIntegrations||[]).forEach(function(x){rows.push({brand:String(x.brand||'').replace(/（.*）$/,''),day:chinaDay(x.date),observed:true,name:x.modelName||'',note:x.summary||'',area:'',type:'模型接入',url:x.sourceUrl})});
@@ -393,21 +393,10 @@ function briefCut(s,n){s=String(s||'').trim();return s.length>n?s.slice(0,n-1)+'
 function briefTitle(x){
  var z=/[\u4e00-\u9fff]/,n=x.name.replace(/^(Introducing|Meet)\s+/i,'').replace(/\s+on\s+[A-Z]\w*\b.*$/,'').replace(/\s+(and|&)\s+/g,' / '),s=(x.note||'').split(/[。；;，,]/)[0];
  if(x.type==='模型接入')return '接入 '+briefCut(n,36);
- return briefCut(String(x.t||(z.test(x.name)&&!/[A-Za-z]+ [A-Za-z]+ [A-Za-z]+/.test(x.name)?x.name:z.test(s)&&!/官方|官网|应用页|页面|列出|确认/.test(s)?s:n)).replace(x.brand+' ',''),40);
+ return briefCut(String(x.t||(z.test(x.name)&&!/[A-Za-z]+ [A-Za-z]+ [A-Za-z]+/.test(x.name)?x.name:z.test(s)&&!/官方|官网|应用页|页面|列出|确认/.test(s)?s:n)).split(x.brand+' 上的 ').join('').replace(x.brand+' ',''),40);
 }
 function briefKind(x,title){var s=title+' '+x.name+' '+x.area;return /工作室|studio|agent|智能体|skill|插件|画布|canvas|剪辑/i.test(s)?'工作室 / 智能体':followKinds(s).filter(function(k){return k!=='Agent'})[0]||'其他'}
 function briefGram(s){var t=String(s).toLowerCase().replace(/[^a-z0-9.\u4e00-\u9fff]/g,''),g=new Set();for(var i=0;i<t.length-1;i++)g.add(t.substr(i,2));return g}
-function briefNews(t){
- var nn={'ai-models':'模型','ai-products':'产品',tip:'技巧',paper:'论文',industry:'行业',opinion:'观点'},pool=[],a=state.aipick||{},j=state.juyaDaily||{};
- [['AIHOT',(state.aihot||{}).items],['AIPick',a.items],['AIPick',a.hotTopics,1],['橘鸦',j.items]].forEach(function(s){(s[1]||[]).forEach(function(x){
-  var l=x.links||{},when=x.publishedAt||x.latestAt||(s[0]==='橘鸦'?j.fetchedAt:''),c=nn[x.category]||x.category||'热议',g;
-  // Papers and broad industry news stay out unless the headline is about models or creative media.
-  if(!x.title||!(t-Date.parse(when)<1728e5)||!(/模型/.test(c)||briefNewsRe.test(x.title))||!matches(x.title))return;
-  g=briefGram(x.title);var d=pool.find(function(p){var n=0;g.forEach(function(v){if(p.g.has(v))n++});return n/Math.min(g.size,p.g.size)>.6});
-  if(d){if(d.src.indexOf(s[0])<0)d.src.push(s[0]);return}
-  pool.push({g:g,title:x.title,c:c,when:when,src:[s[0]],url:s[2]?l.story||l.aihot:l.original||l.aihot||x.url})})});
- return pool.sort(function(a,b){return b.src.length-a.src.length||Date.parse(b.when)-Date.parse(a.when)});
-}
 function followCard(x,meta){return '<article class="release-card"><div class="release-meta"><time>'+esc(x.day)+(x.observed?' 观察到':'')+'</time>'+meta+'</div><div class="release-main"><h3>'+esc(x.name)+'</h3>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div><div class="release-actions">'+(x.fit?'<p class="release-access">'+esc(x.fit)+'</p>':'')+(safeUrl(x.url)==='#'?'':'<a href="'+safeUrl(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.link||'官方原文')+' ↗</a>')+'</div></article>'}
 function followSection(id,title,cards,emptyText){var first=cards.slice(0,8),rest=cards.slice(8);return '<section class="topic-section" id="'+id+'"><h2>'+esc(title)+' <small>'+cards.length+' 条</small></h2>'+(cards.length?'<div class="release-grid">'+first.join('')+'</div>'+(rest.length?'<details><summary>其余 '+rest.length+' 条</summary><div class="release-grid">'+rest.join('')+'</div></details>':''):empty(emptyText))+'</section>'}
 var followBrands=['Higgsfield','LibTV','TapNow','OiiOii','Flova','Renoise','即梦'];
