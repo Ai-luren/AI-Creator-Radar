@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-21T15:19:03+00:00",
+  "checkedAt": "2026-12-21T15:48:28+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -6965,9 +6965,10 @@
       "lastSuccessAt": "2026-12-21T15:19:03+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T21:19:03.699885+00:00"
+      "nextAttemptAt": "2026-12-21T21:19:03.699885+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7089,9 +7090,10 @@
       "lastSuccessAt": "2026-12-21T15:19:03+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T17:19:03.699885+00:00"
+      "nextAttemptAt": "2026-12-21T17:19:03.699885+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "qbitai-news",
@@ -7201,9 +7203,10 @@
       "lastSuccessAt": "2026-12-21T15:19:03+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T21:19:03.699885+00:00"
+      "nextAttemptAt": "2026-12-21T21:19:03.699885+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "ai-bot-daily-news",
@@ -7258,28 +7261,16 @@
           "firstObservedAt": "2026-12-21T02:48:24+00:00",
           "lastObservedAt": "2026-12-21T15:19:03+00:00",
           "visibleInLatestRead": true
-        },
-        "3a977ccfbe7ce4a9b2473941882d5e928a745bcb6c0c8cb706f5aca484475bfa": {
-          "featureName": "LibTV 推出视频模型竞技场 LibTV Arena",
-          "reportedBrand": "LibTV",
-          "reportPublishedAt": "2026-12-14T00:00:00+08:00",
-          "sourceUrl": "https://mp.weixin.qq.com/s/qmVHD4H7OAvFtojx8Tp7tw",
-          "category": "app",
-          "claimType": "external-product-report",
-          "updateType": "discovery-report",
-          "productArea": "第三方报道",
-          "firstObservedAt": "2026-12-21T15:19:03+00:00",
-          "lastObservedAt": "2026-12-21T15:19:03+00:00",
-          "visibleInLatestRead": true
         }
       },
       "checkedAt": "2026-12-21T15:19:03+00:00",
       "lastSuccessAt": "2026-12-21T15:19:03+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T21:19:03.699885+00:00"
+      "nextAttemptAt": "2026-12-21T21:19:03.699885+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aiera-news",
@@ -7351,9 +7342,10 @@
       "lastSuccessAt": "2026-12-21T15:19:03+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T21:19:03.699885+00:00"
+      "nextAttemptAt": "2026-12-21T21:19:03.699885+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-codex-plugin",
@@ -11425,14 +11417,14 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-21T15:19:03+00:00",
       "lastSuccessAt": "2026-12-21T15:19:03+00:00",
       "error": null,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-21T21:19:03.699885+00:00",
       "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-cn",
@@ -11553,7 +11545,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-21T15:19:03+00:00",
+    "checkedAt": "2026-12-21T15:48:28+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -11786,7 +11778,7 @@
         "term": "Higgsfield",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-21T03:33:10+00:00",
+        "lastAttemptAt": "2026-12-21T15:48:28+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -11798,15 +11790,15 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-21T03:33:10+00:00",
+        "countsObservedAt": "2026-12-21T15:48:28+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-21T03:33:10+00:00",
+        "lastSuccessAt": "2026-12-21T15:48:28+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-21T15:33:10.125059+00:00",
+        "nextAttemptAt": "2026-12-22T03:48:28.549913+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-2f9d6c612c3d5123\""
+        "etag": "W/\"v1-items-d559420f5c168acb\""
       },
       {
         "id": "flova-aihot",
@@ -12626,8 +12618,8 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-21T14:33:12+00:00",
-      "nextAttemptAt": "2026-12-21T14:58:12.156201+00:00"
+      "lastSuccessAt": "2026-12-21T15:48:28+00:00",
+      "nextAttemptAt": "2026-12-21T16:13:28.549913+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -12641,11 +12633,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-21T14:33:12+00:00",
-        "nextAttemptAt": "2026-12-21T14:58:12.156201+00:00"
+        "lastSuccessAt": "2026-12-21T15:48:28+00:00",
+        "nextAttemptAt": "2026-12-21T16:13:28.549913+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -13376,21 +13368,6 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
-    {
-      "id": "7e603c1198d05a1d1bdbb6206c23b22455cab4919457054245121be7992a3f4d",
-      "sourceId": "ai-bot-daily-news",
-      "sourceUrl": "https://mp.weixin.qq.com/s/qmVHD4H7OAvFtojx8Tp7tw",
-      "kind": "external-product-report",
-      "observedAt": "2026-12-21T15:19:03+00:00",
-      "releaseDate": null,
-      "featureName": "LibTV 推出视频模型竞技场 LibTV Arena",
-      "reportedBrand": "LibTV",
-      "reportPublishedAt": "2026-12-14T00:00:00+08:00",
-      "category": "app",
-      "claimType": "external-product-report",
-      "updateType": "discovery-report",
-      "productArea": "第三方报道"
-    },
     {
       "id": "dae75b09bd1d9cb69ad436c9013841360b31ac93e51bfa1b2f8c650280b9f3b9",
       "sourceId": "jianying-model-hub",
@@ -26145,7 +26122,7 @@
   ],
   "summary": {
     "configuredSources": 46,
-    "successfulThisRun": 6,
+    "successfulThisRun": 0,
     "baselineSources": 36,
     "listedModels": 0,
     "reviewedObservations": 39
@@ -26155,12 +26132,11 @@
     "sourceDispositions": {
       "alternative-sources": 7,
       "awaiting-aggregate": 2,
-      "interval-cooldown": 26,
-      "navigation-only": 5,
-      "read-success": 6
+      "interval-cooldown": 32,
+      "navigation-only": 5
     },
-    "attemptedDirectSources": 6,
-    "newObservedRecords": 1,
+    "attemptedDirectSources": 0,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -26168,7 +26144,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-21T15:19:29+00:00",
+    "checkedAt": "2026-12-21T15:48:34+00:00",
     "window": "7d",
     "sources": [
       {
@@ -26182,8 +26158,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-21T15:18:04+00:00",
-        "itemsValidatedAt": "2026-12-21T15:18:04+00:00",
+        "fetchedAt": "2026-12-21T15:48:03+00:00",
+        "itemsValidatedAt": "2026-12-21T15:48:03+00:00",
         "selectedItems": 30,
         "hotTopics": 8,
         "errors": [],
