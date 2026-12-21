@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T13:18:01.750808+00:00",
+  "checkedAt": "2026-12-21T14:03:19.436098+00:00",
   "confirmed": [],
   "pending": [
     {
@@ -16,7 +16,7 @@
           "modelName": "GPT‑6.3 Astra",
           "publishedAt": "2026-12-11",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-21T13:17:39Z"
+          "observedAt": "2026-12-21T14:03:08Z"
         }
       ]
     },
@@ -34,7 +34,7 @@
           "modelName": "Lyria 4 in Google Flow Music",
           "publishedAt": "2026-12-15",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-21T13:17:39Z"
+          "observedAt": "2026-12-21T14:03:08Z"
         }
       ]
     }
@@ -432,7 +432,7 @@
         "observedAt": "2026-12-21T13:17:39Z"
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
-      "quarantineReason": null
+      "quarantineReason": "later-publisher-observation-conflict"
     },
     {
       "id": "284b8254e7be6d7b1def5e81ea3ca8f2bdca4842d290095b6f8d196c7fe329d4",
@@ -501,6 +501,23 @@
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
       "quarantineReason": "later-publisher-observation-conflict"
+    },
+    {
+      "id": "3668de7fccfcd6f84c55e3421c759b8855b67366a974d6e54a6f663cbcbdddd3",
+      "modelFamilyId": "gpt-live",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "994643a07b1826d457",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "modelName": "GPT-Live-1.2",
+        "publishedAt": "2026-12-18",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-21T14:03:08Z"
+      },
+      "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
+      "quarantineReason": null
     },
     {
       "id": "3a39555a7660caf38b9841ef32d87c0953d2a3d6021c6fcb793e5248f01f4634",
@@ -1048,8 +1065,8 @@
     }
   ],
   "proofLedgerSummary": {
-    "records": 38,
-    "quarantined": 35,
+    "records": 39,
+    "quarantined": 36,
     "currentValidatedProofs": 3
   }
 }
