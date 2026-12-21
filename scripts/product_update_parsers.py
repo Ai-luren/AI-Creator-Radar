@@ -41,7 +41,8 @@ PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https
                   "tapnow-seed-audio-1-5-model-global":"https://app.tapnow.ai/tools",
                   "tapnow-seed-audio-1-5-studio":"https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab",
                   "flova-public-home":"https://www.flova.ai/en/",
-                  "jimeng-tutorial-nav":"https://jimeng.jianying.com/tutorials"}
+                  "jimeng-tutorial-nav":"https://jimeng.jianying.com/tutorials",
+                  "jianying-model-hub":"https://www.jianying.com/"}
 LIBTV_PLUGIN_REPO="https://github.com/liblib-ai/marketplace"
 LIBTV_PLUGIN_API="https://api.github.com/repos/liblib-ai/marketplace/commits?sha=main&per_page=30"
 HIGGS_SKILLS_REPO="https://github.com/higgsfield-ai/skills"
@@ -124,6 +125,52 @@ class ProductLinks(VisibleText):
             self.links.append(self.active)
             self.active=None
         super().handle_endtag(tag)
+
+
+class JianyingModelMenu(HTMLParser):
+    """The 剪映 site's collapsed 模型广场 menu (opened by click), scoped by its test ids.
+
+    Only anchors inside ``nav-model-plaza-dropdown`` with an ``nav-model-item-<slug>``
+    id are read; the model name is the first text and a ``nav-model-badge`` span is
+    the publisher's own badge (首发 etc.). No dates are read: none are published.
+    """
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth=0
+        self.menu_depth=None
+        self.item=None
+        self.badge=False
+        self.items=[]
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag in VOID:
+            return
+        self.depth+=1
+        testid=a.get("data-testid") or ""
+        if self.menu_depth is None and testid=="nav-model-plaza-dropdown":
+            self.menu_depth=self.depth
+        elif self.menu_depth is not None and tag=="a" and testid.startswith("nav-model-item-"):
+            self.item={"slug":testid[len("nav-model-item-"):],"href":a.get("href",""),"parts":[],"badge":"","depth":self.depth}
+        elif self.item is not None and testid.startswith("nav-model-badge-"):
+            self.badge=True
+    def handle_endtag(self,tag):
+        if tag in VOID:
+            return
+        if self.item is not None and tag=="a" and self.depth==self.item["depth"]:
+            self.items.append(self.item)
+            self.item=None
+        if self.badge and tag=="span":
+            self.badge=False
+        if self.menu_depth is not None and self.depth==self.menu_depth:
+            self.menu_depth=None
+        self.depth-=1
+    def handle_data(self,data):
+        if self.item is None or not data.strip():
+            return
+        if self.badge:
+            self.item["badge"]+=data.strip()
+        else:
+            self.item["parts"].append(data.strip())
 
 
 class ModelTableRows(VisibleText):
@@ -417,6 +464,35 @@ def parse_product_surface(page,source):
                     rows[key]["platformSpecs"]=specs
         if len(rows)<2 or len(rows)>60:
             raise ValueError("Unexpected Flova model directory size")
+    elif source["id"]=="jianying-model-hub":
+        # 剪映 Hub model plaza: a catalogue listing in the site menu, not a dated
+        # launch. The publisher's 首发 badge is kept as a label, never as a date.
+        if not all(x in text for x in ("剪映","模型广场")):
+            raise ValueError("Jianying model plaza navigation missing")
+        menu=JianyingModelMenu()
+        menu.feed(page)
+        menu.close()
+        name_pattern=re.compile(r"[A-Za-z\u4e00-\u9fff][\w .\-\u4e00-\u9fff]{1,40}")
+        for item in menu.items:
+            slug=item["slug"]
+            try:
+                u=urlsplit(urljoin(source["url"],item["href"]))
+            except ValueError:
+                continue
+            if (u.scheme!="https" or u.hostname!="www.jianying.com" or u.username or u.password or u.port not in (None,443)
+                    or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",slug) or u.path.rstrip("/")!="/pc/models/"+slug):
+                continue
+            name=" ".join(item["parts"][0].split()) if item["parts"] else ""
+            if not name_pattern.fullmatch(name) or not re.search(r"[A-Za-z]",name):
+                continue
+            if re.search(r"即将|预告|已下线|已停用|coming soon",item["badge"]+" "+" ".join(item["parts"][1:]),re.I):
+                continue
+            add(name,"剪映 Hub 模型广场","https://www.jianying.com/pc/models/"+slug+"/","catalog-listed",identity="jianying-model|"+slug)
+            row=rows.get(hashlib.sha256(("jianying-model|"+slug).encode()).hexdigest())
+            if row and item["badge"] in {"首发","独家首发"}:
+                row["publisherBadge"]=item["badge"]
+        if not rows:
+            raise ValueError("Jianying model plaza items not readable")
     elif source["id"]=="oiioii-model-directory":
         # Public model directory only; this is a catalogue listing, not
         # proof of authenticated generation or a dated integration.

@@ -834,6 +834,27 @@ class AppUpdatesTests(unittest.TestCase):
         with self.assertRaises(ValueError):parse_product_surface("<main>OiiOii AI 创作模型介绍</main>",spec)
 
 
+    def test_jianying_hub_menu_lists_models_with_badge_but_no_dates(self):
+        from scripts.collect_app_updates import parse_product_surface
+        spec={**self.spec,"id":"jianying-model-hub","vendor":"剪映","role":"first-party","type":"product-surface",
+              "url":"https://www.jianying.com/"}
+        page="""<header><a href="/">剪映</a><li><button>模型广场</button>
+        <div hidden role="menu" data-testid="nav-model-plaza-dropdown">
+        <a href="/pc/models/seedance-2-6/" data-testid="nav-model-item-seedance-2-6"><span><span>Seedance 2.6</span><span data-testid="nav-model-badge-seedance-2-6">首发</span></span><span>剪映首发接入</span></a>
+        <a href="/pc/models/kling-4-5/" data-testid="nav-model-item-kling-4-5"><span>Kling 4.5 Preview</span><span>高品质动漫直出</span></a>
+        <a href="/pc/models/veo-9/" data-testid="nav-model-item-veo-9"><span>Veo 9</span><span data-testid="nav-model-badge-veo-9">即将上线</span></a>
+        <a href="https://example.org/pc/models/magi-2/" data-testid="nav-model-item-magi-2"><span>MAGI-2</span></a>
+        <a href="/pc/models/other/" data-testid="nav-model-item-wan-3"><span>Wan 3</span></a>
+        </div></li></header>
+        <a href="/pc/models/sora-3/" data-testid="nav-model-item-sora-3"><span>Sora 3</span></a>"""
+        rows=parse_product_surface(page,spec)
+        self.assertEqual({x["featureName"]:x.get("publisherBadge") for x in rows.values()},{"Seedance 2.6":"首发","Kling 4.5 Preview":None})
+        self.assertTrue(all(x["surfaceStage"]=="catalog-listed" and x["featureUrl"].startswith("https://www.jianying.com/pc/models/") for x in rows.values()))
+        first=collect({"sources":[spec]},{},self.now,lambda _:rows)
+        self.assertTrue(all(e["kind"]=="baseline-product-surface" and e["releaseDate"] is None for e in first["events"]))
+        with self.assertRaises(ValueError):parse_product_surface("<main>剪映 模型广场</main>",spec)
+        with self.assertRaises(ValueError):parse_product_surface(page.replace("模型广场","模型"),spec)
+
 class CoreCompetitorConfigTests(unittest.TestCase):
     def test_five_core_competitors_use_same_query_band_and_model_watch(self):
         from pathlib import Path

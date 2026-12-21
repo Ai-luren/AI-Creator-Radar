@@ -1,5 +1,5 @@
 // Competitor evidence, product descriptions, adoption tracing and feature matrix.
-// Vendor-first reading projection: no new data store or inferred publication.
+// Vendor-first reading projection; no new store or inferred publication.
 var competitorSites={Higgsfield:'https://higgsfield.ai/',LibTV:'https://www.libtv.com/',TapNow:'https://tapnow.ai/',OiiOii:'https://www.oiioii.ai/zh/',Flova:'https://www.flova.ai/',Renoise:'https://renoise.tv/'};
 function productDatedEvent(e){return !!e&&['first-party-product-changelog','first-party-plugin-release','first-party-developer-change'].includes(e.claimType)}
 function productEventProof(e){return e.claimType==='first-party-developer-change'?'官方开发生态合并':e.claimType==='first-party-plugin-release'?(e.publisherLabel==='官方 GitHub Release'?'官方 GitHub Release':'官方插件发布提交'):'官方日志'}
@@ -44,42 +44,41 @@ function competitorResponseStatus(rows){
  return {label:'暂无记录',day:'',level:'unknown'};
 }
 // The existing verified account directory can attribute an X permalink.
- // Aggregator text remains a lead; neither account identity nor date proves availability.
+ // Aggregator text is a lead; account or date never proves availability.
 // Unselected items are useful only as substantive dated product leads.
 function competitorUnselectedLead(item,brand,social){
  if(!item||!item.publishedAt||!creatorOriginalUrl((item.links||{}).original))return false;
  var title=String(item.title||'');
  if(/折扣|优惠|黑五|促销|赠送|抽奖|积分|价格|discount|coupon|black friday|giveaway|pricing/i.test(title))return false;
  if(creatorSubject(title,brand)&&arenaLaunchHeadline(title))return true;
- var official=competitorOfficialXLead(item,social||{});
+ var official=competitorOfficialXLead(item,social||{})||competitorOfficialXLead(item,social||{},1);
  if(official&&official.brand===brand)return true;
  return (creatorSubject(title,brand)||creatorIntegrationTarget(title,brand))&&
  /新功能|发布|推出|上线|上新|接入|新增|升级|更新|预告|内测|停用|下架|支持|\b(?:launch\w*|introduc\w*|release\w*|update\w*|integrat\w*|preview|beta|discontinu\w*|now (?:available|supports?))\b/i.test(title)&&
  /模型|功能|工具|工作流|工作室|画布|智能体|分镜|生成|剪辑|插件|MAGI[- ]?\d|Seedance|Seedream|Kling|\b(?:model|feature|tool|workflow|studio|canvas|agent|editor|plugin|storyboard)\b/i.test(title)&&
  !/创作案例|教程|实测|测评|评测|提示词|\b(?:tutorial|review|hands[- ]on)\b/i.test(title);
 }
-function competitorOfficialXLead(item,social){
+// people=1: verified team member's post, a lead only.
+function competitorOfficialXLead(item,social,people){
  if(!item||!(item.publishedAt||item.digestReportedOn)||!item.title)return null;
  var title=String(item.title),url=creatorOriginalUrl((item.links||{}).original);
  if(!url||/折扣|优惠|黑五|促销|赠送|抽奖|积分|discount|coupon|black friday|giveaway|pricing/i.test(title))return null;
- if(!/发布|上线|上新|接入|新增|升级|更新|预告|内测|下架|停用|演示|首发|现已支持|\b(?:launch\w*|introduc\w*|release\w*|update\w*|integrat\w*|preview|beta|deprecat\w*|discontinu\w*|demo|now (?:available|supports?)|new)\b/i.test(title)||!/模型|功能|工具|工作流|工作室|画布|智能体|分镜|生成|剪辑|插件|\b(?:model|feature|tool|workflow|studio|canvas|agent|editor|plugin|storyboard)\b/i.test(title))return null;
- var u=new URL(url),p=/^\/([a-z0-9_]{1,15})\/status\/([0-9]+)\/?$/i.exec(u.pathname);
- if(!p||!['x.com','www.x.com','twitter.com','www.twitter.com'].includes(u.hostname))return null;
- var matches=new Set();
+ if(!people&&(!/发布|上线|上新|接入|新增|升级|更新|预告|内测|下架|停用|演示|首发|现已支持|\b(?:launch\w*|introduc\w*|release\w*|update\w*|integrat\w*|preview|beta|deprecat\w*|discontinu\w*|demo|now (?:available|supports?)|new)\b/i.test(title)||!/模型|功能|工具|工作流|工作室|画布|智能体|分镜|生成|剪辑|插件|\b(?:model|feature|tool|workflow|studio|canvas|agent|editor|plugin|storyboard)\b/i.test(title)))return null;
+ var u=new URL(url),p=/^\/([a-z0-9_]{1,15})\/status\/([0-9]+)\/?$/i.exec(u.pathname),X=['x.com','www.x.com','twitter.com','www.twitter.com'];
+ if(!p||!X.includes(u.hostname))return null;
+ var matches=new Map();
  (social.brands||[]).forEach(function(b){
-  // Jimeng and Dreamina share an international account in the existing
-  // directory; do not infer a region/product from that ambiguous account.
+  // Jimeng/Dreamina share one account: no region/product inference.
   var brand=trackingBrands.find(function(n){return n.toLowerCase()===String(b.name||'').replace(/\s+AI$/i,'').toLowerCase()});
   if(!brand||brand==='即梦'||brand==='Dreamina')return;
-  (b.accounts||[]).forEach(function(a){
-   if(a.status!=='verified'||a.platform!=='X')return;
-   var profile=creatorOriginalUrl(a.url);if(!profile)return;
-   var h=new URL(profile),m=/^\/([a-z0-9_]{1,15})\/?$/i.exec(h.pathname);
-   if(m&&['x.com','www.x.com','twitter.com','www.twitter.com'].includes(h.hostname)&&m[1].toLowerCase()===p[1].toLowerCase())matches.add(brand);
+  (people?b.keyPeople||[]:[].concat.apply([],(b.accounts||[]).map(function(a){return a.platform==='X'?[a].concat(a.relatedPages||[]):[]}))).forEach(function(a){
+   var h=a&&a.status==='verified'&&creatorOriginalUrl(a.url),m=h&&/^\/([a-z0-9_]{1,15})\/?$/i.exec(new URL(h).pathname);
+   if(m&&X.includes(new URL(h).hostname)&&m[1].toLowerCase()===p[1].toLowerCase())matches.set(brand,a);
   });
  });
  if(matches.size!==1)return null;
- return {brand:Array.from(matches)[0],url:'https://x.com/'+p[1].toLowerCase()+'/status/'+p[2]};
+ var e=Array.from(matches)[0];
+ return {brand:e[0],url:'https://x.com/'+p[1].toLowerCase()+'/status/'+p[2],person:people&&e[1]};
 }
 function productDesignHypothesis(app,e,brand,description,now){
  var entry=(app.productDesignAnalysis||{})[e.id],i=entry&&entry.input,x=entry&&entry.analysis;
@@ -122,7 +121,7 @@ function competitorBriefRows(app,reports,social,now,integrations){
    var description=productReadingSummary(e,typeof state!=='undefined'?state.models:[]),analysis=productDesignHypothesis(app,e,brand,description,now);
    add(brand,e.featureName,e.publisherCalendarDay,e.claimType==='first-party-plugin-release'?'插件更新':kinds[e.updateType]||'官方产品更新',e.sourceUrl,productEventProof(e),{modelName:e.updateType==='model-integration'?e.featureName:'',note:description,designAnalysis:analysis,researchTask:competitorResearchTask(e,brand,description,analysis,now)});
   }else if(e.claimType==='first-party-store-version'&&firstPartyProducts.includes(brand)){
-   // Store release timestamps refer to the client version, not model or feature launch.
+   // Store timestamps date the client version, not a model or feature.
    if(/^\d+(?:\.\d+){1,4}$/.test(String(e.storeVersion||''))&&withinDays(e.storeVersionReleasedAt,7,new Date(now)))add(brand,'iOS 客户端 '+e.storeVersion,e.storeVersionReleasedAt,'客户端版本',e.sourceUrl,'App Store 版本日期 · 非模型发布日期',{note:'仅确认客户端版本记录，不推断功能或模型首次上线。'});
   }else if(e.claimType==='first-party-visible-label'&&e.kind==='new-visible-label'&&firstPartyProducts.includes(brand)){
    add(brand,e.modelName,e.observedAt,'模型可见',e.sourceUrl,'官网入口变化 · 非发布日期',{modelName:e.modelName});
@@ -153,7 +152,7 @@ function competitorBriefRows(app,reports,social,now,integrations){
    });
   });
  });
- // Canonical model-card platform milestones are not vendor announcements, directory listings, or API access.
+ // Model-card platform milestones: not announcements, listings or API access.
  (integrations||[]).forEach(function(e){
   var own=competitorSites[e.brand]||(e.brand==='即梦'?'https://jimeng.jianying.com/':''),url=creatorOriginalUrl(e.sourceUrl);
   if(!own||!url||!e.modelFamilyId||!e.modelVersionId||!e.modelName||!chronicleDay(e.date))return;
@@ -176,7 +175,8 @@ function competitorBriefRows(app,reports,social,now,integrations){
  (reports||[]).forEach(function(r){
   var x=r.item||{},l=x.links||{};
   if(!r.story&&x.selected===false&&!trackingBrands.some(function(b){return competitorUnselectedLead(x,b,social)}))return;
-  var official=!r.story&&competitorOfficialXLead(x,social);
+  var official=!r.story&&(competitorOfficialXLead(x,social)||competitorOfficialXLead(x,social,1)),k=official&&official.person;
+  if(k)return add(official.brand,x.title,x.publishedAt||x.digestReportedOn,'核心成员动态',official.url,k.role+'原帖线索 · 非官方确认',{providers:r.providers||[],note:k.name+' 个人账号，不等于官方公告。'});
   if(official){
    var kind=competitorEventType(x.title);
    if(!arenaLaunchHeadline(x.title)&&/预告|内测|\b(?:preview|beta|coming soon)\b/i.test(x.title))kind='预告 / 内测';
@@ -201,7 +201,7 @@ function competitorModelPattern(name){
  var core=String(name||'').trim().split(/[\s_-]+/).map(function(s){return s.replace(/[.*+?^$()|[\]\\]/g,function(c){return '\\'+c})}).join('[\\s_-]*');
  return new RegExp('(^|[^a-z0-9])'+core+'(?![a-z0-9.]|[-_][a-z0-9]|\\s+(?:pro|fast|lite|flash|mini|max|turbo|ultra|preview|plus)\\b)','i');
 }
-// Earliest *observed* official dated integration, never a worldwide first-launch claim.
+// Earliest observed official dated integration, not a global first launch.
 function earliestIntegrationEvidence(rows,launch,now){
  var valid=(rows||[]).filter(function(r){return r.kind==='模型接入'&&['官方日志','官方平台公告'].includes(r.proof)&&r.brand!=='Renoise'&&r.day>=launch&&withinDays(r.day,30,new Date(now))&&creatorOriginalUrl(r.url)});
  if(!valid.length)return null;
@@ -223,8 +223,8 @@ function competitorModelTrace(rows,releases,now){
   return {model:m,brands:brands,rows:related,earliest:earliestIntegrationEvidence(related,chinaDay(m.publishedAt),now)};
  }).filter(Boolean).sort(function(a,b){return b.brands.length-a.brands.length||String(b.model.publishedAt).localeCompare(String(a.model.publishedAt))});
 }
-// Compact Chinese labels for known first-party changelog titles. Original evidence stays intact.
-// Reviewed paraphrases are loaded from the generated data script before this file.
+// Short Chinese labels for known changelog titles; evidence intact.
+// Reviewed paraphrases come from the generated data script loaded first.
 function meaningfulReadingSummary(value){
  var s=String(value||'').trim();
  if(!/[\u3400-\u9fff]/.test(s)||/^(官方(?:更新日志|日志日期|产品页面|公开功能入口)|已核实|请查看官方原文|模型接入$|功能更新$)/.test(s))return '';
@@ -269,7 +269,7 @@ function competitorRecentBuckets(rows,now){
  rows.forEach(function(r){if(withinDays(r.day,3,new Date(now)))primary.push(r);else if(withinDays(r.day,7,new Date(now)))followup.push(r);else if(withinDays(r.day,30,new Date(now)))review.push(r)});
  return {primary:primary,followup:followup,review:review};
 }
-// Reuse already-loaded daily editions as attributed discovery, never release evidence.
+// Loaded daily editions are attributed discovery, never release evidence.
 function curatedCreativeLeads(digests,now,term,existingUrls){
  var seen=new Map(),existing=new Set((existingUrls||[]).map(newsUrlKey).filter(Boolean));
  (digests||[]).forEach(function(d){
@@ -279,7 +279,7 @@ function curatedCreativeLeads(digests,now,term,existingUrls){
    var title=String(x.title||'').trim();
    if(!title||/折扣|优惠|黑五|积分充值|免费赠送|支持计划|限免|discount|coupon|pricing|giveaway|black friday/i.test(title))return;
    var brand=trackingBrands.concat(creatorBrands.vendors).find(function(b){return creatorSubject(title,b)||creatorIntegrationTarget(title,b)});
-   // Adjacent creator capabilities matter even when no canonical model category exists.
+   // Adjacent creator capabilities count without a model category.
    var adjacent=/^(?:腾讯混元|混元|豆包工作)\b/i.test(title)||/^(?:腾讯混元|混元|豆包工作)/.test(title);
    if(adjacent&&!/3D|三维|建模|剪映|剪辑|视频|图像|音频|创作|PBR/i.test(title))adjacent=false;
    if(!brand&&!adjacent||term&&brand!==term&&!creatorSubject(title,term))return;
@@ -304,7 +304,7 @@ function curatedCreativeMarkup(now,term,reports){
  return '<section class="briefing-digest-section"><div class="section-head"><h2>近3天 · 创作产品与模型线索</h2><span class="head-meta">'+rows.length+' 条日报补缺</span></div><p class="page-desc">复用精选日报的原始链接；日期为刊期，不代表模型发布或平台接入日期。未核实线索不写入正式模型库。</p><div class="briefing-list">'+rows.map(function(r){return '<article class="briefing-card"><div class="briefing-headline"><span class="briefing-headline-copy"><span class="overview-row-meta">'+esc(r.day+' · '+r.providers.join(' / ')+' · '+r.proof)+'</span><strong>'+esc(r.title)+'</strong></span>'+creatorLink(r.url,'来源')+'</div></article>'}).join('')+'</div></section>';
 }
 // Reuse upstream story pointers and exact named feature/model anchors.
-// Never add upstream counts to local original counts or infer creator identity/sponsorship.
+// Never merge upstream counts or infer creator identity/sponsorship.
 function creatorPropagationGroups(reports,releases,events,now,term,scope){
  var groups=new Map(),brands=term?[term]:scope==='vendors'?creatorBrands.vendors:priorityCompetitors.concat(firstPartyProducts);
  var models=(releases||[]).filter(function(m){return m.modelName&&m.modelFamilyId&&m.modelVersionId&&m.verifiedAt&&['official-release','official-model-card'].includes(m.evidenceType)&&m.verificationStatus!=='pending'});
@@ -450,7 +450,7 @@ function competitorBriefPage(head,toolbar,reports,now,term,diagnostics){
  }
  var traces=traceRows.map(function(x){return '<article class="briefing-card vendor-model"><details><summary class="briefing-headline"><span class="briefing-headline-copy"><span class="overview-row-meta">'+esc(x.model.publishedAt+' · '+x.model.vendor+' · '+x.brands.length+' 家有相关证据')+'</span><strong>'+esc(x.model.modelName+' · 接入与宣发')+'</strong><span class="vendor-response">'+(x.brands.length?x.brands:[]).map(function(brand){var rs=x.rows.filter(function(r){return r.brand===brand}),status=competitorResponseStatus(rs);return '<span class="vendor-response-item"><span class="vendor-dot '+esc(status.level)+'"></span><span><strong>'+esc(brand)+'</strong><small>'+esc(status.label+(status.day?' · '+status.day.slice(5):''))+'</small></span></span>'}).join('')+'</span></span><span class="briefing-disclosure">'+icon('chevron')+'</span></summary><div class="briefing-expanded">'+creatorLink(x.model.url,'模型官方发布')+integrationEvidenceMarkup(x.earliest)+(x.watchQueries?'<p class="page-desc">专项定向发现：'+esc(x.watchQueries.map(function(q){return q.provider+' · '+(q.status==='unavailable'?'最近查询未成功':q.lastSuccessAt?'已查询':q.lastAttemptAt?'查询未成功':'待查询')}).join(' / '))+'。命中数量不等于接入证据。</p>':'')+x.brands.map(function(brand){return '<h3>'+esc(brand)+'</h3>'+x.rows.filter(function(r){return r.brand===brand}).map(event).join('')}).join('')+(!term?'<p class="page-desc">重点平台尚无相关证据：'+esc(competitorBriefPriority.concat(firstPartyProducts).filter(function(b){return !x.brands.includes(b)}).join('、')||'无')+'</p>':'')+'</div></details></article>'}).join('');
  var matrix=competitorMatrixRows(app,now,competitorMatrixReviewed);
- // Recent dated facts before reports on the same day; observed signals remain separate.
+ // Dated facts before same-day reports; observed signals separate.
  var orderedBrands=brands.slice().sort(function(a,b){var ar=recentFor(a),br=recentFor(b);var pa=competitorBriefPriority.indexOf(a),pb=competitorBriefPriority.indexOf(b);return (pa<0?99:pa)-(pb<0?99:pb)||String(br[0]&&br[0].day||'').localeCompare(String(ar[0]&&ar[0].day||''))||Number(br.length>0)-Number(ar.length>0)||brands.indexOf(a)-brands.indexOf(b)});
  var cards=orderedBrands.map(function(brand){
   var buckets=competitorRecentBuckets(filtered.filter(function(r){return r.brand===brand}),now),recent=buckets.primary,followup=buckets.followup;
@@ -479,8 +479,8 @@ function competitorDigestItems(digest,now){
 function competitorReadItems(base,privateItems){
  return (Array.isArray(base)?base:[]).concat(Array.isArray(privateItems)?privateItems:[]);
 }
-// Manually observed official capabilities are context, not recent releases or
-// guarantees of access. Existing collector logs remain the only live input.
+// Observed official capabilities are context, not releases or access;
+// collector logs remain the only live input.
 var competitorMatrixBrands=creatorBrands.competitors.slice();
 var competitorMatrixDimensions=[
  {id:'canvas',name:'画布与工作流',pattern:/画布|canvas|workflow|工作流|node|节点/i},
