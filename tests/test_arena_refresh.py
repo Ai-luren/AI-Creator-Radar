@@ -35,5 +35,22 @@ class NormalizeTest(unittest.TestCase):
                          ["2", "C", "990", "49%", "1"]], BOARD, "libtv")
 
 
+class SyncTest(unittest.TestCase):
+    def test_moved_board_keeps_data_and_new_board_is_seeded(self):
+        data = {"higgsfield": [
+            {"name": "数字人", "url": "https://higgsfield.ai/zh/arena?board=video&case=talking+avatars", "gone": 1,
+             "date": "2026-12-21", "cols": COLS, "rows": [["1", "A", "1000", "50%", "1"]]},
+            {"name": "再创作", "url": "https://higgsfield.ai/zh/arena?board=video&case=remixing", "date": "2026-12-18",
+             "cols": COLS, "rows": []}]}
+        m.sync_higgsfield(data)
+        names = [b["name"] for b in data["higgsfield"]]
+        self.assertEqual(names[:len(m.HIGGSFIELD_VIDEO)], [n for n, _ in m.HIGGSFIELD_VIDEO])
+        self.assertEqual(names[-1], "再创作", "unlisted boards wait for the retired check")
+        moved = next(b for b in data["higgsfield"] if b["name"] == "数字人")
+        self.assertTrue(moved["url"].endswith("case=marketing&kind=talking+avatars"))
+        self.assertNotIn("gone", moved)
+        self.assertEqual(moved["rows"][0][1], "A")
+
+
 if __name__ == "__main__":
     unittest.main()

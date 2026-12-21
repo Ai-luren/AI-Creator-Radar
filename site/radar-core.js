@@ -56,7 +56,7 @@ var dataFiles={
  tutorials:['tutorials.json',function(x){state.tutorials=Array.isArray(x)?x:[]}],
  chronicle:['chronicle-updates-status.json',function(x){if(x)state.chronicleSync=x}],
  resourceStatus:['model-resource-status.json',function(x){if(x)state.modelResourceStatus=x}],
- arenaBoards:['arena-boards.json',function(x){if(x)state.arenaBoards=x}],
+ arenaBoards:['arena-boards.json',function(x){if(x){Object.keys(x).forEach(function(k){if(Array.isArray(x[k]))x[k]=x[k].filter(function(b){return !b.gone&&b.rows&&b.rows.length})});state.arenaBoards=x}}],// a category the source may have retired stays hidden until it reads again
  packaging:['scene-packaging.json',function(x){if(x&&x.schema==='scene-packaging/v1')state.scenePackaging=x}],
  ranking:['unified-rankings.json',function(x){if(x)state.unifiedRankings=x}],
  contests:['creator-contests.json',function(x){if(x)state.opportunityData=x}],

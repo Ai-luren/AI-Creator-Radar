@@ -2042,10 +2042,10 @@ test('competitor diagnostics distinguish a readable but old official changelog',
 test('video Arena subboards retain original metrics, independent selections and unranked rows',async()=>{
  const {run}=setup({query:'?view=rankings'});
  await run('loadData()');await run('ensureViewData()');
- for(const [provider,n] of [['libtv',3],['oiioii',5],['higgsfield',11]]){
+ for(const [provider,n] of [['libtv',3],['oiioii',5],['higgsfield',0]]){
   const boards=JSON.parse(run('JSON.stringify(state.arenaBoards.'+provider+')'));
-  assert.equal(boards.length,n);
-  assert.equal(new Set(boards.map(b=>JSON.stringify(b.rows))).size,n);
+  if(n)assert.equal(boards.length,n);else assert.ok(boards.length>=6,'Higgsfield retires categories; keep at least the core ones');
+  assert.equal(new Set(boards.map(b=>JSON.stringify(b.rows))).size,boards.length);
   for(const [i,board] of boards.entries()){
    run("state.arenaChoice={"+provider+":"+i+"}");
    const table=run("creatorArenaReferences('video','"+provider+"')");
@@ -2072,6 +2072,7 @@ test('tool badges reflect local stars and Astra appears in audio understanding a
 test('competitor follow page groups dated official features by brand and window',async()=>{
  const {run,node,requested}=setup({query:'?view=follow',now:'2026-12-18T05:00:00Z'});await run('loadData()');
  assert.deepEqual([...new Set(requested)].sort(),['app-updates.json','arena-boards.json','model-releases-30d.json','scene-packaging.json']);
+ run('state.scenePackaging=null');// live packaging data has its own test; keep this one about official features
  const app={sources:[{id:'hf',vendor:'Higgsfield'},{id:'lib',vendor:'LibTV'},{id:'rn',vendor:'Renoise'}],events:[
   {sourceId:'hf',featureName:'Kling 4.5 Preview',publisherCalendarDay:'2026-12-14',updateType:'model-integration',productArea:'视频',sourceUrl:'https://higgsfield.ai/creator-hub/changelog',semanticSummaryZh:'按故事大纲自动分镜'},
   {sourceId:'hf',featureName:'旧功能',publisherCalendarDay:'2026-11-25',updateType:'product-update',sourceUrl:'https://higgsfield.ai/creator-hub/changelog'},
@@ -2307,4 +2308,10 @@ test('scene radar: arena category leaders, competitor packaging and the scene vi
  assert.match(out,/<h2>动漫 <small>1 家 · Higgsfield<\/small><\/h2>/);
  assert.match(out,/<h2>数字人口播 <small>1 家 · Renoise<\/small><\/h2>/);
  assert.doesNotMatch(out,/<h2>音乐 MV/,'a long note mentioning music does not file a model under music');
+});
+
+test('arena categories flagged as possibly retired stay hidden until they read again',async()=>{
+ const {run}=setup({query:'',now:'2026-12-21T05:00:00Z'});
+ run("dataFiles.arenaBoards[1]({higgsfield:[{name:'总榜',rows:[['1','A']]},{name:'数字人',gone:1,rows:[['1','A']]},{name:'新分类',rows:[]}]})");
+ assert.deepEqual(JSON.parse(run('JSON.stringify(state.arenaBoards.higgsfield.map(b=>b.name))')),['总榜']);
 });
