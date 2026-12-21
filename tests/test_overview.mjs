@@ -2257,9 +2257,10 @@ test('shared moves count official-site finds and older starts, as long as the la
   {sourceId:'o',featureName:'模型竞技场入口',kind:'new-product-surface',updateType:'surface-observation',observedAt:'2026-12-18T13:15:00Z'},
   {sourceId:'f',featureName:'MiniMax H3 图像',publisherCalendarDay:'2026-12-10',updateType:'model-integration'},
   {sourceId:'o',featureName:'MiniMax H3 Max',kind:'new-model',updateType:'surface-observation',observedAt:'2026-12-12T01:00:00Z'},
-  {sourceId:'h',featureName:'MiniMax M4',publisherCalendarDay:'2026-12-18',updateType:'model-integration'}],
+  {sourceId:'h',featureName:'MiniMax M4',publisherCalendarDay:'2026-12-18',updateType:'model-integration'},
+  {sourceId:'h',featureName:'Kling O1',publisherCalendarDay:'2026-12-18',updateType:'model-integration'},{sourceId:'o',featureName:'Kling O1',kind:'new-model',updateType:'surface-observation',observedAt:'2026-12-18T01:00:00Z'},{sourceId:'f',featureName:'Kling 4.5',publisherCalendarDay:'2026-12-18',updateType:'model-integration'}],
   reviewedObservations:[{brand:'LibTV',title:'LibTV Arena 视频模型竞技场已开放',observedOn:'2026-12-18',sourceUrl:'https://example.com/a'}]};state.modelReleaseData={};render()`);
  const out=node('content').innerHTML;
  assert.match(out,/<b>3 家<\/b><span>都在做模型竞技场：Higgsfield、OiiOii、LibTV<\/span><small>14 天内<\/small>/);
- assert.match(out,/OiiOii 12-19 发现|OiiOii 12-18 发现/);assert.doesNotMatch(out,/都上了 MiniMax/);
+ assert.match(out,/OiiOii 12-19 发现|OiiOii 12-18 发现/);assert.doesNotMatch(out,/都上了 MiniMax/);assert.doesNotMatch(out,/都上了 Kling/,'Kling O1 and Kling 4.5 are different models');
 });

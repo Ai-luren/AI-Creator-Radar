@@ -323,11 +323,11 @@ function briefNews(t){
 }
 // Several brands doing the same thing within a month (the latest this week) read as one line: the same model, or the same kind of feature.
 var briefFeat=[['模型竞技场',/arena|竞技场/i],['动漫工作室',/anime|动漫/i],['MCP',/\bmcp\b/i],['数字人',/数字人|avatar|lip ?sync|对口型/i],['音乐',/音乐|music|歌曲/i],['3D',/\b3D\b|建模|白模/i],['剧本 / 分镜',/剧本|分镜|storyboard/i]],
- briefModelRe=/\b(seedance|kling|muse|happy ?wan|veo|sora|nano ?banana|gpt|mirelo|pixverse|krea|fish audio|seedream|hailuo|vidu|flux|midjourney|suno|magi)(?:[\s-]*(?:sfx|image|video|prime))?[\s-]*v?(\d+(?:\.\d+)?(?![\dk]))?/gi;
+ briefModelRe=/\b(seedance|kling|muse|happy ?wan|veo|sora|nano ?banana|gpt|mirelo|pixverse|krea|fish audio|seedream|hailuo|vidu|flux|midjourney|suno|magi)(?:[\s-]*(?:sfx|image|video|prime))?[\s-]*v?([a-z]?\d+(?:\.\d+)?(?![\dk]))?/gi;
 function briefTogether(rows,t){
  var g={},hm=function(x){return x.at?new Date(Date.parse(x.at)+288e5).toISOString().slice(11,16):''},key=function(x){return x.day+hm(x)},add=function(k,name,x,feat){var e=g[k]||(g[k]={name:name,feat:feat,by:{}}),o=e.by[x.brand];if(!o||key(x)<key(o))e.by[x.brand]=x};
  rows.forEach(function(x){var s=x.name+' '+(x.t||'')+' '+x.area,m;briefModelRe.lastIndex=0;
-  while((m=briefModelRe.exec(s)))add(m[1].toLowerCase().replace(/ /g,'')+(m[2]||''),m[1]+(m[2]?' '+m[2]:''),x);
+  while((m=briefModelRe.exec(s)))add((m[1]+(m[2]||'')).toLowerCase().replace(/ /g,''),m[1]+(m[2]?' '+m[2]:''),x);
   briefFeat.forEach(function(f){if(f[1].test(s))add(f[0],f[0],x,1)})});
  // A model named without a version joins the one versioned entry of its family.
  Object.keys(g).forEach(function(k){if(g[k].feat||/\d$/.test(k))return;var v=Object.keys(g).filter(function(o){return o!==k&&o.indexOf(k)===0&&/\d$/.test(o)});if(v.length!==1)return;for(var b in g[k].by)if(!g[v[0]].by[b])g[v[0]].by[b]=g[k].by[b];delete g[k]});
