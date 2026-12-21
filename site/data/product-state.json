@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-21T20:03:23+00:00",
+  "checkedAt": "2026-12-21T20:33:37+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -653,6 +653,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "anthropic|claude-opus-5-6": {
+          "product": {
+            "providerId": "anthropic",
+            "productId": "claude-opus-5-6",
+            "name": "Claude Opus 5.6",
+            "reportedReleaseDate": "2026-12-21"
+          },
+          "firstSeenAt": "2026-12-21T20:33:37+00:00",
+          "missingChecks": 0
+        },
         "anthropic|claude-sonnet-4-6": {
           "product": {
             "providerId": "anthropic",
@@ -681,6 +691,16 @@
             "reportedReleaseDate": "2026-09-28"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
+        "anthropic|claude-sonnet-5-6": {
+          "product": {
+            "providerId": "anthropic",
+            "productId": "claude-sonnet-5-6",
+            "name": "Claude Sonnet 5.6",
+            "reportedReleaseDate": "2026-12-21"
+          },
+          "firstSeenAt": "2026-12-21T20:33:37+00:00",
           "missingChecks": 0
         },
         "deepseek|deepseek-flash": {
@@ -2294,12 +2314,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-21T19:18:26+00:00",
-      "lastSuccessAt": "2026-12-21T19:18:26+00:00",
+      "checkedAt": "2026-12-21T20:33:37+00:00",
+      "lastSuccessAt": "2026-12-21T20:33:37+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T20:18:26.295304+00:00",
+      "nextAttemptAt": "2026-12-21T21:33:37.746137+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -2571,6 +2591,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "anthropic|anthropic/claude-opus-5.6": {
+          "product": {
+            "providerId": "anthropic",
+            "productId": "anthropic/claude-opus-5.6",
+            "name": "Anthropic: Claude Opus 5.6",
+            "providerRecordCreatedAt": "2026-12-21T18:22:39+00:00"
+          },
+          "firstSeenAt": "2026-12-21T20:33:37+00:00",
+          "missingChecks": 0
+        },
         "anthropic|anthropic/claude-opus-5:batch": {
           "product": {
             "providerId": "anthropic",
@@ -2639,6 +2669,16 @@
             "providerRecordCreatedAt": "2026-09-28T18:04:46+00:00"
           },
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
+          "missingChecks": 0
+        },
+        "anthropic|anthropic/claude-sonnet-5.6": {
+          "product": {
+            "providerId": "anthropic",
+            "productId": "anthropic/claude-sonnet-5.6",
+            "name": "Anthropic: Claude Sonnet 5.6",
+            "providerRecordCreatedAt": "2026-12-21T18:22:38+00:00"
+          },
+          "firstSeenAt": "2026-12-21T20:33:37+00:00",
           "missingChecks": 0
         },
         "anthropic|anthropic/claude-sonnet-5:batch": {
@@ -5722,12 +5762,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-21T19:18:26+00:00",
-      "lastSuccessAt": "2026-12-21T19:18:26+00:00",
+      "checkedAt": "2026-12-21T20:33:37+00:00",
+      "lastSuccessAt": "2026-12-21T20:33:37+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T20:18:26.295304+00:00",
+      "nextAttemptAt": "2026-12-21T21:33:37.746137+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -6090,16 +6130,104 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-21T19:18:26+00:00",
-      "lastSuccessAt": "2026-12-21T19:18:26+00:00",
+      "checkedAt": "2026-12-21T20:33:37+00:00",
+      "lastSuccessAt": "2026-12-21T20:33:37+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T20:18:26.295304+00:00",
+      "nextAttemptAt": "2026-12-21T21:33:37.746137+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "aab191371d324f8cadd11a0c343ff58dcb0d4bd20b2b326ed9b2436d1e083197",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-21T20:33:37+00:00",
+      "productKey": "anthropic|claude-opus-5-6",
+      "product": {
+        "providerId": "anthropic",
+        "productId": "claude-opus-5-6",
+        "name": "Claude Opus 5.6",
+        "reportedReleaseDate": "2026-12-21"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "6bb8a0d4f5cd2a0539bafd837d440a607aed246c0dfb09ad2f8f9193a3a362ef",
+      "sourceId": "models-dev",
+      "sourceUrl": "https://models.dev/api.json",
+      "attribution": {
+        "name": "Models.dev",
+        "url": "https://github.com/anomalyco/models.dev",
+        "license": "MIT",
+        "licenseUrl": "https://github.com/anomalyco/models.dev/blob/dev/LICENSE"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-21T20:33:37+00:00",
+      "productKey": "anthropic|claude-sonnet-5-6",
+      "product": {
+        "providerId": "anthropic",
+        "productId": "claude-sonnet-5-6",
+        "name": "Claude Sonnet 5.6",
+        "reportedReleaseDate": "2026-12-21"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "56a60c9675545c021c77455b6bd4d676358ef565f62b67f0d2e9d815211156c3",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-21T20:33:37+00:00",
+      "productKey": "anthropic|anthropic/claude-sonnet-5.6",
+      "product": {
+        "providerId": "anthropic",
+        "productId": "anthropic/claude-sonnet-5.6",
+        "name": "Anthropic: Claude Sonnet 5.6",
+        "providerRecordCreatedAt": "2026-12-21T18:22:38+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
+    {
+      "id": "51d553ce364185f26a12d9c6ca1201dc23d90851f86d72c57e98c97a727bc87e",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-21T20:33:37+00:00",
+      "productKey": "anthropic|anthropic/claude-opus-5.6",
+      "product": {
+        "providerId": "anthropic",
+        "productId": "anthropic/claude-opus-5.6",
+        "name": "Anthropic: Claude Opus 5.6",
+        "providerRecordCreatedAt": "2026-12-21T18:22:39+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "d02ecea817c5da26fbb4bdb5833afb0e536a8ab805eeef2dbc16bcac84426722",
       "sourceId": "openrouter-models",
@@ -9388,10 +9516,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 138,
-    "listedEntries": 558
+    "successfulThisRun": 3,
+    "newEvents": 4,
+    "retainedEvents": 142,
+    "listedEntries": 562
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }

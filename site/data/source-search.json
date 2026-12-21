@@ -1,6 +1,6 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-21T20:03:15+00:00",
+  "checkedAt": "2026-12-21T20:33:15+00:00",
   "service": {
     "lastAttemptAt": "2026-12-21T01:47:03+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
@@ -9,11 +9,11 @@
     "lastSuccessAt": "2026-11-28T01:09:27+00:00"
   },
   "aihotService": {
-    "lastAttemptAt": "2026-12-21T14:03:31+00:00",
+    "lastAttemptAt": "2026-12-21T20:33:15+00:00",
     "lastSuccessAt": "2026-12-21T13:18:04+00:00",
     "error": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
-    "consecutiveFailures": 1,
-    "nextAttemptAt": "2026-12-21T20:03:31.002131+00:00"
+    "consecutiveFailures": 2,
+    "nextAttemptAt": "2026-12-22T08:33:15.974674+00:00"
   },
   "aipickService": {
     "lastAttemptAt": "2026-12-21T19:18:03+00:00",
@@ -427,6 +427,88 @@
       "priorityDay": "2026-11-04"
     },
     {
+      "id": "176b963a0d56572ab83ee213235de662df881103bb51073652ff548ddeacc9c0",
+      "query": "Claude Opus 5",
+      "identity": {
+        "modelFamilyId": "claude",
+        "modelVersionId": "claude-opus-5"
+      },
+      "originIds": [
+        "task-730051069907665a0bd18b2a0139fa5b1692445593f42248ef80b158cf416fcf"
+      ],
+      "firstDetectedAt": "2026-12-21T20:03:24+00:00",
+      "priorityDay": "2026-12-21",
+      "repositoryBacked": false,
+      "active": true,
+      "aihotLastAttemptAt": "2026-12-21T20:33:15+00:00",
+      "aihotStatus": "index-unavailable",
+      "aihotNextAttemptAt": "2026-12-22T08:33:15.974674+00:00",
+      "localContext": [
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://models.dev/api.json",
+          "sourceRecordId": "anthropic|claude-opus-5",
+          "sourceId": "models-dev",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-21T19:18:26+00:00",
+          "reportedReleaseDate": "2026-07-24",
+          "firstObservedAt": "2026-11-27T03:11:31+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://openrouter.ai/api/v1/models",
+          "sourceRecordId": "anthropic|anthropic/claude-opus-5",
+          "sourceId": "openrouter-models",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-21T19:18:26+00:00",
+          "reportedReleaseDate": null,
+          "firstObservedAt": "2026-11-27T03:11:31+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://openrouter.ai/api/v1/models",
+          "sourceRecordId": "anthropic|anthropic/claude-opus-5:batch",
+          "sourceId": "openrouter-models",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-21T19:18:26+00:00",
+          "reportedReleaseDate": null,
+          "firstObservedAt": "2026-11-27T03:11:31+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://www.anthropic.com/news/claude-opus-5",
+          "sourceRecordId": "evidence-639bf7f1c6ee07679ddb08b46250c41aea5098e83ca91d1736d57cbc885e77ba",
+          "assertedDate": "2026-07-24",
+          "originalVerificationAt": "2026-11-26",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        },
+        {
+          "kind": "original-url-pointer",
+          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "sourceRecordId": "f1ccf86271bdb6914358",
+          "sourceId": "local-official-candidates",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-21T20:33:05Z",
+          "provenance": "existing-discovery"
+        },
+        {
+          "kind": "original-url-pointer",
+          "sourceUrl": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
+          "sourceRecordId": "4259d6c8a89a855725fb",
+          "sourceId": "turing-anthropic-feed",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-21T20:33:13+00:00",
+          "provenance": "existing-discovery"
+        }
+      ]
+    },
+    {
       "id": "1aff7a8d28b89ea8bec8d39356d74a73ae3cbbb72e2c9c0ed82bf9723ae8ead9",
       "query": "Gemini 4 Hydrogen",
       "identity": {
@@ -497,7 +579,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:03Z",
+          "lastObservedAt": "2026-12-21T20:33:05Z",
           "provenance": "existing-discovery"
         },
         {
@@ -507,7 +589,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:12+00:00",
+          "lastObservedAt": "2026-12-21T20:33:13+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -727,7 +809,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:03Z",
+          "lastObservedAt": "2026-12-21T20:33:05Z",
           "provenance": "existing-discovery"
         },
         {
@@ -1606,7 +1688,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:12+00:00",
+          "lastObservedAt": "2026-12-21T20:33:13+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -1844,7 +1926,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:03Z",
+          "lastObservedAt": "2026-12-21T20:33:05Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2060,7 +2142,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T18:32:49Z",
+          "lastObservedAt": "2026-12-21T20:33:05Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2324,7 +2406,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:03Z",
+          "lastObservedAt": "2026-12-21T20:33:05Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2465,7 +2547,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:12+00:00",
+          "lastObservedAt": "2026-12-21T20:33:13+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2475,7 +2557,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:03Z",
+          "lastObservedAt": "2026-12-21T20:33:05Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2485,7 +2567,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T18:32:49Z",
+          "lastObservedAt": "2026-12-21T20:33:05Z",
           "provenance": "existing-discovery"
         }
       ],
@@ -2625,7 +2707,7 @@
           "sourceId": "hf-qwen",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:12+00:00",
+          "lastObservedAt": "2026-12-21T20:33:13+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -2952,7 +3034,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:03Z",
+          "lastObservedAt": "2026-12-21T20:33:05Z",
           "provenance": "existing-discovery"
         },
         {
@@ -3443,7 +3525,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:12+00:00",
+          "lastObservedAt": "2026-12-21T20:33:13+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3741,7 +3823,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:03Z",
+          "lastObservedAt": "2026-12-21T20:33:05Z",
           "provenance": "existing-discovery"
         }
       ]
@@ -3876,7 +3958,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T20:03:03Z",
+          "lastObservedAt": "2026-12-21T20:33:05Z",
           "provenance": "existing-discovery"
         },
         {
@@ -3886,7 +3968,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T18:32:49Z",
+          "lastObservedAt": "2026-12-21T20:33:05Z",
           "provenance": "existing-discovery"
         }
       ],
@@ -3906,29 +3988,29 @@
     }
   ],
   "summary": {
-    "activeTargets": 75,
-    "attemptedThisRun": 0,
+    "activeTargets": 76,
+    "attemptedThisRun": 1,
     "targetStates": {
-      "awaiting-search": 56,
+      "awaiting-search": 57,
       "index-unavailable": 18,
       "no-matching-index-results": 1
     },
     "priorityTargetCounts": {
-      "latestThreeDays": 2,
+      "latestThreeDays": 3,
       "remainingSevenDays": 14,
       "outsideHotWindowOrUnknown": 59
     },
-    "broadDeferredForAggregators": 0,
+    "broadDeferredForAggregators": 1,
     "broadDeadlineSeconds": 8,
-    "targetsWithLocalContext": 38,
-    "localContextRecords": 169,
+    "targetsWithLocalContext": 39,
+    "localContextRecords": 175,
     "officialCandidates": 3,
     "indexReports": 0,
     "aipickAttemptedThisRun": 0,
     "aipickLastSuccessAt": "2026-12-21T19:18:03+00:00",
     "aipickError": null,
     "aipickPointers": 3,
-    "aihotAttemptedThisRun": 0,
+    "aihotAttemptedThisRun": 1,
     "aihotLastSuccessAt": "2026-12-21T13:18:04+00:00",
     "aihotError": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
     "aihotPointers": 0,
