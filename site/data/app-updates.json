@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-21T02:55:14+00:00",
+  "checkedAt": "2026-12-21T03:33:10+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -6983,9 +6983,10 @@
       "lastSuccessAt": "2026-12-21T02:55:14+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T08:55:14.615393+00:00"
+      "nextAttemptAt": "2026-12-21T08:55:14.615393+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7103,14 +7104,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-21T02:18:32+00:00",
-      "lastSuccessAt": "2026-12-20T23:48:31+00:00",
-      "status": "probe-unavailable",
-      "error": "URLError: <urlopen error timed out>",
-      "deferred": true,
-      "consecutiveFailures": 1,
-      "nextAttemptAt": "2026-12-21T03:18:32.776190+00:00",
-      "skipReason": "interval-cooldown"
+      "checkedAt": "2026-12-21T03:33:10+00:00",
+      "lastSuccessAt": "2026-12-21T03:33:10+00:00",
+      "status": "observed",
+      "error": null,
+      "deferred": false,
+      "consecutiveFailures": 0,
+      "nextAttemptAt": "2026-12-21T05:33:10.125059+00:00"
     },
     {
       "id": "qbitai-news",
@@ -11581,7 +11581,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-21T02:55:14+00:00",
+    "checkedAt": "2026-12-21T03:33:10+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -11814,7 +11814,7 @@
         "term": "Higgsfield",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-20T15:19:35+00:00",
+        "lastAttemptAt": "2026-12-21T03:33:10+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -11826,15 +11826,15 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-20T15:19:35+00:00",
+        "countsObservedAt": "2026-12-21T03:33:10+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-20T15:19:35+00:00",
+        "lastSuccessAt": "2026-12-21T03:33:10+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-21T03:19:35.217795+00:00",
+        "nextAttemptAt": "2026-12-21T15:33:10.125059+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-9e9cc6e5e3acba2b\""
+        "etag": "W/\"v1-items-2f9d6c612c3d5123\""
       },
       {
         "id": "flova-aihot",
@@ -12186,7 +12186,7 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-20T02:03:26+00:00",
+        "lastAttemptAt": "2026-12-21T03:33:10+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -12202,7 +12202,7 @@
         "status": "unavailable",
         "lastSuccessAt": "2026-12-18T11:45:44+00:00",
         "error": "HTTPError",
-        "nextAttemptAt": "2026-12-20T03:03:26.366554+00:00",
+        "nextAttemptAt": "2026-12-21T05:33:10.125059+00:00",
         "queryLaneVersion": 2,
         "etag": "W/\"v1-items-d081b3947b45278e\"",
         "errorCode": "server-error",
@@ -12652,26 +12652,26 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-21T02:18:32+00:00",
-      "nextAttemptAt": "2026-12-21T02:43:32.776190+00:00"
+      "lastSuccessAt": "2026-12-21T03:33:10+00:00",
+      "nextAttemptAt": "2026-12-21T03:58:10.125059+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 1,
+        "consecutiveFailures": 2,
         "error": "HTTPError",
         "lastSuccessAt": "2026-12-21T01:47:16+00:00",
-        "nextAttemptAt": "2026-12-21T03:18:32.776190+00:00",
+        "nextAttemptAt": "2026-12-21T05:33:10.125059+00:00",
         "errorCode": "server-error",
         "httpStatus": 522
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-21T02:18:32+00:00",
-        "nextAttemptAt": "2026-12-21T02:43:32.776190+00:00"
+        "lastSuccessAt": "2026-12-21T03:33:10+00:00",
+        "nextAttemptAt": "2026-12-21T03:58:10.125059+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -26192,21 +26192,21 @@
       "read-success": 1
     },
     "attemptedDirectSources": 1,
-    "newObservedRecords": 4,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
-    "newBaselineOrHistoricalRecords": 4,
+    "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-21T02:55:20+00:00",
+    "checkedAt": "2026-12-21T03:33:25+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-21T01:46:47+00:00",
-        "itemsValidatedAt": "2026-12-21T02:48:00+00:00",
+        "itemsValidatedAt": "2026-12-21T03:32:30+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -26214,10 +26214,10 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-21T02:48:00+00:00",
-        "itemsValidatedAt": "2026-12-21T02:48:00+00:00",
+        "fetchedAt": "2026-12-21T03:32:30+00:00",
+        "itemsValidatedAt": "2026-12-21T03:32:30+00:00",
         "selectedItems": 30,
-        "hotTopics": 10,
+        "hotTopics": 9,
         "errors": [],
         "stale": false
       }
@@ -26231,7 +26231,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 7,
+        "hotSourceMentionCount": 6,
         "status": "original-observed"
       },
       {
