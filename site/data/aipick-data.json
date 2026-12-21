@@ -6,13 +6,151 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-21T18:32:48+00:00",
-  "checkedAt": "2026-12-21T18:32:48+00:00",
+  "fetchedAt": "2026-12-21T19:17:45+00:00",
+  "checkedAt": "2026-12-21T19:17:45+00:00",
   "etags": {
-    "items": "W/\"v1-items-3a3a6804648cef13\"",
+    "items": "W/\"v1-items-58168af78a773db2\"",
     "hotTopics": "W/\"v1-hot-89306626137a660e\""
   },
   "items": [
+    {
+      "id": "hp3lacg1xsyquhudl8ydscb5d",
+      "title": "Mastra 推出事件引擎，让 Agent 与工作流在崩溃后继续运行",
+      "originalTitle": "Announcing the Mastra Event Engine",
+      "summary": "Mastra 推出事件引擎，让 Agent 和工作流在隔离 worker 上运行，每一步的输出与状态事件写入 PubSub 消息队列，worker 或服务器崩溃、重启及滚动部署后可继续执行。",
+      "source": {
+        "name": "Mastra Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/hp3lacg1xsyquhudl8ydscb5d",
+        "original": "https://mastra.ai/blog/announcing-mastra-event-engine"
+      },
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "discoveredAt": "2026-12-21T19:15:52.108Z",
+      "category": "ai-products",
+      "score": 62,
+      "selected": true,
+      "reason": "工程负责人可用模拟长任务演示事件引擎在 worker 崩溃后从 PubSub 重投步骤续跑，并核对已完成步骤是否被跳过。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/hp3lacg1xsyquhudl8ydscb5d"
+      }
+    },
+    {
+      "id": "bais2rn1h8zsehcfyo2xq1ip6",
+      "title": "vLLM Semantic Router 推出 recipes.vllm-sr.ai，提供九套可直接运行的 Agent 路由配方",
+      "originalTitle": "Introducing recipes.vllm-sr.ai: Ready-to-Run Routing for Your Agents, on Any Model and Any Hardware",
+      "summary": "vLLM Semantic Router 团队推出 recipes.vllm-sr.ai，提供九套可直接运行的 Agent 路由配方，覆盖软件工程、研究、私人助理等场景。",
+      "source": {
+        "name": "vLLM 官方博客"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/bais2rn1h8zsehcfyo2xq1ip6",
+        "original": "https://vllm.ai/blog/2026-12-21-vllm-sr-recipes"
+      },
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "discoveredAt": "2026-12-21T19:15:51.993Z",
+      "category": "ai-products",
+      "score": 62,
+      "selected": true,
+      "reason": "技术负责人可用一条命令启动软件工程路由配方，再让 Claude Code 跑一次检查，核对不同任务是否落到对应模型层级。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/bais2rn1h8zsehcfyo2xq1ip6"
+      }
+    },
+    {
+      "id": "yfxs7sof7mfztny0pk3a0xnhr",
+      "title": "AWS 开源 macOS 应用 cross-app-local-ai，支持本地文本改写、语音转写与朗读",
+      "originalTitle": "Open source local AI for text, speech, and LLMs with memory on macOS",
+      "summary": "AWS 开源原生 macOS 应用 cross-app-local-ai，通过全局快捷键在任意支持 Accessibility API 或剪贴板的应用中完成文本改写、语音转写和朗读。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/yfxs7sof7mfztny0pk3a0xnhr",
+        "original": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/"
+      },
+      "publishedAt": "2026-12-21T18:55:13.000Z",
+      "discoveredAt": "2026-12-21T19:02:22.687Z",
+      "category": "ai-products",
+      "score": 72,
+      "selected": true,
+      "reason": "知识工作者可用模拟邮件草稿演示跨应用改写与朗读，再打开 Memory 页核对按应用学到的写作偏好是否准确。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/yfxs7sof7mfztny0pk3a0xnhr"
+      }
+    },
+    {
+      "id": "rxm83s9nycp217yiljwpjc95u",
+      "title": "TrendAI 与 AWS FDE 如何训练网络安全 LLM 并优化长上下文推理",
+      "originalTitle": "Cyber security LLM training and long-context inference at TrendAI",
+      "summary": "TrendAI 与 AWS Forward Deployed Engineering 合作，基于 30B+ 开源模型做后训练，并用 vLLM 优化最长 256K token 的推理服务。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/rxm83s9nycp217yiljwpjc95u",
+        "original": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/"
+      },
+      "publishedAt": "2026-12-21T18:57:41.000Z",
+      "discoveredAt": "2026-12-21T19:02:22.530Z",
+      "category": "tip",
+      "score": 62,
+      "selected": true,
+      "reason": "安全团队可用模拟告警日志演示如何让模型给出判定依据，再对照人工复核结果检查误报是否减少。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/rxm83s9nycp217yiljwpjc95u"
+      }
+    },
+    {
+      "id": "b2gtbljfdakqa1f4sqkokixw9",
+      "title": "如何用 Amazon Bedrock 和 Amazon Redshift 编码 AI 发现的单据关联规则",
+      "originalTitle": "Encoding AI-discovered document linkage rules with Amazon Bedrock and Amazon Redshift",
+      "summary": "AWS 介绍一种单据关联模式，用 Amazon Textract 和 Amazon Bedrock 上的 Claude 从样本审计包中发现关联规则，经审计准备专家确认后编码为 Amazon Redshift 中的版本化 SQL，由 Amazon MWAA 定时执行。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/b2gtbljfdakqa1f4sqkokixw9",
+        "original": "https://aws.amazon.com/blogs/machine-learning/encoding-ai-discovered-document-linkage-rules-with-amazon-bedrock-and-amazon-redshift/"
+      },
+      "publishedAt": "2026-12-21T19:00:09.000Z",
+      "discoveredAt": "2026-12-21T19:02:22.276Z",
+      "category": "tip",
+      "score": 78,
+      "selected": true,
+      "reason": "财务合规团队可用模拟审计包演示先用模型发现单据关联规则，再转成 Redshift SQL 定时核对，并对比逐笔调用模型的成本。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/b2gtbljfdakqa1f4sqkokixw9"
+      }
+    },
+    {
+      "id": "iesuyxb1xqgboognppm3zx6xi",
+      "title": "Tomasz Tunguz 分析 AI 安全成本上升如何推动 2027 年应用层 SaaS 回归",
+      "originalTitle": "Security Saves SaaS?",
+      "summary": "Tomasz Tunguz 分析 AI 时代安全成本上升的连锁影响，认为打包 AI SaaS 把安全成本分摊到 10,000 个客户，可能推动应用层在 2027 年回归。",
+      "source": {
+        "name": "Tomasz Tunguz 博客"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/iesuyxb1xqgboognppm3zx6xi",
+        "original": "https://tomtunguz.com/security-saves-saas/"
+      },
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "discoveredAt": "2026-12-21T18:51:51.501Z",
+      "category": "opinion",
+      "score": 63,
+      "selected": true,
+      "reason": "安全负责人可用模拟账单对比自建与打包 AI SaaS 的安全成本，演示把安全支出分摊到多个客户后的差异。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/iesuyxb1xqgboognppm3zx6xi"
+      }
+    },
     {
       "id": "eaqy45733l18j198xau7nzeey",
       "title": "OpenRouter 推出 Verified ZDR，首批覆盖 127 个模型",
@@ -564,144 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/xxrxjy0yh2da7x5eeoj9vutur"
       }
-    },
-    {
-      "id": "a7ke8sum5au11u7au03xxufub",
-      "title": "作者用双 Bot 搭建 Orca 全自动 AI 任务分拣体系",
-      "originalTitle": "搭建Orca全自动 AI 任务分拣体系 AI Agent 越来越强、手里的 Agent Team 越扩越大、同时推进的项目越来越多之后，每天一睁眼反而最容易乱套：今天到底有哪些待办？哪几条优先级最高？哪些能直接并行派出去？ 所以我干脆用双 Bot 搭了一套全自动 AI 任务管理与分拣体系，跑顺之后每天早上心里特别有底： 第一环交给「任务获取 Bot」。我给它挂了定时扫描任务，定期全局扫一遍 Orca 里全部 Bot 和任务状态，同时自动从飞书群拉取需要跟进的消息，按项目层级沉淀到插件待办看板里。最顺手的是，它不只是个静态列表，看中哪条还能直接一键派发给对应的 Bot 去执行。 第二环我单独建了一个专职的「任务分拣师 Bot」，和采集 Bot 彻底解耦、各自挂定时任务。分拣师每天早上 8 点准时通盘扫描看板，按硬性的「四桶规则 + 每日容量封顶」把待办重新排优：线上紧急修复或阻塞他人的进 P0 必做（全局封顶 1~3 条），主线里程碑进 P1，顺手能清的进 P2，其余自动收进暂缓池，已完结或重复噪音归进待清理，同时把简报推到我飞书私聊里。 今天早上的真实看板里，26 条未完成待办直接被浓缩成了 2 条高优、2 条中优和 17 条暂缓池。更关键的是这套规则还能持续进化——最近重点盯的项目可以加权重，到了周末不看工作杂项，就自动把个人和家庭重点事项提权到前排。 如果你的 Agent 团队也越做越大，非常建议先给自己配一个「任务分拣师」。 #AIAgent #任务管理 #AI工作流 #效率神器 #多Agent",
-      "summary": "作者用两个 Bot 搭建了一套 Orca 全自动任务管理与分拣体系，任务获取 Bot 定时扫描 Orca 中的 Bot 和任务状态，并从飞书群拉取消息沉淀到待办看板，可一键派发给对应 Bot。",
-      "source": {
-        "name": "抖音 · 办公搜「DeepSeek任务分配」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/a7ke8sum5au11u7au03xxufub",
-        "original": "https://www.douyin.com/video/7721194146984371338"
-      },
-      "publishedAt": "2026-12-20T01:38:13.000Z",
-      "discoveredAt": "2026-12-20T12:15:10.826Z",
-      "category": "tip",
-      "score": 60,
-      "selected": true,
-      "reason": "管理者可用模拟待办看板演示双 Bot 分拣，按四桶规则和每日容量封顶重排优先级，再核对简报是否漏掉紧急项。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/a7ke8sum5au11u7au03xxufub"
-      }
-    },
-    {
-      "id": "ptw6v5e169x0qduf3ek34nmkd",
-      "title": "Claude 的 MCP 服务器 Skills 功能正式可用",
-      "originalTitle": "Skills from MCP servers are now generally available",
-      "summary": "Claude 宣布 MCP 服务器随工具一起提供的 Skills 正式可用，Pro、Max 和 Ultra 套餐默认开启且无需设置开关。Team 和 Enterprise 套餐默认关闭，组织可自行开启，并将在 2027 年 1 月 21 日对符合条件的成员默认开启，管理员可在此之前通过两项设置保持关闭。",
-      "source": {
-        "name": "Claude · 发布说明"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/ptw6v5e169x0qduf3ek34nmkd",
-        "original": "https://claude.com/changelog/skills-from-mcp-servers-are-generally-available"
-      },
-      "publishedAt": "2026-12-19T16:09:41.000Z",
-      "discoveredAt": "2026-12-20T05:30:06.825Z",
-      "category": "ai-products",
-      "score": 60,
-      "selected": true,
-      "reason": "团队负责人可演示连接一个 MCP 服务器后，Claude 如何同时拿到工具和任务说明，再对照 Team 与 Enterprise 的默认开关安排管理员设置。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/ptw6v5e169x0qduf3ek34nmkd"
-      }
-    },
-    {
-      "id": "imdo8wkj4toaaa0ahxctml315",
-      "title": "LangChain 介绍构建常驻 Agent 的六种模式",
-      "originalTitle": "Patterns for building persistent agents",
-      "summary": "LangChain 介绍了在 LangSmith Managed Agents 中构建常驻 Agent 的六种模式，包括 Watch mode、Goals、Skills、Heartbeat、Dreaming 和 Agent swarms。",
-      "source": {
-        "name": "LangChain：Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/imdo8wkj4toaaa0ahxctml315",
-        "original": "https://www.langchain.com/blog/patterns-for-building-persistent-agents"
-      },
-      "publishedAt": "2026-12-18T16:00:00.000Z",
-      "discoveredAt": "2026-12-19T18:58:01.705Z",
-      "category": "tip",
-      "score": 60,
-      "selected": true,
-      "reason": "团队负责人可用模拟 Slack 频道演示常驻 Agent 的 Watch mode 与心跳，观察它何时主动跟进、何时保持安静，再核对主动打扰的频次是否可控。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/imdo8wkj4toaaa0ahxctml315"
-      }
-    },
-    {
-      "id": "sdrfpv9usapf4icfpxn2qkdnf",
-      "title": "Claude 连接器支持文件传输，可发送和保存文件",
-      "originalTitle": "Transfer files with connectors",
-      "summary": "Claude 连接器文件传输功能正式可用，用户可以要求 Claude 把文件发送到已连接的受支持应用，或保存这些应用提供的文件，例如把 Claude 制作的演示文稿存入云存储。",
-      "source": {
-        "name": "Claude · 发布说明"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/sdrfpv9usapf4icfpxn2qkdnf",
-        "original": "https://claude.com/changelog/files-now-work-with-connectors"
-      },
-      "publishedAt": "2026-12-18T12:00:00.000Z",
-      "discoveredAt": "2026-12-19T17:24:32.085Z",
-      "category": "ai-products",
-      "score": 62,
-      "selected": true,
-      "reason": "行政或运营可演示让 Claude 把做好的演示文稿存进云盘，并核对首次发送前的确认提示和团队开关设置。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/sdrfpv9usapf4icfpxn2qkdnf"
-      }
-    },
-    {
-      "id": "ayjjz3jgfbh61c9nrrfrizpqn",
-      "title": "晓辉博士访谈 TCL 三位专家：1 万个 Agent 在制造业干什么，人的价值在哪",
-      "originalTitle": "1万个Agent如何让先进制造业企业提效? 人的价值又在哪? 我昨天参加了 TCL 全球技术创新大会，了解到 TCL 内部已经跑着 1 万多个智能体。我很好奇：在一家先进制造企业里，这么多 Agent 到底在干什么活、怎么算有没有用？Agent 干了这么多事，人又在干嘛？ 我在现场访谈了三位技术背景的专家：TCL实业 CTO 孙力、TCL华星技术企划中心长周明忠、TCL实业副总裁兼格创东智 CEO 何军。从一个货柜算法省下 8000 万，到跟客户的规格沟通从 7 天降到 2 天，再到给工厂装上“章鱼智脑”，AI确实正在改变着先进制造业的研发和生产流程。当然，我也问了他们三位一个同样的问题，当AI能干这么多活儿了，人的价值到底在哪？ 内容导航 00:00 来到TCL全球技术创新大会 00:55 1万个智能体 标准是有用 01:31 一个货柜算法省下8000万 02:49 想清楚的事才交给Agent 04:33 规格沟通从7天到2天 05:47 给工厂装上章鱼智脑 08:04 什么是工业本体 09:21 大模型为什么当不了工厂大脑 11:12 Agent干了活 那人在干嘛 14:30 给困惑的年轻人的建议 #AIforReal #AI新基建 #TCL全球技术创新大会 #AI #AI制造业",
-      "summary": "晓辉博士在 TCL 全球技术创新大会现场访谈 TCL 实业 CTO 孙力、TCL 华星技术企划中心长周明忠和 TCL 实业副总裁兼格创东智 CEO 何军，了解 TCL 内部已运行的 1 万多个智能体如何落地。",
-      "source": {
-        "name": "抖音 · 晓辉博士"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/ayjjz3jgfbh61c9nrrfrizpqn",
-        "original": "https://www.douyin.com/video/7721023530283830562"
-      },
-      "publishedAt": "2026-12-19T14:34:53.000Z",
-      "discoveredAt": "2026-12-19T16:21:03.229Z",
-      "category": "opinion",
-      "score": 62,
-      "selected": true,
-      "reason": "制造业管理者可借 TCL 的货柜装载与规格沟通案例，演示如何把重复性工作拆成 Agent 任务并核算节省的时间与成本。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/ayjjz3jgfbh61c9nrrfrizpqn"
-      }
-    },
-    {
-      "id": "gm5lduy6oioivbkmgz68os2ns",
-      "title": "Claude 浏览器任务支持保存登录信息",
-      "originalTitle": "Saved logins for Claude's browser tasks",
-      "summary": "Claude 的云浏览器现在支持保存登录信息，下次访问该站点时可自动登录，密码字段对 Claude 隐藏。默认情况下保存的密码由 passkey 锁定，每次登录需用户批准，也可设为 Always allow 让 Claude 在多数情况下免询问登录，此时 Anthropic 持有加密密钥。",
-      "source": {
-        "name": "Claude · 发布说明"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/gm5lduy6oioivbkmgz68os2ns",
-        "original": "https://claude.com/changelog/saved-logins-for-browser-tasks"
-      },
-      "publishedAt": "2026-12-18T20:51:21.000Z",
-      "discoveredAt": "2026-12-19T09:21:27.295Z",
-      "category": "ai-products",
-      "score": 60,
-      "selected": true,
-      "reason": "运营或行政可演示在浏览器任务中保存一次登录，再核对每次登录是否需 passkey 批准，以及哪些站点无法保存。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/gm5lduy6oioivbkmgz68os2ns"
-      }
     }
   ],
   "hotTopics": [
@@ -934,10 +934,10 @@
       "latestAt": "2026-12-21T01:30:52.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-21T18:32:48+00:00",
-  "hotTopicsValidatedAt": "2026-12-21T18:32:48+00:00",
+  "itemsValidatedAt": "2026-12-21T19:17:45+00:00",
+  "hotTopicsValidatedAt": "2026-12-21T19:17:45+00:00",
   "unchanged": [
-    "items"
+    "hotTopics"
   ],
   "errors": []
 }
