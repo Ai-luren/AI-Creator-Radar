@@ -25,6 +25,9 @@ function selectRankSource(b){
  saveRoute(false);state.rankSource=source;saveRoute(true);render();
  var current=content.querySelector('[data-rank-source="'+source+'"]');if(current)current.focus({preventScroll:true});
 }
+// Which models lead each scene, read straight from the arena category boards.
+function sceneRankBlock(){var L=typeof sceneLeaders==='function'?sceneLeaders():[];if(!L.length)return '';
+ return '<section class="rank-board-nav creator-arena-references" id="rank-scenes"><h2>按场景看谁最强</h2><p>各平台分类榜前三，名次以原榜为准，不跨平台合并。</p>'+L.map(function(x){return '<h3 class="bk">'+esc(x.scene)+'</h3><ul class="bl">'+x.boards.map(function(b){return '<li><b>'+esc(b.brand+' '+b.board)+'</b><span>'+esc(b.top.map(function(m,i){return (i+1)+'. '+m}).join('  '))+'</span></li>'}).join('')+'</ul>'}).join('')+'</section>'}
 // Verified public snapshot; ranks and score scales belong to the original Arena.
 function creatorArenaReferences(view,selected){
  selected=selected||'higgsfield';
@@ -77,7 +80,7 @@ function unifiedRankingsPage(){
  var head=pageHead('模型榜单',subtitle,'本站只展示可核实快照；实时分数请看平台原榜')+
   '<div class="tabs ranking-view-tabs">'+views+'</div>'+nav+rankSub+
   '<div class="rank-board-nav rank-principles">'+principle+'</div>';
- if(arenaView&&selected!=='main')return head+creatorArenaReferences(view,selected);
+ if(arenaView&&selected!=='main')return head+(view==='video'?sceneRankBlock():'')+creatorArenaReferences(view,selected);
  if(!category)return head+empty(view==='audio-other'?'暂无可核验的语音识别、实时交互及综合音频原榜；不混用音乐或语音合成分数。':'榜单数据尚未生成。运行 scripts/build_unified_rankings.py 更新。');
  function renderBoard(primary){
  if(!primary)return empty('这个类别尚无经过来源确认的原榜快照。');
