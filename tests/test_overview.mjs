@@ -2083,17 +2083,18 @@ test('competitor follow page groups dated official features by brand and window'
   {brand:'ShotLab',title:'CLI / MCP',kind:'当前功能',observedOn:'2026-12-16',sourceUrl:'https://shotlab.example/cli',note:'Agent 调用画布'},
   {brand:'LibTV',title:'画布模板',kind:'当前功能',observedOn:'2026-12-16',sourceUrl:'https://libtv.example/t',note:'模板'}];
  run('state.appUpdates='+JSON.stringify(app)+';state.modelReleaseData={platformIntegrations:[{brand:"TapNow（海外）",date:"2026-12-18",modelName:"Seed Audio 1.5",summary:"音频模型列表列出",sourceUrl:"https://app.tapnow.ai/tools"}]};render()');
- let out=node('content').innerHTML;const seen=out.slice(out.indexOf('新发现的入口')),main=out.slice(0,out.indexOf('新发现的入口'));
+ let out=node('content').innerHTML;const main=out;
  assert.match(out,/竞品功能/);assert.match(main,/<b>视频<\/b><span>接入 Kling 4\.5 Preview<\/span>/);assert.match(main,/<p>按故事大纲自动分镜/);
  assert.match(main,/Higgsfield <small>2 条 · 视频 1、其他 1<\/small>/);
- assert.doesNotMatch(main,/剪辑器|画布模板|Seed Audio/);assert.match(seen,/剪辑器/);assert.match(seen,/Seed Audio 1\.5/);assert.match(seen,/画布模板/);
- assert.match(out,/TapNow 0/);assert.match(out,/Renoise 1/);assert.match(main,/自家功能/);
+ // Entries first seen on a brand's site sit with that brand, so it never reads as quiet.
+ assert.doesNotMatch(out,/新发现的入口/);assert.match(out,/LibTV <small>2 条 · 新发现 2<\/small>/);assert.match(out,/<b>新发现<\/b><a[^>]*>剪辑器<\/a><small>12-17 发现/);assert.match(out,/TapNow <small>1 条 · 新发现 1<\/small>[\s\S]*Seed Audio 1\.5/);
+ assert.match(out,/TapNow 1/);assert.match(out,/Renoise 1/);assert.match(main,/自家功能/);
  assert.match(out,/近 14 天没有官方记录：[^<]*Flova/);
  assert.doesNotMatch(out,/旧功能|基线入口|<img src=x|javascript:|ShotLab|Updream/);
  assert.match(main,/OiiOii <small>近 14 天没有官方记录[\s\S]*更早的记录[\s\S]*<span>白模预演台<\/span><small>10-02/);
  run("state.releaseWindow='30';render()");out=node('content').innerHTML;assert.match(out,/旧功能/);
  run("state.followBrand='LibTV';render()");out=node('content').innerHTML;
- assert.match(out,/aria-pressed="true" data-follow="LibTV"/);assert.match(out,/新发现的入口[\s\S]*剪辑器/);assert.doesNotMatch(out,/Kling 4\.5 Preview|旧功能/);
+ assert.match(out,/aria-pressed="true" data-follow="LibTV"/);assert.match(out,/<b>新发现<\/b><a[^>]*>剪辑器/);assert.doesNotMatch(out,/Kling 4\.5 Preview|旧功能/);
  assert.match(run('routeQuery()'),/brand=LibTV/);assert.equal(setup({query:'?view=follow&brand=LibTV&days=30'}).run('state.followBrand+state.releaseWindow'),'LibTV30');
  run("state.followBrand='不存在';render()");assert.match(node('content').innerHTML,/aria-pressed="true" data-follow="all"/);
 });
@@ -2139,7 +2140,7 @@ test('brief page groups competitors by kind, keeps undated finds apart and keeps
   state.juyaDaily={fetchedAt:'2026-12-18T02:17:33Z',items:[{category:'要闻',title:'OpenAI 重置额度',url:'https://example.com/j'}]};render()`);
  const out=node('content').innerHTML;
  assert.match(out,/今日速览/);assert.doesNotMatch(out,/不该出现/);assert.match(out,/<b>HappyWan<\/b>[^<]*<a[^>]*>另有 HappyWan Prime。长镜头/);
- assert.match(out,/<h3 class="bk">视频 <small>2<\/small>/);assert.match(out,/接入 Kling 4\.5/);assert.match(out,/TapNow<\/b><span>发了 2 条官方演示视频/);
+ assert.match(out,/<h3 class="bk">视频 <small>2<\/small>/);assert.match(out,/接入 Kling 4\.5/);assert.match(out,/TapNow<\/b><span>2 条演示视频<\/span>/);
  assert.match(out,/<h3 class="bk">3D <small>1<\/small>/);assert.match(out,/3D 生成 · 2 项更新/);
  assert.match(out,/<h3 class="bk">工作室 \/ 智能体 <small>1<\/small>/);assert.match(out,/<span>画布模板<\/span>/);assert.match(out,/<p>画布支持模板，长说明放在详情里。/);
  const today=out.split('新发现的入口')[0];assert.doesNotMatch(today,/新入口/);assert.match(out,/<details class="topic-section brief-block"><summary>新发现的入口 <small>1 条/);
@@ -2263,4 +2264,18 @@ test('shared moves count official-site finds and older starts, as long as the la
  const out=node('content').innerHTML;
  assert.match(out,/<b>3 家<\/b><span>都在做模型竞技场：Higgsfield、OiiOii、LibTV<\/span><small>14 天内<\/small>/);
  assert.match(out,/OiiOii 12-19 发现|OiiOii 12-18 发现/);assert.doesNotMatch(out,/都上了 MiniMax/);assert.doesNotMatch(out,/都上了 Kling/,'Kling O1 and Kling 4.5 are different models');
+});
+
+test('follow page names demo models, keeps half-clause and symbol titles readable, and files partnerships apart',async()=>{
+ const {run,node}=setup({query:'',now:'2026-12-19T05:00:00Z'});await run('loadData()');
+ run(`state.view='follow';state.appUpdates={sources:[{id:'t',vendor:'TapNow'},{id:'f',vendor:'Flova'},{id:'h',vendor:'Higgsfield'}],events:[
+  {sourceId:'t',featureName:'One Shot | Kling 4.5 on TapNow',videoPublishedAt:'2026-12-18T11:00:00Z',updateType:'product-demo'},
+  {sourceId:'t',featureName:'Day0 | Seedance 2.6 in TapNow',videoPublishedAt:'2026-12-18T12:00:00Z',updateType:'product-demo'},
+  {sourceId:'f',featureName:'Edit subtitles and text in an edit',publisherCalendarDay:'2026-12-17',updateType:'product-improvement',summaryZh:'在新的编辑器中，用户可以调整字幕时间轴、批量编辑字幕。'},
+  {sourceId:'h',featureName:'Higgsfield Joins OpenAI as a Launch Partner of ChatGPT for Marketing',semanticTitleZh:'Higgsfield 成为 OpenAI ChatGPT 营销合作伙伴',publisherCalendarDay:'2026-12-18',updateType:'product-update'}],
+  reviewedObservations:[{brand:'Flova',title:'Flova × WorkBuddy 连接器',kind:'当前功能',historicalEvidenceDate:'2026-12-16',observedOn:'2026-12-16',sourceUrl:'https://f.example/w'},{brand:'OiiOii',title:'模型竞技场入口',kind:'当前功能',observedOn:'2026-12-18',sourceUrl:'https://o.example/a'},{brand:'OiiOii',title:'OiiOii 模型竞技场已开放',kind:'当前功能',observedOn:'2026-12-18',sourceUrl:'https://o.example/b'}]};state.modelReleaseData={};render()`);
+ const out=node('content').innerHTML;
+ assert.match(out,/<span>2 条演示视频：Kling 4\.5、Seedance 2\.6<\/span>/);
+ assert.doesNotMatch(out,/>在新的编辑器中</);assert.match(out,/调整字幕时间轴/);
+ assert.match(out,/>WorkBuddy 连接器</);assert.match(out,/OiiOii <small>1 条 · 新发现 1/,'one arena find, not two');assert.match(out,/<b>合作 \/ 营销<\/b>/);
 });
