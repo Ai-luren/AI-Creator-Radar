@@ -12,12 +12,24 @@ HOSTS = {"libtv":"www.libtv.com", "oiioii":"www.oiioii.tv", "higgsfield":"higgsf
 SEEDS = {"higgsfield_image": [{"name": "总榜", "url": "https://higgsfield.ai/zh/arena?board=image", "date": "",
                                "cols": ["#", "模型", "评分", "胜率", "投票"], "rows": []}]}
 CALIBRATING = "校准中"
+GONE_RUNS = 3  # delete a category only after this many runs in a row found it retired
 
 
 class Gone(ValueError):
     """The official category no longer exists; the site redirects elsewhere."""
 
 
+# Higgsfield regroups its categories from time to time; names stay, addresses move.
+# Boards are matched by name: a moved board keeps its last data until it reads again.
+HIGGSFIELD_VIDEO = [
+    ("总榜", "board=video"), ("电影", "board=video&case=cinematic"),
+    ("爆款 / 社交内容", "board=video&case=marketing&kind=viral+content"),
+    ("商业广告", "board=video&case=marketing&kind=commercial"),
+    ("数字人", "board=video&case=marketing&kind=talking+avatars"),
+    ("动画", "board=video&case=animation"),
+    ("动作迁移", "board=video&case=vfx+motion&kind=motion+transfer"),
+    ("短剧", "board=video&case=short+drama"),
+]
 TABLE = """el => Array.from(el.rows, row => Array.from(row.cells, c => c.innerText.trim()))"""
 
 
@@ -77,10 +89,21 @@ def read_board(page, provider, board, index, seen):
         page.goto(board["url"], wait_until="domcontentloaded", timeout=25000)
     want = {k: v for k, v in parse_qs(url.query).items() if k in ("board", "case", "kind")}
 
-    def check_redirect():
-        # Retired categories redirect client-side, sometimes seconds after load.
+    def redirected():
         got = {k: v for k, v in parse_qs(urlsplit(page.url).query).items() if k in ("board", "case", "kind")}
-        if provider == "higgsfield" and want != got:
+        return provider == "higgsfield" and want != got
+
+    def check_redirect():
+        # Retired categories redirect client-side; the address can also change for a
+        # moment while the page loads, so only a redirect that survives a fresh load counts.
+        if not redirected():
+            return
+        page.wait_for_timeout(3000)
+        if not redirected():
+            return
+        page.goto(board["url"], wait_until="domcontentloaded", timeout=25000)
+        page.wait_for_timeout(6000)
+        if redirected():
             raise Gone("category redirected to " + page.url)
     if index and provider == "libtv":
         page.get_by_text(board["name"], exact=True).click()
@@ -126,10 +149,27 @@ def read_dimensions(page, board, rows):
     return dimensions
 
 
+def sync_higgsfield(data):
+    boards = data.setdefault("higgsfield", [])
+    by_name = {b["name"]: b for b in boards}
+    cols = boards[0]["cols"] if boards else ["#", "模型", "评分", "胜率", "投票"]
+    synced = []
+    for name, query in HIGGSFIELD_VIDEO:
+        url = "https://higgsfield.ai/zh/arena?" + query
+        board = by_name.pop(name, None) or {"name": name, "date": "", "cols": cols, "rows": []}
+        if board.get("url") != url:
+            board.pop("gone", None)
+        board["url"] = url
+        synced.append(board)
+    # Boards no longer listed stay until the retired check removes them.
+    boards[:] = synced + list(by_name.values())
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf8"))
     for key, boards in SEEDS.items():
         data.setdefault(key, boards)
+    sync_higgsfield(data)
     today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
     count = 0
     changed = False
@@ -146,8 +186,12 @@ def main():
                         board["dimensions"] = read_dimensions(page, board, rows)
                 except Gone as error:
                     if index:
-                        boards.remove(board)
-                        print(provider, board["name"], "removed", str(error)[:100])
+                        board["gone"] = board.get("gone", 0) + 1
+                        if board["gone"] >= GONE_RUNS:
+                            boards.remove(board)
+                            print(provider, board["name"], "removed", str(error)[:100])
+                        else:
+                            print(provider, board["name"], "gone", board["gone"], str(error)[:100])
                         changed = True
                         continue
                     print(provider, board["name"], "retained", board["date"], str(error)[:100])
@@ -157,6 +201,7 @@ def main():
                     if index == 0:
                         break
                     continue
+                board.pop("gone", None)
                 board.update(rows=rows, date=today)
                 count += 1
                 print(provider, board["name"], len(rows))
