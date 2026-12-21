@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T19:17:55.201018+00:00",
+  "checkedAt": "2026-12-21T20:03:12.231377+00:00",
   "confirmed": [],
   "pending": [
     {
@@ -16,7 +16,7 @@
           "modelName": "GPT‑6.3 Astra",
           "publishedAt": "2026-12-11",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-21T19:17:46Z"
+          "observedAt": "2026-12-21T20:03:03Z"
         }
       ]
     },
@@ -34,7 +34,7 @@
           "modelName": "Lyria 4 in Google Flow Music",
           "publishedAt": "2026-12-15",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-21T19:17:46Z"
+          "observedAt": "2026-12-21T20:03:03Z"
         }
       ]
     }
@@ -94,6 +94,13 @@
       "modelFamilyId": "gemini",
       "sourceId": "deepmind-news",
       "candidateDay": "2026-12-02",
+      "reason": "needs-structured-publication-date"
+    },
+    {
+      "sourceUpdateId": "1f62f81bd53f413d3b",
+      "modelFamilyId": "claude",
+      "sourceId": "anthropic-model-news",
+      "candidateDay": "2026-12-17",
       "reason": "needs-structured-publication-date"
     },
     {
@@ -503,6 +510,23 @@
       "quarantineReason": "later-publisher-observation-conflict"
     },
     {
+      "id": "339e585df214f152cd26cbd54b16b580e3b769c53f0a4a812a8b74ca384a87ab",
+      "modelFamilyId": "gpt-live",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "994643a07b1826d457",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "modelName": "GPT-Live-1.2",
+        "publishedAt": "2026-12-18",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-21T20:03:03Z"
+      },
+      "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
+      "quarantineReason": null
+    },
+    {
       "id": "341fd5982076be31611843791a24f5a4bda0d4eefb21ac6de85397721a930e91",
       "modelFamilyId": "gpt-live",
       "proof": {
@@ -670,7 +694,7 @@
         "observedAt": "2026-12-21T19:17:46Z"
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
-      "quarantineReason": null
+      "quarantineReason": "later-publisher-observation-conflict"
     },
     {
       "id": "6c59e0ba1790d093e19ea383b4a7842007db7197bf5ff77e6646b82f2973edee",
@@ -1201,8 +1225,8 @@
     }
   ],
   "proofLedgerSummary": {
-    "records": 47,
-    "quarantined": 44,
+    "records": 48,
+    "quarantined": 45,
     "currentValidatedProofs": 3
   }
 }
