@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-21T10:47:58+00:00",
+  "checkedAt": "2026-12-21T11:33:04+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -5110,17 +5110,10 @@
       "nextAttemptAt": "2026-12-21T12:03:05.605403+00:00",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 1,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
-      "skipReason": "interval-cooldown"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "higgsfield-blog",
@@ -7037,7 +7030,7 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T13:07:25+00:00",
-          "lastObservedAt": "2026-12-21T09:18:20+00:00",
+          "lastObservedAt": "2026-12-21T11:33:04+00:00",
           "visibleInLatestRead": true
         },
         "a2459cc2c6987527601ffa4b36336d11ddfa7421c28227b5cebfb1fca38be0b4": {
@@ -7050,7 +7043,7 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T13:07:25+00:00",
-          "lastObservedAt": "2026-12-21T09:18:20+00:00",
+          "lastObservedAt": "2026-12-21T11:33:04+00:00",
           "visibleInLatestRead": true
         },
         "9c53494921bafaac01bfbfbd0f32b9291b241a6dd5a40dd253889abb7dd6c06b": {
@@ -7063,7 +7056,7 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T13:07:25+00:00",
-          "lastObservedAt": "2026-12-21T09:18:20+00:00",
+          "lastObservedAt": "2026-12-21T11:33:04+00:00",
           "visibleInLatestRead": true
         },
         "550f5e3a8d6e667009141dea4aad3e128127cde40141eedd947c0f984a7a8a5b": {
@@ -7076,18 +7069,17 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T13:07:25+00:00",
-          "lastObservedAt": "2026-12-21T09:18:20+00:00",
+          "lastObservedAt": "2026-12-21T11:33:04+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-21T09:18:20+00:00",
-      "lastSuccessAt": "2026-12-21T09:18:20+00:00",
+      "checkedAt": "2026-12-21T11:33:04+00:00",
+      "lastSuccessAt": "2026-12-21T11:33:04+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T11:18:20.707687+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-21T13:33:04.242315+00:00"
     },
     {
       "id": "the-decoder-news",
@@ -7108,9 +7100,10 @@
       "lastSuccessAt": "2026-12-21T10:47:58+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T12:47:58.984687+00:00"
+      "nextAttemptAt": "2026-12-21T12:47:58.984687+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "qbitai-news",
@@ -7141,14 +7134,13 @@
           "visibleInLatestRead": false
         }
       },
-      "checkedAt": "2026-12-21T09:18:20+00:00",
-      "lastSuccessAt": "2026-12-21T09:18:20+00:00",
+      "checkedAt": "2026-12-21T11:33:04+00:00",
+      "lastSuccessAt": "2026-12-21T11:33:04+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T11:18:20.707687+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-21T13:33:04.242315+00:00"
     },
     {
       "id": "aibase-news",
@@ -7192,14 +7184,13 @@
           "visibleInLatestRead": false
         }
       },
-      "checkedAt": "2026-12-21T09:18:20+00:00",
-      "lastSuccessAt": "2026-12-21T09:18:20+00:00",
+      "checkedAt": "2026-12-21T11:33:04+00:00",
+      "lastSuccessAt": "2026-12-21T11:33:04+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T11:18:20.707687+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-21T13:33:04.242315+00:00"
     },
     {
       "id": "aibase-daily",
@@ -7314,7 +7305,7 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T14:04:23+00:00",
-          "lastObservedAt": "2026-12-21T09:18:20+00:00",
+          "lastObservedAt": "2026-12-21T11:33:04+00:00",
           "visibleInLatestRead": true
         },
         "42ce30960549f21c2c95bff4081de56e76e9afc59bb17a16fca6c0ca1d153308": {
@@ -7327,18 +7318,17 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T14:04:23+00:00",
-          "lastObservedAt": "2026-12-21T09:18:20+00:00",
+          "lastObservedAt": "2026-12-21T11:33:04+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-21T09:18:20+00:00",
-      "lastSuccessAt": "2026-12-21T09:18:20+00:00",
+      "checkedAt": "2026-12-21T11:33:04+00:00",
+      "lastSuccessAt": "2026-12-21T11:33:04+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T11:18:20.707687+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-21T13:33:04.242315+00:00"
     },
     {
       "id": "rundown-ai-news",
@@ -11573,7 +11563,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-21T10:47:58+00:00",
+    "checkedAt": "2026-12-21T11:33:04+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -12499,27 +12489,25 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-20T05:33:31+00:00",
+        "lastAttemptAt": "2026-12-21T11:33:04+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
           "otherOriginalLinks": 30,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 23,
+          "exactTitleMatches": 25,
           "hasNextCursor": true,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-19T17:33:04+00:00",
-        "status": "unavailable",
-        "lastSuccessAt": "2026-12-19T17:33:04+00:00",
-        "error": "HTTPError",
-        "nextAttemptAt": "2026-12-20T06:33:31.846417+00:00",
+        "countsObservedAt": "2026-12-21T11:33:04+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-21T11:33:04+00:00",
+        "error": null,
+        "nextAttemptAt": "2026-12-21T23:33:04.242315+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-62a4d9eb5acb1e4d\"",
-        "errorCode": "server-error",
-        "httpStatus": 522
+        "etag": "W/\"v1-items-e2fe40619bb51c87\""
       },
       {
         "id": "gemini-app-aipick",
@@ -12530,7 +12518,7 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-20T23:03:18+00:00",
+        "lastAttemptAt": "2026-12-21T11:33:04+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 2,
@@ -12542,13 +12530,13 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-18T21:33:06+00:00",
-        "status": "unchanged",
-        "lastSuccessAt": "2026-12-20T23:03:18+00:00",
+        "countsObservedAt": "2026-12-21T11:33:04+00:00",
+        "status": "observed",
+        "lastSuccessAt": "2026-12-21T11:33:04+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-21T11:03:18.796463+00:00",
+        "nextAttemptAt": "2026-12-21T23:33:04.242315+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-131780d2eb039c15\""
+        "etag": "W/\"v1-items-ecb9e4d78f7d18fe\""
       },
       {
         "id": "model-watch-4b6513ca88de3d2823a1-aihot",
@@ -12646,24 +12634,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-21T10:47:58+00:00",
-      "nextAttemptAt": "2026-12-21T11:12:58.984687+00:00"
+      "lastSuccessAt": "2026-12-21T11:33:04+00:00",
+      "nextAttemptAt": "2026-12-21T11:58:04.242315+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-21T10:47:58+00:00",
-        "nextAttemptAt": "2026-12-21T11:12:58.984687+00:00"
+        "lastSuccessAt": "2026-12-21T11:33:04+00:00",
+        "nextAttemptAt": "2026-12-21T11:58:04.242315+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-21T10:03:06+00:00",
-        "nextAttemptAt": "2026-12-21T10:28:06.733797+00:00"
+        "lastSuccessAt": "2026-12-21T11:33:04+00:00",
+        "nextAttemptAt": "2026-12-21T11:58:04.242315+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -26148,7 +26136,7 @@
   ],
   "summary": {
     "configuredSources": 46,
-    "successfulThisRun": 1,
+    "successfulThisRun": 4,
     "baselineSources": 36,
     "listedModels": 0,
     "reviewedObservations": 39
@@ -26157,12 +26145,12 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "awaiting-aggregate": 3,
-      "interval-cooldown": 30,
+      "awaiting-aggregate": 4,
+      "interval-cooldown": 26,
       "navigation-only": 5,
-      "read-success": 1
+      "read-success": 4
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 4,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -26171,13 +26159,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-21T10:48:08+00:00",
+    "checkedAt": "2026-12-21T11:33:24+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-21T06:32:40+00:00",
-        "itemsValidatedAt": "2026-12-21T10:47:33+00:00",
+        "itemsValidatedAt": "2026-12-21T11:32:42+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -26185,8 +26173,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-21T10:47:33+00:00",
-        "itemsValidatedAt": "2026-12-21T10:47:33+00:00",
+        "fetchedAt": "2026-12-21T11:32:42+00:00",
+        "itemsValidatedAt": "2026-12-21T11:32:42+00:00",
         "selectedItems": 30,
         "hotTopics": 7,
         "errors": [],
@@ -26464,10 +26452,10 @@
         "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [
+          "AIHOT",
           "AIPick"
         ],
         "gaps": [
-          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
