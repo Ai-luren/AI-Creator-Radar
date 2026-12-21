@@ -2,17 +2,18 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-12-20T23:48:36+00:00",
+      "lastAttemptAt": "2026-12-21T00:18:45+00:00",
       "lastSuccessAt": "2026-12-20T23:03:50+00:00",
       "status": "degraded",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "failureRunIds": [
-        "50696715913"
+        "50696715913",
+        "50699841331"
       ]
     },
     "aihot-daily": {
-      "lastAttemptAt": "2026-12-20T00:18:26+00:00",
-      "lastSuccessAt": "2026-12-20T00:18:26+00:00",
+      "lastAttemptAt": "2026-12-21T00:18:45+00:00",
+      "lastSuccessAt": "2026-12-21T00:18:45+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -23,8 +24,8 @@
       "consecutiveFailures": 0
     },
     "models-batch": {
-      "lastAttemptAt": "2026-12-20T23:48:36+00:00",
-      "lastSuccessAt": "2026-12-20T23:48:36+00:00",
+      "lastAttemptAt": "2026-12-21T00:18:45+00:00",
+      "lastSuccessAt": "2026-12-21T00:18:45+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -47,8 +48,8 @@
       "consecutiveFailures": 0
     },
     "aipick-selected": {
-      "lastAttemptAt": "2026-12-20T23:48:36+00:00",
-      "lastSuccessAt": "2026-12-20T23:48:36+00:00",
+      "lastAttemptAt": "2026-12-21T00:18:45+00:00",
+      "lastSuccessAt": "2026-12-21T00:18:45+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     }
@@ -1063,17 +1064,23 @@
       "firstObservedRunId": "50696715913",
       "firstObservedTrigger": "workflow_dispatch",
       "failedRunIds": [
-        "50696715913"
+        "50696715913",
+        "50699841331"
       ],
       "failedAttempts": [
         {
           "runId": "50696715913",
           "runAttempt": "1",
           "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "50699841331",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
         }
       ],
       "closedAt": null,
-      "lastFailedAt": "2026-12-20T23:48:36+00:00"
+      "lastFailedAt": "2026-12-21T00:18:45+00:00"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",

@@ -1,8 +1,8 @@
 {
   "schema": "opportunities/v1",
   "policy": "机会卡先摆事实与信号：新模型亮点（附证据）、哪些竞品已接入、Renoise 是否已接入；再附一句「可考虑」的功能建议，做什么由用户决定。Gemini 只把英文官方摘要压成一句中文。",
-  "updatedAt": "2026-12-20T16:35:27Z",
-  "windowEnd": "2026-12-20",
+  "updatedAt": "2026-12-21T00:18:45Z",
+  "windowEnd": "2026-12-21",
   "windowDays": 7,
   "scoreGuide": {
     "relevance": "模型类别与创作主题命中（0-3）",
@@ -11,9 +11,9 @@
   },
   "trendGuide": "近 30 天至少 2 家竞品在官方渠道上线同类功能",
   "llmStatus": {
-    "day": "2026-12-20",
-    "attempts": 1,
-    "accepted": 6
+    "day": "2026-12-21",
+    "attempts": 0,
+    "accepted": 0
   },
   "trends": [
     {
@@ -115,153 +115,6 @@
   ],
   "cards": [
     {
-      "id": "seedanceseedance2620261218",
-      "day": "2026-12-18",
-      "priority": true,
-      "category": "video",
-      "vendor": "字节跳动 Seed / 即梦",
-      "modelName": "Seedance 2.6",
-      "modelFamilyId": "seedance",
-      "verification": "verified-stage",
-      "summary": "Seedance 2.6 旗舰版在中国大陆火山方舟公开上线，支持 API 和在线体验。",
-      "sourceUrl": "https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh",
-      "sourceName": "火山方舟官方 API 文档",
-      "studios": [
-        {
-          "id": "one-click-short-film",
-          "name": "一键短片",
-          "surfaces": [
-            "canvas",
-            "cutting-room",
-            "mcp"
-          ]
-        },
-        {
-          "id": "short-drama-studio",
-          "name": "短剧 / 漫剧工作室",
-          "surfaces": [
-            "canvas",
-            "cutting-room"
-          ]
-        },
-        {
-          "id": "anime-studio",
-          "name": "Anime 工作室",
-          "surfaces": [
-            "canvas",
-            "cutting-room"
-          ]
-        }
-      ],
-      "hooks": [],
-      "suggestion": "可考虑：一键短片",
-      "opportunity": "Seedance 2.6；已接入或上线：Higgsfield、Runway、LibTV、TapNow；Renoise 已接入同系列旧版本",
-      "scores": {
-        "relevance": 3,
-        "readiness": 2,
-        "competitor": 3,
-        "total": 8
-      },
-      "signals": {
-        "renoise": [
-          {
-            "title": "Renoise Agent 插件 1.35.0 · person swaps route to Seedance 2.5 Flash at 720p",
-            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
-            "day": "2026-11-30"
-          }
-        ],
-        "renoiseLevel": "family",
-        "competitors": [
-          {
-            "brand": "Higgsfield",
-            "title": "Introducing Seedance 2.6 on Higgsfield",
-            "url": "https://higgsfield.ai/blog/seedance-2-6-on-higgsfield",
-            "day": "2026-12-20"
-          },
-          {
-            "brand": "Runway",
-            "title": "Seedance 2.6 on Runway Dev",
-            "url": "https://docs.dev.runwayml.com/changelog/#2026-12-18-seedance-2-6-on-runway-dev",
-            "day": "2026-12-20"
-          },
-          {
-            "brand": "LibTV",
-            "title": "LibTV 首发上线 Seedance 2.6 & 2.6 Flash",
-            "url": "https://mp.weixin.qq.com/s/PcLnCF-TkwOmHNp8FOJ2EA",
-            "day": "2026-12-18"
-          },
-          {
-            "brand": "TapNow",
-            "title": "What Would You Shoot with Seedance 2.6? | Day0 in TapNow CreativeOS 2.0",
-            "url": "https://www.youtube.com/watch?v=c8ll0kNynoE",
-            "day": "2026-12-18"
-          }
-        ]
-      },
-      "stage": "api-availability"
-    },
-    {
-      "id": "gptlivegptlive1220261218",
-      "day": "2026-12-18",
-      "priority": true,
-      "category": "audio",
-      "vendor": "OpenAI",
-      "modelName": "GPT-Live-1.2",
-      "modelFamilyId": "gpt-live",
-      "verification": "verified",
-      "summary": "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。",
-      "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
-      "sourceName": "OpenAI 官方新闻 RSS",
-      "studios": [
-        {
-          "id": "agent-editing-room",
-          "name": "Agent 剪辑台",
-          "surfaces": [
-            "cutting-room",
-            "mcp"
-          ]
-        },
-        {
-          "id": "one-click-short-film",
-          "name": "一键短片",
-          "surfaces": [
-            "canvas",
-            "cutting-room",
-            "mcp"
-          ]
-        },
-        {
-          "id": "short-drama-studio",
-          "name": "短剧 / 漫剧工作室",
-          "surfaces": [
-            "canvas",
-            "cutting-room"
-          ]
-        }
-      ],
-      "hooks": [
-        {
-          "id": "category",
-          "label": "",
-          "studioId": "agent-editing-room",
-          "basis": "category"
-        }
-      ],
-      "suggestion": "可考虑：一键补音效和配音（相关方向：Agent 剪辑台）",
-      "opportunity": "GPT-Live-1.2；Renoise 尚未接入",
-      "scores": {
-        "relevance": 2,
-        "readiness": 0,
-        "competitor": 1,
-        "total": 3
-      },
-      "signals": {
-        "renoise": [],
-        "renoiseLevel": "none",
-        "competitors": []
-      }
-    },
-    {
       "id": "pixversev6pixversev720261215",
       "day": "2026-12-15",
       "priority": false,
@@ -351,26 +204,18 @@
       }
     },
     {
-      "id": "klingkling45preview20261214",
-      "day": "2026-12-14",
+      "id": "seedanceseedance2620261218",
+      "day": "2026-12-18",
       "priority": false,
       "category": "video",
-      "vendor": "快手",
-      "modelName": "Kling 4.5 Preview",
-      "modelFamilyId": "kling",
+      "vendor": "字节跳动 Seed / 即梦",
+      "modelName": "Seedance 2.6",
+      "modelFamilyId": "seedance",
       "verification": "verified-stage",
-      "summary": "单次可生成最长 45 秒，提供 480p 草稿预览。API 仅向部分企业客户和开发者开放。",
-      "sourceUrl": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access?tab=all",
-      "sourceName": "Kling 官方公告",
+      "summary": "Seedance 2.6 旗舰版在中国大陆火山方舟公开上线，支持 API 和在线体验。",
+      "sourceUrl": "https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh",
+      "sourceName": "火山方舟官方 API 文档",
       "studios": [
-        {
-          "id": "anime-studio",
-          "name": "Anime 工作室",
-          "surfaces": [
-            "canvas",
-            "cutting-room"
-          ]
-        },
         {
           "id": "one-click-short-film",
           "name": "一键短片",
@@ -387,83 +232,62 @@
             "canvas",
             "cutting-room"
           ]
-        }
-      ],
-      "hooks": [
-        {
-          "id": "anime",
-          "label": "Higgsfield Arena 动画榜第一",
-          "studioId": "anime-studio",
-          "note": "Kling 4.5 Preview 于 2026-12-14 首次进入 Higgsfield Arena 视频榜 Animation 类目即排第一（1174 分、盲测胜率 72.7%，领先第二名 HappyWan 81 分，之后报道为 1223 分 / 80.4%）；Higgsfield 官方把它主打为 anime、2D 与风格化 3D 动画，单次最长 45 秒，与 Anime Studio 单段 3–45 秒上限一致（Anime Studio 博客未写明底层模型）。",
-          "evidence": [
-            {
-              "title": "Kling 4.5 Preview 登顶 Higgsfield Arena Animation 榜",
-              "url": "https://alphasignal.ai/news/kuaishou-s-kling-4-5-tops-animation-leaderboard-beating-every-rival-by-81-points",
-              "day": "2026-12-14"
-            },
-            {
-              "title": "Higgsfield 官方：Kling 4.5 Preview 上线，主打 anime / 2D / 风格化 3D",
-              "url": "https://x.com/higgsfield/status/2132490420454326661",
-              "day": "2026-12-14"
-            },
-            {
-              "title": "Higgsfield 博客：Kling 4.5 New Benchmark for AI Animation",
-              "url": "https://higgsfield.ai/@higgsfield.studio/blogs/kling-4-5-anime-claude",
-              "day": "2026-12-14"
-            }
-          ]
         },
         {
-          "id": "long-duration",
-          "label": "单次最长 45 秒（测试中）",
-          "studioId": "one-click-short-film"
+          "id": "anime-studio",
+          "name": "Anime 工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
         }
       ],
-      "suggestion": "可考虑：一键出 45 秒有声动漫（相关方向：Anime 工作室）",
-      "opportunity": "Kling 4.5 Preview；亮点：Higgsfield Arena 动画榜第一、单次最长 45 秒（测试中）；已接入或上线：Higgsfield、LibTV、TapNow、Flova；Renoise 已接入此版本",
+      "hooks": [],
+      "suggestion": "可考虑：一键短片",
+      "opportunity": "Seedance 2.6；已接入或上线：Higgsfield、Runway、LibTV、TapNow；Renoise 已接入同系列旧版本",
       "scores": {
         "relevance": 3,
-        "readiness": 3,
+        "readiness": 2,
         "competitor": 3,
-        "total": 9
+        "total": 8
       },
       "signals": {
         "renoise": [
           {
-            "title": "Renoise 已接入 Kling 4.5 Preview",
-            "url": "https://renoise.ai/models/kling-4-5",
-            "day": "2026-12-15"
+            "title": "Renoise Agent 插件 1.35.0 · person swaps route to Seedance 2.5 Flash at 720p",
+            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
+            "day": "2026-11-30"
           }
         ],
-        "renoiseLevel": "version",
+        "renoiseLevel": "family",
         "competitors": [
           {
             "brand": "Higgsfield",
-            "title": "Kling 4.5 Preview now generates from reference images",
-            "url": "https://higgsfield.ai/creator-hub/changelog",
-            "day": "2026-12-19"
+            "title": "Introducing Seedance 2.6 on Higgsfield",
+            "url": "https://higgsfield.ai/blog/seedance-2-6-on-higgsfield",
+            "day": "2026-12-20"
+          },
+          {
+            "brand": "Runway",
+            "title": "Seedance 2.6 on Runway Dev",
+            "url": "https://docs.dev.runwayml.com/changelog/#2026-12-18-seedance-2-6-on-runway-dev",
+            "day": "2026-12-20"
           },
           {
             "brand": "LibTV",
-            "title": "Kling 4.5 Preview",
-            "url": "https://www.libtv.com/",
+            "title": "LibTV 首发上线 Seedance 2.6 & 2.6 Flash",
+            "url": "https://mp.weixin.qq.com/s/PcLnCF-TkwOmHNp8FOJ2EA",
             "day": "2026-12-18"
           },
           {
             "brand": "TapNow",
-            "title": "Big-Screen Looks from $0.01/sec | Kling 4.5 Preview on TapNow",
-            "url": "https://www.youtube.com/watch?v=HH5b7plrWIw",
-            "day": "2026-12-18"
-          },
-          {
-            "brand": "Flova",
-            "title": "Kling 4.5 Preview",
-            "url": "https://www.flova.ai/en/",
+            "title": "What Would You Shoot with Seedance 2.6? | Day0 in TapNow CreativeOS 2.0",
+            "url": "https://www.youtube.com/watch?v=c8ll0kNynoE",
             "day": "2026-12-18"
           }
         ]
       },
-      "stage": "preview"
+      "stage": "api-availability"
     },
     {
       "id": "seedanceseedance26flash20261216",
@@ -760,55 +584,6 @@
       }
     },
     {
-      "id": "seed3dseed3d3020261214",
-      "day": "2026-12-14",
-      "priority": false,
-      "category": "3d",
-      "vendor": "字节跳动 Seed",
-      "modelName": "Seed3D 3.0",
-      "modelFamilyId": "seed3d",
-      "verification": "verified",
-      "summary": "支持输入 1–6 张多视图参考图，可拆分部件并单独精修；官方规格最高为 4K 级几何和 8K 纹理。",
-      "sourceUrl": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control",
-      "sourceName": "字节跳动 Seed 官方公告",
-      "studios": [
-        {
-          "id": "cinema-3d-set",
-          "name": "电影镜头 / 3D 虚拟片场",
-          "surfaces": [
-            "canvas"
-          ]
-        }
-      ],
-      "hooks": [
-        {
-          "id": "three-d",
-          "label": "3D / 可交互场景",
-          "studioId": "cinema-3d-set"
-        }
-      ],
-      "suggestion": "可考虑：虚拟片场一键搭景（相关方向：电影镜头 / 3D 虚拟片场）",
-      "opportunity": "Seed3D 3.0；亮点：3D / 可交互场景；已接入或上线：即梦；Renoise 尚未接入",
-      "scores": {
-        "relevance": 3,
-        "readiness": 0,
-        "competitor": 3,
-        "total": 6
-      },
-      "signals": {
-        "renoise": [],
-        "renoiseLevel": "none",
-        "competitors": [
-          {
-            "brand": "即梦",
-            "title": "Seed3D 3.0 与多模型实战",
-            "url": "https://jimeng.jianying.com/tutorials",
-            "day": "2026-12-20"
-          }
-        ]
-      }
-    },
-    {
       "id": "mirelosfxmirelosfx2120261215",
       "day": "2026-12-15",
       "priority": false,
@@ -944,160 +719,6 @@
       }
     },
     {
-      "id": "sunosunov61wild20261214",
-      "day": "2026-12-14",
-      "priority": false,
-      "category": "music",
-      "vendor": "Suno",
-      "modelName": "Suno v6.1-wild",
-      "modelFamilyId": "suno",
-      "verification": "verified",
-      "summary": "沿用 v6.1 的提升，以更高的旋律和演绎多样性换取较低的可预测性。",
-      "sourceUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
-      "sourceName": "Suno 官方公告",
-      "studios": [
-        {
-          "id": "agent-editing-room",
-          "name": "Agent 剪辑台",
-          "surfaces": [
-            "cutting-room",
-            "mcp"
-          ]
-        },
-        {
-          "id": "one-click-short-film",
-          "name": "一键短片",
-          "surfaces": [
-            "canvas",
-            "cutting-room",
-            "mcp"
-          ]
-        },
-        {
-          "id": "anime-studio",
-          "name": "Anime 工作室",
-          "surfaces": [
-            "canvas",
-            "cutting-room"
-          ]
-        }
-      ],
-      "hooks": [
-        {
-          "id": "category",
-          "label": "",
-          "studioId": "agent-editing-room",
-          "basis": "category"
-        }
-      ],
-      "suggestion": "可考虑：按画面一键配乐 / 做 MV（相关方向：Agent 剪辑台）",
-      "opportunity": "Suno v6.1-wild；Renoise 已接入同系列旧版本",
-      "scores": {
-        "relevance": 2,
-        "readiness": 2,
-        "competitor": 1,
-        "total": 5
-      },
-      "signals": {
-        "renoise": [
-          {
-            "title": "Renoise Agent 插件 1.31.0 · route Suno V6",
-            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.0",
-            "day": "2026-11-28"
-          },
-          {
-            "title": "Renoise Agent 插件 1.31.1 · all music goes to Suno V6",
-            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.1",
-            "day": "2026-11-28"
-          },
-          {
-            "title": "Renoise Agent 插件 1.32.0 · route Suno V6 Replace Section",
-            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.32.0",
-            "day": "2026-11-28"
-          }
-        ],
-        "renoiseLevel": "family",
-        "competitors": []
-      }
-    },
-    {
-      "id": "sunosunov6120261214",
-      "day": "2026-12-14",
-      "priority": false,
-      "category": "music",
-      "vendor": "Suno",
-      "modelName": "Suno v6.1",
-      "modelFamilyId": "suno",
-      "verification": "verified",
-      "summary": "改善长曲音质、人声清晰度和分轨隔离，对 MIDI 与段落提示跟随更稳定。",
-      "sourceUrl": "https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration",
-      "sourceName": "Suno 官方公告",
-      "studios": [
-        {
-          "id": "agent-editing-room",
-          "name": "Agent 剪辑台",
-          "surfaces": [
-            "cutting-room",
-            "mcp"
-          ]
-        },
-        {
-          "id": "one-click-short-film",
-          "name": "一键短片",
-          "surfaces": [
-            "canvas",
-            "cutting-room",
-            "mcp"
-          ]
-        },
-        {
-          "id": "anime-studio",
-          "name": "Anime 工作室",
-          "surfaces": [
-            "canvas",
-            "cutting-room"
-          ]
-        }
-      ],
-      "hooks": [
-        {
-          "id": "category",
-          "label": "",
-          "studioId": "agent-editing-room",
-          "basis": "category"
-        }
-      ],
-      "suggestion": "可考虑：按画面一键配乐 / 做 MV（相关方向：Agent 剪辑台）",
-      "opportunity": "Suno v6.1；Renoise 已接入同系列旧版本",
-      "scores": {
-        "relevance": 2,
-        "readiness": 2,
-        "competitor": 1,
-        "total": 5
-      },
-      "signals": {
-        "renoise": [
-          {
-            "title": "Renoise Agent 插件 1.31.0 · route Suno V6",
-            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.0",
-            "day": "2026-11-28"
-          },
-          {
-            "title": "Renoise Agent 插件 1.31.1 · all music goes to Suno V6",
-            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.31.1",
-            "day": "2026-11-28"
-          },
-          {
-            "title": "Renoise Agent 插件 1.32.0 · route Suno V6 Replace Section",
-            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.32.0",
-            "day": "2026-11-28"
-          }
-        ],
-        "renoiseLevel": "family",
-        "competitors": []
-      }
-    },
-    {
       "id": "happyoysterhappyoyster1520261215",
       "day": "2026-12-15",
       "priority": false,
@@ -1157,24 +778,24 @@
       }
     },
     {
-      "id": "fishaudiorealtimefishaudiorealtime1mini20261214",
-      "day": "2026-12-14",
+      "id": "gptlivegptlive1220261218",
+      "day": "2026-12-18",
       "priority": false,
       "category": "audio",
-      "vendor": "Fish Audio",
-      "modelName": "Fish Audio Realtime1-Mini",
-      "modelFamilyId": "fish-audio-realtime",
+      "vendor": "OpenAI",
+      "modelName": "GPT-Live-1.2",
+      "modelFamilyId": "gpt-live",
       "verification": "verified",
-      "summary": "公开音频推理 Thinker 和轮次检测 ATD 的权重；官方托管语音对话结合 Fish Audio Live 3。",
-      "sourceUrl": "https://fish.audio/blog/fish-audio-realtime1-mini/",
-      "sourceName": "Fish Audio 官方博客",
+      "summary": "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+      "sourceName": "OpenAI 官方新闻 RSS",
       "studios": [
         {
-          "id": "lipsync-avatar",
-          "name": "数字人口播",
+          "id": "agent-editing-room",
+          "name": "Agent 剪辑台",
           "surfaces": [
-            "canvas",
-            "cutting-room"
+            "cutting-room",
+            "mcp"
           ]
         },
         {
@@ -1197,18 +818,19 @@
       ],
       "hooks": [
         {
-          "id": "realtime",
-          "label": "实时语音 / 视频对话",
-          "studioId": "lipsync-avatar"
+          "id": "category",
+          "label": "",
+          "studioId": "agent-editing-room",
+          "basis": "category"
         }
       ],
-      "suggestion": "可考虑：实时互动数字人 / 直播口播（相关方向：数字人口播）",
-      "opportunity": "Fish Audio Realtime1-Mini；亮点：实时语音 / 视频对话；Renoise 尚未接入",
+      "suggestion": "可考虑：一键补音效和配音（相关方向：Agent 剪辑台）",
+      "opportunity": "GPT-Live-1.2；Renoise 尚未接入",
       "scores": {
-        "relevance": 3,
+        "relevance": 2,
         "readiness": 0,
         "competitor": 1,
-        "total": 4
+        "total": 3
       },
       "signals": {
         "renoise": [],
@@ -1338,68 +960,6 @@
         "competitors": []
       },
       "stage": "preview"
-    },
-    {
-      "id": "deepseekdeepseekv41flash121420261214",
-      "day": "2026-12-14",
-      "priority": false,
-      "category": "llm",
-      "vendor": "DeepSeek",
-      "modelName": "DeepSeek V4.1 Flash 1214",
-      "modelFamilyId": "deepseek",
-      "verification": "verified-stage",
-      "summary": "V4.1 Flash 升级至 1214 检查点，增强长任务与并行工具调用；不是新家族。",
-      "sourceUrl": "https://api-docs.deepseek.com/updates/",
-      "sourceName": "DeepSeek 官方更新日志",
-      "studios": [
-        {
-          "id": "one-click-script",
-          "name": "一键剧本 / 分镜",
-          "surfaces": [
-            "canvas",
-            "mcp"
-          ]
-        },
-        {
-          "id": "one-click-short-film",
-          "name": "一键短片",
-          "surfaces": [
-            "canvas",
-            "cutting-room",
-            "mcp"
-          ]
-        },
-        {
-          "id": "short-drama-studio",
-          "name": "短剧 / 漫剧工作室",
-          "surfaces": [
-            "canvas",
-            "cutting-room"
-          ]
-        }
-      ],
-      "hooks": [
-        {
-          "id": "category",
-          "label": "",
-          "studioId": "one-click-script",
-          "basis": "category"
-        }
-      ],
-      "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
-      "opportunity": "DeepSeek V4.1 Flash 1214；Renoise 尚未接入",
-      "scores": {
-        "relevance": 2,
-        "readiness": 0,
-        "competitor": 1,
-        "total": 3
-      },
-      "signals": {
-        "renoise": [],
-        "renoiseLevel": "none",
-        "competitors": []
-      },
-      "stage": "model-update"
     }
   ]
 }
