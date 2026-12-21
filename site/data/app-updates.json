@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-21T17:08:53+00:00",
+  "checkedAt": "2026-12-21T17:48:17+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -6827,9 +6827,10 @@
       "lastSuccessAt": "2026-12-21T17:08:53+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T17:08:53.129930+00:00"
+      "nextAttemptAt": "2026-12-22T17:08:53.129930+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jimeng-ios-cn",
@@ -7085,14 +7086,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-21T15:19:03+00:00",
-      "lastSuccessAt": "2026-12-21T15:19:03+00:00",
+      "checkedAt": "2026-12-21T17:48:17+00:00",
+      "lastSuccessAt": "2026-12-21T17:48:17+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T17:19:03.699885+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-21T19:48:17.568884+00:00"
     },
     {
       "id": "qbitai-news",
@@ -11532,7 +11532,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-21T17:08:53+00:00",
+    "checkedAt": "2026-12-21T17:48:17+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -26008,13 +26008,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-21T17:09:01+00:00",
+    "checkedAt": "2026-12-21T17:48:25+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-21T17:08:28+00:00",
-        "itemsValidatedAt": "2026-12-21T17:08:28+00:00",
+        "fetchedAt": "2026-12-21T17:47:39+00:00",
+        "itemsValidatedAt": "2026-12-21T17:47:39+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -26022,8 +26022,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-21T17:08:28+00:00",
-        "itemsValidatedAt": "2026-12-21T17:08:28+00:00",
+        "fetchedAt": "2026-12-21T17:47:39+00:00",
+        "itemsValidatedAt": "2026-12-21T17:47:39+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -26121,12 +26121,10 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 1,
-        "providers": [
-          "AIPick"
-        ],
+        "originalCount": 0,
+        "providers": [],
         "hotSourceMentionCount": 1,
-        "status": "original-observed"
+        "status": "hot-mention-only"
       },
       {
         "id": "instagram",
@@ -26152,7 +26150,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 7,
+        "originalCount": 6,
         "providers": [
           "AIHOT"
         ],

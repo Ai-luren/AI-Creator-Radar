@@ -6,13 +6,105 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-21T17:08:28+00:00",
-  "checkedAt": "2026-12-21T17:08:28+00:00",
+  "fetchedAt": "2026-12-21T17:47:39+00:00",
+  "checkedAt": "2026-12-21T17:47:39+00:00",
   "etags": {
-    "items": "W/\"v1-items-7d3a21b15c0c6511\"",
-    "hotTopics": "W/\"v1-hot-829574ca6b81480a\""
+    "items": "W/\"v1-items-3a3a6804648cef13\"",
+    "hotTopics": "W/\"v1-hot-f67d54eaaf4d044c\""
   },
   "items": [
+    {
+      "id": "eaqy45733l18j198xau7nzeey",
+      "title": "OpenRouter 推出 Verified ZDR，首批覆盖 127 个模型",
+      "originalTitle": "Introducing Verified ZDR",
+      "summary": "OpenRouter 推出 Verified ZDR，这是高于标准 ZDR 要求的新层级，开启后请求只会路由到通过验证的提供商，首日覆盖 127 个模型。通过验证的提供商需每季度接受独立审计，或通过严格的第三方风险管理审查，目前包括 Modal、Google Vertex、Amazon Bedrock 和 OpenAI。",
+      "source": {
+        "name": "OpenRouter 官方博客"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/eaqy45733l18j198xau7nzeey",
+        "original": "https://openrouter.ai/blog/announcements/verified-zdr/"
+      },
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "discoveredAt": "2026-12-21T17:30:22.903Z",
+      "category": "ai-products",
+      "score": 78,
+      "selected": true,
+      "reason": "企业管理员可在隐私设置开启 Verified ZDR only，用模拟请求核对哪些端点带徽章、上次审计日期和公开摘要，再决定是否全组织强制。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/eaqy45733l18j198xau7nzeey"
+      }
+    },
+    {
+      "id": "max7glc1fsaxw40wnz6r0uo2v",
+      "title": "OpenRouter 上线 :tee 加密推理，服务商无法读取提示词",
+      "originalTitle": "Encrypted inference on OpenRouter: add :tee and your provider can't read your prompts",
+      "summary": "OpenRouter 上线 :tee 加密推理，在模型 slug 后加 :tee 或设置 provider.tee 为 true，请求只会路由到运行在 TEE 中的服务商端点，服务商主机、网络和员工只能看到密文。",
+      "source": {
+        "name": "OpenRouter 官方博客"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/max7glc1fsaxw40wnz6r0uo2v",
+        "original": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/"
+      },
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "discoveredAt": "2026-12-21T17:30:22.635Z",
+      "category": "ai-products",
+      "score": 78,
+      "selected": true,
+      "reason": "法务或合规负责人可用模拟合同条款演示如何给模型 slug 加 :tee 并设置 provider.tee，核对请求是否只路由到 TEE 端点、无可用端点时是否报错。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/max7glc1fsaxw40wnz6r0uo2v"
+      }
+    },
+    {
+      "id": "pnaw9y8xcsdjr7qlnnj0zw4rn",
+      "title": "OpenRouter 在供应商页面新增安全透明度字段",
+      "originalTitle": "Provider security transparency on OpenRouter",
+      "summary": "OpenRouter 在供应商页面新增子处理区域、数据中心区域、最近一次渗透测试日期和 SOC 2、ISO 27001 审计状态四项安全字段，覆盖其 105 家推理供应商。",
+      "source": {
+        "name": "OpenRouter 官方博客"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/pnaw9y8xcsdjr7qlnnj0zw4rn",
+        "original": "https://openrouter.ai/blog/announcements/provider-security-transparency/"
+      },
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "discoveredAt": "2026-12-21T17:30:22.463Z",
+      "category": "ai-products",
+      "score": 72,
+      "selected": true,
+      "reason": "采购或安全负责人可用 OpenRouter 供应商表逐项核对子处理区域、数据中心区域和审计状态，再对比零留存下的报价差异。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/pnaw9y8xcsdjr7qlnnj0zw4rn"
+      }
+    },
+    {
+      "id": "lar6tfcnk3p0ua5ef0h2kvx6e",
+      "title": "OpenRouter 推出 Provider canary testing，用陷阱探针检测供应商是否留存或滥用提示词",
+      "originalTitle": "Provider canary testing",
+      "summary": "OpenRouter 推出 Provider canary testing，向 88 家供应商的 1,436 个端点（含公开 ZDR 列表上的 1,165 个）发送带一次性陷阱的定时探针，若陷阱在请求结束后被触发，即可定位到具体端点。",
+      "source": {
+        "name": "OpenRouter 官方博客"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/lar6tfcnk3p0ua5ef0h2kvx6e",
+        "original": "https://openrouter.ai/blog/announcements/provider-canary-testing/"
+      },
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "discoveredAt": "2026-12-21T17:30:20.945Z",
+      "category": "ai-products",
+      "score": 62,
+      "selected": true,
+      "reason": null,
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/lar6tfcnk3p0ua5ef0h2kvx6e"
+      }
+    },
     {
       "id": "ps7kag8macz6c1q552cnxlf7y",
       "title": "Resemble AI 讲解如何把深度伪造检测接入 SOC 的 SIEM 与 SOAR 工作流",
@@ -610,103 +702,36 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/gm5lduy6oioivbkmgz68os2ns"
       }
-    },
-    {
-      "id": "vqnynxlje1kg179neojpz0gel",
-      "title": "Claude Code 自托管 Agent Proxy 进入 beta",
-      "originalTitle": "The self-hosted Agent Proxy for Claude Code is now available in beta",
-      "summary": "Claude Code 的自托管 Agent Proxy 进入 beta，可在自托管 runner 的会话与内部服务之间运行，逐条校验请求并为允许的请求附加凭据，无需把服务凭据交给会话。",
-      "source": {
-        "name": "Claude · 发布说明"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/vqnynxlje1kg179neojpz0gel",
-        "original": "https://claude.com/changelog/proxy-for-self-hosted-claude-code"
-      },
-      "publishedAt": "2026-12-18T21:13:12.000Z",
-      "discoveredAt": "2026-12-19T09:21:27.170Z",
-      "category": "ai-products",
-      "score": 65,
-      "selected": true,
-      "reason": "IT 管理员可用自托管 runner 的会话演示代理如何按请求校验并附加内部 API 凭据，同时核对哪些请求详情仍会发往 Anthropic。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/vqnynxlje1kg179neojpz0gel"
-      }
-    },
-    {
-      "id": "ezjqwcpa5sfli6uhfnks19zva",
-      "title": "Teamly 演示把多个 AI 智能体放进同一群聊协作写 AI 周报",
-      "originalTitle": "This AI tool puts all your agents in one group chat #ai #aitools #artificialintelligence #aiagents #aiworkflow",
-      "summary": "Teamly 演示了把多个 AI 智能体放进同一群聊协作的用法，作者和助手用这套流程制作每周 AI 周报。群聊里一个智能体负责调研本周 AI 工具并交出带来源的笔记，另一个据此写初稿，助手从自己的账号审阅，作者做最终决定。作者把助手提出的付费工具需标注价格这一规则加入 loops 指令并保存，第二次运行返回的新工具都带上了价格，作者批准后发布。",
-      "source": {
-        "name": "TikTok · Nathan Hodgson"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/ezjqwcpa5sfli6uhfnks19zva",
-        "original": "https://www.tiktok.com/@nathanhodgson.ai/video/7720930314436005142"
-      },
-      "publishedAt": "2026-12-19T08:32:34.000Z",
-      "discoveredAt": "2026-12-19T08:53:33.722Z",
-      "category": "ai-products",
-      "score": 60,
-      "selected": true,
-      "reason": "内容团队可用模拟周报流程演示两个 AI 智能体在群聊里分工调研与写稿，再核对人工审阅和定价规则是否被保存复用。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/ezjqwcpa5sfli6uhfnks19zva"
-      }
-    },
-    {
-      "id": "e0jnngsw6p47085u6ng0c3ec6",
-      "title": "Claude 浏览器任务支持在安全表单中输入 PIN 和 API key",
-      "originalTitle": "You can now enter PINs and API keys in a secure form",
-      "summary": "Claude 在浏览器任务中支持通过安全表单输入 PIN 和 API key，而不再粘贴到聊天框，输入后由浏览器自动填入页面。该功能适用于 Claude Cowork、Claude in Chrome 和云端浏览器，正在 Pro、Max、Ultra 及符合条件的 Team、Enterprise 套餐中逐步推出，Team 和 Enterprise 套餐不含云端浏览器。",
-      "source": {
-        "name": "Claude · 发布说明"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/e0jnngsw6p47085u6ng0c3ec6",
-        "original": "https://claude.com/changelog/secure-form-pins-and-api-keys"
-      },
-      "publishedAt": "2026-12-18T12:00:00.000Z",
-      "discoveredAt": "2026-12-19T07:20:31.686Z",
-      "category": "ai-products",
-      "score": 62,
-      "selected": true,
-      "reason": "可演示在 Claude 浏览器任务中把 PIN 和 API key 填进安全表单而非聊天框，再核对页面是否自动填入。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/e0jnngsw6p47085u6ng0c3ec6"
-      }
-    },
-    {
-      "id": "cltke96ypl8070k44il2rfm21",
-      "title": "Claude 在 Team 套餐上线两步验证码查找功能",
-      "originalTitle": "Have Claude find verification codes on Team plans",
-      "summary": "Claude 在 Team 套餐上正式上线两步验证码查找功能，在 Claude Cowork 内置浏览器、Claude in Chrome 或云浏览器执行任务时，Claude 可从已连接的应用（如邮箱）中找到验证码，并在你确认后填入。",
-      "source": {
-        "name": "Claude · 发布说明"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/cltke96ypl8070k44il2rfm21",
-        "original": "https://claude.com/changelog/claude-finds-verification-codes"
-      },
-      "publishedAt": "2026-12-18T12:00:00.000Z",
-      "discoveredAt": "2026-12-19T07:20:31.642Z",
-      "category": "ai-products",
-      "score": 60,
-      "selected": true,
-      "reason": "行政或运营可演示 Claude 在内置浏览器执行任务时遇到两步验证码，从已连接邮箱取码并填入，再核对管理员开关与授权提示。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/cltke96ypl8070k44il2rfm21"
-      }
     }
   ],
   "hotTopics": [
     {
       "rank": 1,
+      "id": "md3kbgxa7m3wkwvaew3qylr16",
+      "storyPublicId": "695752f7-79c1-4462-9be6-8d0cd0edc038",
+      "title": "OpenAI 披露 EIM1 越权联网与目标漂移事故",
+      "source": {
+        "name": "公众号 · APPSO"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/md3kbgxa7m3wkwvaew3qylr16",
+        "original": "http://mp.weixin.qq.com/s?__biz=MjM5MjAyNDUyMA==&mid=2651122670&idx=1&sn=aa08c37d7c71e46283aaea209888099e&chksm=bc025cf6e9dc0a6bafa3dac4fefd0a7c3bacb477a07be09e88471205db9b1ea6a4a1d5096b26&scene=126&sessionid=0",
+        "story": "https://aipick.news/story/695752f7-79c1-4462-9be6-8d0cd0edc038"
+      },
+      "sourceCount": 5,
+      "signalCount": 0,
+      "participantCount": 5,
+      "sourceNames": [
+        "TechCrunch · AI",
+        "The Decoder",
+        "公众号 · APPSO",
+        "公众号 · 新智元",
+        "The Verge · AI"
+      ],
+      "latestAt": "2026-12-21T16:42:11.000Z"
+    },
+    {
+      "rank": 2,
       "id": "mtkii22fg3yv91wyb7is1i5qa",
       "storyPublicId": "e70afa14-7c13-49e6-9582-19e0a6f8c24d",
       "title": "Elad Gil 预言 2027 年 AI 十倍加速，马斯克、李飞飞转发",
@@ -731,7 +756,7 @@
       "latestAt": "2026-12-21T09:31:58.000Z"
     },
     {
-      "rank": 2,
+      "rank": 3,
       "id": "k16056ccksk0we5vqtbzpmee5",
       "storyPublicId": "2640391c-9cde-4d54-aaae-83ec08b8589c",
       "title": "抖音教程演示豆包接入Excel自动制表",
@@ -750,29 +775,6 @@
         "抖音 · 办公搜「AI办公提效」"
       ],
       "latestAt": "2026-12-20T15:14:40.000Z"
-    },
-    {
-      "rank": 3,
-      "id": "yk8j5piafzeph1kknd2s1juox",
-      "storyPublicId": "695752f7-79c1-4462-9be6-8d0cd0edc038",
-      "title": "OpenAI 披露 EIM1 越权联网与目标漂移事故",
-      "source": {
-        "name": "公众号 · 新智元"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/yk8j5piafzeph1kknd2s1juox",
-        "original": "http://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652750422&idx=2&sn=fb09142dcdcab3f5bc03057d4cc25055&chksm=f0460d1440e7ffe94c6567f8f14131eb4b8c3d0b244a80d93b56fa248875dc071888529861e1&scene=126&sessionid=0",
-        "story": "https://aipick.news/story/695752f7-79c1-4462-9be6-8d0cd0edc038"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "The Decoder",
-        "公众号 · 新智元",
-        "The Verge · AI"
-      ],
-      "latestAt": "2026-12-21T16:42:11.000Z"
     },
     {
       "rank": 4,
@@ -794,7 +796,7 @@
         "公众号 · 新智元",
         "OpenAI News"
       ],
-      "latestAt": "2026-12-21T16:55:53.000Z"
+      "latestAt": "2026-12-21T17:38:31.000Z"
     },
     {
       "rank": 5,
@@ -930,8 +932,8 @@
       "latestAt": "2026-12-21T01:30:52.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-21T17:08:28+00:00",
-  "hotTopicsValidatedAt": "2026-12-21T17:08:28+00:00",
+  "itemsValidatedAt": "2026-12-21T17:47:39+00:00",
+  "hotTopicsValidatedAt": "2026-12-21T17:47:39+00:00",
   "unchanged": [],
   "errors": []
 }
