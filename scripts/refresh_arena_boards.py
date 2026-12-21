@@ -3,7 +3,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright, Error
 
 DATA = Path(__file__).resolve().parents[1] / "site/data/arena-boards.json"
@@ -11,6 +11,13 @@ HOSTS = {"libtv":"www.libtv.com", "oiioii":"www.oiioii.tv", "higgsfield":"higgsf
 # Image boards ride along under their own key; seeded here so data stays Action-written.
 SEEDS = {"higgsfield_image": [{"name": "总榜", "url": "https://higgsfield.ai/zh/arena?board=image", "date": "",
                                "cols": ["#", "模型", "评分", "胜率", "投票"], "rows": []}]}
+CALIBRATING = "校准中"
+
+
+class Gone(ValueError):
+    """The official category no longer exists; the site redirects elsewhere."""
+
+
 TABLE = """el => Array.from(el.rows, row => Array.from(row.cells, c => c.innerText.trim()))"""
 
 
@@ -24,13 +31,20 @@ def normalize(table, board, provider):
         if len(cells) != len(table[0]):
             raise ValueError("incomplete row")
         pos, name, score, *metrics = cells
+        name = name.replace("\n新", "").replace("\nT2V", " · 仅文生视频")
+        if provider == "higgsfield" and not pos and not score and not any(metrics):
+            # Too few votes yet: Higgsfield lists the model without rank or score.
+            if not name or name in names or len(name) > 100:
+                raise ValueError("invalid model or score")
+            names.add(name)
+            rows.append(["—", name, CALIBRATING, *["—"] * len(metrics)])
+            continue
         if pos != "—":
             rank += 1
             if pos != str(rank):
                 raise ValueError("rank gap")
         elif provider != "higgsfield":
             raise ValueError("unexpected unranked entry")
-        name = name.replace("\n新", "").replace("\nT2V", " · 仅文生视频")
         score = score.split("\n上下浮动")[0].replace("\n±", "±")
         if not name or name in names or len(name)>100 or not re.fullmatch(r"\d+(?:\.\d+)?(?:±\d+(?:\.\d+)?)?", score):
             raise ValueError("invalid model or score")
@@ -45,7 +59,7 @@ def normalize(table, board, provider):
             if not valid:
                 raise ValueError("invalid metric")
         rows.append([pos, name, score, *metrics])
-    if not rank:
+    if not rank and not all(r[2] == CALIBRATING for r in rows):
         raise ValueError("missing ranked models")
     return rows
 
@@ -61,6 +75,12 @@ def read_board(page, provider, board, index, seen):
         raise ValueError("unexpected address")
     if not index or provider == "higgsfield":
         page.goto(board["url"], wait_until="domcontentloaded", timeout=25000)
+    if provider == "higgsfield":
+        want = {k: v for k, v in parse_qs(url.query).items() if k in ("board", "case", "kind")}
+        page.wait_for_timeout(1500)
+        got = {k: v for k, v in parse_qs(urlsplit(page.url).query).items() if k in ("board", "case", "kind")}
+        if want != got:
+            raise Gone("category redirected to " + page.url)
     if index and provider == "libtv":
         page.get_by_text(board["name"], exact=True).click()
     if index and provider == "oiioii":
@@ -107,17 +127,26 @@ def main():
         data.setdefault(key, boards)
     today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
     count = 0
+    changed = False
     with sync_playwright() as engine:
         browser = engine.chromium.launch()
         for provider, boards in data.items():
             page = browser.new_page(locale="zh-CN", viewport={"width":1600,"height":1000})
             page.set_default_timeout(8000)
             seen = set()
-            for index, board in enumerate(boards):
+            for index, board in enumerate(list(boards)):
                 try:
                     rows = read_board(page, provider, board, index, seen)
                     if provider == "libtv":
                         board["dimensions"] = read_dimensions(page, board, rows)
+                except Gone as error:
+                    if index:
+                        boards.remove(board)
+                        print(provider, board["name"], "removed", str(error)[:100])
+                        changed = True
+                        continue
+                    print(provider, board["name"], "retained", board["date"], str(error)[:100])
+                    break
                 except (Error, ValueError) as error:
                     print(provider, board["name"], "retained", board["date"], str(error)[:100])
                     if index == 0:
@@ -128,7 +157,7 @@ def main():
                 print(provider, board["name"], len(rows))
             page.close()
         browser.close()
-    if not count:
+    if not count and not changed:
         raise SystemExit("No fresh tables; previous data preserved")
     DATA.write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", encoding="utf8")
 
