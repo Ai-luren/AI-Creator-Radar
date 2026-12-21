@@ -7,15 +7,91 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-21T16:33:02+00:00",
-  "etag": "W/\"v1-items-971c68e0ab713bc0\"",
+  "fetchedAt": "2026-12-21T17:08:28+00:00",
+  "etag": "W/\"v1-items-95d95d1871085f98\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3NjA5NDg0NDYxLCJpIjoiYWJrMjN3dGZmOHgwMG16dGJwOTV1Y2p5ciIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3NjEzNzQ5OTg5LCJpIjoicWV2emJ2cDNvMWpzYzNvdjgyMHV4bHh0MCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "h5lioaj0l9owt9624glx7zw1y",
+      "title": "Liquid AI 发布 LFM3-DFlash2 草稿模型加速端侧推理",
+      "originalTitle": "LFM3-DFlash2: Hardware-Aware Draft Trees for Edge Devices",
+      "summary": "Liquid AI 发布面向 LFM3-1.7B 和 LFM3-VL-2B 的 DFlash2 草稿模型，已上架 Hugging Face，并按芯片内存与算力比例调整草稿树大小。",
+      "source": {
+        "name": "Liquid AI 模型与工程博客（网页）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/h5lioaj0l9owt9624glx7zw1y",
+        "original": "https://www.liquid.ai/blog/lfm3-dflash2"
+      },
+      "publishedAt": "2026-12-20T16:00:00.000Z",
+      "discoveredAt": "2026-12-21T17:06:02.247Z",
+      "category": "ai-models",
+      "score": 60,
+      "selected": true,
+      "reason": "原文按芯片内存与算力比例设计草稿树并给出实测吞吐，读者可以据此评估边缘设备上投机解码的可迁移做法。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/h5lioaj0l9owt9624glx7zw1y"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "qwen3-tts",
+          "modelVersionId": "1-7b",
+          "matchedName": "1.7B"
+        }
+      ]
+    },
+    {
+      "id": "r50iezqcyhtqy4r7nfkgjoeav",
+      "title": "JFrog 发现 skills.sh 上超 4000 个恶意 agent skills 投放 Windows 信息窃取木马",
+      "originalTitle": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+      "summary": "JFrog 研究团队披露 skills.sh 目录遭大规模投毒，共发现 5,050 个恶意 skills，其中 3,778 个发布在 33 个免费 surge.sh 站点上，累计约 1.01 亿次可疑安装，攻击者通过伪造安装量把这些 skills 推上 Hot 和 Trending 榜首。",
+      "source": {
+        "name": "Hacker News：AI 热帖"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/r50iezqcyhtqy4r7nfkgjoeav",
+        "original": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+      },
+      "publishedAt": "2026-12-20T16:00:00.000Z",
+      "discoveredAt": "2026-12-21T16:41:04.056Z",
+      "category": "industry",
+      "score": 86,
+      "selected": true,
+      "reason": "原文逐层拆解了攻击链和检测规则，读者可以据此核查自己是否安装过受影响的 agent skills。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/r50iezqcyhtqy4r7nfkgjoeav"
+      }
+    },
+    {
+      "id": "whi6ys902o1e6z1rbb15foyuz",
+      "title": "OpenRouter 推出 :tee 加密推理，支持 16 个模型防止提供商读取提示词",
+      "originalTitle": "Encrypted inference on OpenRouter: add :tee and your provider can't read your prompts",
+      "summary": "OpenRouter 推出 :tee 加密推理功能，在模型 slug 后加 :tee 或设置 provider.tee: true，请求只会路由到在可信执行环境（TEE）内运行模型的提供商，提供商无法读取提示词和回复。",
+      "source": {
+        "name": "OpenRouter：Announcements（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/whi6ys902o1e6z1rbb15foyuz",
+        "original": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/"
+      },
+      "publishedAt": "2026-12-21T00:00:00.000Z",
+      "discoveredAt": "2026-12-21T16:38:11.477Z",
+      "category": "ai-products",
+      "score": 74,
+      "selected": true,
+      "reason": "原文说明了 :tee 的加密机制、适用边界和 16 个可用模型，还明确了它相对 ZDR 的实际差异。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/whi6ys902o1e6z1rbb15foyuz"
+      }
+    },
     {
       "id": "j81rfugfqpj1yid3ik1ujxyt3",
       "title": "OpenAI 发布 GPT‑Ada 模型并演示两款 AI 游戏开发案例",
@@ -718,102 +794,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/qevzbvp3o1jsc3ov820uxlxt0"
       }
-    },
-    {
-      "id": "jhlk8z7oqi6pyf1e8mwhn54sy",
-      "title": "OpenAI 发布 GPT-Live-1.2，语音模型原生支持全双工视频",
-      "originalTitle": "Introducing GPT-Live-1.2 with full-duplex video",
-      "summary": "OpenAI 发布 GPT-Live-1.2，语音模型原生支持全双工视频，可同时听、说、看，并成为 Plus、Pro、Business 和 Enterprise 用户的 ChatGPT 默认语音模型。",
-      "source": {
-        "name": "OpenAI 官网动态"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/jhlk8z7oqi6pyf1e8mwhn54sy",
-        "original": "https://openai.com/index/introducing-gpt-live-1-2"
-      },
-      "publishedAt": "2026-12-18T08:00:00.000Z",
-      "discoveredAt": "2026-12-18T16:24:03.526Z",
-      "category": "ai-models",
-      "score": 85,
-      "selected": true,
-      "reason": "原文给出模型能力变化、默认适用范围和 API 可用性，读者可以据此判断语音与实时视频功能如何进入现有工作流。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/jhlk8z7oqi6pyf1e8mwhn54sy"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt-live",
-          "modelVersionId": "gpt-live-1-2",
-          "matchedName": "GPT-Live-1.2"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gpt-live",
-          "matchedName": "GPT-Live"
-        }
-      ]
-    },
-    {
-      "id": "cdtixszsytlkvendnw5xu4zju",
-      "title": "OpenAI 发布 GPT-Live-1.2 系统卡，评其生物化学能力为 High",
-      "originalTitle": "GPT-Live-1.2 system card",
-      "summary": "OpenAI 发布 GPT-Live-1.2 与 GPT-Live-1.2 Quip 系统卡，将 GPT-Live-1.2 前端模型在 Preparedness Framework 下评为生物化学能力 High，网络安全与 AI 自我改进为 below High。",
-      "source": {
-        "name": "OpenAI：部署安全与系统卡（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/cdtixszsytlkvendnw5xu4zju",
-        "original": "https://deploymentsafety.openai.com/gpt-live-1-2"
-      },
-      "publishedAt": "2026-12-18T07:00:00.000Z",
-      "discoveredAt": "2026-12-18T16:19:21.145Z",
-      "category": "paper",
-      "score": 67,
-      "selected": true,
-      "reason": "系统卡给出了 GPT-Live-1.2 在生物化学能力上评为 High 的依据和具体缓解数据，读者可以了解安全评估的实际标准与效果。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/cdtixszsytlkvendnw5xu4zju"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt-live",
-          "modelVersionId": "gpt-live-1-2",
-          "matchedName": "GPT-Live-1.2"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gpt-live",
-          "matchedName": "GPT-Live"
-        }
-      ]
-    },
-    {
-      "id": "abk23wtff8x00mztbp95ucjyr",
-      "title": "Google 发布 Gemini Helium，主打高并发工作流的低延迟低成本",
-      "originalTitle": "Introducing Gemini Helium",
-      "summary": "Google 发布 Gemini Helium，面向高负载工作流、并行子智能体和复杂日常任务，默认思考档匹配 Gemini Hydrogen 最高智能分的同时输出 token 减少 40% 以上，xhigh 档编码回合最快快 2 倍。",
-      "source": {
-        "name": "Google Blog：AI（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/abk23wtff8x00mztbp95ucjyr",
-        "original": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
-      },
-      "publishedAt": "2026-12-18T16:00:00.000Z",
-      "discoveredAt": "2026-12-18T16:40:04.226Z",
-      "category": "ai-models",
-      "score": 85,
-      "selected": true,
-      "reason": "Google 官方给出 Helium 与 Hydrogen 的延迟、成本、基准和安全数据，可据此评估高并发工作流中的模型选型。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/abk23wtff8x00mztbp95ucjyr"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-21T16:33:02+00:00"
+  "itemsValidatedAt": "2026-12-21T17:08:28+00:00"
 }
