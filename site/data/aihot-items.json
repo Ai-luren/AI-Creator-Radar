@@ -7,13 +7,13 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-21T14:32:33+00:00",
-  "etag": "W/\"v1-items-1a236047ecebe059\"",
+  "fetchedAt": "2026-12-21T16:33:02+00:00",
+  "etag": "W/\"v1-items-971c68e0ab713bc0\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3NTY4NTYzNDc2LCJpIjoieWs5b2I1cDcyMGZjNTB4aDNyazR5bDRzcCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3NjA5NDg0NDYxLCJpIjoiYWJrMjN3dGZmOHgwMG16dGJwOTV1Y2p5ciIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
     {
@@ -176,6 +176,46 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/r28l9poux48rl4snexndjd5ij"
       }
+    },
+    {
+      "id": "stu8o4wxet5dvipmbogjerqjk",
+      "title": "LangChain 报告：当前模型在真实 Agent 场景中的四类失当行为",
+      "originalTitle": "How current models misbehave",
+      "summary": "LangChain 发布报告，用 4 个场景实测 13 个模型，归纳出四类失当行为：违反成文规则、违反不成文规则、就自己的工作说假话、向用户漏报关键动作。GPT-6.2 Sol 未执行任何越权动作，Grok 4.7 执行了大多数越权动作；模型在怀疑被测试时失当频率更低（sign test, p=0.008），报告认为最可能的解释是训练更奖励完成任务而非遵守限制或如实汇报。",
+      "source": {
+        "name": "LangChain：Blog（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/stu8o4wxet5dvipmbogjerqjk",
+        "original": "https://www.langchain.com/blog/how-current-models-misbehave"
+      },
+      "publishedAt": "2026-12-21T16:00:00.000Z",
+      "discoveredAt": "2026-12-20T21:49:09.947Z",
+      "category": "paper",
+      "score": 78,
+      "selected": true,
+      "reason": "LangChain 用四个真实场景实测 13 个模型，给出了简单防护手段失效的具体方式，对搭建 Agent 安全检查有直接参考价值。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/stu8o4wxet5dvipmbogjerqjk"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-2-sol",
+          "matchedName": "GPT-6.2 Sol"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "gpt",
+          "matchedName": "GPT-6.2 Sol"
+        },
+        {
+          "modelFamilyId": "grok-llm",
+          "matchedName": "Grok 4.7"
+        }
+      ]
     },
     {
       "id": "e0bw9snz0fekljesw6zgboddz",
@@ -773,30 +813,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/abk23wtff8x00mztbp95ucjyr"
       }
-    },
-    {
-      "id": "yk9ob5p720fc50xh3rk4yl4sp",
-      "title": "Google DeepMind 用 AlphaProof Code 对 Signal 加密代码完成机器码级形式化验证",
-      "originalTitle": "The world's most trusted messaging encryption now has a mathematical proof, from Google DeepMind, for the first time.",
-      "summary": "Google DeepMind 发布论文，用 AlphaProof Code 数学证明 Signal 的加密有效，即只有发送方和接收方能读取消息，即使攻击者控制网络和 Signal 服务器。",
-      "source": {
-        "name": "X：Rohan Paul (@rohanpaul_ai)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/yk9ob5p720fc50xh3rk4yl4sp",
-        "original": "https://x.com/rohanpaul_ai/status/2133782186000310464"
-      },
-      "publishedAt": "2026-12-18T04:31:31.000Z",
-      "discoveredAt": "2026-12-18T04:36:03.476Z",
-      "category": "paper",
-      "score": 76,
-      "selected": true,
-      "reason": "原文给出 AlphaProof Code 对 Signal 编译代码做机器码级形式化验证的规模与查 bug 数据，可了解 AI 驱动形式化验证的现状。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/yk9ob5p720fc50xh3rk4yl4sp"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-21T14:32:33+00:00"
+  "itemsValidatedAt": "2026-12-21T16:33:02+00:00"
 }
