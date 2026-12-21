@@ -1,6 +1,6 @@
 {
   "schema": "product-state/v1",
-  "checkedAt": "2026-12-21T21:19:08+00:00",
+  "checkedAt": "2026-12-21T22:03:42+00:00",
   "sources": [
     {
       "id": "models-dev",
@@ -2314,12 +2314,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-21T20:33:37+00:00",
-      "lastSuccessAt": "2026-12-21T20:33:37+00:00",
+      "checkedAt": "2026-12-21T22:03:42+00:00",
+      "lastSuccessAt": "2026-12-21T22:03:42+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T21:33:37.746137+00:00",
+      "nextAttemptAt": "2026-12-21T23:03:42.009471+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -4481,6 +4481,16 @@
           "firstSeenAt": "2026-11-27T03:11:31+00:00",
           "missingChecks": 0
         },
+        "openai|openai/gpt-6.2-cyber": {
+          "product": {
+            "providerId": "openai",
+            "productId": "openai/gpt-6.2-cyber",
+            "name": "OpenAI: GPT-6.2 Cyber",
+            "providerRecordCreatedAt": "2026-12-21T21:25:42+00:00"
+          },
+          "firstSeenAt": "2026-12-21T22:03:42+00:00",
+          "missingChecks": 0
+        },
         "openai|openai/gpt-6.2-sol": {
           "product": {
             "providerId": "openai",
@@ -5762,12 +5772,12 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-21T20:33:37+00:00",
-      "lastSuccessAt": "2026-12-21T20:33:37+00:00",
+      "checkedAt": "2026-12-21T22:03:42+00:00",
+      "lastSuccessAt": "2026-12-21T22:03:42+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T21:33:37.746137+00:00",
+      "nextAttemptAt": "2026-12-21T23:03:42.009471+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     },
     {
@@ -6130,16 +6140,37 @@
           "missingChecks": 2
         }
       },
-      "checkedAt": "2026-12-21T20:33:37+00:00",
-      "lastSuccessAt": "2026-12-21T20:33:37+00:00",
+      "checkedAt": "2026-12-21T22:03:42+00:00",
+      "lastSuccessAt": "2026-12-21T22:03:42+00:00",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T21:33:37.746137+00:00",
+      "nextAttemptAt": "2026-12-21T23:03:42.009471+00:00",
       "baselineInitializedAt": "2026-11-27T03:11:31+00:00"
     }
   ],
   "events": [
+    {
+      "id": "551dfc4244cd79dc0f17887a1ba14d3ff5a679d147485dc028599b2a05258fe5",
+      "sourceId": "openrouter-models",
+      "sourceUrl": "https://openrouter.ai/api/v1/models",
+      "attribution": {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/docs/api/api-reference/models/get-models"
+      },
+      "eventType": "added-to-catalog",
+      "observedAt": "2026-12-21T22:03:42+00:00",
+      "productKey": "openai|openai/gpt-6.2-cyber",
+      "product": {
+        "providerId": "openai",
+        "productId": "openai/gpt-6.2-cyber",
+        "name": "OpenAI: GPT-6.2 Cyber",
+        "providerRecordCreatedAt": "2026-12-21T21:25:42+00:00"
+      },
+      "previousProduct": null,
+      "identity": null,
+      "claimType": "catalog-observation"
+    },
     {
       "id": "aab191371d324f8cadd11a0c343ff58dcb0d4bd20b2b326ed9b2436d1e083197",
       "sourceId": "models-dev",
@@ -9516,10 +9547,10 @@
   "summary": {
     "configuredSources": 3,
     "sourcesWithBaseline": 3,
-    "successfulThisRun": 0,
-    "newEvents": 0,
-    "retainedEvents": 142,
-    "listedEntries": 562
+    "successfulThisRun": 3,
+    "newEvents": 1,
+    "retainedEvents": 143,
+    "listedEntries": 563
   },
   "policy": "Public catalog observations only; never equate provider creation, reported metadata, first observation, addition or absence with formal launch, availability or withdrawal."
 }

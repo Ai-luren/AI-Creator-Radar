@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T21:18:27.178618+00:00",
+  "checkedAt": "2026-12-21T22:03:14.346805+00:00",
   "confirmed": [],
   "pending": [
     {
@@ -16,7 +16,7 @@
           "modelName": "GPT‑6.3 Astra",
           "publishedAt": "2026-12-11",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-21T21:18:05Z"
+          "observedAt": "2026-12-21T22:03:05Z"
         }
       ]
     },
@@ -34,7 +34,7 @@
           "modelName": "Lyria 4 in Google Flow Music",
           "publishedAt": "2026-12-15",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-21T21:18:05Z"
+          "observedAt": "2026-12-21T22:03:05Z"
         }
       ]
     }
@@ -939,7 +939,7 @@
         "observedAt": "2026-12-21T21:18:05Z"
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
-      "quarantineReason": null
+      "quarantineReason": "later-publisher-observation-conflict"
     },
     {
       "id": "abc6f397a27695d73d04c41618919246d16d608629cbfef35ac7805d0a69cd3f",
@@ -1112,6 +1112,23 @@
       "quarantineReason": "later-publisher-observation-conflict"
     },
     {
+      "id": "d42a00765f4f7e1f1838a32958073784f96f73ededde1bca1eab0f95729c9235",
+      "modelFamilyId": "gpt-live",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "994643a07b1826d457",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "modelName": "GPT-Live-1.2",
+        "publishedAt": "2026-12-18",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-21T22:03:05Z"
+      },
+      "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
+      "quarantineReason": null
+    },
+    {
       "id": "d6ac2bf871d5ae9cd318b46019b97ea2104fdb59d471df5ab3c18992f3411e7d",
       "modelFamilyId": "gpt-live",
       "proof": {
@@ -1266,8 +1283,8 @@
     }
   ],
   "proofLedgerSummary": {
-    "records": 50,
-    "quarantined": 47,
+    "records": 51,
+    "quarantined": 48,
     "currentValidatedProofs": 3
   }
 }
