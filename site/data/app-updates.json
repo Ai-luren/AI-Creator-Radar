@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-21T04:18:02+00:00",
+  "checkedAt": "2026-12-21T05:03:16+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -7084,9 +7084,10 @@
       "lastSuccessAt": "2026-12-21T04:18:02+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T06:18:02.419757+00:00"
+      "nextAttemptAt": "2026-12-21T06:18:02.419757+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "the-decoder-news",
@@ -7145,9 +7146,10 @@
       "lastSuccessAt": "2026-12-21T04:18:02+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T06:18:02.419757+00:00"
+      "nextAttemptAt": "2026-12-21T06:18:02.419757+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aibase-news",
@@ -7195,9 +7197,10 @@
       "lastSuccessAt": "2026-12-21T04:18:02+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T06:18:02.419757+00:00"
+      "nextAttemptAt": "2026-12-21T06:18:02.419757+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aibase-daily",
@@ -7333,9 +7336,10 @@
       "lastSuccessAt": "2026-12-21T04:18:02+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T06:18:02.419757+00:00"
+      "nextAttemptAt": "2026-12-21T06:18:02.419757+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "rundown-ai-news",
@@ -8510,9 +8514,10 @@
       "lastSuccessAt": "2026-12-21T04:18:02+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-21T16:18:02.419757+00:00"
+      "nextAttemptAt": "2026-12-21T16:18:02.419757+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -11577,7 +11582,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-21T04:18:02+00:00",
+    "checkedAt": "2026-12-21T05:03:16+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -26173,7 +26178,7 @@
   ],
   "summary": {
     "configuredSources": 46,
-    "successfulThisRun": 5,
+    "successfulThisRun": 0,
     "baselineSources": 36,
     "listedModels": 0,
     "reviewedObservations": 39
@@ -26183,11 +26188,10 @@
     "sourceDispositions": {
       "alternative-sources": 7,
       "awaiting-aggregate": 1,
-      "interval-cooldown": 28,
-      "navigation-only": 5,
-      "read-success": 5
+      "interval-cooldown": 33,
+      "navigation-only": 5
     },
-    "attemptedDirectSources": 5,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -26196,13 +26200,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-21T04:18:14+00:00",
+    "checkedAt": "2026-12-21T05:03:20+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-21T04:17:37+00:00",
-        "itemsValidatedAt": "2026-12-21T04:17:37+00:00",
+        "fetchedAt": "2026-12-21T05:02:49+00:00",
+        "itemsValidatedAt": "2026-12-21T05:02:49+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -26210,10 +26214,10 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-21T04:17:37+00:00",
-        "itemsValidatedAt": "2026-12-21T04:17:37+00:00",
+        "fetchedAt": "2026-12-21T05:02:49+00:00",
+        "itemsValidatedAt": "2026-12-21T05:02:49+00:00",
         "selectedItems": 30,
-        "hotTopics": 8,
+        "hotTopics": 9,
         "errors": [],
         "stale": false
       }
@@ -26288,7 +26292,7 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 2,
+        "originalCount": 3,
         "providers": [
           "AIHOT",
           "AIPick"
