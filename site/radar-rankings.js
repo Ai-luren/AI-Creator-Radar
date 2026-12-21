@@ -1,5 +1,5 @@
 function rankSourceOptions(view){
- return view==='video'||view==='image'?[['higgsfield','Higgsfield'],['libtv','LibTV'],['oiioii','OiiOii'],['main','Artificial Analysis']]:[];
+ return view==='video'||view==='image'?[['higgsfield','Higgsfield'],['main','Artificial Analysis'],['libtv','LibTV'],['oiioii','OiiOii']]:[];
 }
 function rankingSourceNav(view, selected){
  var options=rankSourceOptions(view);
