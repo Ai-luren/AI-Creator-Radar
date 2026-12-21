@@ -326,6 +326,24 @@ test('Scribe variants form one reviewed batch with two preserved versions',()=>{
  const {run}=setup();const fixtures=['Scribe v3','Scribe v3 Live'].map((modelName,i)=>({id:'asr-'+i,modelFamilyId:'eleven-scribe',modelVersionId:'asr-'+i,modelName,category:'audio',vendor:'ElevenLabs',publishedAt:'2026-11-09'}));const events=JSON.parse(run('JSON.stringify(releaseEvents('+JSON.stringify(fixtures)+'))'));assert.equal(events.length,1);assert.equal(events[0].versions.length,2);assert.equal(events[0].modelName,'Scribe v3 系列');
 });
 
+test('verified related X pages count as official while key people stay non-official leads',async()=>{
+ const {run}=setup({now:'2026-12-21T12:00:00+08:00'});await run('loadAllForTests()');
+ const social={brands:[{id:'higgsfield',name:'Higgsfield',category:'模型聚合平台',accounts:[{platform:'X',status:'verified',url:'https://x.com/higgsfield_ai',relatedPages:[{handle:'@higgsfield',url:'https://x.com/higgsfield',status:'verified'},{handle:'@hf_fan',url:'https://x.com/hf_fan',status:'review'}]}],keyPeople:[{name:'Axultan',role:'Higgsfield 产品负责人',platform:'X',url:'https://x.com/axultan',status:'verified'},{name:'Pending',role:'成员',platform:'X',url:'https://x.com/pending_person',status:'review'}]}],posts:[]};
+ const base={selected:true,publishedAt:'2026-12-20T14:03:00Z'};
+ const launch={...base,title:'Higgsfield 发布 Anime Studio 新工具',links:{original:'https://x.com/higgsfield/status/111'}};
+ const fan={...launch,links:{original:'https://x.com/hf_fan/status/112'}};
+ const person={...base,title:'Kling 4.5 vs Higgsfield Anime Studio',links:{original:'https://x.com/axultan/status/113'}};
+ const pending={...person,links:{original:'https://x.com/pending_person/status/114'}};
+ const lead=v=>JSON.parse(run('JSON.stringify(competitorOfficialXLead('+JSON.stringify(v)+','+JSON.stringify(social)+'))'));
+ const keyLead=v=>JSON.parse(run('JSON.stringify(competitorOfficialXLead('+JSON.stringify(v)+','+JSON.stringify(social)+',1))'));
+ assert.equal(lead(launch).brand,'Higgsfield');assert.equal(lead(fan),null);assert.equal(lead(person),null);
+ assert.equal(keyLead(person).person.role,'Higgsfield 产品负责人');assert.equal(lead(launch).person,undefined);assert.equal(keyLead(pending),null);assert.equal(keyLead(launch),null);
+ assert.equal(keyLead({...person,title:'Higgsfield 50% off discount'}),null);
+ const rows=JSON.parse(run('JSON.stringify(competitorBriefRows({},'+JSON.stringify([{item:launch,story:false,providers:['AIHOT']},{item:person,story:false,providers:['AIHOT']}])+','+JSON.stringify(social)+',Date.now()))'));
+ const p=rows.find(r=>r.url==='https://x.com/axultan/status/113');assert.ok(p);assert.match(p.proof,/非官方确认/);assert.doesNotMatch(p.proof,/官方账号/);
+ assert.match(rows.find(r=>r.url==='https://x.com/higgsfield/status/111').proof,/官方账号/);
+});
+
 test('official social content uses exact recent permalinks and distinguishes aggregate leads',async()=>{
  const {run,node}=setup({now:'2026-11-30T20:45:00+08:00'});await run('loadAllForTests()');
  const social={brands:[{id:'libtv',name:'LibTV',category:'模型聚合平台',accounts:[{platform:'X',status:'verified',url:'https://x.com/LibTV_ai'}]}],posts:[{brandId:'libtv',title:'LibTV 官方功能演示',publishedLabel:'2026-11-29',url:'https://www.bilibili.com/video/BV123abc4567',sourceUrl:'https://www.bilibili.com/video/BV123abc4567',verificationStatus:'verified-direct-link'},{brandId:'libtv',title:'不能视为原帖的搜索入口',publishedLabel:'2026-11-29',url:'https://search.bilibili.com/all?keyword=LibTV',verificationStatus:'needs-original-post-link'}]};
