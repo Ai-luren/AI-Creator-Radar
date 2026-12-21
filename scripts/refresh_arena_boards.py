@@ -8,6 +8,9 @@ from playwright.sync_api import sync_playwright, Error
 
 DATA = Path(__file__).resolve().parents[1] / "site/data/arena-boards.json"
 HOSTS = {"libtv":"www.libtv.com", "oiioii":"www.oiioii.tv", "higgsfield":"higgsfield.ai"}
+# Image boards ride along under their own key; seeded here so data stays Action-written.
+SEEDS = {"higgsfield_image": [{"name": "总榜", "url": "https://higgsfield.ai/zh/arena?board=image", "date": "",
+                               "cols": ["#", "模型", "评分", "胜率", "投票"], "rows": []}]}
 TABLE = """el => Array.from(el.rows, row => Array.from(row.cells, c => c.innerText.trim()))"""
 
 
@@ -52,6 +55,7 @@ def signature(rows):
 
 
 def read_board(page, provider, board, index, seen):
+    provider = provider.split("_")[0]
     url = urlsplit(board["url"])
     if url.scheme != "https" or url.netloc != HOSTS[provider] or url.path not in ("/arena", "/zh/arena"):
         raise ValueError("unexpected address")
@@ -99,6 +103,8 @@ def read_dimensions(page, board, rows):
 
 def main():
     data = json.loads(DATA.read_text(encoding="utf8"))
+    for key, boards in SEEDS.items():
+        data.setdefault(key, boards)
     today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
     count = 0
     with sync_playwright() as engine:

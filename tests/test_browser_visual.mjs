@@ -28,6 +28,8 @@ try{
      if(!browser.isConnected())browser=await browserType.launch({headless:true});
      context=await browser.newContext({viewport,locale:'zh-CN',deviceScaleFactor:1,reducedMotion:'reduce'});
      await context.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
+     // Image board is written by the nightly Action; supply a stand-in until it exists.
+     await context.route('**/data/arena-boards.json*',async route=>{const r=await route.fetch(),d=await r.json();d.higgsfield_image=d.higgsfield_image&&d.higgsfield_image[0]&&d.higgsfield_image[0].rows.length?d.higgsfield_image:[{name:'总榜',url:'https://higgsfield.ai/zh/arena?board=image',date:'2026-12-21',cols:['#','模型','评分','胜率','投票'],rows:[['1','Muse Image 2','1072±23','61.3%','3,693'],['2','Seedream 5.5','1049±16','57.8%','10,893'],['3','Nano Banana 3','1044±14','56.9%','10,758']]}];await route.fulfill({response:r,json:d})});
      page=await context.newPage();page.on('pageerror',e=>errors.push(name+': '+e.message));
      await page.clock.setFixedTime(new Date(digest.windowEnd+'T14:00:00+08:00'));
      await fn();console.log('PASS '+label+' '+name);return;

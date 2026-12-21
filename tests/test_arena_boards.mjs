@@ -8,11 +8,16 @@ vm.runInContext(readFileSync(new URL('../site/radar-rankings.js',import.meta.url
 const higgsVideo=c.creatorArenaReferences("video","higgsfield");
 const libVideo=c.creatorArenaReferences("video","libtv");
 const oiiVideo=c.creatorArenaReferences("video","oiioii");
+const imageBoard={name:'总榜',url:'https://higgsfield.ai/zh/arena?board=image',date:'2026-12-21',cols:['#','模型','评分','胜率','投票'],rows:[['1','Muse Image 2','1072±23','61.3%','3,693'],['2','Seedream 5.5','1049±16','57.8%','10,893'],['3','Nano Banana 3','1044±14','56.9%','10,758']]};
+c.state.arenaBoards=Object.assign({},arenaBoards,{higgsfield_image:[imageBoard]});
 const higgsImage=c.creatorArenaReferences("image","higgsfield");
+c.state.arenaBoards=Object.assign({},arenaBoards,{higgsfield_image:[]});
+assert.match(c.creatorArenaReferences("image","higgsfield"),/暂无可读取的榜单快照.*board=image/);
+c.state.arenaBoards=arenaBoards;
 const libImage=c.creatorArenaReferences("image","libtv");
 const oiiImage=c.creatorArenaReferences("image","oiioii");
-assert.match(higgsImage,/Higgsfield Arena.*43,413.*#1.*Seedream 5.5.*1055±15.*#2.*Nano Banana 3.*1051±18/);
-assert.match(higgsImage,/2026-12-16/);
+assert.match(higgsImage,/Higgsfield Arena · 图片.*2026-12-21 · 总榜 · 3 条.*Muse Image 2.*1072±23.*3,693.*Seedream 5.5/);
+assert.doesNotMatch(higgsImage,/Black Swan|分项榜/);
 assert.doesNotMatch(libImage,/<table/);
 assert.doesNotMatch(oiiImage,/<table/);
 assert.match(libImage,/未找到可核实的官方图片榜快照.*https:\/\/www\.libtv\.com\/arena/);
@@ -48,7 +53,7 @@ for(const tab of ['video','image']){
  const providerNav=page.match(/class="tabs ranking-source-tabs"[^>]*>([\s\S]*?)<\/div>/);
  assert.ok(providerNav);
  const providers=[...providerNav[1].matchAll(/data-rank-source="([^"]+)"/g)].map(x=>x[1]);
- assert.deepEqual(Array.from(providers),['higgsfield','libtv','oiioii','main']);
+ assert.deepEqual(Array.from(providers),['higgsfield','main','libtv','oiioii']);
  assert.ok(page.indexOf('data-rank-view="image"')<page.indexOf('data-rank-source="higgsfield"'));
  assert.match(page,/模型榜单/);assert.match(page,/各家竞技场原榜/);
  assert.match(page,/aria-label="切换榜单来源"/);
