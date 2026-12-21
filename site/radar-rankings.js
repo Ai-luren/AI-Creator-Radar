@@ -57,7 +57,7 @@ function creatorArenaReferences(view,selected){
  var table='<div class="rank-table-wrap" role="region" tabindex="0" aria-label="'+esc(current.name)+'" style="overflow-x:auto">'+(image?'<table class="rank-table rank-table-curated">':'<table class="rank-table" style="width:max-content;min-width:100%;white-space:nowrap">')+'<thead><tr>'+current.cols.map(function(v){return '<th scope="col">'+esc(v)+'</th>'}).join('')+'</tr></thead><tbody>'+current.rows.map(function(row){
   return '<tr>'+row.map(function(v){return '<td>'+esc(String(v))+'</td>'}).join('')+'</tr>';
  }).join('')+'</tbody></table></div>';
- var note=selected==='higgsfield'&&!image?'<p id="rank-blind">— 表示原榜未列名次。<a href="?view=models&amp;category=video&amp;model=muse-video&amp;version=muse-video-2">Black Swan 已揭晓 · Muse Video 2 ↗</a></p>':'';
+ var note=selected==='higgsfield'&&!image?'<p id="rank-blind">— 表示原榜未列名次；校准中表示票数还不够，官方暂未给分。<a href="?view=models&amp;category=video&amp;model=muse-video&amp;version=muse-video-2">Black Swan 已揭晓 · Muse Video 2 ↗</a></p>':'';
  if(selected==='oiioii')note='<a href="'+rootUrl+'">竞技场首页 ↗</a>';
  return start+(boards.length>1?'<div class="tabs" style="flex-wrap:wrap" role="group" aria-label="分项榜">'+nav+'</div>':'')+metrics+meta+table+note+'</section>';
 }
