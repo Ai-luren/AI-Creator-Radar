@@ -26,7 +26,7 @@ export function checkPayloadBudget(directory=root){
  // Only hand-written creator code counts: reviewed-product-summaries.js is generated data that grows with each refresh,
  // so counting it would let a routine data update fail the budget.
  const creatorBytes=creatorScripts.reduce((n,name)=>{const size=fs.statSync(path.join(directory,'site',name)).size;assert.ok(size>0,'creator script empty: '+name);return name==='reviewed-product-summaries.js'?n:n+size},0);
- assert.ok(creatorBytes<=CREATOR_LIMIT,'creator code exceeds 260 KiB; review intelligence code growth');
+ assert.ok(creatorBytes<=CREATOR_LIMIT,'creator scripts exceed 260 KiB (generated summaries not counted); review intelligence code growth');
  const overviewBytes=OVERVIEW_FILES.reduce((n,f)=>n+fs.statSync(path.join(directory,'site/data',f)).size,0);
  const canonical=path.join(directory,'site/data/canonical-events.json');
  const canonicalBytes=fs.existsSync(canonical)?fs.statSync(canonical).size:0;

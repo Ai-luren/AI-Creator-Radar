@@ -97,6 +97,11 @@ class PreflightTests(unittest.TestCase):
         result = check()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('creator scripts exceed 260 KiB', result.stderr)
+        creator.write_bytes(b'x' * (260 * 1024))
+        summaries = site / 'reviewed-product-summaries.js'
+        summaries.write_bytes(b'x' * (64 * 1024))
+        page.write_bytes(links + b'<script src="reviewed-product-summaries.js"></script><script src="creator-intel.js"></script>')
+        self.assertEqual(check().returncode, 0, 'generated summaries never count toward the creator code budget')
         page.write_bytes(links)
         (data / files[0]).write_bytes(b'x' * (256 * 1024 - 8))
         self.assertEqual(check().returncode, 0)
