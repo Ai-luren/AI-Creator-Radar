@@ -2072,6 +2072,7 @@ test('tool badges reflect local stars and Astra appears in audio understanding a
 test('competitor follow page groups dated official features by brand and window',async()=>{
  const {run,node,requested}=setup({query:'?view=follow',now:'2026-12-18T05:00:00Z'});await run('loadData()');
  assert.deepEqual([...new Set(requested)].sort(),['app-updates.json','arena-boards.json','model-releases-30d.json','scene-packaging.json']);
+ run('state.scenePackaging=null');// live packaging data has its own test; keep this one about official features
  const app={sources:[{id:'hf',vendor:'Higgsfield'},{id:'lib',vendor:'LibTV'},{id:'rn',vendor:'Renoise'}],events:[
   {sourceId:'hf',featureName:'Kling 4.5 Preview',publisherCalendarDay:'2026-12-14',updateType:'model-integration',productArea:'视频',sourceUrl:'https://higgsfield.ai/creator-hub/changelog',semanticSummaryZh:'按故事大纲自动分镜'},
   {sourceId:'hf',featureName:'旧功能',publisherCalendarDay:'2026-11-25',updateType:'product-update',sourceUrl:'https://higgsfield.ai/creator-hub/changelog'},
