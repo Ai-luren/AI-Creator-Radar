@@ -1,7 +1,7 @@
 {
   "schema": "opportunities/v1",
   "policy": "机会卡先摆事实与信号：新模型亮点（附证据）、哪些竞品已接入、Renoise 是否已接入；再附一句「可考虑」的功能建议，做什么由用户决定。Gemini 只把英文官方摘要压成一句中文。",
-  "updatedAt": "2026-12-21T20:03:38Z",
+  "updatedAt": "2026-12-21T21:19:29Z",
   "windowEnd": "2026-12-21",
   "windowDays": 7,
   "scoreGuide": {
@@ -12,8 +12,8 @@
   "trendGuide": "近 30 天至少 2 家竞品在官方渠道上线同类功能",
   "llmStatus": {
     "day": "2026-12-21",
-    "attempts": 1,
-    "accepted": 1
+    "attempts": 2,
+    "accepted": 2
   },
   "trends": [
     {
@@ -114,6 +114,69 @@
     }
   ],
   "cards": [
+    {
+      "id": "gptgpt62cyberandcybercriticalmodels20261221",
+      "day": "2026-12-21",
+      "priority": true,
+      "category": "llm",
+      "vendor": "OpenAI",
+      "modelName": "GPT‑6.2 Cyber and cyber-critical models",
+      "modelFamilyId": "gpt",
+      "verification": "single-source",
+      "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "sourceName": "OpenAI 官方新闻 RSS",
+      "studios": [
+        {
+          "id": "one-click-script",
+          "name": "一键剧本 / 分镜",
+          "surfaces": [
+            "canvas",
+            "mcp"
+          ]
+        },
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "code-to-video",
+          "name": "代码成片 / 动效工作室",
+          "surfaces": [
+            "canvas",
+            "mcp"
+          ]
+        }
+      ],
+      "hooks": [
+        {
+          "id": "category",
+          "label": "",
+          "studioId": "one-click-script",
+          "basis": "category"
+        }
+      ],
+      "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
+      "opportunity": "GPT‑6.2 Cyber and cyber-critical models；Renoise 尚未接入",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 3
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      },
+      "readingLabel": "官方单源·待复核",
+      "summaryZh": "GPT-6.2 Cyber模型可用于漏洞研究与二进制逆向工程。"
+    },
     {
       "id": "pixversev6pixversev720261215",
       "day": "2026-12-15",
