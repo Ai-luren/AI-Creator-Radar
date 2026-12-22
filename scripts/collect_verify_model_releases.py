@@ -116,7 +116,8 @@ def reconcile(families, updates, sources, status, vendor_topics, today, previous
         if version and version.get("releaseDate") and str(version["releaseDate"])[:10] not in dates:
             reason = "existing-release-date-conflict"
         if not version and not re.fullmatch(NEW_NAMES.get(fid, r"(?!)"), label, re.I) and not (
-                re.search(r"\d", label) and len(label.split()) <= 4
+                # A name without a version number only when the vendor's article states it ships.
+                (re.search(r"\d", label) or all(p.get("launchStatement") for p in records)) and len(label.split()) <= 4
                 and not re.search(r"\b(?:in|on|for|with|via|to|at|by|and)\b|[\u3400-\u9fff]", label, re.I)
                 and any(key(label).startswith(p) for p in family_prefixes(family))):
             reason = "new-identity-needs-review"
@@ -156,7 +157,10 @@ def reconcile(families, updates, sources, status, vendor_topics, today, previous
             "verificationMethod": SINGLE_METHOD if single else METHOD, "verifiedAt": today.isoformat(),
             "sourceUpdateIds": [p["sourceUpdateId"] for p in proofs],
             "corroboratingSources": proofs,
-            "summary": ("厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。" if single
+            **({"statement": a["launchStatement"]} if a.get("launchStatement") else {}),
+            "summary": (("厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方 RSS；未自动推断许可或可用性。"
+                         if a.get("launchStatement") else
+                         "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。") if single
                         else "两条不同官方站点的明确发布标题及结构化发布日期一致；未自动推断许可或可用性。"),
         }
         report_group(records, "canonical-release-auto-confirmed")

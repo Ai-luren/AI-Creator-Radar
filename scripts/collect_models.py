@@ -17,7 +17,7 @@ import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit, parse_qsl, urlencode
@@ -172,7 +172,10 @@ class SameHostRedirect(urllib.request.HTTPRedirectHandler):
         old, new = urlsplit(req.full_url), urlsplit(newurl)
         if new.scheme != "https" or new.hostname != old.hostname or new.port not in (None, 443) or new.username or new.password:
             raise urllib.error.HTTPError(req.full_url, code, "Cross-host article redirect rejected", headers, fp)
-        return super().redirect_request(req, fp, code, msg, headers, newurl)
+        # Python < 3.11 does not follow 308 (e.g. openai.com adding a trailing slash).
+        return super().redirect_request(req, fp, 307 if code == 308 else code, msg, headers, newurl)
+
+    http_error_308 = urllib.request.HTTPRedirectHandler.http_error_302
 
 
 def parts_for_leading_date(url):
@@ -272,6 +275,68 @@ def enrich_article_dates(source, items, article_cache=None):
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(probe, selected))
+    return items
+
+
+# A launch article whose headline names a programme, not the model ("Introducing OpenAI
+# Voyager"), still counts when its body states plainly which model ships.
+BODY_LAUNCH_FORMS = (
+    r"\bthe first model we(?:'|’)re (?:making available|releasing|launching)(?:\s+(?:through|via|in|on|with)\s+[^.,;]{{1,60}})?\s+is\s+(?P<name>{n})",
+    r"(?P<name>{n}),?[^.;]{{0,80}}?\bis the first (?:model )?we(?:'|’)re making available",
+    r"\b(?:today|now),?\s+we(?:'|’)re\s+(?:releasing|launching|introducing)\s+(?P<name>{n})\b",
+)
+
+
+def body_launch_statement(page, name_pattern):
+    """One model named by an explicit first-release sentence, with that sentence; else None."""
+    text = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<nav\b.*?</nav>|<footer\b.*?</footer>", " ", page or "", flags=re.I | re.S)
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text)))
+    found = {}
+    for form in BODY_LAUNCH_FORMS:
+        for match in re.finditer(form.format(n=name_pattern), text, re.I):
+            name = clean_text(match.group("name")).rstrip(".,")
+            start = text.rfind(". ", 0, match.start()) + 1
+            end = text.find(". ", match.end())
+            found.setdefault(re.sub(r"[\s_\-‐‑]+", "", name.casefold()), (name, text[start:end + 1 if end >= 0 else None].strip()[:300]))
+    return next(iter(found.values())) if len(found) == 1 else None
+
+
+def probe_body_launch(url, name_pattern):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
+        with urllib.request.build_opener(SameHostRedirect()).open(req, timeout=12) as response:
+            raw = response.read(MAX_BYTES + 1)
+        if len(raw) > MAX_BYTES:
+            return None
+        return body_launch_statement(raw.decode("utf-8", errors="replace"), name_pattern)
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+def enrich_body_launches(source, items, now=None):
+    """Turn a dated official launch announcement into a model candidate only on an explicit body statement."""
+    patterns = source.get("bodyLaunchNames") or {}
+    if not patterns:
+        return items
+    today = (now or datetime.now(timezone.utc)).date()
+    hosts = set(source.get("announcementHosts", []))
+    checked = 0
+    for item in items:
+        url = normalize_url(item.get("url") or "")
+        parts = urlsplit(url)
+        published = parse_date(item.get("publishedAt"))
+        if (item.get("updateType") != "product-announcement" or item.get("publicationDateKind") != "feed-published"
+                or not published or not re.match(r"(?:introducing|announcing)\s", str(item.get("title") or ""), re.I)
+                or parts.scheme != "https" or parts.hostname not in hosts or not parts.path.strip("/")
+                or not today - timedelta(days=29) <= date.fromisoformat(published[:10]) <= today or checked >= 5):
+            continue
+        checked += 1
+        for family, pattern in patterns.items():
+            statement = probe_body_launch(url, pattern)
+            if statement:
+                item.pop("updateType", None)
+                item.update({"modelId": family, "launchModelName": statement[0], "launchStatement": statement[1]})
+                break
     return items
 
 
@@ -398,6 +463,7 @@ def fetch_source_once(source: dict, article_cache=None, conditional=None) -> tup
             else:
                 items = markdown_news_items(page, source) if source_type == "markdown-news" else html_page_items(page, source)
         items = enrich_article_dates(source, items, article_cache)
+        items = enrich_body_launches(source, items)
         effective = source
         if (conditional and source_type == "rss" and not source.get("articleDateCheck")
                 and valid_feed_validator(etag)):

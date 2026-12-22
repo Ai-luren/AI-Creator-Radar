@@ -70,6 +70,14 @@ def launch_name(title):
     return None
 
 
+def body_launch_name(item):
+    """A model the official article body names in an explicit first-release sentence."""
+    name, statement = item.get("launchModelName"), item.get("launchStatement")
+    if name and statement and key(name) in key(statement) and len(str(name)) <= 40 and not STAGE_WARNING.search(name):
+        return name
+    return None
+
+
 def launch_names(title):
     """launch_name, or both models of a paired launch ("Introducing Claude Opus 5.6 and Claude Sonnet 5.6")."""
     name = launch_name(title)
@@ -134,7 +142,7 @@ def evidence_rejection(item, source, status, today):
     # is a first release; any other stage word still needs review.
     if stage_words and not (stage_words == {"api"} and re.match(r"(?:introducing|announcing|meet|say hello to)\b", str(item.get("title") or ""), re.I)):
         return "needs-release-stage-review"
-    name = launch_name(item.get("title"))
+    name = body_launch_name(item) or launch_name(item.get("title"))
     if not name or not item.get("id"):
         return "needs-explicit-release-title"
     try:
@@ -158,13 +166,14 @@ def evidence_rejection(item, source, status, today):
 def evidence_item(item, source, status, today, name=None):
     if evidence_rejection(item, source, status, today):
         return None
-    name = name or launch_name(item["title"])
+    name = name or body_launch_name(item) or launch_name(item["title"])
     day = date.fromisoformat(str(item["publishedAt"])[:10])
     url = normalize_url(item["url"])
     return {"sourceId": source["id"], "sourceUrl": url, "sourceName": source["name"],
             "sourceUpdateId": item["id"], "title": item["title"], "modelName": name,
             "publishedAt": day.isoformat(), "publicationDateKind": item["publicationDateKind"],
-            "observedAt": item["publicationObservedAt"]}
+            "observedAt": item["publicationObservedAt"],
+            **({"launchStatement": item["launchStatement"]} if body_launch_name(item) == name else {})}
 
 
 def fingerprint(value):
@@ -201,8 +210,10 @@ def prior_eligible(entry, source, family, vendor_group, today):
     return (today - timedelta(days=29) <= published <= today
             and observed.tzinfo is not None and published <= observed.date() <= today
             and proof.get("publicationDateKind") in DATE_KINDS
-            and bool(proof.get("sourceUpdateId")) and bool(launch_name(proof.get("title")))
-            and key(proof.get("modelName")) in {key(n) for n in launch_names(proof["title"])}
+            and bool(proof.get("sourceUpdateId"))
+            and key(proof.get("modelName")) in {key(n) for n in launch_names(proof["title"])
+                                               + [body_launch_name({"launchModelName": proof.get("modelName"),
+                                                                    "launchStatement": proof.get("launchStatement")})] if n}
             and host_for(proof.get("sourceUrl")) in allowed and bool(host_for(proof.get("sourceUrl")))
             and proof["sourceUrl"] not in {normalize_url(u) for u in endpoints})
 

@@ -46,5 +46,35 @@ class PairedLaunchTests(unittest.TestCase):
         self.assertEqual(items[0]["listingPublishedAt"], "2026-12-17T00:00:00Z")
 
 
+GPT = r"GPT[-‐‑ ]?(?:\d+(?:\.\d+)*(?:\s+[A-Z][a-z]+)?|[A-Z][a-z]{2,})"
+
+
+class BodyLaunchTests(unittest.TestCase):
+    def test_explicit_first_release_sentence_names_the_model(self):
+        page = "<main><p>Quotes about GPT-6.3 and GPT-Ada.</p><p>The first model we&rsquo;re making available through Voyager is GPT-Ada.</p></main>"
+        self.assertEqual(collector.body_launch_statement(page, GPT),
+                         ("GPT-Ada", "The first model we’re making available through Voyager is GPT-Ada."))
+
+    def test_mentions_or_two_different_launch_names_do_not_count(self):
+        self.assertIsNone(collector.body_launch_statement("<p>GPT-Ada helped physicists model the universe.</p>", GPT))
+        self.assertIsNone(collector.body_launch_statement(
+            "<p>Today we're releasing GPT-Ada. Today we're releasing GPT-Bea.</p>", GPT))
+
+    def test_only_dated_official_launch_announcements_are_read(self):
+        source = {"bodyLaunchNames": {"gpt": GPT}, "announcementHosts": ["openai.com"]}
+        voyager = {"title": "Introducing OpenAI Voyager", "url": "https://openai.com/index/voyager",
+                   "publishedAt": "2026-12-21T14:00:00Z", "publicationDateKind": "feed-published",
+                   "updateType": "product-announcement"}
+        story = dict(voyager, title="How a firm uses ChatGPT", url="https://openai.com/index/story")
+        with patch.object(collector, "probe_body_launch",
+                          return_value=("GPT-Ada", "The first model we’re making available through Voyager is GPT-Ada.")) as probe:
+            items = collector.enrich_body_launches(source, [dict(voyager), story],
+                                                   now=collector.datetime(2026, 12, 22, tzinfo=collector.timezone.utc))
+        self.assertEqual(probe.call_count, 1)
+        self.assertEqual((items[0]["modelId"], items[0]["launchModelName"]), ("gpt", "GPT-Ada"))
+        self.assertNotIn("updateType", items[0])
+        self.assertEqual(items[1]["updateType"], "product-announcement")
+
+
 if __name__ == "__main__":
     unittest.main()
