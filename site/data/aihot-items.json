@@ -7,13 +7,13 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "fetchedAt": "2026-12-22T17:32:38+00:00",
-  "etag": "W/\"v1-items-3a1a154d44963359\"",
+  "fetchedAt": "2026-12-22T18:17:58+00:00",
+  "etag": "W/\"v1-items-8c7b044ea5c5d452\"",
   "schemaVersion": 1,
   "page": {
     "count": 100,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3NDQ2NjMwMTk3LCJpIjoicGlwcWl0ZDI1bHVtcTE3bjNwbjh3aTJyayIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3NDQ3NzI0MzA5LCJpIjoidGVwYTZvYWsya2Y0MWl0NGhnZW8zenI0eSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "lastFullSweepAt": "2026-12-22T12:47:33+00:00",
   "items": [
@@ -434,6 +434,29 @@
       "attribution": {
         "name": "AIHOT",
         "url": "https://aihot.news/items/z3xsjt89v6v8r4wbjicwguimh"
+      }
+    },
+    {
+      "id": "wn1gputkebhrh6liokj21v65b",
+      "title": "美国国会全票通过 AI 芯片出口管制法案，威胁中美贸易休战",
+      "originalTitle": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+      "summary": "美国国会以 331 比 0 全票通过 Export Controls Modernization Act，包含要求对中国等国出口先进 AI 芯片需许可证的 AI OVERWATCH Act、要求 Nvidia 在先进芯片上安装定位追踪的 Chip Security Act，以及要求盟友对齐出口管制否则断供芯片的 Match Act。",
+      "source": {
+        "name": "Ars Technica：AI（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/wn1gputkebhrh6liokj21v65b",
+        "original": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/"
+      },
+      "publishedAt": "2026-12-22T17:20:26.000Z",
+      "discoveredAt": "2026-12-22T18:15:03.857Z",
+      "category": "industry",
+      "score": 82,
+      "selected": true,
+      "reason": "原文梳理了三项法案的具体内容和各方反应，读者可以据此判断芯片出口管制将如何冲击中美贸易休战。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/wn1gputkebhrh6liokj21v65b"
       }
     },
     {
@@ -3089,66 +3112,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/ao74grk99lajqn93fjqds0ape"
       }
-    },
-    {
-      "id": "e0loonoj1hlq2nooy5e5v9319",
-      "title": "OpenAI 提出动态怪机编程技术，GPT‑6 Cyber 在 NGINX 漏洞测试中每次都实现代码执行",
-      "originalTitle": "Dynamic Weird Machine Programming",
-      "summary": "OpenAI 描述了一种新的利用技术“动态怪机编程”：让模型在漏洞利用运行期间读取目标的实时堆内存状态并动态定制 payload 与利用路径。在针对 NGINX HTTP/2 漏洞的高负载测试中，硬编码利用脚本每次都停止，而使用 GPT‑6 Cyber 的智能体利用在同样条件下每次都实现代码执行，还能在运行时判断 AVX-512 支持。",
-      "source": {
-        "name": "OpenAI 官网动态"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/e0loonoj1hlq2nooy5e5v9319",
-        "original": "https://openai.com/index/dynamic-weird-machine-programming"
-      },
-      "publishedAt": "2026-12-15T18:00:00.000Z",
-      "discoveredAt": "2026-12-15T18:22:15.944Z",
-      "category": "paper",
-      "score": 71,
-      "selected": true,
-      "reason": "原文给出利用可靠率对比和防御建议，读者可据此重新评估漏洞优先级与AI辅助测试的取舍。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/e0loonoj1hlq2nooy5e5v9319"
-      }
-    },
-    {
-      "id": "ssgeznz3f2afa7a2dpstpjgmd",
-      "title": "Google DeepMind 发布 Lyria 4 音乐模型，主打协作式共同制作",
-      "originalTitle": "Lyria 4: Evolving music generation into co-production",
-      "summary": "Google DeepMind 发布 Lyria 4 音乐模型，定位为与音乐人协作的共同制作工具。模型生成前先制定带时间戳的歌曲结构规划，支持上传用户录音作为音频参考、修改单一段落或乐器、整曲转风格，并支持多语言歌词翻译；曲目以 48kHz 音频渲染，最长五分钟。",
-      "source": {
-        "name": "Google Blog：AI（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/ssgeznz3f2afa7a2dpstpjgmd",
-        "original": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
-      },
-      "publishedAt": "2026-12-15T18:00:00.000Z",
-      "discoveredAt": "2026-12-15T18:06:16.422Z",
-      "category": "ai-models",
-      "score": 73,
-      "selected": true,
-      "reason": "官方详述了歌曲规划、段落与 stem 编辑、音频参考等能力及各产品可用入口，便于判断其在音乐创作工作流中的位置。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/ssgeznz3f2afa7a2dpstpjgmd"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "lyria",
-          "modelVersionId": "lyria-4",
-          "matchedName": "Lyria 4"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "lyria",
-          "matchedName": "Lyria"
-        }
-      ]
     }
   ],
-  "itemsValidatedAt": "2026-12-22T17:32:38+00:00"
+  "itemsValidatedAt": "2026-12-22T18:17:58+00:00"
 }
