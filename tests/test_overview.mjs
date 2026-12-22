@@ -1445,6 +1445,15 @@ test('Renoise gap block lists only what competitors have and we do not, and esca
  run('state.gap=null');assert.equal(run('briefGapBlock()'),'');
 });
 
+test('cloud-read YouTube counts replace older snapshots and the page dates each group',async()=>{
+ const {run}=setup({query:'?view=social'});
+ run(`state.social={brands:[{id:'k',accounts:[{platform:'YouTube',status:'verified',url:'https://y/@k',followers:1,snapshotLabel:'2026-12-20 · x'},{platform:'X',status:'verified',url:'https://x/k',followers:2,snapshotLabel:'2026-12-20 · x'}]}]};state.youtube={'https://y/@k':{followers:776000,followersDisplay:'77.6万',day:'2026-12-22'}};youtubeFollowers()`);
+ assert.equal(run('state.social.brands[0].accounts[0].followersDisplay'),'77.6万');assert.equal(run('state.social.brands[0].accounts[1].followers'),2);
+ assert.equal(run('socialSnapshotDates(state.social.brands[0].accounts)'),'最近粉丝快照 YouTube 2026-12-22 · 其他平台 2026-12-20');
+ run("state.youtube['https://y/@k']={followers:3,followersDisplay:'3',day:'2026-12-19'};youtubeFollowers()");
+ assert.equal(run('state.social.brands[0].accounts[0].followers'),776000,'an older cloud count never wins');
+});
+
 test('removed minor platforms stay out of history while reviewed evidence guards still hold',async()=>{
  const {run,node}=setup({query:'?view=topics',now:'2026-11-29T20:00:00+08:00'});await run('loadAllForTests()');
  const cfg=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));

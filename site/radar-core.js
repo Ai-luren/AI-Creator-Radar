@@ -50,7 +50,8 @@ var dataFiles={
  maomu:['maomu-rankings.json',function(x){if(x)state.maomuRankings=x}],
  topics:['topics.json',function(x){state.topics=Array.isArray(x)?x:[]}],
  cases:['feed-items.json',function(x){state.feedItems=x&&x.items||[]}],
- social:['social-accounts.json',function(x){if(x)state.social=x}],
+ social:['social-accounts.json',function(x){if(x){state.social=x;youtubeFollowers()}}],
+ youtube:['social-youtube.json',function(x){if(x&&x.schema==='social-youtube/v1')state.youtube=x.items||{};youtubeFollowers()}],
  platforms:['social-platforms.json',function(x){state.platforms=Array.isArray(x)?x:[]}],
  practice:['model-practice.json',function(x){if(x)state.modelPractice=x}],
  tutorials:['tutorials.json',function(x){state.tutorials=Array.isArray(x)?x:[]}],
@@ -78,7 +79,7 @@ var viewData={
  rankings:['ranking','arenaBoards'],
  feeds:['selected','aihot','juya'],
  topics:['topics','chronicle','models','appUpdates'],
- social:['social','selected','aipick'],
+ social:['social','youtube','selected','aipick'],
  platforms:['platforms'],
  opportunities:['contests','platforms','creatorStatus','creatorDiscovery']
 };
