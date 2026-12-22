@@ -1428,6 +1428,15 @@ test('a model maker posting about itself is not counted as adopting its own mode
  assert.match(html,/都上了 PixVerse 7：Runway、Flova、LibTV</);assert.match(html,/都上了 Seedance 2\.6：[^<]*PixVerse/);
 });
 
+test('shared moves keep real dates, name model variants, and leave out look-alikes',()=>{
+ const {run}=setup({query:'',now:'2026-12-22T05:00:00Z'});
+ const row=(brand,name,day='2026-12-18')=>({brand,name,day,t:'',area:'',note:'',url:'https://example.com/'+brand});
+ const html=run('briefTogether('+JSON.stringify([row('Runway','Muse Image 2','2026-12-16'),row('Pika','Muse 2'),row('Higgsfield','Muse Video 2'),row('Higgsfield','Isekai：把照片变成动漫礼物'),row('TapNow','Animation Studio'),row('即梦','漫画工作室')])+',Date.now()).join("")');
+ assert.match(html,/都上了 Muse 2 系列（含 Image、Video）：[^<]*<\/span><small>3 天内/);assert.doesNotMatch(html,/动漫 \/ 漫画工作室/);
+ const old=run("followEvents({reviewedObservations:[{brand:'LibTV',title:'LibTV 正式推出',releaseDate:'2026-03-18',observedOn:'2026-12-18',sourceUrl:'https://example.com/a'}]},{},30,Date.now())");
+ assert.equal(old[0].day,'2026-03-18');assert.equal(old[0].recent,false);assert.equal(old[0].observed,false);
+});
+
 test('Renoise gap block lists only what competitors have and we do not, and escapes data',()=>{
  const {run}=setup({query:'',now:'2026-12-22T05:00:00Z'});
  const c=[{brand:'Runway',title:'<img src=x>',url:'https://r.example/x',day:'2026-12-16',observed:false}];
@@ -2325,7 +2334,7 @@ test('shared moves count official-site finds and older starts, as long as the la
   {sourceId:'h',featureName:'Kling O1',publisherCalendarDay:'2026-12-18',updateType:'model-integration'},{sourceId:'o',featureName:'Kling O1',kind:'new-model',updateType:'surface-observation',observedAt:'2026-12-18T01:00:00Z'},{sourceId:'f',featureName:'Kling 4.5',publisherCalendarDay:'2026-12-18',updateType:'model-integration'}],
   reviewedObservations:[{brand:'LibTV',title:'LibTV Arena 视频模型竞技场已开放',observedOn:'2026-12-18',sourceUrl:'https://example.com/a'}]};state.modelReleaseData={};render()`);
  const out=node('content').innerHTML;
- assert.match(out,/<b>3 家<\/b><span>都在做模型竞技场：Higgsfield、OiiOii、LibTV<\/span><small>14 天内<\/small>/);
+ assert.match(out,/<b>3 家<\/b><span>都在做模型竞技场：Higgsfield、OiiOii、LibTV<\/span><small>最近 12-1[89]<\/small>/);
  assert.match(out,/OiiOii 12-19 发现|OiiOii 12-18 发现/);assert.doesNotMatch(out,/都上了 MiniMax/);assert.doesNotMatch(out,/都上了 Kling/,'Kling O1 and Kling 4.5 are different models');
 });
 

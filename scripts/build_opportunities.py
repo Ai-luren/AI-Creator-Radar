@@ -76,7 +76,7 @@ def official_records(app_updates: dict, releases: dict, brand_of: dict) -> list:
         if not on_brand_site(e.get("brand") or brand_of.get(e.get("sourceId")), e.get("sourceUrl")):
             continue
         add(e.get("brand") or brand_of.get(e.get("sourceId")), e.get("title") or e.get("featureName"), e.get("sourceUrl"),
-            e.get("historicalEvidenceDate") or china_day(e.get("publisherPublishedAt")), e.get("observedOn"))
+            e.get("releaseDate") or e.get("historicalEvidenceDate") or china_day(e.get("publisherPublishedAt")), e.get("observedOn"))
     for e in releases.get("platformIntegrations", []):
         add(e.get("brand"), e.get("modelName"), e.get("sourceUrl"), None, e.get("date"), True)
     return out
@@ -227,7 +227,22 @@ def recency(day: str, today: date) -> int:
     return 3 if age <= 2 else 2 if age <= 7 else 1 if age <= 14 else 0
 
 
-def model_cards(gaps: list, catalog: dict, packaging: dict, strengths: dict, summaries: dict, today: date) -> list:
+OVERALL_BOARDS = {"image": [("higgsfield_image", "Higgsfield 图片榜")],
+                  "video": [("higgsfield", "Higgsfield 视频榜"), ("libtv", "LibTV 视频榜"), ("oiioii", "OiiOii 视频榜")]}
+
+
+def arena_places(arena: dict, name: str, category: str) -> str:
+    """Top-3 places on the platforms' own overall boards, e.g. Higgsfield 图片榜第 1; unranked rows do not count."""
+    out = []
+    for key, label in OVERALL_BOARDS.get(category, []):
+        board = next((x for x in arena.get(key) or [] if x.get("name") in ("总榜", "总排行榜")), {})
+        place = next((r[0] for r in board.get("rows", []) if norm(str(r[1]).split("\n")[0]) == norm(name)), "")
+        if place in ("1", "2", "3"):
+            out.append(label + "第 " + place)
+    return "、".join(out)
+
+
+def model_cards(gaps: list, catalog: dict, packaging: dict, strengths: dict, summaries: dict, today: date, arena: dict = {}) -> list:
     out = []
     for row in gaps:
         name, ours, hits = row["name"], row["renoise"], row["competitors"]
@@ -256,17 +271,19 @@ def model_cards(gaps: list, catalog: dict, packaging: dict, strengths: dict, sum
                         "day": last, "score": 3 + len(brands) + min(len(scenes), 2) + recency(last, today)})
             continue
         family = ours["level"] == "family"
+        places = arena_places(arena, name, row["category"])
+        places = "；" + places if places else ""
         ours_card = {"level": ours["level"], "url": ours.get("url"),
                      "text": "有同系列（" + ours["title"] + "），没看到这一版" if family else "官网和公开插件里没看到"}
         if hits:
             last = max(h["day"] for h in hits)
             out.append({**base, "kind": "gap", "ours": ours_card, "day": last,
-                        "fact": brands_text(hits) + " 已上线，最早 " + when(hits[0]),
+                        "fact": brands_text(hits) + " 已上线，最早 " + when(hits[0]) + places,
                         "suggestion": ("可考虑：同系列升级到 " if family else "可考虑：接入 ") + name,
                         "score": 4 + min(len(hits), 4) + recency(last, today) + (0 if family else 1)})
         elif (today - date.fromisoformat(row["day"])).days < NEW_MODEL_DAYS:
             out.append({**base, "kind": "early", "ours": ours_card, "day": row["day"],
-                        "fact": row["day"][5:] + " 发布，跟踪的竞品里还没看到",
+                        "fact": row["day"][5:] + " 发布，跟踪的竞品里还没看到" + places,
                         "suggestion": "可考虑：先试效果，合适就抢先上 " + name,
                         "score": 2 + recency(row["day"], today) + (1 if row["category"] in ("video", "image") else 0)})
     return out
@@ -339,14 +356,14 @@ def write_json(path: Path, doc) -> None:
     os.replace(tmp, path)
 
 
-def build(releases, app_updates, catalog, studios_doc, brand_of, packaging, strengths, previous, today) -> tuple:
+def build(releases, app_updates, catalog, studios_doc, brand_of, packaging, strengths, previous, today, arena={}) -> tuple:
     records = official_records(app_updates, releases, brand_of)
     models, features = model_gaps(releases, catalog, records, today), feature_gaps(records, catalog, studios_doc, today)
     gap = {"schema": "renoise-gap/v1", "windowEnd": today.isoformat(), "catalogCheckedAt": catalog.get("checkedAt"),
            "catalogErrors": len(catalog.get("errors", [])), "models": models, "features": features}
     summaries = {x["modelName"]: x.get("summary") for x in releases.get("verifiedStages", []) + releases.get("items", []) if x.get("modelName")}
     packaging = {"items": packaging.get("items", []) + reviewed_packaging(app_updates)}
-    cards = model_cards(models, catalog, packaging, strengths, summaries, today) + feature_cards(features, studios_doc, today)
+    cards = model_cards(models, catalog, packaging, strengths, summaries, today, arena) + feature_cards(features, studios_doc, today)
     picks, history, ranked = choose(cards, previous, today)
     return gap, {"schema": "opportunities/v2", "windowEnd": today.isoformat(), "picks": picks, "history": history, "cards": ranked}
 
@@ -363,7 +380,7 @@ def main() -> int:
     brand_of = {s["id"]: s.get("brand") or s.get("vendor") for s in sources if s.get("id")}
     previous = read_json(OUT, {})
     gap, doc = build(releases, read_json(data / "app-updates.json", {}), catalog, load_studios(), brand_of,
-                     read_json(data / "scene-packaging.json", {}), read_json(data / "model-strengths.json", {}), previous, today)
+                     read_json(data / "scene-packaging.json", {}), read_json(data / "model-strengths.json", {}), previous, today, read_json(data / "arena-boards.json", {}))
     write_json(GAP_OUT, gap)
     if doc != {k: v for k, v in previous.items() if k != "updatedAt"}:
         write_json(OUT, {**doc, "updatedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")})

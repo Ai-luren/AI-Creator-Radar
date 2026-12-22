@@ -378,7 +378,7 @@ function followEvents(app,release,days,now){
   var dated=chinaDay(e.publisherCalendarDay||e.videoPublishedAt),day=dated||(/^new-/.test(e.kind||'')?chinaDay(e.observedAt):'');
   rows.push({brand:vendor[e.sourceId]||'',day:day,observed:!dated,name:e.featureName||'',t:e.semanticTitleZh,note:followZh(e),area:e.productArea||'',type:labels[e.updateType]||'功能更新',url:e.featureUrl||e.sourceUrl,at:e.publisherReleaseAt||e.videoPublishedAt});
  });
- ((app||{}).reviewedObservations||[]).forEach(function(r){var dated=chinaDay(r.historicalEvidenceDate||r.publisherPublishedAt);rows.push({brand:r.brand||vendor[r.sourceId]||'',day:dated||chinaDay(r.observedOn),observed:!dated,name:r.title||r.featureName||'',note:r.note||'',area:r.productArea||'',type:r.kind||'功能更新',url:r.sourceUrl})});
+ ((app||{}).reviewedObservations||[]).forEach(function(r){var dated=chinaDay(r.releaseDate||r.historicalEvidenceDate||r.publisherPublishedAt);rows.push({brand:r.brand||vendor[r.sourceId]||'',day:dated||chinaDay(r.observedOn),observed:!dated,name:r.title||r.featureName||'',note:r.note||'',area:r.productArea||'',type:r.kind||'功能更新',url:r.sourceUrl})});
  ((release||{}).platformIntegrations||[]).forEach(function(x){rows.push({brand:String(x.brand||'').replace(/（.*）$/,''),day:chinaDay(x.date),observed:true,name:x.modelName||'',note:x.summary||'',area:'',type:'模型接入',url:x.sourceUrl})});
  var nk=function(v){return String(v||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'')},kept=[];
  rows.filter(function(x){var key=x.brand+'|'+x.name.toLowerCase();if(!x.brand||!x.name||!x.day||calendarAge(x.day,now)<0||seen[key])return false;seen[key]=1;x.recent=withinDays(x.day,days,now);return true}).forEach(function(x){
@@ -438,6 +438,8 @@ var followWatch={video:/\bkling|可灵|seedance|hailuo|海螺|vidu|pixverse|wan|
 function freshRows(days,now){
  var groups=[['video','视频'],['image','图片'],['audio','音频'],['llm','大语言模型']],watch=function(x,n){return groups.some(function(g){return (x?categoryFilter(x,g[0]):n.k.includes(g[1]))&&followWatch[g[0]].test(x?x.modelName:n.t)})};
  var rows=(state.modelReleases||[]).concat(((state.modelReleaseData||{}).verifiedStages||[]).map(function(x){return Object.assign({publishedAt:x.stageDate},x)})).filter(function(x){return x.modelName&&watch(x)&&withinDays(x.publishedAt,days,now)&&matches(x.modelName+' '+x.vendor+' '+x.summary)}).sort(function(a,b){return String(b.publishedAt).localeCompare(String(a.publishedAt))});
+ // Announced, then opened: one model, shown at its opening.
+ rows=rows.filter(function(x){return x.stage!=='announcement'||!rows.some(function(y){return y!==x&&y.modelName===x.modelName&&y.stage!=='announcement'})});
  var also={};rows=rows.filter(function(x){var b=rows.find(function(y){return y.vendor==x.vendor&&chinaDay(y.publishedAt)==chinaDay(x.publishedAt)&&!x.modelName.indexOf(y.modelName)&&/^[ -]/.test(x.modelName.slice(y.modelName.length))});if(b)(also[b.modelName]=also[b.modelName]||[]).push(x.modelName);return !b});
  return {rows:rows,also:also,watch:watch,groups:groups};
 }
