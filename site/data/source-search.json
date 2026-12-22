@@ -1,6 +1,6 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-22T04:19:32+00:00",
+  "checkedAt": "2026-12-22T04:24:27+00:00",
   "service": {
     "lastAttemptAt": "2026-12-22T03:20:26+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
@@ -566,7 +566,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T04:19:13Z",
+          "lastObservedAt": "2026-12-22T04:24:00Z",
           "provenance": "existing-discovery"
         },
         {
@@ -576,7 +576,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T04:19:25+00:00",
+          "lastObservedAt": "2026-12-22T04:24:24+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -888,7 +888,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T04:19:13Z",
+          "lastObservedAt": "2026-12-22T04:24:00Z",
           "provenance": "existing-discovery"
         },
         {
@@ -1780,7 +1780,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T04:19:25+00:00",
+          "lastObservedAt": "2026-12-22T04:24:24+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2018,7 +2018,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T04:19:13Z",
+          "lastObservedAt": "2026-12-22T04:24:00Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2188,13 +2188,24 @@
         "modelVersionId": "kimi-k3-2-flash"
       },
       "originIds": [
-        "a41588f0bd926337c03e"
+        "a41588f0bd926337c03e",
+        "task-52e1d2ee9ea23a860bd3d30ac0e71f56eb96d2b6082901ca5ab017a85d29e8d2"
       ],
       "firstDetectedAt": "2026-12-22T02:18:02Z",
       "priorityDay": "2026-12-20",
       "repositoryBacked": false,
       "active": true,
-      "localContext": []
+      "localContext": [
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://www.kimi.com/blog/kimi-k3-2-flash",
+          "sourceRecordId": "evidence-427855c78f93b88b630ef7bd9644ff505f7f95d92f3fad9d3e99ff0d4cb3a041",
+          "assertedDate": "2026-12-22",
+          "originalVerificationAt": "2026-12-22",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        }
+      ]
     },
     {
       "id": "74187f2c025ddc0781a6557b74a2a5df0af4889c64b917ebc195e57bb19a05cc",
@@ -2568,13 +2579,13 @@
       "query": "Kimi K3.2 Flash",
       "identity": null,
       "originIds": [
-        "a41588f0bd926337c03e"
+        "da5a470ba000b5673895"
       ],
       "firstDetectedAt": "2026-12-22T02:18:02Z",
-      "priorityDay": "2026-12-20",
+      "priorityDay": "2026-12-22",
       "repositoryBacked": false,
       "discoveryBacked": true,
-      "active": false,
+      "active": true,
       "localContext": [],
       "aipickLastAttemptAt": "2026-12-22T03:03:18+00:00",
       "results": [],
@@ -2675,7 +2686,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T04:19:25+00:00",
+          "lastObservedAt": "2026-12-22T04:24:24+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2685,7 +2696,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T04:19:13Z",
+          "lastObservedAt": "2026-12-22T04:24:00Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2835,7 +2846,7 @@
           "sourceId": "hf-qwen",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T04:19:25+00:00",
+          "lastObservedAt": "2026-12-22T04:24:24+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3162,7 +3173,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T04:19:13Z",
+          "lastObservedAt": "2026-12-22T04:24:00Z",
           "provenance": "existing-discovery"
         },
         {
@@ -3666,7 +3677,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T04:19:25+00:00",
+          "lastObservedAt": "2026-12-22T04:24:24+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3823,13 +3834,25 @@
       "originIds": [
         "7af1f39f7c1ec05e221c",
         "84fb58c72dc729c9928c",
-        "fa196cc1fcb89657c77a"
+        "fa196cc1fcb89657c77a",
+        "task-3aaf15ea65b4ffd5d719d8e633e09f4a573d6366ef73b2d9d311039dfc04199c",
+        "task-d3a31c9f3be9d52fcf2d401883417f0cb94b1a31dfa71d9879eb0701c3b24ff9"
       ],
       "firstDetectedAt": "2026-12-17T02:47:49Z",
       "priorityDay": "2026-12-18",
       "repositoryBacked": false,
       "active": true,
-      "localContext": []
+      "localContext": [
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://hy.tencent.com/research/hy-image35",
+          "sourceRecordId": "evidence-2669b4ecc08806d336b13ba4be17ce371c6982a76007c6b58ea019ad0f2547ce",
+          "assertedDate": "2026-12-17",
+          "originalVerificationAt": "2026-12-22",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        }
+      ]
     },
     {
       "id": "d9dcb21551d5f5dffa896cab5f2c6fe9927ba4ccb78ccfc53789249e5a80e072",
@@ -3855,6 +3878,53 @@
       "aihotLastSuccessAt": "2026-12-21T05:03:03+00:00",
       "aihotStatus": "unchanged",
       "aihotNextAttemptAt": "2026-12-22T05:03:03.338285+00:00"
+    },
+    {
+      "id": "dd2d6acbdf525f516cfd18b2d09ada4e311895e5b19131288c301476dc416c3a",
+      "query": "Eleven Dubbing v2.5",
+      "identity": {
+        "modelFamilyId": "eleven-dubbing",
+        "modelVersionId": "eleven-dubbing-v2-5"
+      },
+      "originIds": [
+        "task-544bcbf7ce46c1bb85bf882ff30c6b52fc9de5bc6a7d0209b2b8daa8767acb9b",
+        "task-547a45dca9f99fe398d13a74f61340d48437060b796352919f89c15296dab35f"
+      ],
+      "firstDetectedAt": "2026-12-22T04:20:49+00:00",
+      "priorityDay": "2026-12-17",
+      "repositoryBacked": false,
+      "active": true,
+      "localContext": [
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+          "sourceRecordId": "evidence-431d4bff4fd1a9e6a94dd994829ee8beba829265840405e2bbffa5d2e42255d5",
+          "assertedDate": "2026-12-15",
+          "originalVerificationAt": "2026-12-22",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        },
+        {
+          "kind": "original-url-pointer",
+          "sourceUrl": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+          "sourceRecordId": "0f5a9bb6d60dac4682c5",
+          "sourceId": "local-juya-daily",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-17T02:17:32Z",
+          "provenance": "existing-discovery"
+        },
+        {
+          "kind": "original-url-pointer",
+          "sourceUrl": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+          "sourceRecordId": "de333cf815491a2915a9",
+          "sourceId": "local-aihot-selected",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-16T21:02:38Z",
+          "provenance": "existing-discovery"
+        }
+      ]
     },
     {
       "id": "e136fdcd38516da19c556fa4a87c5bcbecb2cea4d77aaac40a8f3cdb5eef4587",
@@ -4031,7 +4101,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T04:19:13Z",
+          "lastObservedAt": "2026-12-22T04:24:00Z",
           "provenance": "existing-discovery"
         }
       ]
@@ -4189,7 +4259,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T04:19:13Z",
+          "lastObservedAt": "2026-12-22T04:24:00Z",
           "provenance": "existing-discovery"
         },
         {
@@ -4219,22 +4289,22 @@
     }
   ],
   "summary": {
-    "activeTargets": 81,
+    "activeTargets": 83,
     "attemptedThisRun": 0,
     "targetStates": {
-      "awaiting-search": 61,
+      "awaiting-search": 63,
       "index-unavailable": 19,
       "no-matching-index-results": 1
     },
     "priorityTargetCounts": {
-      "latestThreeDays": 8,
-      "remainingSevenDays": 14,
+      "latestThreeDays": 9,
+      "remainingSevenDays": 15,
       "outsideHotWindowOrUnknown": 59
     },
-    "broadDeferredForAggregators": 3,
+    "broadDeferredForAggregators": 4,
     "broadDeadlineSeconds": 8,
-    "targetsWithLocalContext": 40,
-    "localContextRecords": 178,
+    "targetsWithLocalContext": 43,
+    "localContextRecords": 183,
     "officialCandidates": 3,
     "indexReports": 0,
     "aipickAttemptedThisRun": 0,

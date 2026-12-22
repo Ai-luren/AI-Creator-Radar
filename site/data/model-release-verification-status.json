@@ -1,32 +1,6 @@
 {
-  "checkedAt": "2026-12-22T04:19:24.776706+00:00",
-  "confirmed": [
-    {
-      "modelFamilyId": "eleven-dubbing",
-      "modelVersionId": "eleven-dubbing-v2-5",
-      "eventId": "auto-19ccfe8ef2471d0fe0c6"
-    },
-    {
-      "modelFamilyId": "gemini-live",
-      "modelVersionId": "gemini-live-1",
-      "eventId": "auto-15d427951c862c4a9bf9"
-    },
-    {
-      "modelFamilyId": "gemini-live",
-      "modelVersionId": "gemini-live-duplex-1",
-      "eventId": "auto-5dae2df1c2af08aa692e"
-    },
-    {
-      "modelFamilyId": "hunyuan-image",
-      "modelVersionId": "hy-image3-5",
-      "eventId": "auto-39f963636062614d2395"
-    },
-    {
-      "modelFamilyId": "kimi",
-      "modelVersionId": "kimi-k3-2-flash",
-      "eventId": "auto-a037a49b9d523e0fb1b9"
-    }
-  ],
+  "checkedAt": "2026-12-22T04:24:23.240673+00:00",
+  "confirmed": [],
   "pending": [
     {
       "modelFamilyId": "gpt",
@@ -42,7 +16,7 @@
           "modelName": "GPT‑6.3 Astra",
           "publishedAt": "2026-12-11",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-22T04:19:13Z"
+          "observedAt": "2026-12-22T04:24:00Z"
         }
       ]
     },
@@ -60,7 +34,7 @@
           "modelName": "Lyria 4 in Google Flow Music",
           "publishedAt": "2026-12-15",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-22T04:19:13Z"
+          "observedAt": "2026-12-22T04:24:00Z"
         }
       ]
     }
@@ -134,7 +108,7 @@
       "modelFamilyId": "hunyuan-image",
       "sourceId": "hunyuan-research",
       "candidateDay": "2026-12-17",
-      "reason": "canonical-release-auto-confirmed"
+      "reason": "canonical-release-already-verified"
     },
     {
       "sourceUpdateId": "278520a79760031305",
@@ -218,14 +192,14 @@
       "modelFamilyId": "kimi",
       "sourceId": "kimi-official-blog",
       "candidateDay": "2026-12-22",
-      "reason": "canonical-release-auto-confirmed"
+      "reason": "canonical-release-already-verified"
     },
     {
       "sourceUpdateId": "5efa2910ecd951efff",
       "modelFamilyId": "gemini-live",
       "sourceId": "google-official-feed",
       "candidateDay": "2026-12-16",
-      "reason": "canonical-release-auto-confirmed"
+      "reason": "canonical-release-already-verified"
     },
     {
       "sourceUpdateId": "60a80a6b223a8a7df7",
@@ -372,7 +346,7 @@
       "modelFamilyId": "eleven-dubbing",
       "sourceId": "elevenlabs-official-rss",
       "candidateDay": "2026-12-15",
-      "reason": "canonical-release-auto-confirmed"
+      "reason": "canonical-release-already-verified"
     },
     {
       "sourceUpdateId": "b94ca56d3c3ea473fd",
@@ -1317,7 +1291,7 @@
         "observedAt": "2026-12-22T04:19:13Z"
       },
       "sourceConfigHash": "6e3a8f6a01b705fb04a10761aa1b83b6452f9ef0b74425a2e20daeb30fadaef2",
-      "quarantineReason": null
+      "quarantineReason": "later-publisher-observation-conflict"
     },
     {
       "id": "b507ab512cf4432165115a0a1296baa88b81ecdc2680bfd3853a5797dcbde146",
@@ -1694,6 +1668,23 @@
       "quarantineReason": "later-publisher-observation-conflict"
     },
     {
+      "id": "ff337586e69619a76780b7835f999002c08617248f84493eb55f56b239a1a827",
+      "modelFamilyId": "gpt-live",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "994643a07b1826d457",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "modelName": "GPT-Live-1.2",
+        "publishedAt": "2026-12-18",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T04:24:00Z"
+      },
+      "sourceConfigHash": "6e3a8f6a01b705fb04a10761aa1b83b6452f9ef0b74425a2e20daeb30fadaef2",
+      "quarantineReason": null
+    },
+    {
       "id": "ff8a00e79c91fddf94c03d465b927cd6e686283a242a9725ff38c035aa519c76",
       "modelFamilyId": "gpt-live",
       "proof": {
@@ -1712,8 +1703,8 @@
     }
   ],
   "proofLedgerSummary": {
-    "records": 72,
-    "quarantined": 59,
+    "records": 73,
+    "quarantined": 60,
     "currentValidatedProofs": 11
   }
 }

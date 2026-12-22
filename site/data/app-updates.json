@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-22T04:19:42+00:00",
+  "checkedAt": "2026-12-22T04:24:40+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -6983,9 +6983,10 @@
       "lastSuccessAt": "2026-12-22T04:19:42+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T10:19:42.272439+00:00"
+      "nextAttemptAt": "2026-12-22T10:19:42.272439+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "kreatorflow-creator-news",
@@ -7070,9 +7071,10 @@
       "lastSuccessAt": "2026-12-22T04:19:42+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T06:19:42.272439+00:00"
+      "nextAttemptAt": "2026-12-22T06:19:42.272439+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "the-decoder-news",
@@ -7093,9 +7095,10 @@
       "lastSuccessAt": "2026-12-22T04:19:42+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T06:19:42.272439+00:00"
+      "nextAttemptAt": "2026-12-22T06:19:42.272439+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "qbitai-news",
@@ -7130,9 +7133,10 @@
       "lastSuccessAt": "2026-12-22T04:19:42+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T06:19:42.272439+00:00"
+      "nextAttemptAt": "2026-12-22T06:19:42.272439+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aibase-news",
@@ -7180,9 +7184,10 @@
       "lastSuccessAt": "2026-12-22T04:19:42+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T06:19:42.272439+00:00"
+      "nextAttemptAt": "2026-12-22T06:19:42.272439+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aibase-daily",
@@ -7203,9 +7208,10 @@
       "lastSuccessAt": "2026-12-21T22:03:25+00:00",
       "status": "probe-unavailable",
       "error": "ValueError: No configured list items matched; check selectors against the raw server response",
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 1,
-      "nextAttemptAt": "2026-12-22T05:19:42.272439+00:00"
+      "nextAttemptAt": "2026-12-22T05:19:42.272439+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "ai-bot-daily-news",
@@ -7266,9 +7272,10 @@
       "lastSuccessAt": "2026-12-22T04:19:42+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T10:19:42.272439+00:00"
+      "nextAttemptAt": "2026-12-22T10:19:42.272439+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aiera-news",
@@ -7340,9 +7347,10 @@
       "lastSuccessAt": "2026-12-22T04:19:42+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T10:19:42.272439+00:00"
+      "nextAttemptAt": "2026-12-22T10:19:42.272439+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-codex-plugin",
@@ -11524,12 +11532,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-22T04:19:42+00:00",
       "lastSuccessAt": "2026-12-22T04:19:42+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T10:19:42.272439+00:00"
+      "nextAttemptAt": "2026-12-22T10:19:42.272439+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-cn",
@@ -11650,7 +11659,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-22T04:19:42+00:00",
+    "checkedAt": "2026-12-22T04:24:40+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -26263,7 +26272,7 @@
   ],
   "summary": {
     "configuredSources": 46,
-    "successfulThisRun": 8,
+    "successfulThisRun": 0,
     "baselineSources": 36,
     "listedModels": 0,
     "reviewedObservations": 39
@@ -26272,13 +26281,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 24,
+      "interval-cooldown": 33,
       "navigation-only": 5,
-      "read-failed": 1,
-      "read-success": 8,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 9,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -26287,7 +26294,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-22T04:20:53+00:00",
+    "checkedAt": "2026-12-22T04:27:25+00:00",
     "window": "7d",
     "sources": [
       {
@@ -26301,8 +26308,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-22T04:02:30+00:00",
-        "itemsValidatedAt": "2026-12-22T04:02:30+00:00",
+        "fetchedAt": "2026-12-22T04:23:58+00:00",
+        "itemsValidatedAt": "2026-12-22T04:23:58+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
