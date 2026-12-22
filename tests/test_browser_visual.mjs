@@ -78,7 +78,7 @@ try{
     const providerTop=await page.locator('[data-rank-source="higgsfield"]').evaluate(el=>el.getBoundingClientRect().top);
     const mediaTop=await page.locator('[data-rank-view="image"]').evaluate(el=>el.getBoundingClientRect().top);
     assert.ok(mediaTop<providerTop,'category tabs must appear before source tabs');
-    assert.match(await page.locator('.rank-principles').innerText(),/不混合分数/);
+    assert.match(await page.locator('.rank-principles').innerText(),/分数不能互相比/);
     const table=await page.locator('.rank-table:visible').evaluate(el=>({font:parseFloat(getComputedStyle(el).fontSize),header:getComputedStyle(el.querySelector('th')).position,numeric:getComputedStyle(el.querySelector('th:nth-child(3)')).textAlign}));
     assert.ok(table.font>=13);assert.equal(table.header,'sticky');assert.equal(table.numeric,'right');
     if(viewport.width<761){const fit=await page.locator('.rank-table:visible').evaluate(el=>({width:el.scrollWidth,container:el.parentElement.clientWidth}));assert.ok(fit.width<=fit.container+2,'mobile ranking table must fit without horizontal overflow');}
