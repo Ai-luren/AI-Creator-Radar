@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-22T04:24:40+00:00",
+  "checkedAt": "2026-12-22T05:03:29+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -8493,18 +8493,17 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T02:44:29+00:00",
-          "lastObservedAt": "2026-12-21T16:33:27+00:00",
+          "lastObservedAt": "2026-12-22T05:03:29+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-21T16:33:27+00:00",
-      "lastSuccessAt": "2026-12-21T16:33:27+00:00",
+      "checkedAt": "2026-12-22T05:03:29+00:00",
+      "lastSuccessAt": "2026-12-22T05:03:29+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T04:33:27.384428+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-22T17:03:29.061369+00:00"
     },
     {
       "id": "renoise-features",
@@ -11659,7 +11658,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-22T04:24:40+00:00",
+    "checkedAt": "2026-12-22T05:03:29+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -12686,14 +12685,46 @@
         "modelFamilyId": "gemini-live",
         "modelVersionId": "gemini-live-1",
         "publisherCalendarDay": "2026-12-16",
-        "queuedAt": "2026-12-22T04:19:42+00:00"
+        "queuedAt": "2026-12-22T04:19:42+00:00",
+        "lastAttemptAt": "2026-12-22T05:03:29+00:00",
+        "counts": {
+          "items": 11,
+          "wechatOriginalLinks": 0,
+          "otherOriginalLinks": 11,
+          "missingOriginalLinks": 0,
+          "exactTitleMatches": 3,
+          "hasNextCursor": false,
+          "selectedProductFeatures": 0,
+          "selectedModelIntegrations": 0,
+          "selectedCreatorSignals": 0,
+          "modelWatchBrandMentions": {
+            "Higgsfield": 0,
+            "LibTV": 0,
+            "TapNow": 0,
+            "OiiOii": 0,
+            "Flova": 0,
+            "即梦": 0,
+            "Dreamina": 0,
+            "Gemini": 1,
+            "Renoise": 0,
+            "Updream": 0,
+            "ShotLab": 0
+          }
+        },
+        "countsObservedAt": "2026-12-22T05:03:29+00:00",
+        "queryLaneVersion": 3,
+        "status": "observed",
+        "etag": "W/\"v1-items-e717555df833a356\"",
+        "lastSuccessAt": "2026-12-22T05:03:29+00:00",
+        "error": null,
+        "nextAttemptAt": "2026-12-22T17:03:29.061369+00:00"
       }
     ],
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-22T04:02:47+00:00",
-      "nextAttemptAt": "2026-12-22T04:27:47.824750+00:00"
+      "lastSuccessAt": "2026-12-22T05:03:29+00:00",
+      "nextAttemptAt": "2026-12-22T05:28:29.061369+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -12707,11 +12738,11 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-22T04:02:47+00:00",
-        "nextAttemptAt": "2026-12-22T04:27:47.824750+00:00"
+        "lastSuccessAt": "2026-12-22T05:03:29+00:00",
+        "nextAttemptAt": "2026-12-22T05:28:29.061369+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -26272,7 +26303,7 @@
   ],
   "summary": {
     "configuredSources": 46,
-    "successfulThisRun": 0,
+    "successfulThisRun": 1,
     "baselineSources": 36,
     "listedModels": 0,
     "reviewedObservations": 39
@@ -26281,11 +26312,12 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 33,
+      "interval-cooldown": 32,
       "navigation-only": 5,
+      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 0,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -26294,7 +26326,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-22T04:27:25+00:00",
+    "checkedAt": "2026-12-22T05:03:34+00:00",
     "window": "7d",
     "sources": [
       {
@@ -26308,8 +26340,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-22T04:23:58+00:00",
-        "itemsValidatedAt": "2026-12-22T04:23:58+00:00",
+        "fetchedAt": "2026-12-22T05:03:02+00:00",
+        "itemsValidatedAt": "2026-12-22T05:03:02+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
