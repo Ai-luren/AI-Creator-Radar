@@ -1,6 +1,6 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-22T06:32:15+00:00",
+  "checkedAt": "2026-12-22T06:35:06+00:00",
   "service": {
     "lastAttemptAt": "2026-12-22T03:20:26+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
@@ -576,7 +576,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:32:09+00:00",
+          "lastObservedAt": "2026-12-22T06:35:02+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -679,7 +679,7 @@
           "sourceId": "local-aihot-selected",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T05:47:42Z",
+          "lastObservedAt": "2026-12-22T06:35:02Z",
           "provenance": "existing-discovery"
         },
         {
@@ -689,7 +689,7 @@
           "sourceId": "local-aihot-selected",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T05:47:42Z",
+          "lastObservedAt": "2026-12-22T06:35:02Z",
           "provenance": "existing-discovery"
         },
         {
@@ -699,7 +699,7 @@
           "sourceId": "local-aihot-selected",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T05:47:42Z",
+          "lastObservedAt": "2026-12-22T06:35:02Z",
           "provenance": "existing-discovery"
         }
       ],
@@ -1071,13 +1071,26 @@
         "5e0f874b2232cefdab23",
         "7273cdda44042837ef6e",
         "821658a092e21ea310d7",
-        "cf325a5523ff0730301d"
+        "cf325a5523ff0730301d",
+        "task-40b55c35d5dfdec16fe05094dfadb5b1e57dbbb01dac4180b490485dee9705fd",
+        "task-77983a18c05005879e2725142e0eedc43e5f2627e1d30a047ad4c2932792bb92",
+        "task-c252157130a8b00ee47ebab340d0e480e58d093194567e06ec3d87b438d909c2"
       ],
       "firstDetectedAt": "2026-12-09T01:26:04Z",
       "priorityDay": "2026-12-09",
       "repositoryBacked": false,
       "active": true,
-      "localContext": []
+      "localContext": [
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://research.meta.ai/blog/muse-ember-1-1",
+          "sourceRecordId": "evidence-f9c8ca6cda4c59ef7fce856822d4745273d1d9815203cae4a9b564c8ab8bd2bc",
+          "assertedDate": "2026-12-08",
+          "originalVerificationAt": "2026-12-22",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        }
+      ]
     },
     {
       "id": "335c0955a07fccd9ec6bcbebd6a33f021d706e78fdf4d78c837c50f414c3038d",
@@ -1443,6 +1456,42 @@
       "localContext": []
     },
     {
+      "id": "443bf3608fd62db82e92a89f6dc2ef98ce6dedd9c1f5ac5b525628fbf6b522fb",
+      "query": "Gemini Transcribe 1",
+      "identity": {
+        "modelFamilyId": "gemini-transcribe",
+        "modelVersionId": "gemini-transcribe-1"
+      },
+      "originIds": [
+        "task-8ebb81fadcc5abd1bfc4526a4cbb3cda8ab2f4030b06d8fd7ed13ea4aa60cc2f"
+      ],
+      "firstDetectedAt": "2026-12-22T06:32:53+00:00",
+      "priorityDay": "2026-12-10",
+      "repositoryBacked": false,
+      "active": true,
+      "localContext": [
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+          "sourceRecordId": "evidence-a994e783386145cf818fada3bedab3fe0c0c4187597fbb3fb7ca3fa22304d38e",
+          "assertedDate": "2026-12-10",
+          "originalVerificationAt": "2026-12-22",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        },
+        {
+          "kind": "original-url-pointer",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "sourceRecordId": "56fcecc97a8241b79504",
+          "sourceId": "isitsota-releases",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-18T15:02:25+00:00",
+          "provenance": "existing-discovery"
+        }
+      ]
+    },
+    {
       "id": "47293ee1bddd83e0da4157e21ff57d8fdb9696c7cc81914c9dfc11e553fa4d39",
       "query": "Macaron V1.1 Venti",
       "identity": null,
@@ -1801,7 +1850,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:32:09+00:00",
+          "lastObservedAt": "2026-12-22T06:35:02+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2329,13 +2378,25 @@
         "1eff85d50479e4c84484",
         "21ce6608371a7448553a",
         "61dfd0787573b707211a",
-        "76b9d07d87f6b7f5e23c"
+        "76b9d07d87f6b7f5e23c",
+        "task-130d134d5b1135e5c18dc1c059f2be303e68987749f08d9b7de75cd2ac423585",
+        "task-8c52a54159f596440fdc129b4441c40428b79b6aa0935301dddd81bfbf074cfe"
       ],
       "firstDetectedAt": "2026-12-18T21:32:33Z",
       "priorityDay": "2026-12-19",
       "repositoryBacked": false,
       "active": true,
-      "localContext": []
+      "localContext": [
+        {
+          "kind": "catalog-release",
+          "sourceUrl": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "sourceRecordId": "evidence-3db4a9f09decd7e4241f51c685997cd1267846bf46b452fc9810f4d88f2b6f5f",
+          "assertedDate": "2026-12-18",
+          "originalVerificationAt": "2026-12-22",
+          "datePrecision": "day",
+          "provenance": "persisted-evidence"
+        }
+      ]
     },
     {
       "id": "7b93c6947ce0ee76ea42c8ca65c78c7b962f868943d084ea7befe1fb6586d16a",
@@ -2733,7 +2794,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:32:09+00:00",
+          "lastObservedAt": "2026-12-22T06:35:02+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2893,7 +2954,7 @@
           "sourceId": "hf-qwen",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:32:09+00:00",
+          "lastObservedAt": "2026-12-22T06:35:02+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3724,7 +3785,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:32:09+00:00",
+          "lastObservedAt": "2026-12-22T06:35:02+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -4342,25 +4403,25 @@
     }
   ],
   "summary": {
-    "activeTargets": 84,
-    "attemptedThisRun": 1,
+    "activeTargets": 85,
+    "attemptedThisRun": 0,
     "targetStates": {
-      "awaiting-search": 64,
+      "awaiting-search": 65,
       "index-unavailable": 19,
       "no-matching-index-results": 1
     },
     "priorityTargetCounts": {
       "latestThreeDays": 9,
       "remainingSevenDays": 16,
-      "outsideHotWindowOrUnknown": 59
+      "outsideHotWindowOrUnknown": 60
     },
     "broadDeferredForAggregators": 3,
     "broadDeadlineSeconds": 8,
-    "targetsWithLocalContext": 43,
-    "localContextRecords": 183,
+    "targetsWithLocalContext": 46,
+    "localContextRecords": 187,
     "officialCandidates": 3,
     "indexReports": 0,
-    "aipickAttemptedThisRun": 1,
+    "aipickAttemptedThisRun": 0,
     "aipickLastSuccessAt": "2026-12-22T06:32:15+00:00",
     "aipickError": null,
     "aipickPointers": 3,
