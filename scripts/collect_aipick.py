@@ -13,10 +13,15 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+try:
+    from scripts.aggregator_pages import week_items
+except ModuleNotFoundError:
+    from aggregator_pages import week_items
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "site" / "data" / "aipick-data.json"
 ENDPOINTS = {
-    "items": "https://aipick.news/api/v1/items?mode=selected&window=7d&limit=30",
+    "items": "https://aipick.news/api/v1/items?mode=selected&window=7d&limit=100",
     "hotTopics": "https://aipick.news/api/v1/hot-topics",
 }
 
@@ -83,6 +88,8 @@ def collect(dry_run: bool = False) -> dict:
         "etags": dict(etags),
         "items": previous.get("items", []),
         "hotTopics": previous.get("hotTopics", []),
+        "requestUrl": ENDPOINTS["items"],
+        "lastFullSweepAt": previous.get("lastFullSweepAt"),
         "itemsValidatedAt": previous.get("itemsValidatedAt") or previous.get("fetchedAt"),
         "hotTopicsValidatedAt": previous.get("hotTopicsValidatedAt") or previous.get("fetchedAt"),
         "unchanged": [],
@@ -91,7 +98,9 @@ def collect(dry_run: bool = False) -> dict:
     for key, url in ENDPOINTS.items():
         try:
             has_snapshot = isinstance(previous.get(key), list)
-            data, etag, unchanged = request_json(url, etags.get(key, "") if has_snapshot else "")
+            # A stored validator belongs to the page size it was read with.
+            same_url = key != "items" or previous.get("requestUrl", url) == url
+            data, etag, unchanged = request_json(url, etags.get(key, "") if has_snapshot and same_url else "")
             if unchanged:
                 if not has_snapshot:
                     raise ValueError("304 without existing snapshot")
@@ -99,7 +108,11 @@ def collect(dry_run: bool = False) -> dict:
                 payload[key + "ValidatedAt"] = checked
                 continue
             if key == "items":
-                payload["items"] = data["items"]
+                payload["items"], payload["lastFullSweepAt"], page_error = week_items(
+                    data, previous.get("items"), previous.get("lastFullSweepAt"), url,
+                    lambda later: request_json(later)[0])
+                if page_error:
+                    print("AIPick warning:", page_error)
             else:
                 payload["hotTopics"] = data["items"]
             payload["etags"][key] = etag

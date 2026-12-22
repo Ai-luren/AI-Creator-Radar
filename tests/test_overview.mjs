@@ -2184,6 +2184,16 @@ test('brief page groups competitors by kind, keeps undated finds apart and keeps
  assert.doesNotMatch(news,/数学证明|芯片融资|重置额度/);assert.match(out,/data-view="follow"/);
 });
 
+test('brief news groups reports about one model version under its launch report',async()=>{
+ const {run,node}=setup({query:'',now:'2026-12-22T05:00:00Z'});await run('loadData()');
+ const n=(id,title,h,category='ai-models')=>({id,category,title,publishedAt:'2026-12-22T0'+h+':00:00Z',links:{original:'https://a.example/'+id}});
+ run('state.aihot.items='+JSON.stringify([n('1','Claude Opus 5.6 登顶智能指数',4),n('2','Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6',1),n('3','AWS 上线 Claude Sonnet 5.6',3),n('4','Kimi 发布 K3.2 Flash',2),n('5','演示自动回复视频号评论区',2,'tip')])+';state.aipick={};state.juyaDaily={};render()');
+ const out=node('content').innerHTML,news=out.slice(out.indexOf('<h2>资讯'));
+ assert.match(out,/资讯 2</);assert.match(news,/<summary><b>模型<\/b><span>Anthropic 发布 Claude Opus 5\.6 和 Sonnet 5\.6<\/span><small>AIHOT · 相关 3 条<\/small>/);
+ for(const id of ['1','2','3','4'])assert.match(news,new RegExp('href="https://a\\.example/'+id+'"'));
+ assert.doesNotMatch(news,/视频号/);
+});
+
 test('official workflow guides remain visible without inventing model records',async()=>{
  const {run}=setup();await run('loadAllForTests()');
  const page=(category,type)=>run("state.practiceCategory='"+category+"';state.modelPracticeType='"+type+"';modelPracticePage()");

@@ -387,7 +387,7 @@ function followEvents(app,release,days,now){
   if(!d)return kept.push(x);if(!d.t)d.t=x.t;if((x.note||'').length>(d.note||'').length){d.note=x.note;d.url=x.url}if(!d.note)d.note=x.note});
  return kept.sort(function(a,b){return b.day.localeCompare(a.day)});
 }
-var briefNewsRe=/视频|图像|图片|生图|绘画|音频|音乐|歌曲|配音|tts|音效|播客|动画|动漫|漫剧|短剧|影视|电影|剪辑|镜头|特效|3D|数字人|海报|创作|video|image|audio|music|voice|film|anime|seedance|seedream|kling|可灵|veo|sora|runway|hailuo|海螺|vidu|pixverse|即梦|midjourney|flux|banana|imagen|suno|eleven|lyria|higgsfield|tapnow|libtv|oiioii|flova|happywan|magi/i;
+var briefNewsRe=/视频(?!号)|图像|图片|生图|绘画|音频|音乐|歌曲|配音|tts|音效|播客|动画|动漫|漫剧|短剧|影视|电影|剪辑|镜头|特效|3D|数字人|海报|创作|video|image|audio|music|voice|film|anime|seedance|seedream|kling|可灵|veo|sora|runway|hailuo|海螺|vidu|pixverse|即梦|midjourney|flux|banana|imagen|suno|eleven|lyria|higgsfield|tapnow|libtv|oiioii|flova|happywan|magi/i;
 function briefCut(s,n){s=String(s||'').trim();return s.length>n?s.slice(0,n-1)+'…':s}
 // One short plain-Chinese headline per competitor item; the long note stays behind a click.
 function briefTitle(x){

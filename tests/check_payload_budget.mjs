@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 export const OVERVIEW_FILES=['model-releases-30d.json','model-monitor-status.json','aihot-items.json','aihot-daily.json','juya-daily.json'];
 export const HTML_LIMIT=320*1024;
-export const OVERVIEW_LIMIT=256*1024;
+export const OVERVIEW_LIMIT=512*1024;
 export const CREATOR_LIMIT=260*1024;
 export const OPPORTUNITY_PAGE_LIMIT=120*1024;
 export function checkPayloadBudget(directory=root){
@@ -32,7 +32,7 @@ export function checkPayloadBudget(directory=root){
  const canonicalBytes=fs.existsSync(canonical)?fs.statSync(canonical).size:0;
  console.log('BUDGET HTML '+htmlBytes+' + CSS '+cssBytes+' + JS '+jsBytes+' / '+HTML_LIMIT+' bytes; overview JSON '+(overviewBytes+canonicalBytes)+' / '+OVERVIEW_LIMIT+' bytes');
  assert.ok(htmlBytes+cssBytes+jsBytes<=HTML_LIMIT,'HTML + CSS + JS exceeds 320 KiB; review initial payload growth');
- assert.ok(overviewBytes+canonicalBytes<=OVERVIEW_LIMIT,'overview snapshots exceed 256 KiB; review data growth');
+ assert.ok(overviewBytes+canonicalBytes<=OVERVIEW_LIMIT,'overview snapshots exceed 512 KiB; review data growth');
  const oppPath=path.join(directory,'site/opportunities.html');
  const oppBytes=fs.existsSync(oppPath)?fs.statSync(oppPath).size:0;
  if(oppBytes){const opp=fs.readFileSync(oppPath,'utf8');assert.ok(!/<script src=|<link rel="stylesheet"/.test(opp),'opportunities page must stay self-contained');assert.ok(oppBytes<=OPPORTUNITY_PAGE_LIMIT,'opportunities page exceeds 120 KiB')}

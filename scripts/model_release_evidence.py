@@ -30,6 +30,7 @@ NEW_NAMES = {
     "qwen-image": r"Qwen-Image \d+(?:\.\d+){0,2}",
     "midjourney": r"Midjourney V?\d+(?:\.\d+){0,2}",
     "suno": r"Suno V?\d+(?:\.\d+){0,2}",
+    "eleven-lipsync": r"Eleven Lipsync(?: v?\d+(?:\.\d+)*)?",
     "gemini-live": r"Gemini (?:\d+(?:\.\d+)* )?Live(?: Duplex| Translate)?(?: \d+(?:\.\d+)*)?",
 }
 STAGE_WARNING = re.compile(

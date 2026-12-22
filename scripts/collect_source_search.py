@@ -21,13 +21,13 @@ import urllib.request
 from urllib.parse import urlencode, urlsplit
 
 try:
-    from scripts.collect_models import SameHostRedirect, USER_AGENT, clean_text, non_release_title, write_json, access_retry_at
+    from scripts.collect_models import SameHostRedirect, USER_AGENT, clean_text, non_release_title, write_json, access_retry_at, retryable_source_error
     from scripts.collect_cross_platform import article_url, https_url
     from scripts.collect_model_intake import INTAKE_SNAPSHOTS, candidate_name
     from scripts.collect_release_recall import url_key
     from scripts.event_identity import identify, model_index
 except ModuleNotFoundError:
-    from collect_models import SameHostRedirect, USER_AGENT, clean_text, non_release_title, write_json, access_retry_at
+    from collect_models import SameHostRedirect, USER_AGENT, clean_text, non_release_title, write_json, access_retry_at, retryable_source_error
     from collect_cross_platform import article_url, https_url
     from collect_model_intake import INTAKE_SNAPSHOTS, candidate_name
     from collect_release_recall import url_key
@@ -536,7 +536,9 @@ def search(families, discovery, reconciliation, product_state, previous, allowed
                 raise ValueError("Unexpected aggregate 304")
         except (OSError,ValueError,TypeError) as exc:
             failures=int(provider_state.get("consecutiveFailures",0))+1
-            delay=access_retry_at(exc,now,now+timedelta(hours=min(48,6*2**min(failures-1,3))))
+            # A server error or timeout clears by itself; only refusals earn the long back-off.
+            wait=timedelta(minutes=min(180,30*2**min(failures-1,3))) if retryable_source_error(str(exc)) else timedelta(hours=min(48,6*2**min(failures-1,3)))
+            delay=access_retry_at(exc,now,now+wait)
             provider_state.update(lastAttemptAt=checked,error=f"{type(exc).__name__}: {str(exc)[:160]}",
                                   consecutiveFailures=failures,nextAttemptAt=delay.isoformat())
             target.update({prefix+"Status":"index-unavailable",prefix+"NextAttemptAt":delay.isoformat()})

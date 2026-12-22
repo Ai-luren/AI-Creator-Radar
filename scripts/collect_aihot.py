@@ -13,9 +13,14 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+try:
+    from scripts.aggregator_pages import week_items
+except ModuleNotFoundError:
+    from aggregator_pages import week_items
+
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "site" / "data" / "aihot-items.json"
-API_URL = "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30"
+API_URL = "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100"
 ACTOR = "0b482b0d-92b0-493c-8b24-5cac9f005987"
 
 
@@ -43,6 +48,19 @@ def atomic_write(payload: dict) -> None:
         raise
 
 
+def fetch_later_page(url: str) -> dict:
+    request = urllib.request.Request(url, headers={
+        "Accept": "application/json",
+        "Accept-Encoding": "gzip",
+        "User-Agent": f"aihot-api/2.0.0 aihot-actor/{ACTOR}",
+    })
+    with urllib.request.urlopen(request, timeout=20) as response:
+        body = response.read()
+        if response.headers.get("Content-Encoding", "").lower() == "gzip":
+            body = gzip.decompress(body)
+    return json.loads(body.decode("utf-8"))
+
+
 def collect(dry_run: bool = False) -> tuple[int, bool]:
     previous = read_existing()
     headers = {
@@ -63,6 +81,10 @@ def collect(dry_run: bool = False) -> tuple[int, bool]:
             data = json.loads(body.decode("utf-8"))
             if not isinstance(data, dict) or not isinstance(data.get("items"), list):
                 raise ValueError("AIHOT response is missing an items array")
+            items, swept, page_error = week_items(
+                data, previous.get("items"), previous.get("lastFullSweepAt"), API_URL, fetch_later_page)
+            if page_error:
+                print("AIHOT warning:", page_error)
             payload = {
                 "source": "AIHOT",
                 "sourceUrl": "https://aihot.news",
@@ -73,7 +95,8 @@ def collect(dry_run: bool = False) -> tuple[int, bool]:
                 "etag": response.headers.get("ETag", ""),
                 "schemaVersion": data.get("schemaVersion"),
                 "page": data.get("page", {}),
-                "items": data["items"],
+                "lastFullSweepAt": swept,
+                "items": items,
             }
     except urllib.error.HTTPError as error:
         if error.code != 304:
