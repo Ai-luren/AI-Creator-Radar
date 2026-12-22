@@ -6,13 +6,105 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-22T19:02:32+00:00",
-  "checkedAt": "2026-12-22T19:02:32+00:00",
+  "fetchedAt": "2026-12-22T19:47:34+00:00",
+  "checkedAt": "2026-12-22T19:47:34+00:00",
   "etags": {
-    "items": "W/\"v1-items-20c435bc9dfc1a46\"",
-    "hotTopics": "W/\"v1-hot-d3a928e95dd2ca1a\""
+    "items": "W/\"v1-items-32c5a7c2432a8035\"",
+    "hotTopics": "W/\"v1-hot-72e07bc322a988b7\""
   },
   "items": [
+    {
+      "id": "vm36utjasegzt1fhauzky9ezc",
+      "title": "AWS 与 SAP 如何用 Amazon Nova Forge 后训练 Amazon Nova 2 Lite 适配 ABAP 与专有企业代码",
+      "originalTitle": "How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge",
+      "summary": "AWS 与 SAP 联合对 Amazon Nova 2 Lite 做继续预训练（CPT）加监督微调（SFT），在 SAP Ariba 专有代码评测集上把平均 CodeBLEU 从 0.362 提升到 0.643，LLM 评审通过率从 10% 提升到 35%。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/vm36utjasegzt1fhauzky9ezc",
+        "original": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/"
+      },
+      "publishedAt": "2026-12-22T19:42:53.000Z",
+      "discoveredAt": "2026-12-22T19:47:27.681Z",
+      "category": "paper",
+      "score": 60,
+      "selected": true,
+      "reason": "研发负责人可用 SAP 的 ABAP 评测案例，演示如何按失败类型区分缺知识、缺上下文和推理不足，再决定补训练数据还是补检索。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/vm36utjasegzt1fhauzky9ezc"
+      }
+    },
+    {
+      "id": "au7r1iyod7oystn2ooh03p3sm",
+      "title": "Baseten 分享如何为销售与交付团队构建事件驱动的内部 Agent",
+      "originalTitle": "How we build (and build for) internal agents at Baseten",
+      "summary": "Baseten 介绍其为销售和前置部署工程团队构建的内部 Agent 系统，覆盖销售与客户全生命周期，用于跟踪项目、呈现遥测数据和规划新功能。",
+      "source": {
+        "name": "Baseten 工程博客"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/au7r1iyod7oystn2ooh03p3sm",
+        "original": "https://www.baseten.co/blog/how-we-build-and-build-for-internal-agents-at-baseten/"
+      },
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "discoveredAt": "2026-12-22T19:20:59.299Z",
+      "category": "tip",
+      "score": 64,
+      "selected": true,
+      "reason": "销售与交付负责人可用模拟客户时间线演示如何把 Slack 与工单信息汇总成事件流，再核对日报里的待办和健康分能否回溯到原始记录。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/au7r1iyod7oystn2ooh03p3sm"
+      }
+    },
+    {
+      "id": "pksc4yhwh6m8ou4tliu5sds9l",
+      "title": "Mastra Gateway 推出零数据留存功能",
+      "originalTitle": "Introducing Zero Data Retention for Mastra Gateway",
+      "summary": "Mastra Gateway 现可启用零数据留存（ZDR），请求只会路由到在请求结束后不留存提示词或响应的供应商。该设置可按组织内全部密钥或单个密钥开启，覆盖 chat completions、responses 和 messages，embeddings、图像、音频、视频与 reranking 请求目前会被拒绝。",
+      "source": {
+        "name": "Mastra Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/pksc4yhwh6m8ou4tliu5sds9l",
+        "original": "https://mastra.ai/blog/introducing-zero-data-retention-for-mastra-gateway"
+      },
+      "publishedAt": "2026-12-22T00:00:00.000Z",
+      "discoveredAt": "2026-12-22T19:18:26.124Z",
+      "category": "ai-products",
+      "score": 62,
+      "selected": true,
+      "reason": "合规负责人可用模拟客户对话数据演示开启 Mastra Gateway 零数据留存后，请求只路由到不留存提示词与响应的供应商，并核对 403 报错提示。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/pksc4yhwh6m8ou4tliu5sds9l"
+      }
+    },
+    {
+      "id": "cv1n3u9k7wfqvl6qyb3hk9ck2",
+      "title": "OpenAI 更新 ChatGPT for Financial Services，新增公司筛选器与财务搜索索引",
+      "originalTitle": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "summary": "OpenAI 更新 ChatGPT for Financial Services，新增 Company Screeners 和更精准的财务搜索，帮助投资者筛选符合投资标准的公司并理解业绩驱动因素。",
+      "source": {
+        "name": "OpenAI News"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/cv1n3u9k7wfqvl6qyb3hk9ck2",
+        "original": "https://openai.com/index/chatgpt-financial-services-updates"
+      },
+      "publishedAt": "2026-12-22T19:00:00.000Z",
+      "discoveredAt": "2026-12-22T19:10:26.812Z",
+      "category": "ai-products",
+      "score": 74,
+      "selected": true,
+      "reason": "投研团队可用模拟财报脚注演示 ChatGPT 财务搜索如何找出再融资披露，再核对公司筛选器给出的候选名单是否符合投资标准。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/cv1n3u9k7wfqvl6qyb3hk9ck2"
+      }
+    },
     {
       "id": "ydssbmo2z655ghfro7a6lzyi9",
       "title": "AWS 推出 migrating-evaluators-to-agentcore 技能，自动迁移自定义评估器到 Amazon Bedrock AgentCore",
@@ -4154,29 +4246,6 @@
       }
     },
     {
-      "id": "cttvaul9i24skvjw6hoi4wtpq",
-      "title": "Claude Desktop 第三方推理版新增记忆关闭开关",
-      "originalTitle": "Memory controls for Claude Desktop on third-party (3P)",
-      "summary": "Claude Desktop 第三方推理版的管理员现在可以通过在 disabledBuiltinTools 中加入 mcp__memory，关闭 Code 之外的 Claude 记忆功能。该设置适用于 19.9903.0 及以后版本；若此前已用该条目屏蔽名为 memory 的 MCP 服务器，现在也会同时关闭 Code 之外的记忆。",
-      "source": {
-        "name": "Claude · 发布说明"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/cttvaul9i24skvjw6hoi4wtpq",
-        "original": "https://claude.com/changelog/desktop-turn-off-memory"
-      },
-      "publishedAt": "2026-12-15T18:20:08.000Z",
-      "discoveredAt": "2026-12-16T08:46:07.145Z",
-      "category": "ai-products",
-      "score": 60,
-      "selected": true,
-      "reason": "IT 管理员可用模拟配置演示在第三方推理的 Claude Desktop 中把 mcp__memory 加入 disabledBuiltinTools，核对 Code 之外的记忆是否关闭。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/cttvaul9i24skvjw6hoi4wtpq"
-      }
-    },
-    {
       "id": "ymzu2uunjvqni1c303zbtrkal",
       "title": "GitHub Copilot 按需密钥扫描扩展至 VS Code Chat",
       "originalTitle": "On-demand secret scanning expands to VS Code Chat",
@@ -4292,98 +4361,6 @@
       }
     },
     {
-      "id": "gpq5wwru46bd6hrtbcfhvibyi",
-      "title": "Amazon Bedrock AgentCore Policy 新增 Guardrails 内容处置效果",
-      "originalTitle": "Introducing support for new effects with Amazon Bedrock Guardrails in Amazon Bedrock AgentCore Policy authoring",
-      "summary": "Amazon Bedrock AgentCore 的 Policy Authoring 新增四种由 Amazon Bedrock Guardrails 驱动的效果，可对模型输入输出和工具返回做脱敏、整段扣留或中断流式响应。团队可用自然语言描述规则，由服务翻译成 Dogwood 策略，经审阅后部署并由 Dogwood monitor 在运行时执行。",
-      "source": {
-        "name": "AWS Machine Learning Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/gpq5wwru46bd6hrtbcfhvibyi",
-        "original": "https://aws.amazon.com/blogs/machine-learning/introducing-support-for-new-effects-with-amazon-bedrock-guardrails-in-amazon-bedrock-agentcore-policy-authoring/"
-      },
-      "publishedAt": "2026-12-15T19:38:01.000Z",
-      "discoveredAt": "2026-12-15T19:49:32.289Z",
-      "category": "ai-products",
-      "score": 71,
-      "selected": true,
-      "reason": "安全负责人可用模拟银行客服 Agent 的对话与工具返回，演示自然语言规则如何生成 Dogwood 策略并核对脱敏、拦截和中断的差异。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/gpq5wwru46bd6hrtbcfhvibyi"
-      }
-    },
-    {
-      "id": "km82jilpdnc4knnphenk5tnio",
-      "title": "用 Amazon SageMaker AI 在线模型监控检测、对比并改进生成式 AI 模型",
-      "originalTitle": "Monitor, compare, and improve models with generative AI online model monitoring in SageMaker AI optimizer",
-      "summary": "Amazon SageMaker AI 的生成式 AI 在线模型监控可按最短 5 分钟一次的频率抽样线上请求与响应，用内置 LLM 裁判、自定义提示词或 Lambda 评分器打分，并把通过率写入 CloudWatch 供告警。",
-      "source": {
-        "name": "AWS Machine Learning Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/km82jilpdnc4knnphenk5tnio",
-        "original": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/"
-      },
-      "publishedAt": "2026-12-15T19:22:56.000Z",
-      "discoveredAt": "2026-12-15T19:27:32.292Z",
-      "category": "tip",
-      "score": 78,
-      "selected": true,
-      "reason": "运维负责人可用模拟检索故障演示 SageMaker 在线监控如何在一个 5 分钟窗口内发现回答通过率下滑，再从抓取的请求里核对上下文是否被截断。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/km82jilpdnc4knnphenk5tnio"
-      }
-    },
-    {
-      "id": "jckms76oyndkn5sqtwyaaj0i9",
-      "title": "OpenAI 提出动态怪异机器编程，GPT‑6 Cyber 在 NGINX HTTP/2 漏洞测试中每次实现代码执行",
-      "originalTitle": "Dynamic Weird Machine Programming",
-      "summary": "OpenAI 提出动态怪异机器编程，让模型在漏洞利用运行过程中根据目标实时堆内存状态决定下一步动作。在 Rocky Linux 高负载测试服务器上，使用 GPT‑6 Cyber 的智能体式利用每次运行都实现代码执行，而硬编码利用在观察到的每次运行中都失败。",
-      "source": {
-        "name": "OpenAI News"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/jckms76oyndkn5sqtwyaaj0i9",
-        "original": "https://openai.com/index/dynamic-weird-machine-programming"
-      },
-      "publishedAt": "2026-12-15T18:00:00.000Z",
-      "discoveredAt": "2026-12-15T18:19:00.886Z",
-      "category": "paper",
-      "score": 67,
-      "selected": true,
-      "reason": "安全负责人可用模拟漏洞清单演示让模型在测试环境复现利用并记录成功率，再据此重排修复优先级。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/jckms76oyndkn5sqtwyaaj0i9"
-      }
-    },
-    {
-      "id": "x6591uiz51f9q67mofj5ykcdb",
-      "title": "TikTok 创作者列出 ChatGPT 中需检查的四处隐私数据位置",
-      "originalTitle": "If you've ever told ChatGPT something private, check these 4 places 👇 Memories, shared chats, Library + connected apps, and \"Improve the model for everyone.\" Deleting your account is a separate step. Comment privacy #ChatGPT #AIprivacy #TechTips #womeninai #luxuryai",
-      "summary": "TikTok 创作者 Jessica 在视频中列出 ChatGPT 存放数据的四个位置，建议逐一检查：设置中的个性化记忆、已共享的对话、Library 与已连接应用，以及 Improve the model for everyone 开关。她提醒归档只会隐藏对话，删除才能移除，保存的文件在对话删除后仍可能保留，若要全部清除还需单独注销账号。",
-      "source": {
-        "name": "TikTok · 搜「chatgpt」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/x6591uiz51f9q67mofj5ykcdb",
-        "original": "https://www.tiktok.com/@champagneluxlife/video/7719596159660018975"
-      },
-      "publishedAt": "2026-12-15T18:16:09.000Z",
-      "discoveredAt": "2026-12-21T04:53:25.005Z",
-      "category": "tip",
-      "score": 55,
-      "selected": true,
-      "reason": "行政或法务人员可对照 ChatGPT 设置逐项演示清理记忆、共享对话、Library 与已连接应用，并说明关闭模型改进开关和注销账号是不同步骤。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/x6591uiz51f9q67mofj5ykcdb"
-      }
-    },
-    {
       "id": "k16056ccksk0we5vqtbzpmee5",
       "title": "豆包工作安装 Harness-Anything 技能后自动生成 Excel 表格",
       "originalTitle": "豆包生成Excel表格，做表的苦我是受够了 电脑版豆包，切换到豆包工作发送：帮我安装GitHub上的yb2460/Harness-Anything技能。安装好之后，在技能里选择刚安装好的Cli-Anything-Wps，输入你想实现的需求，把参考数据拖进去，然后直接发送给豆包。它就会自动打开excel表帮我们制作了！ #Excel#wps #office#豆包工作 #自从我开始用豆包工作",
@@ -4404,29 +4381,6 @@
       "attribution": {
         "name": "AIPick",
         "url": "https://aipick.news/items/k16056ccksk0we5vqtbzpmee5"
-      }
-    },
-    {
-      "id": "sscuuflwuagwtie4iklz2q5t5",
-      "title": "NVIDIA 发布 Kumo-Labs TLP 表格语言预测模型，将表格上下文学习引入 LLM",
-      "originalTitle": "NVIDIA Kumo-Labs Tabular Language Prediction Model Brings Tabular In-Context Learning to LLMs",
-      "summary": "NVIDIA 发布 Kumo-Labs Tabular Language Prediction（TLP）模型，把表格作为 LLM 的新输入模态，结合表格描述与列说明进行预测。",
-      "source": {
-        "name": "Hugging Face Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/sscuuflwuagwtie4iklz2q5t5",
-        "original": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"
-      },
-      "publishedAt": "2026-12-15T18:00:53.000Z",
-      "discoveredAt": "2026-12-15T18:04:00.801Z",
-      "category": "ai-models",
-      "score": 62,
-      "selected": true,
-      "reason": "数据团队可用同一张业务表对比只给表格与补充字段说明两种提示，观察少量标注行下分类结果和所需示例行数的差异。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/sscuuflwuagwtie4iklz2q5t5"
       }
     }
   ],
@@ -4588,6 +4542,51 @@
     },
     {
       "rank": 7,
+      "id": "nxmjd7oei8rghhgbnvueavgif",
+      "storyPublicId": "f7c27570-897a-4e9f-8213-ea3913cda349",
+      "title": "字节发布 Seedance 2.6 并上线即梦，实测表现存疑",
+      "source": {
+        "name": "抖音 · 话题 #Seedance"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/nxmjd7oei8rghhgbnvueavgif",
+        "original": "https://www.douyin.com/video/7721677099441949962",
+        "story": "https://aipick.news/story/f7c27570-897a-4e9f-8213-ea3913cda349"
+      },
+      "sourceCount": 4,
+      "signalCount": 0,
+      "participantCount": 4,
+      "sourceNames": [
+        "抖音 · 话题 #即梦AI",
+        "抖音 · 话题 #Seedance",
+        "TikTok · 搜「ai tools」"
+      ],
+      "latestAt": "2026-12-22T15:21:46.000Z"
+    },
+    {
+      "rank": 8,
+      "id": "trlha2sgayw2nsqe00in09hnu",
+      "storyPublicId": "b400e3bd-2f86-4fc8-ac5f-d74583b3f5f3",
+      "title": "即梦 Seedance 2.6 Flash 体验与多款视频模型上线",
+      "source": {
+        "name": "抖音 · 话题 #Seedance"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/trlha2sgayw2nsqe00in09hnu",
+        "original": "https://www.douyin.com/video/7721640779178042873",
+        "story": "https://aipick.news/story/b400e3bd-2f86-4fc8-ac5f-d74583b3f5f3"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "抖音 · 话题 #即梦AI",
+        "抖音 · 话题 #Seedance"
+      ],
+      "latestAt": "2026-12-22T11:54:00.000Z"
+    },
+    {
+      "rank": 9,
       "id": "js5tonc8mhxbyf92oe419tkhj",
       "storyPublicId": "8a975132-d86a-4c3e-aa6c-bbba9945edab",
       "title": "Google删除承认AI搜索减少点击的文章并致歉",
@@ -4610,7 +4609,7 @@
       "latestAt": "2026-12-22T13:27:18.000Z"
     },
     {
-      "rank": 8,
+      "rank": 10,
       "id": "chcj8v8r4wg5v50pwjzhh25rm",
       "storyPublicId": "0d5b8270-20af-4991-918a-92bda2e20bdf",
       "title": "Anthropic推出Claude Opus 5.6与Sonnet 5.6",
@@ -4630,60 +4629,12 @@
         "公众号 · 智东西"
       ],
       "latestAt": "2026-12-22T15:50:58.000Z"
-    },
-    {
-      "rank": 9,
-      "id": "lfns5pe3rbwxf0760fvhnb295",
-      "storyPublicId": "328a99e7-8aa6-4b1e-a33b-cc03147b2415",
-      "title": "自变量发布首款原生搭载WALL-B的服务机器人椰仔",
-      "source": {
-        "name": "公众号 · APPSO"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/lfns5pe3rbwxf0760fvhnb295",
-        "original": "http://mp.weixin.qq.com/s?__biz=MjM5MjAyNDUyMA==&mid=2651122926&idx=1&sn=fb4613b155ab82c7a62eea839953e84e&chksm=bcf6f3f2097a190126ef4912e71d9a9775a372c898292991457d540bdf1a629d2cff83279287&scene=126&sessionid=0",
-        "story": "https://aipick.news/story/328a99e7-8aa6-4b1e-a33b-cc03147b2415"
-      },
-      "sourceCount": 2,
-      "signalCount": 0,
-      "participantCount": 2,
-      "sourceNames": [
-        "量子位",
-        "公众号 · APPSO"
-      ],
-      "latestAt": "2026-12-22T11:40:54.000Z"
-    },
-    {
-      "rank": 10,
-      "id": "nasajqjitotq5ewh42h9c193d",
-      "storyPublicId": "7b170ad4-ca15-4fab-b5a8-814f0e71eb10",
-      "title": "Claude Opus 5.6 与 Sonnet 5.6 上线 Copilot，API 多项破坏性变更",
-      "source": {
-        "name": "GitHub Copilot · 团队功能更新"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/nasajqjitotq5ewh42h9c193d",
-        "original": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
-        "story": "https://aipick.news/story/7b170ad4-ca15-4fab-b5a8-814f0e71eb10"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "GitHub Copilot · 团队功能更新",
-        "Claude · 发布说明",
-        "Artificial Analysis 原创评测"
-      ],
-      "latestAt": "2026-12-21T22:00:36.000Z"
     }
   ],
   "requestUrl": "https://aipick.news/api/v1/items?mode=selected&window=7d&limit=100",
   "lastFullSweepAt": "2026-12-22T12:06:20+00:00",
-  "itemsValidatedAt": "2026-12-22T19:02:32+00:00",
-  "hotTopicsValidatedAt": "2026-12-22T19:02:32+00:00",
-  "unchanged": [
-    "items",
-    "hotTopics"
-  ],
+  "itemsValidatedAt": "2026-12-22T19:47:34+00:00",
+  "hotTopicsValidatedAt": "2026-12-22T19:47:34+00:00",
+  "unchanged": [],
   "errors": []
 }
