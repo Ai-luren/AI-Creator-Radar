@@ -7,15 +7,90 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=30",
-  "fetchedAt": "2026-12-22T00:47:44+00:00",
-  "etag": "W/\"v1-items-3061848ad21acc37\"",
+  "fetchedAt": "2026-12-22T02:18:02+00:00",
+  "etag": "W/\"v1-items-00d260c7a3a0f4a3\"",
   "schemaVersion": 1,
   "page": {
     "count": 30,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3ODI2MTQwMzMxLCJpIjoibDl3dmRoNTl5aWVjOHFvM3Ayc3lnbGo4ZiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3ODYxODQ0NzI3LCJpIjoicWtocnJ5aWRtYzZsNjN1ajh3a2xiYnFrYSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "items": [
+    {
+      "id": "r7esqa8l2ajp38b7t1g75e2os",
+      "title": "Moonshot AI 发布 Kimi K3.2 Flash，主打速度与成本效率",
+      "originalTitle": "Kimi K3.2 Flash",
+      "summary": "Moonshot AI 发布 Kimi K3.2 Flash，定位更快、更便宜的日常模型，支持 1M 上下文窗口和图像、视频输入，今日起在 Kimi.com、Kimi Work、Kimi Code 和 Kimi app 上线，API 和权重将在未来几周开放。",
+      "source": {
+        "name": "Moonshot AI：Kimi Blog"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/r7esqa8l2ajp38b7t1g75e2os",
+        "original": "https://www.kimi.com/blog/kimi-k3-2-flash"
+      },
+      "publishedAt": "2026-12-20T16:00:00.000Z",
+      "discoveredAt": "2026-12-22T02:05:05.845Z",
+      "category": "ai-models",
+      "score": 72,
+      "selected": true,
+      "reason": "官方给出定价、上下文长度、芯片适配与已知局限，读者可以据此判断它适合哪些高并发日常场景。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/r7esqa8l2ajp38b7t1g75e2os"
+      },
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "kimi",
+          "matchedName": "Kimi K3"
+        }
+      ]
+    },
+    {
+      "id": "e11ipr2mv8rr2n230lvbmi675",
+      "title": "Pluto Security 发现 Cursor 等多款 AI IDE 存在打开文件夹即可触发的零点击 RCE 风险",
+      "originalTitle": "Cursor, Antigravity and Positron vulnerable to zero-click RCE on folder open",
+      "summary": "Pluto Security 发文指出，基于 VS Code 的多款 AI IDE 未及时合入微软 2026 年 11 月 10 日修复的 Restricted Mode 漏洞 CVE-2026-70094，打开不受信任文件夹即可在信任提示出现前运行攻击者代码。",
+      "source": {
+        "name": "Hacker News：AI 热帖"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/e11ipr2mv8rr2n230lvbmi675",
+        "original": "https://pluto.security/blog/ai-ides-zero-click-rce/"
+      },
+      "publishedAt": "2026-12-21T14:37:22.000Z",
+      "discoveredAt": "2026-12-22T01:54:06.139Z",
+      "category": "industry",
+      "score": 85,
+      "selected": true,
+      "reason": "研究方实测五款基于 VS Code 的 AI IDE 对已修复漏洞的跟进情况，并给出开发者和安全团队在补丁到位前的具体自查方法。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/e11ipr2mv8rr2n230lvbmi675"
+      }
+    },
+    {
+      "id": "zfzwxfa91mgzw3tn66ojfjojc",
+      "title": "Cognition 实测 Claude Opus 5.6 以 57.6% 居 FrontierCode 2.0 编码榜首",
+      "originalTitle": "Claude Opus 5.6 is the best coding model we’ve ever measured, and it isn’t close. It scores 57.6% on FrontierCode 2.0, 7.4 points ahead o...",
+      "summary": "Cognition 发布 FrontierCode 2.0 基准结果，Claude Opus 5.6 得分 57.6%，领先此前最高分 7.4 个百分点，称其为所测过的最强编码模型。Claude Sonnet 5.6 以 52.1% 刷新价格性能标准，两者现已在 Devin 中可用。",
+      "source": {
+        "name": "X：Cognition (@cognition)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/zfzwxfa91mgzw3tn66ojfjojc",
+        "original": "https://x.com/cognition/status/2135099163721240932"
+      },
+      "publishedAt": "2026-12-21T19:44:43.000Z",
+      "discoveredAt": "2026-12-22T01:37:54.696Z",
+      "category": "ai-models",
+      "score": 76,
+      "selected": true,
+      "reason": "第三方基准方给出 Claude Opus 5.6 与 Sonnet 5.6 的 FrontierCode 2.0 分数及价格性能对比，可用于评估编码模型选型。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/zfzwxfa91mgzw3tn66ojfjojc"
+      }
+    },
     {
       "id": "y5tu32lzs9o0ofsico32russx",
       "title": "Fireworks 评测 MiniMax M4：SII 前 10 中唯一开源模型，单任务成本约为次低模型一半",
@@ -673,100 +748,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/qkhrryidmc6l63uj8wklbbqka"
       }
-    },
-    {
-      "id": "vpatkjl9gff4i2xecwhwxofqz",
-      "title": "OpenAI 发布 GPT-Ada 系统卡附录：生化与网络安全评测及监控分析",
-      "originalTitle": "Addendum to GPT-6.3 Astra System Card: GPT-Ada",
-      "summary": "OpenAI 发布 GPT-6.3 Astra 系统卡的 GPT-Ada 附录，说明该模型接受文本、图像和音频输入并生成文本。附录给出关键评测结果：Sandbox Bench 中 GPT-Ada 在最佳测试配置下解决 59.1% 的目标，高于 GPT-6.3 Astra 的 40.9%、GPT-6.2 Astra 的 22.7% 和 GPT-6 Astra 的 13.6%。",
-      "source": {
-        "name": "OpenAI：部署安全与系统卡（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/vpatkjl9gff4i2xecwhwxofqz",
-        "original": "https://deploymentsafety.openai.com/gpt-ada"
-      },
-      "publishedAt": "2026-12-21T07:00:00.000Z",
-      "discoveredAt": "2026-12-21T13:58:04.262Z",
-      "category": "paper",
-      "score": 69,
-      "selected": true,
-      "reason": "原文给出 GPT-Ada 在生化与网络安全评测上的具体数字和监控盲区分析，读者可据此了解其风险画像与对齐评估细节。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/vpatkjl9gff4i2xecwhwxofqz"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-2-astra",
-          "matchedName": "GPT-6.2 Astra"
-        },
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-3-astra",
-          "matchedName": "GPT-6.3 Astra"
-        },
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-astra",
-          "matchedName": "GPT-6 Astra"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "matchedName": "GPT-6.2 Astra"
-        }
-      ]
-    },
-    {
-      "id": "fcxt0tcf52t0q2fwyv8421ku4",
-      "title": "解读斯坦福HAI与Anthropic同天两份报告，AI进入算账时代并附两段可复用提示语",
-      "originalTitle": "完整解读斯坦福和Anthropic同天发的两份报告，AI进入大算账时代。",
-      "summary": "作者解读斯坦福HAI与Anthropic同天发布的两份报告。",
-      "source": {
-        "name": "公众号：卡尔的AI沃茨"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/fcxt0tcf52t0q2fwyv8421ku4",
-        "original": "https://mp.weixin.qq.com/s/s6UISwZMMDJ56gWQnW3QhA"
-      },
-      "publishedAt": "2026-12-21T06:17:00.000Z",
-      "discoveredAt": "2026-12-21T06:21:27.671Z",
-      "category": "opinion",
-      "score": 76,
-      "selected": true,
-      "reason": "作者结合斯坦福HAI和Anthropic两份报告的解读与自己实测，给出换新模型后清理规则文件和降档省钱的可复用提示语。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/fcxt0tcf52t0q2fwyv8421ku4"
-      }
-    },
-    {
-      "id": "l9wvdh59yiec8qo3p2syglj8f",
-      "title": "Similarweb 数据显示 ChatGPT 广告主八个月增长 300 倍至 18.1 万",
-      "originalTitle": "📈",
-      "summary": "Similarweb 追踪数据显示，ChatGPT 广告主数量在八个月内增长 300 倍，从 3 月底的 602 家增至 11 月 30 日的逾 18.1 万家。9 月新增 5.4 万家为峰值，此后每月仍新增约 4.5 万家，12 月 5 日已接近 18.7 万家。Greg Brockman 转发了这组数据。",
-      "source": {
-        "name": "X：Greg Brockman (@gdb)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/l9wvdh59yiec8qo3p2syglj8f",
-        "original": "https://x.com/gdb/status/2134862377690743031"
-      },
-      "publishedAt": "2026-12-21T04:03:49.000Z",
-      "discoveredAt": "2026-12-21T04:09:00.331Z",
-      "category": "industry",
-      "score": 69,
-      "selected": true,
-      "reason": "Similarweb 数据显示 ChatGPT 广告主八个月增长 300 倍，作者转发提示其商业化扩张速度。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/l9wvdh59yiec8qo3p2syglj8f"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-22T01:32:36+00:00",
-  "checkedAt": "2026-12-22T01:32:36+00:00"
+  "itemsValidatedAt": "2026-12-22T02:18:02+00:00"
 }

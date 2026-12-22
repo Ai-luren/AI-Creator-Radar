@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-22T01:32:55+00:00",
+  "checkedAt": "2026-12-22T02:18:23+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -1915,12 +1915,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-22T01:32:55+00:00",
       "lastSuccessAt": "2026-12-22T01:32:55+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00"
+      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-model-directory",
@@ -2809,9 +2810,10 @@
       "lastSuccessAt": "2026-12-22T01:32:55+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00"
+      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-public-home",
@@ -5103,7 +5105,7 @@
       "lastSuccessAt": "2026-12-22T01:32:55+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00",
       "role": "competitor",
@@ -5117,7 +5119,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-blog",
@@ -6387,9 +6390,10 @@
       "lastSuccessAt": "2026-12-22T01:32:55+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00"
+      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jimeng-tutorial-nav",
@@ -6903,9 +6907,10 @@
       "lastSuccessAt": "2026-12-22T01:32:55+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00"
+      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jianying-model-hub",
@@ -7032,7 +7037,7 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T13:07:25+00:00",
-          "lastObservedAt": "2026-12-21T23:33:05+00:00",
+          "lastObservedAt": "2026-12-22T02:18:23+00:00",
           "visibleInLatestRead": true
         },
         "a2459cc2c6987527601ffa4b36336d11ddfa7421c28227b5cebfb1fca38be0b4": {
@@ -7045,7 +7050,7 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T13:07:25+00:00",
-          "lastObservedAt": "2026-12-21T23:33:05+00:00",
+          "lastObservedAt": "2026-12-22T02:18:23+00:00",
           "visibleInLatestRead": true
         },
         "9c53494921bafaac01bfbfbd0f32b9291b241a6dd5a40dd253889abb7dd6c06b": {
@@ -7058,18 +7063,17 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T13:07:25+00:00",
-          "lastObservedAt": "2026-12-21T23:33:05+00:00",
+          "lastObservedAt": "2026-12-22T02:18:23+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-21T23:33:05+00:00",
-      "lastSuccessAt": "2026-12-21T23:33:05+00:00",
+      "checkedAt": "2026-12-22T02:18:23+00:00",
+      "lastSuccessAt": "2026-12-22T02:18:23+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T01:33:05.776293+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-22T04:18:23.659686+00:00"
     },
     {
       "id": "the-decoder-news",
@@ -7086,14 +7090,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-22T00:18:04+00:00",
-      "lastSuccessAt": "2026-12-22T00:18:04+00:00",
+      "checkedAt": "2026-12-22T02:18:23+00:00",
+      "lastSuccessAt": "2026-12-22T02:18:23+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T02:18:04.083487+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-22T04:18:23.659686+00:00"
     },
     {
       "id": "qbitai-news",
@@ -7124,14 +7127,13 @@
           "visibleInLatestRead": false
         }
       },
-      "checkedAt": "2026-12-21T23:33:05+00:00",
-      "lastSuccessAt": "2026-12-21T23:33:05+00:00",
+      "checkedAt": "2026-12-22T02:18:23+00:00",
+      "lastSuccessAt": "2026-12-22T02:18:23+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T01:33:05.776293+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-22T04:18:23.659686+00:00"
     },
     {
       "id": "aibase-news",
@@ -7175,14 +7177,13 @@
           "visibleInLatestRead": false
         }
       },
-      "checkedAt": "2026-12-21T23:33:05+00:00",
-      "lastSuccessAt": "2026-12-21T23:33:05+00:00",
+      "checkedAt": "2026-12-22T02:18:23+00:00",
+      "lastSuccessAt": "2026-12-22T02:18:23+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T01:33:05.776293+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-22T04:18:23.659686+00:00"
     },
     {
       "id": "aibase-daily",
@@ -7314,14 +7315,13 @@
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-21T23:33:05+00:00",
+      "checkedAt": "2026-12-22T02:18:23+00:00",
       "lastSuccessAt": "2026-12-21T23:33:05+00:00",
-      "status": "observed",
-      "error": null,
-      "deferred": true,
-      "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T01:33:05.776293+00:00",
-      "skipReason": "interval-cooldown"
+      "status": "probe-unavailable",
+      "error": "ValueError: Invalid RSS XML",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-22T03:18:23.659686+00:00"
     },
     {
       "id": "rundown-ai-news",
@@ -7809,11 +7809,12 @@
       "lastSuccessAt": "2026-12-22T01:32:55+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00",
       "surfaceParserVersion": 4,
-      "canonicalRedirectRetriedAt": "2026-12-18T15:02:43+00:00"
+      "canonicalRedirectRetriedAt": "2026-12-18T15:02:43+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-agent-home",
@@ -8444,9 +8445,10 @@
       "lastSuccessAt": "2026-12-22T01:32:55+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00"
+      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "recraft-official-announcements",
@@ -9188,9 +9190,10 @@
       "lastSuccessAt": "2026-12-22T01:32:55+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00"
+      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "runway-dev-official-log",
@@ -10764,9 +10767,10 @@
       "lastSuccessAt": "2026-12-22T01:32:55+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00"
+      "nextAttemptAt": "2026-12-22T07:32:55.881972+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-bilibili",
@@ -11650,7 +11654,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-22T01:32:55+00:00",
+    "checkedAt": "2026-12-22T02:18:23+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -12021,7 +12025,7 @@
         "term": "LibTV",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-12-21T21:18:50+00:00",
+        "lastAttemptAt": "2026-12-22T02:18:23+00:00",
         "counts": {
           "items": 2,
           "wechatOriginalLinks": 1,
@@ -12037,7 +12041,7 @@
         "status": "unavailable",
         "lastSuccessAt": "2026-12-19T22:18:05+00:00",
         "error": "HTTPError",
-        "nextAttemptAt": "2026-12-21T22:18:50.480237+00:00",
+        "nextAttemptAt": "2026-12-22T03:18:23.659686+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -12625,17 +12629,21 @@
       }
     ],
     "service": {
-      "consecutiveFailures": 0,
-      "error": null,
+      "consecutiveFailures": 1,
+      "error": "HTTPError",
       "lastSuccessAt": "2026-12-22T01:32:55+00:00",
-      "nextAttemptAt": "2026-12-22T01:57:55.881972+00:00"
+      "nextAttemptAt": "2026-12-22T03:18:23.659686+00:00",
+      "errorCode": "server-error",
+      "httpStatus": 522
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 0,
-        "error": null,
+        "consecutiveFailures": 1,
+        "error": "HTTPError",
         "lastSuccessAt": "2026-12-22T01:32:55+00:00",
-        "nextAttemptAt": "2026-12-22T01:57:55.881972+00:00"
+        "nextAttemptAt": "2026-12-22T03:18:23.659686+00:00",
+        "errorCode": "server-error",
+        "httpStatus": 522
       },
       "AIPick": {
         "consecutiveFailures": 0,
@@ -12644,7 +12652,7 @@
         "nextAttemptAt": "2026-12-22T01:57:55.881972+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -26205,7 +26213,7 @@
   ],
   "summary": {
     "configuredSources": 46,
-    "successfulThisRun": 9,
+    "successfulThisRun": 4,
     "baselineSources": 36,
     "listedModels": 0,
     "reviewedObservations": 39
@@ -26214,11 +26222,12 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 25,
+      "interval-cooldown": 29,
       "navigation-only": 5,
-      "read-success": 9
+      "read-failed": 1,
+      "read-success": 4
     },
-    "attemptedDirectSources": 9,
+    "attemptedDirectSources": 5,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -26227,13 +26236,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-22T01:33:21+00:00",
+    "checkedAt": "2026-12-22T02:18:46+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-22T00:47:44+00:00",
-        "itemsValidatedAt": "2026-12-22T01:32:36+00:00",
+        "fetchedAt": "2026-12-22T02:18:02+00:00",
+        "itemsValidatedAt": "2026-12-22T02:18:02+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -26241,8 +26250,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-22T01:32:36+00:00",
-        "itemsValidatedAt": "2026-12-22T01:32:36+00:00",
+        "fetchedAt": "2026-12-22T02:18:02+00:00",
+        "itemsValidatedAt": "2026-12-22T02:18:02+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -26319,7 +26328,7 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 2,
+        "originalCount": 1,
         "providers": [
           "AIHOT"
         ],
