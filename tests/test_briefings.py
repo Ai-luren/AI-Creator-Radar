@@ -193,5 +193,26 @@ class BriefingCollectorTests(unittest.TestCase):
                 request("https://example.org/feed")
             self.assertEqual(fetch.call_count,2)
 
+class JuyaWeekTests(unittest.TestCase):
+    def test_keeps_seven_issues_and_reads_only_missing_days(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from scripts import collect_briefings as briefings
+
+        def issue(day):
+            return {"title": f"AI 早报 {day}", "sourceUrl": f"https://daily.juya.uk/issues/{day}/",
+                    "fetchedAt": "2026-12-22T04:00:00Z", "items": [{"title": "a"}, {"title": "b"}]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "juya-week.json"
+            stored = [issue(f"2026-12-{n}") for n in (21, 20, 19, 18, 17, 15)]
+            path.write_text(json.dumps({"issues": stored}), encoding="utf-8")
+            with patch.object(briefings, "request", side_effect=OSError("offline")) as request:
+                kept = briefings.update_juya_week(issue("2026-12-22"), "2026-12-22T04:00:00Z", path)
+            request.assert_called_once_with("https://daily.juya.uk/issues/2026-12-16/")
+            self.assertEqual(kept, [f"2026-12-{n}" for n in (22, 21, 20, 19, 18, 17)])
+            self.assertEqual(len(json.loads(path.read_text(encoding="utf-8"))["issues"]), 6)
+
+
 if __name__ == "__main__":
     unittest.main()

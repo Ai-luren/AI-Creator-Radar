@@ -267,12 +267,11 @@ function feedsPage(){
  }else if(state.briefingTab==='selected'){
   data={items:latestSelectedNews(day),fetchedAt:state.aihot.updatedAt};entries=data.items;count=entries.filter(function(x){return matches([x.title,x.summary,x.category,x.source&&x.source.name].join(' '))}).length;updated=data.fetchedAt||'';body=entries.filter(function(x){return matches([x.title,x.summary,x.category,x.source&&x.source.name].join(' '))}).map(function(x){var links=x.links||{};return '<article class="briefing-card"><details><summary class="briefing-headline"><span class="briefing-headline-copy"><span class="overview-row-meta">'+esc([overviewDateLabel(x.publishedAt),aihotCategoryName(x.category),x.source&&x.source.name||'AIHOT'].join(' · '))+'</span><strong>'+esc(x.title)+'</strong></span><span class="briefing-disclosure">'+icon('chevron')+'</span></summary><div class="briefing-expanded"><p class="briefing-quote">'+esc(x.summary||'来源没有提供摘要。')+'</p><div class="briefing-original-links">'+(safeUrl(links.original)!=='#'?'<a href="'+safeUrl(links.original)+'" target="_blank" rel="noopener noreferrer">原文 ↗</a>':'')+(safeUrl(links.aihot)!=='#'?'<a href="'+safeUrl(links.aihot)+'" target="_blank" rel="noopener noreferrer">AIHOT 条目 ↗</a>':'')+modelMentionLinks(x)+'</div></div></details></article>'}).join('');
  }else{
-  data=latestDigest(state.juyaDaily,day);entries=data.items||[];count=entries.filter(function(x){return matches([x.title,x.summary,x.category].join(' '))}).length;updated=data.fetchedAt||'';body=digestMarkup(data);
-
+  var issues=juyaIssues();data=issues.find(function(x){return briefIssueDay(x)===state.juyaIssue})||issues[0]||{};day=briefIssueDay(data)||day;entries=data.items||[];count=entries.filter(function(x){return matches([x.title,x.summary,x.category].join(' '))}).length;updated=data.fetchedAt||'';body=digestMarkup(data);if(issues.length)tabs+='</div>'+juyaPicker(issues,day)+'<div>';
  }
  var desc=state.briefingTab==='selected'?'AIHOT 已选动态，按来源发布时间倒序展示；原文与条目分开链接。':state.briefingTab==='aihot'?'按原刊栏目阅读，点击标题展开。':'按原刊栏目阅读，点击标题展开。';
  var sourceUrl=data.sourceUrl||(state.briefingTab==='selected'?'https://aihot.news/':state.briefingTab==='aihot'?'https://aihot.news/daily':'https://daily.juya.uk/archive/');
- return pageHead('行业简报','只显示最新有效日期 · 不回填旧刊。',(day||'日期待确认')+' · '+count+' 条 · '+(briefIssueDay(data)&&briefIssueDay(data)!==day?'最近刊期 '+esc(briefIssueDay(data))+' · ':'')+(updated?'抓取 '+esc(overviewTime(updated)):'等待同步'))+'<div class="tabs briefing-tabs" role="group" aria-label="简报来源">'+tabs+'</div>'+freshnessNotice+'<div class="news-toolbar"><p class="page-desc briefing-description">'+esc(desc)+'</p><span>'+count+' 条</span></div><div class="'+(state.briefingTab==='selected'?'briefing-list':'briefing-digest-groups')+'">'+(body||empty('最新日期暂无该来源的内容，不回填前一天。'))+'</div><div class="footer"><span>AIHOT / 橘鸦 · 自动同步由 GitHub Actions 运行</span><a class="text-link" href="'+safeUrl(sourceUrl)+'" target="_blank" rel="noopener noreferrer">打开当前信源 ↗</a></div>'
+ return pageHead('行业简报',state.briefingTab==='juya'?'近 7 天的橘鸦早报，可按日期翻看。':'只显示最新有效日期 · 不回填旧刊。',(day||'日期待确认')+' · '+count+' 条 · '+(briefIssueDay(data)&&briefIssueDay(data)!==day?'最近刊期 '+esc(briefIssueDay(data))+' · ':'')+(updated?'抓取 '+esc(overviewTime(updated)):'等待同步'))+'<div class="tabs briefing-tabs" role="group" aria-label="简报来源">'+tabs+'</div>'+freshnessNotice+'<div class="news-toolbar"><p class="page-desc briefing-description">'+esc(desc)+'</p><span>'+count+' 条</span></div><div class="'+(state.briefingTab==='selected'?'briefing-list':'briefing-digest-groups')+'">'+(body||empty('最新日期暂无该来源的内容，不回填前一天。'))+'</div><div class="footer"><span>AIHOT / 橘鸦 · 自动同步由 GitHub Actions 运行</span><a class="text-link" href="'+safeUrl(sourceUrl)+'" target="_blank" rel="noopener noreferrer">打开当前信源 ↗</a></div>'
 }
 
 function isLocalAihot(){return location.protocol==='http:'&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname||'')&&['8080','8081'].includes(location.port)}
@@ -349,11 +348,11 @@ function competitorFollowPage(now){
 }
 function briefList(rows,n){if(rows.length<n+2)n=rows.length;return rows.length?'<ul class="bl">'+rows.slice(0,n).join('')+'</ul>'+(rows.length>n?'<details class="more"><summary>其余 '+(rows.length-n)+' 条</summary><ul class="bl">'+rows.slice(n).join('')+'</ul></details>':''):''}
 function briefNews(t){
- var nn={'ai-models':'模型','ai-products':'产品',tip:'技巧',paper:'论文',industry:'行业',opinion:'观点'},pool=[],a=state.aipick||{},j=state.juyaDaily||{};
- [['AIHOT',(state.aihot||{}).items],['AIPick',a.items],['AIPick',a.hotTopics,1],['橘鸦',j.items]].forEach(function(s){(s[1]||[]).forEach(function(x){
-  var l=x.links||{},when=x.publishedAt||x.latestAt||(s[0]==='橘鸦'?j.fetchedAt:''),c=nn[x.category]||x.category||'热议',g;
+ var nn={'ai-models':'模型','ai-products':'产品',tip:'技巧',paper:'论文',industry:'行业',opinion:'观点'},pool=[],a=state.aipick||{};
+ [['AIHOT',(state.aihot||{}).items],['AIPick',a.items],['AIPick',a.hotTopics,1],['橘鸦',juyaNews()]].forEach(function(s){(s[1]||[]).forEach(function(x){
+  var l=x.links||{},when=x.publishedAt||x.latestAt||'',c=nn[x.category]||x.category||'热议',g;
   // Papers and broad industry news stay out unless the headline is about models or creative media.
-  if(!x.title||!(t-Date.parse(when)<1728e5)||!(/模型/.test(c)||briefNewsRe.test(x.title))||!matches(x.title))return;
+  if(!x.title||!(t-Date.parse(when)<1728e5)||!(/模型/.test(c)||briefNewsRe.test(x.title)||s[0]==='橘鸦'&&juyaLaunch(x))||!matches(x.title))return;
   g=briefGram(x.title);var d=pool.find(function(p){var n=0;g.forEach(function(v){if(p.g.has(v))n++});return n/Math.min(g.size,p.g.size)>(p.src.indexOf(s[0])<0?.6:.8)});// one source rarely repeats itself: near titles there are usually two events
   if(d){if(d.src.indexOf(s[0])<0)d.src.push(s[0]);return}
   pool.push({g:g,title:x.title,c:c,when:when,src:[s[0]],url:s[2]?l.story||l.aihot:l.original||l.aihot||x.url})})});

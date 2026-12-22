@@ -69,6 +69,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 | `aihot-items.json` | 原始精选 | collect_aihot；link_model_records 补引用 |
 | `aihot-daily.json` | 原始简报 | collect_briefings aihot；link_model_records 补引用 |
 | `juya-daily.json` | 原始简报 | collect_briefings juya；link_model_records 补引用 |
+| `juya-week.json` | 原始简报 | collect_briefings juya；近 7 期，缺的日期从官方刊页补 |
 | `aipick-data.json` | 原始精选 | collect_aipick |
 | `feed-items.json` | 观察 | collect_resources；link_model_records 补引用 |
 | `awesome-repos.json` | 观察/研究 | collect_resources |

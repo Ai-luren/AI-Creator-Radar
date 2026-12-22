@@ -44,6 +44,7 @@ var dataFiles={
  selected:['aihot-items.json',function(x){if(x){state.aihot.items=Array.isArray(x.items)?x.items:[];state.aihot.updatedAt=x.fetchedAt||'';state.aihot.checkedAt=Array.isArray(x.items)?x.checkedAt||'':''}}],
  aihot:['aihot-daily.json',function(x){if(x)state.aihotDaily=x}],
  juya:['juya-daily.json',function(x){if(x)state.juyaDaily=x}],
+ juyaWeek:['juya-week.json',function(x){if(x&&x.schema==='juya-week/v1')state.juyaWeek=x.issues||[]}],
  capabilities:['model-capabilities.json',function(x){if(x.schema!=='model-capabilities/v1'||!Array.isArray(x.items))throw new Error('模型规格数据格式无效');state.capabilities=x.items}],
  models:['models.json',function(x){state.models=Array.isArray(x)?x:[]}],
  reference:['reference-rankings.json',function(x){if(x)state.referenceRankings=x}],
@@ -70,7 +71,7 @@ var dataFiles={
  creatorDiscovery:['creator-opportunity-discovery.json',function(x){if(x)state.opportunityDiscovery=x}]
 };
 var viewData={
- brief:['appUpdates','release','selected','aipick','juya','arenaBoards','packaging','gap','chances'],follow:['appUpdates','release','arenaBoards','packaging'],
+ brief:['appUpdates','release','selected','aipick','juya','juyaWeek','arenaBoards','packaging','gap','chances'],follow:['appUpdates','release','arenaBoards','packaging'],
  fresh:['release','selected','aipick'],
  overview:['release','monitor','selected','aihot','juya','canonicalEvents'],
  today:['release','monitor','social','recall'],
@@ -83,8 +84,8 @@ var viewData={
  platforms:['platforms'],
  opportunities:['contests','platforms','creatorStatus','creatorDiscovery']
 };
-function currentDataKeys(){return Array.from(new Set((viewData[state.view]||viewData.overview).concat(state.view==='today'&&state.releaseMode==='apps'?['appUpdates']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['aipick']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='innovation'?['release','appUpdates','aipick','repoRadar']:[],state.view==='feeds'&&state.briefingTab==='matrix'?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='competitors'?['release','social']:[],state.view==='feeds'&&state.briefingTab==='hot'?['release','social']:[],state.view==='platforms'&&state.platformCategory==='opensource'?['repoRadar']:[],state.selectedModelId?viewData.models:[])))}
-var liveKeys=new Set(['release','monitor','selected','aihot','juya','aipick','appUpdates']),liveAttempts={},liveBodies={},liveDirty=new Set(),liveRefresh=null,liveInterval=60000;
+function currentDataKeys(){return Array.from(new Set((viewData[state.view]||viewData.overview).concat(state.view==='today'&&state.releaseMode==='apps'?['appUpdates']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['aipick']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='juya'?['juyaWeek']:[],state.view==='feeds'&&state.briefingTab==='innovation'?['release','appUpdates','aipick','repoRadar']:[],state.view==='feeds'&&state.briefingTab==='matrix'?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='competitors'?['release','social']:[],state.view==='feeds'&&state.briefingTab==='hot'?['release','social']:[],state.view==='platforms'&&state.platformCategory==='opensource'?['repoRadar']:[],state.selectedModelId?viewData.models:[])))}
+var liveKeys=new Set(['release','monitor','selected','aihot','juya','juyaWeek','aipick','appUpdates']),liveAttempts={},liveBodies={},liveDirty=new Set(),liveRefresh=null,liveInterval=60000;
 function requestData(key,refresh){
  if(dataRequests[key])return dataRequests[key];
  if(dataSettled[key]&&refresh!==true)return Promise.resolve(false);

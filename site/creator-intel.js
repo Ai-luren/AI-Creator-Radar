@@ -396,6 +396,16 @@ function briefTitle(x){
  return briefCut(String(x.t||(z.test(x.name)&&!/[A-Za-z]+ [A-Za-z]+ [A-Za-z]+/.test(x.name)?x.name:z.test(s)&&!/官方|官网|应用页|页面|列出|确认/.test(s)?s:n)).split(x.brand+' 上的 ').join('').replace(x.brand+' ','').replace(/^[×|:：·\s-]+/,''),40);
 }
 function briefKind(x,title){var s=title+' '+x.name+' '+x.area;return /工作室|studio|agent|智能体|skill|插件|画布|canvas|剪辑/i.test(s)?'工作室 / 智能体':/合作|伙伴|partner|营销|marketing|大赛|比赛|奖池|促销|折扣/i.test(s)?'合作 / 营销':followKinds(s).filter(function(k){return k!=='Agent'})[0]||'其他'}
+// Juya issues of the last seven days, newest first; the daily file wins for its own day.
+function juyaIssues(){
+ var d=state.juyaDaily,seen={};
+ return (d&&(d.items||[]).length?[d]:[]).concat(state.juyaWeek||[]).filter(function(x){var k=briefIssueDay(x);return !seen[k]&&(seen[k]=1)}).sort(function(a,b){return briefIssueDay(b).localeCompare(briefIssueDay(a))});
+}
+// An issue counts from 10:00 Beijing time on its own day, not from when it was fetched.
+function juyaNews(){return [].concat.apply([],juyaIssues().map(function(j){var day=briefIssueDay(j),at=day?day+'T02:00:00Z':j.fetchedAt;return (j.items||[]).map(function(x){return Object.assign({},x,{publishedAt:at})})}))}
+function juyaPicker(issues,day){return '<div class="filter-row" role="group" aria-label="橘鸦刊期">'+issues.map(function(x){var d=briefIssueDay(x);return '<button class="filter-chip '+(d===day?'active':'')+'" aria-pressed="'+(d===day)+'" data-juya-issue="'+d+'">'+d.slice(5)+' · '+x.items.length+' 条</button>'}).join('')+'</div>'}
+// Juya headlines about a major vendor's new product; offers, quotas and trials stay out.
+function juyaLaunch(x){return /^(要闻|产品应用)$/.test(x.category||'')&&/^(OpenAI|Google|Meta|Anthropic|Apple|Microsoft|微软|字节|腾讯|阿里|快手|剪映|百度|美团).{0,24}(推出|发布|上线)/i.test(x.title)&&!/试点|活动|额度|用量|计费|测试|账号/.test(x.title)}
 function briefGram(s){var t=String(s).toLowerCase().replace(/[^a-z0-9.\u4e00-\u9fff]/g,''),g=new Set();for(var i=0;i<t.length-1;i++)g.add(t.substr(i,2));return g}
 function followCard(x,meta){return '<article class="release-card"><div class="release-meta"><time>'+esc(x.day)+(x.observed?' 观察到':'')+'</time>'+meta+'</div><div class="release-main"><h3>'+esc(x.name)+'</h3>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div><div class="release-actions">'+(x.fit?'<p class="release-access">'+esc(x.fit)+'</p>':'')+(safeUrl(x.url)==='#'?'':'<a href="'+safeUrl(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.link||'官方原文')+' ↗</a>')+'</div></article>'}
 function followSection(id,title,cards,emptyText){var first=cards.slice(0,8),rest=cards.slice(8);return '<section class="topic-section" id="'+id+'"><h2>'+esc(title)+' <small>'+cards.length+' 条</small></h2>'+(cards.length?'<div class="release-grid">'+first.join('')+'</div>'+(rest.length?'<details><summary>其余 '+rest.length+' 条</summary><div class="release-grid">'+rest.join('')+'</div></details>':''):empty(emptyText))+'</section>'}

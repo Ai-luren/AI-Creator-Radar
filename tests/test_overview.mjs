@@ -2160,7 +2160,7 @@ test('model follow page lists verified releases by category with strengths',asyn
 });
 
 test('brief page groups competitors by kind, keeps undated finds apart and keeps only creative news',async()=>{
- const {run,node,requested}=setup({query:'',now:'2026-12-18T05:00:00Z'});await run('loadData()');
+ const {run,node,requested}=setup({query:'',now:'2026-12-18T05:00:00Z'});await run('loadData()');run('state.juyaWeek=[]');
  for(const f of ['app-updates.json','model-releases-30d.json','aihot-items.json','aipick-data.json','juya-daily.json'])assert.ok(requested.includes(f),f);
  run(`state.appUpdates={sources:[{id:'libtv-home',vendor:'LibTV'},{id:'shot',vendor:'ShotLab'},{id:'tap',vendor:'TapNow'},{id:'jm',vendor:'即梦'}],events:[
   {sourceId:'libtv-home',featureName:'画布模板',summaryZh:'画布支持模板，长说明放在详情里。',publisherCalendarDay:'2026-12-17',featureUrl:'https://www.libtv.com/'},
@@ -2185,13 +2185,27 @@ test('brief page groups competitors by kind, keeps undated finds apart and keeps
 });
 
 test('brief news groups reports about one model version under its launch report',async()=>{
- const {run,node}=setup({query:'',now:'2026-12-22T05:00:00Z'});await run('loadData()');
+ const {run,node}=setup({query:'',now:'2026-12-22T05:00:00Z'});await run('loadData()');run('state.juyaWeek=[]');
  const n=(id,title,h,category='ai-models')=>({id,category,title,publishedAt:'2026-12-22T0'+h+':00:00Z',links:{original:'https://a.example/'+id}});
  run('state.aihot.items='+JSON.stringify([n('1','Claude Opus 5.6 登顶智能指数',4),n('2','Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6',1),n('3','AWS 上线 Claude Sonnet 5.6',3),n('4','Kimi 发布 K3.2 Flash',2),n('5','演示自动回复视频号评论区',2,'tip')])+';state.aipick={};state.juyaDaily={};render()');
  const out=node('content').innerHTML,news=out.slice(out.indexOf('<h2>资讯'));
  assert.match(out,/资讯 2</);assert.match(news,/<summary><b>模型<\/b><span>Anthropic 发布 Claude Opus 5\.6 和 Sonnet 5\.6<\/span><small>AIHOT · 相关 3 条<\/small>/);
  for(const id of ['1','2','3','4'])assert.match(news,new RegExp('href="https://a\\.example/'+id+'"'));
  assert.doesNotMatch(news,/视频号/);
+});
+
+test('juya keeps seven days: two days on the brief, any issue on the briefing page',async()=>{
+ const issue=(d,items)=>({title:'AI 早报 '+d,sourceUrl:'https://daily.juya.uk/issues/'+d+'/',fetchedAt:'2026-12-22T04:00:00Z',items});
+ const it=(category,title)=>({category,title,summary:title,url:'https://j.example/'+encodeURIComponent(title),links:[]});
+ const today=issue('2026-12-22',[it('要闻','Google 推出 Antigravity 原生移动应用'),it('要闻','Claude 推出节日用量活动'),it('要闻','OpenAI 推出订阅用量活动')]);
+ const week=[today,issue('2026-12-21',[it('产品应用','昨天的视频新闻')]),issue('2026-12-18',[it('产品应用','四天前的视频新闻')])];
+ const seed='state.aihot.items=[];state.aipick={};state.juyaDaily='+JSON.stringify(today)+';state.juyaWeek='+JSON.stringify(week)+';render()';
+ let {run,node,requested}=setup({query:'',now:'2026-12-22T05:00:00Z'});await run('loadData()');assert.ok(requested.includes('juya-week.json'));run(seed);
+ const news=node('content').innerHTML.split('<h2>资讯')[1];
+ assert.match(news,/Antigravity/);assert.match(news,/昨天的视频新闻/);assert.doesNotMatch(news,/四天前|用量活动/);
+ ({run,node,requested}=setup({query:'?view=feeds&briefing=juya',now:'2026-12-22T05:00:00Z'}));await run('loadData()');assert.ok(requested.includes('juya-week.json'));run(seed);
+ let out=node('content').innerHTML;assert.equal((out.match(/data-juya-issue=/g)||[]).length,3);assert.match(out,/aria-pressed="true" data-juya-issue="2026-12-22"/);assert.doesNotMatch(out,/四天前/);
+ run("state.juyaIssue='2026-12-18';render()");out=node('content').innerHTML;assert.match(out,/四天前的视频新闻/);assert.match(out,/aria-pressed="true" data-juya-issue="2026-12-18"/);assert.match(out,/issues\/2026-12-18/);
 });
 
 test('official workflow guides remain visible without inventing model records',async()=>{
@@ -2243,7 +2257,7 @@ test('the same launch from a blog post and a changelog entry is one competitor i
 });
 
 test('brief news shows up to eight rows before folding, never fold a single leftover',async()=>{
- const {run,node}=setup({query:'',now:'2026-12-18T05:00:00Z'});await run('loadData()');
+ const {run,node}=setup({query:'',now:'2026-12-18T05:00:00Z'});await run('loadData()');run('state.juyaWeek=[]');
  const news=n=>{run(`state.aihot.items=[];state.aipick={};state.juyaDaily={fetchedAt:'2026-12-18T02:17:33Z',items:Array.from({length:${n}},(_, i)=>({category:'产品应用',title:'视频工具'+'甲乙丙丁戊己庚辛壬癸子丑'[i]+'上线第'+i+'号',url:'https://example.com/'+i}))};render()`);const out=node('content').innerHTML;return out.slice(out.indexOf('<h2>资讯')).split('</section>')[0]};
  assert.doesNotMatch(news(9),/其余/);assert.match(news(9),/第8号/);
  assert.match(news(10),/其余 2 条/);
