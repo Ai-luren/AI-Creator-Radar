@@ -4,7 +4,7 @@
   "windowDays": 30,
   "windowStart": "2026-11-23",
   "windowEnd": "2026-12-22",
-  "updatedAt": "2026-12-22T05:48:03Z",
+  "updatedAt": "2026-12-22T06:33:15Z",
   "categories": [
     "video",
     "image",
@@ -127,6 +127,46 @@
       }
     },
     {
+      "id": "auto-b61e5e386885b419b7d4",
+      "publishedAt": "2026-12-18",
+      "category": "llm",
+      "vendor": "Meta Superintelligence Labs",
+      "modelName": "Muse Glimmer 1.5",
+      "summary": "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。",
+      "access": "",
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "sourceName": "Meta Superintelligence Labs 官方研究博客",
+      "modelFamilyId": "muse",
+      "modelVersionId": "muse-glimmer-1-5",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-22",
+      "verificationMethod": "automatic-single-official",
+      "strength": {
+        "tags": [
+          "编程",
+          "智能体",
+          "多模态理解"
+        ],
+        "bestFor": "适合处理复杂的编程任务、多步智能体工作流及多模态交互。"
+      }
+    },
+    {
+      "id": "auto-ee1b4a15c41990956800",
+      "publishedAt": "2026-12-18",
+      "category": "llm",
+      "vendor": "Google",
+      "modelName": "Gemini Helium",
+      "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方来源；未自动推断许可或可用性。",
+      "access": "",
+      "url": "https://aistudio.google.com/docs/models/gemini-helium",
+      "sourceName": "Gemini API 官方更新日志",
+      "modelFamilyId": "gemini",
+      "modelVersionId": "gemini-helium",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-22",
+      "verificationMethod": "automatic-single-official"
+    },
+    {
       "id": "auto-39f963636062614d2395",
       "publishedAt": "2026-12-17",
       "category": "image",
@@ -140,7 +180,15 @@
       "modelVersionId": "hy-image3-5",
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-22",
-      "verificationMethod": "automatic-single-official"
+      "verificationMethod": "automatic-single-official",
+      "strength": {
+        "tags": [
+          "图像编辑",
+          "人物一致性",
+          "设计排版"
+        ],
+        "bestFor": "适合电商营销、广告创意、影视及游戏制作中的图像生成与编辑。"
+      }
     },
     {
       "id": "official-meta-muse-video-2-20261216",
@@ -460,6 +508,40 @@
       }
     },
     {
+      "id": "auto-a4c999846d4d7539c7cf",
+      "publishedAt": "2026-12-10",
+      "category": "audio",
+      "vendor": "Google",
+      "modelName": "Gemini Transcribe Live 1",
+      "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方来源；未自动推断许可或可用性。",
+      "access": "",
+      "url": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+      "sourceName": "Gemini API 官方更新日志",
+      "modelFamilyId": "gemini-transcribe",
+      "modelVersionId": "gemini-transcribe-live-1",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-22",
+      "verificationMethod": "automatic-single-official",
+      "audioSubtype": "语音识别 ASR"
+    },
+    {
+      "id": "auto-8036855909df69a1676b",
+      "publishedAt": "2026-12-10",
+      "category": "audio",
+      "vendor": "Google",
+      "modelName": "Gemini Transcribe 1",
+      "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方来源；未自动推断许可或可用性。",
+      "access": "",
+      "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+      "sourceName": "Gemini API 官方更新日志",
+      "modelFamilyId": "gemini-transcribe",
+      "modelVersionId": "gemini-transcribe-1",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-22",
+      "verificationMethod": "automatic-single-official",
+      "audioSubtype": "语音识别 ASR"
+    },
+    {
       "id": "official-midjourney-v9-20261209",
       "publishedAt": "2026-12-09",
       "category": "image",
@@ -502,6 +584,31 @@
           "多参考"
         ],
         "bestFor": "适合融合图像与音频参考，进行视频编辑及角色一致性创作。"
+      }
+    },
+    {
+      "id": "auto-8b193f507566dc03082b",
+      "publishedAt": "2026-12-08",
+      "category": "llm",
+      "vendor": "Meta Superintelligence Labs",
+      "modelName": "Muse Ember 1.1",
+      "summary": "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。",
+      "access": "",
+      "url": "https://research.meta.ai/blog/muse-ember-1-1",
+      "sourceName": "Meta Superintelligence Labs 官方研究博客",
+      "modelFamilyId": "muse",
+      "modelVersionId": "muse-ember-1-1",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-22",
+      "verificationMethod": "automatic-single-official",
+      "strength": {
+        "tags": [
+          "编程",
+          "智能体",
+          "长上下文",
+          "多模态理解"
+        ],
+        "bestFor": "适合作为子智能体处理高频编程子任务及长文档视觉细节分析。"
       }
     },
     {
@@ -584,6 +691,40 @@
         ],
         "bestFor": "适合电商与媒体行业进行高频次、多参考图的精细化编辑。"
       }
+    },
+    {
+      "id": "auto-5e60b05a7957f15244f1",
+      "publishedAt": "2026-12-02",
+      "category": "audio",
+      "vendor": "Google",
+      "modelName": "Gemini 4 Live Translate",
+      "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方来源；未自动推断许可或可用性。",
+      "access": "",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+      "sourceName": "Gemini API 官方更新日志",
+      "modelFamilyId": "gemini-live",
+      "modelVersionId": "gemini-4-live-translate",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-22",
+      "verificationMethod": "automatic-single-official",
+      "audioSubtype": "实时语音交互"
+    },
+    {
+      "id": "auto-4c20f88e31cf18fc1ae6",
+      "publishedAt": "2026-12-02",
+      "category": "audio",
+      "vendor": "Google",
+      "modelName": "Gemini 4 Live",
+      "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方来源；未自动推断许可或可用性。",
+      "access": "",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-live",
+      "sourceName": "Gemini API 官方更新日志",
+      "modelFamilyId": "gemini-live",
+      "modelVersionId": "gemini-4-live",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-22",
+      "verificationMethod": "automatic-single-official",
+      "audioSubtype": "实时语音交互"
     },
     {
       "id": "seed-audio-1-5-20261130",

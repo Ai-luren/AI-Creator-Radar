@@ -2999,7 +2999,7 @@
     "access": "多版本许可各异",
     "accessNote": "当前主流版本以官方托管服务为主。",
     "modelCardUrl": "https://deepmind.google/models/model-cards/",
-    "version": "Gemini 3.8 Flash / Gemini 4 Argon / Gemini 4 Carbon / Gemini 4 Hydrogen / Gemini 4 Neon / Gemini 3.7 Flash / Gemini 3.5 Flash / Gemini 3 Flash",
+    "version": "Gemini Decision 2 / Gemini 3.8 Flash / Gemini 4 Argon / Gemini 4 Carbon / Gemini 4 Hydrogen / Gemini 4 Neon / Gemini 3.7 Flash / Gemini 3.5 Flash / Gemini 3 Flash / Gemini Helium",
     "aliases": [
       "Gemini 系列",
       "Gemini 4 Neon",
@@ -3556,6 +3556,45 @@
           "chronicleAuditId": "v48-google-gemini-0201",
           "chronicleTopicId": "google",
           "provenance": "既有历史审核记录迁移；非本轮重新联网核验"
+        }
+      },
+      {
+        "id": "gemini-helium",
+        "name": "Gemini Helium",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "官方发布 · 自动单源核验",
+        "releaseDate": "2026-12-18",
+        "releaseUrl": "https://aistudio.google.com/docs/models/gemini-helium",
+        "releaseEvidence": {
+          "eventId": "auto-ee1b4a15c41990956800",
+          "publishedAt": "2026-12-18",
+          "modelName": "Gemini Helium",
+          "category": "llm",
+          "sourceUrl": "https://aistudio.google.com/docs/models/gemini-helium",
+          "sourceName": "Gemini API 官方更新日志",
+          "evidenceType": "official-release",
+          "verificationMethod": "automatic-single-official",
+          "verifiedAt": "2026-12-22",
+          "sourceUpdateIds": [
+            "d7c051d566ec96a3a0"
+          ],
+          "corroboratingSources": [
+            {
+              "sourceId": "gemini-api-changelog",
+              "sourceUrl": "https://aistudio.google.com/docs/models/gemini-helium",
+              "sourceName": "Gemini API 官方更新日志",
+              "sourceUpdateId": "d7c051d566ec96a3a0",
+              "title": "Gemini Helium",
+              "modelName": "Gemini Helium",
+              "publishedAt": "2026-12-18",
+              "publicationDateKind": "official-changelog-entry",
+              "observedAt": "2026-12-22T06:31:46Z",
+              "launchStatement": "Gemini Helium (gemini-helium) generally available (GA): Released Gemini Helium (gemini-helium) on both the free and paid tiers in Google AI Studio and the Gemini API (across both the Interactions API and generateContent). Succeeding gemini-4-hydrogen, Helium delivers best-in-class intelligence with "
+            }
+          ],
+          "statement": "Gemini Helium (gemini-helium) generally available (GA): Released Gemini Helium (gemini-helium) on both the free and paid tiers in Google AI Studio and the Gemini API (across both the Interactions API and generateContent). Succeeding gemini-4-hydrogen, Helium delivers best-in-class intelligence with ",
+          "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方来源；未自动推断许可或可用性。"
         }
       }
     ],
@@ -4688,7 +4727,7 @@
     "name": "Muse 大语言模型",
     "vendor": "Meta Superintelligence Labs",
     "category": "llm",
-    "version": "Muse Spark / Muse Spark 1.1 / Muse Spark 1.2 / Muse Spark 1.3 / Muse Spark Open / Muse Ember / Muse Wonder / Muse Wonder Full / Muse Glimmer",
+    "version": "Muse Spark / Muse Spark 1.1 / Muse Spark 1.2 / Muse Spark 1.3 / Muse Spark Open / Muse Ember / Muse Wonder / Muse Wonder Full / Muse Glimmer / Muse Ember 1.1 / Muse Glimmer 1.5",
     "watched": true,
     "homepage": "https://www.meta.ai/",
     "releaseUrl": "https://ai.meta.com/blog/introducing-muse-spark/",
@@ -5248,6 +5287,80 @@
           "category": "llm",
           "modelName": "Muse Glimmer",
           "provenance": "本轮核对厂商一手来源"
+        }
+      },
+      {
+        "id": "muse-ember-1-1",
+        "name": "Muse Ember 1.1",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "官方发布 · 自动单源核验",
+        "releaseDate": "2026-12-08",
+        "releaseUrl": "https://research.meta.ai/blog/muse-ember-1-1",
+        "releaseEvidence": {
+          "eventId": "auto-8b193f507566dc03082b",
+          "publishedAt": "2026-12-08",
+          "modelName": "Muse Ember 1.1",
+          "category": "llm",
+          "sourceUrl": "https://research.meta.ai/blog/muse-ember-1-1",
+          "sourceName": "Meta Superintelligence Labs 官方研究博客",
+          "evidenceType": "official-release",
+          "verificationMethod": "automatic-single-official",
+          "verifiedAt": "2026-12-22",
+          "sourceUpdateIds": [
+            "0b1a14436486d94b28"
+          ],
+          "corroboratingSources": [
+            {
+              "sourceId": "meta-research-blog",
+              "sourceUrl": "https://research.meta.ai/blog/muse-ember-1-1",
+              "sourceName": "Meta Superintelligence Labs 官方研究博客",
+              "sourceUpdateId": "0b1a14436486d94b28",
+              "title": "Muse Ember 1.1: Pushing the Intelligence-Efficiency Frontier",
+              "modelName": "Muse Ember 1.1",
+              "publishedAt": "2026-12-08",
+              "publicationDateKind": "jsonld-datePublished",
+              "observedAt": "2026-12-22T06:31:46Z"
+            }
+          ],
+          "summary": "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。"
+        }
+      },
+      {
+        "id": "muse-glimmer-1-5",
+        "name": "Muse Glimmer 1.5",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "官方发布 · 自动单源核验",
+        "releaseDate": "2026-12-18",
+        "releaseUrl": "https://research.meta.ai/blog/muse-glimmer-1-5",
+        "releaseEvidence": {
+          "eventId": "auto-b61e5e386885b419b7d4",
+          "publishedAt": "2026-12-18",
+          "modelName": "Muse Glimmer 1.5",
+          "category": "llm",
+          "sourceUrl": "https://research.meta.ai/blog/muse-glimmer-1-5",
+          "sourceName": "Meta Superintelligence Labs 官方研究博客",
+          "evidenceType": "official-release",
+          "verificationMethod": "automatic-single-official",
+          "verifiedAt": "2026-12-22",
+          "sourceUpdateIds": [
+            "b19892582e34f39503"
+          ],
+          "corroboratingSources": [
+            {
+              "sourceId": "meta-research-blog",
+              "sourceUrl": "https://research.meta.ai/blog/muse-glimmer-1-5",
+              "sourceName": "Meta Superintelligence Labs 官方研究博客",
+              "sourceUpdateId": "b19892582e34f39503",
+              "title": "Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models",
+              "modelName": "Muse Glimmer 1.5",
+              "publishedAt": "2026-12-18",
+              "publicationDateKind": "jsonld-datePublished",
+              "observedAt": "2026-12-22T06:31:46Z"
+            }
+          ],
+          "summary": "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。"
         }
       }
     ],
@@ -31882,7 +31995,7 @@
     "note": "实时音视频对话模型家族；与 Gemini 主系列、Gemini TTS 分开记录。",
     "region": "海外",
     "access": "闭源",
-    "version": "Gemini Live 1 / Gemini Live Duplex 1",
+    "version": "Gemini Live 1 / Gemini Live Duplex 1 / Gemini 4 Live / Gemini 4 Live Translate",
     "versions": [
       {
         "id": "gemini-live-1",
@@ -31963,6 +32076,86 @@
           "statement": "lex 1 Dec 16, 2026 | x.com Facebook LinkedIn Mail Copy link Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1.",
           "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方 RSS；未自动推断许可或可用性。"
         }
+      },
+      {
+        "id": "gemini-4-live",
+        "name": "Gemini 4 Live",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "官方发布 · 自动单源核验",
+        "releaseDate": "2026-12-02",
+        "releaseUrl": "https://aistudio.google.com/docs/models/gemini-4-live",
+        "releaseEvidence": {
+          "eventId": "auto-4c20f88e31cf18fc1ae6",
+          "publishedAt": "2026-12-02",
+          "modelName": "Gemini 4 Live",
+          "category": "audio",
+          "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-live",
+          "sourceName": "Gemini API 官方更新日志",
+          "evidenceType": "official-release",
+          "verificationMethod": "automatic-single-official",
+          "verifiedAt": "2026-12-22",
+          "sourceUpdateIds": [
+            "6f691507e899cb656c"
+          ],
+          "corroboratingSources": [
+            {
+              "sourceId": "gemini-api-changelog",
+              "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-live",
+              "sourceName": "Gemini API 官方更新日志",
+              "sourceUpdateId": "6f691507e899cb656c",
+              "title": "Gemini 4 Live",
+              "modelName": "Gemini 4 Live",
+              "publishedAt": "2026-12-02",
+              "publicationDateKind": "official-changelog-entry",
+              "observedAt": "2026-12-22T06:31:46Z",
+              "launchStatement": "Gemini 4 Live (gemini-4-live): Released Gemini 4 Live (gemini-4-live) on the Gemini Live API. It unifies fast default dialogue and deeper background reasoning on one endpoint. Omit thinking_level (or set MINIMAL) for over 3x faster Time to First Audio than Gemini 3.8 Live. Set thinking_level to LOW,"
+            }
+          ],
+          "audioSubtype": "实时语音交互",
+          "statement": "Gemini 4 Live (gemini-4-live): Released Gemini 4 Live (gemini-4-live) on the Gemini Live API. It unifies fast default dialogue and deeper background reasoning on one endpoint. Omit thinking_level (or set MINIMAL) for over 3x faster Time to First Audio than Gemini 3.8 Live. Set thinking_level to LOW,",
+          "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方来源；未自动推断许可或可用性。"
+        }
+      },
+      {
+        "id": "gemini-4-live-translate",
+        "name": "Gemini 4 Live Translate",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "官方发布 · 自动单源核验",
+        "releaseDate": "2026-12-02",
+        "releaseUrl": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+        "releaseEvidence": {
+          "eventId": "auto-5e60b05a7957f15244f1",
+          "publishedAt": "2026-12-02",
+          "modelName": "Gemini 4 Live Translate",
+          "category": "audio",
+          "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+          "sourceName": "Gemini API 官方更新日志",
+          "evidenceType": "official-release",
+          "verificationMethod": "automatic-single-official",
+          "verifiedAt": "2026-12-22",
+          "sourceUpdateIds": [
+            "c10bbec93dcbb58be1"
+          ],
+          "corroboratingSources": [
+            {
+              "sourceId": "gemini-api-changelog",
+              "sourceUrl": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+              "sourceName": "Gemini API 官方更新日志",
+              "sourceUpdateId": "c10bbec93dcbb58be1",
+              "title": "Gemini 4 Live Translate",
+              "modelName": "Gemini 4 Live Translate",
+              "publishedAt": "2026-12-02",
+              "publicationDateKind": "official-changelog-entry",
+              "observedAt": "2026-12-22T06:31:46Z",
+              "launchStatement": "Gemini 4 Live Translate (gemini-4-live-translate): Released Gemini 4 Live Translate (gemini-4-live-translate) on the Gemini Live API for real-time speech-to-speech translation across more than 70 languages (4,900+ language pairs). Initial wait time drops roughly in half compared to Gemini 3.5 Live T"
+            }
+          ],
+          "audioSubtype": "实时语音交互",
+          "statement": "Gemini 4 Live Translate (gemini-4-live-translate): Released Gemini 4 Live Translate (gemini-4-live-translate) on the Gemini Live API for real-time speech-to-speech translation across more than 70 languages (4,900+ language pairs). Initial wait time drops roughly in half compared to Gemini 3.5 Live T",
+          "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方来源；未自动推断许可或可用性。"
+        }
       }
     ],
     "aliases": [
@@ -32033,5 +32226,107 @@
     "legacyIds": [],
     "leaderboardAliases": [],
     "audioSubtype": "语音合成 · 配音翻译"
+  },
+  {
+    "id": "gemini-transcribe",
+    "name": "Gemini Transcribe",
+    "vendor": "Google",
+    "category": "audio",
+    "watched": true,
+    "logo": "google",
+    "homepage": "https://deepmind.google/",
+    "releaseUrl": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+    "note": "语音转文字模型家族，含录音与实时转写；与 Gemini Live、Gemini TTS 分开记录。",
+    "region": "海外",
+    "access": "闭源",
+    "version": "Gemini Transcribe 1 / Gemini Transcribe Live 1",
+    "versions": [
+      {
+        "id": "gemini-transcribe-1",
+        "name": "Gemini Transcribe 1",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "官方发布 · 自动单源核验",
+        "releaseDate": "2026-12-10",
+        "releaseUrl": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+        "releaseEvidence": {
+          "eventId": "auto-8036855909df69a1676b",
+          "publishedAt": "2026-12-10",
+          "modelName": "Gemini Transcribe 1",
+          "category": "audio",
+          "sourceUrl": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+          "sourceName": "Gemini API 官方更新日志",
+          "evidenceType": "official-release",
+          "verificationMethod": "automatic-single-official",
+          "verifiedAt": "2026-12-22",
+          "sourceUpdateIds": [
+            "cb569757de4ea1b8aa"
+          ],
+          "corroboratingSources": [
+            {
+              "sourceId": "gemini-api-changelog",
+              "sourceUrl": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+              "sourceName": "Gemini API 官方更新日志",
+              "sourceUpdateId": "cb569757de4ea1b8aa",
+              "title": "Gemini Transcribe 1",
+              "modelName": "Gemini Transcribe 1",
+              "publishedAt": "2026-12-10",
+              "publicationDateKind": "official-changelog-entry",
+              "observedAt": "2026-12-22T06:31:46Z",
+              "launchStatement": "Gemini Transcribe 1 (gemini-transcribe-1): Released Gemini Transcribe 1 on the Interactions API and `generateContent` API as a drop-in upgrade from gemini-3.5-transcribe. Supports up to 8 hours of audio and word-level timestamps, 8-speaker diarization (up to 15 minutes), 1,000-term custom vocabulary"
+            }
+          ],
+          "audioSubtype": "语音识别 ASR",
+          "statement": "Gemini Transcribe 1 (gemini-transcribe-1): Released Gemini Transcribe 1 on the Interactions API and `generateContent` API as a drop-in upgrade from gemini-3.5-transcribe. Supports up to 8 hours of audio and word-level timestamps, 8-speaker diarization (up to 15 minutes), 1,000-term custom vocabulary",
+          "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方来源；未自动推断许可或可用性。"
+        }
+      },
+      {
+        "id": "gemini-transcribe-live-1",
+        "name": "Gemini Transcribe Live 1",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "官方发布 · 自动单源核验",
+        "releaseDate": "2026-12-10",
+        "releaseUrl": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+        "releaseEvidence": {
+          "eventId": "auto-a4c999846d4d7539c7cf",
+          "publishedAt": "2026-12-10",
+          "modelName": "Gemini Transcribe Live 1",
+          "category": "audio",
+          "sourceUrl": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+          "sourceName": "Gemini API 官方更新日志",
+          "evidenceType": "official-release",
+          "verificationMethod": "automatic-single-official",
+          "verifiedAt": "2026-12-22",
+          "sourceUpdateIds": [
+            "2baef04b7976a0dc29"
+          ],
+          "corroboratingSources": [
+            {
+              "sourceId": "gemini-api-changelog",
+              "sourceUrl": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+              "sourceName": "Gemini API 官方更新日志",
+              "sourceUpdateId": "2baef04b7976a0dc29",
+              "title": "Gemini Transcribe Live 1",
+              "modelName": "Gemini Transcribe Live 1",
+              "publishedAt": "2026-12-10",
+              "publicationDateKind": "official-changelog-entry",
+              "observedAt": "2026-12-22T06:31:46Z",
+              "launchStatement": "Gemini Transcribe Live 1 (gemini-transcribe-live-1): Released Gemini Transcribe Live 1 on the Gemini Live API as a drop-in upgrade from gemini-3.5-transcribe-live. Delivers lower turn-taking latency, improved 8 kHz (audio/pcm;rate=8000) and 16 kHz (audio/pcm;rate=16000) telephony and noisy-environme"
+            }
+          ],
+          "audioSubtype": "语音识别 ASR",
+          "statement": "Gemini Transcribe Live 1 (gemini-transcribe-live-1): Released Gemini Transcribe Live 1 on the Gemini Live API as a drop-in upgrade from gemini-3.5-transcribe-live. Delivers lower turn-taking latency, improved 8 kHz (audio/pcm;rate=8000) and 16 kHz (audio/pcm;rate=16000) telephony and noisy-environme",
+          "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方来源；未自动推断许可或可用性。"
+        }
+      }
+    ],
+    "aliases": [
+      "Gemini Transcribe"
+    ],
+    "legacyIds": [],
+    "leaderboardAliases": [],
+    "audioSubtype": "语音识别 ASR"
   }
 ]
