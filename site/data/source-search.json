@@ -1,6 +1,6 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-22T06:47:21+00:00",
+  "checkedAt": "2026-12-22T07:07:37+00:00",
   "service": {
     "lastAttemptAt": "2026-12-22T03:20:26+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
@@ -16,11 +16,11 @@
     "nextAttemptAt": "2026-12-22T08:33:15.974674+00:00"
   },
   "aipickService": {
-    "lastAttemptAt": "2026-12-22T06:32:15+00:00",
-    "lastSuccessAt": "2026-12-22T06:32:15+00:00",
+    "lastAttemptAt": "2026-12-22T07:07:37+00:00",
+    "lastSuccessAt": "2026-12-22T07:07:37+00:00",
     "error": null,
     "consecutiveFailures": 0,
-    "nextAttemptAt": "2026-12-22T07:02:15.256423+00:00"
+    "nextAttemptAt": "2026-12-22T07:37:37.531830+00:00"
   },
   "targets": [
     {
@@ -576,7 +576,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:47:17+00:00",
+          "lastObservedAt": "2026-12-22T07:07:34+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -1850,7 +1850,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:47:17+00:00",
+          "lastObservedAt": "2026-12-22T07:07:34+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2088,7 +2088,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:47:04Z",
+          "lastObservedAt": "2026-12-22T07:07:21Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2337,7 +2337,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:47:04Z",
+          "lastObservedAt": "2026-12-22T07:07:21Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2396,7 +2396,13 @@
           "datePrecision": "day",
           "provenance": "persisted-evidence"
         }
-      ]
+      ],
+      "aipickLastAttemptAt": "2026-12-22T07:07:37+00:00",
+      "results": [],
+      "aipickETag": "W/\"v1-items-b9e0b1a006bfbf75\"",
+      "aipickLastSuccessAt": "2026-12-22T07:07:37+00:00",
+      "aipickStatus": "no-matching-index-results",
+      "aipickNextAttemptAt": "2026-12-23T07:07:37.531830+00:00"
     },
     {
       "id": "7b93c6947ce0ee76ea42c8ca65c78c7b962f868943d084ea7befe1fb6586d16a",
@@ -2633,7 +2639,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:47:04Z",
+          "lastObservedAt": "2026-12-22T07:07:21Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2794,7 +2800,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:47:17+00:00",
+          "lastObservedAt": "2026-12-22T07:07:34+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2814,7 +2820,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:47:04Z",
+          "lastObservedAt": "2026-12-22T07:07:21Z",
           "provenance": "existing-discovery"
         }
       ],
@@ -2954,7 +2960,7 @@
           "sourceId": "hf-qwen",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:47:17+00:00",
+          "lastObservedAt": "2026-12-22T07:07:34+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3785,7 +3791,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:47:17+00:00",
+          "lastObservedAt": "2026-12-22T07:07:34+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -4383,7 +4389,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:47:04Z",
+          "lastObservedAt": "2026-12-22T07:07:21Z",
           "provenance": "existing-discovery"
         }
       ],
@@ -4404,7 +4410,7 @@
   ],
   "summary": {
     "activeTargets": 85,
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "targetStates": {
       "awaiting-search": 65,
       "index-unavailable": 19,
@@ -4415,14 +4421,14 @@
       "remainingSevenDays": 16,
       "outsideHotWindowOrUnknown": 60
     },
-    "broadDeferredForAggregators": 3,
+    "broadDeferredForAggregators": 2,
     "broadDeadlineSeconds": 8,
     "targetsWithLocalContext": 46,
     "localContextRecords": 187,
     "officialCandidates": 3,
     "indexReports": 0,
-    "aipickAttemptedThisRun": 0,
-    "aipickLastSuccessAt": "2026-12-22T06:32:15+00:00",
+    "aipickAttemptedThisRun": 1,
+    "aipickLastSuccessAt": "2026-12-22T07:07:37+00:00",
     "aipickError": null,
     "aipickPointers": 3,
     "aihotAttemptedThisRun": 0,
