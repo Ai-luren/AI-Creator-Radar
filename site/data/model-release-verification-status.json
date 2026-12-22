@@ -1,6 +1,22 @@
 {
-  "checkedAt": "2026-12-22T03:03:14.840589+00:00",
-  "confirmed": [],
+  "checkedAt": "2026-12-22T03:20:22.461703+00:00",
+  "confirmed": [
+    {
+      "modelFamilyId": "claude",
+      "modelVersionId": "claude-opus-5-6",
+      "eventId": "auto-07ebb989e7af9b8a3256"
+    },
+    {
+      "modelFamilyId": "claude",
+      "modelVersionId": "claude-sonnet-5-6",
+      "eventId": "auto-f148be6ecf3004c8a7fc"
+    },
+    {
+      "modelFamilyId": "gpt",
+      "modelVersionId": "gpt-ada",
+      "eventId": "auto-1f2403b78bad4d370efb"
+    }
+  ],
   "pending": [
     {
       "modelFamilyId": "gpt",
@@ -16,7 +32,7 @@
           "modelName": "GPT‑6.3 Astra",
           "publishedAt": "2026-12-11",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-22T03:03:06Z"
+          "observedAt": "2026-12-22T03:20:12Z"
         }
       ]
     },
@@ -34,7 +50,7 @@
           "modelName": "Lyria 4 in Google Flow Music",
           "publishedAt": "2026-12-15",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-22T03:03:06Z"
+          "observedAt": "2026-12-22T03:20:12Z"
         }
       ]
     }
@@ -100,8 +116,8 @@
       "sourceUpdateId": "1f62f81bd53f413d3b",
       "modelFamilyId": "claude",
       "sourceId": "anthropic-model-news",
-      "candidateDay": "2026-12-17",
-      "reason": "needs-structured-publication-date"
+      "candidateDay": "2026-12-21",
+      "reason": "canonical-release-auto-confirmed"
     },
     {
       "sourceUpdateId": "278520a79760031305",
@@ -242,6 +258,13 @@
       "sourceId": "qwen-cloud-model-releases",
       "candidateDay": "2026-11-23",
       "reason": "needs-primary-release-article"
+    },
+    {
+      "sourceUpdateId": "93521fd7bae1cdbacb",
+      "modelFamilyId": "gpt",
+      "sourceId": "openai-news",
+      "candidateDay": "2026-12-21",
+      "reason": "canonical-release-auto-confirmed"
     },
     {
       "sourceUpdateId": "968a151fabda8f13b4",
@@ -422,6 +445,23 @@
   "proofLedgerSchema": "release-proof-ledger/v1",
   "proofLedger": [
     {
+      "id": "0363e904831d292d150160c81bda5cafa201ea056b9c787e9f488ff5566fdfd1",
+      "modelFamilyId": "claude",
+      "proof": {
+        "sourceId": "anthropic-model-news",
+        "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "sourceName": "Anthropic 官方新闻",
+        "sourceUpdateId": "1f62f81bd53f413d3b",
+        "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+        "modelName": "Claude Opus 5.6",
+        "publishedAt": "2026-12-21",
+        "publicationDateKind": "article-published-metadata",
+        "observedAt": "2026-12-22T03:20:12Z"
+      },
+      "sourceConfigHash": "579842b833bea0d4c12a7af342f0b365bbd4c73186cfd2ae1e42d40a1b8e10dc",
+      "quarantineReason": null
+    },
+    {
       "id": "106ea4a60e5275a83efafe1682b89268b7e4d597693eb75c8b8f172e9e12705b",
       "modelFamilyId": "gpt-live",
       "proof": {
@@ -471,6 +511,24 @@
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
       "quarantineReason": "later-publisher-observation-conflict"
+    },
+    {
+      "id": "2317c9aa3368f4f545f7ee35849926b3a4fdb7663f0dbca51e3e1a1ecf34a67e",
+      "modelFamilyId": "gpt",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/voyager",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "93521fd7bae1cdbacb",
+        "title": "Introducing OpenAI Voyager",
+        "modelName": "GPT-Ada",
+        "publishedAt": "2026-12-21",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T03:20:12Z",
+        "launchStatement": "The first model we’re making available through Voyager is GPT-Ada ."
+      },
+      "sourceConfigHash": "6e3a8f6a01b705fb04a10761aa1b83b6452f9ef0b74425a2e20daeb30fadaef2",
+      "quarantineReason": null
     },
     {
       "id": "26070ced786c69032d716664531799465dba8748cfe987bcee1c939f7d77e316",
@@ -709,6 +767,23 @@
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
       "quarantineReason": "later-publisher-observation-conflict"
+    },
+    {
+      "id": "52714c4d85d501fe3ce25395a333241cd7d5a97c601259ab25acd3790d36493a",
+      "modelFamilyId": "gpt",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "b10c58ddf52f7acf71",
+        "title": "Introducing GPT‑6.3 Astra",
+        "modelName": "GPT‑6.3 Astra",
+        "publishedAt": "2026-12-11",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T03:20:12Z"
+      },
+      "sourceConfigHash": "6e3a8f6a01b705fb04a10761aa1b83b6452f9ef0b74425a2e20daeb30fadaef2",
+      "quarantineReason": null
     },
     {
       "id": "54a4a2a3a3dc113c2cf8d70498e946fb46e7b8375ef253fc906b785bcbb9b063",
@@ -1051,6 +1126,23 @@
       "quarantineReason": "later-publisher-observation-conflict"
     },
     {
+      "id": "b17da6207817b7807c4ff86dccc55768a0957d71291c257a0d097e45d0c33fbd",
+      "modelFamilyId": "claude",
+      "proof": {
+        "sourceId": "anthropic-model-news",
+        "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+        "sourceName": "Anthropic 官方新闻",
+        "sourceUpdateId": "1f62f81bd53f413d3b",
+        "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+        "modelName": "Claude Sonnet 5.6",
+        "publishedAt": "2026-12-21",
+        "publicationDateKind": "article-published-metadata",
+        "observedAt": "2026-12-22T03:20:12Z"
+      },
+      "sourceConfigHash": "579842b833bea0d4c12a7af342f0b365bbd4c73186cfd2ae1e42d40a1b8e10dc",
+      "quarantineReason": null
+    },
+    {
       "id": "b1baa7dbf3e3945abb9f75b5ab3b55f333d44ca285707ca94093f0361e76ae9c",
       "modelFamilyId": "gpt-live",
       "proof": {
@@ -1185,6 +1277,23 @@
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
       "quarantineReason": "later-publisher-observation-conflict"
+    },
+    {
+      "id": "d0e7574d06cf1b9c8fcf5a0ece8a3793dfa3359d183d720dda146884ced6a91d",
+      "modelFamilyId": "gpt-live",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "994643a07b1826d457",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "modelName": "GPT-Live-1.2",
+        "publishedAt": "2026-12-18",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T03:20:12Z"
+      },
+      "sourceConfigHash": "6e3a8f6a01b705fb04a10761aa1b83b6452f9ef0b74425a2e20daeb30fadaef2",
+      "quarantineReason": null
     },
     {
       "id": "d22023fa8a9faf097bc1974401999e5ec2d13b4422dd934fe9b8669d6fb995f9",
@@ -1371,7 +1480,7 @@
         "observedAt": "2026-12-22T03:03:06Z"
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
-      "quarantineReason": null
+      "quarantineReason": "later-publisher-observation-conflict"
     },
     {
       "id": "f58e38d0879ee93892f1d901b00cb20e67be75f070e04de5c206a651aa9cf85a",
@@ -1409,8 +1518,8 @@
     }
   ],
   "proofLedgerSummary": {
-    "records": 58,
-    "quarantined": 55,
-    "currentValidatedProofs": 3
+    "records": 63,
+    "quarantined": 56,
+    "currentValidatedProofs": 6
   }
 }

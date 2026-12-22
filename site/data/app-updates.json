@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-22T03:03:25+00:00",
+  "checkedAt": "2026-12-22T03:20:40+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -5256,9 +5256,10 @@
       "lastSuccessAt": "2026-12-22T03:03:25+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T09:03:25.831380+00:00"
+      "nextAttemptAt": "2026-12-22T09:03:25.831380+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-home",
@@ -7318,14 +7319,13 @@
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-22T02:18:23+00:00",
+      "checkedAt": "2026-12-22T03:20:40+00:00",
       "lastSuccessAt": "2026-12-21T23:33:05+00:00",
       "status": "probe-unavailable",
       "error": "ValueError: Invalid RSS XML",
-      "deferred": true,
-      "consecutiveFailures": 1,
-      "nextAttemptAt": "2026-12-22T03:18:23.659686+00:00",
-      "skipReason": "interval-cooldown"
+      "deferred": false,
+      "consecutiveFailures": 2,
+      "nextAttemptAt": "2026-12-29T03:20:40.280290+00:00"
     },
     {
       "id": "rundown-ai-news",
@@ -11658,7 +11658,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-22T03:03:25+00:00",
+    "checkedAt": "2026-12-22T03:20:40+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -12029,7 +12029,7 @@
         "term": "LibTV",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-12-22T02:18:23+00:00",
+        "lastAttemptAt": "2026-12-22T03:20:40+00:00",
         "counts": {
           "items": 2,
           "wechatOriginalLinks": 1,
@@ -12045,7 +12045,7 @@
         "status": "unavailable",
         "lastSuccessAt": "2026-12-19T22:18:05+00:00",
         "error": "HTTPError",
-        "nextAttemptAt": "2026-12-22T03:18:23.659686+00:00",
+        "nextAttemptAt": "2026-12-22T05:20:40.280290+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -12633,17 +12633,19 @@
       }
     ],
     "service": {
-      "consecutiveFailures": 0,
-      "error": null,
+      "consecutiveFailures": 2,
+      "error": "HTTPError",
       "lastSuccessAt": "2026-12-22T03:03:25+00:00",
-      "nextAttemptAt": "2026-12-22T03:28:25.831380+00:00"
+      "nextAttemptAt": "2026-12-22T05:20:40.280290+00:00",
+      "errorCode": "server-error",
+      "httpStatus": 522
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 1,
+        "consecutiveFailures": 2,
         "error": "HTTPError",
         "lastSuccessAt": "2026-12-22T01:32:55+00:00",
-        "nextAttemptAt": "2026-12-22T03:18:23.659686+00:00",
+        "nextAttemptAt": "2026-12-22T05:20:40.280290+00:00",
         "errorCode": "server-error",
         "httpStatus": 522
       },
@@ -26215,7 +26217,7 @@
   ],
   "summary": {
     "configuredSources": 46,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 36,
     "listedModels": 0,
     "reviewedObservations": 39
@@ -26226,7 +26228,7 @@
       "alternative-sources": 7,
       "interval-cooldown": 33,
       "navigation-only": 5,
-      "read-success": 1
+      "read-failed": 1
     },
     "attemptedDirectSources": 1,
     "newObservedRecords": 0,
@@ -26237,7 +26239,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-22T03:03:33+00:00",
+    "checkedAt": "2026-12-22T03:20:58+00:00",
     "window": "7d",
     "sources": [
       {

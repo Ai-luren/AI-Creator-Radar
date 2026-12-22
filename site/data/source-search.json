@@ -1,11 +1,11 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-22T03:03:18+00:00",
+  "checkedAt": "2026-12-22T03:20:26+00:00",
   "service": {
-    "lastAttemptAt": "2026-12-21T01:47:03+00:00",
+    "lastAttemptAt": "2026-12-22T03:20:26+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-    "consecutiveFailures": 23,
-    "nextAttemptAt": "2026-12-22T01:47:03.958231+00:00",
+    "consecutiveFailures": 24,
+    "nextAttemptAt": "2026-12-23T03:20:26.431744+00:00",
     "lastSuccessAt": "2026-11-28T01:09:27+00:00"
   },
   "aihotService": {
@@ -486,66 +486,6 @@
           "originalVerificationAt": "2026-11-26",
           "datePrecision": "day",
           "provenance": "persisted-evidence"
-        },
-        {
-          "kind": "original-url-pointer",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-          "sourceRecordId": "50fe8824bd672212ead3",
-          "sourceId": "isitsota-releases",
-          "assertedDate": null,
-          "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T23:32:47+00:00",
-          "provenance": "existing-discovery"
-        },
-        {
-          "kind": "original-url-pointer",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-          "sourceRecordId": "8598413a0375390c379d",
-          "sourceId": "local-aihot-selected",
-          "assertedDate": null,
-          "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T02:18:02Z",
-          "provenance": "existing-discovery"
-        },
-        {
-          "kind": "original-url-pointer",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-          "sourceRecordId": "8819aac13cfd1a555010",
-          "sourceId": "isitsota-releases",
-          "assertedDate": null,
-          "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-21T23:32:47+00:00",
-          "provenance": "existing-discovery"
-        },
-        {
-          "kind": "original-url-pointer",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-          "sourceRecordId": "885b3056bc70b94c3d8e",
-          "sourceId": "olshansk-anthropic-feed",
-          "assertedDate": null,
-          "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:15+00:00",
-          "provenance": "existing-discovery"
-        },
-        {
-          "kind": "original-url-pointer",
-          "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-          "sourceRecordId": "f1ccf86271bdb6914358",
-          "sourceId": "local-official-candidates",
-          "assertedDate": null,
-          "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:06Z",
-          "provenance": "existing-discovery"
-        },
-        {
-          "kind": "original-url-pointer",
-          "sourceUrl": "https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6",
-          "sourceRecordId": "4259d6c8a89a855725fb",
-          "sourceId": "turing-anthropic-feed",
-          "assertedDate": null,
-          "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:15+00:00",
-          "provenance": "existing-discovery"
         }
       ],
       "aipickLastAttemptAt": "2026-12-21T21:18:42+00:00",
@@ -636,7 +576,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:15+00:00",
+          "lastObservedAt": "2026-12-22T03:20:23+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -676,6 +616,80 @@
       "aipickLastSuccessAt": "2026-12-16T09:17:51+00:00",
       "aipickStatus": "no-matching-index-results",
       "aipickNextAttemptAt": "2026-12-17T09:17:51.884005+00:00"
+    },
+    {
+      "id": "203677c7078fb8b237a3de9046d2e47123b27268f02e91016cfb4da3b887aa3f",
+      "query": "Claude Opus 5.6",
+      "identity": {
+        "modelFamilyId": "claude",
+        "modelVersionId": "claude-opus-5-6"
+      },
+      "originIds": [
+        "09471c151b14b78638b1",
+        "0cd80327c8fd85645478",
+        "5a4e770b947b228890a9",
+        "c05d8643bb297892702d",
+        "c467503afcd82c50584e",
+        "dba0554bb28cf9c9f1eb"
+      ],
+      "firstDetectedAt": "2026-12-21T22:47:33Z",
+      "priorityDay": "2026-12-22",
+      "repositoryBacked": false,
+      "active": true,
+      "localContext": [
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://models.dev/api.json",
+          "sourceRecordId": "anthropic|claude-opus-5-6",
+          "sourceId": "models-dev",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-22T02:18:41+00:00",
+          "reportedReleaseDate": "2026-12-21",
+          "firstObservedAt": "2026-12-21T20:33:37+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://openrouter.ai/api/v1/models",
+          "sourceRecordId": "anthropic|anthropic/claude-opus-5.6",
+          "sourceId": "openrouter-models",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-22T02:18:41+00:00",
+          "reportedReleaseDate": null,
+          "firstObservedAt": "2026-12-21T20:33:37+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "publisher-channel-pointer-unverified",
+          "sourceUrl": "https://x.com/cognition/status/2135099163721240932",
+          "sourceRecordId": "09471c151b14b78638b1",
+          "sourceId": "local-aihot-selected",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-22T02:18:02Z",
+          "provenance": "existing-discovery"
+        },
+        {
+          "kind": "publisher-channel-pointer-unverified",
+          "sourceUrl": "https://x.com/rohanpaul_ai/status/2135115005796483278",
+          "sourceRecordId": "dba0554bb28cf9c9f1eb",
+          "sourceId": "local-aihot-selected",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-22T02:18:02Z",
+          "provenance": "existing-discovery"
+        },
+        {
+          "kind": "publisher-channel-pointer-unverified",
+          "sourceUrl": "https://x.com/rohanpaul_ai/status/2135128172245246350",
+          "sourceRecordId": "c05d8643bb297892702d",
+          "sourceId": "local-aihot-selected",
+          "assertedDate": null,
+          "originalVerificationAt": null,
+          "lastObservedAt": "2026-12-22T02:18:02Z",
+          "provenance": "existing-discovery"
+        }
+      ]
     },
     {
       "id": "21414fc13ce51484e4f5b425c603b85fbd69b3f0e3b4847b9ab51c63d65617e2",
@@ -856,7 +870,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:06Z",
+          "lastObservedAt": "2026-12-22T03:20:12Z",
           "provenance": "existing-discovery"
         },
         {
@@ -1003,7 +1017,6 @@
       "query": "Claude Opus 5.6",
       "identity": null,
       "originIds": [
-        "aab191371d324f8cadd11a0c343ff58dcb0d4bd20b2b326ed9b2436d1e083197",
         "task-822e1c47669fd36349cb3a1fdf8fe8d8b9a78dac6da86696ac7545cd84cffd89"
       ],
       "firstDetectedAt": "2026-12-21T20:33:37+00:00",
@@ -1749,7 +1762,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:15+00:00",
+          "lastObservedAt": "2026-12-22T03:20:23+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -1987,7 +2000,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:06Z",
+          "lastObservedAt": "2026-12-22T03:20:12Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2467,7 +2480,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:06Z",
+          "lastObservedAt": "2026-12-22T03:20:12Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2628,7 +2641,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:15+00:00",
+          "lastObservedAt": "2026-12-22T03:20:23+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2788,7 +2801,7 @@
           "sourceId": "hf-qwen",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:15+00:00",
+          "lastObservedAt": "2026-12-22T03:20:23+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3115,7 +3128,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:06Z",
+          "lastObservedAt": "2026-12-22T03:20:12Z",
           "provenance": "existing-discovery"
         },
         {
@@ -3522,7 +3535,6 @@
       "query": "Claude Sonnet 5.6",
       "identity": null,
       "originIds": [
-        "6bb8a0d4f5cd2a0539bafd837d440a607aed246c0dfb09ad2f8f9193a3a362ef",
         "task-b1a7a4871aaefcb72496ff5bd80a58180c4704951cb01b682c85af6e0c0b53c6"
       ],
       "firstDetectedAt": "2026-12-21T20:33:37+00:00",
@@ -3620,7 +3632,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:15+00:00",
+          "lastObservedAt": "2026-12-22T03:20:23+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3717,6 +3729,45 @@
       "aipickStatus": "no-matching-index-results",
       "aipickNextAttemptAt": "2026-12-22T17:08:42.283328+00:00",
       "localContext": []
+    },
+    {
+      "id": "d78123748e2878ec28e02a1be6e4da90d998a45f49a01819c8fb5e32ca8dbb6b",
+      "query": "Claude Sonnet 5.6",
+      "identity": {
+        "modelFamilyId": "claude",
+        "modelVersionId": "claude-sonnet-5-6"
+      },
+      "originIds": [
+        "16044c2ead9e36185375"
+      ],
+      "firstDetectedAt": "2026-12-22T00:47:44Z",
+      "priorityDay": "2026-12-21",
+      "repositoryBacked": false,
+      "active": true,
+      "localContext": [
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://models.dev/api.json",
+          "sourceRecordId": "anthropic|claude-sonnet-5-6",
+          "sourceId": "models-dev",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-22T02:18:41+00:00",
+          "reportedReleaseDate": "2026-12-21",
+          "firstObservedAt": "2026-12-21T20:33:37+00:00",
+          "provenance": "product-catalog"
+        },
+        {
+          "kind": "catalog-listing-observed",
+          "sourceUrl": "https://openrouter.ai/api/v1/models",
+          "sourceRecordId": "anthropic|anthropic/claude-sonnet-5.6",
+          "sourceId": "openrouter-models",
+          "assertedDate": null,
+          "originalVerificationAt": "2026-12-22T02:18:41+00:00",
+          "reportedReleaseDate": null,
+          "firstObservedAt": "2026-12-21T20:33:37+00:00",
+          "provenance": "product-catalog"
+        }
+      ]
     },
     {
       "id": "d9dcb21551d5f5dffa896cab5f2c6fe9927ba4ccb78ccfc53789249e5a80e072",
@@ -3918,7 +3969,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T03:03:06Z",
+          "lastObservedAt": "2026-12-22T03:20:12Z",
           "provenance": "existing-discovery"
         }
       ]
@@ -3983,7 +4034,10 @@
       "aipickLastSuccessAt": "2026-12-22T02:18:16+00:00",
       "aipickStatus": "no-matching-index-results",
       "aipickNextAttemptAt": "2026-12-23T02:18:16.220156+00:00",
-      "localContext": []
+      "localContext": [],
+      "lastAttemptAt": "2026-12-22T03:20:26+00:00",
+      "status": "index-unavailable",
+      "nextAttemptAt": "2026-12-23T03:20:26.431744+00:00"
     },
     {
       "id": "f17fa690996146359356dbfdd068ac8d696f3c59be20e6a19e96342a6d3e776f",
@@ -4103,25 +4157,25 @@
     }
   ],
   "summary": {
-    "activeTargets": 80,
+    "activeTargets": 82,
     "attemptedThisRun": 1,
     "targetStates": {
-      "awaiting-search": 61,
-      "index-unavailable": 18,
+      "awaiting-search": 62,
+      "index-unavailable": 19,
       "no-matching-index-results": 1
     },
     "priorityTargetCounts": {
-      "latestThreeDays": 7,
+      "latestThreeDays": 9,
       "remainingSevenDays": 14,
       "outsideHotWindowOrUnknown": 59
     },
-    "broadDeferredForAggregators": 0,
+    "broadDeferredForAggregators": 2,
     "broadDeadlineSeconds": 8,
-    "targetsWithLocalContext": 39,
-    "localContextRecords": 179,
+    "targetsWithLocalContext": 41,
+    "localContextRecords": 180,
     "officialCandidates": 3,
     "indexReports": 0,
-    "aipickAttemptedThisRun": 1,
+    "aipickAttemptedThisRun": 0,
     "aipickLastSuccessAt": "2026-12-22T03:03:18+00:00",
     "aipickError": null,
     "aipickPointers": 3,
@@ -4131,7 +4185,7 @@
     "aihotPointers": 0,
     "indexLastSuccessAt": "2026-11-28T01:09:27+00:00",
     "indexError": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
-    "nextIndexAttemptAt": "2026-12-22T01:47:03.958231+00:00"
+    "nextIndexAttemptAt": "2026-12-23T03:20:26.431744+00:00"
   },
   "policy": "Search only unresolved observed names. Search hits and index observation times are not release facts, and mirrors are not independent official sources."
 }

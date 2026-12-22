@@ -1,7 +1,7 @@
 {
   "schema": "opportunities/v1",
   "policy": "机会卡先摆事实与信号：新模型亮点（附证据）、哪些竞品已接入、Renoise 是否已接入；再附一句「可考虑」的功能建议，做什么由用户决定。Gemini 只把英文官方摘要压成一句中文。",
-  "updatedAt": "2026-12-22T00:48:25Z",
+  "updatedAt": "2026-12-22T03:21:10Z",
   "windowEnd": "2026-12-22",
   "windowDays": 7,
   "scoreGuide": {
@@ -115,16 +115,16 @@
   ],
   "cards": [
     {
-      "id": "gptgpt62cyberandcybercriticalmodels20261221",
+      "id": "gptgptada20261221",
       "day": "2026-12-21",
       "priority": true,
       "category": "llm",
       "vendor": "OpenAI",
-      "modelName": "GPT‑6.2 Cyber and cyber-critical models",
+      "modelName": "GPT-Ada",
       "modelFamilyId": "gpt",
-      "verification": "single-source",
-      "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "verification": "verified",
+      "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方 RSS；未自动推断许可或可用性。",
+      "sourceUrl": "https://openai.com/index/voyager",
       "sourceName": "OpenAI 官方新闻 RSS",
       "studios": [
         {
@@ -162,7 +162,7 @@
         }
       ],
       "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
-      "opportunity": "GPT‑6.2 Cyber and cyber-critical models；Renoise 尚未接入",
+      "opportunity": "GPT-Ada；Renoise 尚未接入",
       "scores": {
         "relevance": 2,
         "readiness": 0,
@@ -173,9 +173,129 @@
         "renoise": [],
         "renoiseLevel": "none",
         "competitors": []
+      }
+    },
+    {
+      "id": "claudeclaudesonnet5620261221",
+      "day": "2026-12-21",
+      "priority": true,
+      "category": "llm",
+      "vendor": "Anthropic",
+      "modelName": "Claude Sonnet 5.6",
+      "modelFamilyId": "claude",
+      "verification": "verified",
+      "summary": "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "sourceName": "Anthropic 官方新闻",
+      "studios": [
+        {
+          "id": "one-click-script",
+          "name": "一键剧本 / 分镜",
+          "surfaces": [
+            "canvas",
+            "mcp"
+          ]
+        },
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "hooks": [
+        {
+          "id": "category",
+          "label": "",
+          "studioId": "one-click-script",
+          "basis": "category"
+        }
+      ],
+      "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
+      "opportunity": "Claude Sonnet 5.6；Renoise 尚未接入",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 3
       },
-      "readingLabel": "官方单源·待复核",
-      "summaryZh": "GPT-6.2 Cyber模型可用于漏洞研究与二进制逆向工程。"
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      }
+    },
+    {
+      "id": "claudeclaudeopus5620261221",
+      "day": "2026-12-21",
+      "priority": true,
+      "category": "llm",
+      "vendor": "Anthropic",
+      "modelName": "Claude Opus 5.6",
+      "modelFamilyId": "claude",
+      "verification": "verified",
+      "summary": "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。",
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "sourceName": "Anthropic 官方新闻",
+      "studios": [
+        {
+          "id": "one-click-script",
+          "name": "一键剧本 / 分镜",
+          "surfaces": [
+            "canvas",
+            "mcp"
+          ]
+        },
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "hooks": [
+        {
+          "id": "category",
+          "label": "",
+          "studioId": "one-click-script",
+          "basis": "category"
+        }
+      ],
+      "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
+      "opportunity": "Claude Opus 5.6；Renoise 尚未接入",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 3
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      }
     },
     {
       "id": "seedanceseedance2620261218",
@@ -629,69 +749,6 @@
         "renoiseLevel": "none",
         "competitors": []
       }
-    },
-    {
-      "id": "claudeclaudeopus56andclaudesonnet5620261217",
-      "day": "2026-12-17",
-      "priority": false,
-      "category": "llm",
-      "vendor": "Anthropic",
-      "modelName": "Claude Opus 5.6 and Claude Sonnet 5.6",
-      "modelFamilyId": "claude",
-      "verification": "single-source",
-      "summary": "More intelligent models for coding, analysis, and visual work. Claude Opus 5.6 brings new depth to complex coding, knowledge work, and interactive artifacts, and Claude Sonnet 5.6 delivers higher quality to everyday reports, reviews, and bug fixes. Science",
-      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "sourceName": "Anthropic 官方新闻",
-      "studios": [
-        {
-          "id": "one-click-script",
-          "name": "一键剧本 / 分镜",
-          "surfaces": [
-            "canvas",
-            "mcp"
-          ]
-        },
-        {
-          "id": "one-click-short-film",
-          "name": "一键短片",
-          "surfaces": [
-            "canvas",
-            "cutting-room",
-            "mcp"
-          ]
-        },
-        {
-          "id": "short-drama-studio",
-          "name": "短剧 / 漫剧工作室",
-          "surfaces": [
-            "canvas",
-            "cutting-room"
-          ]
-        }
-      ],
-      "hooks": [
-        {
-          "id": "category",
-          "label": "",
-          "studioId": "one-click-script",
-          "basis": "category"
-        }
-      ],
-      "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
-      "opportunity": "Claude Opus 5.6 and Claude Sonnet 5.6；Renoise 尚未接入",
-      "scores": {
-        "relevance": 2,
-        "readiness": 0,
-        "competitor": 1,
-        "total": 3
-      },
-      "signals": {
-        "renoise": [],
-        "renoiseLevel": "none",
-        "competitors": []
-      },
-      "readingLabel": "官方单源·待复核",
-      "summaryZh": "Claude Opus 5.6擅长复杂编程与分析，Claude Sonnet 5.6则适用于日常报告、审核及修复工作。"
     }
   ]
 }
