@@ -1438,6 +1438,10 @@ test('Renoise gap block lists only what competitors have and we do not, and esca
  const out=run('briefGapBlock()');
  assert.match(out,/Muse Image 2/);assert.match(out,/有同系列，没看到这一版/);assert.match(out,/模型竞技场/);
  assert.doesNotMatch(out,/Seedance 2\.6|Hy Image3\.5|短剧|<img/);
+ run('state.chances='+JSON.stringify({schema:'opportunities/v2',picks:['m'],cards:[{id:'m',title:'Muse Image 2',fact:'Runway 已上线',ours:{text:'没看到',url:''},suggestion:'可考虑：接入'},{id:'n',title:'没选上',fact:'',ours:{text:''},suggestion:''}]}));
+ assert.match(run('briefChanceBlock()'),/今日机会[\s\S]*Muse Image 2[\s\S]*可考虑：接入/);assert.doesNotMatch(run('briefChanceBlock()'),/没选上/);
+ assert.doesNotMatch(run('briefGapBlock()'),/Muse Image 2/,'a card on top is not listed again below');
+ run('state.chances=null');assert.equal(run('briefChanceBlock()'),'');
  run('state.gap=null');assert.equal(run('briefGapBlock()'),'');
 });
 
@@ -2187,24 +2191,18 @@ test('opportunities page is self-contained, escapes data and shows no unverified
  const script=page.match(/<script>([\s\S]*)<\/script>/)[1];
  const nodes={};const el=id=>nodes[id]||(nodes[id]={innerHTML:'',textContent:'',setAttribute(){}});
  let resolveDone;const done=new Promise(r=>resolveDone=r);
- const data={updatedAt:'2026-12-20T15:19:00Z',windowEnd:'2026-12-20',scoreGuide:{},cards:[
-  {id:'a',modelName:'<img src=x onerror=1>',vendor:'V',category:'video',day:'2026-12-15',verification:'single-source',summary:'s',summaryZh:'中文摘要',
-   suggestion:'可考虑：一键出一分钟视频',hooks:[{id:'long-duration',label:'单次最长 60 秒'}],scores:{total:9},sourceUrl:'javascript:alert(1)',
-   signals:{renoiseLevel:'version',renoise:[],competitors:[{brand:'Runway',title:'t',url:'https://r.example/x',day:'2026-12-20'}]}},
-  {id:'b',modelName:'Old',vendor:'V',category:'music',day:'2026-12-16',verification:'verified',summary:'旧格式',idea:'旧点子',scores:{total:3},signals:{}}],
-  trendGuide:'近 30 天至少 2 家',trends:[{name:'代码成片 / 动效（MG）',brandCount:2,lastDay:'2026-12-18',renoise:[],suggestion:'可考虑：代码成片',studio:'Agent 剪辑台',competitors:[{brand:'LibTV',title:'代码成片',url:'https://www.libtv.com/',day:'2026-12-18'},{brand:'TapNow',title:'<b>x</b>',url:'https://y.example',day:'2026-12-15'}]}]};
+ const data={schema:'opportunities/v2',updatedAt:'2026-12-20T15:19:00Z',windowEnd:'2026-12-20',picks:['b'],cards:[
+  {id:'a',kind:'early',title:'其他卡',category:'music',fact:'刚发布',ours:{level:'none',text:'没看到'},suggestion:'',evidence:[]},
+  {id:'b',kind:'gap',title:'<img src=x onerror=1>',category:'image',fact:'Runway 已上线',ours:{level:'none',text:'官网和公开插件里没看到'},suggestion:'可考虑：接入',sourceUrl:'javascript:alert(1)',
+   evidence:[{brand:'Runway',title:'<b>x</b>',url:'https://r.example/x',day:'2026-12-20',observed:true}]}]};
  const ctx={document:{getElementById:el,addEventListener(){},querySelectorAll:()=>[]},
   fetch:()=>Promise.resolve({ok:true,json:()=>Promise.resolve(data)}).finally(()=>setTimeout(resolveDone,0)),setTimeout,String,Object,Promise};
  vm.runInNewContext(script,ctx);
  return done.then(()=>{
-  const out=nodes.cards.innerHTML;
-  assert.doesNotMatch(out,/<img/);assert.match(out,/&lt;img/);
-  assert.doesNotMatch(out,/javascript:/);
-  assert.match(out,/官方单源/);assert.match(out,/中文摘要/);assert.match(out,/可考虑：一键出一分钟视频/);
-  assert.match(out,/Renoise 已接入此版本/);assert.match(out,/竞品已接入 1 家/);assert.match(out,/可考虑：旧点子/);
-  assert.ok(out.indexOf('&lt;img')<out.indexOf('Old'),'sorted by score');
-  const tr=nodes.trends.innerHTML;assert.match(tr,/竞品趋势/);assert.match(tr,/2 家竞品已上线/);assert.match(tr,/Renoise 官网和公开插件里没看到同类功能/);assert.doesNotMatch(tr,/<b>x/);
-  assert.match(nodes.meta.textContent,/共 2 条/);assert.match(nodes.cats.innerHTML,/音乐 1/);
+  const out=nodes.picks.innerHTML;
+  assert.doesNotMatch(out,/<img|<b>x|javascript:|其他卡/);assert.match(out,/&lt;img/);
+  assert.match(out,/别家有，我们没看到/);assert.match(out,/可考虑：接入/);assert.match(out,/12-20 发现/);
+  assert.match(nodes.rest.innerHTML,/其他卡/);
  });
 });
 

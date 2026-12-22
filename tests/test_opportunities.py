@@ -1,156 +1,92 @@
 import json
+import re
 import sys
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_opportunities as b  # noqa: E402
 
-TODAY = date(2026, 12, 20)
-STUDIOS = {"schema": "feature-studios/v1", "studios": [
-    {"id": "short", "name": "一键短片", "pitch": "一句话变成片。", "surfaces": ["canvas"], "focusTopics": ["ai-edit"],
-     "chain": [{"modelCategories": ["video"], "modelFamilies": ["demo"]}], "competitorRefs": [{"brand": "X"}]},
-    {"id": "voice", "name": "配音", "pitch": "自动配音。", "surfaces": ["mcp"], "focusTopics": [],
-     "chain": [{"modelCategories": ["tts"], "modelFamilies": []}]}]}
-TOPICS = {"schema": "focus-topics/v1", "topics": [{"id": "ai-edit", "label": "AI 剪辑", "keywords": ["剪辑"]}]}
-MODELS = [{"id": "demo", "name": "Demo", "aliases": [], "category": "video"}, {"id": "other", "name": "Other", "aliases": [], "category": "video"}]
+TODAY = date(2026, 12, 22)
+CATALOG = {"checkedAt": "2026-12-22", "models": [{"name": "Muse Video 2", "url": "https://renoise.ai/models/m"}, {"name": "Flux 3 Video", "url": "https://renoise.ai/models/f"}],
+           "plugin": [], "features": [{"name": "AI Movie Maker", "url": "https://renoise.ai/features/movie"}]}
+STUDIOS = {"studios": [], "trends": [{"id": "arena", "name": "模型竞技场", "pattern": "arena|竞技场", "renoisePattern": "arena", "suggestion": "可考虑：并排对比"}]}
+BRANDS = {"h": "Higgsfield", "o": "OiiOii", "r": "Runway"}
 
 
-def releases(**extra):
-    doc = {"windowEnd": "2026-12-20", "items": [
-        {"publishedAt": "2026-12-19", "category": "video", "vendor": "DemoLab", "modelName": "Demo 3", "summary": "支持剪辑和 1080p。",
-         "url": "https://demo.example/blog", "sourceName": "官方", "modelFamilyId": "demo", "modelVersionId": "demo-3"},
-        {"publishedAt": "2026-12-01", "category": "video", "vendor": "Old", "modelName": "Old 1", "modelFamilyId": "demo"}],
-        "verifiedStages": [], "pending": [], "platformIntegrations": [
-            {"brand": "Renoise", "modelVersionId": "demo-3", "modelName": "Demo 3", "date": "2026-12-19", "sourceUrl": "https://renoise.example"},
-            {"brand": "Higgsfield", "modelVersionId": "demo-3", "modelName": "Demo 3", "date": "2026-12-19", "sourceUrl": "https://h.example"}]}
-    doc.update(extra)
-    return doc
+def event(source, name, day="2026-12-16"):
+    return {"sourceId": source, "featureName": name, "publisherCalendarDay": day, "claimType": "first-party-product-changelog", "sourceUrl": "https://x.example/" + source}
 
 
-def cards(rel=None, events=()):
-    return b.build_cards(rel or releases(), {"events": list(events)}, MODELS, STUDIOS, TOPICS, {"lib": "LibTV", "own": "DemoLab"}, TODAY)
+def release(name, category="image", day="2026-12-16", summary=""):
+    return {"modelName": name, "category": category, "vendor": "V", "publishedAt": day, "url": "https://v.example", "summary": summary}
 
 
-class OpportunityCardTests(unittest.TestCase):
-    def test_card_scores_and_signals(self):
-        out = cards()
-        self.assertEqual(len(out), 1)
-        card = out[0]
-        self.assertEqual((card["modelName"], card["verification"], card["priority"]), ("Demo 3", "verified", True))
-        self.assertEqual(card["scores"], {"relevance": 3, "readiness": 3, "competitor": 3, "total": 9})
-        self.assertEqual([c["brand"] for c in card["signals"]["competitors"]], ["Higgsfield"])
-        self.assertEqual(card["opportunity"], "Demo 3；已接入或上线：Higgsfield；Renoise 已接入此版本")
-        self.assertNotIn("idea", card)
-        self.assertEqual(card["suggestion"], "可考虑：一键短片")
+class OpportunityCards(unittest.TestCase):
+    def build(self, events, releases, packs=(), previous=None, today=TODAY):
+        return b.build({"items": releases}, {"events": events}, CATALOG, STUDIOS, BRANDS, {"items": list(packs)}, {}, previous or {}, today)[1]
 
-    def test_category_fallback_single_source_and_vendor_not_competitor(self):
-        rel = releases(items=[], platformIntegrations=[], pending=[
-            {"id": "p", "vendor": "DemoLab", "modelFamilyId": "other", "verificationStatus": "pending", "updateType": "release", "category": "video",
-             "title": "Introducing Other 2 with sound", "url": "https://o.example/a", "publishedAt": "2026-12-18"}])
-        events = [{"sourceId": "own", "featureName": "Other 2 launch", "observedAt": "2026-12-18"},
-                  {"sourceId": "lib", "featureName": "Other 2 上线", "observedAt": "2026-12-18"}]
-        card = cards(rel, events)[0]
-        self.assertEqual((card["modelName"], card["verification"]), ("Other 2", "single-source"))
-        self.assertEqual(card["readingLabel"], "官方单源·待复核")
-        self.assertEqual([s["id"] for s in card["studios"]], ["short"])
-        self.assertEqual([c["brand"] for c in card["signals"]["competitors"]], ["LibTV"])
-        self.assertEqual(card["scores"]["readiness"], 0)
+    def pack(self, **extra):
+        return {"brand": "Higgsfield", "title": "7 步做短片", "url": "https://higgsfield.ai/g", "day": "2026-12-16", "scenes": ["电影短片"], "models": ["Muse Video 2"], **extra}
 
-    def test_valid_summary_rules(self):
-        card = dict(cards()[0], summary="Generates 1080p clips with native audio.")
-        ok = {"id": card["id"], "summaryZh": "生成带原生音频的 1080p 短片。"}
-        self.assertTrue(b.valid_summary(ok, card))
-        for bad in (dict(ok, summaryZh="生成带原生音频的 4K 短片。"), dict(ok, summaryZh="短"),
-                    dict(ok, summaryZh="建议 Renoise 做一键短片功能，生成短片"), dict(ok, summaryZh="详见 https://x.example 生成短片"),
-                    dict(ok, extra=1)):
-            self.assertFalse(b.valid_summary(bad, card), bad)
+    def test_each_kind_states_the_fact_and_where_renoise_stands(self):
+        doc = self.build([event("h", "Muse Image 2"), event("r", "Muse Image 2"), event("h", "FLUX 3.1 Video"), event("h", "Higgsfield Arena"), event("o", "模型竞技场")],
+                         [release("Muse Image 2"), release("FLUX 3.1 Video", "video"), release("Muse Video 2", "video"), release("Hy Image3.5", day="2026-12-17"),
+                          release("Old Image 1", day="2026-12-01"), release("GPT-Ada", "llm")], [self.pack()])
+        cards = {c["title"]: c for c in doc["cards"]}
+        self.assertEqual({t: (c["kind"], c["ours"]["level"]) for t, c in cards.items()}, {
+            "Muse Image 2": ("gap", "none"), "FLUX 3.1 Video": ("gap", "family"), "把 Muse Video 2 做成场景方案": ("package", "version"),
+            "Hy Image3.5": ("early", "none"), "模型竞技场": ("feature", "none")})
+        self.assertIn("AI Movie Maker", cards["把 Muse Video 2 做成场景方案"]["ours"]["text"])
+        self.assertTrue(all(c["fact"] and c["suggestion"].startswith("可考虑：") for c in doc["cards"]))
+        self.assertEqual(len(doc["picks"]), 3)
+        self.assertEqual(len({c["kind"] for c in doc["cards"] if c["id"] in doc["picks"]}), 3)
 
-    def test_apply_llm_only_translates_and_caps(self):
-        out = [dict(cards()[0], summary="Generates clips with native audio.")]
-        cid = out[0]["id"]
-        prompts = []
-        status = b.apply_llm(out, {}, STUDIOS, lambda p: prompts.append(p) or [{"id": cid, "summaryZh": "生成带原生音频的短片。"}], TODAY)
-        self.assertEqual((status["attempts"], status["accepted"], out[0]["summaryZh"]), (1, 1, "生成带原生音频的短片。"))
-        self.assertIn("never suggest products or features", prompts[0])
-        again = [dict(cards()[0], summary="Generates clips with native audio.")]
-        calls = []
-        b.apply_llm(again, {"cards": out, "llmStatus": status}, STUDIOS, lambda p: calls.append(p) or [], TODAY)
-        self.assertEqual((again[0]["summaryZh"], calls), ("生成带原生音频的短片。", []))
-        chinese = cards()
-        self.assertEqual(b.apply_llm(chinese, {}, STUDIOS, lambda p: 1 / 0, TODAY)["attempts"], 0)
-        capped = b.apply_llm([dict(cards()[0], summary="English only.")], {"llmStatus": {"day": "2026-12-20", "attempts": 3, "accepted": 0}}, STUDIOS, lambda p: 1 / 0, TODAY)
-        self.assertEqual(capped["attempts"], 3)
-        failed = b.apply_llm([dict(cards()[0], summary="English only.")], {}, STUDIOS, lambda p: 1 / 0, TODAY)
-        self.assertEqual(failed["errorCode"], "ZeroDivisionError")
+    def test_packaging_seen_on_the_first_read_or_too_old_is_not_a_move(self):
+        for extra in ({"baseline": True}, {"day": "2026-12-01"}, {"scenes": []}, {"models": ["Muse Image 2"]}):
+            self.assertEqual(self.build([], [release("Muse Video 2", "video")], [self.pack(**extra)])["cards"], [], extra)
 
-    def test_short_name(self):
-        self.assertEqual(b.short_name("Introducing GPT-Live-1.2 with full-duplex video"), "GPT-Live-1.2")
-        self.assertEqual(b.short_name("v6.1 and v6.1-wild, based on your feedback"), "v6.1 and v6.1-wild")
+    def test_reviewed_official_banner_counts_as_packaging(self):
+        row = {"brand": "TapNow", "title": "Animation Studio × Muse Video 2", "observedOn": "2026-12-22", "packaging": {"models": ["Muse Video 2"], "scenes": ["动漫"]}}
+        def cards(url):
+            app = {"events": [], "reviewedObservations": [{**row, "sourceUrl": url}]}
+            return b.build({"items": [release("Muse Video 2", "video")]}, app, CATALOG, STUDIOS, BRANDS, {}, {}, {}, TODAY)[1]["cards"]
+        card, = cards("https://app.tapnow.media/home/app-store")
+        self.assertEqual((card["kind"], card["fact"]), ("package", "TapNow 已用它做了动漫方案"))
+        self.assertEqual(cards("https://news.example/a"), [])
+
+    def test_one_place_per_model_line_and_no_filler(self):
+        doc = self.build([event("h", "FLUX 3.1 Video"), event("h", "FLUX 3.1 Image")], [release("FLUX 3.1 Video", "video"), release("FLUX 3.1 Image")])
+        self.assertEqual((len(doc["cards"]), len(doc["picks"])), (2, 1))
+        self.assertEqual(self.build([], [])["picks"], [])
+
+    def test_unchanged_card_steps_back_after_three_days_until_something_new(self):
+        names = ["Alpha Image 1", "Beta Image 1", "Gamma Image 1", "Delta Image 1"]
+        releases = [release(n) for n in names]
+        events = [event("h", n) for n in names] + [event("r", n) for n in names[:3]]
+        doc = self.build(events, releases)
+        first = doc["picks"]
+        self.assertNotIn("model:deltaimage1", first)
+        for n in (1, 2):
+            doc = self.build(events, releases, previous=doc, today=TODAY + timedelta(days=n))
+            self.assertEqual(set(doc["picks"]), set(first))
+        doc = self.build(events, releases, previous=doc, today=TODAY + timedelta(days=3))
+        self.assertEqual(doc["picks"][0], "model:deltaimage1")
+        doc = self.build(events + [event("o", names[0], "2026-12-25")], releases, previous=doc, today=TODAY + timedelta(days=3))
+        self.assertEqual(doc["picks"][0], "model:alphaimage1")
+
+    def test_internal_notes_never_become_a_description(self):
+        self.assertEqual(b.one_line("厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现"), "")
+        self.assertEqual(b.one_line("12 月 16 日火山引擎大会公布旗舰版。"), "")
+        self.assertEqual(b.one_line("支持多参考图生成和精细编辑，官方工具可试用。"), "支持多参考图生成和精细编辑，官方工具可试用")
+
+    def test_shipped_trends_config(self):
+        for t in b.load_studios()["trends"]:
+            re.compile(t["pattern"])
+            self.assertTrue(t["suggestion"].startswith("可考虑："))
 
 
 if __name__ == "__main__":
     unittest.main()
-
-
-class CapabilityHookTests(unittest.TestCase):
-    def setUp(self):
-        self.doc = b.load_studios()
-
-    def test_long_duration_audio_and_timing(self):
-        row = {"modelName": "PixVerse V7", "category": "video", "modelFamilyId": "pixverse-v6",
-               "summary": "长镜头可原生生成音频。60 秒连续生成仍为测试模式；支持按 0.1 秒时间戳安排镜头。"}
-        hooks = b.capability_hooks(row, self.doc)
-        self.assertEqual([h["id"] for h in hooks], ["long-duration", "native-audio", "shot-timing"])
-        self.assertIn("测试中", hooks[0]["label"])
-        self.assertEqual(b.suggestion_line(row, hooks, {"name": "一键短片"}), "可考虑：一键出一分钟视频（相关方向：一键短片）")
-
-    def test_anime_hint_leads_with_duration(self):
-        row = {"modelName": "Kling 4.5 Preview", "category": "video", "modelFamilyId": "kling", "summary": "单次可生成最长 45 秒。"}
-        hooks = b.capability_hooks(row, self.doc)
-        self.assertEqual((hooks[0]["id"], hooks[0]["studioId"]), ("anime", "anime-studio"))
-        self.assertNotIn("sell", hooks[0])
-        self.assertEqual(b.suggestion_line(row, hooks, {"name": "Anime 工作室"}), "可考虑：一键出 45 秒有声动漫（相关方向：Anime 工作室）")
-        self.assertIn("Arena", hooks[0]["label"])
-        self.assertTrue(hooks[0]["evidence"] and all(e["url"].startswith("https://") for e in hooks[0]["evidence"]))
-        self.assertNotIn("anime", [h["id"] for h in b.capability_hooks(dict(row, modelName="Kling 3.0"), self.doc)])
-
-    def test_feature_trend_needs_two_first_party_brands(self):
-        doc = {"studios": [{"id": "agent-editing-room", "name": "Agent 剪辑台"}],
-               "trends": [{"id": "code-to-video", "name": "代码成片", "pattern": "code.?to.?video|代码成片", "suggestion": "可考虑：代码成片", "studioId": "agent-editing-room"}]}
-        brand_of = {"libtv-home": "LibTV", "tapnow-youtube": "TapNow", "renoise-plugin": "Renoise"}
-        ev = lambda sid, name, day, claim="first-party-product-surface": {"sourceId": sid, "featureName": name, "observedAt": day + "T00:00:00Z",
-                                                                         "claimType": claim, "sourceUrl": "https://x.example/" + sid}
-        one = [ev("libtv-home", "代码成片", "2026-12-18"), ev("tapnow-youtube", "From Code to Video", "2026-12-15", "external-product-report")]
-        self.assertEqual(b.feature_trends(b.official_records({"events": one}, {}, brand_of), doc, TODAY), [])
-        two = one + [ev("tapnow-youtube", "From Code to Video", "2026-12-15", "first-party-product-video"), ev("libtv-home", "代码成片", "2026-10-01")]
-        trend = b.feature_trends(b.official_records({"events": two}, {}, brand_of), doc, TODAY)[0]
-        self.assertEqual((trend["brandCount"], trend["lastDay"], trend["renoiseLevel"], trend["studio"]), (2, "2026-12-18", "none", "Agent 剪辑台"))
-        self.assertEqual([c["brand"] for c in trend["competitors"]], ["LibTV", "TapNow"])
-        jimeng = two + [{"sourceId": "jimeng-web-changelog", "featureName": "动效工作室 · 风格模板", "claimType": "first-party-product-changelog",
-                         "publisherCalendarDay": "2026-12-16", "observedAt": "2026-12-20T00:00:00Z", "sourceUrl": "https://jimeng.jianying.com/tutorials/changelog#release-2026-12-16"}]
-        doc["trends"][0]["pattern"] += "|动效工作室"
-        trend = b.feature_trends(b.official_records({"events": jimeng}, {}, dict(brand_of, **{"jimeng-web-changelog": "即梦"})), doc, TODAY)[0]
-        self.assertEqual({c["brand"]: c["day"] for c in trend["competitors"]}["即梦"], "2026-12-16")
-        with_renoise = two + [ev("renoise-plugin", "Code to video skill", "2026-12-19", "first-party-plugin-release")]
-        trend = b.feature_trends(b.official_records({"events": with_renoise}, {}, brand_of), doc, TODAY)[0]
-        self.assertEqual((trend["brandCount"], trend["renoiseLevel"]), (2, "feature"))
-
-    def test_shipped_trends_config_compiles(self):
-        import re as _re
-        for t in b.load_studios()["trends"]:
-            _re.compile(t["pattern"])
-            self.assertTrue(t["suggestion"].startswith("可考虑："))
-
-    def test_realtime_model_is_not_treated_as_sound_effects(self):
-        row = {"modelName": "GPT-Live-1.2", "category": "audio", "summary": "brings full-duplex video to ChatGPT"}
-        hooks = b.capability_hooks(row, self.doc)
-        self.assertEqual(hooks[0]["id"], "realtime")
-        self.assertIn("实时互动数字人", b.suggestion_line(row, hooks, {"name": "数字人口播"}))
-
-    def test_short_platform_duration_and_category_fallback(self):
-        self.assertEqual(b.capability_hooks({"modelName": "M", "category": "video", "summary": "平台提供 4–30 秒。"}, self.doc), [])
-        music = b.capability_hooks({"modelName": "Lyria 4", "category": "music", "summary": ""}, self.doc)
-        self.assertEqual((music[0]["basis"], music[0]["studioId"], music[0]["label"]), ("category", "agent-editing-room", ""))

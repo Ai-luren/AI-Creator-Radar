@@ -228,14 +228,10 @@ jobs:
         timeout-minutes: 3
         run: python scripts/renoise_catalog.py
 
-      - name: Optional daily opportunity cards (new model to Renoise feature)
+      - name: Optional Renoise gap table and daily opportunity cards
         if: steps.plan.outputs.collect == 'true'
         continue-on-error: true
         timeout-minutes: 2
-        env:
-          RADAR_SUMMARY_ENABLED: ${{ vars.RADAR_SUMMARY_ENABLED }}
-          RADAR_SUMMARY_MODEL: ${{ vars.RADAR_SUMMARY_MODEL }}
-          RADAR_SUMMARY_API_KEY: ${{ secrets.RADAR_SUMMARY_API_KEY }}
         run: python scripts/build_opportunities.py
 
       - name: Reconcile derived release digest after all upstream writes

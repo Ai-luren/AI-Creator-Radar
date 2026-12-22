@@ -13,15 +13,8 @@
     h1{font-size:26px;line-height:1.25;margin:0 0 8px}h2{font-size:18px;line-height:1.35;margin:0}p{margin:6px 0}
     a{color:var(--blue);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
     .meta{color:var(--muted);font-size:13px}
-    .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
-    .bar button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;min-height:36px}
-    .bar button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-    .bar .sep{flex:1}
-    #cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
     article{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
-    .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-    .score{flex:none;text-align:center;min-width:52px;border-radius:10px;background:var(--soft);padding:4px 8px}
-    .score b{display:block;font-size:20px;line-height:1.2}.score span{font-size:11px;color:var(--muted)}
     .pill{display:inline-block;font-size:12px;line-height:1.5;border-radius:999px;padding:1px 9px;border:1px solid var(--line);color:var(--muted);margin:0 4px 4px 0}
     .pill.ok{color:#1a7f37;border-color:#b7dfc2;background:#f0faf2}.pill.hook{color:var(--ink);background:var(--soft);border-color:var(--soft)}
     .suggest{background:#eef4fc;border-radius:8px;padding:8px 12px;color:#0f3f7a;font-size:14px}
@@ -29,75 +22,42 @@
     ul{margin:4px 0 0;padding-left:18px}li{margin:2px 0;font-size:14px}
     details{font-size:14px}summary{cursor:pointer;color:var(--muted)}
     .empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--muted)}
-    footer{margin-top:18px}
-    .sec{font-size:17px;margin:18px 0 10px}#trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-    #trends article{border-color:#c9dcf3}#trends .sec{grid-column:1/-1;margin:4px 0 0}
+    
+    .sec{font-size:17px;margin:18px 0 10px}
     .gt{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto;margin-bottom:12px}
     table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:10px 14px;border-top:1px solid var(--line)}thead th{border-top:0;color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
     tbody th{font-weight:600;min-width:130px}td a{margin-right:4px}.pill.no{color:#b3261e;border-color:#f0c4c0;background:#fdf3f2}.pill.old{color:#8a5a00;border-color:#ecd9ae;background:#fdf8ec}.br{display:inline-block;margin-right:12px;white-space:nowrap}#gap details{margin-bottom:12px}#gap summary{padding:4px 0 8px}
-    @media(max-width:600px){.gt thead{display:none}.gt tr{display:block;border-top:1px solid var(--line);padding:10px 14px}.gt tr:first-child{border-top:0}.gt th,.gt td{display:block;border:0;padding:2px 0}main{padding:16px 12px 40px}header{padding:18px}h1{font-size:22px}#cards{grid-template-columns:1fr}}
+    @media(max-width:600px){.gt thead{display:none}.gt tr{display:block;border-top:1px solid var(--line);padding:10px 14px}.gt tr:first-child{border-top:0}.gt th,.gt td{display:block;border:0;padding:2px 0}main{padding:16px 12px 40px}header{padding:18px}h1{font-size:22px}.cards{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
 <main>
   <header>
     <h1>Renoise 差距与机会</h1>
-    <p>先看差距：别家有什么、我们有没有。再看两类机会：多家竞品同期上线的同类功能（竞品趋势），以及最近 7 天已核实的新模型（含厂商官方单源发布）。先摆事实和 Renoise 现状，再附一句可考虑的方向；做什么由你定。</p>
+    <p>每天最多挑 3 个值得看的：发生了什么、Renoise 有没有、一句可考虑的方向。做什么由你定。</p>
     <p class="meta" id="meta">加载中…</p>
     <p class="meta"><a href="./index.html?view=fresh">返回模型上新 ↗</a> · <a href="../docs/opportunities.md">生成规则 ↗</a></p>
   </header>
+  <section id="picks" aria-label="今日机会"></section>
   <section id="gap" aria-label="Renoise 差距表"></section>
-  <section id="trends" aria-label="竞品趋势"></section>
-  <h2 class="sec">新模型</h2>
-  <div class="bar" role="toolbar" aria-label="筛选与排序">
-    <span id="cats"></span><span class="sep"></span>
-    <button type="button" data-sort="score" aria-pressed="true">按机会分</button>
-    <button type="button" data-sort="day" aria-pressed="false">按日期</button>
-  </div>
-  <section id="cards" aria-live="polite"></section>
-  <footer class="meta" id="guide"></footer>
+  <section id="rest" aria-label="其他机会"></section>
 </main>
 <script>
 (function(){
-  var CAT={all:'全部',video:'视频',image:'图片',audio:'音频',music:'音乐',tts:'语音',llm:'大语言模型','3d':'3D',world:'世界模型'};
-  var VER={'verified':['已核实','ok'],'verified-stage':['阶段已核实','ok'],'single-source':['官方单源','ok']};
-  var LEVEL={version:'Renoise 已接入此版本',family:'Renoise 已接入同系列旧版本',none:'Renoise 官网和公开插件里没看到'};
-  var SURF={canvas:'画布','cutting-room':'剪辑台',mcp:'MCP'};
-  var data=null,cat='all',sort='score';
+  var CAT={video:'视频',image:'图片',audio:'音频',music:'音乐',tts:'语音','3d':'3D',feature:'功能'};
+  var KIND={gap:['别家有，我们没看到','no'],feature:['多家在做','hook'],package:['竞品做成了场景方案','hook'],early:['刚发布，还没人上','ok']};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function safe(u){return /^https:\/\//.test(u||'')?esc(u):''}
   function link(x){var u=safe(x.url);var t=esc(x.title||x.url);return u?'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>':t}
-  function signals(list){return list&&list.length?'<ul>'+list.map(function(x){return '<li>'+(x.brand?'<strong>'+esc(x.brand)+'</strong>':'')+link(x)+(x.day?' <span class="meta">'+esc(x.day)+(x.observed?' 发现':'')+'</span>':'')+'</li>'}).join('')+'</ul>':''}
   function card(c){
-    var s=c.signals||{},sc=c.scores||{},v=VER[c.verification]||['已核实','ok'];
-    var hooks=(c.hooks||[]).filter(function(h){return h.label});
-    var ev=hooks.filter(function(h){return h.evidence&&h.evidence.length});
-    var sug=c.suggestion||(c.idea?'可考虑：'+c.idea:'');
-    var comps=s.competitors||[];
-    return '<article>'+
-      '<div class="top"><div><h2>'+esc(c.modelName)+'</h2><div class="meta">'+esc(c.vendor)+' · '+esc(CAT[c.category]||c.category)+' · '+esc(c.day)+'</div></div>'+
-      '<div class="score" title="相关度 '+(sc.relevance|0)+' + Renoise 就绪 '+(sc.readiness|0)+' + 竞品 '+(sc.competitor|0)+'"><b>'+(sc.total|0)+'</b><span>机会分</span></div></div>'+
-      '<div><span class="pill '+v[1]+'">'+v[0]+'</span>'+hooks.map(function(h){return '<span class="pill hook">'+esc(h.label)+'</span>'}).join('')+'</div>'+
-      '<p>'+esc(c.summaryZh||c.summary)+'</p>'+
-      (sug?'<div class="suggest">'+esc(sug)+'</div>':'')+
-      '<div class="row"><strong>'+esc(LEVEL[s.renoiseLevel]||LEVEL.none)+'</strong>'+signals(s.renoise)+'</div>'+
-      '<div class="row"><strong>竞品'+(comps.length?'已接入 '+comps.length+' 家':'暂无接入记录')+'</strong>'+signals(comps)+'</div>'+
-      (ev.length?'<details><summary>亮点证据</summary>'+ev.map(function(h){return '<p>'+esc(h.note||h.label)+'</p>'+signals(h.evidence)}).join('')+'</details>':'')+
-      ((c.studios||[]).length?'<div class="meta">相关方向：'+c.studios.map(function(x){return esc(x.name)+((x.surfaces||[]).length?'（'+x.surfaces.map(function(k){return SURF[k]||k}).join(' / ')+'）':'')}).join('、')+'</div>':'')+
-      '<div class="meta">来源：'+link({url:c.sourceUrl,title:c.sourceName||'官方原文'})+'</div>'+
+    var k=KIND[c.kind]||KIND.feature,ev=c.evidence||[],o=c.ours||{};
+    if(c.kind==='feature'&&o.level==='none')k=['多家在做，我们没看到','no'];
+    return '<article><div><h2>'+esc(c.title)+'</h2><div class="meta">'+esc(CAT[c.category]||c.category)+' · <span class="pill '+k[1]+'">'+k[0]+'</span></div></div>'+
+      '<div class="row">'+esc(c.fact)+(c.why?'<div class="meta">'+esc(c.why)+'</div>':'')+'</div>'+
+      '<div class="row"><strong>Renoise</strong>'+(o.url?link({url:o.url,title:o.text}):esc(o.text))+'</div>'+
+      (c.suggestion?'<div class="suggest">'+esc(c.suggestion)+'</div>':'')+
+      (ev.length||c.sourceUrl?'<details><summary>看证据</summary><ul>'+ev.map(function(x){return '<li><strong>'+esc(x.brand)+'</strong> '+link(x)+' <span class="meta">'+esc(String(x.day||'').slice(5))+(x.observed?' 发现':'')+'</span></li>'}).join('')+(safe(c.sourceUrl)?'<li>'+link({url:c.sourceUrl,title:'模型官方发布'})+'</li>':'')+'</ul></details>':'')+
     '</article>';
-  }
-  function trend(t){
-    var n=(t.renoise||[]).length;
-    return '<article><div class="top"><div><h2>'+esc(t.name)+'</h2><div class="meta">'+(t.brandCount|0)+' 家竞品已上线 · 最近 '+esc(t.lastDay)+'</div></div>'+
-      '<div class="score"><b>'+(t.brandCount|0)+'</b><span>家竞品</span></div></div>'+
-      (t.suggestion?'<div class="suggest">'+esc(t.suggestion)+(t.studio?'（相关方向：'+esc(t.studio)+'）':'')+'</div>':'')+
-      '<div class="row"><strong>'+(n?'Renoise 有相关页面或记录':'Renoise 官网和公开插件里没看到同类功能')+'</strong>'+signals(t.renoise)+'</div>'+
-      '<div class="row"><strong>竞品上线记录</strong>'+signals(t.competitors)+'</div></article>';
-  }
-  function trends(){
-    var list=data.trends||[];
-    document.getElementById('trends').innerHTML=list.length?'<h2 class="sec">竞品趋势 <span class="meta">'+esc(data.trendGuide||'')+'</span></h2>'+list.map(trend).join(''):'';
   }
   function gapTable(rows,feat){
     var R={version:['已有','ok'],page:['有相关页面','ok'],family:['有同系列，没看到这一版','old'],none:['没看到','no']};
@@ -118,29 +78,15 @@
       (c.length?'<details><summary>Renoise 已有的新模型 '+c.length+' 个</summary>'+gapTable(c)+'</details>':'')+
       (b.length?'<details><summary>竞品和 Renoise 都还没看到的新模型 '+b.length+' 个</summary>'+gapTable(b)+'</details>':'');
   }
-  function render(){
-    var list=(data.cards||[]).filter(function(c){return cat==='all'||c.category===cat});
-    list.sort(sort==='day'?function(a,b){return (b.day||'').localeCompare(a.day||'')}:function(a,b){return ((b.scores||{}).total|0)-((a.scores||{}).total|0)||(b.day||'').localeCompare(a.day||'')});
-    document.getElementById('cards').innerHTML=list.length?list.map(card).join(''):'<div class="empty">这个类别最近 7 天没有新模型。</div>';
-  }
-  function cats(){
-    var have={};(data.cards||[]).forEach(function(c){have[c.category]=(have[c.category]||0)+1});
-    var keys=['all'].concat(Object.keys(have).sort(function(a,b){return have[b]-have[a]}));
-    document.getElementById('cats').innerHTML=keys.map(function(k){return '<button type="button" data-cat="'+esc(k)+'" aria-pressed="'+(k===cat)+'">'+esc(CAT[k]||k)+(k==='all'?' '+(data.cards||[]).length:' '+have[k])+'</button>'}).join(' ');
-  }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('button');if(!b||!data)return;
-    if(b.dataset.cat){cat=b.dataset.cat;cats();render()}
-    if(b.dataset.sort){sort=b.dataset.sort;document.querySelectorAll('[data-sort]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});render()}
-  });
   fetch('./data/renoise-gap.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(g){if(g.schema==='renoise-gap/v1')gap(g)}).catch(function(){});
   fetch('./data/opportunities.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
-    data=d;
-    document.getElementById('meta').textContent='更新于 '+String(d.updatedAt||'').replace('T',' ').replace(/:\d\dZ$/,' UTC')+' · 截至 '+(d.windowEnd||'')+' · 共 '+(d.cards||[]).length+' 条';
-    var g=d.scoreGuide||{};
-    document.getElementById('guide').textContent='机会分 = 相关度（'+(g.relevance||'')+'）+ Renoise 就绪（'+(g.readiness||'')+'）+ 竞品（'+(g.competitor||'')+'）。';
-    trends();cats();render();
-  }).catch(function(){document.getElementById('meta').textContent='数据暂时加载失败，请稍后刷新。';document.getElementById('cards').innerHTML='<div class="empty">没有读到机会数据。</div>'});
+    if(d.schema!=='opportunities/v2')throw new Error('schema');
+    var top=d.picks||[],by={};(d.cards||[]).forEach(function(c){by[c.id]=c});
+    var a=top.map(function(id){return by[id]}).filter(Boolean),b=(d.cards||[]).filter(function(c){return top.indexOf(c.id)<0});
+    document.getElementById('meta').textContent='更新于 '+String(d.updatedAt||'').replace('T',' ').replace(/:\d\dZ$/,' UTC')+' · 截至 '+(d.windowEnd||'');
+    document.getElementById('picks').innerHTML='<h2 class="sec">今日机会</h2>'+(a.length?'<div class="cards">'+a.map(card).join('')+'</div>':'<div class="empty">今天没有够分量的机会。</div>');
+    document.getElementById('rest').innerHTML=b.length?'<h2 class="sec">其他机会 <span class="meta">'+b.length+' 个，按分量排序</span></h2><div class="cards">'+b.map(card).join('')+'</div>':'';
+  }).catch(function(){document.getElementById('meta').textContent='数据暂时加载失败，请稍后刷新。'});
 })();
 </script>
 </body>

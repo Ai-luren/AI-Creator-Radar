@@ -22,6 +22,8 @@ UA = "Mozilla/5.0 (compatible; AI-Creator-Radar/1.0)"
 SITE = "https://renoise.ai"
 PLUGIN = "https://raw.githubusercontent.com/renoise-ai/renoise-plugins-official/HEAD/skills/model-routing/references/"
 PLUGIN_PAGE = "https://github.com/renoise-ai/renoise-plugins-official/blob/main/skills/model-routing/references/"
+# Product pages that the feature list leaves out.
+SITE_FEATURES = [("Renoise MCP", "/mcp"), ("Marketing Studio", "/marketing-studio")]
 # Agent abilities documented in the public plugin rather than on a feature page.
 PLUGIN_FEATURES = [("Renoise Agent · 用代码做视频（code-built video）", "skills/director/references/code-built-video.md")]
 PLUGIN_ROOT = PLUGIN.split("skills/")[0]
@@ -170,15 +172,17 @@ def refresh(previous, now, get=fetch) -> dict:
         return rows
 
     def features(_old):
-        rows = item_list(get(SITE + "/features")) + [{"name": "Renoise MCP", "url": SITE + "/mcp"}]
-        for name, path in PLUGIN_FEATURES:
+        rows = item_list(get(SITE + "/features"))
+        extra = [(name, SITE + path, SITE + path) for name, path in SITE_FEATURES]
+        extra += [(name, PLUGIN_ROOT + path, PLUGIN_PAGE.split("skills/")[0] + path) for name, path in PLUGIN_FEATURES]
+        for name, source, url in extra:
             try:
-                get(PLUGIN_ROOT + path)
+                get(source)
             except urllib.error.HTTPError as error:
                 if error.code == 404:  # removed on purpose; any other failure keeps the old list
                     continue
                 raise
-            rows.append({"name": name, "url": PLUGIN_PAGE.split("skills/")[0] + path})
+            rows.append({"name": name, "url": url})
         return rows
 
     def plugin(_old):
