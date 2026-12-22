@@ -2,9 +2,9 @@
  "schema": "opportunities/v2",
  "windowEnd": "2026-12-22",
  "picks": [
+  "package:kling45preview",
   "feature:model-arena",
-  "model:museimage2",
-  "package:kling45preview"
+  "model:museimage2"
  ],
  "history": {
   "model:museimage2": {
@@ -13,7 +13,7 @@
   },
   "package:kling45preview": {
    "since": "2026-12-22",
-   "sig": "version|TapNow"
+   "sig": "version|Higgsfield,TapNow"
   },
   "feature:model-arena": {
    "since": "2026-12-22",
@@ -21,6 +21,46 @@
   }
  },
  "cards": [
+  {
+   "id": "package:kling45preview",
+   "title": "把 Kling 4.5 Preview 做成场景方案",
+   "category": "video",
+   "why": "单次可生成最长 45 秒，提供 480p 草稿预览",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "用 Kling 4.5 做动漫：官方拆解",
+     "url": "https://higgsfield.ai/@higgsfield.studio/blogs/kling-4-5-for-animation",
+     "day": "2026-12-16",
+     "observed": false
+    },
+    {
+     "brand": "Higgsfield",
+     "title": "用 Kling 4.5 做动漫：官方拆解",
+     "url": "https://higgsfield.ai/@higgsfield.studio/blogs/kling-4-5-anime-claude",
+     "day": "2026-12-16",
+     "observed": false
+    },
+    {
+     "brand": "TapNow",
+     "title": "Animation Studio × Kling 4.5 Preview",
+     "url": "https://app.tapnow.media/home/app-store?detail=skill&name=animation-studio",
+     "day": "2026-12-22",
+     "observed": true
+    }
+   ],
+   "sourceUrl": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access?tab=all",
+   "kind": "package",
+   "fact": "Higgsfield、TapNow 已用它做了动漫方案",
+   "ours": {
+    "level": "version",
+    "text": "模型已有；相关页面：Anime AI Video Generator",
+    "url": "https://renoise.ai/features/ai-anime-video-generator"
+   },
+   "suggestion": "可考虑：在 Anime AI Video Generator 里加一个用 Kling 4.5 Preview 做动漫的一键方案",
+   "day": "2026-12-22",
+   "score": 9
+  },
   {
    "id": "feature:model-arena",
    "kind": "feature",
@@ -89,35 +129,9 @@
     "text": "官网和公开插件里没看到"
    },
    "day": "2026-12-16",
-   "fact": "Runway、Higgsfield 已上线，最早 12-16",
+   "fact": "Runway、Higgsfield 已上线，最早 12-16；Higgsfield 图片榜第 1",
    "suggestion": "可考虑：接入 Muse Image 2",
    "score": 9
-  },
-  {
-   "id": "package:kling45preview",
-   "title": "把 Kling 4.5 Preview 做成场景方案",
-   "category": "video",
-   "why": "单次可生成最长 45 秒，提供 480p 草稿预览",
-   "evidence": [
-    {
-     "brand": "TapNow",
-     "title": "Animation Studio × Kling 4.5 Preview",
-     "url": "https://app.tapnow.media/home/app-store?detail=skill&name=animation-studio",
-     "day": "2026-12-22",
-     "observed": true
-    }
-   ],
-   "sourceUrl": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access?tab=all",
-   "kind": "package",
-   "fact": "TapNow 已用它做了动漫方案",
-   "ours": {
-    "level": "version",
-    "text": "模型已有；相关页面：Anime AI Video Generator",
-    "url": "https://renoise.ai/features/ai-anime-video-generator"
-   },
-   "suggestion": "可考虑：在 Anime AI Video Generator 里加一个用 Kling 4.5 Preview 做动漫的一键方案",
-   "day": "2026-12-22",
-   "score": 8
   },
   {
    "id": "package:nanobanana3",
@@ -153,6 +167,13 @@
    "evidence": [
     {
      "brand": "Higgsfield",
+     "title": "用 Muse Video 2 做动漫：官方拆解",
+     "url": "https://higgsfield.ai/@higgsfield.studio/blogs/meta-s-new-ai-video-model-8-animation-tests",
+     "day": "2026-12-17",
+     "observed": false
+    },
+    {
+     "brand": "Higgsfield",
      "title": "在 Higgsfield 上用 Muse Video 2.0，7 步教你用 AI 智能体制作短片",
      "url": "https://higgsfield.ai/zh/guides/muse-video-film",
      "day": "2026-12-16",
@@ -168,14 +189,14 @@
    ],
    "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
    "kind": "package",
-   "fact": "Higgsfield 已用它做了电影短片、广告营销方案",
+   "fact": "Higgsfield 已用它做了动漫、电影短片、广告营销方案",
    "ours": {
     "level": "version",
-    "text": "模型已有；相关页面：AI Movie Maker、Marketing Studio",
-    "url": "https://renoise.ai/features/ai-movie-maker"
+    "text": "模型已有；相关页面：Anime AI Video Generator、AI Movie Maker、Marketing Studio",
+    "url": "https://renoise.ai/features/ai-anime-video-generator"
    },
-   "suggestion": "可考虑：加一个用 Muse Video 2 做电影短片或广告营销的一键方案",
-   "day": "2026-12-16",
+   "suggestion": "可考虑：加一个用 Muse Video 2 做动漫或电影短片的一键方案",
+   "day": "2026-12-17",
    "score": 8
   },
   {
@@ -400,6 +421,32 @@
    "score": 6
   },
   {
+   "id": "package:happywan",
+   "title": "把 HappyWan 做成场景方案",
+   "category": "video",
+   "why": "适合进行长达45秒的多参考视频生成与首尾帧控制创作。",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "用 HappyWan 做动漫：官方拆解",
+     "url": "https://higgsfield.ai/@higgsfield.studio/blogs/happywan-for-animation",
+     "day": "2026-12-08",
+     "observed": false
+    }
+   ],
+   "sourceUrl": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+   "kind": "package",
+   "fact": "Higgsfield 已用它做了动漫方案",
+   "ours": {
+    "level": "version",
+    "text": "模型已有；相关页面：Anime AI Video Generator",
+    "url": "https://renoise.ai/features/ai-anime-video-generator"
+   },
+   "suggestion": "可考虑：在 Anime AI Video Generator 里加一个用 HappyWan 做动漫的一键方案",
+   "day": "2026-12-08",
+   "score": 6
+  },
+  {
    "id": "model:flux31image",
    "title": "FLUX 3.1 Image",
    "category": "image",
@@ -424,6 +471,24 @@
    "fact": "Higgsfield 已上线，最早 12-03",
    "suggestion": "可考虑：接入 FLUX 3.1 Image",
    "score": 6
+  },
+  {
+   "id": "model:elevenlipsync",
+   "title": "Eleven Lipsync",
+   "category": "video",
+   "why": "",
+   "evidence": [],
+   "sourceUrl": "https://elevenlabs.io/blog/eleven-lipsync",
+   "kind": "early",
+   "ours": {
+    "level": "none",
+    "url": null,
+    "text": "官网和公开插件里没看到"
+   },
+   "day": "2026-12-17",
+   "fact": "12-17 发布，跟踪的竞品里还没看到",
+   "suggestion": "可考虑：先试效果，合适就抢先上 Eleven Lipsync",
+   "score": 5
   },
   {
    "id": "model:hyimage35",
@@ -490,5 +555,5 @@
    "score": 5
   }
  ],
- "updatedAt": "2026-12-22T10:03:58Z"
+ "updatedAt": "2026-12-22T12:08:16Z"
 }

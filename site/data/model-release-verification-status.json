@@ -1,6 +1,12 @@
 {
-  "checkedAt": "2026-12-22T11:17:50.797229+00:00",
-  "confirmed": [],
+  "checkedAt": "2026-12-22T12:06:34.344943+00:00",
+  "confirmed": [
+    {
+      "modelFamilyId": "eleven-lipsync",
+      "modelVersionId": "eleven-lipsync",
+      "eventId": "auto-6a6b8ff9fb3852fc579d"
+    }
+  ],
   "pending": [
     {
       "modelFamilyId": "seed-audio",
@@ -16,7 +22,7 @@
           "modelName": "从音频创作走向专业生产｜Seed Audio 1.5",
           "publishedAt": "2026-11-30",
           "publicationDateKind": "article-published-metadata",
-          "observedAt": "2026-12-22T11:17:40Z"
+          "observedAt": "2026-12-22T12:06:22Z"
         }
       ]
     }
@@ -380,6 +386,13 @@
       "reason": "canonical-release-already-verified"
     },
     {
+      "sourceUpdateId": "b5f5574de127646fff",
+      "modelFamilyId": "eleven-lipsync",
+      "sourceId": "elevenlabs-official-rss",
+      "candidateDay": "2026-12-17",
+      "reason": "canonical-release-auto-confirmed"
+    },
+    {
       "sourceUpdateId": "b88188622f1dc1cc88",
       "modelFamilyId": "minimax-llm",
       "sourceId": "minimax-release-notes",
@@ -600,6 +613,24 @@
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
       "quarantineReason": "later-publisher-observation-conflict"
+    },
+    {
+      "id": "1588fd5526cbd7215f451a2740e580005cc9bc791be607aedcbd39eef75b22fb",
+      "modelFamilyId": "eleven-dubbing",
+      "proof": {
+        "sourceId": "elevenlabs-official-rss",
+        "sourceUrl": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+        "sourceName": "ElevenLabs 官方 RSS",
+        "sourceUpdateId": "b922c479067573788c",
+        "title": "The world's first dubbing model that can sing",
+        "modelName": "Eleven Dubbing v2.5",
+        "publishedAt": "2026-12-15",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T12:06:22Z",
+        "launchStatement": "ten to this article 0:00 0:00 0:00 1.0x Learn more 1 × Auto Today, ElevenLabs is launching Eleven Dubbing v2.5, a model that keeps the emotion and performance of the original speaker, so dubbed voices sound natural and true to the source."
+      },
+      "sourceConfigHash": "b1141fc0e432bfd9cdbcac05468f2735b10eb51a12d4af0e813b07c75f6e0766",
+      "quarantineReason": null
     },
     {
       "id": "17ee0a39726c01e23f901ee1008f49fe8e2efe70862c12b5954bb8fd995150bb",
@@ -1838,6 +1869,23 @@
       "quarantineReason": null
     },
     {
+      "id": "cc16cdd93513c3c3fd874555ba67197e838b3bbf8e43c39d93580a1b579d727c",
+      "modelFamilyId": "eleven-lipsync",
+      "proof": {
+        "sourceId": "elevenlabs-official-rss",
+        "sourceUrl": "https://elevenlabs.io/blog/eleven-lipsync",
+        "sourceName": "ElevenLabs 官方 RSS",
+        "sourceUpdateId": "b5f5574de127646fff",
+        "title": "Introducing Eleven Lipsync, our first lip sync model",
+        "modelName": "Eleven Lipsync",
+        "publishedAt": "2026-12-17",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T12:06:22Z"
+      },
+      "sourceConfigHash": "b1141fc0e432bfd9cdbcac05468f2735b10eb51a12d4af0e813b07c75f6e0766",
+      "quarantineReason": null
+    },
+    {
       "id": "cc63c4c585f8717fd014b225106b6f0b03d95c52fbdfa989f69d4bd3ede653f3",
       "modelFamilyId": "nano-banana",
       "proof": {
@@ -2301,8 +2349,8 @@
     }
   ],
   "proofLedgerSummary": {
-    "records": 102,
+    "records": 104,
     "quarantined": 63,
-    "currentValidatedProofs": 33
+    "currentValidatedProofs": 34
   }
 }

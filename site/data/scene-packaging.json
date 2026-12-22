@@ -1,7 +1,121 @@
 {
  "schema": "scene-packaging/v1",
- "updatedAt": "2026-12-22T19:33:09+08:00",
+ "updatedAt": "2026-12-22T20:07:09+08:00",
  "items": [
+  {
+   "id": "higgsfield:tokyo-night",
+   "brand": "Higgsfield",
+   "kind": "指南",
+   "title": "我们如何用 AI 和 Higgsfield 制作 CGI 飞车追逐戏",
+   "summary": "Tokyo Night 的导演从未打开过 Houdini 或 Unreal Engine。他通过聊天执导了一场 4K CGI 飞车追逐戏，一次一张截图。",
+   "url": "https://higgsfield.ai/zh/guides/tokyo-night",
+   "day": "2026-12-22",
+   "observed": false,
+   "scenes": [
+    "代码 / CGI 制作"
+   ],
+   "models": [],
+   "oneClick": false,
+   "loop": false,
+   "files": false,
+   "steps": [
+    "创建双车道街道",
+    "规划 3 个机位",
+    "为湿沥青路面上的撞击布光",
+    "展示汽车重心如何转移",
+    "从路缘检查轮胎烟雾",
+    "选定最终剪辑",
+    "在 Higgsfield GPU 上渲染场景"
+   ],
+   "tools": [
+    "GPT-Ada",
+    "Higgsfield GPU"
+   ],
+   "command": ""
+  },
+  {
+   "id": "higgsfield:riptide",
+   "brand": "Higgsfield",
+   "kind": "指南",
+   "title": "用 Higgsfield，45 小时把 6 张图片变成可玩游戏",
+   "summary": "RIPTIDE 始于 6 张参考图和一份简短的创意简报。45 小时内，我们在 Unreal Engine 5.9 中把这些素材做成了可玩的第三人称动作游戏。",
+   "url": "https://higgsfield.ai/zh/guides/riptide",
+   "day": "2026-12-22",
+   "observed": false,
+   "scenes": [
+    "游戏 3D",
+    "代码 / CGI 制作"
+   ],
+   "models": [
+    "GPT Image 2"
+   ],
+   "oneClick": false,
+   "loop": false,
+   "files": false,
+   "steps": [
+    "创建参考图",
+    "撰写简报并测试浏览器原型",
+    "创建 3D 角色",
+    "为角色制作动画",
+    "创建战斗和回放系统",
+    "制作灯光和视觉特效",
+    "用 16 个 GPU 录制游戏画面"
+   ],
+   "tools": [
+    "GPT Image 2",
+    "Hunyuan Motion",
+    "ElevenLabs v4",
+    "Higgsfield GPU"
+   ],
+   "command": ""
+  },
+  {
+   "id": "higgsfield:east-reach",
+   "brand": "Higgsfield",
+   "kind": "指南",
+   "title": "我们如何用 Higgsfield 在 4 天内制作 CGI 打斗戏",
+   "summary": "1 位导演，1 个 AI 智能体，4 天。East Reach 是一段 30 秒的 CGI 打斗戏，在 Houdini 中制作，素材是参考视频、2 个绑定好骨骼的角色，以及在 Blender 中创建的城市。",
+   "url": "https://higgsfield.ai/zh/guides/east-reach",
+   "day": "2026-12-22",
+   "observed": false,
+   "scenes": [
+    "代码 / CGI 制作"
+   ],
+   "models": [],
+   "oneClick": false,
+   "loop": false,
+   "files": true,
+   "steps": [
+    "我们学到的 10 件事",
+    "准备素材，研读参考",
+    "导入带完整绑定的角色",
+    "根据参考视频制作动画",
+    "材质和灯光",
+    "碎片、尘土和光束",
+    "在 Mac 和 Higgsfield GPU 上渲染"
+   ],
+   "tools": [],
+   "command": ""
+  },
+  {
+   "id": "higgsfield:anime-studio-full-anime-scene-breakdown",
+   "brand": "Higgsfield",
+   "kind": "博客",
+   "title": "用 Anime Studio 做动漫：官方拆解",
+   "summary": "",
+   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/anime-studio-full-anime-scene-breakdown",
+   "day": "2026-12-22",
+   "observed": false,
+   "scenes": [
+    "动漫"
+   ],
+   "models": [],
+   "oneClick": false,
+   "loop": false,
+   "files": false,
+   "originalTitle": "Anime Studio: Full Anime Scene Breakdown",
+   "steps": []
+  },
   {
    "id": "higgsfield:seedance-25-ai-filmmaking",
    "brand": "Higgsfield",
@@ -317,6 +431,36 @@
    "baseline": true
   },
   {
+   "id": "higgsfield:itokiri-anime",
+   "brand": "Higgsfield",
+   "kind": "指南",
+   "title": "如何在 Claude 中用 Higgsfield MCP 制作动画剧集",
+   "summary": "我们制作了 ITOKIRI，一部四分半钟的武士恐怖片。下面介绍如何在 Claude 中用 Anime Studio 执导你的第一集。",
+   "url": "https://higgsfield.ai/zh/guides/itokiri-anime",
+   "day": "2026-12-19",
+   "observed": false,
+   "scenes": [
+    "动漫"
+   ],
+   "models": [],
+   "oneClick": true,
+   "loop": false,
+   "files": true,
+   "steps": [
+    "描述改变故事走向的那个瞬间",
+    "审阅脚本和项目简报",
+    "检查角色阵容、地点和道具",
+    "为每个场景选择参考图",
+    "把第一集当作试播集",
+    "并行制作后续剧集",
+    "拆解一个 25 秒的镜次"
+   ],
+   "tools": [
+    "Anime Studio"
+   ],
+   "command": "/anime-studio"
+  },
+  {
    "id": "higgsfield:arena-zero",
    "brand": "Higgsfield",
    "kind": "指南",
@@ -333,7 +477,71 @@
    ],
    "oneClick": false,
    "loop": false,
-   "files": false
+   "files": false,
+   "steps": [],
+   "tools": [],
+   "command": ""
+  },
+  {
+   "id": "higgsfield:ai-animation-tutorial-full-scene-breakdown",
+   "brand": "Higgsfield",
+   "kind": "博客",
+   "title": "动漫制作：完整场景拆解",
+   "summary": "",
+   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/ai-animation-tutorial-full-scene-breakdown",
+   "day": "2026-12-18",
+   "observed": false,
+   "scenes": [
+    "动漫"
+   ],
+   "models": [],
+   "oneClick": false,
+   "loop": false,
+   "files": false,
+   "originalTitle": "AI Animation Tutorial: Full Scene Breakdown",
+   "steps": []
+  },
+  {
+   "id": "higgsfield:put-yourself-into-a-comic-page-muse-image-2-is-now-on-higgsfield",
+   "brand": "Higgsfield",
+   "kind": "博客",
+   "title": "用 Muse Image 2 做动漫：官方拆解",
+   "summary": "",
+   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/put-yourself-into-a-comic-page-muse-image-2-is-now-on-higgsfield",
+   "day": "2026-12-17",
+   "observed": false,
+   "scenes": [
+    "动漫"
+   ],
+   "models": [
+    "Muse Image 2"
+   ],
+   "oneClick": false,
+   "loop": false,
+   "files": false,
+   "originalTitle": "Put Yourself Into a Comic Page: Muse Image 2 Is Now on Higgsfield",
+   "steps": []
+  },
+  {
+   "id": "higgsfield:meta-s-new-ai-video-model-8-animation-tests",
+   "brand": "Higgsfield",
+   "kind": "博客",
+   "title": "用 Muse Video 2 做动漫：官方拆解",
+   "summary": "",
+   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/meta-s-new-ai-video-model-8-animation-tests",
+   "day": "2026-12-17",
+   "observed": false,
+   "scenes": [
+    "动漫"
+   ],
+   "models": [
+    "Muse Video 2"
+   ],
+   "oneClick": false,
+   "loop": false,
+   "files": false,
+   "originalTitle": "Meta's New AI Video Model: 8 Animation Tests",
+   "steps": []
   },
   {
    "id": "higgsfield:muse-video-film",
@@ -352,7 +560,22 @@
    ],
    "oneClick": true,
    "loop": false,
-   "files": true
+   "files": true,
+   "steps": [
+    "用几句话写下创意",
+    "在一个 MD 文件里，把视觉风格写成规则",
+    "用静态图像为影片选角和勘景",
+    "先用文字把故事定下来，再让智能体写提示词",
+    "生成整部影片之前，先测试 30 秒",
+    "亲自剪辑影片",
+    "分离声音，再添加音乐和标题"
+   ],
+   "tools": [
+    "Soul Cinema",
+    "Muse Video 2.0",
+    "Seed Audio"
+   ],
+   "command": "/film-bible"
   },
   {
    "id": "higgsfield:muse-video-2",
@@ -367,12 +590,25 @@
    "models": [
     "Muse Video 2",
     "Seedance 2.5",
-    "Happy Wan",
+    "HappyWan",
     "Muse Image 2"
    ],
    "oneClick": true,
    "loop": false,
-   "files": false
+   "files": false,
+   "steps": [
+    "早已熟悉你信息流里的流行趋势：POV、Day in the Life、GRWM",
+    "1 张产品照片，变出各类 UGC 广告",
+    "广告中，产品在每个镜头里保持一致",
+    "1 张照片，让你走进电视节目",
+    "会表演：镜头始终停在她脸上的短剧",
+    "声音贴合空间感：ASMR 低语",
+    "把跳水从泳池搬到沼泽"
+   ],
+   "tools": [
+    "Muse Video 2.0"
+   ],
+   "command": ""
   },
   {
    "id": "higgsfield:meta-video-ads",
@@ -391,7 +627,121 @@
    ],
    "oneClick": true,
    "loop": true,
-   "files": true
+   "files": true,
+   "steps": [
+    "从经过验证的高转化形式入手",
+    "或者为你的产品复刻任意一条看到过的广告",
+    "现在找出哪些广告能带货：你的和竞争对手的",
+    "用这些优胜广告制作新广告",
+    "在 Meta 上投放广告，并对胜出者加大投放",
+    "下周，从新的优胜广告重新开始"
+   ],
+   "tools": [
+    "Higgsfield Soul",
+    "Meta Muse 2.0"
+   ],
+   "command": "/meta-ads"
+  },
+  {
+   "id": "higgsfield:kling-4-5-for-animation",
+   "brand": "Higgsfield",
+   "kind": "博客",
+   "title": "用 Kling 4.5 做动漫：官方拆解",
+   "summary": "",
+   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/kling-4-5-for-animation",
+   "day": "2026-12-16",
+   "observed": false,
+   "scenes": [
+    "动漫"
+   ],
+   "models": [
+    "Kling 4.5"
+   ],
+   "oneClick": false,
+   "loop": false,
+   "files": false,
+   "originalTitle": "Kling 4.5 For Animation",
+   "steps": []
+  },
+  {
+   "id": "higgsfield:kling-4-5-anime-claude",
+   "brand": "Higgsfield",
+   "kind": "博客",
+   "title": "用 Kling 4.5 做动漫：官方拆解",
+   "summary": "",
+   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/kling-4-5-anime-claude",
+   "day": "2026-12-16",
+   "observed": false,
+   "scenes": [
+    "动漫"
+   ],
+   "models": [
+    "Kling 4.5"
+   ],
+   "oneClick": true,
+   "loop": false,
+   "files": false,
+   "originalTitle": "Kling 4.5: New Benchmark for AI Animation",
+   "steps": []
+  },
+  {
+   "id": "higgsfield:how-to-save-ai-credits-on-animation",
+   "brand": "Higgsfield",
+   "kind": "博客",
+   "title": "动漫制作：怎么省积分",
+   "summary": "",
+   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/how-to-save-ai-credits-on-animation",
+   "day": "2026-12-14",
+   "observed": false,
+   "scenes": [
+    "动漫"
+   ],
+   "models": [],
+   "oneClick": false,
+   "loop": false,
+   "files": false,
+   "originalTitle": "How to Save AI Credits on Animation",
+   "steps": []
+  },
+  {
+   "id": "higgsfield:happywan-for-animation",
+   "brand": "Higgsfield",
+   "kind": "博客",
+   "title": "用 HappyWan 做动漫：官方拆解",
+   "summary": "",
+   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/happywan-for-animation",
+   "day": "2026-12-08",
+   "observed": false,
+   "scenes": [
+    "动漫"
+   ],
+   "models": [
+    "HappyWan"
+   ],
+   "oneClick": false,
+   "loop": false,
+   "files": false,
+   "originalTitle": "HappyWan For Animation",
+   "steps": []
+  },
+  {
+   "id": "higgsfield:how-to-create-consistent-ai-animated-characters",
+   "brand": "Higgsfield",
+   "kind": "博客",
+   "title": "动漫制作：怎么保持角色一致",
+   "summary": "",
+   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/how-to-create-consistent-ai-animated-characters",
+   "day": "2026-12-04",
+   "observed": false,
+   "scenes": [
+    "动漫"
+   ],
+   "models": [],
+   "oneClick": true,
+   "loop": false,
+   "files": false,
+   "originalTitle": "How to Create Consistent AI Animated Characters",
+   "steps": []
   }
  ]
 }
