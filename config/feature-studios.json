@@ -702,13 +702,15 @@
       "id": "code-to-video",
       "name": "代码成片 / 动效（MG）",
       "pattern": "code.?to.?video|coding to video|代码成片|代码动画|代码生成视频|code2video|motion designer|oiioii motion|动效工作室|代码编译画面",
+      "renoisePattern": "code-built",
       "suggestion": "可考虑：代码 / HTML 动效成片（MG 动画、数据可视化、知识讲解），可走 MCP 让 Agent 直接出片",
       "studioId": "agent-editing-room"
     },
     {
       "id": "anime-studio",
-      "name": "动漫工作室",
-      "pattern": "anime studio|动漫工作室|动画工作室",
+      "name": "动漫 / 漫画工作室",
+      "pattern": "anime studio|animation studio|动漫工作室|动画工作室|漫画工作室",
+      "renoisePattern": "anime",
       "suggestion": "可考虑：短故事 / 漫画一键出动漫成片",
       "studioId": "anime-studio"
     },
@@ -716,15 +718,24 @@
       "id": "short-drama",
       "name": "短剧 / 漫剧工作室",
       "pattern": "short drama|micro.?drama|短剧工作室|漫剧|短剧",
+      "renoisePattern": "short drama",
       "suggestion": "可考虑：剧本到短剧 / 漫剧的一站式工作室",
       "studioId": "short-drama-studio"
     },
     {
       "id": "agent-mcp",
       "name": "Agent / MCP 接入",
-      "pattern": "\\bmcp\\b|codex plugin|claude code|agent skill",
-      "suggestion": "可考虑：在 Codex / Claude Code 等 Agent 里直接调用 Renoise",
+      "pattern": "\\bmcp\\b|codex plugin|codex 插件|claude code|agent skill",
+      "renoisePattern": "renoise mcp",
+      "suggestion": "可考虑：把 Renoise 的 MCP 接入放到更显眼的位置",
       "studioId": "agent-editing-room"
+    },
+    {
+      "id": "model-arena",
+      "name": "模型竞技场",
+      "pattern": "\\barena\\b|竞技场",
+      "suggestion": "可考虑：同一提示词并排对比多个模型",
+      "studioId": "one-click-short-film"
     }
   ]
 }

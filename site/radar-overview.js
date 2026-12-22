@@ -300,6 +300,9 @@ function sceneChanceBlock(t){var mine=followEvents(state.appUpdates,state.modelR
  rows.sort(function(a,b){return b[0]-a[0]});
  return rows.length?'<section class="topic-section brief-block"><h2>场景机会 <small>近 14 天竞品把模型做成了哪些场景方案</small></h2>'+briefList(rows.map(function(r){return r[1]}),4)+'</section>':''}
 function briefTogetherBlock(t){var r=briefTogether(followEvents(state.appUpdates,state.modelReleaseData,30,t).filter(function(x){return x.recent&&matches(x.brand+' '+x.name+' '+x.note)}),t);return r.length?'<section class="topic-section brief-block"><h2>几家同时在做 <small>近 30 天 3 家及以上做了同一件事，最近一家在本周</small></h2>'+briefList(r,5)+'</section>':''}
+// What competitors already offer and Renoise's public pages do not; the full table lives on opportunities.html.
+function briefGapBlock(){var g=state.gap||{},rows=(g.models||[]).concat(g.features||[]).filter(function(m){return (m.renoise.level==='none'||m.renoise.level==='family')&&m.competitors.length&&matches(m.name)});
+ return rows.length?'<section class="topic-section brief-block"><h2>Renoise 差距 <small>别家有，我们的官网和公开插件里还没看到</small><a class="text-link" href="./opportunities.html">完整差距表 →</a></h2>'+briefList(rows.map(function(m){return briefLi(0,m.name,m.competitors.map(function(c){return c.brand}).join('、')+(m.renoise.level==='family'?' 已有 · 我们有同系列，没看到这一版':' 已有'),'',m.competitors[0].day.slice(5)+(m.competitors[0].observed?' 发现':' 起'),'<ul>'+m.competitors.map(function(c){return '<li>'+briefLink(c.url,c.brand+' '+c.day.slice(5)+(c.observed?' 发现':'')+' · '+c.title)+'</li>'}).join('')+'</ul>'+(m.renoise.url?'<p>Renoise 同系列：'+briefLink(m.renoise.url,m.renoise.title)+'</p>':''))}),4)+'</section>':''}
 function briefPage(now){
  var t=now||Date.now(),prev=briefPrev(),win=function(d){return d<3?'今天和昨天':'近 '+d+' 天（这两天没有）'};
  var block=function(title,meta,inner,view,none){return '<section class="topic-section brief-block"><h2>'+esc(title)+' <small>'+esc(meta)+'</small>'+(view?'<button type="button" class="text-link" data-view="'+view+'">查看全部 →</button>':'')+'</h2>'+(inner||empty(none))+'</section>'};
@@ -312,6 +315,7 @@ function briefPage(now){
  var news=briefNews(t);
  return pageHead('今日速览',chinaDay(t)+' · 竞品、模型、资讯','<span>竞品 '+items.length+' · 模型 '+f.rows.length+' · 资讯 '+news.length+'</span>')
   +briefTogetherBlock(t)
+  +briefGapBlock()
   +sceneChanceBlock(t)
   +block('竞品动态',win(cd)+' · 点开看详情',groups,'follow','这几天没有读到竞品官方记录')
   +block('模型上新',win(md),briefList(models,6),'fresh','关注名单内这几天没有新模型')
@@ -352,7 +356,7 @@ function briefNews(t){
  return pool.sort(function(a,b){return b.src.length-a.src.length||Date.parse(b.when)-Date.parse(a.when)});
 }
 // Several brands doing the same thing within a month (the latest this week) read as one line: the same model, or the same kind of feature.
-var briefFeat=[['模型竞技场',/arena|竞技场/i],['动漫工作室',/anime|动漫/i],['MCP',/\bmcp\b/i],['数字人',/数字人|avatar|lip ?sync|对口型/i],['音乐',/音乐|music|歌曲/i],['3D',/\b3D\b|建模|白模/i],['剧本 / 分镜',/剧本|分镜|storyboard/i]],
+var briefFeat=[['模型竞技场',/arena|竞技场/i],['动漫 / 漫画工作室',/anime|动漫|animation studio|漫画工作室/i],['MCP',/\bmcp\b/i],['数字人',/数字人|avatar|lip ?sync|对口型/i],['音乐',/音乐|music|歌曲/i],['3D',/\b3D\b|建模|白模/i],['剧本 / 分镜',/剧本|分镜|storyboard/i]],
  briefModelRe=/\b(seedance|kling|muse|happy ?wan|veo|sora|nano ?banana|gpt|mirelo|pixverse|krea|fish audio|seedream|hailuo|vidu|flux|midjourney|suno|magi)(?:[\s-]*(?:sfx|image|video|prime))?[\s-]*v?([a-z]?\d+(?:\.\d+)?(?![\dk]))?/gi;
 function briefModels(s){var m,r=[];briefModelRe.lastIndex=0;while((m=briefModelRe.exec(s)))r.push([(m[1]+(m[2]||'')).toLowerCase().replace(/ /g,''),m[1]+(m[2]?' '+m[2]:'')]);return r}
 function briefTogether(rows,t){

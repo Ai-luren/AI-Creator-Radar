@@ -27,3 +27,13 @@
 - 卡片内容：几家竞品、最近日期、「可考虑」一句建议、Renoise 是否有同类记录（Renoise 官方插件 / 更新）、每家竞品的上线链接。按「Renoise 尚无」优先，其次按竞品家数和日期排序。
 - 第三方报道不计入（例如 LibTV 代码成片的公众号转述），没有官方记录的功能不显示。
 
+## Renoise 差距表（2026-12-22 新增）
+- 回答一个问题：别家有的，我们有没有。只用公开信息，因为网站和仓库都是公开的；不放内部计划、Linear 内容和业务数据。
+- `scripts/renoise_catalog.py` 每次采集读取 Renoise 官网模型页、功能页和公开插件仓库的模型选用说明，写入 `site/data/renoise-catalog.json`。某页读取失败时保留上次结果，不会把「有」变成「没有」。`firstSeen` 只记录首次读取之后新出现的条目。
+- `scripts/build_opportunities.py` 据此写 `site/data/renoise-gap.json`：
+  - `models`：近 30 天发布的视频、图片、音频、3D 模型。不含实时对话和转写模型；竞品只算官方记录，每家取最早一条；模型厂商自己不算接入方。
+  - `features`：近 30 天至少 2 家竞品在做的同类功能（规则在 `config/feature-studios.json` 的 `trends`）；`renoisePattern` 用来匹配 Renoise 的公开功能页。
+- Renoise 状态：`version` 已有这一版；`family` 有同系列、没看到这一版；`page` 有相关功能页，深度是否相当由人判断；`none` 没看到。「没看到」不等于产品里一定没有。
+- 只有接入记录或首次读取后新出现的页面才有 Renoise 日期，才计算「晚几天」；插件说明里提到某模型只证明有，不当作上线日期。
+- 竞品趋势和差距表读同一份官方记录（`official_records`）：采集事件加人工核对过的观察，后者只收品牌自己网站上的页面，媒体报道不算。
+- 机会卡和竞品趋势使用同一份判断。展示：`site/opportunities.html` 顶部的完整表格，今日速览的「Renoise 差距」。
