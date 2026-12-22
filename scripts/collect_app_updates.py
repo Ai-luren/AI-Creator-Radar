@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 import re
+import time
 import urllib.request
 import urllib.error
 from urllib.parse import urlencode, urlsplit, urljoin, parse_qs
@@ -389,9 +390,22 @@ except ModuleNotFoundError:
 
 
 TAPNOW_CHANNEL="UCJseBI5X3K2D59uPGUMuJlg"
+# Official channels confirmed in social-accounts.json. Only launch headlines are kept.
+OFFICIAL_VIDEO_CHANNELS={
+    "tapnow-youtube":TAPNOW_CHANNEL,
+    "higgsfield-youtube":"UCh13OyDSm-Kb8ij3yZArtFg",
+    "flova-youtube":"UCr4IPvFLl00oOOwKQ-wWP8w",
+    "oiioii-youtube":"UCpj1BYddVfBG-nzADvcig5w",
+    "runway-youtube":"UCUBqu_z5uP0AZhYtuyFZB3g",
+    "pika-youtube":"UC0SclYU4iiQRihtmDnak-gQ",
+    "openart-youtube":"UCbSmO2zxCs6m7Ve2CVd6mtg",
+    "pixverse-youtube":"UCJoeb3B-z9P-co-XVpFmMaQ",
+    "vidu-youtube":"UChF9964qVeqdSL9MkzBwCig",
+}
+YOUTUBE_FEED="https://www.youtube.com/feeds/videos.xml?channel_id="
 PRODUCT_DISCOVERY_FEEDS={
+    **{key:YOUTUBE_FEED+channel for key,channel in OFFICIAL_VIDEO_CHANNELS.items()},
     "tapnow-bilibili":"https://rsshub.app/bilibili/user/video/492667734/0",
-    "tapnow-youtube":"https://www.youtube.com/feeds/videos.xml?channel_id="+TAPNOW_CHANNEL,
     "aiguanchao-featured":"https://aiguanchao.com/feed/featured.xml",
     "kreatorflow-creator-news":"https://kreatorflow.ai/news/rss.xml",
     "testingcatalog-news":"https://www.testingcatalog.com/rss/",
@@ -407,6 +421,18 @@ def tapnow_demo_title(title):
     if not re.search(r"(?<![a-z])(?:seed[\s_-]*(?:audio|dance|dream)|seed(?:ance|ream)|kling(?:ai)?)(?![a-z])|可灵|creative\s*os|animation\s*studio|happy\s*wan|on\s+tapnow\b|workflow|introduc\w*|launch\w*|new feature|now available|integration|工作流|上线|接入|上新",title,re.I):
         return False
     return True
+
+
+def launch_video_title(title):
+    """A channel headline that says a model or feature is now in the product; not tutorials, films or contests."""
+    if not 4<=len(title)<=200 or re.search(
+            r"giveaway|discount|coupon|black friday|contest|challenge|prize|winners?\b|\bhow (?:to|i)\b|tutorial|behind the scenes"
+            r"|\bi (?:tested|tried|made)\b|coming soon|优惠|折扣|大赛|教程",title,re.I):
+        return False
+    return bool(re.search(
+        r"^(?:introducing|meet|announcing)\b|\b(?:is|are) (?:now )?(?:live|here|available)\b|\bnow (?:live|available)\b"
+        r"|\bha(?:s|ve) (?:arrived|landed)\b|\bjust (?:launched|landed|dropped)\b|^[\w .-]*\d[\w .-]* on [A-Z][\w.]*$"
+        r"|正式上线|现已上线|已接入|全新上线",title,re.I))
 
 
 def parse_tapnow_bilibili(root,now):
@@ -434,18 +460,18 @@ def parse_tapnow_bilibili(root,now):
     return rows
 
 
-def parse_tapnow_videos(root,now):
+def parse_official_videos(root,now,channel=TAPNOW_CHANNEL,wanted=tapnow_demo_title):
     atom="{http://www.w3.org/2005/Atom}"
     yt="{http://www.youtube.com/xml/schemas/2015}"
-    if root.tag!=atom+"feed" or root.findtext(yt+"channelId") not in {TAPNOW_CHANNEL,TAPNOW_CHANNEL[2:]}:
-        raise ValueError("Unexpected TapNow channel")
+    if root.tag!=atom+"feed" or root.findtext(yt+"channelId") not in {channel,channel[2:]}:
+        raise ValueError("Unexpected official video channel")
     rows={}
     for entry in root.findall(atom+"entry")[:100]:
         video=entry.findtext(yt+"videoId","")
-        if entry.findtext(yt+"channelId")!=TAPNOW_CHANNEL or not re.fullmatch(r"[\w-]{11}",video,re.ASCII):
+        if entry.findtext(yt+"channelId")!=channel or not re.fullmatch(r"[\w-]{11}",video,re.ASCII):
             continue
         title=" ".join(entry.findtext(atom+"title","").split())
-        if not tapnow_demo_title(title):
+        if not wanted(title):
             continue
         try:
             published=datetime.fromisoformat(entry.findtext(atom+"published","").replace("Z","+00:00"))
@@ -472,8 +498,9 @@ def parse_product_discovery_feed(raw,source,now):
         raise ValueError("Invalid RSS XML") from exc
     if source.get("id")=="tapnow-bilibili":
         return parse_tapnow_bilibili(root,now)
-    if source.get("id")=="tapnow-youtube":
-        return parse_tapnow_videos(root,now)
+    if source.get("id") in OFFICIAL_VIDEO_CHANNELS:
+        return parse_official_videos(root,now,OFFICIAL_VIDEO_CHANNELS[source["id"]],
+                                     tapnow_demo_title if source["id"]=="tapnow-youtube" else launch_video_title)
     def tag(node):
         return node.tag.rsplit("}",1)[-1].lower()
     if tag(root) not in {"rss","feed","rdf"}:
@@ -527,7 +554,25 @@ def discovery_report_rows(rows,source):
     return out
 
 
+def flaky_youtube(error):
+    """YouTube's feed answers 503 at random; it says nothing about the channel."""
+    return "HTTP Error 503" in str(error or "")
+
+
+def open_with_retry(opener,req,attempts=4,pause=1.5):
+    for attempt in range(attempts):
+        try:
+            return opener.open(req,timeout=18)
+        except urllib.error.HTTPError as exc:
+            if exc.code!=503 or attempt==attempts-1 or urlsplit(req.full_url).hostname!="www.youtube.com":
+                raise
+            exc.close()
+            time.sleep(pause)
+
+
 def app_probe_retry_at(exc, now, count):
+    if flaky_youtube(exc) and "www.youtube.com" in str(getattr(exc,"filename","") or ""):
+        return (now+timedelta(hours=1)).isoformat()
     delay=timedelta(minutes=min(720,60*2**min(count-1,3)))
     if isinstance(exc,urllib.error.HTTPError) and exc.code in (403,429,503):
         delay=max(delay,timedelta(hours=6))
@@ -589,7 +634,7 @@ def fetch(source):
             raise ValueError("Changelog robots policy disallows access")
     is_json_list=source.get("type")=="config-list" and source["listConfig"]["parseMode"]=="json"
     req=plugin_request(source['id']) if is_plugin else urllib.request.Request(url,headers={"Accept":"application/rss+xml, application/atom+xml, application/xml" if (is_feed or source["id"]=="runway-dev-official-log") else "application/json" if (is_store or is_json_list) else "text/html,application/xhtml+xml,*/*;q=0.8" if source.get("type")=="config-list" else "text/html","User-Agent":USER_AGENT})
-    with urllib.request.build_opener(PluginNoRedirect() if is_plugin else SameHostRedirect()).open(req,timeout=18) as response:
+    with open_with_retry(urllib.request.build_opener(PluginNoRedirect() if is_plugin else SameHostRedirect()),req) as response:
         data=response.read(MAX_BYTES+1)
     if len(data)>MAX_BYTES:
         raise ValueError("App surface exceeds byte limit")
@@ -697,7 +742,8 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
         next_at=None if recover_libtv else parse_stamp(old.get("nextAttemptAt"))
         if recover_libtv:
             row["canonicalRedirectRetriedAt"]=stamp
-        elif int(old.get("consecutiveFailures",0))>=2 and old.get("status")=="probe-unavailable":
+        elif int(old.get("consecutiveFailures",0))>=2 and old.get("status")=="probe-unavailable" and not (
+                spec["id"] in OFFICIAL_VIDEO_CHANNELS and flaky_youtube(old.get("error"))):
             last_failure=parse_stamp(old.get("checkedAt"))
             if last_failure:
                 next_at=max(next_at or now,last_failure+timedelta(days=7))

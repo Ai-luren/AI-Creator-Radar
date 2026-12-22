@@ -43,7 +43,7 @@
       "role": "competitor",
       "url": "https://www.flova.ai/en/docs/changelog/",
       "type": "dated-changelog",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 60,
       "links": [
         {
           "kind": "官方 Agent 插件",
@@ -55,10 +55,6 @@
           "url": "https://www.flova.ai/en/agent-mcp/",
           "access": "公开能力说明，非发布日期"
         }
-      ],
-      "aggregateQueryIds": [
-        "flova-aihot",
-        "flova-aipick"
       ]
     },
     {
@@ -120,7 +116,7 @@
       "vendor": "Higgsfield",
       "url": "https://higgsfield.ai/creator-hub/changelog",
       "type": "higgs-changelog",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 60,
       "links": [
         {
           "kind": "New drops / 产品入口",
@@ -143,11 +139,7 @@
           "access": "明确合并的面向创作者功能进入开发生态事件"
         }
       ],
-      "role": "competitor",
-      "aggregateQueryIds": [
-        "higgsfield-aihot",
-        "higgsfield-aipick"
-      ]
+      "role": "competitor"
     },
     {
       "id": "higgsfield-blog",
@@ -156,7 +148,7 @@
       "role": "competitor",
       "type": "config-list",
       "url": "https://higgsfield.ai/blog",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 60,
       "links": [],
       "listConfig": {
         "parseMode": "html",
@@ -251,7 +243,7 @@
       "url": "https://jimeng.jianying.com/tutorials/changelog",
       "role": "first-party",
       "type": "dated-changelog",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 60,
       "links": [
         {
           "kind": "飞书版更新日志",
@@ -538,17 +530,13 @@
       "role": "competitor",
       "url": "https://www.libtv.com/",
       "type": "product-surface",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 180,
       "links": [
         {
           "kind": "3D-BOX 官方说明",
           "url": "https://www.libtv.com/3d-box",
           "access": "公开说明；编辑器功能仍需实测"
         }
-      ],
-      "aggregateQueryIds": [
-        "libtv-aihot",
-        "libtv-aipick"
       ]
     },
     {
@@ -572,7 +560,7 @@
       "role": "competitor",
       "url": "https://www.oiioii.ai/zh/changelog",
       "type": "dated-changelog",
-      "minIntervalMinutes": 1440,
+      "minIntervalMinutes": 180,
       "links": [
         {
           "kind": "官方模型目录",
@@ -593,11 +581,7 @@
       "role": "competitor",
       "url": "https://www.oiioii.ai/zh/explore/models",
       "type": "product-surface",
-      "minIntervalMinutes": 360,
-      "aggregateQueryIds": [
-        "oiioii-aihot",
-        "oiioii-aipick"
-      ],
+      "minIntervalMinutes": 180,
       "links": [
         {
           "kind": "产品更新日志",
@@ -684,7 +668,7 @@
       "role": "competitor",
       "url": "https://docs.dev.runwayml.com/changelog.xml",
       "type": "dated-changelog",
-      "minIntervalMinutes": 720,
+      "minIntervalMinutes": 60,
       "links": []
     },
     {
@@ -728,6 +712,130 @@
       ]
     },
     {
+      "id": "higgsfield-youtube",
+      "name": "Higgsfield · 官方 YouTube",
+      "vendor": "Higgsfield",
+      "role": "competitor",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCh13OyDSm-Kb8ij3yZArtFg",
+      "type": "product-discovery-feed",
+      "minIntervalMinutes": 180,
+      "links": [
+        {
+          "kind": "官方视频",
+          "url": "https://www.youtube.com/channel/UCh13OyDSm-Kb8ij3yZArtFg",
+          "access": "视频发布日期不代表上线日期"
+        }
+      ]
+    },
+    {
+      "id": "flova-youtube",
+      "name": "Flova · 官方 YouTube",
+      "vendor": "Flova",
+      "role": "competitor",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCr4IPvFLl00oOOwKQ-wWP8w",
+      "type": "product-discovery-feed",
+      "minIntervalMinutes": 180,
+      "links": [
+        {
+          "kind": "官方视频",
+          "url": "https://www.youtube.com/channel/UCr4IPvFLl00oOOwKQ-wWP8w",
+          "access": "视频发布日期不代表上线日期"
+        }
+      ]
+    },
+    {
+      "id": "oiioii-youtube",
+      "name": "OiiOii · 官方 YouTube",
+      "vendor": "OiiOii",
+      "role": "competitor",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpj1BYddVfBG-nzADvcig5w",
+      "type": "product-discovery-feed",
+      "minIntervalMinutes": 180,
+      "links": [
+        {
+          "kind": "官方视频",
+          "url": "https://www.youtube.com/channel/UCpj1BYddVfBG-nzADvcig5w",
+          "access": "视频发布日期不代表上线日期"
+        }
+      ]
+    },
+    {
+      "id": "runway-youtube",
+      "name": "Runway · 官方 YouTube",
+      "vendor": "Runway",
+      "role": "competitor",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUBqu_z5uP0AZhYtuyFZB3g",
+      "type": "product-discovery-feed",
+      "minIntervalMinutes": 180,
+      "links": [
+        {
+          "kind": "官方视频",
+          "url": "https://www.youtube.com/channel/UCUBqu_z5uP0AZhYtuyFZB3g",
+          "access": "视频发布日期不代表上线日期"
+        }
+      ]
+    },
+    {
+      "id": "pika-youtube",
+      "name": "Pika · 官方 YouTube",
+      "vendor": "Pika",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0SclYU4iiQRihtmDnak-gQ",
+      "type": "product-discovery-feed",
+      "minIntervalMinutes": 180,
+      "links": [
+        {
+          "kind": "官方视频",
+          "url": "https://www.youtube.com/channel/UC0SclYU4iiQRihtmDnak-gQ",
+          "access": "视频发布日期不代表上线日期"
+        }
+      ]
+    },
+    {
+      "id": "openart-youtube",
+      "name": "OpenArt · 官方 YouTube",
+      "vendor": "OpenArt",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbSmO2zxCs6m7Ve2CVd6mtg",
+      "type": "product-discovery-feed",
+      "minIntervalMinutes": 180,
+      "links": [
+        {
+          "kind": "官方视频",
+          "url": "https://www.youtube.com/channel/UCbSmO2zxCs6m7Ve2CVd6mtg",
+          "access": "视频发布日期不代表上线日期"
+        }
+      ]
+    },
+    {
+      "id": "pixverse-youtube",
+      "name": "PixVerse · 官方 YouTube",
+      "vendor": "PixVerse",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJoeb3B-z9P-co-XVpFmMaQ",
+      "type": "product-discovery-feed",
+      "minIntervalMinutes": 180,
+      "links": [
+        {
+          "kind": "官方视频",
+          "url": "https://www.youtube.com/channel/UCJoeb3B-z9P-co-XVpFmMaQ",
+          "access": "视频发布日期不代表上线日期"
+        }
+      ]
+    },
+    {
+      "id": "vidu-youtube",
+      "name": "Vidu · 官方 YouTube",
+      "vendor": "Vidu",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChF9964qVeqdSL9MkzBwCig",
+      "type": "product-discovery-feed",
+      "minIntervalMinutes": 180,
+      "links": [
+        {
+          "kind": "官方视频",
+          "url": "https://www.youtube.com/channel/UChF9964qVeqdSL9MkzBwCig",
+          "access": "视频发布日期不代表上线日期"
+        }
+      ]
+    },
+    {
       "id": "tapnow-bilibili",
       "name": "TapNow · 官方 B 站投稿",
       "vendor": "TapNow",
@@ -755,17 +863,13 @@
       "role": "competitor",
       "url": "https://docs.tapnow.ai/en/docs/changelog",
       "type": "dated-changelog",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 60,
       "links": [
         {
           "kind": "官方 MCP / 外部 Agent",
           "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
           "access": "公开能力说明；不确认所有客户端当前开放范围"
         }
-      ],
-      "aggregateQueryIds": [
-        "tapnow-aihot",
-        "tapnow-aipick"
       ]
     },
     {

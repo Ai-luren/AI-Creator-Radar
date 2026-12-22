@@ -6,10 +6,10 @@ import re
 from datetime import date, datetime, timedelta
 
 try:
-    from scripts.model_release_evidence import (release_name, launch_name, launch_names, body_launch_names, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
+    from scripts.model_release_evidence import (names_for, same_publisher, stage_blocked, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible)
     from scripts.model_observation_normalization import normalize_url
 except ModuleNotFoundError:
-    from model_release_evidence import (release_name, launch_name, launch_names, body_launch_names, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
+    from model_release_evidence import (names_for, same_publisher, stage_blocked, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible)
     from model_observation_normalization import normalize_url
 
 def collect_release_proofs(families, updates, sources, status, vendor_topics, today, previous=None, outcomes=None):
@@ -40,15 +40,14 @@ def collect_release_proofs(families, updates, sources, status, vendor_topics, to
         if not family or family.get("category") not in {"video", "image", "llm", "music", "tts", "audio", "3d"} or not source:
             report(item, "unmapped-family-or-source")
             continue
-        topic = vendor_group.get(str(family.get("vendor", "")).casefold())
-        if not topic or vendor_group.get(str(source.get("vendor", "")).casefold()) != topic:
+        if not same_publisher(family, source, vendor_group):
             report(item, "publisher-family-mismatch")
             continue
         if item.get("official") is not True or source.get("official") is not True or not source.get("active"):
             report(item, "source-not-approved")
             continue
-        name = body_launch_names(item) or launch_name(item.get("title"))
-        if not name:
+        names = names_for(item, source)
+        if not names:
             title = str(item.get("title") or "")
             reason = ("needs-release-stage-review" if re.search(
                 r"\b(?:preview|alpha|beta|early access|coming soon|waitlist)\b|预览|内测|公测|灰度|即将", title, re.I)
@@ -56,7 +55,7 @@ def collect_release_proofs(families, updates, sources, status, vendor_topics, to
                       else "needs-explicit-release-title")
             report(item, reason)
             continue
-        for name in body_launch_names(item) or launch_names(item.get("title")):
+        for name in names:
             identity = (family["id"], key(name))
             try:
                 conflicts[identity].add(date.fromisoformat(str(item.get("publishedAt"))[:10]).isoformat())
@@ -97,9 +96,11 @@ def collect_release_proofs(families, updates, sources, status, vendor_topics, to
                 newer = False
             if not newer:
                 continue
-            for obs in state.get("publicationObservations", []):
-                if normalize_url(obs.get("url") or "") != proof["sourceUrl"]:
-                    continue
+            same_page = [o for o in state.get("publicationObservations", [])
+                         if normalize_url(o.get("url") or "") == proof["sourceUrl"]]
+            # One article can launch two families; the other family's row is not a contradiction.
+            same_page = [o for o in same_page if o.get("modelId") == record["modelFamilyId"]] or same_page
+            for obs in same_page:
                 if (obs.get("modelId") != record["modelFamilyId"]
                         or obs.get("title") != proof["title"]
                         or str(obs.get("publishedAt") or "")[:10] != proof["publishedAt"]
@@ -108,7 +109,7 @@ def collect_release_proofs(families, updates, sources, status, vendor_topics, to
                                and u.get("title") == obs.get("title")
                                and u.get("publishedAt") == obs.get("publishedAt")
                                and u.get("publicationObservedAt") == checked
-                               and STAGE_WARNING.search(str(u.get("summary") or ""))
+                               and stage_blocked(u, source_by_id.get(proof["sourceId"]))
                                for u in updates)):
                     record["quarantineReason"] = "later-publisher-observation-conflict"
                     break

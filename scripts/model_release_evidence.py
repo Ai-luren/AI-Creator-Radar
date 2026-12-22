@@ -13,7 +13,8 @@ except ModuleNotFoundError:
     from model_observation_normalization import normalize_url
 
 METHOD = "automatic-dual-official"
-DATE_KINDS = {"jsonld-datePublished", "feed-published", "article-published-metadata"}
+DATE_KINDS = {"jsonld-datePublished", "feed-published", "article-published-metadata",
+              "official-changelog-entry", "official-version-document"}
 # New identities are intentionally limited to uncomplicated numeric versions
 # of canonical families. Named variants and unfamiliar model families stay pending.
 NEW_NAMES = {
@@ -29,11 +30,16 @@ NEW_NAMES = {
     "qwen-image": r"Qwen-Image \d+(?:\.\d+){0,2}",
     "midjourney": r"Midjourney V?\d+(?:\.\d+){0,2}",
     "suno": r"Suno V?\d+(?:\.\d+){0,2}",
+    "gemini-live": r"Gemini (?:\d+(?:\.\d+)* )?Live(?: Duplex| Translate)?(?: \d+(?:\.\d+)*)?",
 }
 STAGE_WARNING = re.compile(
     r"\b(?:preview|alpha|beta|early access|waitlist|coming soon|api|rollout|"
     r"update|upgrade|weights|research|limited access|select users|not yet|will be)\b"
     r"|预览|内测|公测|预约|即将|接口|权重|灰度|更新|升级|部分用户", re.I)
+# Words that mean "not released yet" even when a vendor headline has a reviewed launch form.
+UNRELEASED = re.compile(
+    r"\b(?:preview|alpha|beta|early access|waitlist|coming soon|limited access|select users|not yet|will be)\b"
+    r"|预览|内测|公测|预约|即将|灰度|部分用户", re.I)
 TITLE_FORMS = (
     r"(.+?)\s+(?:officially released|officially launched|has been released|is released|release[d]?)",
     r"(?:official release of|official launch of|releasing)\s+(.+?)",
@@ -46,8 +52,13 @@ SINGLE_METHOD = "automatic-single-official"
 LAUNCH_FORM = r"(?:introducing|announcing|meet|say hello to)\s+(.+?)(?:\s+(?:with|and)\s+.+|\s*[:：,，—–].*)?"
 
 
+def plain_hyphens(text):
+    """OpenAI headlines use U+2011; one model must not become two names."""
+    return re.sub("[\u2010\u2011]", "-", str(text or ""))
+
+
 def release_name(title):
-    title = str(title or "").strip().rstrip("!.！。").strip()
+    title = plain_hyphens(title).strip().rstrip("!.！。").strip()
     for pattern in TITLE_FORMS:
         match = re.fullmatch(pattern, title, re.I)
         if match:
@@ -62,7 +73,7 @@ def launch_name(title):
     name = release_name(title)
     if name:
         return name
-    title = str(title or "").strip().rstrip("!.！。").strip()
+    title = plain_hyphens(title).strip().rstrip("!.！。").strip()
     match = re.fullmatch(LAUNCH_FORM, title, re.I)
     if match:
         name = match.group(1).strip()
@@ -85,7 +96,7 @@ def launch_names(title):
     name = launch_name(title)
     if not name:
         return []
-    text = str(title or "").strip().rstrip("!.！。").strip()
+    text = plain_hyphens(title).strip().rstrip("!.！。").strip()
     match = re.fullmatch(r"(?:introducing|announcing|meet|say hello to)\s+(.+)", text, re.I)
     parts = [p.strip() for p in re.split(r"\s+and\s+|\s*&\s*", match.group(1), flags=re.I)] if match else []
     if len(parts) == 2 and key(parts[0]) == key(name):
@@ -97,8 +108,41 @@ def launch_names(title):
     return [name]
 
 
+def titled_names(title, source, family_id):
+    """Models named by a headline form reviewed for this publisher (config launchTitles).
+
+    Vendors such as PixVerse ("PixVerse 发布 V7：…") or Suno ("v6.1 and v6.1-wild, …") never
+    write the full model name; the template restores it."""
+    title = plain_hyphens(title).strip()
+    for pattern, *templates in ((source or {}).get("launchTitles") or {}).get(family_id, []):
+        match = re.search(pattern, title, re.I)
+        if match:
+            names = [re.sub(r"\{(\d)\}", lambda m: match.group(int(m.group(1))) or "", t) for t in templates
+                     if all(match.group(int(g)) for g in re.findall(r"\{(\d)\}", t))]
+            return [n for n in names if not STAGE_WARNING.search(n)]
+    return []
+
+
+def names_for(item, source):
+    """Every model this official item announces, from its body, a reviewed headline form or a generic one."""
+    return (body_launch_names(item) or titled_names(item.get("title"), source, item.get("modelId"))
+            or launch_names(item.get("title")))
+
+
+def stage_blocked(item, source):
+    """The summary says the model is not simply released."""
+    summary = str(item.get("summary") or "")
+    if titled_names(item.get("title"), source, item.get("modelId")):
+        return bool(UNRELEASED.search(summary))
+    words = {m.group(0).casefold() for m in STAGE_WARNING.finditer(summary)}
+    # A launch headline whose summary only names where it is available ("ChatGPT and the API")
+    # is a first release; any other stage word still needs review.
+    return bool(words) and not (words == {"api"} and re.match(
+        r"(?:introducing|announcing|meet|say hello to)\b", str(item.get("title") or ""), re.I))
+
+
 def key(name):
-    return re.sub(r"[\s_-]+", "", str(name or "").casefold())
+    return re.sub(r"[\s_\-\u2010\u2011]+", "", str(name or "").casefold())
 
 
 def host_for(url):
@@ -139,13 +183,9 @@ def evidence_rejection(item, source, status, today):
             and o.get("publishedAt") == item.get("publishedAt") and normalize_url(o.get("url") or "") == normalize_url(item.get("url") or "")
             for o in status["publicationObservations"]):
         return "publisher-observation-does-not-match"
-    stage_words = {m.group(0).casefold() for m in STAGE_WARNING.finditer(str(item.get("summary") or ""))}
-    # A launch headline whose summary only names where it is available ("ChatGPT and the API")
-    # is a first release; any other stage word still needs review.
-    if stage_words and not (stage_words == {"api"} and re.match(r"(?:introducing|announcing|meet|say hello to)\b", str(item.get("title") or ""), re.I)):
+    if stage_blocked(item, source):
         return "needs-release-stage-review"
-    name = body_launch_names(item) or launch_name(item.get("title"))
-    if not name or not item.get("id"):
+    if not names_for(item, source) or not item.get("id"):
         return "needs-explicit-release-title"
     try:
         day = date.fromisoformat(str(item.get("publishedAt"))[:10])
@@ -169,7 +209,7 @@ def evidence_item(item, source, status, today, name=None):
     if evidence_rejection(item, source, status, today):
         return None
     stated = body_launch_names(item)
-    name = name or (stated[0] if stated else launch_name(item["title"]))
+    name = name or names_for(item, source)[0]
     day = date.fromisoformat(str(item["publishedAt"])[:10])
     url = normalize_url(item["url"])
     return {"sourceId": source["id"], "sourceUrl": url, "sourceName": source["name"],
@@ -193,6 +233,12 @@ def ledger_record(fid, proof, source):
     return {"id": fingerprint(data), **data, "quarantineReason": None}
 
 
+def same_publisher(family, source, vendor_group):
+    """Same configured vendor group, or literally the same vendor name."""
+    a, b = (str(x.get("vendor") or "").casefold() for x in (family, source))
+    return bool(a and b) and vendor_group.get(a, a) == vendor_group.get(b, b)
+
+
 def prior_eligible(entry, source, family, vendor_group, today):
     proof = entry["proof"]
     if (entry.get("quarantineReason") or not source or source.get("active") is not True
@@ -200,8 +246,7 @@ def prior_eligible(entry, source, family, vendor_group, today):
             or entry["sourceConfigHash"] != fingerprint(source)
             or entry["modelFamilyId"] not in source.get("modelMatches", {})):
         return False
-    vendor = vendor_group.get(str(family.get("vendor", "")).casefold())
-    if not vendor or vendor_group.get(str(source.get("vendor", "")).casefold()) != vendor:
+    if not same_publisher(family, source, vendor_group):
         return False
     try:
         published = date.fromisoformat(proof["publishedAt"])
@@ -215,6 +260,7 @@ def prior_eligible(entry, source, family, vendor_group, today):
             and proof.get("publicationDateKind") in DATE_KINDS
             and bool(proof.get("sourceUpdateId"))
             and key(proof.get("modelName")) in {key(n) for n in launch_names(proof["title"])
+                                               + titled_names(proof["title"], source, entry["modelFamilyId"])
                                                + body_launch_names({"launchModelName": proof.get("modelName"),
                                                                     "launchStatement": proof.get("launchStatement")})}
             and host_for(proof.get("sourceUrl")) in allowed and bool(host_for(proof.get("sourceUrl")))

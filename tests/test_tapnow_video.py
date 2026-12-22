@@ -77,3 +77,29 @@ class TapNowVideoTest(unittest.TestCase):
         self.assertEqual(event["sourceUrl"],"https://www.bilibili.com/video/BV1234567890/")
         self.assertEqual(event["videoPublishedAt"],"2026-12-17T12:00:00+08:00")
         self.assertIsNone(event["releaseDate"])
+
+
+class OfficialChannelTest(unittest.TestCase):
+    def test_other_channels_keep_only_launch_headlines(self):
+        from scripts.collect_app_updates import OFFICIAL_VIDEO_CHANNELS, PRODUCT_DISCOVERY_FEEDS, launch_video_title
+        for title in ("Seedance 2.6 Flash is now live on Flova!","Nano Banana 3 is live on Runway","Muse 2 on Pika",
+                      "Introducing Anime Studio | Unlimited for up to 14 Days","Seedance 2.6 Has Arrived on PixVerse!"):
+            self.assertTrue(launch_video_title(title),title)
+        for title in ("How To Make Insane AI Anime Using Kling 4.5","How ZOOMIES Was Made with PixVerse V7 | Behind the Scenes",
+                      "2nd Creation Challenge — Meet the Winners","A K-Pop Music Video Made with PixVerse V7"):
+            self.assertFalse(launch_video_title(title),title)
+        channel=OFFICIAL_VIDEO_CHANNELS["pika-youtube"]
+        source={"id":"pika-youtube","url":PRODUCT_DISCOVERY_FEEDS["pika-youtube"]}
+        raw=feed("Seedance 2.6 on Pika",channel=channel).replace(CHANNEL.encode(),channel.encode())
+        self.assertEqual(len(parse_product_discovery_feed(raw,source,NOW)),1)
+        with self.assertRaises(ValueError):
+            parse_product_discovery_feed(feed("Seedance 2.6 on Pika"),source,NOW)
+
+    def test_random_youtube_503_does_not_open_the_week_long_circuit(self):
+        import urllib.error
+        from scripts.collect_app_updates import app_probe_retry_at
+        def retry(host):
+            exc=urllib.error.HTTPError("https://"+host+"/x",503,"Service Unavailable",{},None)
+            return datetime.fromisoformat(app_probe_retry_at(exc,NOW,3))-NOW
+        self.assertEqual(retry("www.youtube.com"),timedelta(hours=1))
+        self.assertEqual(retry("example.com"),timedelta(days=7))

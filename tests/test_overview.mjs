@@ -1420,6 +1420,14 @@ test('missing capability snapshot is not reported as unsupported; overview stays
  assert.match(run("versionCapabilityMarkup({category:'video',id:'seedance'},{id:'seedance-2-5'})"),/暂未读取成功/);
 });
 
+test('a model maker posting about itself is not counted as adopting its own model',()=>{
+ const {run}=setup({query:'',now:'2026-12-22T05:00:00Z'});
+ const rows=[['Runway','PixVerse V7'],['Flova','PixVerse V7'],['LibTV','PixVerse V7'],['PixVerse','Seedance 2.6 Has Arrived on PixVerse!'],['Pika','Seedance 2.6 on Pika'],['Runway','Seedance 2.6']]
+  .map(([brand,name])=>({brand,name,day:'2026-12-20',t:'',area:'',note:'',url:'https://example.com/'+brand}));
+ const html=run('briefTogether('+JSON.stringify(rows)+',Date.now()).join("")');
+ assert.match(html,/都上了 PixVerse 7：Runway、Flova、LibTV</);assert.match(html,/都上了 Seedance 2\.6：[^<]*PixVerse/);
+});
+
 test('removed minor platforms stay out of history while reviewed evidence guards still hold',async()=>{
  const {run,node}=setup({query:'?view=topics',now:'2026-11-29T20:00:00+08:00'});await run('loadAllForTests()');
  const cfg=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
