@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-22T06:35:20+00:00",
+  "checkedAt": "2026-12-22T06:47:32+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -35,9 +35,10 @@
       "lastSuccessAt": "2026-12-22T06:35:20+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00"
+      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-agent-docs",
@@ -2840,9 +2841,10 @@
       "lastSuccessAt": "2026-12-22T06:35:20+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00"
+      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "gemini-app-updates",
@@ -2916,9 +2918,10 @@
       "lastSuccessAt": "2026-12-22T06:35:20+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00"
+      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-changelog",
@@ -5683,9 +5686,10 @@
       "lastSuccessAt": "2026-12-22T06:35:20+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00"
+      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jimeng",
@@ -7003,9 +7007,10 @@
       "lastSuccessAt": "2026-12-22T06:35:20+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00"
+      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "testingcatalog-news",
@@ -7397,9 +7402,10 @@
       "lastSuccessAt": "2026-12-22T06:35:20+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00"
+      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "libtv-entry",
@@ -8611,9 +8617,10 @@
       "lastSuccessAt": "2026-12-22T06:35:20+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00"
+      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-models-entry",
@@ -10548,9 +10555,10 @@
       "lastSuccessAt": "2026-12-22T06:35:20+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00"
+      "nextAttemptAt": "2026-12-22T18:35:20.449808+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-youtube",
@@ -11976,7 +11984,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-22T06:35:20+00:00",
+    "checkedAt": "2026-12-22T06:47:32+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -13086,7 +13094,7 @@
         "nextAttemptAt": "2026-12-22T07:00:20.449808+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -26801,7 +26809,7 @@
   ],
   "summary": {
     "configuredSources": 54,
-    "successfulThisRun": 8,
+    "successfulThisRun": 0,
     "baselineSources": 42,
     "listedModels": 0,
     "reviewedObservations": 39
@@ -26810,12 +26818,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 33,
+      "interval-cooldown": 41,
       "navigation-only": 5,
-      "read-success": 8,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 8,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -26824,7 +26831,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-22T06:35:33+00:00",
+    "checkedAt": "2026-12-22T06:47:38+00:00",
     "window": "7d",
     "sources": [
       {

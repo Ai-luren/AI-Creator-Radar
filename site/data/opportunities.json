@@ -1,12 +1,12 @@
 {
   "schema": "opportunities/v1",
   "policy": "机会卡先摆事实与信号：新模型亮点（附证据）、哪些竞品已接入、Renoise 是否已接入；再附一句「可考虑」的功能建议，做什么由用户决定。Gemini 只把英文官方摘要压成一句中文。",
-  "updatedAt": "2026-12-22T06:33:15Z",
+  "updatedAt": "2026-12-22T06:47:54Z",
   "windowEnd": "2026-12-22",
   "windowDays": 7,
   "scoreGuide": {
     "relevance": "模型类别与创作主题命中（0-3）",
-    "readiness": "Renoise 插件已路由此版本 3 / 同系列 2 / 无 0",
+    "readiness": "Renoise 官网或公开插件已有此版本 3 / 同系列 2 / 未见 0",
     "competitor": "竞品已接入或上线同类 3 / 仅有同类功能对标 1 / 无 0"
   },
   "trendGuide": "近 30 天至少 2 家竞品在官方渠道上线同类功能",
@@ -17,100 +17,207 @@
   },
   "trends": [
     {
-      "id": "code-to-video",
-      "name": "代码成片 / 动效（MG）",
-      "brandCount": 4,
-      "lastDay": "2026-12-20",
+      "id": "model-arena",
+      "name": "模型竞技场",
+      "brandCount": 3,
+      "lastDay": "2026-12-18",
       "competitors": [
         {
-          "title": "即梦动效工作室使用手册",
-          "url": "https://jimeng.jianying.com/tutorials",
-          "day": "2026-12-20",
-          "brand": "即梦"
-        },
-        {
-          "title": "代码成片",
-          "url": "https://www.libtv.com/",
-          "day": "2026-12-18",
-          "brand": "LibTV"
-        },
-        {
-          "title": "GPT 6.3 Astra on TapNow | From Code to Video",
-          "url": "https://www.youtube.com/watch?v=FIKKeCJ10A8",
-          "day": "2026-12-15",
-          "brand": "TapNow"
-        },
-        {
-          "title": "OiiOii Motion",
+          "brand": "OiiOii",
+          "title": "模型竞技场入口",
           "url": "https://www.oiioii.ai/",
-          "day": "2026-11-30",
-          "brand": "OiiOii"
+          "day": "2026-12-18",
+          "observed": true
+        },
+        {
+          "brand": "LibTV",
+          "title": "LibTV Arena 视频模型竞技场已开放",
+          "url": "https://www.libtv.com/arena",
+          "day": "2026-12-18",
+          "observed": true
+        },
+        {
+          "brand": "Higgsfield",
+          "title": "Higgsfield Arena",
+          "url": "https://higgsfield.ai/creator-hub/changelog",
+          "day": "2026-12-05",
+          "observed": false
         }
       ],
       "renoise": [],
       "renoiseLevel": "none",
+      "suggestion": "可考虑：同一提示词并排对比多个模型",
+      "studio": "一键短片"
+    },
+    {
+      "id": "code-to-video",
+      "name": "代码成片 / 动效（MG）",
+      "brandCount": 4,
+      "lastDay": "2026-12-21",
+      "competitors": [
+        {
+          "brand": "即梦",
+          "title": "即梦动效工作室使用手册",
+          "url": "https://jimeng.jianying.com/tutorials",
+          "day": "2026-12-21",
+          "observed": true
+        },
+        {
+          "brand": "LibTV",
+          "title": "代码成片",
+          "url": "https://www.libtv.com/",
+          "day": "2026-12-18",
+          "observed": true
+        },
+        {
+          "brand": "TapNow",
+          "title": "GPT 6.3 Astra on TapNow | From Code to Video",
+          "url": "https://www.youtube.com/watch?v=FIKKeCJ10A8",
+          "day": "2026-12-15",
+          "observed": false
+        },
+        {
+          "brand": "OiiOii",
+          "title": "OiiOii Motion",
+          "url": "https://www.oiioii.ai/",
+          "day": "2026-11-30",
+          "observed": true
+        }
+      ],
+      "renoise": [
+        {
+          "title": "Renoise Agent · 用代码做视频（code-built video）",
+          "url": "https://github.com/renoise-ai/renoise-plugins-official/blob/main/skills/director/references/code-built-video.md",
+          "day": ""
+        }
+      ],
+      "renoiseLevel": "feature",
       "suggestion": "可考虑：代码 / HTML 动效成片（MG 动画、数据可视化、知识讲解），可走 MCP 让 Agent 直接出片",
       "studio": "Agent 剪辑台"
+    },
+    {
+      "id": "agent-mcp",
+      "name": "Agent / MCP 接入",
+      "brandCount": 4,
+      "lastDay": "2026-11-28",
+      "competitors": [
+        {
+          "brand": "Higgsfield",
+          "title": "MCP",
+          "url": "https://higgsfield.ai/",
+          "day": "2026-11-28",
+          "observed": true
+        },
+        {
+          "brand": "TapNow",
+          "title": "TapNow MCP 外部 Agent 创作入口",
+          "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
+          "day": "2026-11-28",
+          "observed": true
+        },
+        {
+          "brand": "Flova",
+          "title": "Flova 官方 Agent 插件 / MCP / Skills",
+          "url": "https://www.flova.ai/en/agent-mcp/",
+          "day": "2026-11-28",
+          "observed": true
+        },
+        {
+          "brand": "LibTV",
+          "title": "LibTV Codex 插件 1.1.0 · 新增 libtv-use 顶层通用创作与模型路由技能",
+          "url": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
+          "day": "2026-11-27",
+          "observed": false
+        }
+      ],
+      "renoise": [
+        {
+          "title": "Renoise MCP",
+          "url": "https://renoise.ai/mcp",
+          "day": ""
+        }
+      ],
+      "renoiseLevel": "feature",
+      "suggestion": "可考虑：把 Renoise 的 MCP 接入放到更显眼的位置",
+      "studio": "Agent 剪辑台"
+    },
+    {
+      "id": "anime-studio",
+      "name": "动漫 / 漫画工作室",
+      "brandCount": 3,
+      "lastDay": "2026-12-21",
+      "competitors": [
+        {
+          "brand": "即梦",
+          "title": "即梦｜漫画工作室产品介绍",
+          "url": "https://jimeng.jianying.com/tutorials",
+          "day": "2026-12-21",
+          "observed": true
+        },
+        {
+          "brand": "Higgsfield",
+          "title": "Introducing Anime Studio | Unlimited for up to 14 Days",
+          "url": "https://www.youtube.com/watch?v=ogegl6S9Kc4",
+          "day": "2026-12-20",
+          "observed": false
+        },
+        {
+          "brand": "TapNow",
+          "title": "Animation Studio",
+          "url": "https://app.tapnow.media/home/app-store",
+          "day": "2026-12-18",
+          "observed": true
+        }
+      ],
+      "renoise": [
+        {
+          "title": "Anime AI Video Generator",
+          "url": "https://renoise.ai/features/ai-anime-video-generator",
+          "day": ""
+        }
+      ],
+      "renoiseLevel": "feature",
+      "suggestion": "可考虑：短故事 / 漫画一键出动漫成片",
+      "studio": "Anime 工作室"
     },
     {
       "id": "short-drama",
       "name": "短剧 / 漫剧工作室",
       "brandCount": 3,
-      "lastDay": "2026-12-20",
+      "lastDay": "2026-12-21",
       "competitors": [
         {
+          "brand": "即梦",
           "title": "即梦短剧工作室产品手册",
           "url": "https://jimeng.jianying.com/tutorials",
-          "day": "2026-12-20",
-          "brand": "即梦"
+          "day": "2026-12-21",
+          "observed": true
         },
         {
+          "brand": "OiiOii",
           "title": "OiiOii Short Drama",
           "url": "https://www.oiioii.ai/",
           "day": "2026-11-30",
-          "brand": "OiiOii"
+          "observed": true
         },
         {
+          "brand": "Higgsfield",
           "title": "Short Drama",
           "url": "https://higgsfield.ai/",
           "day": "2026-11-28",
-          "brand": "Higgsfield"
+          "observed": true
         }
       ],
-      "renoise": [],
-      "renoiseLevel": "none",
+      "renoise": [
+        {
+          "title": "AI Short Drama Generator",
+          "url": "https://renoise.ai/features/ai-short-drama-generator",
+          "day": ""
+        }
+      ],
+      "renoiseLevel": "feature",
       "suggestion": "可考虑：剧本到短剧 / 漫剧的一站式工作室",
       "studio": "短剧 / 漫剧工作室"
-    },
-    {
-      "id": "agent-mcp",
-      "name": "Agent / MCP 接入",
-      "brandCount": 3,
-      "lastDay": "2026-11-28",
-      "competitors": [
-        {
-          "title": "MCP",
-          "url": "https://higgsfield.ai/",
-          "day": "2026-11-28",
-          "brand": "Higgsfield"
-        },
-        {
-          "title": "TapNow MCP 外部 Agent 创作入口",
-          "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
-          "day": "2026-11-28",
-          "brand": "TapNow"
-        },
-        {
-          "title": "Flova 官方 Agent 插件 / MCP / Skills",
-          "url": "https://www.flova.ai/en/agent-mcp/",
-          "day": "2026-11-28",
-          "brand": "Flova"
-        }
-      ],
-      "renoise": [],
-      "renoiseLevel": "none",
-      "suggestion": "可考虑：在 Codex / Claude Code 等 Agent 里直接调用 Renoise",
-      "studio": "Agent 剪辑台"
     }
   ],
   "cards": [
@@ -162,7 +269,7 @@
         }
       ],
       "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
-      "opportunity": "Kimi K3.2 Flash；Renoise 尚未接入",
+      "opportunity": "Kimi K3.2 Flash；Renoise 官网和公开插件里未见",
       "scores": {
         "relevance": 2,
         "readiness": 0,
@@ -223,7 +330,7 @@
         }
       ],
       "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
-      "opportunity": "GPT-Ada；Renoise 尚未接入",
+      "opportunity": "GPT-Ada；Renoise 官网和公开插件里未见",
       "scores": {
         "relevance": 2,
         "readiness": 0,
@@ -284,7 +391,7 @@
         }
       ],
       "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
-      "opportunity": "Claude Sonnet 5.6；Renoise 尚未接入",
+      "opportunity": "Claude Sonnet 5.6；Renoise 官网和公开插件里未见",
       "scores": {
         "relevance": 2,
         "readiness": 0,
@@ -345,7 +452,7 @@
         }
       ],
       "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
-      "opportunity": "Claude Opus 5.6；Renoise 尚未接入",
+      "opportunity": "Claude Opus 5.6；Renoise 官网和公开插件里未见",
       "scores": {
         "relevance": 2,
         "readiness": 0,
@@ -399,22 +506,22 @@
       ],
       "hooks": [],
       "suggestion": "可考虑：一键短片",
-      "opportunity": "Seedance 2.6；已接入或上线：Pika、PixVerse、Higgsfield、Flova；Renoise 已接入同系列旧版本",
+      "opportunity": "Seedance 2.6；已接入或上线：Pika、PixVerse、Higgsfield、Flova；Renoise 已接入此版本",
       "scores": {
         "relevance": 3,
-        "readiness": 2,
+        "readiness": 3,
         "competitor": 3,
-        "total": 8
+        "total": 9
       },
       "signals": {
         "renoise": [
           {
-            "title": "Renoise Agent 插件 1.35.0 · person swaps route to Seedance 2.5 Flash at 720p",
-            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
-            "day": "2026-11-30"
+            "title": "Seedance 2.6",
+            "url": "https://renoise.ai/models/seedance-2-6",
+            "day": ""
           }
         ],
-        "renoiseLevel": "family",
+        "renoiseLevel": "version",
         "competitors": [
           {
             "brand": "Pika",
@@ -443,6 +550,90 @@
         ]
       },
       "stage": "api-availability"
+    },
+    {
+      "id": "musevideomusevideo220261216",
+      "day": "2026-12-16",
+      "priority": false,
+      "category": "video",
+      "vendor": "Meta Superintelligence Labs",
+      "modelName": "Muse Video 2",
+      "modelFamilyId": "muse-video",
+      "verification": "verified",
+      "summary": "可生成和编辑带原生音频的短片，支持延长已有镜头；Higgsfield 提供 4–30 秒、720p 和 21:9。",
+      "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+      "sourceName": "Meta Research 官宣",
+      "studios": [
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "agent-editing-room",
+          "name": "Agent 剪辑台",
+          "surfaces": [
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "hooks": [
+        {
+          "id": "native-audio",
+          "label": "画面与声音同时生成",
+          "studioId": "one-click-short-film"
+        },
+        {
+          "id": "extend-edit",
+          "label": "可延长和编辑已有镜头",
+          "studioId": "agent-editing-room"
+        }
+      ],
+      "suggestion": "可考虑：有声短片一次成片（相关方向：一键短片）",
+      "opportunity": "Muse Video 2；亮点：画面与声音同时生成、可延长和编辑已有镜头；已接入或上线：Runway、Higgsfield；Renoise 已接入此版本",
+      "scores": {
+        "relevance": 3,
+        "readiness": 3,
+        "competitor": 3,
+        "total": 9
+      },
+      "signals": {
+        "renoise": [
+          {
+            "title": "Muse Video 2",
+            "url": "https://renoise.ai/models/muse-video-2",
+            "day": ""
+          }
+        ],
+        "renoiseLevel": "version",
+        "competitors": [
+          {
+            "brand": "Runway",
+            "title": "Muse Video 2 reference videos and audio",
+            "url": "https://docs.dev.runwayml.com/changelog/#2026-12-21-muse-video-2-reference-videos-and-audio",
+            "day": "2026-12-22"
+          },
+          {
+            "brand": "Higgsfield",
+            "title": "Muse Video 2 & Muse Image 2",
+            "url": "https://higgsfield.ai/creator-hub/changelog",
+            "day": "2026-12-19"
+          }
+        ]
+      }
     },
     {
       "id": "seedanceseedance26flash20261216",
@@ -485,22 +676,22 @@
       ],
       "hooks": [],
       "suggestion": "可考虑：一键短片",
-      "opportunity": "Seedance 2.6 Flash；已接入或上线：PixVerse、Flova、Higgsfield；Renoise 已接入同系列旧版本",
+      "opportunity": "Seedance 2.6 Flash；已接入或上线：PixVerse、Flova、Higgsfield；Renoise 已接入此版本",
       "scores": {
         "relevance": 3,
-        "readiness": 2,
+        "readiness": 3,
         "competitor": 3,
-        "total": 8
+        "total": 9
       },
       "signals": {
         "renoise": [
           {
-            "title": "Renoise Agent 插件 1.35.0 · person swaps route to Seedance 2.5 Flash at 720p",
-            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
-            "day": "2026-11-30"
+            "title": "Seedance 2.6 Flash",
+            "url": "https://renoise.ai/models/seedance-2-6-flash",
+            "day": ""
           }
         ],
-        "renoiseLevel": "family",
+        "renoiseLevel": "version",
         "competitors": [
           {
             "brand": "PixVerse",
@@ -565,22 +756,22 @@
       ],
       "hooks": [],
       "suggestion": "可考虑：一键短片",
-      "opportunity": "Seedance 2.6；已接入或上线：Pika、PixVerse、Higgsfield、Flova；Renoise 已接入同系列旧版本",
+      "opportunity": "Seedance 2.6；已接入或上线：Pika、PixVerse、Higgsfield、Flova；Renoise 已接入此版本",
       "scores": {
         "relevance": 3,
-        "readiness": 2,
+        "readiness": 3,
         "competitor": 3,
-        "total": 8
+        "total": 9
       },
       "signals": {
         "renoise": [
           {
-            "title": "Renoise Agent 插件 1.35.0 · person swaps route to Seedance 2.5 Flash at 720p",
-            "url": "https://github.com/renoise-ai/renoise-plugins-official/releases/tag/renoise--v1.35.0",
-            "day": "2026-11-30"
+            "title": "Seedance 2.6",
+            "url": "https://renoise.ai/models/seedance-2-6",
+            "day": ""
           }
         ],
-        "renoiseLevel": "family",
+        "renoiseLevel": "version",
         "competitors": [
           {
             "brand": "Pika",
@@ -609,84 +800,6 @@
         ]
       },
       "stage": "announcement"
-    },
-    {
-      "id": "musevideomusevideo220261216",
-      "day": "2026-12-16",
-      "priority": false,
-      "category": "video",
-      "vendor": "Meta Superintelligence Labs",
-      "modelName": "Muse Video 2",
-      "modelFamilyId": "muse-video",
-      "verification": "verified",
-      "summary": "可生成和编辑带原生音频的短片，支持延长已有镜头；Higgsfield 提供 4–30 秒、720p 和 21:9。",
-      "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
-      "sourceName": "Meta Research 官宣",
-      "studios": [
-        {
-          "id": "one-click-short-film",
-          "name": "一键短片",
-          "surfaces": [
-            "canvas",
-            "cutting-room",
-            "mcp"
-          ]
-        },
-        {
-          "id": "agent-editing-room",
-          "name": "Agent 剪辑台",
-          "surfaces": [
-            "cutting-room",
-            "mcp"
-          ]
-        },
-        {
-          "id": "short-drama-studio",
-          "name": "短剧 / 漫剧工作室",
-          "surfaces": [
-            "canvas",
-            "cutting-room"
-          ]
-        }
-      ],
-      "hooks": [
-        {
-          "id": "native-audio",
-          "label": "画面与声音同时生成",
-          "studioId": "one-click-short-film"
-        },
-        {
-          "id": "extend-edit",
-          "label": "可延长和编辑已有镜头",
-          "studioId": "agent-editing-room"
-        }
-      ],
-      "suggestion": "可考虑：有声短片一次成片（相关方向：一键短片）",
-      "opportunity": "Muse Video 2；亮点：画面与声音同时生成、可延长和编辑已有镜头；已接入或上线：Runway、Higgsfield；Renoise 尚未接入",
-      "scores": {
-        "relevance": 3,
-        "readiness": 0,
-        "competitor": 3,
-        "total": 6
-      },
-      "signals": {
-        "renoise": [],
-        "renoiseLevel": "none",
-        "competitors": [
-          {
-            "brand": "Runway",
-            "title": "Muse Video 2 reference videos and audio",
-            "url": "https://docs.dev.runwayml.com/changelog/#2026-12-21-muse-video-2-reference-videos-and-audio",
-            "day": "2026-12-22"
-          },
-          {
-            "brand": "Higgsfield",
-            "title": "Muse Video 2 & Muse Image 2",
-            "url": "https://higgsfield.ai/creator-hub/changelog",
-            "day": "2026-12-19"
-          }
-        ]
-      }
     },
     {
       "id": "museimagemuseimage220261216",
@@ -736,7 +849,7 @@
         }
       ],
       "suggestion": "可考虑：角色 / 商品设定图一键出（相关方向：短剧 / 漫剧工作室）",
-      "opportunity": "Muse Image 2；已接入或上线：Runway、Higgsfield；Renoise 尚未接入",
+      "opportunity": "Muse Image 2；已接入或上线：Runway、Higgsfield；Renoise 官网和公开插件里未见",
       "scores": {
         "relevance": 3,
         "readiness": 0,
@@ -810,7 +923,7 @@
         }
       ],
       "suggestion": "可考虑：角色 / 商品设定图一键出（相关方向：短剧 / 漫剧工作室）",
-      "opportunity": "Hy Image3.5；Renoise 尚未接入",
+      "opportunity": "Hy Image3.5；Renoise 官网和公开插件里未见",
       "scores": {
         "relevance": 3,
         "readiness": 0,
@@ -871,7 +984,7 @@
         }
       ],
       "suggestion": "可考虑：一键补音效和配音（相关方向：Agent 剪辑台）",
-      "opportunity": "GPT-Live-1.2；Renoise 尚未接入",
+      "opportunity": "GPT-Live-1.2；Renoise 官网和公开插件里未见",
       "scores": {
         "relevance": 2,
         "readiness": 0,
@@ -932,7 +1045,7 @@
         }
       ],
       "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
-      "opportunity": "Muse Glimmer 1.5；Renoise 尚未接入",
+      "opportunity": "Muse Glimmer 1.5；Renoise 官网和公开插件里未见",
       "scores": {
         "relevance": 2,
         "readiness": 0,
@@ -993,7 +1106,7 @@
         }
       ],
       "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
-      "opportunity": "Gemini Helium；Renoise 尚未接入",
+      "opportunity": "Gemini Helium；Renoise 官网和公开插件里未见",
       "scores": {
         "relevance": 2,
         "readiness": 0,
@@ -1054,7 +1167,7 @@
         }
       ],
       "suggestion": "可考虑：一键补音效和配音（相关方向：Agent 剪辑台）",
-      "opportunity": "Gemini Live Duplex 1；Renoise 尚未接入",
+      "opportunity": "Gemini Live Duplex 1；Renoise 官网和公开插件里未见",
       "scores": {
         "relevance": 2,
         "readiness": 0,
@@ -1115,7 +1228,7 @@
         }
       ],
       "suggestion": "可考虑：一键补音效和配音（相关方向：Agent 剪辑台）",
-      "opportunity": "Gemini Live 1；Renoise 尚未接入",
+      "opportunity": "Gemini Live 1；Renoise 官网和公开插件里未见",
       "scores": {
         "relevance": 2,
         "readiness": 0,
