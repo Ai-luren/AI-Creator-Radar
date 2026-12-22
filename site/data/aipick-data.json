@@ -6,13 +6,59 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-22T09:33:05+00:00",
-  "checkedAt": "2026-12-22T09:33:05+00:00",
+  "fetchedAt": "2026-12-22T10:03:04+00:00",
+  "checkedAt": "2026-12-22T10:03:04+00:00",
   "etags": {
-    "items": "W/\"v1-items-89962fa40844353f\"",
-    "hotTopics": "W/\"v1-hot-83521985a0e07d47\""
+    "items": "W/\"v1-items-9b74cad5e0932843\"",
+    "hotTopics": "W/\"v1-hot-1d6309f3f366c37a\""
   },
   "items": [
+    {
+      "id": "y5gvilbyl1fk307op0fczlyao",
+      "title": "Claude Sonnet 5.6 强制开启思考，thinking.type 设为 between_tools 的请求将报错",
+      "originalTitle": "Thinking is always on in Claude Sonnet 5.6",
+      "summary": "Claude Sonnet 5.6 的思考功能无法关闭，这是相对 Claude Sonnet 5.5 的破坏性变更。将 thinking.type 设为 between_tools 的请求在 Sonnet 5.6 上会返回 400 错误，需在切换前改为 adaptive，由 Claude 自行决定推理量。",
+      "source": {
+        "name": "Claude · 发布说明"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/y5gvilbyl1fk307op0fczlyao",
+        "original": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
+      },
+      "publishedAt": "2026-12-21T20:20:38.000Z",
+      "discoveredAt": "2026-12-22T09:50:24.034Z",
+      "category": "ai-products",
+      "score": 60,
+      "selected": true,
+      "reason": "工程负责人可对照现有 API 请求，演示把 thinking.type 从 between_tools 改为 adaptive 的迁移步骤，并核对输出 token 计费变化。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/y5gvilbyl1fk307op0fczlyao"
+      }
+    },
+    {
+      "id": "is2dmfe1ctchhcp1m8c1v7ter",
+      "title": "Claude Opus 5.6 与 Claude Sonnet 5.6 的 Structured Outputs 改为 v2，不再保证匹配 schema",
+      "originalTitle": "Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6",
+      "summary": "Claude Opus 5.6 和 Claude Sonnet 5.6 改用 Structured Outputs v2，这是一项破坏性变更，API 不再保证响应匹配你提供的 schema，适用于 JSON 输出和严格工具调用。",
+      "source": {
+        "name": "Claude · 发布说明"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/is2dmfe1ctchhcp1m8c1v7ter",
+        "original": "https://claude.com/changelog/structured-outputs-v2"
+      },
+      "publishedAt": "2026-12-21T20:25:48.000Z",
+      "discoveredAt": "2026-12-22T09:50:23.398Z",
+      "category": "ai-products",
+      "score": 65,
+      "selected": true,
+      "reason": "工程负责人可对照现有 API 调用，演示 Structured Outputs v2 下 JSON 输出与严格工具调用不再保证匹配 schema 时，如何捕获 schema_enforcement_failed 与 Bedrock 的 400 错误。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/is2dmfe1ctchhcp1m8c1v7ter"
+      }
+    },
     {
       "id": "zva438wd24xwq9jdf6s08t8z9",
       "title": "普通投资者如何用 WorkBuddy 搭建理财工作台",
@@ -656,52 +702,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/iesuyxb1xqgboognppm3zx6xi"
       }
-    },
-    {
-      "id": "eaqy45733l18j198xau7nzeey",
-      "title": "OpenRouter 推出 Verified ZDR，首批覆盖 127 个模型",
-      "originalTitle": "Introducing Verified ZDR",
-      "summary": "OpenRouter 推出 Verified ZDR，这是高于标准 ZDR 要求的新层级，开启后请求只会路由到通过验证的提供商，首日覆盖 127 个模型。通过验证的提供商需每季度接受独立审计，或通过严格的第三方风险管理审查，目前包括 Modal、Google Vertex、Amazon Bedrock 和 OpenAI。",
-      "source": {
-        "name": "OpenRouter 官方博客"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/eaqy45733l18j198xau7nzeey",
-        "original": "https://openrouter.ai/blog/announcements/verified-zdr/"
-      },
-      "publishedAt": "2026-12-21T00:00:00.000Z",
-      "discoveredAt": "2026-12-21T17:30:22.903Z",
-      "category": "ai-products",
-      "score": 78,
-      "selected": true,
-      "reason": "企业管理员可在隐私设置开启 Verified ZDR only，用模拟请求核对哪些端点带徽章、上次审计日期和公开摘要，再决定是否全组织强制。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/eaqy45733l18j198xau7nzeey"
-      }
-    },
-    {
-      "id": "max7glc1fsaxw40wnz6r0uo2v",
-      "title": "OpenRouter 上线 :tee 加密推理，服务商无法读取提示词",
-      "originalTitle": "Encrypted inference on OpenRouter: add :tee and your provider can't read your prompts",
-      "summary": "OpenRouter 上线 :tee 加密推理，在模型 slug 后加 :tee 或设置 provider.tee 为 true，请求只会路由到运行在 TEE 中的服务商端点，服务商主机、网络和员工只能看到密文。",
-      "source": {
-        "name": "OpenRouter 官方博客"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/max7glc1fsaxw40wnz6r0uo2v",
-        "original": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/"
-      },
-      "publishedAt": "2026-12-21T00:00:00.000Z",
-      "discoveredAt": "2026-12-21T17:30:22.635Z",
-      "category": "ai-products",
-      "score": 78,
-      "selected": true,
-      "reason": "法务或合规负责人可用模拟合同条款演示如何给模型 slug 加 :tee 并设置 provider.tee，核对请求是否只路由到 TEE 端点、无可用端点时是否报错。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/max7glc1fsaxw40wnz6r0uo2v"
-      }
     }
   ],
   "hotTopics": [
@@ -857,6 +857,29 @@
     },
     {
       "rank": 7,
+      "id": "nasajqjitotq5ewh42h9c193d",
+      "storyPublicId": "7b170ad4-ca15-4fab-b5a8-814f0e71eb10",
+      "title": "Claude Opus 5.6 与 Sonnet 5.6 上线 Copilot，Sonnet 5.6 强制开启思考",
+      "source": {
+        "name": "GitHub Copilot · 团队功能更新"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/nasajqjitotq5ewh42h9c193d",
+        "original": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+        "story": "https://aipick.news/story/7b170ad4-ca15-4fab-b5a8-814f0e71eb10"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "GitHub Copilot · 团队功能更新",
+        "Claude · 发布说明",
+        "Artificial Analysis 原创评测"
+      ],
+      "latestAt": "2026-12-21T22:00:36.000Z"
+    },
+    {
+      "rank": 8,
       "id": "mtkii22fg3yv91wyb7is1i5qa",
       "storyPublicId": "e70afa14-7c13-49e6-9582-19e0a6f8c24d",
       "title": "Elad Gil 预言 2027 年 AI 十倍加速，马斯克、李飞飞转发",
@@ -880,7 +903,7 @@
       "latestAt": "2026-12-21T09:31:58.000Z"
     },
     {
-      "rank": 8,
+      "rank": 9,
       "id": "barevysvzfmz71sjtxoa9bt1k",
       "storyPublicId": "54672467-0743-4846-a84d-d555cc9ef39d",
       "title": "火山引擎发布 Seedance 2.6 系列，新增 Flash 版",
@@ -901,53 +924,30 @@
       "latestAt": "2026-12-21T06:32:48.000Z"
     },
     {
-      "rank": 9,
-      "id": "exgd74cs3qs53h1zeqlcnpfgt",
-      "storyPublicId": "4bc7cdfa-48a5-4c8a-bc5e-e10f345a2f4f",
-      "title": "紫东太初开源4B具身基座模型ZDTaichu5.1-4B",
+      "rank": 10,
+      "id": "m86lnopjtq1i1ymwz5ec30z9h",
+      "storyPublicId": "b67d9e79-352e-4e18-8be9-543c2110efc2",
+      "title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6",
       "source": {
-        "name": "量子位"
+        "name": "Matt Wolfe"
       },
       "links": {
-        "aihot": "https://aipick.news/items/exgd74cs3qs53h1zeqlcnpfgt",
-        "original": "https://www.qbitai.com/2026/12/518393.html",
-        "story": "https://aipick.news/story/4bc7cdfa-48a5-4c8a-bc5e-e10f345a2f4f"
+        "aihot": "https://aipick.news/items/m86lnopjtq1i1ymwz5ec30z9h",
+        "original": "https://www.youtube.com/watch?v=JZEhiOPv0Fs",
+        "story": "https://aipick.news/story/b67d9e79-352e-4e18-8be9-543c2110efc2"
       },
       "sourceCount": 2,
       "signalCount": 0,
       "participantCount": 2,
       "sourceNames": [
-        "公众号 · 新智元",
-        "量子位"
+        "Matt Wolfe",
+        "Claude · 发布说明"
       ],
-      "latestAt": "2026-12-22T04:28:52.000Z"
-    },
-    {
-      "rank": 10,
-      "id": "k16056ccksk0we5vqtbzpmee5",
-      "storyPublicId": "2640391c-9cde-4d54-aaae-83ec08b8589c",
-      "title": "抖音教程演示豆包接入Excel自动制表",
-      "source": {
-        "name": "抖音 · 办公搜「钉钉AI表格」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/k16056ccksk0we5vqtbzpmee5",
-        "original": "https://www.douyin.com/video/7719692925559006074",
-        "story": "https://aipick.news/story/2640391c-9cde-4d54-aaae-83ec08b8589c"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "抖音 · 办公搜「AI办公提效」"
-      ],
-      "latestAt": "2026-12-20T15:14:40.000Z"
+      "latestAt": "2026-12-22T06:20:38.000Z"
     }
   ],
-  "itemsValidatedAt": "2026-12-22T09:33:05+00:00",
-  "hotTopicsValidatedAt": "2026-12-22T09:33:05+00:00",
-  "unchanged": [
-    "items"
-  ],
+  "itemsValidatedAt": "2026-12-22T10:03:04+00:00",
+  "hotTopicsValidatedAt": "2026-12-22T10:03:04+00:00",
+  "unchanged": [],
   "errors": []
 }
