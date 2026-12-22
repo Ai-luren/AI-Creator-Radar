@@ -2,10 +2,13 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-12-22T11:33:09+00:00",
+      "lastAttemptAt": "2026-12-22T12:18:11+00:00",
       "lastSuccessAt": "2026-12-22T11:33:09+00:00",
-      "status": "healthy",
-      "consecutiveFailures": 0
+      "status": "degraded",
+      "consecutiveFailures": 1,
+      "failureRunIds": [
+        "51055305526"
+      ]
     },
     "aihot-daily": {
       "lastAttemptAt": "2026-12-22T04:27:24+00:00",
@@ -1301,12 +1304,32 @@
       "recoveryRunId": "51046678251",
       "recoveryRunAttempt": "1",
       "recoveryTrigger": "workflow_dispatch"
+    },
+    {
+      "id": "incident-49d013bb5ceb3e2335335f33187ec0b4103ead7bee5c7b3375f990d05ff05e00",
+      "source": "aihot-selected",
+      "openedAt": "2026-12-22T12:18:11+00:00",
+      "origin": "observed-failure",
+      "firstObservedRunId": "51055305526",
+      "firstObservedTrigger": "workflow_dispatch",
+      "failedRunIds": [
+        "51055305526"
+      ],
+      "failedAttempts": [
+        {
+          "runId": "51055305526",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
+        }
+      ],
+      "closedAt": null,
+      "lastFailedAt": "2026-12-22T12:18:11+00:00"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
   "incidentSummary": {
-    "observedIncidents": 39,
-    "openIncidents": 0,
+    "observedIncidents": 40,
+    "openIncidents": 1,
     "closedIncidents": 39,
     "scheduledRecoveries": 3,
     "otherOrUnknownTriggerRecoveries": 36,
