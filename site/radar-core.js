@@ -35,7 +35,7 @@ if(window.history){window.history.scrollRestoration='manual';var initialEntry=wi
 // Each active module requests only the snapshots it needs. All callers share one promise per URL.
 var dataRequests={},dataSettled={},activeViewLoad=null,searchLoad=null;
 var dataFiles={
- release:['model-releases-30d.json',function(x){state.modelReleaseData=x;state.modelReleases=x&&x.items||[]}],
+ release:['model-releases-30d.json',function(x){state.modelReleaseData=x;state.modelReleases=(x&&x.items||[]).map(function(r){return /^(厂商官方发布原文|两条不同官方站点)/.test(r.summary)?Object.assign({},r,{summary:''}):r})}],
  monitor:['model-monitor-status.json',function(x){state.modelMonitorStatus=x}],
  recall:['release-recall-status.json',function(x){state.releaseRecall=x}],
  canonicalEvents:['canonical-events.json',function(x){if(x.schema==='canonical-radar-events/v1'&&Array.isArray(x.items))state.canonicalEvents=x}],
