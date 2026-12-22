@@ -176,6 +176,17 @@ class ArticleMetaParser(HTMLParser):
                 self.dates.append(stamp)
 
 
+PUBLISHED_METADATA = re.compile(
+    r"<dt\b[^>]*>\s*(?:Published|Publication date|发布日期|发布时间)\s*</dt>\s*<dd\b[^>]*>\s*"
+    r"<time\b[^>]*\bdatetime=[\"']([^\"']+)[\"']", re.I)
+
+
+def published_metadata_date(page):
+    """The article's own labelled 'Published' field (dt/dd with <time datetime>)."""
+    days = {d[:10] for d in (parse_date(v) for v in PUBLISHED_METADATA.findall(page or "")) if d}
+    return days.pop() if len(days) == 1 else None
+
+
 def article_publication_date(page, expected_title, leading_date=False, publisher_host=None):
     """Require matching article heading; never use modified dates or neighbouring cards."""
     # A few publisher templates put a date-only span/div immediately before H1.
@@ -186,13 +197,18 @@ def article_publication_date(page, expected_title, leading_date=False, publisher
     parser.feed(page)
     parser.close()
     blocks = sorted(parser.blocks, key=lambda b: b["sequence"])
+    # Launch pages often drop the "Introducing" verb from their H1.
+    compact = leading_date or bool(re.match(r"(?:introducing|announcing|meet)\s", str(expected_title or ""), re.I))
     headings = [i for i, b in enumerate(blocks) if b["tag"] == "h1"
-                and exact_article_heading(b["text"], expected_title, allow_compact=leading_date)]
+                and exact_article_heading(b["text"], expected_title, allow_compact=compact)]
     if not headings or len({title_identity(blocks[i]["text"]) for i in headings}) != 1:
         return None
     metadata = ArticleMetaParser()
     metadata.feed(page)
     dates = list(metadata.dates)
+    labelled = published_metadata_date(page)
+    if labelled:
+        dates.append(parse_date(labelled))
     for raw in re.findall(r"<script\b[^>]*type=[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", page, flags=re.I | re.S):
         try:
             payload = json.loads(html.unescape(raw.strip()))

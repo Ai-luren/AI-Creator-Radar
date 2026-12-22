@@ -69,6 +69,7 @@ try:
         exact_article_heading,
         ArticleMetaParser,
         article_publication_date,
+        published_metadata_date,
         is_release_candidate,
         find_date_near_title,
         valid_article_url,
@@ -105,6 +106,7 @@ except ModuleNotFoundError:
         exact_article_heading,
         ArticleMetaParser,
         article_publication_date,
+        published_metadata_date,
         is_release_candidate,
         find_date_near_title,
         valid_article_url,
@@ -218,8 +220,13 @@ def probe_article_date(url, title):
             raw = response.read(MAX_BYTES + 1)
         if len(raw) > MAX_BYTES:
             return None
-        return article_publication_date(raw.decode("utf-8", errors="replace"), title,
-                                        leading_date=parts_for_leading_date(url), publisher_host=urlsplit(url).hostname)
+        page = raw.decode("utf-8", errors="replace")
+        stamp = article_publication_date(page, title, leading_date=parts_for_leading_date(url),
+                                         publisher_host=urlsplit(url).hostname)
+        # The article's own labelled "Published" field is structured, like JSON-LD datePublished.
+        if stamp and published_metadata_date(page) == stamp[:10]:
+            return stamp, "article-published-metadata"
+        return stamp
     except (OSError, ValueError, TypeError):
         return None
 
@@ -228,31 +235,40 @@ def enrich_article_dates(source, items, article_cache=None):
     if not source.get("articleDateCheck"):
         return items
     allowed = set(source.get("articleHosts", [])) | {urlsplit(source["url"]).hostname}
-    selected, seen = [], set()
+    selected, seen, same_url = [], set(), {}
     for item in items:
         url = normalize_url(item.get("url") or "")
+        if url in seen:
+            # Listing pages repeat one article in several cards with neighbouring dates;
+            # the article's own date applies to every card.
+            same_url.setdefault(url, []).append(item)
+            continue
         parts = urlsplit(url)
-        if (url in seen or url == normalize_url(source["url"]) or not parts.path.strip("/")
+        if (url == normalize_url(source["url"]) or not parts.path.strip("/")
                 or parts.scheme != "https" or parts.hostname not in allowed
                 or parts.username or parts.password or parts.port not in (None, 443)
-                or non_release_title(item.get("title"))):
+                or non_release_title(item.get("title")) or len(selected) >= 5):
             continue
         seen.add(url)
         selected.append((item, url))
-        if len(selected) >= 5:
-            break
 
     def probe(pair):
         item, url = pair
         title = item.get("articleTitle") or item["title"]
         stamp = (article_cache.get((url, title), lambda: probe_article_date(url, title))
                  if article_cache is not None else probe_article_date(url, title))
+        kind = "article-explicit-date"
+        if isinstance(stamp, tuple):
+            stamp, kind = stamp
         if stamp:
-            listing = item.get("publishedAt")
-            if listing and listing[:10] != stamp[:10]:
-                item["listingPublishedAt"] = listing
-            item["publishedAt"] = stamp
-            item["publicationDateKind"] = "article-explicit-date"
+            for card in [item, *same_url.get(url, [])]:
+                if card is not item and card.get("title") != item.get("title"):
+                    continue
+                listing = card.get("publishedAt")
+                if listing and listing[:10] != stamp[:10]:
+                    card["listingPublishedAt"] = listing
+                card["publishedAt"] = stamp
+                card["publicationDateKind"] = kind
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(probe, selected))

@@ -13,7 +13,7 @@ except ModuleNotFoundError:
     from model_observation_normalization import normalize_url
 
 METHOD = "automatic-dual-official"
-DATE_KINDS = {"jsonld-datePublished", "feed-published"}
+DATE_KINDS = {"jsonld-datePublished", "feed-published", "article-published-metadata"}
 # New identities are intentionally limited to uncomplicated numeric versions
 # of canonical families. Named variants and unfamiliar model families stay pending.
 NEW_NAMES = {
@@ -68,6 +68,23 @@ def launch_name(title):
         if len(name) <= 80 and re.search(r"\d", name) and not STAGE_WARNING.search(name):
             return name
     return None
+
+
+def launch_names(title):
+    """launch_name, or both models of a paired launch ("Introducing Claude Opus 5.6 and Claude Sonnet 5.6")."""
+    name = launch_name(title)
+    if not name:
+        return []
+    text = str(title or "").strip().rstrip("!.！。").strip()
+    match = re.fullmatch(r"(?:introducing|announcing|meet|say hello to)\s+(.+)", text, re.I)
+    parts = [p.strip() for p in re.split(r"\s+and\s+|\s*&\s*", match.group(1), flags=re.I)] if match else []
+    if len(parts) == 2 and key(parts[0]) == key(name):
+        brand = parts[0].split()[0]
+        second = parts[1] if parts[1].split()[0].casefold() == brand.casefold() else brand + " " + parts[1]
+        if (re.search(r"\d", second) and len(second.split()) <= 4 and len(second) <= 80
+                and not STAGE_WARNING.search(second) and not re.search(r"[:：,，—–]", second)):
+            return [name, second]
+    return [name]
 
 
 def key(name):
@@ -138,10 +155,10 @@ def evidence_rejection(item, source, status, today):
     return None
 
 
-def evidence_item(item, source, status, today):
+def evidence_item(item, source, status, today, name=None):
     if evidence_rejection(item, source, status, today):
         return None
-    name = launch_name(item["title"])
+    name = name or launch_name(item["title"])
     day = date.fromisoformat(str(item["publishedAt"])[:10])
     url = normalize_url(item["url"])
     return {"sourceId": source["id"], "sourceUrl": url, "sourceName": source["name"],
@@ -185,7 +202,7 @@ def prior_eligible(entry, source, family, vendor_group, today):
             and observed.tzinfo is not None and published <= observed.date() <= today
             and proof.get("publicationDateKind") in DATE_KINDS
             and bool(proof.get("sourceUpdateId")) and bool(launch_name(proof.get("title")))
-            and key(launch_name(proof["title"])) == key(proof.get("modelName"))
+            and key(proof.get("modelName")) in {key(n) for n in launch_names(proof["title"])}
             and host_for(proof.get("sourceUrl")) in allowed and bool(host_for(proof.get("sourceUrl")))
             and proof["sourceUrl"] not in {normalize_url(u) for u in endpoints})
 

@@ -6,10 +6,10 @@ import re
 from datetime import date, datetime, timedelta
 
 try:
-    from scripts.model_release_evidence import (release_name, launch_name, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
+    from scripts.model_release_evidence import (release_name, launch_name, launch_names, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
     from scripts.model_observation_normalization import normalize_url
 except ModuleNotFoundError:
-    from model_release_evidence import (release_name, launch_name, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
+    from model_release_evidence import (release_name, launch_name, launch_names, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
     from model_observation_normalization import normalize_url
 
 def collect_release_proofs(families, updates, sources, status, vendor_topics, today, previous=None, outcomes=None):
@@ -56,17 +56,18 @@ def collect_release_proofs(families, updates, sources, status, vendor_topics, to
                       else "needs-explicit-release-title")
             report(item, reason)
             continue
-        identity = (family["id"], key(name))
-        try:
-            conflicts[identity].add(date.fromisoformat(str(item.get("publishedAt"))[:10]).isoformat())
-        except ValueError:
-            pass
-        proof = evidence_item(item, source, source_status.get(source["id"]), today)
-        if proof:
-            groups[identity].append(proof)
-            report(item, "needs-current-source-observation")
-        else:
-            report(item, evidence_rejection(item, source, source_status.get(source["id"]), today))
+        for name in launch_names(item.get("title")):
+            identity = (family["id"], key(name))
+            try:
+                conflicts[identity].add(date.fromisoformat(str(item.get("publishedAt"))[:10]).isoformat())
+            except ValueError:
+                pass
+            proof = evidence_item(item, source, source_status.get(source["id"]), today, name)
+            if proof:
+                groups[identity].append(proof)
+                report(item, "needs-current-source-observation")
+            else:
+                report(item, evidence_rejection(item, source, source_status.get(source["id"]), today))
 
     # Persist only source-validated, structured-date observations. A later
     # independent article may corroborate an earlier one even if its origin

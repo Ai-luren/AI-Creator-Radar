@@ -411,7 +411,7 @@ def local_snapshot_leads(source_id, source_name, snapshot, stamp_field, allowed,
         if official_index:
             if item.get("official") is not True or not item.get("modelId") or item.get("updateType") not in {"release", "model-release", "model-card", "announcement"}:
                 continue
-            if item.get("publicationDateKind") in {"jsonld-datePublished", "feed-published", "article-explicit-date"}:
+            if item.get("publicationDateKind") in {"jsonld-datePublished", "feed-published", "article-explicit-date", "article-published-metadata"}:
                 continue
             url = article_url(item.get("url"), allowed)
             if not url or url.rstrip("/") in listings:

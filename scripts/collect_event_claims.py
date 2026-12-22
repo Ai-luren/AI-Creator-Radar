@@ -30,7 +30,7 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "site/data/event-claims.json"
-DATE_KINDS = {"jsonld-datePublished", "feed-published", "article-explicit-date"}
+DATE_KINDS = {"jsonld-datePublished", "feed-published", "article-explicit-date", "article-published-metadata"}
 
 
 def hash_record(row):
