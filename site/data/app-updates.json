@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-22T03:20:40+00:00",
+  "checkedAt": "2026-12-22T03:24:03+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -7323,9 +7323,10 @@
       "lastSuccessAt": "2026-12-21T23:33:05+00:00",
       "status": "probe-unavailable",
       "error": "ValueError: Invalid RSS XML",
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 2,
-      "nextAttemptAt": "2026-12-29T03:20:40.280290+00:00"
+      "nextAttemptAt": "2026-12-29T03:20:40.280290+00:00",
+      "skipReason": "source-circuit-open"
     },
     {
       "id": "rundown-ai-news",
@@ -11658,7 +11659,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-22T03:20:40+00:00",
+    "checkedAt": "2026-12-22T03:24:03+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -12656,7 +12657,7 @@
         "nextAttemptAt": "2026-12-22T03:28:25.831380+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -26228,9 +26229,9 @@
       "alternative-sources": 7,
       "interval-cooldown": 33,
       "navigation-only": 5,
-      "read-failed": 1
+      "source-circuit-open": 1
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -26239,7 +26240,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-22T03:20:58+00:00",
+    "checkedAt": "2026-12-22T03:25:28+00:00",
     "window": "7d",
     "sources": [
       {
@@ -26253,8 +26254,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-22T03:03:05+00:00",
-        "itemsValidatedAt": "2026-12-22T03:03:05+00:00",
+        "fetchedAt": "2026-12-22T03:23:40+00:00",
+        "itemsValidatedAt": "2026-12-22T03:23:40+00:00",
         "selectedItems": 30,
         "hotTopics": 10,
         "errors": [],
@@ -26355,7 +26356,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 2,
+        "hotSourceMentionCount": 3,
         "status": "original-observed"
       },
       {

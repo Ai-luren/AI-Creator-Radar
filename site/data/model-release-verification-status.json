@@ -1,22 +1,6 @@
 {
-  "checkedAt": "2026-12-22T03:20:22.461703+00:00",
-  "confirmed": [
-    {
-      "modelFamilyId": "claude",
-      "modelVersionId": "claude-opus-5-6",
-      "eventId": "auto-07ebb989e7af9b8a3256"
-    },
-    {
-      "modelFamilyId": "claude",
-      "modelVersionId": "claude-sonnet-5-6",
-      "eventId": "auto-f148be6ecf3004c8a7fc"
-    },
-    {
-      "modelFamilyId": "gpt",
-      "modelVersionId": "gpt-ada",
-      "eventId": "auto-1f2403b78bad4d370efb"
-    }
-  ],
+  "checkedAt": "2026-12-22T03:23:51.749290+00:00",
+  "confirmed": [],
   "pending": [
     {
       "modelFamilyId": "gpt",
@@ -32,7 +16,7 @@
           "modelName": "GPT‑6.3 Astra",
           "publishedAt": "2026-12-11",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-22T03:20:12Z"
+          "observedAt": "2026-12-22T03:23:41Z"
         }
       ]
     },
@@ -50,7 +34,7 @@
           "modelName": "Lyria 4 in Google Flow Music",
           "publishedAt": "2026-12-15",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-22T03:20:12Z"
+          "observedAt": "2026-12-22T03:23:41Z"
         }
       ]
     }
@@ -117,7 +101,7 @@
       "modelFamilyId": "claude",
       "sourceId": "anthropic-model-news",
       "candidateDay": "2026-12-21",
-      "reason": "canonical-release-auto-confirmed"
+      "reason": "canonical-release-already-verified"
     },
     {
       "sourceUpdateId": "278520a79760031305",
@@ -264,7 +248,7 @@
       "modelFamilyId": "gpt",
       "sourceId": "openai-news",
       "candidateDay": "2026-12-21",
-      "reason": "canonical-release-auto-confirmed"
+      "reason": "canonical-release-already-verified"
     },
     {
       "sourceUpdateId": "968a151fabda8f13b4",
@@ -837,6 +821,23 @@
       "quarantineReason": "later-publisher-observation-conflict"
     },
     {
+      "id": "6968dd18d986771df2ccbb9aa8645c043df4dd05015d2b3af4b1a99d576e2de3",
+      "modelFamilyId": "gpt-live",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "994643a07b1826d457",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "modelName": "GPT-Live-1.2",
+        "publishedAt": "2026-12-18",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T03:23:41Z"
+      },
+      "sourceConfigHash": "6e3a8f6a01b705fb04a10761aa1b83b6452f9ef0b74425a2e20daeb30fadaef2",
+      "quarantineReason": null
+    },
+    {
       "id": "6c59e0ba1790d093e19ea383b4a7842007db7197bf5ff77e6646b82f2973edee",
       "modelFamilyId": "gpt-live",
       "proof": {
@@ -1293,7 +1294,7 @@
         "observedAt": "2026-12-22T03:20:12Z"
       },
       "sourceConfigHash": "6e3a8f6a01b705fb04a10761aa1b83b6452f9ef0b74425a2e20daeb30fadaef2",
-      "quarantineReason": null
+      "quarantineReason": "later-publisher-observation-conflict"
     },
     {
       "id": "d22023fa8a9faf097bc1974401999e5ec2d13b4422dd934fe9b8669d6fb995f9",
@@ -1518,8 +1519,8 @@
     }
   ],
   "proofLedgerSummary": {
-    "records": 63,
-    "quarantined": 56,
+    "records": 64,
+    "quarantined": 57,
     "currentValidatedProofs": 6
   }
 }
