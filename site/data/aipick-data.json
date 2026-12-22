@@ -6,13 +6,36 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-22T16:47:55+00:00",
-  "checkedAt": "2026-12-22T16:47:55+00:00",
+  "fetchedAt": "2026-12-22T17:32:38+00:00",
+  "checkedAt": "2026-12-22T17:32:38+00:00",
   "etags": {
-    "items": "W/\"v1-items-df3573cb75447a86\"",
-    "hotTopics": "W/\"v1-hot-a00ddbd679338fb2\""
+    "items": "W/\"v1-items-20c435bc9dfc1a46\"",
+    "hotTopics": "W/\"v1-hot-d3a928e95dd2ca1a\""
   },
   "items": [
+    {
+      "id": "ydssbmo2z655ghfro7a6lzyi9",
+      "title": "AWS 推出 migrating-evaluators-to-agentcore 技能，自动迁移自定义评估器到 Amazon Bedrock AgentCore",
+      "originalTitle": "Introducing migrating-evaluators-to-agentcore skill: Automated migration of custom evaluators to Amazon Bedrock AgentCore",
+      "summary": "AWS 在 Agent Toolkit for AWS 中推出 migrating-evaluators-to-agentcore 技能，可将自定义评估器迁移到 Amazon Bedrock AgentCore Evaluations，并在迁移后逐项比对基线分数。",
+      "source": {
+        "name": "AWS Machine Learning Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/ydssbmo2z655ghfro7a6lzyi9",
+        "original": "https://aws.amazon.com/blogs/machine-learning/introducing-migrating-evaluators-to-agentcore-skill-automated-migration-of-custom-evaluators-to-amazon-bedrock-agentcore/"
+      },
+      "publishedAt": "2026-12-22T16:48:34.000Z",
+      "discoveredAt": "2026-12-22T16:51:56.669Z",
+      "category": "tip",
+      "score": 70,
+      "selected": true,
+      "reason": "团队可用现有评估脚本演示迁移到 AgentCore 后逐项比对基线分数，再核对 Lambda 打包与依赖是否齐全。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/ydssbmo2z655ghfro7a6lzyi9"
+      }
+    },
     {
       "id": "q9dfabdn127fm35c3o3yqldqr",
       "title": "Artificial Analysis 发布 AA-InboxBench 评测模型处理繁忙收件箱的稳定性",
@@ -4405,75 +4428,6 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/sscuuflwuagwtie4iklz2q5t5"
       }
-    },
-    {
-      "id": "ofuggbulzqg932vdataqg1yxb",
-      "title": "Amazon FinTech 如何用 Amazon Bedrock AgentCore 构建人在回路的多智能体开户流程",
-      "originalTitle": "Build human-in-the-loop multi-agent workflows with Amazon Bedrock AgentCore",
-      "summary": "Amazon Finance Technology 介绍了其在 Amazon Bedrock AgentCore 上构建的人在回路多智能体工作流，用于处理银行账户开户请求。",
-      "source": {
-        "name": "AWS Machine Learning Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/ofuggbulzqg932vdataqg1yxb",
-        "original": "https://aws.amazon.com/blogs/machine-learning/build-human-in-the-loop-multi-agent-workflows-with-amazon-bedrock-agentcore/"
-      },
-      "publishedAt": "2026-12-15T16:32:34.000Z",
-      "discoveredAt": "2026-12-15T16:42:35.326Z",
-      "category": "tip",
-      "score": 76,
-      "selected": true,
-      "reason": "财务团队可用模拟开户请求演示多智能体如何生成任务清单，再核对人工审批节点是否只留在提交银行和更新系统两处。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/ofuggbulzqg932vdataqg1yxb"
-      }
-    },
-    {
-      "id": "ft3o7x14t5lwti5scqfo0zsdl",
-      "title": "AWS 详解 Deep Insight 的 harness 工程实践：从开发环境迁移到生产部署",
-      "originalTitle": "Harness engineering in practice: moving Deep Insight from development to production",
-      "summary": "AWS 博客以开源多智能体系统 Deep Insight 为例，讲解如何通过工作负载分离、外部存储和分层安全把智能体从开发环境迁移到生产部署。Deep Insight 将智能体编排留在 Amazon Bedrock AgentCore runtime，把生成的 Python 分析代码放到 AWS Fargate 执行，并用 S3 保存中间产物和人工反馈。",
-      "source": {
-        "name": "AWS Machine Learning Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/ft3o7x14t5lwti5scqfo0zsdl",
-        "original": "https://aws.amazon.com/blogs/machine-learning/harness-engineering-in-practice-moving-deep-insight-from-development-to-production/"
-      },
-      "publishedAt": "2026-12-15T16:34:45.000Z",
-      "discoveredAt": "2026-12-15T16:42:35.269Z",
-      "category": "tip",
-      "score": 65,
-      "selected": true,
-      "reason": "技术负责人可用一次 22.5 分钟会话的耗时与费用拆分，演示如何把智能体推理和代码执行拆开部署并核对成本。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/ft3o7x14t5lwti5scqfo0zsdl"
-      }
-    },
-    {
-      "id": "zj4jntdykqv5coe2qkz7l333r",
-      "title": "AWS 介绍如何从知识库问答升级到 AWS Quick 聊天智能体",
-      "originalTitle": "When answering isn’t enough: Moving from Q&A to chat agents in AWS Quick",
-      "summary": "AWS 介绍 AWS Quick 聊天智能体与知识库问答的三点差异，包括保留多轮对话状态、跨系统取数以及通过 API 或 Lambda 执行动作。文章说明智能体可在控制台配置数据源、护栏和动作，无需重写已有知识库与 IAM 权限，并给出动作触发时的意图匹配、授权与执行流程。",
-      "source": {
-        "name": "AWS Machine Learning Blog"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/zj4jntdykqv5coe2qkz7l333r",
-        "original": "https://aws.amazon.com/blogs/machine-learning/when-answering-isnt-enough-moving-from-qa-to-chat-agents-in-aws-quick/"
-      },
-      "publishedAt": "2026-12-15T16:39:10.000Z",
-      "discoveredAt": "2026-12-15T16:42:35.215Z",
-      "category": "tip",
-      "score": 65,
-      "selected": true,
-      "reason": "平台负责人可用模拟退款请求演示 AWS Quick 聊天智能体如何识别意图、调用动作并回传确认，再核对权限与确认环节是否到位。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/zj4jntdykqv5coe2qkz7l333r"
-      }
     }
   ],
   "hotTopics": [
@@ -4490,12 +4444,14 @@
         "original": "https://www.douyin.com/video/7721969551054851337",
         "story": "https://aipick.news/story/16df87e0-9dd2-4b4f-9e10-dd9f17a533d3"
       },
-      "sourceCount": 10,
+      "sourceCount": 12,
       "signalCount": 0,
-      "participantCount": 10,
+      "participantCount": 12,
       "sourceNames": [
         "The Decoder",
         "抖音 · 办公搜「Kimi采购比价」",
+        "公众号 · 智东西",
+        "公众号 · APPSO",
         "抖音 · 办公搜「Kimi Work办公插件」"
       ],
       "latestAt": "2026-12-22T14:12:59.000Z"
@@ -4655,6 +4611,50 @@
     },
     {
       "rank": 8,
+      "id": "chcj8v8r4wg5v50pwjzhh25rm",
+      "storyPublicId": "0d5b8270-20af-4991-918a-92bda2e20bdf",
+      "title": "Anthropic推出Claude Opus 5.6与Sonnet 5.6",
+      "source": {
+        "name": "公众号 · 智东西"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/chcj8v8r4wg5v50pwjzhh25rm",
+        "original": "http://mp.weixin.qq.com/s?__biz=MzA4MTQ4NjQzMw==&mid=2652817321&idx=2&sn=a731cedd865d6774f68f2242a7f5f995&chksm=858305ad8455878e2bf9f5f2cb920e695c60497d75d6d49e5291d74c4c6995d59248fac4fb7f&scene=126&sessionid=0",
+        "story": "https://aipick.news/story/0d5b8270-20af-4991-918a-92bda2e20bdf"
+      },
+      "sourceCount": 2,
+      "signalCount": 0,
+      "participantCount": 2,
+      "sourceNames": [
+        "公众号 · APPSO",
+        "公众号 · 智东西"
+      ],
+      "latestAt": "2026-12-22T15:50:58.000Z"
+    },
+    {
+      "rank": 9,
+      "id": "lfns5pe3rbwxf0760fvhnb295",
+      "storyPublicId": "328a99e7-8aa6-4b1e-a33b-cc03147b2415",
+      "title": "自变量发布首款原生搭载WALL-B的服务机器人椰仔",
+      "source": {
+        "name": "公众号 · APPSO"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/lfns5pe3rbwxf0760fvhnb295",
+        "original": "http://mp.weixin.qq.com/s?__biz=MjM5MjAyNDUyMA==&mid=2651122926&idx=1&sn=fb4613b155ab82c7a62eea839953e84e&chksm=bcf6f3f2097a190126ef4912e71d9a9775a372c898292991457d540bdf1a629d2cff83279287&scene=126&sessionid=0",
+        "story": "https://aipick.news/story/328a99e7-8aa6-4b1e-a33b-cc03147b2415"
+      },
+      "sourceCount": 2,
+      "signalCount": 0,
+      "participantCount": 2,
+      "sourceNames": [
+        "量子位",
+        "公众号 · APPSO"
+      ],
+      "latestAt": "2026-12-22T11:40:54.000Z"
+    },
+    {
+      "rank": 10,
       "id": "nasajqjitotq5ewh42h9c193d",
       "storyPublicId": "7b170ad4-ca15-4fab-b5a8-814f0e71eb10",
       "title": "Claude Opus 5.6 与 Sonnet 5.6 上线 Copilot，API 多项破坏性变更",
@@ -4675,57 +4675,12 @@
         "Artificial Analysis 原创评测"
       ],
       "latestAt": "2026-12-21T22:00:36.000Z"
-    },
-    {
-      "rank": 9,
-      "id": "barevysvzfmz71sjtxoa9bt1k",
-      "storyPublicId": "54672467-0743-4846-a84d-d555cc9ef39d",
-      "title": "火山引擎发布 Seedance 2.6 系列，新增 Flash 版",
-      "source": {
-        "name": "公众号 · 火山引擎"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/barevysvzfmz71sjtxoa9bt1k",
-        "original": "http://mp.weixin.qq.com/s?__biz=MzI0NzU1NzI5NQ==&mid=2247547416&idx=1&sn=3ba619cdd722d91745f82c55ea0d9c77&chksm=e879465a0e4fdcb4590474a049b671347ede259685a83a775b280fe15efd570bb324ab3708c9&scene=126&sessionid=0#rd",
-        "story": "https://aipick.news/story/54672467-0743-4846-a84d-d555cc9ef39d"
-      },
-      "sourceCount": 2,
-      "signalCount": 0,
-      "participantCount": 2,
-      "sourceNames": [
-        "抖音 · 话题 #Seedance"
-      ],
-      "latestAt": "2026-12-21T06:32:48.000Z"
-    },
-    {
-      "rank": 10,
-      "id": "m86lnopjtq1i1ymwz5ec30z9h",
-      "storyPublicId": "b67d9e79-352e-4e18-8be9-543c2110efc2",
-      "title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6",
-      "source": {
-        "name": "Matt Wolfe"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/m86lnopjtq1i1ymwz5ec30z9h",
-        "original": "https://www.youtube.com/watch?v=JZEhiOPv0Fs",
-        "story": "https://aipick.news/story/b67d9e79-352e-4e18-8be9-543c2110efc2"
-      },
-      "sourceCount": 2,
-      "signalCount": 0,
-      "participantCount": 2,
-      "sourceNames": [
-        "Matt Wolfe",
-        "Claude · 发布说明"
-      ],
-      "latestAt": "2026-12-22T06:20:38.000Z"
     }
   ],
   "requestUrl": "https://aipick.news/api/v1/items?mode=selected&window=7d&limit=100",
   "lastFullSweepAt": "2026-12-22T12:06:20+00:00",
-  "itemsValidatedAt": "2026-12-22T16:47:55+00:00",
-  "hotTopicsValidatedAt": "2026-12-22T16:47:55+00:00",
-  "unchanged": [
-    "items"
-  ],
+  "itemsValidatedAt": "2026-12-22T17:32:38+00:00",
+  "hotTopicsValidatedAt": "2026-12-22T17:32:38+00:00",
+  "unchanged": [],
   "errors": []
 }
