@@ -10490,7 +10490,7 @@
     "homepage": "https://www.moonshot.ai/",
     "releaseUrl": "https://forum.moonshot.ai/c/announcement/5",
     "modelCardUrl": "https://forum.moonshot.ai/t/kimi-k3-is-here-our-most-capable-model/480",
-    "version": "K3.1 Pro / K3 / Kimi K2.7 Code / Kimi K2.6 / Kimi K2.5 / Kimi K2 Thinking / Kimi K2 Instruct 0905 / Kimi K2 / Kimi K1.5",
+    "version": "K3.1 Pro / K3 / Kimi K2.7 Code / Kimi K2.6 / Kimi K2.5 / Kimi K2 Thinking / Kimi K2 Instruct 0905 / Kimi K2 / Kimi K1.5 / Kimi K3.2 Flash",
     "aliases": [
       "Kimi",
       "Kimi K3.1 Pro",
@@ -10878,6 +10878,43 @@
           "chronicleAuditId": "v48-kimi-0342",
           "chronicleTopicId": "kimi",
           "provenance": "既有历史审核记录迁移；非本轮重新联网核验"
+        }
+      },
+      {
+        "id": "kimi-k3-2-flash",
+        "name": "Kimi K3.2 Flash",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "官方发布 · 自动单源核验",
+        "releaseDate": "2026-12-22",
+        "releaseUrl": "https://www.kimi.com/blog/kimi-k3-2-flash",
+        "releaseEvidence": {
+          "eventId": "auto-a037a49b9d523e0fb1b9",
+          "publishedAt": "2026-12-22",
+          "modelName": "Kimi K3.2 Flash",
+          "category": "llm",
+          "sourceUrl": "https://www.kimi.com/blog/kimi-k3-2-flash",
+          "sourceName": "Kimi 官方博客",
+          "evidenceType": "official-release",
+          "verificationMethod": "automatic-single-official",
+          "verifiedAt": "2026-12-22",
+          "sourceUpdateIds": [
+            "57aeeca1e46d093dca"
+          ],
+          "corroboratingSources": [
+            {
+              "sourceId": "kimi-official-blog",
+              "sourceUrl": "https://www.kimi.com/blog/kimi-k3-2-flash",
+              "sourceName": "Kimi 官方博客",
+              "sourceUpdateId": "57aeeca1e46d093dca",
+              "title": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work",
+              "modelName": "Kimi K3.2 Flash",
+              "publishedAt": "2026-12-22",
+              "publicationDateKind": "jsonld-datePublished",
+              "observedAt": "2026-12-22T04:19:13Z"
+            }
+          ],
+          "summary": "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。"
         }
       }
     ],
@@ -19658,7 +19695,7 @@
     "name": "HunyuanImage 3.0",
     "vendor": "腾讯混元",
     "category": "image",
-    "version": "HunyuanImage 3.0 / HunyuanImage 3.0 Instruct / HunyuanImage 3.5 Preview",
+    "version": "HunyuanImage 3.0 / HunyuanImage 3.0 Instruct / HunyuanImage 3.5 Preview / Hy Image3.5",
     "watched": false,
     "logo": "",
     "region": "中国",
@@ -19830,6 +19867,43 @@
           }
         ],
         "status": "型号名称来自榜单；官方版本信息待核验"
+      },
+      {
+        "id": "hy-image3-5",
+        "name": "Hy Image3.5",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "官方发布 · 自动单源核验",
+        "releaseDate": "2026-12-17",
+        "releaseUrl": "https://hy.tencent.com/research/hy-image35",
+        "releaseEvidence": {
+          "eventId": "auto-39f963636062614d2395",
+          "publishedAt": "2026-12-17",
+          "modelName": "Hy Image3.5",
+          "category": "image",
+          "sourceUrl": "https://hy.tencent.com/research/hy-image35",
+          "sourceName": "腾讯混元官方研究页",
+          "evidenceType": "official-release",
+          "verificationMethod": "automatic-single-official",
+          "verifiedAt": "2026-12-22",
+          "sourceUpdateIds": [
+            "2104654fc764a71bc9"
+          ],
+          "corroboratingSources": [
+            {
+              "sourceId": "hunyuan-research",
+              "sourceUrl": "https://hy.tencent.com/research/hy-image35",
+              "sourceName": "腾讯混元官方研究页",
+              "sourceUpdateId": "2104654fc764a71bc9",
+              "title": "Hy Image3.5 正式版发布",
+              "modelName": "Hy Image3.5",
+              "publishedAt": "2026-12-17",
+              "publicationDateKind": "article-published-metadata",
+              "observedAt": "2026-12-22T04:19:13Z"
+            }
+          ],
+          "summary": "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。"
+        }
       }
     ],
     "legacyIds": [
@@ -31795,5 +31869,169 @@
         }
       }
     ]
+  },
+  {
+    "id": "gemini-live",
+    "name": "Gemini Live",
+    "vendor": "Google",
+    "category": "audio",
+    "watched": true,
+    "logo": "google",
+    "homepage": "https://deepmind.google/",
+    "releaseUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "note": "实时音视频对话模型家族；与 Gemini 主系列、Gemini TTS 分开记录。",
+    "region": "海外",
+    "access": "闭源",
+    "version": "Gemini Live 1 / Gemini Live Duplex 1",
+    "versions": [
+      {
+        "id": "gemini-live-1",
+        "name": "Gemini Live 1",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "官方发布 · 自动单源核验",
+        "releaseDate": "2026-12-16",
+        "releaseUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "releaseEvidence": {
+          "eventId": "auto-15d427951c862c4a9bf9",
+          "publishedAt": "2026-12-16",
+          "modelName": "Gemini Live 1",
+          "category": "audio",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "sourceName": "Google 官方 AI 新闻 RSS",
+          "evidenceType": "official-release",
+          "verificationMethod": "automatic-single-official",
+          "verifiedAt": "2026-12-22",
+          "sourceUpdateIds": [
+            "5efa2910ecd951efff"
+          ],
+          "corroboratingSources": [
+            {
+              "sourceId": "google-official-feed",
+              "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+              "sourceName": "Google 官方 AI 新闻 RSS",
+              "sourceUpdateId": "5efa2910ecd951efff",
+              "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+              "modelName": "Gemini Live 1",
+              "publishedAt": "2026-12-16",
+              "publicationDateKind": "feed-published",
+              "observedAt": "2026-12-22T04:19:13Z",
+              "launchStatement": "lex 1 Dec 16, 2026 | x.com Facebook LinkedIn Mail Copy link Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1."
+            }
+          ],
+          "audioSubtype": "实时语音交互",
+          "statement": "lex 1 Dec 16, 2026 | x.com Facebook LinkedIn Mail Copy link Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1.",
+          "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方 RSS；未自动推断许可或可用性。"
+        }
+      },
+      {
+        "id": "gemini-live-duplex-1",
+        "name": "Gemini Live Duplex 1",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "官方发布 · 自动单源核验",
+        "releaseDate": "2026-12-16",
+        "releaseUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "releaseEvidence": {
+          "eventId": "auto-5dae2df1c2af08aa692e",
+          "publishedAt": "2026-12-16",
+          "modelName": "Gemini Live Duplex 1",
+          "category": "audio",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "sourceName": "Google 官方 AI 新闻 RSS",
+          "evidenceType": "official-release",
+          "verificationMethod": "automatic-single-official",
+          "verifiedAt": "2026-12-22",
+          "sourceUpdateIds": [
+            "5efa2910ecd951efff"
+          ],
+          "corroboratingSources": [
+            {
+              "sourceId": "google-official-feed",
+              "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+              "sourceName": "Google 官方 AI 新闻 RSS",
+              "sourceUpdateId": "5efa2910ecd951efff",
+              "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+              "modelName": "Gemini Live Duplex 1",
+              "publishedAt": "2026-12-16",
+              "publicationDateKind": "feed-published",
+              "observedAt": "2026-12-22T04:19:13Z",
+              "launchStatement": "lex 1 Dec 16, 2026 | x.com Facebook LinkedIn Mail Copy link Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1."
+            }
+          ],
+          "audioSubtype": "实时语音交互",
+          "statement": "lex 1 Dec 16, 2026 | x.com Facebook LinkedIn Mail Copy link Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1.",
+          "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方 RSS；未自动推断许可或可用性。"
+        }
+      }
+    ],
+    "aliases": [
+      "Gemini Live"
+    ],
+    "legacyIds": [],
+    "leaderboardAliases": [],
+    "audioSubtype": "实时语音交互"
+  },
+  {
+    "id": "eleven-dubbing",
+    "name": "Eleven Dubbing",
+    "vendor": "ElevenLabs",
+    "category": "audio",
+    "watched": true,
+    "logo": "",
+    "homepage": "https://elevenlabs.io/",
+    "releaseUrl": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+    "note": "视频与歌曲配音翻译模型家族；与 Eleven TTS 分开记录。",
+    "region": "海外",
+    "access": "闭源",
+    "version": "Eleven Dubbing v2.5",
+    "versions": [
+      {
+        "id": "eleven-dubbing-v2-5",
+        "name": "Eleven Dubbing v2.5",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "官方发布 · 自动单源核验",
+        "releaseDate": "2026-12-15",
+        "releaseUrl": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+        "releaseEvidence": {
+          "eventId": "auto-19ccfe8ef2471d0fe0c6",
+          "publishedAt": "2026-12-15",
+          "modelName": "Eleven Dubbing v2.5",
+          "category": "audio",
+          "sourceUrl": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+          "sourceName": "ElevenLabs 官方 RSS",
+          "evidenceType": "official-release",
+          "verificationMethod": "automatic-single-official",
+          "verifiedAt": "2026-12-22",
+          "sourceUpdateIds": [
+            "b922c479067573788c"
+          ],
+          "corroboratingSources": [
+            {
+              "sourceId": "elevenlabs-official-rss",
+              "sourceUrl": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+              "sourceName": "ElevenLabs 官方 RSS",
+              "sourceUpdateId": "b922c479067573788c",
+              "title": "The world's first dubbing model that can sing",
+              "modelName": "Eleven Dubbing v2.5",
+              "publishedAt": "2026-12-15",
+              "publicationDateKind": "feed-published",
+              "observedAt": "2026-12-22T04:19:13Z",
+              "launchStatement": "ten to this article 0:00 0:00 0:00 1.0x Learn more 1 × Auto Today, ElevenLabs is launching Eleven Dubbing v2.5, a model that keeps the emotion and performance of the original speaker, so dubbed voices sound natural and true to the source."
+            }
+          ],
+          "audioSubtype": "语音合成 · 配音翻译",
+          "statement": "ten to this article 0:00 0:00 0:00 1.0x Learn more 1 × Auto Today, ElevenLabs is launching Eleven Dubbing v2.5, a model that keeps the emotion and performance of the original speaker, so dubbed voices sound natural and true to the source.",
+          "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方 RSS；未自动推断许可或可用性。"
+        }
+      }
+    ],
+    "aliases": [
+      "Eleven Dubbing"
+    ],
+    "legacyIds": [],
+    "leaderboardAliases": [],
+    "audioSubtype": "语音合成 · 配音翻译"
   }
 ]

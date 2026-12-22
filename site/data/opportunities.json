@@ -1,7 +1,7 @@
 {
   "schema": "opportunities/v1",
   "policy": "机会卡先摆事实与信号：新模型亮点（附证据）、哪些竞品已接入、Renoise 是否已接入；再附一句「可考虑」的功能建议，做什么由用户决定。Gemini 只把英文官方摘要压成一句中文。",
-  "updatedAt": "2026-12-22T03:21:10Z",
+  "updatedAt": "2026-12-22T04:21:17Z",
   "windowEnd": "2026-12-22",
   "windowDays": 7,
   "scoreGuide": {
@@ -114,6 +114,67 @@
     }
   ],
   "cards": [
+    {
+      "id": "kimikimik32flash20261222",
+      "day": "2026-12-22",
+      "priority": true,
+      "category": "llm",
+      "vendor": "月之暗面 / Moonshot AI",
+      "modelName": "Kimi K3.2 Flash",
+      "modelFamilyId": "kimi",
+      "verification": "verified",
+      "summary": "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。",
+      "sourceUrl": "https://www.kimi.com/blog/kimi-k3-2-flash",
+      "sourceName": "Kimi 官方博客",
+      "studios": [
+        {
+          "id": "one-click-script",
+          "name": "一键剧本 / 分镜",
+          "surfaces": [
+            "canvas",
+            "mcp"
+          ]
+        },
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "hooks": [
+        {
+          "id": "category",
+          "label": "",
+          "studioId": "one-click-script",
+          "basis": "category"
+        }
+      ],
+      "suggestion": "可考虑：一键写剧本和分镜（相关方向：一键剧本 / 分镜）",
+      "opportunity": "Kimi K3.2 Flash；Renoise 尚未接入",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 3
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      }
+    },
     {
       "id": "gptgptada20261221",
       "day": "2026-12-21",
@@ -690,6 +751,67 @@
       }
     },
     {
+      "id": "hunyuanimagehyimage3520261217",
+      "day": "2026-12-17",
+      "priority": false,
+      "category": "image",
+      "vendor": "腾讯混元",
+      "modelName": "Hy Image3.5",
+      "modelFamilyId": "hunyuan-image",
+      "verification": "verified",
+      "summary": "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。",
+      "sourceUrl": "https://hy.tencent.com/research/hy-image35",
+      "sourceName": "腾讯混元官方研究页",
+      "studios": [
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        },
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "one-click-script",
+          "name": "一键剧本 / 分镜",
+          "surfaces": [
+            "canvas",
+            "mcp"
+          ]
+        }
+      ],
+      "hooks": [
+        {
+          "id": "category",
+          "label": "",
+          "studioId": "short-drama-studio",
+          "basis": "category"
+        }
+      ],
+      "suggestion": "可考虑：角色 / 商品设定图一键出（相关方向：短剧 / 漫剧工作室）",
+      "opportunity": "Hy Image3.5；Renoise 尚未接入",
+      "scores": {
+        "relevance": 3,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 4
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      }
+    },
+    {
       "id": "gptlivegptlive1220261218",
       "day": "2026-12-18",
       "priority": false,
@@ -738,6 +860,128 @@
       ],
       "suggestion": "可考虑：一键补音效和配音（相关方向：Agent 剪辑台）",
       "opportunity": "GPT-Live-1.2；Renoise 尚未接入",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 3
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      }
+    },
+    {
+      "id": "geminilivegeminiliveduplex120261216",
+      "day": "2026-12-16",
+      "priority": false,
+      "category": "audio",
+      "vendor": "Google",
+      "modelName": "Gemini Live Duplex 1",
+      "modelFamilyId": "gemini-live",
+      "verification": "verified",
+      "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方 RSS；未自动推断许可或可用性。",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "sourceName": "Google 官方 AI 新闻 RSS",
+      "studios": [
+        {
+          "id": "agent-editing-room",
+          "name": "Agent 剪辑台",
+          "surfaces": [
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "hooks": [
+        {
+          "id": "category",
+          "label": "",
+          "studioId": "agent-editing-room",
+          "basis": "category"
+        }
+      ],
+      "suggestion": "可考虑：一键补音效和配音（相关方向：Agent 剪辑台）",
+      "opportunity": "Gemini Live Duplex 1；Renoise 尚未接入",
+      "scores": {
+        "relevance": 2,
+        "readiness": 0,
+        "competitor": 1,
+        "total": 3
+      },
+      "signals": {
+        "renoise": [],
+        "renoiseLevel": "none",
+        "competitors": []
+      }
+    },
+    {
+      "id": "geminilivegeminilive120261216",
+      "day": "2026-12-16",
+      "priority": false,
+      "category": "audio",
+      "vendor": "Google",
+      "modelName": "Gemini Live 1",
+      "modelFamilyId": "gemini-live",
+      "verification": "verified",
+      "summary": "厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方 RSS；未自动推断许可或可用性。",
+      "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "sourceName": "Google 官方 AI 新闻 RSS",
+      "studios": [
+        {
+          "id": "agent-editing-room",
+          "name": "Agent 剪辑台",
+          "surfaces": [
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "one-click-short-film",
+          "name": "一键短片",
+          "surfaces": [
+            "canvas",
+            "cutting-room",
+            "mcp"
+          ]
+        },
+        {
+          "id": "short-drama-studio",
+          "name": "短剧 / 漫剧工作室",
+          "surfaces": [
+            "canvas",
+            "cutting-room"
+          ]
+        }
+      ],
+      "hooks": [
+        {
+          "id": "category",
+          "label": "",
+          "studioId": "agent-editing-room",
+          "basis": "category"
+        }
+      ],
+      "suggestion": "可考虑：一键补音效和配音（相关方向：Agent 剪辑台）",
+      "opportunity": "Gemini Live 1；Renoise 尚未接入",
       "scores": {
         "relevance": 2,
         "readiness": 0,

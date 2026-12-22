@@ -1,6 +1,32 @@
 {
-  "checkedAt": "2026-12-22T04:02:37.542844+00:00",
-  "confirmed": [],
+  "checkedAt": "2026-12-22T04:19:24.776706+00:00",
+  "confirmed": [
+    {
+      "modelFamilyId": "eleven-dubbing",
+      "modelVersionId": "eleven-dubbing-v2-5",
+      "eventId": "auto-19ccfe8ef2471d0fe0c6"
+    },
+    {
+      "modelFamilyId": "gemini-live",
+      "modelVersionId": "gemini-live-1",
+      "eventId": "auto-15d427951c862c4a9bf9"
+    },
+    {
+      "modelFamilyId": "gemini-live",
+      "modelVersionId": "gemini-live-duplex-1",
+      "eventId": "auto-5dae2df1c2af08aa692e"
+    },
+    {
+      "modelFamilyId": "hunyuan-image",
+      "modelVersionId": "hy-image3-5",
+      "eventId": "auto-39f963636062614d2395"
+    },
+    {
+      "modelFamilyId": "kimi",
+      "modelVersionId": "kimi-k3-2-flash",
+      "eventId": "auto-a037a49b9d523e0fb1b9"
+    }
+  ],
   "pending": [
     {
       "modelFamilyId": "gpt",
@@ -16,7 +42,7 @@
           "modelName": "GPT‑6.3 Astra",
           "publishedAt": "2026-12-11",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-22T04:02:30Z"
+          "observedAt": "2026-12-22T04:19:13Z"
         }
       ]
     },
@@ -34,7 +60,7 @@
           "modelName": "Lyria 4 in Google Flow Music",
           "publishedAt": "2026-12-15",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-22T04:02:30Z"
+          "observedAt": "2026-12-22T04:19:13Z"
         }
       ]
     }
@@ -102,6 +128,13 @@
       "sourceId": "anthropic-model-news",
       "candidateDay": "2026-12-21",
       "reason": "canonical-release-already-verified"
+    },
+    {
+      "sourceUpdateId": "2104654fc764a71bc9",
+      "modelFamilyId": "hunyuan-image",
+      "sourceId": "hunyuan-research",
+      "candidateDay": "2026-12-17",
+      "reason": "canonical-release-auto-confirmed"
     },
     {
       "sourceUpdateId": "278520a79760031305",
@@ -179,6 +212,20 @@
       "sourceId": "bfl-blog",
       "candidateDay": "2026-12-03",
       "reason": "publisher-family-mismatch"
+    },
+    {
+      "sourceUpdateId": "57aeeca1e46d093dca",
+      "modelFamilyId": "kimi",
+      "sourceId": "kimi-official-blog",
+      "candidateDay": "2026-12-22",
+      "reason": "canonical-release-auto-confirmed"
+    },
+    {
+      "sourceUpdateId": "5efa2910ecd951efff",
+      "modelFamilyId": "gemini-live",
+      "sourceId": "google-official-feed",
+      "candidateDay": "2026-12-16",
+      "reason": "canonical-release-auto-confirmed"
     },
     {
       "sourceUpdateId": "60a80a6b223a8a7df7",
@@ -319,6 +366,13 @@
       "sourceId": "minimax-release-notes",
       "candidateDay": "2026-12-03",
       "reason": "needs-primary-release-article"
+    },
+    {
+      "sourceUpdateId": "b922c479067573788c",
+      "modelFamilyId": "eleven-dubbing",
+      "sourceId": "elevenlabs-official-rss",
+      "candidateDay": "2026-12-15",
+      "reason": "canonical-release-auto-confirmed"
     },
     {
       "sourceUpdateId": "b94ca56d3c3ea473fd",
@@ -736,6 +790,24 @@
       "quarantineReason": "later-publisher-observation-conflict"
     },
     {
+      "id": "45a7ddfad7b1cfe6d730e38869f4a60ccb6555c6168b828ad7ea63924a8242e7",
+      "modelFamilyId": "gemini-live",
+      "proof": {
+        "sourceId": "google-official-feed",
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "sourceName": "Google 官方 AI 新闻 RSS",
+        "sourceUpdateId": "5efa2910ecd951efff",
+        "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+        "modelName": "Gemini Live 1",
+        "publishedAt": "2026-12-16",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T04:19:13Z",
+        "launchStatement": "lex 1 Dec 16, 2026 | x.com Facebook LinkedIn Mail Copy link Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1."
+      },
+      "sourceConfigHash": "138515f5eca8451a7440357fd9d36cfc0e93e576dcafb3075aceedf74f6bdcf9",
+      "quarantineReason": null
+    },
+    {
       "id": "4dd9ce7846abdecf57b85d832789ae418762a9bd0f01ec46b911f389fecbe4d4",
       "modelFamilyId": "gpt-live",
       "proof": {
@@ -751,6 +823,23 @@
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
       "quarantineReason": "later-publisher-observation-conflict"
+    },
+    {
+      "id": "50eb1846195651a55fc87a2ebe70dce865cdd51a3dabcc0c68d13865e04b9c51",
+      "modelFamilyId": "hunyuan-image",
+      "proof": {
+        "sourceId": "hunyuan-research",
+        "sourceUrl": "https://hy.tencent.com/research/hy-image35",
+        "sourceName": "腾讯混元官方研究页",
+        "sourceUpdateId": "2104654fc764a71bc9",
+        "title": "Hy Image3.5 正式版发布",
+        "modelName": "Hy Image3.5",
+        "publishedAt": "2026-12-17",
+        "publicationDateKind": "article-published-metadata",
+        "observedAt": "2026-12-22T04:19:13Z"
+      },
+      "sourceConfigHash": "e6b164b04e2daddb588eccfb777ce05c58772918e74d87994fde72ebf0d63959",
+      "quarantineReason": null
     },
     {
       "id": "52714c4d85d501fe3ce25395a333241cd7d5a97c601259ab25acd3790d36493a",
@@ -787,6 +876,23 @@
       "quarantineReason": "later-publisher-observation-conflict"
     },
     {
+      "id": "570886148a092843b5c0bfeeffb5ba24c1c15ef5b2ad08b951cd327e4755d1d5",
+      "modelFamilyId": "lyria",
+      "proof": {
+        "sourceId": "google-official-feed",
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/",
+        "sourceName": "Google 官方 AI 新闻 RSS",
+        "sourceUpdateId": "75d879d341d4d248fe",
+        "title": "Introducing Lyria 4 in Google Flow Music",
+        "modelName": "Lyria 4 in Google Flow Music",
+        "publishedAt": "2026-12-15",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T04:19:13Z"
+      },
+      "sourceConfigHash": "138515f5eca8451a7440357fd9d36cfc0e93e576dcafb3075aceedf74f6bdcf9",
+      "quarantineReason": null
+    },
+    {
       "id": "594288cfafe5bf52965f7e74b376fb6dcfe72e02ad1f9b20e98df03ef98c0bfb",
       "modelFamilyId": "gpt-live",
       "proof": {
@@ -802,6 +908,24 @@
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
       "quarantineReason": "later-publisher-observation-conflict"
+    },
+    {
+      "id": "67046b78eb0f521e43a58ac18ea31d08e0a01c532903add699e300ac7a280b51",
+      "modelFamilyId": "eleven-dubbing",
+      "proof": {
+        "sourceId": "elevenlabs-official-rss",
+        "sourceUrl": "https://elevenlabs.io/blog/eleven-dubbing-v2-5",
+        "sourceName": "ElevenLabs 官方 RSS",
+        "sourceUpdateId": "b922c479067573788c",
+        "title": "The world's first dubbing model that can sing",
+        "modelName": "Eleven Dubbing v2.5",
+        "publishedAt": "2026-12-15",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T04:19:13Z",
+        "launchStatement": "ten to this article 0:00 0:00 0:00 1.0x Learn more 1 × Auto Today, ElevenLabs is launching Eleven Dubbing v2.5, a model that keeps the emotion and performance of the original speaker, so dubbed voices sound natural and true to the source."
+      },
+      "sourceConfigHash": "5840489c05c63d800a3a1b57dcdf051f1859fb1181c8e50bf100954f8674599a",
+      "quarantineReason": null
     },
     {
       "id": "6779569080e93519eb4281364744ff0f077e608545aa557dbd310de0945d6bef",
@@ -904,6 +1028,24 @@
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
       "quarantineReason": "later-publisher-observation-conflict"
+    },
+    {
+      "id": "7b1a6fa01438b20d231a27b622a70423151df806c2a50668c7afdfc1f12f5ba7",
+      "modelFamilyId": "gemini-live",
+      "proof": {
+        "sourceId": "google-official-feed",
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "sourceName": "Google 官方 AI 新闻 RSS",
+        "sourceUpdateId": "5efa2910ecd951efff",
+        "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+        "modelName": "Gemini Live Duplex 1",
+        "publishedAt": "2026-12-16",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T04:19:13Z",
+        "launchStatement": "lex 1 Dec 16, 2026 | x.com Facebook LinkedIn Mail Copy link Today, we’re announcing Gemini Live 1 and Gemini Live Duplex 1."
+      },
+      "sourceConfigHash": "138515f5eca8451a7440357fd9d36cfc0e93e576dcafb3075aceedf74f6bdcf9",
+      "quarantineReason": null
     },
     {
       "id": "818cc1508c84dd2c39bd220cc60c200804afb7ffbcdcd6ab2b04b340564961ae",
@@ -1161,6 +1303,23 @@
       "quarantineReason": "later-publisher-observation-conflict"
     },
     {
+      "id": "b46562b3df453e07c34bdee452fc7eec64422d9f809060b241486b6a1182c584",
+      "modelFamilyId": "gpt-live",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "994643a07b1826d457",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "modelName": "GPT-Live-1.2",
+        "publishedAt": "2026-12-18",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T04:19:13Z"
+      },
+      "sourceConfigHash": "6e3a8f6a01b705fb04a10761aa1b83b6452f9ef0b74425a2e20daeb30fadaef2",
+      "quarantineReason": null
+    },
+    {
       "id": "b507ab512cf4432165115a0a1296baa88b81ecdc2680bfd3853a5797dcbde146",
       "modelFamilyId": "gpt-live",
       "proof": {
@@ -1263,6 +1422,23 @@
       "quarantineReason": "later-publisher-observation-conflict"
     },
     {
+      "id": "ccbc0ab77633e9955f9e60ed3605f0829318ca5dafe6abe0bf08f50d803c1cd9",
+      "modelFamilyId": "kimi",
+      "proof": {
+        "sourceId": "kimi-official-blog",
+        "sourceUrl": "https://www.kimi.com/blog/kimi-k3-2-flash",
+        "sourceName": "Kimi 官方博客",
+        "sourceUpdateId": "57aeeca1e46d093dca",
+        "title": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work",
+        "modelName": "Kimi K3.2 Flash",
+        "publishedAt": "2026-12-22",
+        "publicationDateKind": "jsonld-datePublished",
+        "observedAt": "2026-12-22T04:19:13Z"
+      },
+      "sourceConfigHash": "b207e04ee038995560ba1cf945581a0dbd42fe6096c868c845330ee6276edf71",
+      "quarantineReason": null
+    },
+    {
       "id": "cd3b845da8042c4c660b68a96b9b465ca75185c5de8394a2bcf62d7cbe3db981",
       "modelFamilyId": "gpt-live",
       "proof": {
@@ -1294,7 +1470,7 @@
         "observedAt": "2026-12-22T04:02:30Z"
       },
       "sourceConfigHash": "6e3a8f6a01b705fb04a10761aa1b83b6452f9ef0b74425a2e20daeb30fadaef2",
-      "quarantineReason": null
+      "quarantineReason": "later-publisher-observation-conflict"
     },
     {
       "id": "d0e7574d06cf1b9c8fcf5a0ece8a3793dfa3359d183d720dda146884ced6a91d",
@@ -1536,8 +1712,8 @@
     }
   ],
   "proofLedgerSummary": {
-    "records": 65,
-    "quarantined": 58,
-    "currentValidatedProofs": 6
+    "records": 72,
+    "quarantined": 59,
+    "currentValidatedProofs": 11
   }
 }
