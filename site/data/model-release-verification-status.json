@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T00:47:53.266367+00:00",
+  "checkedAt": "2026-12-22T01:32:45.211076+00:00",
   "confirmed": [],
   "pending": [
     {
@@ -16,7 +16,7 @@
           "modelName": "GPT‑6.3 Astra",
           "publishedAt": "2026-12-11",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-22T00:47:45Z"
+          "observedAt": "2026-12-22T01:32:37Z"
         }
       ]
     },
@@ -34,7 +34,7 @@
           "modelName": "Lyria 4 in Google Flow Music",
           "publishedAt": "2026-12-15",
           "publicationDateKind": "feed-published",
-          "observedAt": "2026-12-22T00:47:45Z"
+          "observedAt": "2026-12-22T01:32:37Z"
         }
       ]
     }
@@ -186,6 +186,13 @@
       "sourceId": "google-official-feed",
       "candidateDay": "2026-12-02",
       "reason": "source-observation-not-current"
+    },
+    {
+      "sourceUpdateId": "6be8157317cb1a7769",
+      "modelFamilyId": "gpt",
+      "sourceId": "openai-news",
+      "candidateDay": "2026-12-21",
+      "reason": "needs-explicit-release-title"
     },
     {
       "sourceUpdateId": "730dd1f3dd15fd1c9b",
@@ -566,6 +573,23 @@
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
       "quarantineReason": "later-publisher-observation-conflict"
+    },
+    {
+      "id": "363203ea466c9af4ef6f08433ebcf64830af58f4236614996d8ceb5d325f9317",
+      "modelFamilyId": "gpt-live",
+      "proof": {
+        "sourceId": "openai-news",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2",
+        "sourceName": "OpenAI 官方新闻 RSS",
+        "sourceUpdateId": "994643a07b1826d457",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "modelName": "GPT-Live-1.2",
+        "publishedAt": "2026-12-18",
+        "publicationDateKind": "feed-published",
+        "observedAt": "2026-12-22T01:32:37Z"
+      },
+      "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
+      "quarantineReason": null
     },
     {
       "id": "3668de7fccfcd6f84c55e3421c759b8855b67366a974d6e54a6f663cbcbdddd3",
@@ -1075,7 +1099,7 @@
         "observedAt": "2026-12-22T00:47:45Z"
       },
       "sourceConfigHash": "fffb105805837ff9bd890805ba4f74f90bf4290b36fa5e54c83d0d76f0d4209f",
-      "quarantineReason": null
+      "quarantineReason": "later-publisher-observation-conflict"
     },
     {
       "id": "b7a8eaf0e78780aefb348a9701a636d13078c49e4a9ae3f3d7d3bc60781dd5e6",
@@ -1351,8 +1375,8 @@
     }
   ],
   "proofLedgerSummary": {
-    "records": 55,
-    "quarantined": 52,
+    "records": 56,
+    "quarantined": 53,
     "currentValidatedProofs": 3
   }
 }
