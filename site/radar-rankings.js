@@ -75,9 +75,9 @@ function unifiedRankingsPage(){
  var category=(state.unifiedRankings.categories||[]).find(function(x){return x.id===view}),videoTasks=[['text-to-video-audio','有声文生视频'],['image-to-video-audio','有声图生视频']],primaryBoards=category&&category.primaryLeaderboards;
  if(view==='video'&&videoTasks.some(function(x){return x[0]===state.rankVideoTask})===false)state.rankVideoTask='text-to-video-audio';
  var taskTabs=view==='video'?'<div class="tabs ranking-task-tabs" aria-label="有声视频任务">'+videoTasks.map(function(x){return '<button class="tab '+(state.rankVideoTask===x[0]?'active':'')+'" aria-pressed="'+(state.rankVideoTask===x[0])+'" data-rank-video-task="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>':'';
- var nav=rankingSourceNav(view,selected),subtitle=arenaView&&selected!=='main'?'各家竞技场原榜':'其他能力评测参考';
- var principle=selected==='main'?'<strong>Artificial Analysis 独立评测</strong><p>保留第三方评测原始口径，不与各平台竞技场分数合并。</p>':'<strong>保留各平台原榜，不混合分数</strong><p>各平台评分口径、样本和名次独立；本站快照标明日期，实时数据以官方原榜为准。</p>';
- var head=pageHead('模型榜单',subtitle,'本站只展示可核实快照；实时分数请看平台原榜')+
+ var nav=rankingSourceNav(view,selected),subtitle=arenaView&&selected!=='main'?'各平台自己的榜单':'其他能力评测参考';
+ var principle=selected==='main'?'<strong>Artificial Analysis 独立评测</strong><p>保留第三方评测原始口径，不与各平台竞技场分数合并。</p>':'<strong>每个平台单独一张榜，分数不能互相比</strong><p>各家打分方法和投票人数都不同；榜单上写的是读取日期。</p>';
+ var head=pageHead('模型榜单',subtitle,'实时分数看平台原榜')+
   '<div class="tabs ranking-view-tabs">'+views+'</div>'+nav+rankSub+
   '<div class="rank-board-nav rank-principles">'+principle+'</div>';
  if(arenaView&&selected!=='main')return head+(view==='video'?sceneRankBlock():'')+creatorArenaReferences(view,selected);

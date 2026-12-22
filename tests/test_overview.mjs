@@ -264,7 +264,7 @@ test('overview exposes all modules without duplicating raw daily feeds',async()=
  const {run,node}=setup();await run('loadAllForTests()');const markup=node('content').innerHTML;
  assert.match(markup,/今日行业简报/);assert.doesNotMatch(markup,/快捷入口|overview-module-grid|overview-stage-count/);assert.doesNotMatch(markup,/完整日报与精选/);assert.doesNotMatch(markup,/<h2>官方发现 · 待复核<\/h2>/);
  assert.match(markup,/data-briefing-target="combined"/);assert.doesNotMatch(markup,/data-briefing-target="(?:aihot|juya|selected)"/);for(const view of ['today','feeds'])assert.ok(markup.includes('data-view="'+view+'"'),view);
- run("setView('feeds',{briefingTab:'combined'})");assert.match(node('content').innerHTML,/行业资讯/);assert.match(node('content').innerHTML,/条原始报道/);
+ run("setView('feeds',{briefingTab:'combined'})");assert.match(node('content').innerHTML,/行业资讯/);assert.match(node('content').innerHTML,/合并自 /);
 });
 
 test('release range and order persist in route',async()=>{
@@ -374,7 +374,7 @@ test('creator link reachability is independent of live snapshot state',()=>{
  const url='https://example.com/apply';
  run("state.creatorLinkStatus={results:[]}");
  assert.match(run("creatorReachability('"+url+"')"),/未检测/);
- for(const [status,label] of [['available','链接响应正常'],['restricted','访问受限'],['missing','链接可能失效'],['server-error','服务器异常'],['unknown','无法确认'],['unexpected','未确认']]){
+ for(const [status,label] of [['available','链接能打开'],['restricted','访问受限'],['missing','链接可能失效'],['server-error','服务器异常'],['unknown','无法确认'],['unexpected','未确认']]){
    run("state.creatorLinkStatus="+JSON.stringify({checkedAt:'2026-11-26T12:00:00Z',results:[{url,status}]}));
    const markup=run("creatorReachability('"+url+"#form')");
    assert.ok(markup.includes(label),status+' => '+markup);
@@ -386,7 +386,7 @@ test('program page renders both pre-collection and post-collection link snapshot
  run("setView('opportunities',{opportunityTab:'programs'});state.creatorLinkStatus={results:[]};render()");
  assert.match(node('content').innerHTML,/未检测/);
  run("state.creatorLinkStatus={checkedAt:'2026-11-26T12:00:00Z',results:creatorPrograms().map(p=>({url:p.url.split('#')[0],status:'available'}))};render()");
- assert.match(node('content').innerHTML,/链接响应正常/);
+ assert.match(node('content').innerHTML,/链接能打开/);
  assert.doesNotMatch(node('content').innerHTML,/class="creator-link-health">未检测/);
 });
 
@@ -448,7 +448,7 @@ test('daily headline-only follow-ups render and link-only cards do not coalesce 
  assert.match(node('content').innerHTML,/href="https:\/\/aihot\.news\/items\/flash"/);
 });
 
-test('model dynamics merges reading while keeping service stages out of formal counts',async()=>{const {run,node}=setup();await run('loadAllForTests()');assert.doesNotMatch(node('content').innerHTML,/overview-stage-count|overview-count-track/);run("setView('today',{releaseMode:'confirmed',releaseCategory:'all',releaseWindow:'30'})");assert.match(node('content').innerHTML,/模型动态/);assert.doesNotMatch(node('content').innerHTML,/data-release-mode="announcements"/);if(run("(state.modelReleaseData.verifiedStages||[]).some(x=>withinDays(x.stageDate,30,new Date()))"))assert.match(node('content').innerHTML,/服务上线|公开预览/);});
+test('model dynamics merges reading while keeping service stages out of formal counts',async()=>{const {run,node}=setup();await run('loadAllForTests()');assert.doesNotMatch(node('content').innerHTML,/overview-stage-count|overview-count-track/);run("setView('today',{releaseMode:'confirmed',releaseCategory:'all',releaseWindow:'30'})");assert.match(node('content').innerHTML,/模型动态/);assert.doesNotMatch(node('content').innerHTML,/data-release-mode="announcements"/);if(run("(state.modelReleaseData.verifiedStages||[]).some(x=>withinDays(x.stageDate,30,new Date()))"))assert.match(node('content').innerHTML,/已上线|公开预览/);});
 
 test('reviewed announcements do not masquerade as availability in either release sort', async()=>{
  const {run,node}=setup({query:'?view=today&category=llm',now:'2026-12-16T04:00:00Z'});
@@ -1449,7 +1449,7 @@ test('cloud-read YouTube counts replace older snapshots and the page dates each 
  const {run}=setup({query:'?view=social'});
  run(`state.social={brands:[{id:'k',accounts:[{platform:'YouTube',status:'verified',url:'https://y/@k',followers:1,snapshotLabel:'2026-12-20 · x'},{platform:'X',status:'verified',url:'https://x/k',followers:2,snapshotLabel:'2026-12-20 · x'}]}]};state.youtube={'https://y/@k':{followers:776000,followersDisplay:'77.6万',day:'2026-12-22'}};youtubeFollowers()`);
  assert.equal(run('state.social.brands[0].accounts[0].followersDisplay'),'77.6万');assert.equal(run('state.social.brands[0].accounts[1].followers'),2);
- assert.equal(run('socialSnapshotDates(state.social.brands[0].accounts)'),'最近粉丝快照 YouTube 2026-12-22 · 其他平台 2026-12-20');
+ assert.equal(run('socialSnapshotDates(state.social.brands[0].accounts)'),'粉丝数更新于 YouTube 2026-12-22 · 其他平台 2026-12-20');
  run("state.youtube['https://y/@k']={followers:3,followersDisplay:'3',day:'2026-12-19'};youtubeFollowers()");
  assert.equal(run('state.social.brands[0].accounts[0].followers'),776000,'an older cloud count never wins');
 });
@@ -2122,7 +2122,7 @@ test('competitor follow page groups dated official features by brand and window'
  assert.match(out,/竞品功能/);assert.match(main,/<b>视频<\/b><span>接入 Kling 4\.5 Preview<\/span>/);assert.match(main,/<p>按故事大纲自动分镜/);
  assert.match(main,/Higgsfield <small>2 条 · 视频 1、其他 1<\/small>/);
  // Entries first seen on a brand's site sit with that brand, so it never reads as quiet.
- assert.doesNotMatch(out,/新发现的入口/);assert.match(out,/LibTV <small>2 条 · 新发现 2<\/small>/);assert.match(out,/<b>新发现<\/b><a[^>]*>剪辑器<\/a><small>12-17 发现/);assert.match(out,/TapNow <small>1 条 · 新发现 1<\/small>[\s\S]*Seed Audio 1\.5/);
+ assert.doesNotMatch(out,/官网上新看到的/);assert.match(out,/LibTV <small>2 条 · 新发现 2<\/small>/);assert.match(out,/<b>新发现<\/b><a[^>]*>剪辑器<\/a><small>12-17 发现/);assert.match(out,/TapNow <small>1 条 · 新发现 1<\/small>[\s\S]*Seed Audio 1\.5/);
  assert.match(out,/TapNow 1/);assert.match(out,/Renoise 1/);assert.match(main,/自家功能/);
  assert.match(out,/近 14 天没有官方记录：[^<]*Flova/);
  assert.doesNotMatch(out,/旧功能|基线入口|<img src=x|javascript:|ShotLab|Updream/);
@@ -2149,7 +2149,7 @@ test('model follow page lists verified releases by category with strengths',asyn
  let out=node('content').innerHTML;
  assert.match(out,/Kling 4\.5 Preview/);assert.match(out,/<span class="pill">预览<\/span>/);assert.doesNotMatch(out,/Nemotron|Hy Image|Seed3D|Fish Audio/);
  assert.doesNotMatch(out,/未经官方核实|未核实|火山引擎发布 Seedance|财报|PixVerse V7 发布视频模型/);
- assert.match(out,/GPT-Live-1\.2/);assert.match(out,/<span class="pill">官方单源<\/span>/);assert.match(out,/href="\.\/opportunities\.html"/);
+ assert.match(out,/GPT-Live-1\.2/);assert.doesNotMatch(out,/官方单源/);assert.match(out,/href="\.\/opportunities\.html"/);
  assert.match(out,/模型上新/);assert.match(out,/视频 2/);assert.match(out,/图片 1/);assert.match(out,/大语言模型 0/);
  assert.match(out,/PixVerse V7 \/ PixVerse V7 Turbo/);assert.match(out,/适合：卡点广告、剧情预告/);assert.match(out,/官方指南/);
  assert.doesNotMatch(out,/旧模型/);
@@ -2175,10 +2175,10 @@ test('brief page groups competitors by kind, keeps undated finds apart and keeps
   state.juyaDaily={fetchedAt:'2026-12-18T02:17:33Z',items:[{category:'要闻',title:'OpenAI 重置额度',url:'https://example.com/j'}]};render()`);
  const out=node('content').innerHTML;
  assert.match(out,/今日速览/);assert.doesNotMatch(out,/不该出现/);assert.match(out,/<b>HappyWan<\/b>[^<]*<a[^>]*>另有 HappyWan Prime。长镜头/);
- assert.match(out,/<h3 class="bk">视频 <small>2<\/small>/);assert.match(out,/接入 Kling 4\.5/);assert.match(out,/TapNow<\/b><span>2 条演示视频<\/span>/);
+ assert.match(out,/<h3 class="bk">视频 <small>2<\/small>/);assert.match(out,/接入 Kling 4\.5/);assert.match(out,/TapNow<\/b><span>发了 2 条演示视频<\/span>/);
  assert.match(out,/<h3 class="bk">3D <small>1<\/small>/);assert.match(out,/3D 生成 · 2 项更新/);
  assert.match(out,/<h3 class="bk">工作室 \/ 智能体 <small>1<\/small>/);assert.match(out,/<span>画布模板<\/span>/);assert.match(out,/<p>画布支持模板，长说明放在详情里。/);
- const today=out.split('新发现的入口')[0];assert.doesNotMatch(today,/新入口/);assert.match(out,/<details class="topic-section brief-block"><summary>新发现的入口 <small>1 条/);
+ const today=out.split('官网上新看到的')[0];assert.doesNotMatch(today,/新入口/);assert.match(out,/<details class="topic-section brief-block"><summary>官网上新看到的 <small>1 条/);
  const news=out.slice(out.indexOf('<h2>资讯'));
  assert.match(news,/Mistral 发布新模型<\/a><small>AIHOT \/ AIPick<\/small>/);assert.match(news,/某公司发布视频生成工具/);assert.match(news,/Seedance 2\.6 实测/);
  assert.doesNotMatch(news,/数学证明|芯片融资|重置额度/);assert.match(out,/data-view="follow"/);
@@ -2290,10 +2290,10 @@ test('undated model-directory sightings of one brand fold into one row; window l
   {sourceId:'oi',featureName:'Magi 2',kind:'new-model',updateType:'surface-observation',observedAt:'2026-12-17T01:00:00Z'},
   {sourceId:'oi',featureName:'Animation Studio',kind:'new-surface',updateType:'product-release',summaryZh:'官方应用页列为最新。',observedAt:'2026-12-17T01:00:00Z'}]};
   state.modelReleases=[{modelName:'Kling 4.5',vendor:'快手',category:'video',publishedAt:'2026-12-10',summary:'长镜头',url:'https://example.com/k'}];state.modelReleaseData={};render()`);
- const out=node('content').innerHTML,seen=out.slice(out.indexOf('新发现的入口'));
- assert.match(seen,/新发现的入口 <small>2 条/);assert.match(seen,/<b>OiiOii<\/b><span>官网列出 2 个模型<\/span>/);assert.match(seen,/<p>Kling 4\.5、Magi 2<\/p>/);
+ const out=node('content').innerHTML,seen=out.slice(out.indexOf('官网上新看到的'));
+ assert.match(seen,/官网上新看到的 <small>2 条/);assert.match(seen,/<b>OiiOii<\/b><span>官网列出 2 个模型<\/span>/);assert.match(seen,/<p>Kling 4\.5、Magi 2<\/p>/);
  assert.match(seen,/Animation Studio/,'evidence wording never becomes the headline');assert.doesNotMatch(seen,/>官方应用页列为最新/);
- assert.match(out,/模型上新 <small>近 14 天（这两天没有）/);
+ assert.match(out,/模型上新 <small>今天和昨天没有新的，下面是近 14 天的/);
 });
 
 test('brief puts three or more brands doing the same model or feature on one line, earliest first',async()=>{
@@ -2338,7 +2338,7 @@ test('follow page names demo models, keeps half-clause and symbol titles readabl
   {sourceId:'h',featureName:'Higgsfield Joins OpenAI as a Launch Partner of ChatGPT for Marketing',semanticTitleZh:'Higgsfield 成为 OpenAI ChatGPT 营销合作伙伴',publisherCalendarDay:'2026-12-18',updateType:'product-update'}],
   reviewedObservations:[{brand:'Flova',title:'Flova × WorkBuddy 连接器',kind:'当前功能',historicalEvidenceDate:'2026-12-16',observedOn:'2026-12-16',sourceUrl:'https://f.example/w'},{brand:'OiiOii',title:'模型竞技场入口',kind:'当前功能',observedOn:'2026-12-18',sourceUrl:'https://o.example/a'},{brand:'OiiOii',title:'OiiOii 模型竞技场已开放',kind:'当前功能',observedOn:'2026-12-18',sourceUrl:'https://o.example/b'}]};state.modelReleaseData={};render()`);
  const out=node('content').innerHTML;
- assert.match(out,/<span>2 条演示视频：Kling 4\.5、Seedance 2\.6<\/span>/);
+ assert.match(out,/<span>发了 2 条演示视频：Kling 4\.5、Seedance 2\.6<\/span>/);
  assert.doesNotMatch(out,/>在新的编辑器中</);assert.match(out,/调整字幕时间轴/);
  assert.match(out,/>WorkBuddy 连接器</);assert.match(out,/OiiOii <small>1 条 · 新发现 1/,'one arena find, not two');assert.match(out,/<b>合作 \/ 营销<\/b>/);
 });
@@ -2358,13 +2358,13 @@ test('scene radar: arena category leaders, competitor packaging and the scene vi
  assert.deepEqual(leaders[0].boards.map(b=>b.top),[['Happy Wan','Seedance 2.5','Muse Video 2'],['Muse Video 2','Happy Wan']]);
  assert.deepEqual(JSON.parse(run("JSON.stringify(modelScenePlaces('Muse Video 2','广告营销'))")),['Higgsfield 商业广告 #3','Higgsfield 爆款 / 社交内容 #1']);
  run('render()');let out=node('content').innerHTML;
- assert.match(out,/场景机会/);
+ assert.match(out,/竞品把模型用在哪/);
  assert.match(out,/Higgsfield 把 Muse Video 2 做成广告营销方案（一键开始 · 每周循环 · 可下载技能 \/ 模板）/);
  assert.match(out,/榜单依据：Muse Video 2：Higgsfield 商业广告 #3、Higgsfield 爆款 \/ 社交内容 #1/);
  assert.match(out,/Renoise 近 30 天没有这个场景的官方动作/);
  assert.doesNotMatch(out,/品牌视觉/,'courses already there on the first run are a baseline, not news');
  run("state.view='follow';render()");out=node('content').innerHTML;
- assert.match(out,/场景包装 1/);assert.match(out,/指南：用 Meta Muse Video 2/);
+ assert.match(out,/场景方案 1/);assert.match(out,/指南：用 Meta Muse Video 2/);
  run("state.followBy='scene';render()");out=node('content').innerHTML;
  assert.match(out,/<h2>广告营销 <small>1 家 · Higgsfield<\/small><\/h2>/);
  assert.match(out,/<h2>动漫 <small>1 家 · Higgsfield<\/small><\/h2>/);

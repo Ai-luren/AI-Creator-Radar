@@ -1,4 +1,4 @@
-function releaseStageLabel(stage){return ({announcement:'已官宣',preview:'预览','api-availability':'服务上线','model-update':'模型更新'})[stage]||(stage?'已核实动态':'正式发布')}
+function releaseStageLabel(stage){return ({announcement:'已官宣',preview:'预览','api-availability':'已上线','model-update':'模型更新'})[stage]||(stage?'已核实动态':'正式发布')}
 function releaseStageAccess(row){return row.access||({announcement:'官方已宣布 · 开放范围未确认',preview:'官方预览 · 非首发日期','api-availability':'官方模型服务上线 · 非首发日期'})[row.stage]||''}
 // Recent releases and shared release event presentation. Canonical model facts remain in site/data.
 // Presentation-only event layer. Canonical version IDs and dates remain intact.
