@@ -222,6 +222,12 @@ jobs:
         timeout-minutes: 4
         run: python scripts/collect_scene_packaging.py
 
+      - name: Optional YouTube subscriber counts of official channels (once a day)
+        if: steps.plan.outputs.collect == 'true'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python scripts/collect_youtube_followers.py
+
       - name: Optional Renoise public catalog (which models and features Renoise offers)
         if: steps.plan.outputs.collect == 'true'
         continue-on-error: true

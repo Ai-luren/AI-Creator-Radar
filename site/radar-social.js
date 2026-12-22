@@ -1,5 +1,9 @@
 // Verified social accounts and follower snapshot presentation.
 function publishedSocialAccount(a){return !!a&&a.status==='verified'&&safeUrl(a.url)!=='#'}
+// Cloud-read YouTube counts sit in their own file; the newer of the two snapshots wins.
+function youtubeFollowers(){var y=state.youtube||{};((state.social||{}).brands||[]).forEach(function(b){(b.accounts||[]).forEach(function(a){var n=a.platform==='YouTube'&&a.status==='verified'&&y[a.url];if(n&&n.day>=String(a.snapshotLabel||'').slice(0,10))Object.assign(a,{followers:n.followers,followersDisplay:n.followersDisplay,snapshotLabel:n.day+' · YouTube 公开主页快照'})})})}
+function socialSnapshotDates(accounts){function last(yt){return accounts.filter(function(a){return typeof a.followers==='number'&&(a.platform==='YouTube')===yt}).map(function(a){return (String(a.snapshotLabel||'').match(/\d{4}-\d{2}-\d{2}/)||[''])[0]}).sort().pop()||''}
+ var y=last(true),o=last(false);return !y&&!o?'暂无粉丝快照':'最近粉丝快照 '+(y&&o&&y!==o?'YouTube '+y+' · 其他平台 '+o:y||o)}
 function socialAccountState(a){return publishedSocialAccount(a)?'已核验主页':'暂无已核实主页'}
 function socialFollowerValue(a){return a&&a.status==='verified'&&typeof a.followers==='number'&&Number.isFinite(a.followers)&&a.followers>=0?a.followers:null}
 function socialFollowerTotal(accounts){var seen=new Set(),values=[];accounts.forEach(function(a){var n=socialFollowerValue(a);if(n===null)return;var key=a.platform+'|'+(safeUrl(a.url)==='#'?a.handle:safeUrl(a.url));if(seen.has(key))return;seen.add(key);values.push(n)});return {count:values.length,total:values.reduce(function(a,b){return a+b},0)}}
@@ -76,7 +80,6 @@ function socialPage(){
  function rowValue(x){var sum=socialFollowerTotal(sortKey==='total'?x.accounts:x.accounts.filter(function(a){return a.platform===sortKey}));return sum.count?sum.total:-1}
  rows.sort(function(a,b){return (sortKey==='priority'?0:rowValue(b)-rowValue(a))||releasePriority(a.brand.company||a.brand.name)-releasePriority(b.brand.company||b.brand.name)||a.brand.name.localeCompare(b.brand.name,'zh-CN')});
  var resultAccounts=rows.flatMap(function(x){return x.accounts}),snapshots=resultAccounts.filter(function(a){return a.status==='verified'&&typeof a.followers==='number'}).length;
- var dates=resultAccounts.filter(function(a){return typeof a.followers==='number'}).map(function(a){var m=String(a.snapshotLabel||'').match(/\d{4}-\d{2}-\d{2}/);return m?m[0]:''}).filter(Boolean).sort(),latest=dates[dates.length-1]||'';
 
  var categoryTabs=categories.map(function(x){return '<button class="filter-chip '+(state.socialCategory===x[0]?'active':'')+'" aria-pressed="'+(state.socialCategory===x[0])+'" data-social-category="'+x[0]+'">'+x[1]+'</button>'}).join('');
  var platformOptions=[['all','全部平台'],['domestic','国内平台'],['international','海外平台']].concat(platforms.map(function(p){return ['platform:'+p,p]})).map(function(x){return '<option value="'+esc(x[0])+'" '+(state.socialRegion===x[0]?'selected':'')+'>'+esc(x[1])+'</option>'}).join('');
@@ -98,7 +101,7 @@ function socialPage(){
  body='<div class="social-v3-status"><span>'+rows.length+' 个品牌 · '+snapshots+' 个已知粉丝快照 · 粉丝合计'+(overall.count?'：<strong>约 '+socialFollowerFormat(overall.total)+'</strong>':'：—')+'</span></div>'+(rows.length?'<div class="social-matrix-wrap"><table class="social-matrix"><thead><tr><th scope="col">品牌</th>'+visiblePlatforms.map(function(p){return '<th scope="col">'+esc(p)+'</th>'}).join('')+'<th scope="col">粉丝合计</th></tr></thead><tbody>'+rows.slice(page*size,(page+1)*size).map(brandRow).join('')+'</tbody></table></div><div class="social-matrix-footer"><span>第 '+(page*size+1)+'–'+Math.min(rows.length,(page+1)*size)+' / '+rows.length+' 个品牌</span><span>当前筛选合计：<strong>'+(overall.count?'约 '+socialFollowerFormat(overall.total):'—')+'</strong></span><span><button type="button" data-social-page="-1" '+(page===0?'disabled':'')+'>上一页</button> '+(page+1)+' / '+pages+' <button type="button" data-social-page="1" '+(page===pages-1?'disabled':'')+'>下一页</button></span></div>':empty('当前筛选没有匹配品牌。'));
 
  }
- return pageHead('官方账号监控','近期内容与产品动态优先 · 粉丝数仅作辅助快照。',latest?'最近粉丝快照 '+esc(latest):'暂无粉丝快照')+
+ return pageHead('官方账号监控','近期内容与产品动态优先 · 粉丝数仅作辅助快照。',esc(socialSnapshotDates(resultAccounts)))+
  '<div class="social-v3-controls"><div class="social-filter-row"><div class="filter-row">'+categoryTabs+'</div><div class="social-filter-selects" role="group" aria-label="平台与排序"><label class="social-platform-filter">平台<select data-social-platform-filter aria-label="按社交平台筛选">'+platformOptions+'</select></label><label class="social-platform-filter">排序<select data-social-sort aria-label="粉丝排序">'+sortOptions+'</select></label></div></div></div>' +socialContentMarkup(socialContentRows(state.social,[{provider:'AIHOT',items:(state.aihot||{}).items},{provider:'AIPick',items:(state.aipick||{}).items}],Date.now()),visiblePlatforms,state.socialCategory,state.socialRegion)+body+
  '<details class="source-health"><summary>监控范围与数据口径</summary><p>粉丝数为各平台主页快照，不代表实时值。仅展示已核验主页及有效快照；暂无已核实主页不代表账号不存在。合计仅加总当前筛选范围内已核验、已读取的粉丝/订阅快照；同一主页在合计中去重，但不同平台可能有重复用户，不代表独立受众人数。缺失快照不按零计。</p><p>当前筛选 '+resultAccounts.length+' 个账号位；数据更新 '+esc(state.social.updatedAt||'待确认')+'。</p></details>';
 }

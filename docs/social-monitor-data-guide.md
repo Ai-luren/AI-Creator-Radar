@@ -61,7 +61,7 @@
 
 - 与该账号上一次有效快照比较粉丝 / 订阅数，并逐账号报告变化，例如“即梦 AI · YouTube：+200”。无法读取、首次采集或缺少有效旧快照时，分别标明未读取、首次快照或无法比较；不得推测变化。平台只显示约数时，差值也按可见精度计算并注明约数。
 
-GitHub Actions 不采集社媒粉丝数。本机 Codex 自动化 `AI 创作台官方账号粉丝快照日更` 每天北京时间 21:00 使用 Ego Lite 尝试更新；主页不可读时保留旧快照。其他 Actions 采集任务不会刷新这份数据。
+YouTube 订阅数由 GitHub Actions 每天读一次（`scripts/collect_youtube_followers.py`，不登录，写入 `site/data/social-youtube.json`，不改 `social-accounts.json`；页面取两份中较新的一份）。其他平台不在云端采集：B站、X、Instagram、Facebook 的 robots.txt 不允许程序读取，抖音、TikTok 先出人机验证，小红书要求登录。遇到限流或验证即停止本轮，不绕过。本机 Codex 自动化 `AI 创作台官方账号粉丝快照日更` 每天北京时间 21:00 使用 Ego Lite 尝试更新；主页不可读时保留旧快照。其他 Actions 采集任务不会刷新这份数据。
 
 ## 与云端调度的边界
 
