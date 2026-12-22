@@ -1,6 +1,6 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-22T08:02:52+00:00",
+  "checkedAt": "2026-12-22T08:47:50+00:00",
   "service": {
     "lastAttemptAt": "2026-12-22T03:20:26+00:00",
     "error": "OSError: URLError: <urlopen error _ssl.c:994: The handshake operation timed out>",
@@ -9,11 +9,11 @@
     "lastSuccessAt": "2026-11-28T01:09:27+00:00"
   },
   "aihotService": {
-    "lastAttemptAt": "2026-12-21T20:33:15+00:00",
+    "lastAttemptAt": "2026-12-22T08:47:50+00:00",
     "lastSuccessAt": "2026-12-21T13:18:04+00:00",
     "error": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
-    "consecutiveFailures": 2,
-    "nextAttemptAt": "2026-12-22T08:33:15.974674+00:00"
+    "consecutiveFailures": 3,
+    "nextAttemptAt": "2026-12-23T08:47:50.288188+00:00"
   },
   "aipickService": {
     "lastAttemptAt": "2026-12-22T08:02:52+00:00",
@@ -566,7 +566,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:37Z",
+          "lastObservedAt": "2026-12-22T08:47:32Z",
           "provenance": "existing-discovery"
         },
         {
@@ -576,7 +576,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:49+00:00",
+          "lastObservedAt": "2026-12-22T08:47:44+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -708,7 +708,10 @@
       "aipickETag": "W/\"v1-items-68a1a5b2af9ea1e9\"",
       "aipickLastSuccessAt": "2026-12-22T04:02:40+00:00",
       "aipickStatus": "no-matching-index-results",
-      "aipickNextAttemptAt": "2026-12-23T04:02:40.843642+00:00"
+      "aipickNextAttemptAt": "2026-12-23T04:02:40.843642+00:00",
+      "aihotLastAttemptAt": "2026-12-22T08:47:50+00:00",
+      "aihotStatus": "index-unavailable",
+      "aihotNextAttemptAt": "2026-12-23T08:47:50.288188+00:00"
     },
     {
       "id": "21414fc13ce51484e4f5b425c603b85fbd69b3f0e3b4847b9ab51c63d65617e2",
@@ -1720,7 +1723,7 @@
           "sourceId": "isitsota-releases",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:32:09+00:00",
+          "lastObservedAt": "2026-12-22T08:47:44+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -1730,7 +1733,7 @@
           "sourceId": "isitsota-releases",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:32:09+00:00",
+          "lastObservedAt": "2026-12-22T08:47:44+00:00",
           "provenance": "existing-discovery"
         }
       ]
@@ -1850,7 +1853,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:49+00:00",
+          "lastObservedAt": "2026-12-22T08:47:44+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2088,7 +2091,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:37Z",
+          "lastObservedAt": "2026-12-22T08:47:32Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2161,7 +2164,7 @@
           "sourceId": "hf-inclusionai",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:32:09+00:00",
+          "lastObservedAt": "2026-12-22T08:47:44+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -2198,7 +2201,7 @@
           "sourceId": "hf-inclusionai",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:32:09+00:00",
+          "lastObservedAt": "2026-12-22T08:47:44+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -2337,7 +2340,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:37Z",
+          "lastObservedAt": "2026-12-22T08:47:32Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2414,11 +2417,12 @@
       "originIds": [
         "09dd5e053444eafbb6ea",
         "a91ed2141274e24b7c1b",
+        "b146a472f85ecff0bdb1",
         "task-0040b88fee4e2a486bc47bf0e86492890245a66623ea3ecf95a93d0f8b0bae30",
         "task-b6a71b6ed11d400c4028c9a8577d67f5201a19f245d4d229cc09c5c6351d3201"
       ],
       "firstDetectedAt": "2026-12-04T20:47:44Z",
-      "priorityDay": "2026-12-05",
+      "priorityDay": "2026-12-22",
       "repositoryBacked": false,
       "active": true,
       "aihotLastAttemptAt": "2026-12-11T12:48:03+00:00",
@@ -2639,7 +2643,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:37Z",
+          "lastObservedAt": "2026-12-22T08:47:32Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2800,7 +2804,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:49+00:00",
+          "lastObservedAt": "2026-12-22T08:47:44+00:00",
           "provenance": "existing-discovery"
         },
         {
@@ -2810,7 +2814,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:37Z",
+          "lastObservedAt": "2026-12-22T08:47:32Z",
           "provenance": "existing-discovery"
         },
         {
@@ -2820,7 +2824,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:37Z",
+          "lastObservedAt": "2026-12-22T08:47:32Z",
           "provenance": "existing-discovery"
         }
       ],
@@ -2960,7 +2964,7 @@
           "sourceId": "hf-qwen",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:49+00:00",
+          "lastObservedAt": "2026-12-22T08:47:44+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3791,7 +3795,7 @@
           "sourceId": "llm-world-json",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:49+00:00",
+          "lastObservedAt": "2026-12-22T08:47:44+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -3824,7 +3828,7 @@
           "sourceId": "hf-inclusionai",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T06:32:09+00:00",
+          "lastObservedAt": "2026-12-22T08:47:44+00:00",
           "provenance": "existing-discovery"
         }
       ],
@@ -4379,7 +4383,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:37Z",
+          "lastObservedAt": "2026-12-22T08:47:32Z",
           "provenance": "existing-discovery"
         },
         {
@@ -4389,7 +4393,7 @@
           "sourceId": "local-official-candidates",
           "assertedDate": null,
           "originalVerificationAt": null,
-          "lastObservedAt": "2026-12-22T08:02:37Z",
+          "lastObservedAt": "2026-12-22T08:47:32Z",
           "provenance": "existing-discovery"
         }
       ],
@@ -4417,9 +4421,9 @@
       "no-matching-index-results": 1
     },
     "priorityTargetCounts": {
-      "latestThreeDays": 9,
+      "latestThreeDays": 10,
       "remainingSevenDays": 16,
-      "outsideHotWindowOrUnknown": 60
+      "outsideHotWindowOrUnknown": 59
     },
     "broadDeferredForAggregators": 2,
     "broadDeadlineSeconds": 8,
@@ -4427,11 +4431,11 @@
     "localContextRecords": 187,
     "officialCandidates": 3,
     "indexReports": 0,
-    "aipickAttemptedThisRun": 1,
+    "aipickAttemptedThisRun": 0,
     "aipickLastSuccessAt": "2026-12-22T08:02:52+00:00",
     "aipickError": null,
     "aipickPointers": 3,
-    "aihotAttemptedThisRun": 0,
+    "aihotAttemptedThisRun": 1,
     "aihotLastSuccessAt": "2026-12-21T13:18:04+00:00",
     "aihotError": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
     "aihotPointers": 0,
