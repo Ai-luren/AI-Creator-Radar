@@ -279,7 +279,7 @@ var briefSeen;
 function briefPrev(){if(briefSeen==null)try{var t=chinaDay(Date.now()),v=JSON.parse(localStorage.getItem('radarBrief')||'{}');if(v.last!==t){v.prev=v.last;v.last=t;localStorage.setItem('radarBrief',JSON.stringify(v))}briefSeen=v.prev||''}catch(e){briefSeen=''}return briefSeen}
 var briefGroups=['视频','图片','音频','3D','工作室 / 智能体','合作 / 营销','其他'];
 // Scenes: same words as scripts/collect_scene_packaging.py SCENES; keep in step.
-var sceneWords=[['广告营销',/广告|营销|带货|投放|品牌|商品|电商|\bads?\b|marketing|commercial|ugc/i],['短剧',/短剧|短漫剧|drama/i],['动漫',/动漫|动画|二次元|anime|animation|cartoon/i],['电影短片',/电影|短片|影片|大片|film|cinematic|movie/i],['数字人口播',/数字人|口播|对口型|avatar|talking|lip.?sync/i],['音乐 MV',/音乐|\bmv\b|music/i],['游戏 3D',/游戏|3d|game/i],['自媒体',/频道|账号|博主|无脸|faceless|youtube|tiktok|涨粉/i]];
+var sceneWords=[['广告营销',/广告|营销|带货|投放|品牌|商品|电商|\bads?\b|marketing|commercial|ugc/i],['短剧',/短剧|短漫剧|drama/i],['动漫',/动漫|动画|漫画|二次元|anime|animation|cartoon|comic/i],['电影短片',/电影|短片|影片|大片|film|cinematic|movie/i],['数字人口播',/数字人|口播|对口型|avatar|talking|lip.?sync/i],['音乐 MV',/音乐|\bmv\b|music/i],['游戏 3D',/游戏|3d|game/i],['自媒体',/频道|账号|博主|无脸|faceless|youtube|tiktok|涨粉/i],['代码 / CGI 制作',/代码成片|代码动画|\bcgi\b|houdini|unreal|blender/i]];
 function sceneOf(s){return sceneWords.filter(function(w){return w[1].test(s||'')}).map(function(w){return w[0]})}
 // Arena category boards that speak for a scene.
 var sceneBoards={'广告营销':[['higgsfield','商业广告'],['higgsfield','爆款 / 社交内容'],['oiioii','品牌广告'],['oiioii','电商']],'短剧':[['higgsfield','短剧'],['oiioii','短漫剧']],'动漫':[['higgsfield','动画'],['oiioii','动漫']],'电影短片':[['higgsfield','电影']],'数字人口播':[['higgsfield','数字人']]};
@@ -289,15 +289,6 @@ function sceneLeaders(){var A=state.arenaBoards||{},B={higgsfield:'Higgsfield',o
 function sceneKey(n){return String(n).toLowerCase().replace(/\s+/g,'')}
 // Where a model places top 3 on a scene board, e.g. 'Higgsfield 商业广告 #3'.
 function modelScenePlaces(name,scene){var k=sceneKey(name),out=[];sceneLeaders().forEach(function(s){if(scene&&s.scene!==scene)return;s.boards.forEach(function(b){var i=b.top.map(sceneKey).indexOf(k);if(i>=0)out.push(b.brand+' '+b.board+' #'+(i+1))})});return out}
-function packagingItems(days,t){var d=state.scenePackaging&&state.scenePackaging.items||[];return d.filter(function(x){return !x.baseline&&withinDays(x.day,days,t)})}
-function packagingTraits(x){return [x.oneClick&&'一键开始',x.loop&&'每周循环',x.files&&'可下载技能 / 模板'].filter(Boolean)}
-function packagingRow(x,prev,label){var tr=packagingTraits(x);return briefLi(prev&&x.day>=prev,label||x.brand,x.kind+'：'+x.title,x.url,x.day.slice(5)+(x.observed?' 发现':''),'<p>'+esc([x.scenes.length?'面向 '+x.scenes.join('、'):'',x.models.length?'用到 '+x.models.join('、'):'',tr.join(' · ')].filter(Boolean).join('；'))+' '+briefLink(x.url,'原文 ↗')+'</p>')}
-// Scene chance: a competitor packaged a model for a scene; show the arena evidence and whether Renoise has an official move there.
-function sceneChanceBlock(t){var mine=followEvents(state.appUpdates,state.modelReleaseData,30,t).filter(function(x){return x.brand==='Renoise'}),rows=[];
- packagingItems(14,t).forEach(function(x){x.scenes.forEach(function(s){var ev=[];x.models.forEach(function(m){var p=modelScenePlaces(m,s);if(p.length)ev.push(m+'：'+p.join('、'))});var r=mine.filter(function(y){return sceneOf(briefTitle(y)+' '+y.area).includes(s)});
-  rows.push([!!ev.length,briefLi(0,s,x.brand+' 把 '+(x.models[0]||'模型')+' 做成'+s+'方案'+(packagingTraits(x).length?'（'+packagingTraits(x).join(' · ')+'）':''),x.url,x.day.slice(5),'<p>'+esc(x.kind+'：'+x.title)+' '+briefLink(x.url,'原文 ↗')+'</p>'+(ev.length?'<p>榜单依据：'+esc(ev.join('；'))+'</p>':'')+'<p>'+(r.length?'Renoise 近 30 天也有：'+esc(r.slice(0,2).map(function(y){return y.day.slice(5)+' '+briefTitle(y)}).join('；')):'Renoise 近 30 天没有这个场景的官方动作')+'</p>')])})});
- rows.sort(function(a,b){return b[0]-a[0]});
- return rows.length?'<section class="topic-section brief-block"><h2>竞品把模型用在哪 <small>近 14 天，竞品用新模型做的现成方案</small></h2>'+briefList(rows.map(function(r){return r[1]}),4)+'</section>':''}
 function briefTogetherBlock(t){var r=briefTogether(followEvents(state.appUpdates,state.modelReleaseData,30,t).filter(function(x){return x.recent&&matches(x.brand+' '+x.name+' '+x.note)}),t);return r.length?'<section class="topic-section brief-block"><h2>几家同时在做 <small>近 30 天至少 3 家做了同一件事，右边是先后间隔，日期不全的写最近一次</small></h2>'+briefList(r,5)+'</section>':''}
 // What competitors already offer and Renoise's public pages do not; the full table lives on opportunities.html.
 function chancePicks(){var d=state.chances||{},by={};(d.cards||[]).forEach(function(c){by[c.id]=c});return (d.picks||[]).map(function(id){return by[id]}).filter(Boolean)}

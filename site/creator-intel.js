@@ -419,6 +419,27 @@ function briefSeenRows(seen,lab){var rows=[],m={},d=function(x){return x.day.sli
  return rows.map(function(r){var x=r.v&&r.v.length<2?r.v[0]:r;return x.v?briefLi(0,lab||x.brand,'官网列出 '+x.v.length+' 个模型',x.v[0].url,d(x),'<p>'+esc(Array.from(new Set(x.v.map(function(v){return v.name}))).join('、'))+'</p>'):briefLi(0,lab||x.brand,briefTitle(x),x.url,d(x))})}
 function briefSeenBlock(seen){var r=briefSeenRows(seen);return r.length?'<details class="topic-section brief-block"><summary>官网上新看到的 <small>'+r.length+' 条 · 官方没写日期，这里是我们第一次看到的日期</small></summary><ul class="bl">'+r.join('')+'</ul></details>':''}
 function briefLink(url,text){return safeUrl(url)==='#'?'<span>'+esc(text)+'</span>':'<a href="'+safeUrl(url)+'" target="_blank" rel="noopener noreferrer">'+esc(text)+'</a>'}
+function packagingItems(days,t){var d=state.scenePackaging&&state.scenePackaging.items||[];return d.filter(function(x){return !x.baseline&&withinDays(x.day,days,t)})}
+function packagingTraits(x){return [x.oneClick&&'一键开始',x.loop&&'每周循环',x.files&&'可下载技能 / 模板'].filter(Boolean)}
+// What the page sells, what it runs on, and the steps it walks through.
+function packagingNote(x){var tr=packagingTraits(x),tools=(x.tools||[]).length?x.tools:x.models;
+ return '<p>'+esc([x.scenes.length?'面向 '+x.scenes.join('、'):'',tools.length?'用到 '+tools.join('、'):'',x.command?'一句命令启动：'+x.command:'',tr.join(' · ')].filter(Boolean).join('；'))+' '+briefLink(x.url,'原文 ↗')+'</p>'+((x.steps||[]).length?'<p>他们的步骤：'+esc(x.steps.join(' → '))+'</p>':'')}
+function packagingRow(x,prev,label){return briefLi(prev&&x.day>=prev,label||x.brand,x.kind+'：'+x.title,x.url,x.day.slice(5)+(x.observed?' 发现':''),(x.summary?'<p>'+esc(x.summary)+'</p>':'')+packagingNote(x))}
+// Workspaces a person recorded on a competitor's own site, in the same shape as collected guides.
+function packagedSurfaces(days,t){return ((state.appUpdates||{}).reviewedObservations||[]).filter(function(r){return r.packaging&&withinDays(r.observedOn,days,t)}).map(function(r){return {brand:r.brand,kind:'工作室',title:r.title,url:r.sourceUrl,day:r.observedOn,observed:true,summary:r.note||'',scenes:r.packaging.scenes||[],models:r.packaging.models||[]}})}
+// Scene chance: a competitor packaged a model for a scene; show the arena evidence and whether Renoise has an official move there.
+function sceneChanceBlock(t){var mine=followEvents(state.appUpdates,state.modelReleaseData,30,t).filter(function(x){return x.brand==='Renoise'});
+ var rows=packagingItems(14,t).concat(packagedSurfaces(14,t)).filter(function(x){return x.scenes.length&&matches(x.brand+' '+x.title+' '+x.scenes.join(' '))}).sort(function(a,b){return b.day.localeCompare(a.day)}).map(function(x){
+  var ev=[],m=x.models.filter(function(v){return sceneKey(x.title).includes(sceneKey(v).replace(/^muse/,''))})[0]||(x.kind==='工作室'?x.models[0]:''),tr=packagingTraits(x),r=mine.filter(function(y){return sceneOf(briefTitle(y)+' '+y.area).some(function(s){return x.scenes.includes(s)})});
+  x.models.forEach(function(v){x.scenes.forEach(function(s){var p=modelScenePlaces(v,s);if(p.length)ev.push(v+'：'+p.join('、'))})});
+  return briefLi(0,x.scenes[0],x.brand+(m?' 把 '+m+' 做成'+x.scenes.join('、')+'方案':'：'+x.title)+(tr.length?'（'+tr.join(' · ')+'）':''),x.url,x.day.slice(5)+(x.observed?' 发现':''),'<p>'+esc(x.kind+'：'+x.title)+'</p>'+packagingNote(x)+(ev.length?'<p>榜单依据：'+esc(ev.join('；'))+'</p>':'')+'<p>'+(r.length?'Renoise 近 30 天也有：'+esc(r.slice(0,2).map(function(y){return y.day.slice(5)+' '+briefTitle(y)}).join('；')):'Renoise 近 30 天没有这个场景的官方动作')+'</p>')});
+ return rows.length?'<section class="topic-section brief-block"><h2>竞品把模型用在哪 <small>近 14 天，他们怎么把模型包装成自己的能力，点开看步骤</small></h2>'+briefList(rows,6)+'</section>':''}
+// Search rows for competitor moves: [title, meta, extra words, url].
+function searchFeatures(){var out=[];
+ ((state.gap||{}).features||[]).forEach(function(f){f.competitors.forEach(function(c){out.push([f.name+'：'+c.brand,c.day+(c.observed?' 发现':'')+' · '+c.title,'竞品功能 '+f.name.split(' / ').map(function(p){return /工作室$/.test(f.name)?p.replace(/工作室$/,'')+'工作室':p}).join(' '),c.url])})});
+ (((state.scenePackaging||{}).items)||[]).forEach(function(x){out.push([x.title,[x.brand,x.kind,x.day+(x.observed?' 发现':'')].join(' · '),[x.summary,x.originalTitle,x.scenes.join(' '),x.models.join(' '),(x.tools||[]).join(' '),(x.steps||[]).join(' ')].join(' '),x.url])});
+ followEvents(state.appUpdates,state.modelReleaseData,3650,Date.now()).forEach(function(x){out.push([x.brand+' · '+briefTitle(x),[x.type,x.day+(x.observed?' 发现':'')].join(' · '),[x.name,x.note,x.area].join(' '),x.url])});
+ return out}
 function briefLi(fresh,label,title,url,extra,detail){var h=(fresh?'<span class="pill blue">新</span>':'')+'<b>'+esc(label)+'</b>',e=extra?'<small>'+esc(extra)+'</small>':'';return '<li>'+(detail?'<details><summary>'+h+'<span>'+esc(title)+'</span>'+e+'</summary>'+detail+'</details>':h+briefLink(url,title)+e)+'</li>'}
 // One row per thing a competitor did: demo videos of one brand fold into one row, as do same-day updates of one product area.
 function briefItems(c){

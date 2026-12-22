@@ -177,7 +177,8 @@ def feature_status(catalog: dict, trend: dict) -> dict:
 MAX_PICKS = 3
 # Same scene names as scripts/collect_scene_packaging.py, matched to Renoise's public feature pages.
 SCENE_PAGES = {"广告营销": r"^marketing studio|product video", "短剧": r"short drama", "动漫": r"anime|cartoon", "电影短片": r"movie maker",
-               "数字人口播": r"avatar", "音乐 MV": r"music video", "自媒体": r"reels|youtube", "图片编辑": r"photo editor|image editor"}
+               "数字人口播": r"avatar", "音乐 MV": r"music video", "自媒体": r"reels|youtube", "图片编辑": r"photo editor|image editor",
+               "代码 / CGI 制作": r"code-built|代码做视频"}
 STALE_DAYS = 3  # after three days on top with nothing new, a card steps back for the next one
 NEW_MODEL_DAYS = 7
 PACKAGE_DAYS = 14

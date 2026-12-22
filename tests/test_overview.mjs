@@ -2213,6 +2213,18 @@ test('brief puts creative news and creative models before language models and fa
  assert.ok(at('Eleven Lipsync')<at('Kimi K3.2 Flash'));
 });
 
+test('global search finds competitor features and packaged guides by plain words',async()=>{
+ const {run}=setup({query:'',now:'2026-12-22T05:00:00Z'});
+ run(`state.gap={features:[{name:'代码成片 / 动效（MG）',competitors:[{brand:'LibTV',title:'代码成片',url:'https://www.libtv.com/',day:'2026-12-18',observed:true}]}]};
+  state.scenePackaging={items:[{brand:'Higgsfield',kind:'指南',title:'我们如何制作打斗戏',summary:'在 Houdini 中制作',url:'https://higgsfield.ai/zh/guides/east-reach',day:'2026-12-22',scenes:['代码 / CGI 制作'],models:[],tools:[],steps:['材质和灯光']}]};buildGlobalIndex()`);
+ assert.deepEqual(JSON.parse(JSON.stringify(run("searchGlobal('代码成片','all').map(x=>x.title)"))),['代码成片 / 动效（MG）：LibTV']);
+ run("state.gap.features[0].name='动漫 / 漫画工作室';buildGlobalIndex()");assert.equal(run("searchGlobal('动漫工作室','feature').length"),1);
+ assert.equal(run("searchGlobal('houdini','feature')[0].action.url"),'https://higgsfield.ai/zh/guides/east-reach');
+ run("state.view='brief';state.appUpdates={reviewedObservations:[{brand:'TapNow',title:'Animation Studio × Kling 4.5 Preview',observedOn:'2026-12-22',sourceUrl:'https://t.example/',packaging:{models:['Kling 4.5 Preview'],scenes:['动漫']}}]};state.modelReleaseData={}");
+ const html=run('sceneChanceBlock(Date.now())');
+ assert.match(html,/TapNow 把 Kling 4\.5 Preview 做成动漫方案/);assert.match(html,/Higgsfield：我们如何制作打斗戏/);assert.match(html,/他们的步骤：材质和灯光/);
+});
+
 test('juya keeps seven days: two days on the brief, any issue on the briefing page',async()=>{
  const issue=(d,items)=>({title:'AI 早报 '+d,sourceUrl:'https://daily.juya.uk/issues/'+d+'/',fetchedAt:'2026-12-22T04:00:00Z',items});
  const it=(category,title)=>({category,title,summary:title,url:'https://j.example/'+encodeURIComponent(title),links:[]});

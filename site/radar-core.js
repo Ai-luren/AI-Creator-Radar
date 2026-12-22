@@ -133,7 +133,7 @@ function ensureViewData(){
 function ensureSearchData(){
  if(searchLoad)return searchLoad;
  // Search needs model identities, but not the bulky model-to-board evidence snapshots.
- var keys=['release','selected','aihot','juya','models','topics','appUpdates','practice','tutorials','cases','platforms','contests','prompts','resources','social','ranking'];
+ var keys=['release','selected','aihot','juya','models','topics','appUpdates','practice','tutorials','cases','platforms','contests','prompts','resources','social','ranking','packaging','gap'];
  searchLoad=Promise.all(keys.map(requestData)).then(function(){state.indexReady=true;buildGlobalIndex();if(document.getElementById('globalSearchDialog').open)renderGlobalSearch()});
  return searchLoad;
 }
