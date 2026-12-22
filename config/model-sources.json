@@ -1234,6 +1234,9 @@
       ],
       "eleven-dubbing": [
         "re:\\bEleven(?:Labs)?\\s+Dubbing\\s+v\\d"
+      ],
+      "eleven-lipsync": [
+        "re:\\bEleven(?:Labs)?\\s+Lipsync\\b"
       ]
     },
     "titleModelOnly": true,
@@ -1242,6 +1245,9 @@
     ],
     "bodyLaunchNames": {
       "eleven-dubbing": "Eleven Dubbing v?\\d+(?:\\.\\d+)*"
+    },
+    "launchTitles": {
+      "eleven-lipsync": [["^Introducing (Eleven Lipsync(?: v?\\d+(?:\\.\\d+)*)?)(?=[:,]|$)", "{1}"]]
     }
   },
   {

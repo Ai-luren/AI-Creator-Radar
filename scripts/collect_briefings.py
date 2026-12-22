@@ -20,6 +20,8 @@ OUTPUTS = {
     "aihot": ROOT / "site" / "data" / "aihot-daily.json",
     "juya": ROOT / "site" / "data" / "juya-daily.json",
 }
+JUYA_WEEK = ROOT / "site" / "data" / "juya-week.json"
+JUYA_WEEK_DAYS = 7
 AIHOT_URL = "https://aihot.news/daily"
 JUYA_ARCHIVE_URL = "https://daily.juya.uk/archive/"
 JUYA_RSS_URL = "https://daily.juya.uk/rss.xml"
@@ -347,6 +349,38 @@ def write_snapshot(path: Path, data: dict):
     temporary.replace(path)
 
 
+def update_juya_week(current: dict, now: str, path: Path | None = None) -> list[str]:
+    """Keep the last seven issues; read any missing day once from its official issue page."""
+    path = path or JUYA_WEEK
+    try:
+        stored = json.loads(path.read_text(encoding="utf-8"))["issues"]
+    except (OSError, ValueError, KeyError, TypeError):
+        stored = []
+    by_day = {edition_day(issue): issue for issue in stored if isinstance(issue, dict)}
+    latest = validate_edition(current)
+    by_day[latest] = current
+    days = [(date.fromisoformat(latest) - timedelta(days=n)).isoformat() for n in range(JUYA_WEEK_DAYS)]
+    for day in days:
+        if day in by_day:
+            continue
+        url = f"https://daily.juya.uk/issues/{day}/"
+        try:
+            issue = compact_juya(request(url), url, now)
+            if validate_edition(issue) == day:
+                by_day[day] = issue
+        except (OSError, ValueError) as exc:
+            print(f"Juya {day} unavailable: {exc}")
+    kept = [day for day in days if day in by_day]
+    payload = {"schema": "juya-week/v1", "updatedAt": now, "issues": [by_day[day] for day in kept]}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as stream:
+        json.dump(payload, stream, ensure_ascii=False, separators=(",", ":"))
+        stream.write("\n")
+        temporary = Path(stream.name)
+    temporary.replace(path)
+    return kept
+
+
 def collect(which: str, dry_run: bool = False) -> dict:
     observed = datetime.now(timezone.utc)
     now = observed.isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -366,6 +400,7 @@ def collect(which: str, dry_run: bool = False) -> dict:
             validate_edition(result["juya"])
         else:
             write_snapshot(OUTPUTS["juya"], result["juya"])
+            print("Juya issues kept:", ", ".join(update_juya_week(result["juya"], now)))
     return result
 
 

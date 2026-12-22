@@ -31,6 +31,14 @@ class OpportunityCards(unittest.TestCase):
     def pack(self, **extra):
         return {"brand": "Higgsfield", "title": "7 步做短片", "url": "https://higgsfield.ai/g", "day": "2026-12-16", "scenes": ["电影短片"], "models": ["Muse Video 2"], **extra}
 
+    def test_gap_card_cites_top_three_arena_places_only(self):
+        arena = {"higgsfield_image": [{"name": "总榜", "rows": [["1", "Muse Image 2"], ["4", "FLUX 3.1 Image"]]}]}
+        cards = b.build({"items": [release("Muse Image 2"), release("FLUX 3.1 Image")]}, {"events": [event("h", "Muse Image 2"), event("h", "FLUX 3.1 Image")]},
+                        CATALOG, STUDIOS, BRANDS, {}, {}, {}, TODAY, arena)[1]["cards"]
+        facts = {c["title"]: c["fact"] for c in cards}
+        self.assertTrue(facts["Muse Image 2"].endswith("；Higgsfield 图片榜第 1"), facts)
+        self.assertNotIn("榜", facts["FLUX 3.1 Image"])
+
     def test_each_kind_states_the_fact_and_where_renoise_stands(self):
         doc = self.build([event("h", "Muse Image 2"), event("r", "Muse Image 2"), event("h", "FLUX 3.1 Video"), event("h", "Higgsfield Arena"), event("o", "模型竞技场")],
                          [release("Muse Image 2"), release("FLUX 3.1 Video", "video"), release("Muse Video 2", "video"), release("Hy Image3.5", day="2026-12-17"),

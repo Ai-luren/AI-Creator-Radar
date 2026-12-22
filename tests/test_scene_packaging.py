@@ -51,6 +51,32 @@ class ScenePackagingTest(unittest.TestCase):
         finally:
             m.fetch = saved
 
+    def test_new_guides_are_found_from_home_and_dated_without_article_data(self):
+        guide = """<title>我们如何制作 CGI 打斗戏 • Higgsfield</title><meta name="description" content="在 Houdini 中制作"/><main><time dateTime="2026-12-22">x</time>
+        <h2>将 Higgsfield 连接到 Claude</h2><h2>材质和灯光</h2><h2>更多文章</h2><h2>已使用模型</h2><b>Seed Audio</b><b>/film-bible</b><p>prompt</p></main>"""
+        pages = {m.HOME: '<a href="/zh/guides/east-reach?agent=chatgpt">x</a>', m.GUIDE_ROOT + "east-reach": guide}
+        m.fetch, saved = lambda u: pages[u], m.fetch
+        try:
+            old = {"higgsfield:kept": {"id": "higgsfield:kept", "kind": "指南", "url": m.GUIDE_ROOT + "kept", "day": "2026-12-01"}}
+            items = {x["id"]: x for x in m.collect_guides(old)}
+        finally:
+            m.fetch = saved
+        self.assertIn("higgsfield:kept", items, "one unreadable guide never drops out")
+        x = items["higgsfield:east-reach"]
+        self.assertEqual((x["title"], x["day"], x["scenes"]), ("我们如何制作 CGI 打斗戏", "2026-12-22", ["代码 / CGI 制作"]))
+        self.assertEqual((x["steps"], x["tools"], x["command"]), (["材质和灯光"], ["Seed Audio"], "/film-bible"))
+
+    def test_studio_posts_get_a_chinese_title_and_beijing_day(self):
+        url = "https://higgsfield.ai/@higgsfield.studio/blogs/kling"
+        pages = {m.BLOG_SITEMAP: f"<loc>{url}</loc><loc>https://higgsfield.ai/@someone/blogs/x</loc>",
+                 url: '<script type="application/ld+json">{"@type":"BlogPosting","headline":"Kling 4.5 For Animation","description":"d","datePublished":"2026-12-15T22:12:31.912Z"}</script>'}
+        m.fetch, saved = lambda u: pages[u], m.fetch
+        try:
+            posts = m.collect_posts({})
+        finally:
+            m.fetch = saved
+        self.assertEqual([(p["title"], p["day"], p["originalTitle"]) for p in posts], [("用 Kling 4.5 做动漫：官方拆解", "2026-12-16", "Kling 4.5 For Animation")])
+
 
 if __name__ == "__main__":
     unittest.main()

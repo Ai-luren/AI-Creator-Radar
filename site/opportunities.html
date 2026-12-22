@@ -45,7 +45,7 @@
 <script>
 (function(){
   var CAT={video:'视频',image:'图片',audio:'音频',music:'音乐',tts:'语音','3d':'3D',feature:'功能'};
-  var KIND={gap:['别家有，我们没看到','no'],feature:['多家在做','hook'],package:['竞品做成了场景方案','hook'],early:['刚发布，还没人上','ok']};
+  var KIND={gap:['别家有，我们没看到','no'],feature:['多家在做','hook'],package:['竞品做成了现成方案','hook'],early:['刚发布，还没人上','ok']};
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function safe(u){return /^https:\/\//.test(u||'')?esc(u):''}
   function link(x){var u=safe(x.url);var t=esc(x.title||x.url);return u?'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>':t}
@@ -83,7 +83,7 @@
     if(d.schema!=='opportunities/v2')throw new Error('schema');
     var top=d.picks||[],by={};(d.cards||[]).forEach(function(c){by[c.id]=c});
     var a=top.map(function(id){return by[id]}).filter(Boolean),b=(d.cards||[]).filter(function(c){return top.indexOf(c.id)<0});
-    document.getElementById('meta').textContent='更新于 '+String(d.updatedAt||'').replace('T',' ').replace(/:\d\dZ$/,' UTC')+' · 截至 '+(d.windowEnd||'');
+    document.getElementById('meta').textContent=d.updatedAt?'更新于 '+new Date(Date.parse(d.updatedAt)+288e5).toISOString().slice(0,16).replace('T',' ')+'（北京时间）':'';
     document.getElementById('picks').innerHTML='<h2 class="sec">今日机会</h2>'+(a.length?'<div class="cards">'+a.map(card).join('')+'</div>':'<div class="empty">今天没有够分量的机会。</div>');
     document.getElementById('rest').innerHTML=b.length?'<h2 class="sec">其他机会 <span class="meta">'+b.length+' 个，按分量排序</span></h2><div class="cards">'+b.map(card).join('')+'</div>':'';
   }).catch(function(){document.getElementById('meta').textContent='数据暂时加载失败，请稍后刷新。'});

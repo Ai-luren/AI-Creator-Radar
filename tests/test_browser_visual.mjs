@@ -78,7 +78,7 @@ try{
     const providerTop=await page.locator('[data-rank-source="higgsfield"]').evaluate(el=>el.getBoundingClientRect().top);
     const mediaTop=await page.locator('[data-rank-view="image"]').evaluate(el=>el.getBoundingClientRect().top);
     assert.ok(mediaTop<providerTop,'category tabs must appear before source tabs');
-    assert.match(await page.locator('.rank-principles').innerText(),/不混合分数/);
+    assert.match(await page.locator('.rank-principles').innerText(),/分数不能互相比/);
     const table=await page.locator('.rank-table:visible').evaluate(el=>({font:parseFloat(getComputedStyle(el).fontSize),header:getComputedStyle(el.querySelector('th')).position,numeric:getComputedStyle(el.querySelector('th:nth-child(3)')).textAlign}));
     assert.ok(table.font>=13);assert.equal(table.header,'sticky');assert.equal(table.numeric,'right');
     if(viewport.width<761){const fit=await page.locator('.rank-table:visible').evaluate(el=>({width:el.scrollWidth,container:el.parentElement.clientWidth}));assert.ok(fit.width<=fit.container+2,'mobile ranking table must fit without horizontal overflow');}
@@ -266,7 +266,7 @@ try{
   if(viewport.width!==360)await check('news category and details',async()=>{
    await page.goto(base+'?view=feeds&briefing=combined',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    const days=await page.evaluate(()=>({day:latestBriefingDay(),events:combinedNews(latestBriefingDay()).map(x=>x.day)}));assert.ok(days.events.every(d=>d===days.day),'mixed briefing dates');assert.ok(await page.locator('.briefing-digest-section').count()<=1,'multiple briefing days');
-   await page.locator('[data-briefing="juya"]').click();assert.equal(await page.locator('.briefing-list .briefing-list').count(),0);assert.equal(await page.locator('.briefing-digest-groups').count(),1);await page.screenshot({path:path.join(out,label+'-juya-digest.png')});await page.locator('[data-briefing="combined"]').click();
+   await page.locator('[data-briefing="juya"]').click();await page.waitForFunction(()=>state.dataReady&&document.querySelector('[data-juya-issue]'));assert.equal(await page.locator('.briefing-list .briefing-list').count(),0);assert.equal(await page.locator('.briefing-digest-groups').count(),1);await page.screenshot({path:path.join(out,label+'-juya-digest.png')});await page.locator('[data-briefing="combined"]').click();
    await page.locator('[data-briefing-category="模型"]').click();assert.equal(await page.evaluate(()=>state.briefingCategory),'模型');
    const details=page.locator('.combined-news-card details').first();if(await details.count()){await details.locator('summary').click();assert.equal(await details.evaluate(el=>el.open),true);}else{assert.equal(await page.evaluate(()=>combinedNews(latestBriefingDay()).filter(x=>x.category==='模型').length),0);assert.ok(await page.locator('#content .empty').count()>0);}
    await page.screenshot({path:path.join(out,label+'-news-detail.png')});

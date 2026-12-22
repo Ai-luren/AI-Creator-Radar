@@ -135,13 +135,32 @@ def sync_pending_evidence(doc,incoming,now,reviewed=()):
     return True
 
 
+DAILY_RETRY_DELAY=timedelta(hours=2)
+DAILY_MAX_ATTEMPTS=3
+
+
+def daily_attempt(previous,day,now):
+    """Next attempt number today, or 0. Only a provider outage is retried, never a rejected answer."""
+    if previous.get("attemptDay")!=day:
+        return 1
+    count=previous.get("attemptCount",1)
+    if (type(count) is not int or not 1<=count<DAILY_MAX_ATTEMPTS or previous.get("status")!="provider-unavailable"
+            or previous.get("errorCode") not in PRODUCT_ANALYSIS_TRANSIENT_ERRORS):
+        return 0
+    try:
+        return count+1 if now>=datetime.fromisoformat(previous["attemptedAt"])+DAILY_RETRY_DELAY else 0
+    except (KeyError,TypeError,ValueError):
+        return 0
+
+
 def enrich(doc,queue,now,model,provider):
     """A single request per China calendar day, exact event and evidence binding.
     Invalid items do not overwrite any existing summary. Provider failure is not a collector failure.
     """
     today=now.astimezone(timezone(timedelta(hours=8))).date()
     day=today.isoformat()
-    if doc.get("semanticSummaryStatus",{}).get("attemptDay")==day:
+    attempt=daily_attempt(doc.get("semanticSummaryStatus",{}),day,now)
+    if not attempt:
         return False
     events={e["id"]:e for e in doc.get("events",[]) if isinstance(e,dict) and e.get("id")}
     rows={}
@@ -161,7 +180,7 @@ def enrich(doc,queue,now,model,provider):
     selected=sorted(rows.values(),key=lambda r:(r["day"],r["id"]),reverse=True)[:MAX_ITEMS]
     if not selected:
         return False
-    status={"attemptDay":day,"requested":len(selected),"accepted":0,"status":"provider-unavailable"}
+    status={"attemptDay":day,"attemptCount":attempt,"attemptedAt":now.isoformat(),"requested":len(selected),"accepted":0,"status":"provider-unavailable"}
     doc["semanticSummaryStatus"]=status
     try:
         response=provider(selected)
@@ -590,12 +609,13 @@ def enrich_hot_digest(doc,snapshots,now,provider):
     changed=groups!=old.get("groups",[])
     if changed:
         doc["semanticHotDigest"]={**old,"groups":groups}
-    if not rows or old.get("attemptDay")==today:
+    attempt=daily_attempt(old,today,now)
+    if not rows or not attempt:
         return changed
     fingerprint=hashlib.sha256(json.dumps(rows,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
     if old.get("version")==HOT_DIGEST_VERSION and old.get("fingerprint")==fingerprint and old.get("status")=="generated":
         return changed
-    result={"version":HOT_DIGEST_VERSION,"attemptDay":today,"fingerprint":fingerprint,"requested":len(rows),"status":"provider-unavailable","groups":groups}
+    result={"version":HOT_DIGEST_VERSION,"attemptDay":today,"attemptCount":attempt,"attemptedAt":now.isoformat(),"fingerprint":fingerprint,"requested":len(rows),"status":"provider-unavailable","groups":groups}
     doc["semanticHotDigest"]=result
     try:
         response=provider(rows)
