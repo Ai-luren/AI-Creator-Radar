@@ -94,7 +94,9 @@ def reconcile(families, updates, sources, status, vendor_topics, today, previous
         label = records[0]["modelName"]
         dates = {p["publishedAt"] for p in records}
         pairs = [(a, b) for i, a in enumerate(records) for b in records[i+1:]
-                 if independent_article_pair(a, b)]
+                 if independent_article_pair(a, b)
+                 # Dual proof needs a plain release title in both articles.
+                 and all(key(release_name(p["title"])) == identity for p in (a, b))]
         reason = None
         if len(dates) != 1 or len(conflicts[(fid, identity)]) > 1:
             reason = "conflicting-publication-dates"
@@ -159,7 +161,7 @@ def reconcile(families, updates, sources, status, vendor_topics, today, previous
             "corroboratingSources": proofs,
             **({"audioSubtype": family["audioSubtype"]} if family.get("audioSubtype") else {}),
             **({"statement": a["launchStatement"]} if a.get("launchStatement") else {}),
-            "summary": (("厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方 RSS；未自动推断许可或可用性。"
+            "summary": (("厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方来源；未自动推断许可或可用性。"
                          if a.get("launchStatement") else
                          "厂商官方发布原文的明确发布标题与结构化发布日期；第二个独立官方来源尚未出现，未自动推断许可或可用性。") if single
                         else "两条不同官方站点的明确发布标题及结构化发布日期一致；未自动推断许可或可用性。"),

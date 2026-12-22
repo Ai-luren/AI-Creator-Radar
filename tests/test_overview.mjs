@@ -2315,3 +2315,10 @@ test('arena categories flagged as possibly retired stay hidden until they read a
  run("dataFiles.arenaBoards[1]({higgsfield:[{name:'总榜',rows:[['1','A']]},{name:'数字人',gone:1,rows:[['1','A']]},{name:'新分类',rows:[]}]})");
  assert.deepEqual(JSON.parse(run('JSON.stringify(state.arenaBoards.higgsfield.map(b=>b.name))')),['总榜']);
 });
+test('a model maker posting about itself is not counted as adopting its own model',()=>{
+ const {run}=setup({query:'',now:'2026-12-22T05:00:00Z'});
+ const rows=[['Runway','PixVerse V7'],['Flova','PixVerse V7'],['LibTV','PixVerse V7'],['PixVerse','Seedance 2.6 Has Arrived on PixVerse!'],['Pika','Seedance 2.6 on Pika'],['Runway','Seedance 2.6']]
+  .map(([brand,name])=>({brand,name,day:'2026-12-20',t:'',area:'',note:'',url:'https://example.com/'+brand}));
+ const html=run('briefTogether('+JSON.stringify(rows)+',Date.now()).join("")');
+ assert.match(html,/都上了 PixVerse 7：Runway、Flova、LibTV</);assert.match(html,/都上了 Seedance 2\.6：[^<]*PixVerse/);
+});

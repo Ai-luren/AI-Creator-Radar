@@ -15,6 +15,11 @@ try:
 except ModuleNotFoundError:
     from model_observation_normalization import clean_text, normalize_url, parse_date, find_date, match_model, PRE_RELEASE_TERMS
 
+try:
+    from scripts.model_release_evidence import titled_names
+except ModuleNotFoundError:
+    from model_release_evidence import titled_names
+
 MAX_ITEMS_PER_SOURCE = 80
 
 RELEASE_TERMS = (
@@ -152,7 +157,8 @@ def jsonld_article(page: str, source: dict) -> dict | None:
     title = clean_text(str(found[0].get("headline") or ""))
     published = parse_date(found[0].get("datePublished"))
     # "Meet Kimi K3.2 Flash, ..." is a launch headline too.
-    launch = is_release_candidate(title, published) or (re.match(r"meet\s", title, re.I) and not non_release_title(title))
+    launch = is_release_candidate(title, published) or (re.match(r"meet\s", title, re.I) and not non_release_title(title)) or any(
+        titled_names(title, source, family) for family in source.get("launchTitles", {}))
     if not published or not match_model(title, source) or not launch:
         return None
     return {"title": title, "summary": clean_text(str(found[0].get("description") or "")),
@@ -230,6 +236,18 @@ def published_metadata_date(page):
     return days.pop() if len(days) == 1 else None
 
 
+def article_meta_date(page, host=None):
+    """The article's own machine-readable publication day (meta tag, or Seed's PublishDate)."""
+    parser = ArticleMetaParser()
+    parser.feed(page or "")
+    days = {d[:10] for d in parser.dates}
+    if host == "seed.bytedance.com":
+        # Epoch milliseconds at Beijing midnight.
+        days |= {datetime.fromtimestamp(int(v) / 1000, timezone(timedelta(hours=8))).date().isoformat()
+                 for v in re.findall(r'"ArticleMeta":\{[^{}]*?"PublishDate":(\d{13})\b', page or "")[:1]}
+    return days.pop() if len(days) == 1 else None
+
+
 def article_publication_date(page, expected_title, leading_date=False, publisher_host=None):
     """Require matching article heading; never use modified dates or neighbouring cards."""
     # A few publisher templates put a date-only span/div immediately before H1.
@@ -249,9 +267,10 @@ def article_publication_date(page, expected_title, leading_date=False, publisher
     metadata = ArticleMetaParser()
     metadata.feed(page)
     dates = list(metadata.dates)
-    labelled = published_metadata_date(page)
-    if labelled:
-        dates.append(parse_date(labelled))
+    for labelled in (published_metadata_date(page),
+                     article_meta_date(page, publisher_host) if publisher_host == "seed.bytedance.com" else None):
+        if labelled:
+            dates.append(parse_date(labelled))
     for raw in re.findall(r"<script\b[^>]*type=[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", page, flags=re.I | re.S):
         try:
             payload = json.loads(html.unescape(raw.strip()))
@@ -524,7 +543,11 @@ def version_document_items(blocks: list[dict], source: dict) -> list[dict]:
             if published:
                 results.append({"title": name, "summary": "官方版本文档记载的发布或开放阶段；不是自动确认首发。",
                                 "url": source["url"], "publishedAt": published,
-                                "modelId": model_id, "updateType": "model-card"})
+                                "modelId": model_id, "updateType": "model-card",
+                                # The vendor's own dated "V9 released … on December 9, 2026" sentence.
+                                **({"updateType": "release", "summary": "官方版本文档写明该版本的发布日期。",
+                                    "publicationDateKind": "official-version-document"}
+                                   if source.get("documentConfirms") else {})})
                 current = None
     return dedupe_candidates(results)
 
@@ -549,6 +572,40 @@ def markdown_dated_release_headings(page: str, source: dict) -> list[dict]:
             results.append({"title": title, "summary": "官方开发日志的型号条目；具体发布阶段待核验。",
                             "url": source["url"], "publishedAt": day, "modelId": model_id,
                             "updateType": "model-card"})
+    return dedupe_candidates(results)
+
+
+def markdown_release_entries(page: str, source: dict) -> list[dict]:
+    """Dated first-party changelog lines that say a named model was released.
+
+    `* **Gemini Helium (`gemini-helium`) generally available (GA)**: Released [Gemini Helium](/docs/models/…) …`
+    Previews, deprecations and feature lines are not releases."""
+    results = []
+    sections = re.split(r"(?m)^##\s+", page)[1:]
+    if not any(re.match(r"[A-Za-z]+ \d{1,2}, 20\d{2}\b", s) for s in sections):
+        raise ValueError("Expected dated changelog sections")
+    for section in sections:
+        heading = re.match(r"([A-Za-z]+ \d{1,2}, 20\d{2})\b", section)
+        day = parse_date(heading.group(1)) if heading else None
+        if not day:
+            continue
+        for bullet in re.split(r"(?m)^\s*[*-]\s+", section)[1:]:
+            text = " ".join(bullet.split())
+            entry = re.match(r"\*\*([^*`(]+?) \(`([\w.-]+)`\)(?: generally available \(GA\))?\*\*:\s*"
+                             r"Released \[([^\]]+)\]\((/docs/models/[\w.-]+)\)", text)
+            if not entry or entry.group(1) != entry.group(3):
+                continue
+            sentence = re.sub(r"\[([^\]]+)\]\([^)]*\)|[*`]", lambda m: m.group(1) or "", text)[:300]
+            if re.search(r"\b(?:preview|experimental|early access)\b", entry.group(2).replace("-", " ") + " " + sentence, re.I):
+                continue
+            model_id = match_model(entry.group(1), source)
+            if not model_id:
+                continue
+            name = entry.group(1).removeprefix(source.get("namePrefixStrip", {}).get(model_id, ""))
+            results.append({"title": name, "summary": "官方日志写明当天发布该型号。",
+                            "url": urljoin(source.get("articleBase", source["url"]), entry.group(4)),
+                            "publishedAt": day, "publicationDateKind": "official-changelog-entry",
+                            "modelId": model_id, "launchModelNames": [name], "launchStatement": sentence})
     return dedupe_candidates(results)
 
 

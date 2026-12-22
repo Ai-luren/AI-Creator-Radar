@@ -358,7 +358,8 @@ function briefModels(s){var m,r=[];briefModelRe.lastIndex=0;while((m=briefModelR
 function briefTogether(rows,t){
  var g={},hm=function(x){return x.at?new Date(Date.parse(x.at)+288e5).toISOString().slice(11,16):''},key=function(x){return x.day+hm(x)},add=function(k,name,x,feat){var e=g[k]||(g[k]={name:name,feat:feat,by:{}}),o=e.by[x.brand];if(!o||key(x)<key(o))e.by[x.brand]=x};
  rows.forEach(function(x){var s=x.name+' '+(x.t||'')+' '+x.area;
-  briefModels(s).forEach(function(m){add(m[0],m[1],x)});
+  // A maker's own channel ("Seedance 2.6 on PixVerse") does not adopt its own model.
+  briefModels(s).forEach(function(m){if(m[0].indexOf(x.brand.toLowerCase()))add(m[0],m[1],x)});
   briefFeat.forEach(function(f){if(f[1].test(s))add(f[0],f[0],x,1)})});
  // A model named without a version joins the one versioned entry of its family.
  Object.keys(g).forEach(function(k){if(g[k].feat||/\d$/.test(k))return;var v=Object.keys(g).filter(function(o){return o!==k&&o.indexOf(k)===0&&/\d$/.test(o)});if(v.length!==1)return;for(var b in g[k].by)if(!g[v[0]].by[b])g[v[0]].by[b]=g[k].by[b];delete g[k]});

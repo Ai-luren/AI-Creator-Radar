@@ -34,6 +34,26 @@
     "versionPatterns": {
       "seed-audio": "\\b(Seed[\\s-]*Audio\\s*\\d+(?:\\.\\d+){1,2})(?![\\d.])",
       "seed3d": "(?<![a-z0-9])(Seed[ -]?3D\\s*v?\\d+(?:\\.\\d+){1,2})(?![\\d.])"
+    },
+    "launchTitles": {
+      "seed3d": [
+        [
+          "(?:^|[｜|])\\s*(Seed3D \\d+(?:\\.\\d+)*)\\s*(?:正式)?(?:发布|上线)$",
+          "{1}"
+        ]
+      ],
+      "seedance": [
+        [
+          "(?:^|[｜|])\\s*(Seedance \\d+(?:\\.\\d+)*)\\s*(?:正式)?(?:发布|上线)$",
+          "{1}"
+        ]
+      ],
+      "seedream": [
+        [
+          "(?:^|[｜|])\\s*(Seedream \\d+(?:\\.\\d+)*)\\s*(?:正式)?(?:发布|上线)$",
+          "{1}"
+        ]
+      ]
     }
   },
   {
@@ -141,6 +161,16 @@
     "modelMatches": {
       "suno": [
         "re:v\\d+(?:\\.\\d+)*"
+      ]
+    },
+    "articleDateCheck": true,
+    "launchTitles": {
+      "suno": [
+        [
+          "^(?:Introducing )?(v\\d+(?:\\.\\d+)*)(?: and (v\\d+(?:\\.\\d+)*-[a-z]+))?(?=[:,]|$)",
+          "Suno {1}",
+          "Suno {2}"
+        ]
       ]
     }
   },
@@ -481,7 +511,16 @@
         "re:\\bPixVerse\\b.{0,65}(?:视频模型|video model)"
       ]
     },
-    "titleModelOnly": true
+    "titleModelOnly": true,
+    "articleDateCheck": true,
+    "launchTitles": {
+      "pixverse-v6": [
+        [
+          "^PixVerse (?:发布|推出|上线|Unveils|Launches|Introduces|Releases) (V\\d+(?:\\.\\d+)*)(?=[:：,，\\s]|$)",
+          "PixVerse {1}"
+        ]
+      ]
+    }
   },
   {
     "id": "pixverse-zh-blog",
@@ -504,7 +543,16 @@
         "re:\\bPixVerse\\b.{0,65}(?:视频模型|video model)"
       ]
     },
-    "titleModelOnly": true
+    "titleModelOnly": true,
+    "articleDateCheck": true,
+    "launchTitles": {
+      "pixverse-v6": [
+        [
+          "^PixVerse (?:发布|推出|上线|Unveils|Launches|Introduces|Releases) (V\\d+(?:\\.\\d+)*)(?=[:：,，\\s]|$)",
+          "PixVerse {1}"
+        ]
+      ]
+    }
   },
   {
     "id": "elevenlabs-news",
@@ -604,7 +652,8 @@
           "midjourney": [
             "re:^V\\d+(?:\\.\\d+)*$"
           ]
-        }
+        },
+        "documentConfirms": true
       },
       {
         "url": "https://docs.midjourney.com/api/v2/help_center/en-us/articles/32199405667853.json",
@@ -617,9 +666,21 @@
           ]
         },
         "articleId": 32199405667853,
-        "articleUrl": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version"
+        "articleUrl": "https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version",
+        "documentConfirms": true
       }
-    ]
+    ],
+    "announcementHosts": [
+      "docs.midjourney.com"
+    ],
+    "launchTitles": {
+      "midjourney": [
+        [
+          "^(V\\d+(?:\\.\\d+)*)$",
+          "Midjourney {1}"
+        ]
+      ]
+    }
   },
   {
     "id": "kimi-announcement",
@@ -647,6 +708,14 @@
     "modelMatches": {
       "kimi": [
         "re:\\bKimi\\s+K\\d+(?:\\.\\d+)*\\b"
+      ]
+    },
+    "launchTitles": {
+      "kimi": [
+        [
+          "^(Kimi K\\d+(?:\\.\\d+)*(?: (?:Pro|Flash|Thinking))?)(?: Tech Blog)?:",
+          "{1}"
+        ]
       ]
     }
   },
@@ -844,6 +913,20 @@
     ],
     "bodyLaunchNames": {
       "gemini-live": "Gemini Live(?: Duplex)? \\d+(?:\\.\\d+)*"
+    },
+    "launchTitles": {
+      "lyria": [
+        [
+          "^Introducing (Lyria \\d+(?:\\.\\d+)*)\\b",
+          "{1}"
+        ]
+      ],
+      "nano-banana": [
+        [
+          "^Introducing (Nano Banana \\d+(?:\\.\\d+)*(?: (?:Pro|Lite))?)\\b",
+          "{1}"
+        ]
+      ]
     }
   },
   {
@@ -1289,7 +1372,8 @@
         "re:^(?:(?:Introducing|Announcing|Meet|Launching)\\s+)?FLUX[ .]?\\d+(?:\\.\\d+)*\\b"
       ]
     },
-    "titleModelOnly": true
+    "titleModelOnly": true,
+    "articleDateCheck": true
   },
   {
     "id": "recraft-blog",
@@ -1335,5 +1419,125 @@
     "articleHosts": [
       "www.minimax.io"
     ]
+  },
+  {
+    "id": "gemini-api-changelog",
+    "name": "Gemini API 官方更新日志",
+    "type": "markdown-release-entries",
+    "url": "https://aistudio.google.com/docs/changelog.md",
+    "articleBase": "https://aistudio.google.com/",
+    "vendor": "Google",
+    "official": true,
+    "active": true,
+    "modelMatches": {
+      "nano-banana": [
+        "re:\\bNano Banana\\b"
+      ],
+      "lyria": [
+        "re:^Lyria \\d+(?:\\.\\d+)*$"
+      ],
+      "veo": [
+        "re:^Veo \\d+(?:\\.\\d+)*"
+      ],
+      "gemini-transcribe": [
+        "re:^Gemini Transcribe\\b"
+      ],
+      "gemini-live": [
+        "re:^Gemini (?:\\d+(?:\\.\\d+)* )?Live\\b"
+      ],
+      "gemini": [
+        "re:^Gemini (?:\\d+(?:\\.\\d+)*(?: (?:Pro|Flash|Flash-Lite|[A-Z][a-z]+))?|Helium)$"
+      ]
+    },
+    "namePrefixStrip": {
+      "nano-banana": "Gemini "
+    }
+  },
+  {
+    "id": "meta-research-blog",
+    "name": "Meta Superintelligence Labs 官方研究博客",
+    "type": "jsonld-article-index",
+    "url": "https://research.meta.ai/",
+    "vendor": "Meta Superintelligence Labs",
+    "official": true,
+    "active": true,
+    "articlePath": "href=\"(/blog/[\\w-]*muse[\\w-]*)\"",
+    "modelMatches": {
+      "muse-image": [
+        "muse image"
+      ],
+      "muse-video": [
+        "muse video"
+      ],
+      "muse": [
+        "re:\\bMuse (?:Spark|Wonder|Glimmer|Ember)\\b"
+      ]
+    },
+    "launchTitles": {
+      "muse-video": [
+        [
+          "^Introducing\\b.*?\\b(Muse Video \\d+(?:\\.\\d+)*)\\b",
+          "{1}"
+        ]
+      ],
+      "muse-image": [
+        [
+          "^Introducing\\b.*?\\b(Muse Image \\d+(?:\\.\\d+)*)\\b",
+          "{1}"
+        ]
+      ],
+      "muse": [
+        [
+          "^(?:Introducing )?(Muse (?:Spark|Wonder|Glimmer|Ember) \\d+(?:\\.\\d+)*)(?=[:,]|$)",
+          "{1}"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "mirelo-blog",
+    "name": "Mirelo 官方博客",
+    "type": "jsonld-article-index",
+    "url": "https://mirelo.ai/blog",
+    "vendor": "Mirelo",
+    "official": true,
+    "active": true,
+    "articlePath": "href=\"(/blog/mirelo-sfx-[\\w-]+)\"",
+    "modelMatches": {
+      "mirelo-sfx": [
+        "re:\\bMirelo SFX \\d+(?:\\.\\d+)*\\b"
+      ]
+    },
+    "launchTitles": {
+      "mirelo-sfx": [
+        [
+          "^(?:Introducing |Meet )?(Mirelo SFX \\d+(?:\\.\\d+)*)(?=:| brings| is here| is live|$)",
+          "{1}"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "fish-audio-blog",
+    "name": "Fish Audio 官方博客",
+    "type": "jsonld-article-index",
+    "url": "https://fish.audio/blog/",
+    "vendor": "Fish Audio",
+    "official": true,
+    "active": true,
+    "articlePath": "href=\"(/blog/(?:fish-audio|introducing)-[\\w-]+/?)\"",
+    "modelMatches": {
+      "fish-audio-realtime": [
+        "re:\\bRealtime\\d+(?:\\.\\d+)*"
+      ]
+    },
+    "launchTitles": {
+      "fish-audio-realtime": [
+        [
+          "^Fish Audio (?:Open-Sources|Launches|Introduces|Releases) (Realtime\\d+(?:\\.\\d+)*(?:-[A-Za-z]+)?)(?=[:,]|$)",
+          "Fish Audio {1}"
+        ]
+      ]
+    }
   }
 ]

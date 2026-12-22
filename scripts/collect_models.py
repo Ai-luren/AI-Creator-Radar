@@ -53,6 +53,11 @@ except ModuleNotFoundError:
     )
 
 try:
+    from scripts.model_release_evidence import titled_names
+except ModuleNotFoundError:
+    from model_release_evidence import titled_names
+
+try:
     from scripts.model_source_parsers import (
         MAX_ITEMS_PER_SOURCE,
         RELEASE_TERMS,
@@ -70,6 +75,8 @@ try:
         ArticleMetaParser,
         article_publication_date,
         published_metadata_date,
+        article_meta_date,
+        markdown_release_entries,
         is_release_candidate,
         find_date_near_title,
         valid_article_url,
@@ -109,6 +116,8 @@ except ModuleNotFoundError:
         ArticleMetaParser,
         article_publication_date,
         published_metadata_date,
+        article_meta_date,
+        markdown_release_entries,
         is_release_candidate,
         find_date_near_title,
         valid_article_url,
@@ -232,7 +241,7 @@ def probe_article_date(url, title):
         stamp = article_publication_date(page, title, leading_date=parts_for_leading_date(url),
                                          publisher_host=urlsplit(url).hostname)
         # The article's own labelled "Published" field is structured, like JSON-LD datePublished.
-        if stamp and published_metadata_date(page) == stamp[:10]:
+        if stamp and stamp[:10] in {published_metadata_date(page), article_meta_date(page, urlsplit(url).hostname)}:
             return stamp, "article-published-metadata"
         return stamp
     except (OSError, ValueError, TypeError):
@@ -367,7 +376,9 @@ def jsonld_article_items(page, source):
             continue
         item = jsonld_article(raw.decode("utf-8", errors="replace"), source)
         if item:
-            items.append({**item, "url": url})
+            # One article may launch models of two families ("Muse Video 2 and Muse Image 2").
+            families = [f for f in source.get("launchTitles", {}) if titled_names(item["title"], source, f)]
+            items += [{**item, "url": url, "modelId": f} for f in families] or [{**item, "url": url}]
     if not paths:
         raise ValueError("Expected article links in the official listing")
     return items
@@ -498,6 +509,8 @@ def fetch_source_once(source: dict, article_cache=None, conditional=None) -> tup
                 items = markdown_dated_release_headings(page, source)
             elif source_type == "version-document-json":
                 items = version_document_json_items(page, source)
+            elif source_type == "markdown-release-entries":
+                items = markdown_release_entries(page, source)
             elif source_type == "jsonld-article-index":
                 items = jsonld_article_items(page, source)
             elif source_type == "hunyuan-research-json":
