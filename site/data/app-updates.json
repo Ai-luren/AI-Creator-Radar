@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-22T11:18:07+00:00",
+  "checkedAt": "2026-12-22T11:33:05+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -1915,12 +1915,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-22T11:18:07+00:00",
       "lastSuccessAt": "2026-12-22T11:18:07+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T12:18:07.593590+00:00"
+      "nextAttemptAt": "2026-12-22T12:18:07.593590+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-model-directory",
@@ -5104,7 +5105,7 @@
       "lastSuccessAt": "2026-12-22T11:18:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-22T12:18:07.593590+00:00",
       "role": "competitor",
@@ -5118,7 +5119,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-blog",
@@ -5254,9 +5256,10 @@
       "lastSuccessAt": "2026-12-22T11:18:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T12:18:07.593590+00:00"
+      "nextAttemptAt": "2026-12-22T12:18:07.593590+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-home",
@@ -6387,9 +6390,10 @@
       "lastSuccessAt": "2026-12-22T11:18:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T12:18:07.593590+00:00"
+      "nextAttemptAt": "2026-12-22T12:18:07.593590+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jimeng-tutorial-nav",
@@ -7067,9 +7071,10 @@
       "lastSuccessAt": "2026-12-22T11:18:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T13:18:07.593590+00:00"
+      "nextAttemptAt": "2026-12-22T13:18:07.593590+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "the-decoder-news",
@@ -7090,9 +7095,10 @@
       "lastSuccessAt": "2026-12-22T11:18:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T13:18:07.593590+00:00"
+      "nextAttemptAt": "2026-12-22T13:18:07.593590+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "qbitai-news",
@@ -7127,9 +7133,10 @@
       "lastSuccessAt": "2026-12-22T11:18:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T13:18:07.593590+00:00"
+      "nextAttemptAt": "2026-12-22T13:18:07.593590+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aibase-news",
@@ -7177,9 +7184,10 @@
       "lastSuccessAt": "2026-12-22T11:18:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T13:18:07.593590+00:00"
+      "nextAttemptAt": "2026-12-22T13:18:07.593590+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aibase-daily",
@@ -7806,11 +7814,12 @@
       "lastSuccessAt": "2026-12-22T11:18:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-22T14:18:07.593590+00:00",
       "surfaceParserVersion": 4,
-      "canonicalRedirectRetriedAt": "2026-12-18T15:02:43+00:00"
+      "canonicalRedirectRetriedAt": "2026-12-18T15:02:43+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-agent-home",
@@ -8441,9 +8450,10 @@
       "lastSuccessAt": "2026-12-22T11:18:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T14:18:07.593590+00:00"
+      "nextAttemptAt": "2026-12-22T14:18:07.593590+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "recraft-official-announcements",
@@ -10661,30 +10671,6 @@
           "lastObservedAt": "2026-12-22T08:03:02+00:00",
           "visibleInLatestRead": true
         },
-        "qLcF3CKlmN4": {
-          "featureName": "One Take, Up to 45 Seconds | HappyWan Prime on TapNow",
-          "videoPublishedAt": "2026-12-15T11:21:55+00:00",
-          "sourceUrl": "https://www.youtube.com/watch?v=qLcF3CKlmN4",
-          "category": "app",
-          "claimType": "first-party-product-video",
-          "updateType": "product-demo",
-          "productArea": "官方视频",
-          "firstObservedAt": "2026-12-18T09:07:36+00:00",
-          "lastObservedAt": "2026-12-22T08:03:02+00:00",
-          "visibleInLatestRead": true
-        },
-        "a34r9is2jr4": {
-          "featureName": "One Voice Prompt, Three Jobs | TapNow CreativeOS 2.0",
-          "videoPublishedAt": "2026-12-15T11:20:57+00:00",
-          "sourceUrl": "https://www.youtube.com/watch?v=a34r9is2jr4",
-          "category": "app",
-          "claimType": "first-party-product-video",
-          "updateType": "product-demo",
-          "productArea": "官方视频",
-          "firstObservedAt": "2026-12-18T09:07:36+00:00",
-          "lastObservedAt": "2026-12-21T12:36:25+00:00",
-          "visibleInLatestRead": false
-        },
         "ABDjpT2EHO0": {
           "featureName": "What Would You Shoot with Seedance 2.6? | Day0 in TapNow CreativeOS 2.0",
           "videoPublishedAt": "2026-12-18T13:01:01+00:00",
@@ -10860,9 +10846,10 @@
       "lastSuccessAt": "2026-12-22T11:18:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T14:18:07.593590+00:00"
+      "nextAttemptAt": "2026-12-22T14:18:07.593590+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "runway-youtube",
@@ -10991,9 +10978,10 @@
       "lastSuccessAt": "2026-12-22T11:18:07+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-22T14:18:07.593590+00:00"
+      "nextAttemptAt": "2026-12-22T14:18:07.593590+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "pixverse-youtube",
@@ -11948,7 +11936,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-22T11:18:07+00:00",
+    "checkedAt": "2026-12-22T11:33:05+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -17532,21 +17520,6 @@
       "claimType": "first-party-product-changelog"
     },
     {
-      "id": "f5e305b2ebba317bb44343265d42cd485256834b61822a5c022be707d5346ad9",
-      "sourceId": "tapnow-youtube",
-      "sourceUrl": "https://www.youtube.com/watch?v=qLcF3CKlmN4",
-      "kind": "first-party-product-video",
-      "observedAt": "2026-12-18T09:07:36+00:00",
-      "releaseDate": null,
-      "featureName": "One Take, Up to 45 Seconds | HappyWan Prime on TapNow",
-      "videoPublishedAt": "2026-12-15T11:21:55+00:00",
-      "category": "app",
-      "claimType": "first-party-product-video",
-      "updateType": "product-demo",
-      "productArea": "官方视频",
-      "semanticTitleZh": "一镜到底，最长 45 秒 | TapNow 上的 HappyWan Prime"
-    },
-    {
       "id": "eb6938a6983aee58f7020e472e0bd1ed7361a7af095c2acb663dd13384efdd66",
       "sourceId": "tapnow-youtube",
       "sourceUrl": "https://www.youtube.com/watch?v=y2FBmHBEoMc",
@@ -17560,21 +17533,6 @@
       "updateType": "product-demo",
       "productArea": "官方视频",
       "semanticTitleZh": "Meta Muse 在 TapNow CreativeOS 的初步体验"
-    },
-    {
-      "id": "e6dd9ffc566122b2fa4ef34b4d67a24d1bc7c0670380883bc8a9d8212be50000",
-      "sourceId": "tapnow-youtube",
-      "sourceUrl": "https://www.youtube.com/watch?v=a34r9is2jr4",
-      "kind": "first-party-product-video",
-      "observedAt": "2026-12-18T09:07:36+00:00",
-      "releaseDate": null,
-      "featureName": "One Voice Prompt, Three Jobs | TapNow CreativeOS 2.0",
-      "videoPublishedAt": "2026-12-15T11:20:57+00:00",
-      "category": "app",
-      "claimType": "first-party-product-video",
-      "updateType": "product-demo",
-      "productArea": "官方视频",
-      "semanticTitleZh": "一个语音提示，三个任务 | TapNow CreativeOS 2.0"
     },
     {
       "id": "a26a4c3cda8b5d91cd8a84dffe6ce94a4404252f0ececf3c85cdcb04b118bc50",
@@ -26785,7 +26743,7 @@
   ],
   "summary": {
     "configuredSources": 54,
-    "successfulThisRun": 12,
+    "successfulThisRun": 0,
     "baselineSources": 44,
     "listedModels": 0,
     "reviewedObservations": 41
@@ -26794,12 +26752,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 29,
+      "interval-cooldown": 41,
       "navigation-only": 5,
-      "read-success": 12,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 12,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -26808,13 +26765,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-22T11:18:31+00:00",
+    "checkedAt": "2026-12-22T11:33:09+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-22T06:35:02+00:00",
-        "itemsValidatedAt": "2026-12-22T09:02:48+00:00",
+        "itemsValidatedAt": "2026-12-22T11:32:54+00:00",
         "selectedItems": 30,
         "hotTopics": 0,
         "errors": [],
@@ -27102,10 +27059,10 @@
         "freshOfficialReads": 1,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
         "gaps": [
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
