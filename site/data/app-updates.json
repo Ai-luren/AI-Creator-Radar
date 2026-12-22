@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-22T07:07:49+00:00",
+  "checkedAt": "2026-12-22T07:28:29+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -10463,15 +10463,8 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "aggregate-gap",
-        "missingLanes": [
-          "selectedProductFeatures",
-          "selectedModelIntegrations"
-        ],
-        "queryLanes": [],
-        "readableLanes": [],
-        "successfulProviders": 2,
-        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
+        "status": "awaiting-aggregate",
+        "missingLanes": []
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -10516,7 +10509,7 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-22T14:03:50.758632+00:00",
-      "skipReason": "interval-cooldown"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "tapnow-app-catalog",
@@ -11984,7 +11977,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-22T07:07:49+00:00",
+    "checkedAt": "2026-12-22T07:28:29+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -13092,7 +13085,7 @@
         "nextAttemptAt": "2026-12-22T07:32:49.460278+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -26858,7 +26851,8 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 41,
+      "awaiting-aggregate": 1,
+      "interval-cooldown": 40,
       "navigation-only": 5,
       "source-circuit-open": 1
     },
@@ -26871,7 +26865,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-22T07:08:04+00:00",
+    "checkedAt": "2026-12-22T07:28:34+00:00",
     "window": "7d",
     "sources": [
       {
