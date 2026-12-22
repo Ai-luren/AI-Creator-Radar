@@ -157,6 +157,7 @@ def reconcile(families, updates, sources, status, vendor_topics, today, previous
             "verificationMethod": SINGLE_METHOD if single else METHOD, "verifiedAt": today.isoformat(),
             "sourceUpdateIds": [p["sourceUpdateId"] for p in proofs],
             "corroboratingSources": proofs,
+            **({"audioSubtype": family["audioSubtype"]} if family.get("audioSubtype") else {}),
             **({"statement": a["launchStatement"]} if a.get("launchStatement") else {}),
             "summary": (("厂商官方发布原文正文明确写出首发型号（见 statement），发布日期取自官方 RSS；未自动推断许可或可用性。"
                          if a.get("launchStatement") else
@@ -184,6 +185,8 @@ def main():
     def read(path):
         return json.loads((ROOT / path).read_text(encoding="utf-8"))
     models = read("site/data/models.json")
+    known = {family["id"] for family in models}
+    models += [seed for seed in read("config/model-family-seeds.json") if seed["id"] not in known]
     today = datetime.now(timezone.utc).date()
     result = reconcile(models, read("site/data/model-updates.json")["items"],
                        read("config/model-sources.json"), read("site/data/model-monitor-status.json"),
@@ -192,7 +195,7 @@ def main():
                        if (ROOT / "site/data/model-release-verification-status.json").exists() else {})
     if not args.dry_run:
         if result["confirmed"]:
-            write_json(ROOT / "site/data/models.json", models)
+            write_json(ROOT / "site/data/models.json", [f for f in models if f["id"] in known or f.get("versions")])
         write_json(ROOT / "site/data/model-release-verification-status.json", {
             "checkedAt": datetime.now(timezone.utc).isoformat(), **result})
     print(json.dumps({"confirmed": len(result["confirmed"]), "pending": len(result["pending"])}, ensure_ascii=False))

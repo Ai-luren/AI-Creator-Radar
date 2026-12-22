@@ -140,8 +140,8 @@ def make_item(raw: dict, source: dict, models: dict, now_iso: str, observed_uppe
         **({"publicationDateKind": raw["publicationDateKind"], "publicationObservedAt": now_iso}
            if raw.get("publicationDateKind") else {}),
         **({"listingPublishedAt": raw["listingPublishedAt"]} if raw.get("listingPublishedAt") else {}),
-        **({"launchModelName": raw["launchModelName"], "launchStatement": raw["launchStatement"]}
-           if raw.get("launchModelName") and raw.get("launchStatement") else {}),
+        **({"launchModelNames": raw["launchModelNames"], "launchStatement": raw["launchStatement"]}
+           if raw.get("launchModelNames") and raw.get("launchStatement") else {}),
         **({"preciseFeedPublishedAt":raw["preciseFeedPublishedAt"],
             "feedTimestampFirstObservedBy":observed_upper_bound}
            if observed_upper_bound and raw.get("publicationDateKind")=="feed-published"
