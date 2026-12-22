@@ -2194,6 +2194,16 @@ test('brief news groups reports about one model version under its launch report'
  assert.doesNotMatch(news,/视频号/);
 });
 
+test('brief puts creative news and creative models before language models and far-off topics',async()=>{
+ const {run,node}=setup({query:'',now:'2026-12-22T05:00:00Z'});await run('loadData()');
+ const n=(title,h)=>({id:title,category:'ai-models',title,publishedAt:'2026-12-22T0'+h+':00:00Z',links:{original:'https://a.example/x'}});
+ const m=(modelName,category,day)=>({modelName,category,vendor:'V',publishedAt:day,summary:'说明',url:'https://m.example/'});
+ run('state.juyaWeek=[];state.juyaDaily={};state.aipick={items:'+JSON.stringify([n('某厂发布网络安全模型',4)])+'};state.aihot.items='+JSON.stringify([n('某厂发布网络安全模型',4),n('某厂发布推理模型',3),n('Runway 更新视频编辑',1)])+';state.modelReleaseData={};state.modelReleases='+JSON.stringify([m('Kimi K3.2 Flash','llm','2026-12-22'),m('Eleven Lipsync','video','2026-12-21')])+';render()');
+ const out=node('content').innerHTML,at=s=>{const i=out.indexOf(s);assert.ok(i>=0,s);return i};
+ assert.ok(at('Runway 更新视频编辑')<at('某厂发布推理模型')&&at('某厂发布推理模型')<at('某厂发布网络安全模型'));
+ assert.ok(at('Eleven Lipsync')<at('Kimi K3.2 Flash'));
+});
+
 test('juya keeps seven days: two days on the brief, any issue on the briefing page',async()=>{
  const issue=(d,items)=>({title:'AI 早报 '+d,sourceUrl:'https://daily.juya.uk/issues/'+d+'/',fetchedAt:'2026-12-22T04:00:00Z',items});
  const it=(category,title)=>({category,title,summary:title,url:'https://j.example/'+encodeURIComponent(title),links:[]});

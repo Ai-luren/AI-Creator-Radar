@@ -403,6 +403,10 @@ function juyaIssues(){
 }
 // An issue counts from 10:00 Beijing time on its own day, not from when it was fetched.
 function juyaNews(){return [].concat.apply([],juyaIssues().map(function(j){var day=briefIssueDay(j),at=day?day+'T02:00:00Z':j.fetchedAt;return (j.items||[]).map(function(x){return Object.assign({},x,{publishedAt:at})})}))}
+// How close a headline is to the reader's work: creative media and competitors, other models, then far-off topics.
+function briefRank(title){return /3D ?打印/i.test(title)?1:briefNewsRe.test(title)||/语音|对口型/.test(title)?0:/网络安全|cyber|embedding|向量|基准|benchmark/i.test(title)?2:1}
+// Creative models lead, language models follow; each part keeps its newest-first order.
+function briefCreativeFirst(rows){return rows.filter(function(x){return x.category!=='llm'}).concat(rows.filter(function(x){return x.category==='llm'}))}
 function juyaPicker(issues,day){return '<div class="filter-row" role="group" aria-label="橘鸦刊期">'+issues.map(function(x){var d=briefIssueDay(x);return '<button class="filter-chip '+(d===day?'active':'')+'" aria-pressed="'+(d===day)+'" data-juya-issue="'+d+'">'+d.slice(5)+' · '+x.items.length+' 条</button>'}).join('')+'</div>'}
 // Juya headlines about a major vendor's new product; offers, quotas and trials stay out.
 function juyaLaunch(x){return /^(要闻|产品应用)$/.test(x.category||'')&&/^(OpenAI|Google|Meta|Anthropic|Apple|Microsoft|微软|字节|腾讯|阿里|快手|剪映|百度|美团).{0,24}(推出|发布|上线)/i.test(x.title)&&!/试点|活动|额度|用量|计费|测试|账号/.test(x.title)}
@@ -430,7 +434,7 @@ function briefRow(y,prev,label){var fresh=prev&&y.day>=prev,d=y.day.slice(5);lab
  if(y.v){var ms=[];y.v.forEach(function(v){briefModels(v.name+' '+(v.t||'')).forEach(function(m){if(ms.indexOf(m[1])<0)ms.push(m[1])})});return briefLi(fresh,label,y.v.length+' 条演示视频'+(ms.length?'：'+ms.slice(0,4).join('、')+(ms.length>4?' 等':''):''),y.v[0].url,d,'<ul>'+y.v.map(function(v){return '<li>'+briefLink(v.url,briefCut((v.note||v.name).replace(/^官方演示视频：/,''),48))+'</li>'}).join('')+'</ul>')}
  if(y.more.length)return briefLi(fresh,label,y.area+' · '+(y.more.length+1)+' 项更新',y.x.url,d,'<ul>'+[y.x].concat(y.more).map(function(v){return '<li>'+briefLink(v.url,briefTitle(v))+'</li>'}).join('')+'</ul>');
  var x=y.x,note=/尚无可靠|平台页面列出该项/.test(x.note)||x.note===y.title?'':x.note;return briefLi(fresh,label,y.title,x.url,d,note?'<p>'+esc(note)+' '+briefLink(x.url,'原文 ↗')+'</p>':'')}
-var followWatch={video:/\bkling|可灵|seedance|hailuo|海螺|vidu|pixverse|wan|magi|veo|muse|grok/i,image:/seedream|seededit|midjourney|niji|gpt|nano banana|imagen|muse/i,audio:/seed|minimax|mureka|eleven|suno|\budio|lyria|gemini|gpt|mirelo|muse/i,llm:/gpt|claude|gemini|deepseek|kimi|minimax|grok/i};
+var followWatch={video:/\bkling|可灵|seedance|hailuo|海螺|vidu|pixverse|wan|magi|veo|muse|grok|lip ?sync/i,image:/seedream|seededit|midjourney|niji|gpt|nano banana|imagen|muse/i,audio:/seed|minimax|mureka|eleven|suno|\budio|lyria|gemini|gpt|mirelo|muse/i,llm:/gpt|claude|gemini|deepseek|kimi|minimax|grok/i};
 function freshRows(days,now){
  var groups=[['video','视频'],['image','图片'],['audio','音频'],['llm','大语言模型']],watch=function(x,n){return groups.some(function(g){return (x?categoryFilter(x,g[0]):n.k.includes(g[1]))&&followWatch[g[0]].test(x?x.modelName:n.t)})};
  var rows=(state.modelReleases||[]).concat(((state.modelReleaseData||{}).verifiedStages||[]).map(function(x){return Object.assign({publishedAt:x.stageDate},x)})).filter(function(x){return x.modelName&&watch(x)&&withinDays(x.publishedAt,days,now)&&matches(x.modelName+' '+x.vendor+' '+x.summary)}).sort(function(a,b){return String(b.publishedAt).localeCompare(String(a.publishedAt))});

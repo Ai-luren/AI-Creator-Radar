@@ -313,7 +313,7 @@ function briefPage(now){
  var dated=week.filter(function(x){return !x.observed}),seen=week.filter(function(x){return x.observed}),cd=2,c=dated.filter(function(x){return withinDays(x.day,2,t)});if(!c.length){cd=7;c=dated}
  var items=briefItems(c),groups=briefGroups.map(function(k){var r=items.filter(function(y){return briefGroup(y)===k});return r.length?'<h3 class="bk">'+k+' <small>'+r.length+'</small></h3>'+briefList(r.map(function(y){return briefRow(y,prev)}),4):''}).join('');
  var md=2,f=freshRows(2,t);if(!f.rows.length){md=14;f=freshRows(14,t)}
- var mseen={},models=f.rows.filter(function(x){return !mseen[x.modelName]&&(mseen[x.modelName]=1)}).map(function(x){var day=chinaDay(x.publishedAt),s=x.strength&&x.strength.bestFor||(/官方发布原文|独立官方来源/.test(x.summary)?'':x.summary);return briefLi(prev&&day>=prev,x.modelName,briefCut((f.also[x.modelName]?'另有 '+f.also[x.modelName].join('、')+'。':'')+String(s||x.vendor).split(/[。；;]/)[0],44),x.url,day.slice(5)+(x.stage?' · '+releaseStageLabel(x.stage):''))});
+ var mseen={},models=briefCreativeFirst(f.rows).filter(function(x){return !mseen[x.modelName]&&(mseen[x.modelName]=1)}).map(function(x){var day=chinaDay(x.publishedAt),s=x.strength&&x.strength.bestFor||(/官方发布原文|独立官方来源/.test(x.summary)?'':x.summary);return briefLi(prev&&day>=prev,x.modelName,briefCut((f.also[x.modelName]?'另有 '+f.also[x.modelName].join('、')+'。':'')+String(s||x.vendor).split(/[。；;]/)[0],44),x.url,day.slice(5)+(x.stage?' · '+releaseStageLabel(x.stage):''))});
  var news=briefNews(t);
  return pageHead('今日速览',chinaDay(t)+' · 竞品、模型、资讯','<span>竞品 '+items.length+' · 模型 '+f.rows.length+' · 资讯 '+news.length+'</span>')
   +briefChanceBlock()
@@ -322,7 +322,7 @@ function briefPage(now){
   +sceneChanceBlock(t)
   +block('竞品动态',win(cd)+' · 点开看详情',groups,'follow','这几天没有读到竞品官方记录')
   +block('模型上新',win(md),briefList(models,6),'fresh','关注名单内这几天没有新模型')
-  +block('资讯',(news.length?'近两天 · ':'')+'只留模型和创作相关',briefList(news.map(function(p){return briefLi(0,p.c,p.title,p.url,p.src.join(' / ')+(p.more.length?' · 相关 '+(p.more.length+1)+' 条':''),p.more.length?'<ul>'+[p].concat(p.more).map(function(x){return '<li>'+briefLink(x.url,x.title)+' <small>'+esc(x.src.join(' / '))+'</small></li>'}).join('')+'</ul>':'')}),8),'','近两天没有和模型、创作相关的资讯')
+  +block('资讯',(news.length?'近两天 · ':'')+'只留模型和创作相关，创作类在前',briefList(news.map(function(p){return briefLi(0,p.c,p.title,p.url,p.src.join(' / ')+(p.more.length?' · 相关 '+(p.more.length+1)+' 条':''),p.more.length?'<ul>'+[p].concat(p.more).map(function(x){return '<li>'+briefLink(x.url,x.title)+' <small>'+esc(x.src.join(' / '))+'</small></li>'}).join('')+'</ul>':'')}),8),'','近两天没有和模型、创作相关的资讯')
   +briefSeenBlock(seen);
 }
 // One section per scene: which brands moved there, plus their packaged use cases.
@@ -367,7 +367,7 @@ function briefNews(t){
   all.forEach(function(z){z.more=[]});lead.more=all.filter(function(z){return z!==lead});lead.m=all.reduce(function(l,z){return l.concat(z.m)},[]);
   out[out.indexOf(y)]=lead;out=out.filter(function(z){return z===lead||hit.indexOf(z)<0});
  });
- return out;
+ return out.sort(function(a,b){return briefRank(a.title)-briefRank(b.title)});
 }
 // Several brands doing the same thing within a month (the latest this week) read as one line: the same model, or the same kind of feature.
 var briefFeat=[['模型竞技场',/arena|竞技场/i],['动漫 / 漫画工作室',/anime|动漫|animation studio|漫画工作室/i],['MCP',/\bmcp\b/i],['数字人',/数字人|avatar|lip ?sync|对口型/i],['音乐',/音乐|music|歌曲/i],['3D',/\b3D\b|建模|白模/i],['剧本 / 分镜',/剧本|分镜|storyboard/i]],
