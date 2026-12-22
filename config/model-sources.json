@@ -636,6 +636,21 @@
     }
   },
   {
+    "id": "kimi-official-blog",
+    "name": "Kimi 官方博客",
+    "type": "jsonld-article-index",
+    "url": "https://www.kimi.com/blog/",
+    "vendor": "月之暗面 / Moonshot AI",
+    "official": true,
+    "active": true,
+    "articlePath": "href=\"(?:/en)?(/blog/kimi-k[\\w-]+)\"",
+    "modelMatches": {
+      "kimi": [
+        "re:\\bKimi\\s+K\\d+(?:\\.\\d+)*\\b"
+      ]
+    }
+  },
+  {
     "id": "minimax-blog",
     "name": "MiniMax 官方研究博客",
     "type": "html",
@@ -815,12 +830,21 @@
       ],
       "gemini": [
         "re:\\bGemini\\s+\\d+(?:\\.\\d+)*\\b"
+      ],
+      "gemini-live": [
+        "re:\\bGemini\\s+Live\\s+(?:Duplex\\s+)?\\d"
       ]
     },
     "fallbackUrls": [
       "https://blog.google/innovation-and-ai/technology/ai/rss/",
       "https://blog.google/rss"
-    ]
+    ],
+    "announcementHosts": [
+      "blog.google"
+    ],
+    "bodyLaunchNames": {
+      "gemini-live": "Gemini Live(?: Duplex)? \\d+(?:\\.\\d+)*"
+    }
   },
   {
     "id": "deepmind-news",
@@ -905,6 +929,34 @@
     },
     "section": "🔥🔥🔥 News",
     "updateType": "model-card"
+  },
+  {
+    "id": "hunyuan-research",
+    "name": "腾讯混元官方研究页",
+    "type": "hunyuan-research-json",
+    "url": "https://api.hunyuan.tencent.com/api/blog/publicList",
+    "postJson": {
+      "page": 1,
+      "pageSize": 10,
+      "pageNum": 1,
+      "lang": "zh"
+    },
+    "articleBase": "https://hy.tencent.com/research/",
+    "announcementHosts": [
+      "hy.tencent.com"
+    ],
+    "vendor": "腾讯混元",
+    "official": true,
+    "active": true,
+    "titleModelOnly": true,
+    "modelMatches": {
+      "hunyuan-image": [
+        "re:\\b(?:Hy|Hunyuan)\\s*Image\\s*\\d"
+      ],
+      "hunyuan-hy4": [
+        "re:\\bHy\\s*4(?:\\.\\d+)*\\b"
+      ]
+    }
   },
   {
     "id": "hunyuan-mt3-repo",
@@ -1096,9 +1148,18 @@
       ],
       "eleven-scribe": [
         "re:\\bScribe\\s+v\\d+(?:\\.\\d+)*\\b"
+      ],
+      "eleven-dubbing": [
+        "re:\\bEleven(?:Labs)?\\s+Dubbing\\s+v\\d"
       ]
     },
-    "titleModelOnly": true
+    "titleModelOnly": true,
+    "announcementHosts": [
+      "elevenlabs.io"
+    ],
+    "bodyLaunchNames": {
+      "eleven-dubbing": "Eleven Dubbing v?\\d+(?:\\.\\d+)*"
+    }
   },
   {
     "id": "qwen-official-rss",

@@ -6,7 +6,7 @@ import html
 import json
 import re
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
@@ -134,6 +134,49 @@ def jsonld_items(page: str, source: dict) -> list[dict]:
                 "publishedAt": published,
                 **({"publicationDateKind": "jsonld-datePublished"} if parse_date(obj.get("datePublished")) else {}),
             })
+    return results
+
+
+def jsonld_article(page: str, source: dict) -> dict | None:
+    """The page's single dated Article node about a configured model."""
+    found = []
+    for raw in re.findall(r"<script\b[^>]*type=[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", page, flags=re.I | re.S):
+        try:
+            payload = json.loads(html.unescape(raw.strip()))
+        except json.JSONDecodeError:
+            continue
+        found += [obj for obj in walk_jsonld(payload)
+                  if obj.get("@type") in {"Article", "NewsArticle", "BlogPosting", "TechArticle"}]
+    if len(found) != 1:
+        return None
+    title = clean_text(str(found[0].get("headline") or ""))
+    published = parse_date(found[0].get("datePublished"))
+    # "Meet Kimi K3.2 Flash, ..." is a launch headline too.
+    launch = is_release_candidate(title, published) or (re.match(r"meet\s", title, re.I) and not non_release_title(title))
+    if not published or not match_model(title, source) or not launch:
+        return None
+    return {"title": title, "summary": clean_text(str(found[0].get("description") or "")),
+            "publishedAt": published, "publicationDateKind": "jsonld-datePublished"}
+
+
+def hunyuan_research_items(page: str, source: dict) -> list[dict]:
+    """Tencent Hy public research list. displayPublishTime is the date shown on the article (Beijing day)."""
+    payload = json.loads(page)
+    rows = (payload.get("data") or {}).get("list")
+    if payload.get("code") != 0 or not isinstance(rows, list) or not rows:
+        raise ValueError("Unexpected Tencent Hy research list")
+    results = []
+    for row in rows:
+        title, stamp = clean_text(str(row.get("title") or "")), row.get("displayPublishTime")
+        if row.get("publicVisible") != 1 or not isinstance(stamp, int) or not match_model(title, source):
+            continue
+        day = (datetime.fromtimestamp(stamp, timezone.utc) + timedelta(hours=8)).date().isoformat()
+        published = parse_date(day)
+        if not is_release_candidate(title, published):
+            continue
+        results.append({"title": title, "summary": clean_text(str(row.get("desc") or ""))[:520],
+                        "url": source["articleBase"] + str(row.get("customUrl") or row.get("id")),
+                        "publishedAt": published, "publicationDateKind": "article-published-metadata"})
     return results
 
 
@@ -757,7 +800,10 @@ def rss_items(body: bytes, source: dict) -> list[dict]:
             r"\b(?:introducing|launch(?:ing|es)?|release(?:d)?|availability|pricing|subscription|credits|access|upgrade|update(?:s|d)?|new feature|now available)\b",
             title, re.I
         ) and urlsplit(url).scheme == "https" and urlsplit(url).hostname in source.get("announcementHosts", [])
-        if not model_release and not product:
+        # Marketing headlines may leave the model to the summary; the article body decides.
+        candidate = not model_release and not product and explicit_published and any(
+            re.search(pattern, title + " " + summary) for pattern in (source.get("bodyLaunchNames") or {}).values())
+        if not model_release and not product and not candidate:
             continue
         results.append({
             "title": title, "summary": summary, "url": url,
@@ -765,6 +811,7 @@ def rss_items(body: bytes, source: dict) -> list[dict]:
             **({"publicationDateKind": "feed-published"} if explicit_published else {}),
             **({"preciseFeedPublishedAt": precise_published} if precise_published and precise_published == explicit_published else {}),
             **({"updateType": "product-announcement"} if not model_release else {}),
+            **({"bodyLaunchCandidate": True} if candidate else {}),
         })
     return results
 

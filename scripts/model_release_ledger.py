@@ -6,10 +6,10 @@ import re
 from datetime import date, datetime, timedelta
 
 try:
-    from scripts.model_release_evidence import (release_name, launch_name, launch_names, body_launch_name, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
+    from scripts.model_release_evidence import (release_name, launch_name, launch_names, body_launch_names, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
     from scripts.model_observation_normalization import normalize_url
 except ModuleNotFoundError:
-    from model_release_evidence import (release_name, launch_name, launch_names, body_launch_name, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
+    from model_release_evidence import (release_name, launch_name, launch_names, body_launch_names, key, evidence_item, evidence_rejection, fingerprint, proof_key, ledger_record, prior_eligible, STAGE_WARNING)
     from model_observation_normalization import normalize_url
 
 def collect_release_proofs(families, updates, sources, status, vendor_topics, today, previous=None, outcomes=None):
@@ -47,7 +47,7 @@ def collect_release_proofs(families, updates, sources, status, vendor_topics, to
         if item.get("official") is not True or source.get("official") is not True or not source.get("active"):
             report(item, "source-not-approved")
             continue
-        name = body_launch_name(item) or launch_name(item.get("title"))
+        name = body_launch_names(item) or launch_name(item.get("title"))
         if not name:
             title = str(item.get("title") or "")
             reason = ("needs-release-stage-review" if re.search(
@@ -56,7 +56,7 @@ def collect_release_proofs(families, updates, sources, status, vendor_topics, to
                       else "needs-explicit-release-title")
             report(item, reason)
             continue
-        for name in ([body_launch_name(item)] if body_launch_name(item) else launch_names(item.get("title"))):
+        for name in body_launch_names(item) or launch_names(item.get("title")):
             identity = (family["id"], key(name))
             try:
                 conflicts[identity].add(date.fromisoformat(str(item.get("publishedAt"))[:10]).isoformat())

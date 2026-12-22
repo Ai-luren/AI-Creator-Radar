@@ -82,6 +82,8 @@ try:
         version_document_items,
         markdown_dated_release_headings,
         version_document_json_items,
+        jsonld_article,
+        hunyuan_research_items,
         html_page_items,
         zhipu_research_items,
         niji_release_items,
@@ -119,6 +121,8 @@ except ModuleNotFoundError:
         version_document_items,
         markdown_dated_release_headings,
         version_document_json_items,
+        jsonld_article,
+        hunyuan_research_items,
         html_page_items,
         zhipu_research_items,
         niji_release_items,
@@ -160,6 +164,7 @@ except ModuleNotFoundError:
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_FILE = ROOT / "config" / "model-sources.json"
 MODELS_FILE = ROOT / "site" / "data" / "models.json"
+SEEDS_FILE = ROOT / "config" / "model-family-seeds.json"
 UPDATES_FILE = ROOT / "site" / "data" / "model-updates.json"
 STATUS_FILE = ROOT / "site" / "data" / "model-monitor-status.json"
 STATE_FILE = ROOT / "site" / "data" / "model-monitor-state.json"
@@ -283,21 +288,24 @@ def enrich_article_dates(source, items, article_cache=None):
 BODY_LAUNCH_FORMS = (
     r"\bthe first model we(?:'|’)re (?:making available|releasing|launching)(?:\s+(?:through|via|in|on|with)\s+[^.,;]{{1,60}})?\s+is\s+(?P<name>{n})",
     r"(?P<name>{n}),?[^.;]{{0,80}}?\bis the first (?:model )?we(?:'|’)re making available",
-    r"\b(?:today|now),?\s+we(?:'|’)re\s+(?:releasing|launching|introducing)\s+(?P<name>{n})\b",
+    r"\b(?:today|now),?\s+(?:we(?:'|’)re|we are|[A-Z]\w+ is)\s+(?:releasing|launching|introducing|announcing)\s+(?P<name>{n})\b(?:\s+and\s+(?P<second>{n})\b)?",
 )
 
 
 def body_launch_statement(page, name_pattern):
-    """One model named by an explicit first-release sentence, with that sentence; else None."""
+    """The model(s) named by an explicit first-release sentence, with that sentence; else None.
+
+    Every launch sentence in the article must name the same set of models."""
     text = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<nav\b.*?</nav>|<footer\b.*?</footer>", " ", page or "", flags=re.I | re.S)
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text)))
     found = {}
     for form in BODY_LAUNCH_FORMS:
         for match in re.finditer(form.format(n=name_pattern), text, re.I):
-            name = clean_text(match.group("name")).rstrip(".,")
-            start = text.rfind(". ", 0, match.start()) + 1
+            names = [clean_text(value).rstrip(".,") for value in match.groupdict().values() if value]
+            start = max(text.rfind(". ", 0, match.start()) + 1, match.start() - 60)
             end = text.find(". ", match.end())
-            found.setdefault(re.sub(r"[\s_\-‐‑]+", "", name.casefold()), (name, text[start:end + 1 if end >= 0 else None].strip()[:300]))
+            identity = frozenset(re.sub(r"[\s_\-‐‑]+", "", name.casefold()) for name in names)
+            found.setdefault(identity, (names, text[start:end + 1 if end >= 0 else None].strip()[:300]))
     return next(iter(found.values())) if len(found) == 1 else None
 
 
@@ -326,7 +334,8 @@ def enrich_body_launches(source, items, now=None):
         parts = urlsplit(url)
         published = parse_date(item.get("publishedAt"))
         if (item.get("updateType") != "product-announcement" or item.get("publicationDateKind") != "feed-published"
-                or not published or not re.match(r"(?:introducing|announcing)\s", str(item.get("title") or ""), re.I)
+                or not published or not (item.get("bodyLaunchCandidate")
+                                         or re.match(r"(?:introducing|announcing)\s", str(item.get("title") or ""), re.I))
                 or parts.scheme != "https" or parts.hostname not in hosts or not parts.path.strip("/")
                 or not today - timedelta(days=29) <= date.fromisoformat(published[:10]) <= today or checked >= 5):
             continue
@@ -335,8 +344,32 @@ def enrich_body_launches(source, items, now=None):
             statement = probe_body_launch(url, pattern)
             if statement:
                 item.pop("updateType", None)
-                item.update({"modelId": family, "launchModelName": statement[0], "launchStatement": statement[1]})
+                item.pop("bodyLaunchCandidate", None)
+                item.update({"modelId": family, "launchModelNames": statement[0], "launchStatement": statement[1]})
                 break
+    # Articles read only because their summary names a model are dropped unless the body announces it.
+    return [item for item in items if not item.get("bodyLaunchCandidate")]
+
+
+def jsonld_article_items(page, source):
+    """Listing of official articles whose own JSON-LD carries headline and datePublished."""
+    paths = list(dict.fromkeys(re.findall(source["articlePath"], page)))[:5]
+    items = []
+    for path in paths:
+        url = urljoin(source["url"], path)
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
+            with urllib.request.build_opener(SameHostRedirect()).open(req, timeout=12) as response:
+                raw = response.read(MAX_BYTES + 1)
+        except OSError:
+            continue
+        if len(raw) > MAX_BYTES:
+            continue
+        item = jsonld_article(raw.decode("utf-8", errors="replace"), source)
+        if item:
+            items.append({**item, "url": url})
+    if not paths:
+        raise ValueError("Expected article links in the official listing")
     return items
 
 
@@ -427,7 +460,12 @@ def fetch_source_once(source: dict, article_cache=None, conditional=None) -> tup
     }
     if cache:
         headers["If-None-Match"] = cache["etag"]
-    request = urllib.request.Request(source["url"], headers=headers)
+    payload = None
+    if source.get("postJson") is not None:
+        payload = json.dumps(source["postJson"]).encode("utf-8")
+        headers.update({"Content-Type": "application/json", "Accept": "application/json",
+                        "Accept-Language": source.get("acceptLanguage", "zh")})
+    request = urllib.request.Request(source["url"], data=payload, headers=headers)
     try:
         with urllib.request.urlopen(request, timeout=source.get('requestTimeoutSeconds', 24)) as response:
             body = response.read(MAX_BYTES + 1)
@@ -460,6 +498,10 @@ def fetch_source_once(source: dict, article_cache=None, conditional=None) -> tup
                 items = markdown_dated_release_headings(page, source)
             elif source_type == "version-document-json":
                 items = version_document_json_items(page, source)
+            elif source_type == "jsonld-article-index":
+                items = jsonld_article_items(page, source)
+            elif source_type == "hunyuan-research-json":
+                items = hunyuan_research_items(page, source)
             else:
                 items = markdown_news_items(page, source) if source_type == "markdown-news" else html_page_items(page, source)
         items = enrich_article_dates(source, items, article_cache)
@@ -655,7 +697,8 @@ def main() -> int:
             parser.error(f"Unknown or inactive source: {args.source}")
 
     models_list = load_json(MODELS_FILE, [])
-    models = {model["id"]: model for model in models_list if model.get("id")}
+    # Seed families are created in models.json only once a release of theirs is verified.
+    models = {model["id"]: model for model in [*load_json(SEEDS_FILE, []), *models_list] if model.get("id")}
     previous_updates = load_json(UPDATES_FILE, {"items": []})
     previous_status = load_json(STATUS_FILE, {"sources": []})
     old_status = {entry.get("id"): entry for entry in previous_status.get("sources", [])}
