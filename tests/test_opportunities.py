@@ -90,6 +90,24 @@ class OpportunityCards(unittest.TestCase):
         self.assertEqual(b.one_line("12 月 16 日火山引擎大会公布旗舰版。"), "")
         self.assertEqual(b.one_line("支持多参考图生成和精细编辑，官方工具可试用。"), "支持多参考图生成和精细编辑，官方工具可试用")
 
+    def test_packaging_table_puts_models_we_have_but_do_not_present_first(self):
+        page = lambda path, kind, text: {"url": "https://renoise.ai/" + path, "kind": kind, "text": text}
+        catalog = {**CATALOG, "pages": [page("features/movie", "功能页", "AI Movie Maker | Script to film"),
+                                        page("blog/flux-3-video-review", "博客", "Flux 3 Video review"),
+                                        page("guides/ads", "指南", "Make ads with Wan 4 Video")]}
+        guide = lambda title, model, **more: {"brand": "Higgsfield", "kind": "指南", "title": title, "url": "https://higgsfield.ai/" + title, "day": "2026-12-16",
+                                              "scenes": ["电影短片"], "models": [model], **more}
+        gaps = [{"name": n, "category": "video", "day": "2026-12-15", "renoise": {"level": level}}
+                for n, level in (("Wan 4 Video", "version"), ("Kling 9", "none"), ("Muse Video 2", "version"), ("Flux 3 Video", "version"), ("Magi 3", "version"))]
+        items = [guide("Film with Wan 4 Video", "Wan 4 Video"), guide("Film with Kling 9", "Kling 9"), guide("Film with Flux 3 Video", "Flux 3 Video"),
+                 guide("Film with Muse Video 2", "Muse Video 2", command="/film-bible"), guide("Film with Muse Video 2", "Muse Video 2", url="https://higgsfield.ai/part-2"),
+                 guide("How we made a film", "Magi 3"), guide("Old film with Kling 9", "Kling 9", day="2026-10-01")]
+        table = b.packaging_table(gaps, catalog, {"items": items}, TODAY)
+        self.assertEqual([(r["name"], r["renoise"]["packaging"]) for r in table["models"]],
+                         [("Flux 3 Video", "article"), ("Muse Video 2", "scene"), ("Kling 9", "scene"), ("Wan 4 Video", "packaged")])
+        self.assertEqual([len(r["offers"]) for r in table["models"]], [1, 1, 1, 1])
+        self.assertEqual([(s["name"], [o["title"] for o in s["offers"]]) for s in table["scenes"]], [("电影短片", ["How we made a film"])])
+
     def test_shipped_trends_config(self):
         for t in b.load_studios()["trends"]:
             re.compile(t["pattern"])

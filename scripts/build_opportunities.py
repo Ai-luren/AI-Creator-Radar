@@ -3,7 +3,7 @@
 The gap table answers "competitors have it, do we?" from public official records.
 The cards pick at most three things worth a look today, each one: what happened,
 where Renoise stands, one optional suggestion. No network, no language model.
-Writes site/data/renoise-gap.json and site/data/opportunities.json (Actions only).
+Writes site/data/renoise-gap.json, model-packaging.json and opportunities.json (Actions only).
 """
 from __future__ import annotations
 
@@ -16,12 +16,14 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from collect_scene_packaging import SCENES  # noqa: E402
 from feature_studios import load as load_studios  # noqa: E402
 from renoise_catalog import find_model, identity, mentions  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site/data/opportunities.json"
 GAP_OUT = ROOT / "site/data/renoise-gap.json"
+PACK_OUT = ROOT / "site/data/model-packaging.json"
 TREND_DAYS = 30
 TREND_MIN_BRANDS = 2
 
@@ -176,9 +178,9 @@ def feature_status(catalog: dict, trend: dict) -> dict:
 
 MAX_PICKS = 3
 # Same scene names as scripts/collect_scene_packaging.py, matched to Renoise's public feature pages.
-SCENE_PAGES = {"广告营销": r"^marketing studio|product video", "短剧": r"short drama", "动漫": r"anime|cartoon", "电影短片": r"movie maker",
+SCENE_PAGES = {"广告营销": r"^marketing studio|product video", "短剧": r"short drama", "动漫": r"anime|cartoon", "电影短片": r"movie maker|cinematic studio",
                "数字人口播": r"avatar", "音乐 MV": r"music video", "自媒体": r"reels|youtube", "图片编辑": r"photo editor|image editor",
-               "代码 / CGI 制作": r"code-built|代码做视频"}
+               "代码 / CGI 制作": r"motion studio|code-built"}
 STALE_DAYS = 3  # after three days on top with nothing new, a card steps back for the next one
 NEW_MODEL_DAYS = 7
 PACKAGE_DAYS = 14
@@ -219,7 +221,7 @@ def when(hit: dict) -> str:
 
 def reviewed_packaging(app_updates: dict) -> list:
     """Ready-made tools a competitor built on one model, seen by a person on the brand's own site."""
-    return [{"brand": e["brand"], "title": e["title"], "url": e["sourceUrl"], "day": e["observedOn"], "observed": True, **e["packaging"]}
+    return [{"brand": e["brand"], "title": e["title"], "url": e["sourceUrl"], "day": e["observedOn"], "observed": True, "summary": "".join(re.findall(r"文案(「[^」]+」)", e.get("note") or "")[:1]), **e["packaging"]}
             for e in app_updates.get("reviewedObservations", []) if e.get("packaging") and on_brand_site(e.get("brand"), e.get("sourceUrl"))]
 
 
@@ -288,6 +290,74 @@ def model_cards(gaps: list, catalog: dict, packaging: dict, strengths: dict, sum
                         "suggestion": "可考虑：先试效果，合适就抢先上 " + name,
                         "score": 2 + recency(row["day"], today) + (1 if row["category"] in ("video", "image") else 0)})
     return out
+
+
+PACK_TABLE_DAYS = 30
+# A comparison, price or review article is not a way to use the model.
+ARTICLE_RE = re.compile(r"\bvs\b|review|pricing|price|cost|cheap|alternative|unlimited|best-|explained|overview|benchmark", re.I)
+
+
+HOWTO_RE = re.compile(r"how-to|prompt|tutorial", re.I)
+
+
+def scene_of_text(text: str) -> list:
+    return [name for name, rx in SCENES if re.search(rx, text, re.I)]
+
+
+def renoise_packaging(catalog: dict, name: str, scenes: list) -> dict:
+    """Do our own pages present this model as something to make? packaged / article / scene / none, with the pages."""
+    pages = [p for p in catalog.get("pages", []) if p.get("text")]
+    names = {f["url"]: f["name"] for f in catalog.get("features", [])}
+    link = lambda p: {"kind": p["kind"], "title": names.get(p["url"]) or p["text"].split(" | ")[0].split(" • ")[0], "url": p["url"]}
+    named = sorted((p for p in pages if name and mentions(name, p["text"])), key=lambda p: not mentions(name, p["text"].split(" | ")[0]))
+    slug = lambda p: p["url"].rsplit("/", 1)[-1]
+    # A blog post counts only when it teaches making something; news about the model does not.
+    use = [p for p in named if not ARTICLE_RE.search(slug(p)) and (p["kind"] != "博客" or HOWTO_RE.search(slug(p)))]
+    if use:
+        return {"packaging": "packaged", "pages": [link(p) for p in use[:3]]}
+    ours, _ = scene_pages(catalog, scenes)
+    covers = [{"kind": "场景页", "title": p["name"], "url": p["url"]} for p in ours[:3]]
+    if named:
+        return {"packaging": "article", "pages": [link(p) for p in named[:2]] + covers[:2]}
+    return {"packaging": "scene" if covers else "none", "pages": covers}
+
+
+def packaging_table(gaps: list, catalog: dict, packaging: dict, today: date) -> dict:
+    """One row per recent model competitors turned into a use case, then the use cases sold without naming a model."""
+    recent = [x for x in packaging.get("items", []) if not x.get("baseline") and x.get("scenes") and not is_renoise(x.get("brand"))
+              and day_of(x.get("day")) and 0 <= (today - day_of(x["day"])).days < PACK_TABLE_DAYS]
+    offer = lambda x: {"brand": x["brand"], "title": x["title"], "url": x["url"], "day": x["day"], "observed": bool(x.get("observed")), "scenes": x["scenes"],
+                       "hook": x.get("summary") or "", "start": x.get("command") or "", "files": bool(x.get("files")), "steps": x.get("steps") or []}
+    # Two parts of one breakdown share a title; one line is enough.
+    newest = lambda packs: list({(x["brand"], x["title"]): offer(x) for x in sorted(packs, key=lambda x: (x["day"], bool(x.get("steps"))))}.values())[::-1]
+    union = lambda packs: list(dict.fromkeys(s for x in packs for s in x["scenes"]))
+    models, used = [], set()
+    for row in gaps:
+        # Only what the page itself is about: a model merely compared or listed in the body does not count.
+        packs = [x for x in recent if any(mentions(row["name"], m) for m in x.get("models", []))
+                 and (x.get("kind") not in ("指南", "博客") or mentions(row["name"], x["title"] + " | " + str(x.get("summary")) + " | " + " | ".join(x.get("tools") or [])))]
+        if not packs:
+            continue
+        used |= {x["url"] for x in packs}
+        level = row["renoise"]["level"]
+        ours = renoise_packaging(catalog, row["name"], union(packs))
+        models.append({"name": row["name"], "category": row["category"], "day": row["day"], "offers": newest(packs), "scenes": union(packs),
+                       "renoise": {"model": level, "modelUrl": row["renoise"].get("url"), **ours}})
+    # Have the model but do not present it: first, because no integration work stands in the way.
+    order = lambda r: (0 if r["renoise"]["model"] == "version" and r["renoise"]["packaging"] != "packaged" else 1 if r["renoise"]["model"] != "version" else 2,
+                       -len({o["brand"] for o in r["offers"]}), -len(r["offers"]), r["name"])
+    scenes = []
+    rest = [x for x in recent if x["url"] not in used]
+    for name in dict.fromkeys(s for s, _ in SCENES if any(x["scenes"][-1] == s for x in rest)):
+        packs = [x for x in rest if x["scenes"][-1] == name]
+        ours, _ = scene_pages(catalog, [name])
+        guides = [p for p in catalog.get("pages", []) if p.get("kind") in ("指南", "博客") and p.get("text") and not ARTICLE_RE.search(p["url"].rsplit("/", 1)[-1])
+                  and name in scene_of_text(p["text"].split(" | ")[0])]
+        pages = [{"kind": "场景页", "title": p["name"], "url": p["url"]} for p in ours] + [{"kind": p["kind"], "title": p["text"].split(" | ")[0], "url": p["url"]} for p in guides]
+        scenes.append({"name": name, "offers": newest(packs), "renoise": {"packaging": "scene" if pages else "none", "pages": pages[:3]}})
+    pages = catalog.get("pages", [])
+    return {"schema": "model-packaging/v1", "windowEnd": today.isoformat(), "models": sorted(models, key=order), "scenes": scenes,
+            "pagesRead": sum(1 for p in pages if p.get("text")), "pagesListed": len(pages)}
 
 
 def feature_cards(features: list, studios_doc: dict, today: date) -> list:
@@ -383,6 +453,10 @@ def main() -> int:
     gap, doc = build(releases, read_json(data / "app-updates.json", {}), catalog, load_studios(), brand_of,
                      read_json(data / "scene-packaging.json", {}), read_json(data / "model-strengths.json", {}), previous, today, read_json(data / "arena-boards.json", {}))
     write_json(GAP_OUT, gap)
+    # Without our own pages every row would claim we do not present the model; keep the last table instead.
+    if any(p.get("text") for p in catalog.get("pages", [])):
+        guides = read_json(data / "scene-packaging.json", {}).get("items", [])
+        write_json(PACK_OUT, packaging_table(gap["models"], catalog, {"items": guides + reviewed_packaging(read_json(data / "app-updates.json", {}))}, today))
     if doc != {k: v for k, v in previous.items() if k != "updatedAt"}:
         write_json(OUT, {**doc, "updatedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")})
     print("Opportunities:", len(doc["cards"]), "cards; today:", ", ".join(doc["picks"]))

@@ -433,7 +433,7 @@ function sceneChanceBlock(t){var mine=followEvents(state.appUpdates,state.modelR
   var ev=[],m=x.models.filter(function(v){return sceneKey(x.title).includes(sceneKey(v).replace(/^muse/,''))})[0]||(x.kind==='工作室'?x.models[0]:''),tr=packagingTraits(x),r=mine.filter(function(y){return sceneOf(briefTitle(y)+' '+y.area).some(function(s){return x.scenes.includes(s)})});
   x.models.forEach(function(v){x.scenes.forEach(function(s){var p=modelScenePlaces(v,s);if(p.length)ev.push(v+'：'+p.join('、'))})});
   return briefLi(0,x.scenes[0],x.brand+(m?' 把 '+m+' 做成'+x.scenes.join('、')+'方案':'：'+x.title)+(tr.length?'（'+tr.join(' · ')+'）':''),x.url,x.day.slice(5)+(x.observed?' 发现':''),'<p>'+esc(x.kind+'：'+x.title)+'</p>'+packagingNote(x)+(ev.length?'<p>榜单依据：'+esc(ev.join('；'))+'</p>':'')+'<p>'+(r.length?'Renoise 近 30 天也有：'+esc(r.slice(0,2).map(function(y){return y.day.slice(5)+' '+briefTitle(y)}).join('；')):'Renoise 近 30 天没有这个场景的官方动作')+'</p>')});
- return rows.length?'<section class="topic-section brief-block"><h2>竞品把模型用在哪 <small>近 14 天，他们怎么把模型包装成自己的能力，点开看步骤</small></h2>'+briefList(rows,6)+'</section>':''}
+ return rows.length?'<section class="topic-section brief-block"><h2>竞品把模型用在哪 <small>近 14 天，他们怎么把模型包装成自己的能力，点开看步骤</small><a class="text-link" href="./opportunities.html#pack">和 Renoise 对照 →</a></h2>'+briefList(rows,6)+'</section>':''}
 // Search rows for competitor moves: [title, meta, extra words, url].
 function searchFeatures(){var out=[];
  ((state.gap||{}).features||[]).forEach(function(f){f.competitors.forEach(function(c){out.push([f.name+'：'+c.brand,c.day+(c.observed?' 发现':'')+' · '+c.title,'竞品功能 '+f.name.split(' / ').map(function(p){return /工作室$/.test(f.name)?p.replace(/工作室$/,'')+'工作室':p}).join(' '),c.url])})});
