@@ -356,7 +356,7 @@ function briefNews(t){
  return pool.sort(function(a,b){return b.src.length-a.src.length||Date.parse(b.when)-Date.parse(a.when)});
 }
 // Several brands doing the same thing within a month (the latest this week) read as one line: the same model, or the same kind of feature.
-var briefFeat=[['模型竞技场',/arena|竞技场/i],['动漫工作室',/anime|动漫/i],['MCP',/\bmcp\b/i],['数字人',/数字人|avatar|lip ?sync|对口型/i],['音乐',/音乐|music|歌曲/i],['3D',/\b3D\b|建模|白模/i],['剧本 / 分镜',/剧本|分镜|storyboard/i]],
+var briefFeat=[['模型竞技场',/arena|竞技场/i],['动漫 / 漫画工作室',/anime|动漫|animation studio|漫画工作室/i],['MCP',/\bmcp\b/i],['数字人',/数字人|avatar|lip ?sync|对口型/i],['音乐',/音乐|music|歌曲/i],['3D',/\b3D\b|建模|白模/i],['剧本 / 分镜',/剧本|分镜|storyboard/i]],
  briefModelRe=/\b(seedance|kling|muse|happy ?wan|veo|sora|nano ?banana|gpt|mirelo|pixverse|krea|fish audio|seedream|hailuo|vidu|flux|midjourney|suno|magi)(?:[\s-]*(?:sfx|image|video|prime))?[\s-]*v?([a-z]?\d+(?:\.\d+)?(?![\dk]))?/gi;
 function briefModels(s){var m,r=[];briefModelRe.lastIndex=0;while((m=briefModelRe.exec(s)))r.push([(m[1]+(m[2]||'')).toLowerCase().replace(/ /g,''),m[1]+(m[2]?' '+m[2]:'')]);return r}
 function briefTogether(rows,t){

@@ -104,6 +104,21 @@ class GapTable(unittest.TestCase):
         self.assertEqual((len(row["competitors"]), row["renoise"]["level"]), (2, "page"))
         self.assertEqual(b.feature_gaps(self.records, {}, trends, date(2026, 12, 22))[0]["renoise"]["level"], "none")
 
+    def test_trend_cards_and_gap_table_list_the_same_brands(self):
+        """Reported 2026-12-22: the arena trend card missed LibTV, known only from a reviewed observation."""
+        event = {"claimType": "first-party-product-surface", "observedAt": "2026-12-18T01:00:00Z", "sourceUrl": "https://www.oiioii.ai/"}
+        app = {"events": [{**event, "sourceId": "o", "featureName": "模型竞技场入口"}, {**event, "sourceId": "h", "featureName": "Higgsfield Arena"}],
+               "reviewedObservations": [
+                   {"brand": "LibTV", "title": "LibTV Arena 视频模型竞技场已开放", "sourceUrl": "https://www.libtv.com/arena", "observedOn": "2026-12-18"},
+                   {"brand": "Flova", "title": "Flova 竞技场", "sourceUrl": "https://m.sohu.com/a/1", "observedOn": "2026-12-18"}]}
+        records = b.official_records(app, {}, {"o": "OiiOii", "h": "Higgsfield"})
+        doc = b.load_studios()
+        trend = next(t for t in b.feature_trends(records, doc, date(2026, 12, 22), CATALOG) if t["id"] == "model-arena")
+        gap = next(t for t in b.feature_gaps(records, CATALOG, doc, date(2026, 12, 22)) if t["id"] == "model-arena")
+        brands = {"OiiOii", "Higgsfield", "LibTV"}
+        self.assertEqual(({x["brand"] for x in trend["competitors"]}, trend["brandCount"]), (brands, 3))
+        self.assertEqual({x["brand"] for x in gap["competitors"]}, brands)
+
 
 if __name__ == "__main__":
     unittest.main()

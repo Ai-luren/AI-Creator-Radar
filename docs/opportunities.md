@@ -35,4 +35,5 @@
   - `features`：近 30 天至少 2 家竞品在做的同类功能（规则在 `config/feature-studios.json` 的 `trends`）；`renoisePattern` 用来匹配 Renoise 的公开功能页。
 - Renoise 状态：`version` 已有这一版；`family` 有同系列、没看到这一版；`page` 有相关功能页，深度是否相当由人判断；`none` 没看到。「没看到」不等于产品里一定没有。
 - 只有接入记录或首次读取后新出现的页面才有 Renoise 日期，才计算「晚几天」；插件说明里提到某模型只证明有，不当作上线日期。
+- 竞品趋势和差距表读同一份官方记录（`official_records`）：采集事件加人工核对过的观察，后者只收品牌自己网站上的页面，媒体报道不算。
 - 机会卡和竞品趋势使用同一份判断。展示：`site/opportunities.html` 顶部的完整表格，今日速览的「Renoise 差距」。

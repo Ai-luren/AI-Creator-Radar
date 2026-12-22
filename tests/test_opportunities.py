@@ -124,18 +124,18 @@ class CapabilityHookTests(unittest.TestCase):
         ev = lambda sid, name, day, claim="first-party-product-surface": {"sourceId": sid, "featureName": name, "observedAt": day + "T00:00:00Z",
                                                                          "claimType": claim, "sourceUrl": "https://x.example/" + sid}
         one = [ev("libtv-home", "代码成片", "2026-12-18"), ev("tapnow-youtube", "From Code to Video", "2026-12-15", "external-product-report")]
-        self.assertEqual(b.feature_trends(one, brand_of, doc, TODAY), [])
+        self.assertEqual(b.feature_trends(b.official_records({"events": one}, {}, brand_of), doc, TODAY), [])
         two = one + [ev("tapnow-youtube", "From Code to Video", "2026-12-15", "first-party-product-video"), ev("libtv-home", "代码成片", "2026-10-01")]
-        trend = b.feature_trends(two, brand_of, doc, TODAY)[0]
+        trend = b.feature_trends(b.official_records({"events": two}, {}, brand_of), doc, TODAY)[0]
         self.assertEqual((trend["brandCount"], trend["lastDay"], trend["renoiseLevel"], trend["studio"]), (2, "2026-12-18", "none", "Agent 剪辑台"))
         self.assertEqual([c["brand"] for c in trend["competitors"]], ["LibTV", "TapNow"])
         jimeng = two + [{"sourceId": "jimeng-web-changelog", "featureName": "动效工作室 · 风格模板", "claimType": "first-party-product-changelog",
                          "publisherCalendarDay": "2026-12-16", "observedAt": "2026-12-20T00:00:00Z", "sourceUrl": "https://jimeng.jianying.com/tutorials/changelog#release-2026-12-16"}]
         doc["trends"][0]["pattern"] += "|动效工作室"
-        trend = b.feature_trends(jimeng, dict(brand_of, **{"jimeng-web-changelog": "即梦"}), doc, TODAY)[0]
+        trend = b.feature_trends(b.official_records({"events": jimeng}, {}, dict(brand_of, **{"jimeng-web-changelog": "即梦"})), doc, TODAY)[0]
         self.assertEqual({c["brand"]: c["day"] for c in trend["competitors"]}["即梦"], "2026-12-16")
         with_renoise = two + [ev("renoise-plugin", "Code to video skill", "2026-12-19", "first-party-plugin-release")]
-        trend = b.feature_trends(with_renoise, brand_of, doc, TODAY)[0]
+        trend = b.feature_trends(b.official_records({"events": with_renoise}, {}, brand_of), doc, TODAY)[0]
         self.assertEqual((trend["brandCount"], trend["renoiseLevel"]), (2, "feature"))
 
     def test_shipped_trends_config_compiles(self):

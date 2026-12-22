@@ -67,7 +67,7 @@
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function safe(u){return /^https:\/\//.test(u||'')?esc(u):''}
   function link(x){var u=safe(x.url);var t=esc(x.title||x.url);return u?'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>':t}
-  function signals(list){return list&&list.length?'<ul>'+list.map(function(x){return '<li>'+(x.brand?'<strong>'+esc(x.brand)+'</strong>':'')+link(x)+(x.day?' <span class="meta">'+esc(x.day)+'</span>':'')+'</li>'}).join('')+'</ul>':''}
+  function signals(list){return list&&list.length?'<ul>'+list.map(function(x){return '<li>'+(x.brand?'<strong>'+esc(x.brand)+'</strong>':'')+link(x)+(x.day?' <span class="meta">'+esc(x.day)+(x.observed?' 发现':'')+'</span>':'')+'</li>'}).join('')+'</ul>':''}
   function card(c){
     var s=c.signals||{},sc=c.scores||{},v=VER[c.verification]||['已核实','ok'];
     var hooks=(c.hooks||[]).filter(function(h){return h.label});

@@ -13,6 +13,7 @@ import re
 import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from feature_studios import load as load_studios, studios_for_model  # noqa: E402
@@ -105,6 +106,16 @@ GAP_SKIP_FAMILIES = {"gpt-live", "gemini-live", "gemini-transcribe", "qwen-audio
 GAP_BRANDS = {"Higgsfield", "LibTV", "TapNow", "OiiOii", "Flova", "Runway", "即梦", "Pika", "OpenArt", "PixVerse", "Vidu"}
 
 
+# Reviewed observations may cite the press; only a page on the brand's own site counts as an official record.
+BRAND_HOSTS = {"Higgsfield": "higgsfield.ai", "LibTV": "libtv.com|liblib.tv", "TapNow": "tapnow.ai|tapnow.media", "OiiOii": "oiioii.ai|oiioii.tv",
+               "Flova": "flova.ai", "Runway": "runwayml.com", "即梦": "jimeng.jianying.com", "Renoise": "renoise.ai|renoise.tv"}
+
+
+def on_brand_site(brand, url) -> bool:
+    host = urlsplit(str(url or "")).hostname or ""
+    return any(host == h or host.endswith("." + h) for h in BRAND_HOSTS.get(re.sub(r"（.*）$", "", str(brand or "")), "").split("|") if h)
+
+
 def official_records(app_updates: dict, releases: dict, brand_of: dict) -> list:
     """Every official competitor / Renoise record as brand, title, url, day, observed (day = first seen, not launch)."""
     out = []
@@ -121,6 +132,8 @@ def official_records(app_updates: dict, releases: dict, brand_of: dict) -> list:
             add(brand_of.get(e.get("sourceId")), e.get("featureName"), e.get("sourceUrl") or e.get("featureUrl"),
                 e.get("publisherCalendarDay") or e.get("releaseDate") or china_day(e.get("videoPublishedAt")), china_day(e.get("observedAt")))
     for e in app_updates.get("reviewedObservations", []):
+        if not on_brand_site(e.get("brand") or brand_of.get(e.get("sourceId")), e.get("sourceUrl")):
+            continue
         add(e.get("brand") or brand_of.get(e.get("sourceId")), e.get("title") or e.get("featureName"), e.get("sourceUrl"),
             e.get("historicalEvidenceDate") or china_day(e.get("publisherPublishedAt")), e.get("observedOn"))
     for e in releases.get("platformIntegrations", []):
@@ -196,14 +209,17 @@ def model_gaps(releases: dict, catalog: dict, records: list, today: date) -> lis
     return sorted(out, key=lambda r: (rank[r["renoise"]["level"]], -len(r["competitors"]), [-ord(c) for c in r["day"]], r["name"]))
 
 
+def trend_records(records: list, trend: dict, today: date) -> list:
+    start = (today - timedelta(days=TREND_DAYS - 1)).isoformat()
+    pattern = re.compile(trend["pattern"], re.I)
+    return [r for r in records if start <= r["day"] <= today.isoformat() and pattern.search(r["title"])]
+
+
 def feature_gaps(records: list, catalog: dict, studios_doc: dict, today: date) -> list:
     """Same kind of feature at two or more competitors in 30 days, next to the Renoise page that covers it."""
-    start = (today - timedelta(days=TREND_DAYS - 1)).isoformat()
     out = []
     for trend in studios_doc.get("trends", []):
-        pattern = re.compile(trend["pattern"], re.I)
-        hits = earliest_by_brand([r for r in records if r["brand"] in GAP_BRANDS and start <= r["day"] <= today.isoformat()
-                                  and pattern.search(r["title"])])
+        hits = earliest_by_brand([r for r in trend_records(records, trend, today) if r["brand"] in GAP_BRANDS])
         if len(hits) < TREND_MIN_BRANDS:
             continue
         out.append({"id": trend["id"], "name": trend["name"], "competitors": hits, "renoise": feature_status(catalog, trend)})
@@ -248,31 +264,21 @@ TREND_DAYS = 30
 TREND_MIN_BRANDS = 2
 
 
-def feature_trends(events: list, brand_of: dict, studios_doc: dict, today: date, catalog: dict = None) -> list:
-    """Same kind of feature shipped by >=2 competitors within TREND_DAYS (first-party records only).
+def feature_trends(records: list, studios_doc: dict, today: date, catalog: dict = None) -> list:
+    """Same kind of feature shipped by >=2 competitors within TREND_DAYS (official records only).
 
+    Reads the same records as the gap table, so the two can never list different brands.
     Facts first (who shipped what, when, with links), Renoise status, then one optional suggestion.
     """
-    start = today - timedelta(days=TREND_DAYS - 1)
     names = {s["id"]: s["name"] for s in studios_doc.get("studios", [])}
     out = []
     for trend in studios_doc.get("trends", []):
-        pattern = re.compile(trend["pattern"], re.I)
-        hits, renoise = {}, []
-        for event in events:
-            if not str(event.get("claimType", "")).startswith("first-party") or not pattern.search(event.get("featureName", "")):
-                continue
-            d = day_of(event.get("releaseDate") or event.get("publisherCalendarDay") or event.get("videoPublishedAt") or event.get("observedAt"))
-            url = event.get("sourceUrl") or event.get("featureUrl")
-            if not d or not start <= d <= today or not str(url or "").startswith("https://"):
-                continue
-            hit = {"title": event.get("featureName", "")[:120], "url": url, "day": d.isoformat()}
-            if is_renoise(event.get("sourceId")):
-                renoise.append(hit)
-                continue
-            brand = brand_of.get(event.get("sourceId"))
-            if brand and (brand not in hits or hits[brand]["day"] < hit["day"]):
-                hits[brand] = dict(hit, brand=brand)
+        matched = trend_records(records, trend, today)
+        renoise = [{k: r[k] for k in ("title", "url", "day")} for r in matched if is_renoise(r["brand"])]
+        hits = {}
+        for hit in matched:
+            if hit["brand"] in GAP_BRANDS and (hit["brand"] not in hits or hits[hit["brand"]]["day"] < hit["day"]):
+                hits[hit["brand"]] = {k: hit[k] for k in ("brand", "title", "url", "day", "observed")}
         if len(hits) < TREND_MIN_BRANDS:
             continue
         brands = sorted(hits.values(), key=lambda h: h["day"], reverse=True)
@@ -280,7 +286,7 @@ def feature_trends(events: list, brand_of: dict, studios_doc: dict, today: date,
         if not renoise and page["level"] == "page":
             renoise = [{"title": page["title"], "url": page["url"], "day": ""}]
         out.append({"id": trend["id"], "name": trend["name"], "brandCount": len(brands), "lastDay": brands[0]["day"],
-                    "competitors": brands[:6], "renoise": sorted(renoise, key=lambda h: h["day"], reverse=True)[:3],
+                    "competitors": brands, "renoise": sorted(renoise, key=lambda h: h["day"], reverse=True)[:3],
                     "renoiseLevel": "feature" if renoise else "none", "suggestion": trend.get("suggestion", ""),
                     "studio": names.get(trend.get("studioId"), "")})
     return sorted(out, key=lambda t: (t["renoiseLevel"] == "none", t["brandCount"], t["lastDay"]), reverse=True)
@@ -524,7 +530,7 @@ def main() -> int:
     catalog = read_json(data / "renoise-catalog.json", {})
     cards = build_cards(releases, read_json(data / "app-updates.json", {}), read_json(data / "models.json", []),
                         studios_doc, load_topics(), brand_of, today, catalog)
-    trends = feature_trends(read_json(data / "app-updates.json", {}).get("events", []), brand_of, studios_doc, today, catalog)
+    trends = feature_trends(official_records(read_json(data / "app-updates.json", {}), releases, brand_of), studios_doc, today, catalog)
     if catalog.get("models"):  # without the catalog every row would read as a gap
         write_gap(releases, read_json(data / "app-updates.json", {}), catalog, studios_doc, brand_of, today)
     previous = read_json(OUT, {})
