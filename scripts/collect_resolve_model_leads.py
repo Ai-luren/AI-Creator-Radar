@@ -428,7 +428,7 @@ def reconcile_candidate_dates(updates, resolution):
         days = {p["publishedAt"][:10] for p in matches}
         current_day = str(item.get("publishedAt") or "")[:10]
         if (item.get("official") is True and len(days) == 1
-                and item.get("publicationDateKind") not in {"jsonld-datePublished", "feed-published", "article-explicit-date"}
+                and item.get("publicationDateKind") not in {"jsonld-datePublished", "feed-published", "article-explicit-date", "article-published-metadata"}
                 and current_day not in days):
             proof = matches[0]
             item["listingPublishedAt"] = item.get("publishedAt")

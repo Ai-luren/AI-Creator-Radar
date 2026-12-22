@@ -140,6 +140,8 @@ def make_item(raw: dict, source: dict, models: dict, now_iso: str, observed_uppe
         **({"publicationDateKind": raw["publicationDateKind"], "publicationObservedAt": now_iso}
            if raw.get("publicationDateKind") else {}),
         **({"listingPublishedAt": raw["listingPublishedAt"]} if raw.get("listingPublishedAt") else {}),
+        **({"launchModelName": raw["launchModelName"], "launchStatement": raw["launchStatement"]}
+           if raw.get("launchModelName") and raw.get("launchStatement") else {}),
         **({"preciseFeedPublishedAt":raw["preciseFeedPublishedAt"],
             "feedTimestampFirstObservedBy":observed_upper_bound}
            if observed_upper_bound and raw.get("publicationDateKind")=="feed-published"
@@ -165,7 +167,7 @@ def merge_item(old: dict, new: dict) -> dict:
     first_seen = [value for value in (old.get("firstSeenAt"), new.get("firstSeenAt"), *discovered) if value]
     if first_seen:
         merged["firstSeenAt"] = min(first_seen)
-    if (new.get("publicationDateKind") == "article-explicit-date" and new.get("sourceId") == old.get("sourceId")
+    if (new.get("publicationDateKind") in {"article-explicit-date", "article-published-metadata"} and new.get("sourceId") == old.get("sourceId")
             and new.get("publishedAt") and new.get("publishedAt") != old.get("publishedAt")):
         previous = [*old.get("previousSourceDates", []), old.get("publishedAt"), new.get("listingPublishedAt")]
         merged["previousSourceDates"] = list(dict.fromkeys(d for d in previous if d and d != new["publishedAt"]))
