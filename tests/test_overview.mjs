@@ -2315,3 +2315,12 @@ test('arena categories flagged as possibly retired stay hidden until they read a
  run("dataFiles.arenaBoards[1]({higgsfield:[{name:'总榜',rows:[['1','A']]},{name:'数字人',gone:1,rows:[['1','A']]},{name:'新分类',rows:[]}]})");
  assert.deepEqual(JSON.parse(run('JSON.stringify(state.arenaBoards.higgsfield.map(b=>b.name))')),['总榜']);
 });
+test('model releases show what a model does, not how it was verified',()=>{
+ const {run}=setup({query:'',now:'2026-12-22T05:00:00Z'});
+ const note='厂商官方发布原文的明确发布标题与结构化发布日期；未自动推断许可或可用性。';
+ const row=(id,name,category,strength)=>({id,modelFamilyId:id,modelVersionId:id,modelName:name,vendor:'V',category,summary:note,publishedAt:'2026-12-17',evidenceType:'official-release',verifiedAt:'2026-12-22',url:'https://example.com/'+id,strength});
+ run('dataFiles.release[1]('+JSON.stringify({items:[row('gi','GPT Image 3','image'),row('live','Gemini Live 1','audio',{tags:['实时低延迟'],bestFor:'适合做实时语音助手。'})]})+')');
+ const page=run('modelFollowPage(Date.now())');
+ assert.match(page,/GPT Image 3/);assert.match(page,/适合：做实时语音助手/);assert.doesNotMatch(page,/厂商官方发布原文/);
+ assert.equal(run('modelReadingSummary(state.modelReleases[1],[])'),'适合做实时语音助手。');
+});

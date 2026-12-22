@@ -75,9 +75,32 @@ TAGS = {
 BANNED = re.compile(r"renoise|建议|可考虑|我们|你可以|未经|据传|传闻|可能会|预计", re.I)
 
 
+HY_PAGE = "https://hy.tencent.com/research/"
+
+
+def hy_article_text(url, timeout=15):
+    """hy.tencent.com renders in the browser; read the article from its public list API."""
+    try:
+        req = urllib.request.Request("https://api.hunyuan.tencent.com/api/blog/publicList",
+                                     data=json.dumps({"page": 1, "pageSize": 10, "pageNum": 1, "lang": "zh"}).encode(),
+                                     headers={"User-Agent": UA, "Content-Type": "application/json", "Accept-Language": "zh"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            rows = json.loads(r.read(6_000_000))["data"]["list"]
+        slug = url[len(HY_PAGE):].strip("/")
+        row = next(x for x in rows if slug in (str(x.get("customUrl")), str(x.get("id"))))
+    except Exception:
+        return ""
+    # HTML comments hold unpublished drafts; layout blocks ("[style]", "key = value", "@@@card") are not prose.
+    lines = [x.strip() for x in re.sub(r"(?s)<!--.*?(?:-->|$)", " ", str(row.get("content") or "")).splitlines()]
+    prose = [x for x in lines if x and not re.match(r"@@@|\[+\w|[\w.]+\s*=", x)]
+    return " ".join([str(row.get("title") or ""), *prose])
+
+
 def page_text(url, timeout=15):
     if not re.match(r"https://", url or ""):
         return ""
+    if url.startswith(HY_PAGE):
+        return hy_article_text(url, timeout)
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,*/*"})
         with urllib.request.urlopen(req, timeout=timeout) as r:

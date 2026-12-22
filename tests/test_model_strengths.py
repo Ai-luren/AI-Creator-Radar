@@ -1,7 +1,10 @@
+import io
+import json
 import sys
 import unittest
 from datetime import date
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import collect_model_strengths as m  # noqa: E402
@@ -20,6 +23,12 @@ def release(**kw):
 
 
 class ModelStrengthTests(unittest.TestCase):
+    def test_hy_article_text_skips_unpublished_comments_and_layout(self):
+        content = '@@@coverCard\n[style]\nmargin = "1px"\n<!--内部草稿\n第二行-->\n今天，我们发布正式版。'
+        body = json.dumps({"data": {"list": [{"customUrl": "hy-image35", "title": "Hy Image3.5 正式版发布", "content": content}]}}).encode()
+        with patch.object(m.urllib.request, "urlopen", return_value=io.BytesIO(body)):
+            self.assertEqual(m.page_text("https://hy.tencent.com/research/hy-image35"), "Hy Image3.5 正式版发布 今天，我们发布正式版。")
+
     def run_once(self, answer, page=PAGE, rows=None, doc=None):
         doc = doc if doc is not None else {}
         rows = rows or [release()]
