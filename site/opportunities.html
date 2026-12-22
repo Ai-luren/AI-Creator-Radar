@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>新模型与竞品机会</title>
+  <title>Renoise 差距与机会</title>
   <style>
     :root{color-scheme:light;--bg:#f5f5f7;--surface:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#e3e3e8;--blue:#1764c0;--blue2:#2676df;--soft:#f1f2f4}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
@@ -32,17 +32,21 @@
     footer{margin-top:18px}
     .sec{font-size:17px;margin:18px 0 10px}#trends{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
     #trends article{border-color:#c9dcf3}#trends .sec{grid-column:1/-1;margin:4px 0 0}
-    @media(max-width:600px){main{padding:16px 12px 40px}header{padding:18px}h1{font-size:22px}#cards{grid-template-columns:1fr}}
+    .gt{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto;margin-bottom:12px}
+    table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:10px 14px;border-top:1px solid var(--line)}thead th{border-top:0;color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
+    tbody th{font-weight:600;min-width:130px}td a{margin-right:4px}.pill.no{color:#b3261e;border-color:#f0c4c0;background:#fdf3f2}.pill.old{color:#8a5a00;border-color:#ecd9ae;background:#fdf8ec}.br{display:inline-block;margin-right:12px;white-space:nowrap}#gap details{margin-bottom:12px}#gap summary{padding:4px 0 8px}
+    @media(max-width:600px){.gt thead{display:none}.gt tr{display:block;border-top:1px solid var(--line);padding:10px 14px}.gt tr:first-child{border-top:0}.gt th,.gt td{display:block;border:0;padding:2px 0}main{padding:16px 12px 40px}header{padding:18px}h1{font-size:22px}#cards{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>新模型与竞品机会</h1>
-    <p>两类机会：多家竞品同期上线的同类功能（竞品趋势），以及最近 7 天已核实的新模型（含厂商官方单源发布）。先摆事实和 Renoise 现状，再附一句可考虑的方向；做什么由你定。</p>
+    <h1>Renoise 差距与机会</h1>
+    <p>先看差距：别家有什么、我们有没有。再看两类机会：多家竞品同期上线的同类功能（竞品趋势），以及最近 7 天已核实的新模型（含厂商官方单源发布）。先摆事实和 Renoise 现状，再附一句可考虑的方向；做什么由你定。</p>
     <p class="meta" id="meta">加载中…</p>
     <p class="meta"><a href="./index.html?view=fresh">返回模型上新 ↗</a> · <a href="../docs/opportunities.md">生成规则 ↗</a></p>
   </header>
+  <section id="gap" aria-label="Renoise 差距表"></section>
   <section id="trends" aria-label="竞品趋势"></section>
   <h2 class="sec">新模型</h2>
   <div class="bar" role="toolbar" aria-label="筛选与排序">
@@ -57,7 +61,7 @@
 (function(){
   var CAT={all:'全部',video:'视频',image:'图片',audio:'音频',music:'音乐',tts:'语音',llm:'大语言模型','3d':'3D',world:'世界模型'};
   var VER={'verified':['已核实','ok'],'verified-stage':['阶段已核实','ok'],'single-source':['官方单源','ok']};
-  var LEVEL={version:'Renoise 已接入此版本',family:'Renoise 已接入同系列旧版本',none:'Renoise 尚未接入'};
+  var LEVEL={version:'Renoise 已接入此版本',family:'Renoise 已接入同系列旧版本',none:'Renoise 官网和公开插件里没看到'};
   var SURF={canvas:'画布','cutting-room':'剪辑台',mcp:'MCP'};
   var data=null,cat='all',sort='score';
   function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -88,12 +92,31 @@
     return '<article><div class="top"><div><h2>'+esc(t.name)+'</h2><div class="meta">'+(t.brandCount|0)+' 家竞品已上线 · 最近 '+esc(t.lastDay)+'</div></div>'+
       '<div class="score"><b>'+(t.brandCount|0)+'</b><span>家竞品</span></div></div>'+
       (t.suggestion?'<div class="suggest">'+esc(t.suggestion)+(t.studio?'（相关方向：'+esc(t.studio)+'）':'')+'</div>':'')+
-      '<div class="row"><strong>'+(n?'Renoise 已有同类记录':'Renoise 暂未见同类功能')+'</strong>'+signals(t.renoise)+'</div>'+
+      '<div class="row"><strong>'+(n?'Renoise 有相关页面或记录':'Renoise 官网和公开插件里没看到同类功能')+'</strong>'+signals(t.renoise)+'</div>'+
       '<div class="row"><strong>竞品上线记录</strong>'+signals(t.competitors)+'</div></article>';
   }
   function trends(){
     var list=data.trends||[];
     document.getElementById('trends').innerHTML=list.length?'<h2 class="sec">竞品趋势 <span class="meta">'+esc(data.trendGuide||'')+'</span></h2>'+list.map(trend).join(''):'';
+  }
+  function gapTable(rows,feat){
+    var R={version:['已有','ok'],page:['有相关页面','ok'],family:['有同系列，没看到这一版','old'],none:['没看到','no']};
+    return '<div class="gt"><table><thead><tr><th scope="col">'+(feat?'功能':'模型')+'</th><th scope="col">谁有了</th><th scope="col">Renoise</th></tr></thead><tbody>'+rows.map(function(m){
+      var r=m.renoise||{},p=R[r.level]||R.none,cs=m.competitors||[];
+      return '<tr><th scope="row">'+esc(m.name)+(feat?'':'<div class="meta">'+esc(CAT[m.category]||m.category)+' · '+esc(String(m.day||'').slice(5))+' 发布</div>')+'</th><td>'+
+        (cs.length?cs.map(function(c){return '<span class="br">'+link({url:c.url,title:c.brand})+'<span class="meta">'+esc(c.day.slice(5))+(c.observed?' 发现':'')+'</span></span>'}).join(''):'<span class="meta">跟踪的竞品里还没看到</span>')+'</td><td><span class="pill '+p[1]+'">'+p[0]+'</span>'+
+        (r.url?link({url:r.url,title:r.title}):'')+(r.level==='version'&&r.day?' <span class="meta">'+esc(r.day.slice(5))+(m.lagDays>0?' · 比最早一家晚 '+m.lagDays+' 天':'')+'</span>':'')+
+        (m.behindDays>0?'<div class="meta">最早一家已上 '+m.behindDays+' 天</div>':'')+'</td></tr>'}).join('')+'</tbody></table></div>';
+  }
+  function gap(g){
+    var no=function(m){return m.renoise.level==='none'||m.renoise.level==='family'},ms=g.models||[],fs=g.features||[];
+    var a=ms.filter(function(m){return no(m)&&m.competitors.length}),b=ms.filter(function(m){return no(m)&&!m.competitors.length}),c=ms.filter(function(m){return !no(m)});
+    document.getElementById('gap').innerHTML='<h2 class="sec">Renoise 差距表 <span class="meta">近 30 天发布的视频、图片、音频和 3D 模型</span></h2>'+
+      '<p class="meta">「没看到」指 Renoise 官网模型页和公开插件里没有，不代表产品里一定没有。「发现」是本站首次看到的日期，不是上线日期。</p>'+
+      (a.length?gapTable(a):'<div class="empty">竞品有的新模型，Renoise 都有了。</div>')+
+      (fs.length?'<h2 class="sec">多家在做的功能</h2>'+gapTable(fs,1):'')+
+      (c.length?'<details><summary>Renoise 已有的新模型 '+c.length+' 个</summary>'+gapTable(c)+'</details>':'')+
+      (b.length?'<details><summary>竞品和 Renoise 都还没看到的新模型 '+b.length+' 个</summary>'+gapTable(b)+'</details>':'');
   }
   function render(){
     var list=(data.cards||[]).filter(function(c){return cat==='all'||c.category===cat});
@@ -110,6 +133,7 @@
     if(b.dataset.cat){cat=b.dataset.cat;cats();render()}
     if(b.dataset.sort){sort=b.dataset.sort;document.querySelectorAll('[data-sort]').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});render()}
   });
+  fetch('./data/renoise-gap.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(g){if(g.schema==='renoise-gap/v1')gap(g)}).catch(function(){});
   fetch('./data/opportunities.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
     data=d;
     document.getElementById('meta').textContent='更新于 '+String(d.updatedAt||'').replace('T',' ').replace(/:\d\dZ$/,' UTC')+' · 截至 '+(d.windowEnd||'')+' · 共 '+(d.cards||[]).length+' 条';

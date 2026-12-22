@@ -1428,6 +1428,19 @@ test('a model maker posting about itself is not counted as adopting its own mode
  assert.match(html,/都上了 PixVerse 7：Runway、Flova、LibTV</);assert.match(html,/都上了 Seedance 2\.6：[^<]*PixVerse/);
 });
 
+test('Renoise gap block lists only what competitors have and we do not, and escapes data',()=>{
+ const {run}=setup({query:'',now:'2026-12-22T05:00:00Z'});
+ const c=[{brand:'Runway',title:'<img src=x>',url:'https://r.example/x',day:'2026-12-16',observed:false}];
+ run('state.gap='+JSON.stringify({schema:'renoise-gap/v1',models:[
+  {name:'Muse Image 2',renoise:{level:'none'},competitors:c},{name:'Midjourney V9',renoise:{level:'family',title:'Midjourney',url:'https://renoise.ai/models/midjourney'},competitors:c},
+  {name:'Seedance 2.6',renoise:{level:'version'},competitors:c},{name:'Hy Image3.5',renoise:{level:'none'},competitors:[]}],
+  features:[{name:'模型竞技场',renoise:{level:'none'},competitors:c},{name:'短剧',renoise:{level:'page'},competitors:c}]}));
+ const out=run('briefGapBlock()');
+ assert.match(out,/Muse Image 2/);assert.match(out,/有同系列，没看到这一版/);assert.match(out,/模型竞技场/);
+ assert.doesNotMatch(out,/Seedance 2\.6|Hy Image3\.5|短剧|<img/);
+ run('state.gap=null');assert.equal(run('briefGapBlock()'),'');
+});
+
 test('removed minor platforms stay out of history while reviewed evidence guards still hold',async()=>{
  const {run,node}=setup({query:'?view=topics',now:'2026-11-29T20:00:00+08:00'});await run('loadAllForTests()');
  const cfg=JSON.parse(fs.readFileSync(path.join(root,'config/app-update-sources.json'),'utf8'));
@@ -2190,7 +2203,7 @@ test('opportunities page is self-contained, escapes data and shows no unverified
   assert.match(out,/官方单源/);assert.match(out,/中文摘要/);assert.match(out,/可考虑：一键出一分钟视频/);
   assert.match(out,/Renoise 已接入此版本/);assert.match(out,/竞品已接入 1 家/);assert.match(out,/可考虑：旧点子/);
   assert.ok(out.indexOf('&lt;img')<out.indexOf('Old'),'sorted by score');
-  const tr=nodes.trends.innerHTML;assert.match(tr,/竞品趋势/);assert.match(tr,/2 家竞品已上线/);assert.match(tr,/Renoise 暂未见同类功能/);assert.doesNotMatch(tr,/<b>x/);
+  const tr=nodes.trends.innerHTML;assert.match(tr,/竞品趋势/);assert.match(tr,/2 家竞品已上线/);assert.match(tr,/Renoise 官网和公开插件里没看到同类功能/);assert.doesNotMatch(tr,/<b>x/);
   assert.match(nodes.meta.textContent,/共 2 条/);assert.match(nodes.cats.innerHTML,/音乐 1/);
  });
 });

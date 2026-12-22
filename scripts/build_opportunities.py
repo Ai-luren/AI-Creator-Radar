@@ -17,10 +17,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from feature_studios import load as load_studios, studios_for_model  # noqa: E402
 from focus_topics import compile_topics, load_config as load_topics, tag_text  # noqa: E402
+from renoise_catalog import find_model, mentions  # noqa: E402
 from single_source_reading import day_one_rows  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site/data/opportunities.json"
+GAP_OUT = ROOT / "site/data/renoise-gap.json"
 WINDOW_DAYS = 7
 PRIORITY_DAYS = 3
 SIGNAL_DAYS = 30
@@ -97,6 +99,124 @@ def renoise_integrations(releases: dict, row: dict) -> list:
             if is_renoise(item.get("brand")) and row.get("modelVersionId") and item.get("modelVersionId") == row.get("modelVersionId")]
 
 
+GAP_CATEGORIES = ("video", "image", "music", "tts", "audio", "3d")
+# Live conversation and transcription models are not something a video/image studio "lacks".
+GAP_SKIP_FAMILIES = {"gpt-live", "gemini-live", "gemini-transcribe", "qwen-audio-realtime", "fish-audio-realtime"}
+GAP_BRANDS = {"Higgsfield", "LibTV", "TapNow", "OiiOii", "Flova", "Runway", "即梦", "Pika", "OpenArt", "PixVerse", "Vidu"}
+
+
+def official_records(app_updates: dict, releases: dict, brand_of: dict) -> list:
+    """Every official competitor / Renoise record as brand, title, url, day, observed (day = first seen, not launch)."""
+    out = []
+
+    def add(brand, title, url, dated, seen, integration=False):
+        day = day_of(dated) or day_of(seen)
+        brand = re.sub(r"（.*）$", "", str(brand or ""))
+        if brand and title and day and str(url or "").startswith("https://"):
+            out.append({"brand": brand, "title": str(title)[:120], "url": url, "day": day.isoformat(), "observed": not day_of(dated),
+                        **({"integration": True} if integration else {})})
+
+    for e in app_updates.get("events", []):
+        if str(e.get("claimType", "")).startswith("first-party"):
+            add(brand_of.get(e.get("sourceId")), e.get("featureName"), e.get("sourceUrl") or e.get("featureUrl"),
+                e.get("publisherCalendarDay") or e.get("releaseDate") or china_day(e.get("videoPublishedAt")), china_day(e.get("observedAt")))
+    for e in app_updates.get("reviewedObservations", []):
+        add(e.get("brand") or brand_of.get(e.get("sourceId")), e.get("title") or e.get("featureName"), e.get("sourceUrl"),
+            e.get("historicalEvidenceDate") or china_day(e.get("publisherPublishedAt")), e.get("observedOn"))
+    for e in releases.get("platformIntegrations", []):
+        add(e.get("brand"), e.get("modelName"), e.get("sourceUrl"), None, e.get("date"), True)
+    return out
+
+
+def china_day(value):
+    try:
+        stamp = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return (stamp.astimezone(timezone(timedelta(hours=8))) if stamp.tzinfo else stamp).date().isoformat()
+
+
+def earliest_by_brand(hits: list) -> list:
+    best = {}
+    for hit in sorted(hits, key=lambda h: (h["day"], h["observed"])):
+        best.setdefault(hit["brand"], {k: v for k, v in hit.items() if k != "integration"})
+    return sorted(best.values(), key=lambda h: h["day"])
+
+
+def renoise_status(catalog: dict, records: list, name: str) -> dict:
+    """version / family / none, with the public page that proves it. Catalog first, then official plugin notes."""
+    level, entry = find_model(catalog, name)
+    own = [r for r in records if is_renoise(r["brand"]) and mentions(name, r["title"])
+           and not re.search(r"\b(?:drop|demote|remove|retire)", r["title"], re.I)]
+    if level != "version" and own:
+        level, entry = "version", {"name": own[0]["title"], "url": own[0]["url"]}
+    # A plugin note mentioning a model is proof we have it, not the day we got it; only an integration record or a
+    # page that appeared after the first catalog read dates it.
+    day = min([r["day"] for r in own if r.get("integration")] + ([entry["firstSeen"]] if level == "version" and entry.get("firstSeen") else []), default=None)
+    out = {"level": level}
+    if entry:
+        # Plugin ids read as names: flux-3-video -> Flux 3 Video.
+        title = entry["name"]
+        if re.fullmatch(r"[a-z0-9.-]+", title):
+            title = " ".join(w[:1].upper() + w[1:] for w in title.split("-") if w != "byteplus")
+        out.update(title=title, url=entry["url"])
+    if level == "version" and day:
+        out["day"] = day
+    return out
+
+
+def model_gaps(releases: dict, catalog: dict, records: list, today: date) -> list:
+    """New creative models of the last 30 days: which competitors offer each one, and whether Renoise does."""
+    rows = {}
+    for item in releases.get("items", []) + releases.get("verifiedStages", []):
+        day = day_of(item.get("publishedAt") or item.get("stageDate"))
+        if not day or item.get("category") not in GAP_CATEGORIES or item.get("modelFamilyId") in GAP_SKIP_FAMILIES:
+            continue
+        old = rows.get(item["modelName"])
+        if not old or day.isoformat() < old["day"]:
+            rows[item["modelName"]] = {"name": item["modelName"], "category": item["category"], "vendor": item.get("vendor"),
+                                       "day": day.isoformat(), "url": item.get("url")}
+    out = []
+    for row in rows.values():
+        maker = norm(row["vendor"]) + norm(row["name"])
+        hits = [r for r in records if r["brand"] in GAP_BRANDS and norm(r["brand"]) not in maker
+                # 即梦 is ByteDance's own product, not a third party adopting its models.
+                and not (r["brand"] == "即梦" and re.match(r"seed", row["name"], re.I))
+                and row["day"] <= r["day"] <= today.isoformat() and mentions(row["name"], r["title"])]
+        row["competitors"] = earliest_by_brand(hits)
+        row["renoise"] = renoise_status(catalog, records, row["name"])
+        first = row["competitors"][0]["day"] if row["competitors"] else None
+        ours = row["renoise"].get("day")
+        if first and row["renoise"]["level"] != "version":
+            row["behindDays"] = (today - date.fromisoformat(first)).days
+        elif first and ours:
+            row["lagDays"] = (date.fromisoformat(ours) - date.fromisoformat(first)).days
+        out.append(row)
+    rank = {"none": 0, "family": 0, "version": 1}
+    return sorted(out, key=lambda r: (rank[r["renoise"]["level"]], -len(r["competitors"]), [-ord(c) for c in r["day"]], r["name"]))
+
+
+def feature_gaps(records: list, catalog: dict, studios_doc: dict, today: date) -> list:
+    """Same kind of feature at two or more competitors in 30 days, next to the Renoise page that covers it."""
+    start = (today - timedelta(days=TREND_DAYS - 1)).isoformat()
+    out = []
+    for trend in studios_doc.get("trends", []):
+        pattern = re.compile(trend["pattern"], re.I)
+        hits = earliest_by_brand([r for r in records if r["brand"] in GAP_BRANDS and start <= r["day"] <= today.isoformat()
+                                  and pattern.search(r["title"])])
+        if len(hits) < TREND_MIN_BRANDS:
+            continue
+        out.append({"id": trend["id"], "name": trend["name"], "competitors": hits, "renoise": feature_status(catalog, trend)})
+    return sorted(out, key=lambda r: (r["renoise"]["level"] != "none", -len(r["competitors"])))
+
+
+def feature_status(catalog: dict, trend: dict) -> dict:
+    """'page' = Renoise has a public feature page for this; whether it matches the competitors' depth is the reader's call."""
+    pattern = trend.get("renoisePattern")
+    entry = next((f for f in catalog.get("features", []) if pattern and re.search(pattern, f["name"], re.I)), None)
+    return {"level": "page", "title": entry["name"], "url": entry["url"]} if entry else {"level": "none"}
+
+
 def competitor_signals(releases: dict, events: list, brand_of: dict, row: dict, names: list, today: date) -> list:
     start = today - timedelta(days=SIGNAL_DAYS)
     own = norm(row.get("vendor")) + norm(row.get("modelName"))
@@ -128,7 +248,7 @@ TREND_DAYS = 30
 TREND_MIN_BRANDS = 2
 
 
-def feature_trends(events: list, brand_of: dict, studios_doc: dict, today: date) -> list:
+def feature_trends(events: list, brand_of: dict, studios_doc: dict, today: date, catalog: dict = None) -> list:
     """Same kind of feature shipped by >=2 competitors within TREND_DAYS (first-party records only).
 
     Facts first (who shipped what, when, with links), Renoise status, then one optional suggestion.
@@ -156,6 +276,9 @@ def feature_trends(events: list, brand_of: dict, studios_doc: dict, today: date)
         if len(hits) < TREND_MIN_BRANDS:
             continue
         brands = sorted(hits.values(), key=lambda h: h["day"], reverse=True)
+        page = feature_status(catalog or {}, trend)
+        if not renoise and page["level"] == "page":
+            renoise = [{"title": page["title"], "url": page["url"], "day": ""}]
         out.append({"id": trend["id"], "name": trend["name"], "brandCount": len(brands), "lastDay": brands[0]["day"],
                     "competitors": brands[:6], "renoise": sorted(renoise, key=lambda h: h["day"], reverse=True)[:3],
                     "renoiseLevel": "feature" if renoise else "none", "suggestion": trend.get("suggestion", ""),
@@ -201,7 +324,7 @@ def opportunity_line(model_name: str, hooks: list, competitors: list, renoise_le
         parts.append("亮点：" + "、".join(facts))
     if competitors:
         parts.append("已接入或上线：" + "、".join(c["brand"] for c in competitors))
-    parts.append({"version": "Renoise 已接入此版本", "family": "Renoise 已接入同系列旧版本", "none": "Renoise 尚未接入"}[renoise_level])
+    parts.append({"version": "Renoise 已接入此版本", "family": "Renoise 已接入同系列旧版本", "none": "Renoise 官网和公开插件里未见"}[renoise_level])
     return "；".join(parts)
 
 
@@ -251,7 +374,8 @@ def capability_hooks(row: dict, studios_doc: dict) -> list:
 
 
 def build_cards(releases: dict, app_updates: dict, models: list, studios_doc: dict, topics_doc: dict,
-                brand_of: dict, today: date) -> list:
+                brand_of: dict, today: date, catalog: dict = None) -> list:
+    records = official_records(app_updates, releases, brand_of) if catalog else []
     family = {m["id"]: m for m in models}
     topics = compile_topics(topics_doc)
     events = app_updates.get("events", [])
@@ -265,6 +389,13 @@ def build_cards(releases: dict, app_updates: dict, models: list, studios_doc: di
         family_names = [n for n in {norm(fam.get("name"))} | {norm(a) for a in fam.get("aliases", [])} if len(n) >= 4]
         routed, family_routed = renoise_signals(events, names, family_names, today)
         routed = renoise_integrations(releases, row) + routed
+        if catalog:
+            status = renoise_status(catalog, records, row["modelName"])
+            hit = [{"title": status["title"], "url": status["url"], "day": status.get("day", "")}] if status.get("url") else []
+            if status["level"] == "version" and not routed:
+                routed = hit
+            elif status["level"] == "family" and not family_routed:
+                family_routed = hit
         competitors = competitor_signals(releases, events, brand_of, row, names, today)
         hooks = capability_hooks(row, studios_doc)
         text = " ".join(str(row.get(k) or "") for k in ("modelName", "summary", "title"))
@@ -372,6 +503,17 @@ def read_json(path: Path, default):
         return default
 
 
+def write_gap(releases, app_updates, catalog, studios_doc, brand_of, today) -> None:
+    records = official_records(app_updates, releases, brand_of)
+    doc = {"schema": "renoise-gap/v1", "windowEnd": today.isoformat(), "catalogCheckedAt": catalog.get("checkedAt"),
+           "catalogErrors": len(catalog.get("errors", [])),
+           "models": model_gaps(releases, catalog, records, today), "features": feature_gaps(records, catalog, studios_doc, today)}
+    tmp = GAP_OUT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    os.replace(tmp, GAP_OUT)
+    print("Renoise gap:", sum(m["renoise"]["level"] != "version" for m in doc["models"]), "of", len(doc["models"]), "models")
+
+
 def main() -> int:
     data = ROOT / "site/data"
     releases = read_json(data / "model-releases-30d.json", {})
@@ -379,9 +521,12 @@ def main() -> int:
     sources = read_json(ROOT / "config/app-update-sources.json", {}).get("sources", [])
     brand_of = {s["id"]: s.get("brand") or s.get("vendor") for s in sources if s.get("id")}
     studios_doc = load_studios()
+    catalog = read_json(data / "renoise-catalog.json", {})
     cards = build_cards(releases, read_json(data / "app-updates.json", {}), read_json(data / "models.json", []),
-                        studios_doc, load_topics(), brand_of, today)
-    trends = feature_trends(read_json(data / "app-updates.json", {}).get("events", []), brand_of, studios_doc, today)
+                        studios_doc, load_topics(), brand_of, today, catalog)
+    trends = feature_trends(read_json(data / "app-updates.json", {}).get("events", []), brand_of, studios_doc, today, catalog)
+    if catalog.get("models"):  # without the catalog every row would read as a gap
+        write_gap(releases, read_json(data / "app-updates.json", {}), catalog, studios_doc, brand_of, today)
     previous = read_json(OUT, {})
     provider = None
     if os.environ.get("RADAR_SUMMARY_ENABLED") == "true" and os.environ.get("RADAR_SUMMARY_API_KEY") and os.environ.get("RADAR_SUMMARY_MODEL"):
@@ -393,7 +538,7 @@ def main() -> int:
            "policy": "机会卡先摆事实与信号：新模型亮点（附证据）、哪些竞品已接入、Renoise 是否已接入；再附一句「可考虑」的功能建议，做什么由用户决定。Gemini 只把英文官方摘要压成一句中文。",
            "updatedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
            "windowEnd": today.isoformat(), "windowDays": WINDOW_DAYS,
-           "scoreGuide": {"relevance": "模型类别与创作主题命中（0-3）", "readiness": "Renoise 插件已路由此版本 3 / 同系列 2 / 无 0",
+           "scoreGuide": {"relevance": "模型类别与创作主题命中（0-3）", "readiness": "Renoise 官网或公开插件已有此版本 3 / 同系列 2 / 未见 0",
                           "competitor": "竞品已接入或上线同类 3 / 仅有同类功能对标 1 / 无 0"},
            "trendGuide": "近 " + str(TREND_DAYS) + " 天至少 " + str(TREND_MIN_BRANDS) + " 家竞品在官方渠道上线同类功能",
            "llmStatus": status, "trends": trends, "cards": cards}

@@ -222,6 +222,12 @@ jobs:
         timeout-minutes: 4
         run: python scripts/collect_scene_packaging.py
 
+      - name: Optional Renoise public catalog (which models and features Renoise offers)
+        if: steps.plan.outputs.collect == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/renoise_catalog.py
+
       - name: Optional daily opportunity cards (new model to Renoise feature)
         if: steps.plan.outputs.collect == 'true'
         continue-on-error: true
