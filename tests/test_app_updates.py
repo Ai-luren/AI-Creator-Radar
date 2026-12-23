@@ -855,6 +855,33 @@ class AppUpdatesTests(unittest.TestCase):
         with self.assertRaises(ValueError):parse_product_surface("<main>剪映 模型广场</main>",spec)
         with self.assertRaises(ValueError):parse_product_surface(page.replace("模型广场","模型"),spec)
 
+class StudioDirectoryTests(unittest.TestCase):
+    def test_capcut_menu_lists_studios_and_models_without_dates(self):
+        from scripts.collect_app_updates import parse_product_surface
+        spec={"id":"capcut-studio-nav","url":"https://www.capcut.com/blog"}
+        link=lambda href,name:'<li><a href="'+href+'" class="x"><span><span>'+name+'</span><span>What it does.</span></span></a></li>'
+        page=("<h2 class='a'>Features &amp; Tools</h2><ul>"+link("/tools/ai-design","Design Studio")+link("/tools/edit-pilot","EditPilot")+link("/ai-creator/agent","Inspiration")
+              +"</ul><h2>Video models</h2><ul>"+link("https://tools.capcut.com/tools/sora-2?utm_medium=a&amp;b=1","Sora 2")+link("/tools/happywan","HappyWan")+link("https://example.org/x","Fake")
+              +"</ul><h2>Image models</h2><ul>"+link("/tools/a","Seedream 5.5")+link("/tools/b","GPT Image 2")+"</ul><h2>By role</h2><ul>"+link("/create/marketing","Marketers")+"</ul>")
+        rows=parse_product_surface(page,spec)
+        self.assertEqual({x["featureName"] for x in rows.values()},{"Design Studio","EditPilot","Sora 2","HappyWan","Seedream 5.5","GPT Image 2"})
+        self.assertIn("https://tools.capcut.com/tools/sora-2",{x["featureUrl"] for x in rows.values()})
+        with self.assertRaises(ValueError):parse_product_surface(page.replace("Video models","Models"),spec)
+
+    def test_studio_directory_is_plain_chinese_and_reaches_the_site_data(self):
+        import json,re
+        from pathlib import Path
+        config=json.loads((Path(__file__).resolve().parents[1]/"config/app-update-sources.json").read_text(encoding="utf-8"))
+        rows=config["studioDirectory"]
+        self.assertEqual({x["brand"] for x in rows},{"CapCut","剪映"})
+        self.assertEqual(len({(x["brand"],x["name"]) for x in rows}),len(rows))
+        for x in rows:
+            self.assertRegex(x["url"],r"^https://www\.(?:capcut|jianying)\.com/")
+            self.assertRegex(x["checkedOn"],r"^\d{4}-\d{2}-\d{2}$")
+            self.assertGreater(len(re.findall(r"[\u4e00-\u9fff]",x["what"])),12)
+        out=collect({"sources":[],"studioDirectory":rows},{},datetime(2026,12,23,tzinfo=timezone.utc),lambda _:{})
+        self.assertEqual(out["studioDirectory"],rows)
+
 class CoreCompetitorConfigTests(unittest.TestCase):
     def test_five_core_competitors_use_same_query_band_and_model_watch(self):
         from pathlib import Path
