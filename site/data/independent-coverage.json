@@ -1,6 +1,6 @@
 {
   "schema": "independent-coverage/v1",
-  "checkedAt": "2026-12-23T15:19:14+00:00",
+  "checkedAt": "2026-12-23T15:48:40+00:00",
   "sources": [
     {
       "author": "ByteDance-Seed",
@@ -8,7 +8,7 @@
       "checkedAt": "2026-12-23T15:19:14+00:00",
       "lastSuccessAt": "2026-12-23T15:19:14+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-23T21:19:14.368629+00:00",
       "pageCoversWindow": true,
@@ -21,7 +21,7 @@
       "checkedAt": "2026-12-23T15:19:14+00:00",
       "lastSuccessAt": "2026-12-23T15:19:14+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-23T21:19:14.368629+00:00",
       "pageCoversWindow": true,
@@ -34,7 +34,7 @@
       "checkedAt": "2026-12-23T15:19:14+00:00",
       "lastSuccessAt": "2026-12-23T15:19:14+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-23T21:19:14.368629+00:00",
       "pageCoversWindow": true,
@@ -262,22 +262,16 @@
   },
   "summary": {
     "configuredSources": 3,
-    "successfulThisRun": 3,
+    "successfulThisRun": 0,
     "sourcesWithSuccessfulObservation": 3,
     "sourcesWithCompleteLastPage": 3,
-    "recentRepositories": 1,
-    "inScopeRepositorySamples": 1,
-    "initialStates": {
-      "unmatched-repository": 1
-    },
-    "currentStates": {
-      "unmatched-repository": 1
-    },
+    "recentRepositories": 0,
+    "inScopeRepositorySamples": 0,
+    "initialStates": {},
+    "currentStates": {},
     "unclassifiedPipeline": 0,
     "cardRequests": 0,
-    "cardRoles": {
-      "auxiliary-prompt-expander": 1
-    },
+    "cardRoles": {},
     "cardServiceError": null
   },
   "policy": "Independent repository coverage sample, not release recall. Exact vendor/name matching only; unmatched may be checkpoints, aliases or out-of-catalog products. Initial outcome frozen; no automatic release, date or weights claim. Closed models not represented."
