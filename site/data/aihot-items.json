@@ -7,13 +7,13 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "fetchedAt": "2026-12-23T16:17:53+00:00",
-  "etag": "W/\"v1-items-a63bc7a7fa2d7750\"",
+  "fetchedAt": "2026-12-23T17:47:34+00:00",
+  "etag": "W/\"v1-items-3594dcf1bb3b90dc\"",
   "schemaVersion": 1,
   "page": {
     "count": 100,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3NTI5NTYyMDYzLCJpIjoiY3V5b2JybnIwdGoweHd2aXhrcW5hdXB2biIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3NTMwNDEwMDI3LCJpIjoiYnV6Ymx4aDNqdzM2MDhzdDcyOXlsbHk3dSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "lastFullSweepAt": "2026-12-23T12:47:40+00:00",
   "items": [
@@ -55,9 +55,9 @@
     },
     {
       "id": "dzwow1qz8ndym8spncyee3lek",
-      "title": "SemiAnalysis 分析美国对华芯片出口管制升级与 S. 6088 法案影响",
+      "title": "SemiAnalysis 分析美国对华芯片出口管制立法升级及其供应链影响",
       "originalTitle": null,
-      "summary": "SemiAnalysis 梳理美国对华芯片出口管制的密集升级：BIS 连续扩充实体清单并封堵远程访问漏洞，国会随后通过 S. 6088，打包 MATCH、BLADE、Super RASA 等多项限制条款，民事罚款上限从约 800 万美元升至约 1600 万美元。文章认为美国在芯片、晶圆厂、模型与数据四项 AI 要素上仍保持领先，现行管制已有效，新法案范围过宽且执行资源不足；同时评估中国可能以稀土、原材料及机器人出口管制等手段反制，并分析 MATCH 对 ASML 浸没式 DUV 设备销售与维护许可、中国现有 343 台 DUVi 设备、东南亚 GPU 云服务商及晶圆制造设备厂商营收的影响。",
+      "summary": "SemiAnalysis 梳理美国国会通过的 S. 6088（2026 出口管制现代化法案）及近期 BIS 规则，涵盖 AI OVERWATCH、Super RASA、MATCH、BLADE、Chip Security 等条款，并回顾 11 至 12 月 BIS 远程访问新规与多轮 Entity List 扩容。文章分析 MATCH 对浸没式 DUV 光刻设备出口与售后服务的许可要求、中国现有 343 台 DUVi 设备的存量与备件囤积情况、上海爱晟纳等本土光刻设备进展，以及 BLADE 针对模型蒸馏与 token 转售的审查机制；同时评估 Super RASA 对东南亚 GPU 云服务商的合规影响、ECRA 民事罚款上限由每项 30 万美元提高至 120 万美元并延长追诉期至 10 年，以及晶圆制造设备厂商与 AI 加速器供应链的潜在营收影响。",
       "source": {
         "name": "SemiAnalysis"
       },
@@ -70,7 +70,7 @@
       "category": "opinion",
       "score": 80,
       "selected": true,
-      "reason": "作者亲历梳理 S. 6088 条款与 BIS 动作，结合晶圆制造设备与 AI 加速器数据评估出口管制升级对半导体供应链、东南亚 GPU 集群及设备厂商营收的影响。",
+      "reason": "SemiAnalysis 梳理 S. 6088 等出口管制立法细节，并结合历史案例评估对华升级与中方反制的可能路径。",
       "attribution": {
         "name": "AIHOT",
         "url": "https://aihot.news/items/dzwow1qz8ndym8spncyee3lek"
@@ -517,6 +517,29 @@
       "attribution": {
         "name": "AIHOT",
         "url": "https://aihot.news/items/sbi7xxiei2rtchpamq4gfhd8k"
+      }
+    },
+    {
+      "id": "xnh2gl12dw1k9uu35nnerzxfi",
+      "title": "Cloudflare 前线复盘：如何防御 AI 驱动的网络攻击",
+      "originalTitle": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+      "summary": "Cloudflare 基于旗下 Cloudforce One 事件响应与威胁情报团队的一手观察，复盘 AI 驱动攻击的最新趋势：自 12 月 1 日起 REACT 事件响应呼叫量增长 3,000%，多个威胁行为者开始使用智能体攻击框架（AOF），民族国家行为者用它攻陷政府目标。",
+      "source": {
+        "name": "Cloudflare AI 博客"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/xnh2gl12dw1k9uu35nnerzxfi",
+        "original": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/"
+      },
+      "publishedAt": "2026-12-22T17:10:18.000Z",
+      "discoveredAt": "2026-12-22T17:19:19.944Z",
+      "category": "industry",
+      "score": 76,
+      "selected": true,
+      "reason": "基于一线事件响应数据拆解 AI 攻击手法，并给出限流规则等可直接落地的防御配置建议。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/xnh2gl12dw1k9uu35nnerzxfi"
       }
     },
     {
@@ -2757,29 +2780,6 @@
       }
     },
     {
-      "id": "dfawksxjc0ywzao3smt4awwu5",
-      "title": "Google DeepMind 发布开源多模态嵌入模型 EmbeddingGemma for Biomedicine",
-      "originalTitle": "Introducing EmbeddingGemma for Biomedicine",
-      "summary": "Google DeepMind 发布开源轻量多模态嵌入模型 EmbeddingGemma for Biomedicine，面向医疗 AI 开发者，将医学影像、临床文本和单细胞数据映射到统一嵌入空间，支持私有离线搜索、分类、聚类和 RAG。",
-      "source": {
-        "name": "Google Blog：AI（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/dfawksxjc0ywzao3smt4awwu5",
-        "original": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
-      },
-      "publishedAt": "2026-12-16T17:00:00.000Z",
-      "discoveredAt": "2026-12-17T17:09:06.157Z",
-      "category": "ai-models",
-      "score": 62,
-      "selected": true,
-      "reason": "原文给出参数规模、上下文窗口和基准对比等具体细节，读者可以据此评估它在本地医疗检索场景的适配性。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/dfawksxjc0ywzao3smt4awwu5"
-      }
-    },
-    {
       "id": "lozwftsrl31exd2s09yafklc1",
       "title": "Databricks 介绍 Omnigent 五项新功能如何驱动 700 多个软件工厂",
       "originalTitle": "How Databricks runs 700+ software factories on Omnigent",
@@ -3191,29 +3191,6 @@
       }
     },
     {
-      "id": "wq2dn5mf6u18g5c40xl5dmv4k",
-      "title": "Perplexity 开放 Hydra 1 Flash 模型权重并发布论文",
-      "originalTitle": "Full paper: https://r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf",
-      "summary": "Perplexity 宣布 Hydra 1 Flash 模型权重与独立 harness 现已开放，论文 PDF 发布在 r2cdn.perplexity.ai/research/perplexity-hydra-1.pdf。权重托管于 Hugging Face 的 perplexity-ai/hydra-1-flash 仓库，代码位于 GitHub 的 perplexityai/hydra 仓库。",
-      "source": {
-        "name": "X：Perplexity (@perplexity_ai)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/wq2dn5mf6u18g5c40xl5dmv4k",
-        "original": "https://x.com/perplexity_ai/status/2133248617842622697"
-      },
-      "publishedAt": "2026-12-16T17:11:18.000Z",
-      "discoveredAt": "2026-12-16T17:31:02.980Z",
-      "category": "ai-models",
-      "score": 66,
-      "selected": true,
-      "reason": "原文提供 Hydra 1 Flash 权重、独立 harness 和论文 PDF 的直接入口，读者可自行下载验证与复现。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/wq2dn5mf6u18g5c40xl5dmv4k"
-      }
-    },
-    {
       "id": "cmx71k7ishpwnecmcqn5yih4k",
       "title": "Google Notebook 推出沉浸式音频概览，支持配乐与最多 10 位主持人",
       "originalTitle": "🎉 Now rolling out: Immersive Audio Overviews in Notebook",
@@ -3260,6 +3237,5 @@
       }
     }
   ],
-  "itemsValidatedAt": "2026-12-23T17:02:34+00:00",
-  "checkedAt": "2026-12-23T17:02:34+00:00"
+  "itemsValidatedAt": "2026-12-23T17:47:34+00:00"
 }
