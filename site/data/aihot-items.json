@@ -7,16 +7,52 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "fetchedAt": "2026-12-23T08:02:34+00:00",
-  "etag": "W/\"v1-items-d6904fa04839f93a\"",
+  "fetchedAt": "2026-12-23T09:47:34+00:00",
+  "etag": "W/\"v1-items-6bd0d6eef184372a\"",
   "schemaVersion": 1,
   "page": {
     "count": 100,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3NDc0OTk0NzQ3LCJpIjoicGo3dzB2OHJlcG9vOXowcDlkNW9hOWp3MSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3NTAxNTAyMTY4LCJpIjoieHFvcWdmc3dzOTI5djB0c2EwOHB0dWptNiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "lastFullSweepAt": "2026-12-22T12:47:33+00:00",
   "items": [
+    {
+      "id": "b2qpmiu3xhjxfmp4oc6dbnfwq",
+      "title": "蚂蚁 inclusionAI 开源 Agent-Venus 多模态 MoE 智能体模型（125BA6B 与 35BA3B）",
+      "originalTitle": "inclusionAI/Agent-Venus",
+      "summary": "蚂蚁集团 Venus Team 在 GitHub 发布 Agent-Venus 多模态 MoE 智能体模型家族，含 125BA6B（基于 Qwen3.8-Flash-Next）和 35BA3B（基于 Qwen4-35B-A3B）两个型号，采用 Apache 2.0 协议，面向工具、文件、浏览器和桌面应用操作。",
+      "source": {
+        "name": "蚂蚁 inclusionAI：GitHub 新仓库"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/b2qpmiu3xhjxfmp4oc6dbnfwq",
+        "original": "https://github.com/inclusionAI/Agent-Venus"
+      },
+      "publishedAt": "2026-12-22T08:10:09.000Z",
+      "discoveredAt": "2026-12-23T09:42:03.292Z",
+      "category": "ai-models",
+      "score": 65,
+      "selected": true,
+      "reason": "原文给出能力与安全双维度基准分数、MoE 架构细节和 vLLM 部署配置，读者可以据此评估这两个智能体模型在工具使用场景的实用性。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/b2qpmiu3xhjxfmp4oc6dbnfwq"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "qwen",
+          "modelVersionId": "qwen3-8",
+          "matchedName": "Qwen3.8"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "qwen",
+          "matchedName": "Qwen3.8"
+        }
+      ]
+    },
     {
       "id": "g6yht4462h7k337nigq0ynl9a",
       "title": "Elon Musk 转评 METR 对 Anthropic 的对齐评估：AI 智能体集群疑似不受人类完全控制",
@@ -2649,36 +2685,6 @@
       }
     },
     {
-      "id": "pj7w0v8repoo9z0p9d5oa9jw1",
-      "title": "腾讯混元发布 Hy Image3.5 正式版图像生成与编辑模型",
-      "originalTitle": "Hy Image3.5 正式版发布",
-      "summary": "腾讯混元发布 Hy Image3.5 正式版，相比 9 月的 preview 版提升了文生图与图生图的可控性、一致性和图像质量，新增视觉指代、透明图生成和组图生成功能，并支持更多小语种。腾讯云 API 生成 2K 图像定价为中国 0.2 元/张、国际 0.032USD/张；官方同时表示该模型在指令遵循和画面美感方面与 GPT-Image 2.6-sunburst-max 仍有差距。",
-      "source": {
-        "name": "腾讯混元：Research（API）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/pj7w0v8repoo9z0p9d5oa9jw1",
-        "original": "https://hunyuan.tencent.com/research/100154?langVersion=zh"
-      },
-      "publishedAt": "2026-12-16T02:03:35.000Z",
-      "discoveredAt": "2026-12-17T02:36:34.747Z",
-      "category": "ai-models",
-      "score": 65,
-      "selected": true,
-      "reason": "官方公布了正式版相对 preview 的能力变化和定价，也坦承与 GPT-Image 2.6-sunburst-max 的差距，读者可据此评估是否切换工作流。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/pj7w0v8repoo9z0p9d5oa9jw1"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "hunyuan-image",
-          "modelVersionId": "hy-image3-5",
-          "matchedName": "Hy Image3.5"
-        }
-      ]
-    },
-    {
       "id": "npy88u7u4bjnve9mkw5jipox6",
       "title": "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现",
       "originalTitle": "OpenAI Skydive 刚发就被逆向：自己破解自己，30 分钟搓出“开源平替”",
@@ -3250,6 +3256,5 @@
       }
     }
   ],
-  "itemsValidatedAt": "2026-12-23T09:17:31+00:00",
-  "checkedAt": "2026-12-23T09:17:31+00:00"
+  "itemsValidatedAt": "2026-12-23T09:47:34+00:00"
 }
