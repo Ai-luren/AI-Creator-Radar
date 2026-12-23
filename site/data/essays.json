@@ -4,14 +4,26 @@
  "errors": [],
  "items": [
   {
-   "brand": "Higgsfield",
    "kind": "作品拆解",
+   "brand": "Higgsfield",
    "url": "https://higgsfield.ai/@higgsfield.studio/blogs/romeo-x-juliet-the-21-prompts-that-made-our-anime",
+   "title": "《Romeo x Juliet》动画短片：公开 21 条视频提示词",
    "originalTitle": "Romeo x Juliet: The 21 Prompts That Made Our Anime",
    "day": "2026-12-23",
    "topic": "视频与创作",
-   "title": "Romeo x Juliet: 动画短片制作拆解",
-   "takeaway": "通过分镜头提示词序列与参考图，精确控制动画中光影、构图及动作的连贯性。"
+   "takeaway": "近 10 分钟的短片，按镜头顺序放出原始提示词；参考图可以只借一小处，比如只借脸颊上的光。",
+   "reviewed": true
+  },
+  {
+   "kind": "作品拆解",
+   "brand": "Higgsfield",
+   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/anime-studio-full-anime-scene-breakdown",
+   "title": "动画西部片《The Iron String》：从角色设定到成片的全过程",
+   "originalTitle": "Anime Studio: Full Anime Scene Breakdown",
+   "day": "2026-12-22",
+   "topic": "视频与创作",
+   "takeaway": "先定角色，再搭场景，然后按故事顺序做五场戏，最后统一颜色、给片尾另配一段音乐；全程在一个 Claude 对话里完成。",
+   "reviewed": true
   },
   {
    "brand": "Higgsfield",
@@ -56,16 +68,6 @@
   {
    "brand": "Higgsfield",
    "kind": "作品拆解",
-   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/anime-studio-full-anime-scene-breakdown",
-   "originalTitle": "Anime Studio: Full Anime Scene Breakdown",
-   "day": "2026-12-22",
-   "topic": "视频与创作",
-   "title": "Anime Studio: 动画短片全流程拆解",
-   "takeaway": "利用角色模型表作为统一视觉参考，通过分段提示词生成并保持角色与场景的一致性。"
-  },
-  {
-   "brand": "Higgsfield",
-   "kind": "作品拆解",
    "url": "https://higgsfield.ai/zh/guides/itokiri-anime",
    "originalTitle": "如何在 Claude 中用 Higgsfield MCP 制作动画剧集",
    "day": "2026-12-19",
@@ -85,6 +87,17 @@
    "reviewed": true
   },
   {
+   "kind": "作品拆解",
+   "brand": "Higgsfield",
+   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/ai-animation-tutorial-full-scene-breakdown",
+   "title": "圣诞老人大战海怪：一场 4K 动作戏怎么分五次做出来",
+   "originalTitle": "AI Animation Tutorial: Full Scene Breakdown",
+   "day": "2026-12-18",
+   "topic": "视频与创作",
+   "takeaway": "不求一次生成整场戏：开场、运镜、主动作、突围、结尾分五次做，每次只解决一件事，再挑最好的片段剪到一起。",
+   "reviewed": true
+  },
+  {
    "brand": "Higgsfield",
    "kind": "作品拆解",
    "url": "https://higgsfield.ai/zh/guides/arena-zero",
@@ -97,16 +110,6 @@
   {
    "brand": "Higgsfield",
    "kind": "作品拆解",
-   "url": "https://higgsfield.ai/@higgsfield.studio/blogs/ai-animation-tutorial-full-scene-breakdown",
-   "originalTitle": "AI Animation Tutorial: Full Scene Breakdown",
-   "day": "2026-12-18",
-   "topic": "视频与创作",
-   "title": "AI动画教程：4K场景制作拆解",
-   "takeaway": "通过分层生成策略，将复杂场景拆解为角色、动作与环境，以提升高分辨率下的细节表现。"
-  },
-  {
-   "brand": "Higgsfield",
-   "kind": "作品拆解",
    "url": "https://higgsfield.ai/zh/guides/muse-video-film",
    "originalTitle": "在 Higgsfield 上用 Muse Video 2.0，7 步教你用 AI 智能体制作短片",
    "day": "2026-12-16",
@@ -115,14 +118,15 @@
    "takeaway": "Higgsfield 用 10 小时制作出《Dark Butterfly》，一部从未存在的 1997 年东京电影的预告片，时长 4 分 37 秒。其中生成 4 小时，后期制作 6 小时。"
   },
   {
-   "brand": "Vercel",
    "kind": "思路",
+   "brand": "Vercel",
    "url": "https://vercel.com/blog/making-the-web-agent-native-with-webmcp",
+   "title": "WebMCP：让网页把功能直接交给 Agent 调用",
    "originalTitle": "Making the web agent-native with WebMCP",
    "day": "2026-12-15",
    "topic": "Agent",
-   "title": "WebMCP：构建AI原生网页交互",
-   "takeaway": "WebMCP允许网页直接向AI代理暴露功能接口，实现无需中间件的实时网页操作。"
+   "takeaway": "网页把搜索、加购物车这类功能登记成工具，Agent 直接调用，不用猜该点哪个按钮；目前还是试验阶段的提案。",
+   "reviewed": true
   },
   {
    "brand": "Claude",
@@ -135,14 +139,15 @@
    "takeaway": "随着模型能力提升，应移除冗余的验证仪式与固定流程，让模型基于上下文自主决策。"
   },
   {
-   "brand": "Higgsfield",
    "kind": "作品拆解",
+   "brand": "Higgsfield",
    "url": "https://higgsfield.ai/@higgsfield.studio/blogs/ai-animation-that-doesn-t-feel-like-ai-a-dialogue-scene-breakdown-with-full-prompts",
+   "title": "动画对话戏怎么不像 AI 做的：完整拆解和提示词",
    "originalTitle": "AI Animation That Doesn’t Feel Like AI: A Dialogue Scene Breakdown With Full Prompts",
    "day": "2026-11-24",
    "topic": "视频与创作",
-   "title": "AI动画对话场景制作拆解",
-   "takeaway": "通过预先构建并固定角色资产，配合分段对话提示词，解决AI动画中面部与口型漂移问题。"
+   "takeaway": "先把角色和场景做好、人工修好再反复用；先录好配音，再一小段一小段生成对话画面。",
+   "reviewed": true
   },
   {
    "kind": "思路",
