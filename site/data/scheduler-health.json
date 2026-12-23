@@ -1,10 +1,10 @@
 {
   "schema": "scheduler-health/v1",
-  "generatedAt": "2026-12-23T13:49:41.404420+00:00",
-  "nextDueAt": "2026-12-23T13:49:41.404420+00:00",
+  "generatedAt": "2026-12-23T14:04:41.813053+00:00",
+  "nextDueAt": "2026-12-23T14:04:41.813053+00:00",
   "trigger": {
     "event": "workflow_dispatch",
-    "runId": "51347728009",
+    "runId": "51350726078",
     "attempt": "1",
     "schedule": "",
     "scope": "due"
@@ -17,13 +17,13 @@
       "retryAfter": null
     },
     "selected": {
-      "oldestSnapshotAt": "2026-12-23T13:32:41+00:00",
+      "oldestSnapshotAt": "2026-12-23T14:02:37+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "aipick": {
-      "oldestSnapshotAt": "2026-12-23T13:32:41+00:00",
+      "oldestSnapshotAt": "2026-12-23T14:02:37+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
@@ -42,19 +42,17 @@
     },
     "resources": {
       "oldestSnapshotAt": "2026-12-23T08:13:18+00:00",
-      "due": false,
-      "eligible": false,
+      "due": true,
+      "eligible": true,
       "retryAfter": null
     },
     "maintenance": {
       "oldestSnapshotAt": "2026-12-22T04:27:04+00:00",
       "due": true,
-      "eligible": true,
-      "retryAfter": null
+      "eligible": false,
+      "retryAfter": "2026-12-23T14:33:19+00:00"
     }
   },
-  "deferredSlowGroups": [
-    "maintenance"
-  ],
+  "deferredSlowGroups": [],
   "policy": "Validated snapshot freshness; due is raw staleness, eligible applies bounded retry backoff. Heartbeat is not proof every source succeeded."
 }
