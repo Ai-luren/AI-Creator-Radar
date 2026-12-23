@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-23T14:32:53+00:00",
+  "checkedAt": "2026-12-23T14:47:58+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -8163,9 +8163,10 @@
       "lastSuccessAt": "2026-12-23T14:32:53+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T14:32:53.474967+00:00"
+      "nextAttemptAt": "2026-12-24T14:32:53.474967+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-changelog-entry",
@@ -10734,9 +10735,10 @@
       "lastSuccessAt": "2026-12-23T14:32:53+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T14:32:53.474967+00:00"
+      "nextAttemptAt": "2026-12-24T14:32:53.474967+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-app-catalog",
@@ -10970,9 +10972,10 @@
       "lastSuccessAt": "2026-12-23T14:32:53+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T17:32:53.474967+00:00"
+      "nextAttemptAt": "2026-12-23T17:32:53.474967+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-youtube",
@@ -12070,7 +12073,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-23T14:32:53+00:00",
+    "checkedAt": "2026-12-23T14:47:58+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -12188,28 +12191,28 @@
         "label": "Vidu",
         "term": "Vidu",
         "category": "ai-products",
-        "lastAttemptAt": "2026-12-22T14:18:32+00:00",
+        "lastAttemptAt": "2026-12-23T14:47:58+00:00",
         "counts": {
-          "items": 11,
+          "items": 12,
           "wechatOriginalLinks": 2,
-          "otherOriginalLinks": 9,
+          "otherOriginalLinks": 10,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 8,
+          "exactTitleMatches": 10,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-22T14:18:32+00:00",
+        "countsObservedAt": "2026-12-23T14:47:58+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-22T14:18:32+00:00",
+        "lastSuccessAt": "2026-12-23T14:47:58+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-23T14:18:32.745335+00:00",
+        "nextAttemptAt": "2026-12-24T14:47:58.681440+00:00",
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-abedb4902cf8c4de\""
+        "etag": "W/\"v1-items-38f4e250271e4324\""
       },
       {
         "id": "pixverse-products",
@@ -13043,12 +13046,10 @@
       }
     ],
     "service": {
-      "consecutiveFailures": 1,
-      "error": "HTTPError",
-      "lastSuccessAt": "2026-12-23T14:18:11+00:00",
-      "nextAttemptAt": "2026-12-23T15:32:53.474967+00:00",
-      "errorCode": "server-error",
-      "httpStatus": 522
+      "consecutiveFailures": 0,
+      "error": null,
+      "lastSuccessAt": "2026-12-23T14:47:58+00:00",
+      "nextAttemptAt": "2026-12-23T15:12:58.681440+00:00"
     },
     "providerServices": {
       "AIHOT": {
@@ -13062,8 +13063,8 @@
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-23T14:18:11+00:00",
-        "nextAttemptAt": "2026-12-23T14:43:11.882715+00:00"
+        "lastSuccessAt": "2026-12-23T14:47:58+00:00",
+        "nextAttemptAt": "2026-12-23T15:12:58.681440+00:00"
       }
     },
     "attemptedThisRun": 1,
@@ -27145,7 +27146,7 @@
   ],
   "summary": {
     "configuredSources": 55,
-    "successfulThisRun": 3,
+    "successfulThisRun": 0,
     "baselineSources": 45,
     "listedModels": 0,
     "reviewedObservations": 49
@@ -27154,12 +27155,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 39,
+      "interval-cooldown": 42,
       "navigation-only": 5,
-      "read-success": 3,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 3,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -27168,7 +27168,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-23T14:36:26+00:00",
+    "checkedAt": "2026-12-23T14:48:04+00:00",
     "window": "7d",
     "sources": [
       {
