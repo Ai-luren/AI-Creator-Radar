@@ -120,9 +120,12 @@ def page_facts(page):
 
 
 def article_text(page):
+    """The opening plus every section heading: long breakdowns explain their real steps far below the opening."""
     page = re.sub(r"<(script|style|noscript|svg|nav|footer|header)\b.*?</\1>", " ", page, flags=re.S | re.I)
     main = re.search(r"<(article|main)\b.*?</\1>", page, re.S | re.I)
-    return plain(main.group(0) if main else page)[:7000]
+    body = main.group(0) if main else page
+    heads = [plain(h)[:90] for _, h in re.findall(r"<(h[23])\b[^>]*>(.*?)</\1>", body, re.S | re.I)]
+    return plain(body)[:7000] + (" Section headings of the whole article: " + " / ".join(h for h in heads if h)[:2500] if heads else "")
 
 
 def topic_of(text):
@@ -231,7 +234,8 @@ def prompt_for(rows):
             "building decisions, a production process, or an open tool or template such readers can use or learn from (false for launches, customer promotion, "
             "simple connector plugins, model weights, pure server, storage or security operations); "
             "title = plain Chinese title, 8-36 characters, product names stay in original; takeaway = one plain everyday Chinese sentence, 20-70 characters, "
-            "stating the main approach or decision the team describes. Only facts from the text, no numbers unless they appear there, no advice, no praise.\n"
+            "stating the main approach or decision the team describes: name the actual steps, order or choice, so the sentence would not fit another article; "
+            "never invent a split or step the text does not name; say so when the thing is still experimental or a proposal. Only facts from the text, no numbers unless they appear there, no advice, no praise.\n"
             'Return JSON only: {"items":[{"id":"0","keep":true,"title":"...","takeaway":"..."}]}\n\n' + json.dumps(spec, ensure_ascii=False))
 
 

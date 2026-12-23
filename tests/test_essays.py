@@ -81,6 +81,10 @@ class Essays(unittest.TestCase):
         a = {"url": "https://openai.com/zh-Hans-CN/index/ui/", "day": "2026-12-18"}
         self.assertEqual(c.merge([a], [{"url": "https://openai.com/index/ui", "day": "2026-12-18"}]), [a])
 
+    def test_long_articles_keep_their_later_steps(self):
+        page = "<article><h2>Setup</h2><p>" + "word " * 3000 + "</p><h3>Pass 5. The <b>ending</b></h3></article>"
+        self.assertIn("Setup / Pass 5. The ending", c.article_text(page))
+
     def test_shipped_config(self):
         config = json.loads(c.CONFIG.read_text(encoding="utf-8"))
         for s in config["sources"]:
