@@ -1,13 +1,13 @@
 {
   "schema": "scheduler-health/v1",
-  "generatedAt": "2026-12-23T13:15:08.924080+00:00",
-  "nextDueAt": "2026-12-23T13:15:08.924080+00:00",
+  "generatedAt": "2026-12-23T13:34:35.792363+00:00",
+  "nextDueAt": "2026-12-23T13:34:35.792363+00:00",
   "trigger": {
-    "event": "push",
-    "runId": "51340663279",
+    "event": "workflow_dispatch",
+    "runId": "51344715963",
     "attempt": "1",
     "schedule": "",
-    "scope": ""
+    "scope": "due"
   },
   "groups": {
     "models": {
@@ -17,15 +17,15 @@
       "retryAfter": null
     },
     "selected": {
-      "oldestSnapshotAt": "2026-12-23T12:47:42+00:00",
-      "due": true,
-      "eligible": true,
+      "oldestSnapshotAt": "2026-12-23T13:32:41+00:00",
+      "due": false,
+      "eligible": false,
       "retryAfter": null
     },
     "aipick": {
-      "oldestSnapshotAt": "2026-12-23T12:47:42+00:00",
-      "due": true,
-      "eligible": true,
+      "oldestSnapshotAt": "2026-12-23T13:32:41+00:00",
+      "due": false,
+      "eligible": false,
       "retryAfter": null
     },
     "aihot_daily": {
@@ -49,8 +49,8 @@
     "maintenance": {
       "oldestSnapshotAt": "2026-12-22T04:27:04+00:00",
       "due": true,
-      "eligible": false,
-      "retryAfter": "2026-12-23T13:34:07+00:00"
+      "eligible": true,
+      "retryAfter": null
     }
   },
   "deferredSlowGroups": [],
