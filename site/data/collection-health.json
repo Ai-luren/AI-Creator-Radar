@@ -2,21 +2,23 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-12-23T00:19:15+00:00",
+      "lastAttemptAt": "2026-12-23T00:42:44+00:00",
       "lastSuccessAt": "2026-12-22T23:48:26+00:00",
       "status": "degraded",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "failureRunIds": [
-        "51206530529"
+        "51206530529",
+        "51210819383"
       ]
     },
     "aihot-daily": {
-      "lastAttemptAt": "2026-12-23T00:19:15+00:00",
+      "lastAttemptAt": "2026-12-23T00:42:44+00:00",
       "lastSuccessAt": "2026-12-22T04:27:24+00:00",
       "status": "degraded",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "failureRunIds": [
-        "51206530529"
+        "51206530529",
+        "51210819383"
       ]
     },
     "juya-daily": {
@@ -1385,17 +1387,23 @@
       "firstObservedRunId": "51206530529",
       "firstObservedTrigger": "workflow_dispatch",
       "failedRunIds": [
-        "51206530529"
+        "51206530529",
+        "51210819383"
       ],
       "failedAttempts": [
         {
           "runId": "51206530529",
           "runAttempt": "1",
           "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "51210819383",
+          "runAttempt": "1",
+          "trigger": "schedule"
         }
       ],
       "closedAt": null,
-      "lastFailedAt": "2026-12-23T00:19:15+00:00"
+      "lastFailedAt": "2026-12-23T00:42:44+00:00"
     },
     {
       "id": "incident-e7aa67894641be02af8112c0903606ec6e2aa52d391ae5c3bad1ebb854ca7aaa",
@@ -1405,17 +1413,23 @@
       "firstObservedRunId": "51206530529",
       "firstObservedTrigger": "workflow_dispatch",
       "failedRunIds": [
-        "51206530529"
+        "51206530529",
+        "51210819383"
       ],
       "failedAttempts": [
         {
           "runId": "51206530529",
           "runAttempt": "1",
           "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "51210819383",
+          "runAttempt": "1",
+          "trigger": "schedule"
         }
       ],
       "closedAt": null,
-      "lastFailedAt": "2026-12-23T00:19:15+00:00"
+      "lastFailedAt": "2026-12-23T00:42:44+00:00"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
