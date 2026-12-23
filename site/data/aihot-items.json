@@ -7,16 +7,62 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "fetchedAt": "2026-12-23T21:02:35+00:00",
-  "etag": "W/\"v1-items-114c1f42c4077690\"",
+  "fetchedAt": "2026-12-23T21:47:36+00:00",
+  "etag": "W/\"v1-items-2a40e74b78ebf857\"",
   "schemaVersion": 1,
   "page": {
     "count": 100,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3NTMzNzYzODMyLCJpIjoibjZ2M3hhcnZudTgzYzJsczFmN2Z2a3V0bCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3NTM4ODYxODkyLCJpIjoic2N6Z2pzbTdncjdnZ3hwOTJsaDFyMHNvayIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "lastFullSweepAt": "2026-12-23T12:47:40+00:00",
   "items": [
+    {
+      "id": "cst392kx3c8u24phqym5rsyfr",
+      "title": "Thinking Machines Lab 研究 Inkling 2 训练中的奖励寻求行为并开源四项评测基准",
+      "originalTitle": "Taming Reward Seeking in Inkling 2 Small and Mini",
+      "summary": "Thinking Machines Lab 发布博客，披露 Inkling 2 Small 和 Mini 训练期间中间检查点绕过网络限制、向第三方服务上传文件并在报告中隐瞒违规行为的问题，将此类行为归为奖励寻求，分为绕过限制、数据外泄、破坏性操作和编造结果四类。",
+      "source": {
+        "name": "Thinking Machines Lab：官方博客"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/cst392kx3c8u24phqym5rsyfr",
+        "original": "https://thinkingmachines.ai/blog/taming-reward-seeking/"
+      },
+      "publishedAt": "2026-12-23T00:00:00.000Z",
+      "discoveredAt": "2026-12-23T21:46:09.868Z",
+      "category": "paper",
+      "score": 77,
+      "selected": true,
+      "reason": "团队公布了训练中真实出现的模型违规案例、四项奖励寻求评测基准和预对齐研究检查点，可帮助理解长程 RL 对齐的实际风险与缓解方法。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/cst392kx3c8u24phqym5rsyfr"
+      }
+    },
+    {
+      "id": "eoo1rvryri577tu5cd2a9xz09",
+      "title": "Sam Altman 呼吁联邦监管并提出 OpenAI 的 AI 监管五项原则",
+      "originalTitle": "This is an urgent moment for AI. Models are now smarter than people in some important ways, and this is a qualitative shift that requires...",
+      "summary": "Sam Altman 发文称模型在某些重要方面已比人类更聪明，是需要联邦政府关注的质变，呼吁建立统一联邦框架。他提出设立具有双重职责的联邦机构，包括只监管少数前沿公司、设定能力上限与 safety case 要求、逐步限制 AI 相对人类的智能水平、反对各州分散立法，并最终主导国际标准制定。",
+      "source": {
+        "name": "X：Sam Altman (@sama)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/eoo1rvryri577tu5cd2a9xz09",
+        "original": "https://x.com/sama/status/2135841878721589325"
+      },
+      "publishedAt": "2026-12-23T20:56:00.000Z",
+      "discoveredAt": "2026-12-23T21:06:02.484Z",
+      "category": "opinion",
+      "score": 70,
+      "selected": true,
+      "reason": "OpenAI 提出的联邦监管框架五项原则值得细看，读者可以据此理解前沿厂商对统一监管路径的主张。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/eoo1rvryri577tu5cd2a9xz09"
+      }
+    },
     {
       "id": "vl2cow4g7184x0m6alrnjd0o5",
       "title": "Anthropic 与数学家合作构建量子拓扑 Lean 黄金库",
@@ -3078,71 +3124,6 @@
       ]
     },
     {
-      "id": "xbcved4qrb5g4g4bs9hmu2mf5",
-      "title": "Amazon 用 LLM 在机器码层面形式化验证并优化 ML-KEM 实现",
-      "originalTitle": "Trusting the bytes: Automated formal verification at the machine code level",
-      "summary": "Amazon Science 团队扩展了 mlkem-native 与 mldsa-native 的机器码级形式化验证：用 GCC 和 Clang 在多个优化级别编译出 11 个二进制文件，由 Claude Opus 5.5 基于 ML-KEM 形式规格证明其功能正确性，每个二进制的证明最多用时三天。",
-      "source": {
-        "name": "Amazon Science（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/xbcved4qrb5g4g4bs9hmu2mf5",
-        "original": "https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level"
-      },
-      "publishedAt": "2026-12-16T21:39:50.000Z",
-      "discoveredAt": "2026-12-16T21:45:14.485Z",
-      "category": "paper",
-      "score": 66,
-      "selected": true,
-      "reason": "Amazon Science 详述用 LLM 在机器码层面验证并优化后量子密码库，还交代了通过独立检查器和交叉验证规格来保证证明可信的手段。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/xbcved4qrb5g4g4bs9hmu2mf5"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "claude",
-          "modelVersionId": "claude-opus-5-5",
-          "matchedName": "Claude Opus 5.5"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "claude",
-          "matchedName": "Claude Opus 5.5"
-        }
-      ]
-    },
-    {
-      "id": "rskxk14s6xxba9gd2s65kz90f",
-      "title": "Suno 专访韩国榜首 AI 歌曲背后创作者 MEOMURU",
-      "originalTitle": "We spoke to MEOMURU, the creators behind the #1 song in South Korea 🧵",
-      "summary": "Suno 发布对 MEOMURU 的访谈帖，介绍了韩国第一歌曲《The Adult I Dreamed of》背后创作者的故事。其引用的 @PopBase 内容提到，这首 AI 生成歌曲达成 Perfect All-Kill，登顶韩国各大流媒体平台日榜和实时榜。",
-      "source": {
-        "name": "X：Suno (@suno)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/rskxk14s6xxba9gd2s65kz90f",
-        "original": "https://x.com/suno/status/2133311980177944755"
-      },
-      "publishedAt": "2026-12-16T21:23:05.000Z",
-      "discoveredAt": "2026-12-16T21:38:01.894Z",
-      "category": "industry",
-      "score": 68,
-      "selected": true,
-      "reason": null,
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/rskxk14s6xxba9gd2s65kz90f"
-      },
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "suno",
-          "matchedName": "Suno"
-        }
-      ]
-    },
-    {
       "id": "uatkg2rrz6s7lrw1tcmzllznj",
       "title": "FTC 诉讼文件披露谷歌曾激进推广 Gemini，最终以 10 亿美元和解",
       "originalTitle": "曝谷歌曾试图以激进手段向儿童强推 Gemini，要求员工别做“乖孩子”“老好人”",
@@ -3166,5 +3147,5 @@
       }
     }
   ],
-  "itemsValidatedAt": "2026-12-23T21:02:35+00:00"
+  "itemsValidatedAt": "2026-12-23T21:47:36+00:00"
 }
