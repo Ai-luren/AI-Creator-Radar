@@ -2270,6 +2270,16 @@ test('opportunities page is self-contained, escapes data and shows no unverified
  });
 });
 
+test('competitor page lists the studios a brand runs, with its live model menu',async()=>{
+ const {run}=setup();await run('loadAllForTests()');
+ run('state.appUpdates='+JSON.stringify({sources:[{id:'capcut-studio-nav',vendor:'CapCut',role:'first-party',entries:{a:{featureName:'HappyWan',productArea:'CapCut 模型目录',visibleInLatestRead:true},b:{featureName:'Old Model',productArea:'CapCut 模型目录',visibleInLatestRead:false}}}],events:[],
+  studioDirectory:[{brand:'CapCut',group:'剪辑 Agent',name:'EditPilot<b>',what:'一句话让它加字幕',url:'https://www.capcut.com/tools/edit-pilot',checkedOn:'2026-12-23'},{brand:'剪映',group:'工作室',name:'剪映 Hub',what:'桌面专业版里的创作画布',url:'https://www.jianying.com/',checkedOn:'2026-12-23',login:true}]}));
+ run("state.followBrand='CapCut'");const one=run('competitorFollowPage()');
+ assert.match(one,/CapCut 有哪些工作室/);assert.match(one,/一句话让它加字幕/);assert.match(one,/可选模型：HappyWan</);assert.doesNotMatch(one,/Old Model|EditPilot<b>|剪映 有哪些工作室/);
+ run("state.followBrand='all'");const all=run('competitorFollowPage()');assert.match(all,/剪映 有哪些工作室/);assert.match(all,/登录后可见/);
+ run('buildGlobalIndex()');assert.equal(run("searchGlobal('EditPilot','feature').length"),1);
+});
+
 test('articles on how others build things have their own block, are searchable and not listed twice',async()=>{
  const {run}=setup();await run('loadAllForTests()');
  run('state.essays='+JSON.stringify([

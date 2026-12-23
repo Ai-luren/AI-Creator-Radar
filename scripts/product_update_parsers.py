@@ -9,6 +9,7 @@ from __future__ import annotations
 from datetime import datetime
 from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
+from html import unescape
 from html.parser import HTMLParser
 import hashlib
 import re
@@ -42,6 +43,7 @@ PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https
                   "tapnow-seed-audio-1-5-studio":"https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab",
                   "flova-public-home":"https://www.flova.ai/en/",
                   "jimeng-tutorial-nav":"https://jimeng.jianying.com/tutorials",
+                  "capcut-studio-nav":"https://www.capcut.com/blog",
                   "jianying-model-hub":"https://www.jianying.com/"}
 LIBTV_PLUGIN_REPO="https://github.com/liblib-ai/marketplace"
 LIBTV_PLUGIN_API="https://api.github.com/repos/liblib-ai/marketplace/commits?sha=main&per_page=30"
@@ -464,6 +466,27 @@ def parse_product_surface(page,source):
                     rows[key]["platformSpecs"]=specs
         if len(rows)<2 or len(rows)>60:
             raise ValueError("Unexpected Flova model directory size")
+    elif source["id"]=="capcut-studio-nav":
+        # Server-rendered site menu: named studios, plugins and selectable models, never a launch date.
+        groups={"Features & Tools":"CapCut 工作室入口","Plugins":"CapCut 插件","Video models":"CapCut 模型目录","Image models":"CapCut 模型目录"}
+        found=set()
+        for title,body in re.findall(r"<h2[^>]*>([^<]{2,40})</h2>\s*<ul[^>]*>(.*?)</ul>",page,re.S):
+            title=unescape(title).strip()
+            if title not in groups:
+                continue
+            found.add(title)
+            for href,inner in re.findall(r'<a\s[^>]*?href="([^"]+)"[^>]*>(.*?)</a>',body,re.S):
+                try:
+                    u=urlsplit(urljoin(source["url"],unescape(href)))
+                except ValueError:
+                    continue
+                parts=[unescape(x).strip() for x in re.split(r"<[^>]+>",inner) if x.strip()]
+                if (u.scheme!="https" or u.hostname not in {"www.capcut.com","tools.capcut.com"} or u.username or u.password or u.port not in (None,443)
+                        or not parts or re.search(r"coming soon",inner,re.I) or parts[0] in {"Inspiration","Video editor"}):
+                    continue
+                add(parts[0],groups[title],"https://"+u.hostname+u.path,"catalog-listed",identity="capcut-nav|"+groups[title]+"|"+parts[0].casefold())
+        if not {"Features & Tools","Video models"}<=found or not 6<=len(rows)<=80:
+            raise ValueError("CapCut site menu not readable")
     elif source["id"]=="jianying-model-hub":
         # 剪映 Hub model plaza: a catalogue listing in the site menu, not a dated
         # launch. The publisher's 首发 badge is kept as a label, never as a date.

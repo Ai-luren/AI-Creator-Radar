@@ -775,6 +775,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                         "nextAttemptAt":(now+timedelta(minutes=spec["minIntervalMinutes"])).isoformat()})
     result={"schema":"app-updates/v1","checkedAt":stamp,"sources":sources,"targetedDiscovery":targeted,
             "reviewedObservations":config.get("reviewedObservations",[]),
+            "studioDirectory":config.get("studioDirectory",[]),
             **({"semanticSummaryStatus":previous["semanticSummaryStatus"]} if "semanticSummaryStatus" in previous else {}),
             **({"semanticTitleStatus":previous["semanticTitleStatus"]} if "semanticTitleStatus" in previous else {}),
             **({"semanticModelSummaries":previous["semanticModelSummaries"]} if "semanticModelSummaries" in previous else {}),
