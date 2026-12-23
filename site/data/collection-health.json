@@ -2,10 +2,13 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-12-23T21:48:41+00:00",
+      "lastAttemptAt": "2026-12-23T22:33:46+00:00",
       "lastSuccessAt": "2026-12-23T21:48:41+00:00",
-      "status": "healthy",
-      "consecutiveFailures": 0
+      "status": "degraded",
+      "consecutiveFailures": 1,
+      "failureRunIds": [
+        "51454083695"
+      ]
     },
     "aihot-daily": {
       "lastAttemptAt": "2026-12-23T01:33:08+00:00",
@@ -20,8 +23,8 @@
       "consecutiveFailures": 0
     },
     "models-batch": {
-      "lastAttemptAt": "2026-12-23T21:48:41+00:00",
-      "lastSuccessAt": "2026-12-23T21:48:41+00:00",
+      "lastAttemptAt": "2026-12-23T22:33:46+00:00",
+      "lastSuccessAt": "2026-12-23T22:33:46+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -66,8 +69,8 @@
       ]
     },
     "aipick-selected": {
-      "lastAttemptAt": "2026-12-23T21:48:41+00:00",
-      "lastSuccessAt": "2026-12-23T21:48:41+00:00",
+      "lastAttemptAt": "2026-12-23T22:33:46+00:00",
+      "lastSuccessAt": "2026-12-23T22:33:46+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     }
@@ -1700,12 +1703,32 @@
       "recoveryRunId": "51373096061",
       "recoveryRunAttempt": "1",
       "recoveryTrigger": "workflow_dispatch"
+    },
+    {
+      "id": "incident-87cd549661a0be40eccefb5899361785f5f490a8b1e66dcd94548b72015440fc",
+      "source": "aihot-selected",
+      "openedAt": "2026-12-23T22:33:46+00:00",
+      "origin": "observed-failure",
+      "firstObservedRunId": "51454083695",
+      "firstObservedTrigger": "workflow_dispatch",
+      "failedRunIds": [
+        "51454083695"
+      ],
+      "failedAttempts": [
+        {
+          "runId": "51454083695",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
+        }
+      ],
+      "closedAt": null,
+      "lastFailedAt": "2026-12-23T22:33:46+00:00"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
   "incidentSummary": {
-    "observedIncidents": 49,
-    "openIncidents": 1,
+    "observedIncidents": 50,
+    "openIncidents": 2,
     "closedIncidents": 48,
     "scheduledRecoveries": 3,
     "otherOrUnknownTriggerRecoveries": 45,
