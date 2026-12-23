@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-23T03:02:57+00:00",
+  "checkedAt": "2026-12-23T03:47:59+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -1915,12 +1915,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-23T03:02:57+00:00",
       "lastSuccessAt": "2026-12-23T03:02:57+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T04:02:57.222678+00:00"
+      "nextAttemptAt": "2026-12-23T04:02:57.222678+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-model-directory",
@@ -2809,9 +2810,10 @@
       "lastSuccessAt": "2026-12-23T03:02:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T09:02:57.222678+00:00"
+      "nextAttemptAt": "2026-12-23T09:02:57.222678+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-public-home",
@@ -5114,7 +5116,7 @@
       "lastSuccessAt": "2026-12-23T03:02:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-23T04:02:57.222678+00:00",
       "role": "competitor",
@@ -5128,7 +5130,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-blog",
@@ -5264,9 +5267,10 @@
       "lastSuccessAt": "2026-12-23T03:02:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T04:02:57.222678+00:00"
+      "nextAttemptAt": "2026-12-23T04:02:57.222678+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-home",
@@ -6397,9 +6401,10 @@
       "lastSuccessAt": "2026-12-23T03:02:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T04:02:57.222678+00:00"
+      "nextAttemptAt": "2026-12-23T04:02:57.222678+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jimeng-tutorial-nav",
@@ -6924,9 +6929,10 @@
       "lastSuccessAt": "2026-12-23T03:02:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T09:02:57.222678+00:00"
+      "nextAttemptAt": "2026-12-23T09:02:57.222678+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jianying-model-hub",
@@ -7053,7 +7059,7 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T13:07:25+00:00",
-          "lastObservedAt": "2026-12-23T01:03:11+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "a2459cc2c6987527601ffa4b36336d11ddfa7421c28227b5cebfb1fca38be0b4": {
@@ -7066,7 +7072,7 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T13:07:25+00:00",
-          "lastObservedAt": "2026-12-23T01:03:11+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "9c53494921bafaac01bfbfbd0f32b9291b241a6dd5a40dd253889abb7dd6c06b": {
@@ -7079,18 +7085,17 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T13:07:25+00:00",
-          "lastObservedAt": "2026-12-23T01:03:11+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-23T01:03:11+00:00",
-      "lastSuccessAt": "2026-12-23T01:03:11+00:00",
+      "checkedAt": "2026-12-23T03:47:59+00:00",
+      "lastSuccessAt": "2026-12-23T03:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T03:03:11.724256+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-23T05:47:59.703910+00:00"
     },
     {
       "id": "the-decoder-news",
@@ -7107,14 +7112,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-23T01:03:11+00:00",
-      "lastSuccessAt": "2026-12-23T01:03:11+00:00",
+      "checkedAt": "2026-12-23T03:47:59+00:00",
+      "lastSuccessAt": "2026-12-23T03:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T03:03:11.724256+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-23T05:47:59.703910+00:00"
     },
     {
       "id": "qbitai-news",
@@ -7145,14 +7149,13 @@
           "visibleInLatestRead": false
         }
       },
-      "checkedAt": "2026-12-23T01:03:11+00:00",
-      "lastSuccessAt": "2026-12-23T01:03:11+00:00",
+      "checkedAt": "2026-12-23T03:47:59+00:00",
+      "lastSuccessAt": "2026-12-23T03:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T03:03:11.724256+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-23T05:47:59.703910+00:00"
     },
     {
       "id": "aibase-news",
@@ -7194,16 +7197,28 @@
           "firstObservedAt": "2026-12-20T14:04:23+00:00",
           "lastObservedAt": "2026-12-20T22:33:28+00:00",
           "visibleInLatestRead": false
+        },
+        "ef95ebc09120f9a545e054cd3dfb2e395acf4d3c2aeca38cec8dc331d1c8cda9": {
+          "featureName": "谷歌测试安卓版 Gemini 单聊内搜索与长回复折叠功能",
+          "reportedBrand": "Gemini",
+          "reportPublishedAt": "2026-12-23T00:00:00+08:00",
+          "sourceUrl": "https://news.aibase.com/zh/news/33059",
+          "category": "app",
+          "claimType": "external-product-report",
+          "updateType": "discovery-report",
+          "productArea": "第三方报道",
+          "firstObservedAt": "2026-12-23T03:47:59+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
+          "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-23T01:03:11+00:00",
-      "lastSuccessAt": "2026-12-23T01:03:11+00:00",
+      "checkedAt": "2026-12-23T03:47:59+00:00",
+      "lastSuccessAt": "2026-12-23T03:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T03:03:11.724256+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-23T05:47:59.703910+00:00"
     },
     {
       "id": "aibase-daily",
@@ -7679,7 +7694,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "5ac9f4a35ed8c3ae96df9ea2440a5ce73d5814b60b11c9912077c9c9912bbaee": {
@@ -7690,7 +7705,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "01ab3d31841c59a1434c3ed4529a706f044d7afdad32c803ed6ef4f20b2ef7b9": {
@@ -7701,7 +7716,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "59fbee2045be44bec837143fa93db4f2952c963e19cc05df36d14b3d2136a7bf": {
@@ -7712,7 +7727,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "5a7e31d465a94d8cf79f4836c878c7f6b01b76e0308794f78ecd3d25c4b17808": {
@@ -7723,7 +7738,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "3230d2673d7906f8d9cfcf3da7371635c4ce45dd110800eeca6b99fefae00aa4": {
@@ -7734,7 +7749,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "7394f8ca1d6898704102ed6b089760960330e215a9156e26836848d88fa7958c": {
@@ -7745,7 +7760,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "9b8f81422db9ebde9526501ef768abef44ab21805b3ab28639c2aed8b454c656": {
@@ -7756,7 +7771,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "8d8073119890fbcec8cfad017df6833dbabd0a50bfe5a472ac7d602b1d51be28": {
@@ -7767,7 +7782,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "c2332dde0ffee88a7034aba3111d95d2457ddae298ad9192e71416701abd3ee4": {
@@ -7778,7 +7793,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "8fcf2b5a889ab683e8f5745ac3add812a020788d7fef689fd32b327bfc792035": {
@@ -7789,7 +7804,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "0c9c61f3975ad7ac2f75012df3db2c4382c5428da24c492d139d3e68deb41417": {
@@ -7800,7 +7815,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "21c53dcba205e75f87aabfb4d9ae7b0b64d7626eccc39dca3392187bba92c0d0": {
@@ -7811,7 +7826,7 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "7b11fa032cff523b741d9864f50f1f6253ae9ede548ad5fcfa03babc41ef4b7d": {
@@ -7822,20 +7837,19 @@
           "claimType": "first-party-product-surface",
           "updateType": "surface-observation",
           "firstObservedAt": "2026-12-18T15:02:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-23T00:18:48+00:00",
-      "lastSuccessAt": "2026-12-23T00:18:48+00:00",
+      "checkedAt": "2026-12-23T03:47:59+00:00",
+      "lastSuccessAt": "2026-12-23T03:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T03:18:48.591414+00:00",
+      "nextAttemptAt": "2026-12-23T06:47:59.703910+00:00",
       "surfaceParserVersion": 4,
-      "canonicalRedirectRetriedAt": "2026-12-18T15:02:43+00:00",
-      "skipReason": "interval-cooldown"
+      "canonicalRedirectRetriedAt": "2026-12-18T15:02:43+00:00"
     },
     {
       "id": "oiioii-agent-home",
@@ -7846,8 +7860,15 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 1,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "surfaceParserVersion": 3,
       "entries": {
@@ -7965,7 +7986,7 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-23T14:18:32.745335+00:00",
-      "skipReason": "awaiting-aggregate"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "oiioii-changelog-entry",
@@ -7999,7 +8020,7 @@
           "category": "app",
           "claimType": "first-party-product-milestone",
           "firstObservedAt": "2026-11-28T07:24:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "58a0c4152f8a38266c558976ebc941ed1c4f825387a1e6e39d288c73b325c20d": {
@@ -8013,7 +8034,7 @@
           "category": "app",
           "claimType": "first-party-product-milestone",
           "firstObservedAt": "2026-11-28T07:24:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "3374304c00c9e0002f3f353285e722bd93d76ec357db6caa5b0583f7b556bd27": {
@@ -8027,7 +8048,7 @@
           "category": "app",
           "claimType": "first-party-product-milestone",
           "firstObservedAt": "2026-11-28T07:24:43+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "52ef811b0d4598cc62ae2187954bc4781a4b914ad08a4495155e73fb09698532": {
@@ -8041,7 +8062,7 @@
           "category": "app",
           "claimType": "first-party-product-milestone",
           "firstObservedAt": "2026-11-29T07:44:37+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "6658521b3af9fb6ef3636ffda50fdc1d587208957dbd60abadd24e29dcf4b094": {
@@ -8055,17 +8076,16 @@
           "category": "app",
           "claimType": "first-party-product-milestone",
           "firstObservedAt": "2026-11-29T07:44:37+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         }
       },
-      "lastSuccessAt": "2026-12-23T00:18:48+00:00",
+      "lastSuccessAt": "2026-12-23T03:47:59+00:00",
       "error": null,
-      "deferred": true,
-      "checkedAt": "2026-12-23T00:18:48+00:00",
+      "deferred": false,
+      "checkedAt": "2026-12-23T03:47:59+00:00",
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T03:18:48.591414+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-23T06:47:59.703910+00:00"
     },
     {
       "id": "oiioii-model-directory",
@@ -8103,7 +8123,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "3250aa1fef34abd5b215879798ca7c8701b69aaaedc52c17fd5a6c2ae38421b1": {
@@ -8115,7 +8135,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "bd2e136ec356ced97838a64433bce1db80dbc3ad2767fab672397b2b004dd930": {
@@ -8127,7 +8147,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "35e9081b23c9746a801162246f62b9ffb3659184d26453aacaa57313065aaf25": {
@@ -8139,7 +8159,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "7754eba6a93cfc13916e76acf8b77da74956d9c24e3ec0eb762d284ff1664f77": {
@@ -8151,7 +8171,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "5c6fc5f9c3579394a61b28dd91242de1493c95d1aabfa8b94f090849bb6a6d27": {
@@ -8163,7 +8183,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "b6732e2148ce8880ea571df52e9c2fbc1a5d641a5ce52eb60af0981587de495b": {
@@ -8175,7 +8195,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "c63d939ba7465fed23196c7f802942b46e6556db4a761002388c8540bc23935c": {
@@ -8187,7 +8207,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "9e00d299087b0ac8f8008aa7fe58938721bd64ffe6b7d96138f8f8065662495a": {
@@ -8199,7 +8219,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "2e5130082770076309d52c63d37f8cfb71456431c3228b786bf4dccdb21ac246": {
@@ -8211,7 +8231,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "e96c994db19525c23d36f2e7ef3eb48c2c30e4155e6886819f79db0c55f16373": {
@@ -8223,7 +8243,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "9b31b3226e136d019244dc709fe2c5a204eb8b729ddfd7bfb4e39ad1331e4d46": {
@@ -8235,7 +8255,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "a73d2b5299e9293fdd12f80d7f458b745f695c9d75701cce02bc4f1a1389c332": {
@@ -8247,7 +8267,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "5c433fc1d4583d1f3d7494cbbb132b9c946b6a5c028ffabea65cdacb7eda99e4": {
@@ -8259,7 +8279,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "d280be0a64865e8cf0b621a458e827bb5fa8dc670f01fa023462ba52c37e034f": {
@@ -8271,7 +8291,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "6808516f8000fdada50169cdbb99fc6ba560799a18b55934f50f70aa439b52d4": {
@@ -8283,7 +8303,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "c4aa94d42ac8b7fa4cd0956c586f2ad58b946f267fee8dd685d9818ebbb50910": {
@@ -8295,7 +8315,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "39ae910b139df23a4f0dbb41aea3ce596d486f820d1c8215c8dfbd633073037a": {
@@ -8307,7 +8327,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "2c123a7d2c456905b5d23428f902288f3d6c1715e53bbbedd5f254aaeb12f783": {
@@ -8331,7 +8351,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-11-28T06:55:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "d28b75ece17e44d1b3f85cecf3b06760274afe6347b3e99d034cbdcb4d13f3b4": {
@@ -8343,7 +8363,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-04T09:48:11+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "2c4e7e0b0b0e4440b085820b45acb68b493fe5318af3a479a6eb8a77bcab3f19": {
@@ -8355,7 +8375,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-07T09:32:58+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "36d941b8a3f9783eee3128785b2a4e62de40bc390a99b1fb22914a51d9226426": {
@@ -8367,7 +8387,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-07T09:32:58+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "68252deed5139ef489b35c0644fa164b31a0549f35954915c41c7ff1b062efed": {
@@ -8379,7 +8399,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-09T11:29:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "ace34236dc34d2a2b751fac991d83058da872b823b9160e18963e2cef1069241": {
@@ -8391,7 +8411,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-09T11:29:38+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "d8cfe501519f3c1da08ede733ce7bdccb628a031db6ec98d454be40396cdf975": {
@@ -8403,7 +8423,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-11T10:35:41+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "f72f166576897255b2959eed2816e344c14cf96c7427a7aa1e407e976ccd1296": {
@@ -8415,7 +8435,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-11T10:35:41+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "35a380d63eca2f2d188cea1cda0b15d630a11bf066d58c5061150fb9031037c6": {
@@ -8427,7 +8447,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-14T14:32:59+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "a9e50f14d23da8391cf1f15ff4b2e1caba6a2855ba2ae2b66063643d7dadb992": {
@@ -8439,7 +8459,7 @@
           "updateType": "surface-observation",
           "surfaceStage": "catalog-listed",
           "firstObservedAt": "2026-12-15T09:32:53+00:00",
-          "lastObservedAt": "2026-12-23T00:18:48+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
           "visibleInLatestRead": true
         },
         "6927bab1c01e3b807a606bd15f87f2588075b973fe7e8b4580ad9a45c3dbe9cd": {
@@ -8453,16 +8473,27 @@
           "firstObservedAt": "2026-12-17T06:18:09+00:00",
           "lastObservedAt": "2026-12-17T06:18:09+00:00",
           "visibleInLatestRead": false
+        },
+        "c8ffbd9d24f18c8777e2adc92107987897636b080e30245766c6cd689cf1448f": {
+          "featureName": "Seedance 2.6 Flash",
+          "productArea": "官方模型目录",
+          "featureUrl": "https://www.oiioii.ai/zh/models/seedance-2-6-flash",
+          "category": "app",
+          "claimType": "first-party-product-surface",
+          "updateType": "surface-observation",
+          "surfaceStage": "catalog-listed",
+          "firstObservedAt": "2026-12-23T03:47:59+00:00",
+          "lastObservedAt": "2026-12-23T03:47:59+00:00",
+          "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-23T00:18:48+00:00",
-      "lastSuccessAt": "2026-12-23T00:18:48+00:00",
+      "checkedAt": "2026-12-23T03:47:59+00:00",
+      "lastSuccessAt": "2026-12-23T03:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T03:18:48.591414+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-23T06:47:59.703910+00:00"
     },
     {
       "id": "recraft-official-announcements",
@@ -9204,9 +9235,10 @@
       "lastSuccessAt": "2026-12-23T03:02:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T09:02:57.222678+00:00"
+      "nextAttemptAt": "2026-12-23T09:02:57.222678+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "runway-dev-official-log",
@@ -10456,10 +10488,11 @@
       "status": "observed",
       "lastSuccessAt": "2026-12-23T03:02:57+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-23T03:02:57+00:00",
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T04:02:57.222678+00:00"
+      "nextAttemptAt": "2026-12-23T04:02:57.222678+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-agent-docs",
@@ -10664,9 +10697,10 @@
       "lastSuccessAt": "2026-12-23T03:02:57+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T09:02:57.222678+00:00"
+      "nextAttemptAt": "2026-12-23T09:02:57.222678+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-youtube",
@@ -10769,14 +10803,13 @@
       "type": "product-discovery-feed",
       "role": "competitor",
       "entries": {},
-      "checkedAt": "2026-12-23T00:18:48+00:00",
-      "lastSuccessAt": "2026-12-23T00:18:48+00:00",
+      "checkedAt": "2026-12-23T03:47:59+00:00",
+      "lastSuccessAt": "2026-12-23T03:47:59+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T03:18:48.591414+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-23T06:47:59.703910+00:00"
     },
     {
       "id": "runway-youtube",
@@ -10888,14 +10921,13 @@
       ],
       "type": "product-discovery-feed",
       "entries": {},
-      "checkedAt": "2026-12-23T00:18:48+00:00",
+      "checkedAt": "2026-12-23T03:47:59+00:00",
       "lastSuccessAt": "2026-12-23T00:18:48+00:00",
-      "status": "observed",
-      "error": null,
-      "deferred": true,
-      "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T03:18:48.591414+00:00",
-      "skipReason": "interval-cooldown"
+      "status": "probe-unavailable",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-23T04:47:59.703910+00:00"
     },
     {
       "id": "pixverse-youtube",
@@ -11723,12 +11755,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-23T03:02:57+00:00",
       "lastSuccessAt": "2026-12-23T03:02:57+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T04:02:57.222678+00:00"
+      "nextAttemptAt": "2026-12-23T04:02:57.222678+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-cn",
@@ -11849,7 +11882,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-23T03:02:57+00:00",
+    "checkedAt": "2026-12-23T03:47:59+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -12282,7 +12315,7 @@
         "term": "OiiOii",
         "provider": "AIHOT",
         "priority": 0,
-        "lastAttemptAt": "2026-12-22T01:32:55+00:00",
+        "lastAttemptAt": "2026-12-23T03:47:59+00:00",
         "counts": {
           "items": 1,
           "wechatOriginalLinks": 0,
@@ -12295,14 +12328,16 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-15T18:18:43+00:00",
-        "status": "unchanged",
+        "status": "unavailable",
         "lastSuccessAt": "2026-12-22T01:32:55+00:00",
-        "error": null,
-        "nextAttemptAt": "2026-12-22T13:32:55.881972+00:00",
+        "error": "HTTPError",
+        "nextAttemptAt": "2026-12-23T05:47:59.703910+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-93dcffc1cd5b25e7\""
+        "etag": "W/\"v1-items-93dcffc1cd5b25e7\"",
+        "errorCode": "server-error",
+        "httpStatus": 522
       },
       {
         "id": "oiioii-aipick",
@@ -12820,17 +12855,19 @@
       }
     ],
     "service": {
-      "consecutiveFailures": 0,
-      "error": null,
+      "consecutiveFailures": 2,
+      "error": "HTTPError",
       "lastSuccessAt": "2026-12-23T02:18:04+00:00",
-      "nextAttemptAt": "2026-12-23T02:43:04.402580+00:00"
+      "nextAttemptAt": "2026-12-23T05:47:59.703910+00:00",
+      "errorCode": "server-error",
+      "httpStatus": 522
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 1,
+        "consecutiveFailures": 2,
         "error": "HTTPError",
         "lastSuccessAt": "2026-12-23T01:32:57+00:00",
-        "nextAttemptAt": "2026-12-23T03:18:04.402580+00:00",
+        "nextAttemptAt": "2026-12-23T05:47:59.703910+00:00",
         "errorCode": "server-error",
         "httpStatus": 522
       },
@@ -12841,7 +12878,7 @@
         "nextAttemptAt": "2026-12-23T02:43:04.402580+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -13580,6 +13617,36 @@
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
+    {
+      "id": "ebe49ef5476ce59211125dcffe62f8bef05fadf63f1b687f9a60b83ea4212df1",
+      "sourceId": "oiioii-model-directory",
+      "sourceUrl": "https://www.oiioii.ai/zh/explore/models",
+      "kind": "new-product-surface",
+      "observedAt": "2026-12-23T03:47:59+00:00",
+      "releaseDate": null,
+      "featureName": "Seedance 2.6 Flash",
+      "productArea": "官方模型目录",
+      "featureUrl": "https://www.oiioii.ai/zh/models/seedance-2-6-flash",
+      "category": "app",
+      "claimType": "first-party-product-surface",
+      "updateType": "surface-observation",
+      "surfaceStage": "catalog-listed"
+    },
+    {
+      "id": "3c6ccb8d882dc4f4a4e579af0952495a462836d777b509ff3cab784f22d437de",
+      "sourceId": "aibase-news",
+      "sourceUrl": "https://news.aibase.com/zh/news/33059",
+      "kind": "external-product-report",
+      "observedAt": "2026-12-23T03:47:59+00:00",
+      "releaseDate": null,
+      "featureName": "谷歌测试安卓版 Gemini 单聊内搜索与长回复折叠功能",
+      "reportedBrand": "Gemini",
+      "reportPublishedAt": "2026-12-23T00:00:00+08:00",
+      "category": "app",
+      "claimType": "external-product-report",
+      "updateType": "discovery-report",
+      "productArea": "第三方报道"
+    },
     {
       "id": "1dce0e5d773aa3b38ba3fa4f2a60b73fb15e5134504924d524f4e9ad639da3ed",
       "sourceId": "gemini-ios-us",
@@ -26448,7 +26515,7 @@
   ],
   "summary": {
     "configuredSources": 54,
-    "successfulThisRun": 10,
+    "successfulThisRun": 8,
     "baselineSources": 44,
     "listedModels": 0,
     "reviewedObservations": 41
@@ -26457,14 +26524,15 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "awaiting-aggregate": 2,
-      "interval-cooldown": 29,
+      "awaiting-aggregate": 1,
+      "interval-cooldown": 31,
       "navigation-only": 5,
-      "read-success": 10,
+      "read-failed": 1,
+      "read-success": 8,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 10,
-    "newObservedRecords": 0,
+    "attemptedDirectSources": 9,
+    "newObservedRecords": 2,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
@@ -26472,13 +26540,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-23T03:03:10+00:00",
+    "checkedAt": "2026-12-23T03:48:37+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-23T01:32:32+00:00",
-        "itemsValidatedAt": "2026-12-23T03:02:33+00:00",
+        "itemsValidatedAt": "2026-12-23T03:47:30+00:00",
         "selectedItems": 118,
         "hotTopics": 0,
         "errors": [],
@@ -26486,9 +26554,9 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-23T03:02:33+00:00",
-        "itemsValidatedAt": "2026-12-23T03:02:33+00:00",
-        "selectedItems": 187,
+        "fetchedAt": "2026-12-23T03:47:31+00:00",
+        "itemsValidatedAt": "2026-12-23T03:47:31+00:00",
+        "selectedItems": 188,
         "hotTopics": 10,
         "errors": [],
         "stale": false
@@ -26585,7 +26653,7 @@
         "id": "tiktok",
         "label": "TikTok",
         "role": "social",
-        "originalCount": 3,
+        "originalCount": 4,
         "providers": [
           "AIPick"
         ],
@@ -26616,7 +26684,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 28,
+        "originalCount": 27,
         "providers": [
           "AIHOT"
         ],
