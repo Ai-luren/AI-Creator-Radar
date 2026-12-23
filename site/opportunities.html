@@ -26,8 +26,8 @@
     .sec{font-size:17px;margin:18px 0 10px}
     .gt{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto;margin-bottom:12px}
     table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:10px 14px;border-top:1px solid var(--line)}thead th{border-top:0;color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
-    tbody th{font-weight:600;min-width:130px}td a{margin-right:4px}.pill.no{color:#b3261e;border-color:#f0c4c0;background:#fdf3f2}.pill.old{color:#8a5a00;border-color:#ecd9ae;background:#fdf8ec}.br{display:inline-block;margin-right:12px;white-space:nowrap}#gap details{margin-bottom:12px}#gap summary{padding:4px 0 8px}
-    @media(max-width:600px){.gt thead{display:none}.gt tr{display:block;border-top:1px solid var(--line);padding:10px 14px}.gt tr:first-child{border-top:0}.gt th,.gt td{display:block;border:0;padding:2px 0}main{padding:16px 12px 40px}header{padding:18px}h1{font-size:22px}.cards{grid-template-columns:1fr}}
+    tbody th{font-weight:600;min-width:130px}td a{margin-right:4px}.pill.no{color:#b3261e;border-color:#f0c4c0;background:#fdf3f2}.pill.old{color:#8a5a00;border-color:#ecd9ae;background:#fdf8ec}.br{display:inline-block;margin-right:12px;white-space:nowrap}.offer{margin:0 0 10px}.offer:last-child{margin:0}code{background:var(--soft);border-radius:4px;padding:1px 6px;font-size:13px}#gap details{margin-bottom:12px}#gap summary{padding:4px 0 8px}
+    @media(max-width:600px){.gt thead{display:none}.gt tr{display:block;border-top:1px solid var(--line);padding:10px 14px}.gt tr:first-child{border-top:0}.gt th,.gt td{display:block;border:0;padding:2px 0}#pack td:last-child::before{content:"Renoise";font-weight:600;display:block;margin-top:6px}main{padding:16px 12px 40px}header{padding:18px}h1{font-size:22px}.cards{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -39,6 +39,7 @@
     <p class="meta"><a href="./index.html?view=fresh">返回模型上新 ↗</a> · <a href="../docs/opportunities.md">生成规则 ↗</a></p>
   </header>
   <section id="picks" aria-label="今日机会"></section>
+  <section id="pack" aria-label="模型包装对照"></section>
   <section id="gap" aria-label="Renoise 差距表"></section>
   <section id="rest" aria-label="其他机会"></section>
 </main>
@@ -68,6 +69,35 @@
         (r.url?link({url:r.url,title:r.title}):'')+(r.level==='version'&&r.day?' <span class="meta">'+esc(r.day.slice(5))+(m.lagDays>0?' · 比最早一家晚 '+m.lagDays+' 天':'')+'</span>':'')+
         (m.behindDays>0?'<div class="meta">最早一家已上 '+m.behindDays+' 天</div>':'')+'</td></tr>'}).join('')+'</tbody></table></div>';
   }
+  // Same model, how each competitor sells it to users, and whether our own pages do.
+  function offers(list){
+    var one=function(o){return '<div class="offer"><strong>'+esc(o.brand)+'</strong> '+link(o)+' <span class="meta">'+esc(o.day.slice(5))+(o.observed?' 发现':'')+'</span>'+
+      '<div class="meta">做什么用：'+esc(o.scenes.join('、'))+'</div>'+(o.hook?'<div class="meta">怎么吸引人：'+esc(o.hook)+'</div>':'')+
+      (o.start?'<div class="meta">从哪开始：输入 <code>'+esc(o.start)+'</code></div>':'')+
+      (o.steps.length?'<details><summary>他们的步骤</summary>'+esc(o.steps.join(' → '))+'</details>':'')+'</div>'};
+    return list.slice(0,3).map(one).join('')+(list.length>3?'<details><summary>其余 '+(list.length-3)+' 条</summary>'+list.slice(3).map(one).join('')+'</details>':'');
+  }
+  function packRow(m,scene){
+    var r=m.renoise,P=scene?{scene:['有相关页面','ok'],none:['没看到相关页面','no']}:
+      {packaged:['有页面主推它','ok'],article:['只看到评测或介绍文章','old'],scene:['有同场景页面，标题里没提它','old'],none:['没看到相关页面','no']};
+    var p=P[r.packaging]||P.none;
+    return '<tr><th scope="row">'+esc(m.name)+(scene?'':'<div class="meta">'+esc(CAT[m.category]||m.category)+' · '+esc(m.day.slice(5))+' 发布</div>')+'</th><td>'+offers(m.offers)+'</td><td>'+
+      (scene?'':'<div class="meta">模型：'+(r.model==='version'?(safe(r.modelUrl)?link({url:r.modelUrl,title:'已有'}):'已有'):r.model==='family'?'有同系列，没看到这一版':'没看到')+'</div>')+
+      '<span class="pill '+p[1]+'">'+p[0]+'</span>'+r.pages.map(function(x){return '<div>'+link(x)+' <span class="meta">'+esc(x.kind)+'</span></div>'}).join('')+'</td></tr>';
+  }
+  function packTable(rows,scene){return '<div class="gt"><table><thead><tr><th scope="col">'+(scene?'场景':'模型')+'</th><th scope="col">竞品包装成什么</th><th scope="col">Renoise</th></tr></thead><tbody>'+rows.map(function(m){return packRow(m,scene)}).join('')+'</tbody></table></div>'}
+  function pack(d){
+    var has=function(m){return m.renoise.model==='version'},done=function(m){return m.renoise.packaging==='packaged'},ms=d.models||[];
+    var a=ms.filter(function(m){return has(m)&&!done(m)}),b=ms.filter(function(m){return !has(m)}),c=ms.filter(function(m){return has(m)&&done(m)});
+    if(!ms.length&&!(d.scenes||[]).length)return;
+    document.getElementById('pack').innerHTML='<h2 class="sec">模型包装对照 <span class="meta">同一个模型，竞品怎么讲给用户听，近 30 天</span></h2>'+
+      '<p class="meta">Renoise 一栏看的是官网 '+d.pagesRead+' 个页面（工作室、功能页、指南、博客）的标题、简介和小标题。没看到不代表产品里没有。</p>'+
+      (a.length?'<h3 class="sec">模型已有，还没看到专门的包装 <span class="meta">'+a.length+' 个，不用再接模型</span></h3>'+packTable(a):'')+
+      (b.length?'<h3 class="sec">模型也没看到</h3>'+packTable(b):'')+
+      (c.length?'<h3 class="sec">已经在主推</h3>'+packTable(c):'')+
+      ((d.scenes||[]).length?'<h3 class="sec">不提模型、只讲能做什么的</h3>'+packTable(d.scenes,1):'');
+    if(location.hash==='#pack')document.getElementById('pack').scrollIntoView();
+  }
   function gap(g){
     var no=function(m){return m.renoise.level==='none'||m.renoise.level==='family'},ms=g.models||[],fs=g.features||[];
     var a=ms.filter(function(m){return no(m)&&m.competitors.length}),b=ms.filter(function(m){return no(m)&&!m.competitors.length}),c=ms.filter(function(m){return !no(m)});
@@ -78,6 +108,7 @@
       (c.length?'<details><summary>Renoise 已有的新模型 '+c.length+' 个</summary>'+gapTable(c)+'</details>':'')+
       (b.length?'<details><summary>竞品和 Renoise 都还没看到的新模型 '+b.length+' 个</summary>'+gapTable(b)+'</details>':'');
   }
+  fetch('./data/model-packaging.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){if(d.schema==='model-packaging/v1')pack(d)}).catch(function(){});
   fetch('./data/renoise-gap.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(g){if(g.schema==='renoise-gap/v1')gap(g)}).catch(function(){});
   fetch('./data/opportunities.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
     if(d.schema!=='opportunities/v2')throw new Error('schema');

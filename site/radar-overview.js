@@ -313,6 +313,7 @@ function briefPage(now){
   +sceneChanceBlock(t)
   +block('竞品动态',win(cd)+' · 点开看详情',groups,'follow','这几天没有读到竞品官方记录')
   +block('模型上新',win(md),briefList(models,6),'fresh','关注名单内这几天没有新模型')
+  +essaysBlock()
   +block('资讯',(news.length?'近两天 · ':'')+'只留模型和创作相关，创作类在前，右边是来源',briefList(news.map(function(p){return briefLi(0,p.c,p.title,p.url,p.src.join(' / ')+(p.more.length?' · 相关 '+(p.more.length+1)+' 条':''),p.more.length?'<ul>'+[p].concat(p.more).map(function(x){return '<li>'+briefLink(x.url,x.title)+' <small>'+esc(x.src.join(' / '))+'</small></li>'}).join('')+'</ul>':'')}),8),'','近两天没有和模型、创作相关的资讯')
   +briefSeenBlock(seen);
 }

@@ -2280,6 +2280,36 @@ test('competitor page lists the studios a brand runs, with its live model menu',
  run('buildGlobalIndex()');assert.equal(run("searchGlobal('EditPilot','feature').length"),1);
 });
 
+test('articles on how others build things have their own block, are searchable and not listed twice',async()=>{
+ const {run}=setup();await run('loadAllForTests()');
+ run('state.essays='+JSON.stringify([
+  {brand:'OpenAI',kind:'思路',title:'<b>智能界面</b>',url:'https://openai.com/x',day:'2026-12-18',takeaway:'先做好组件',topic:'界面与交互'},
+  {brand:'Higgsfield',kind:'作品拆解',title:'我们如何制作打斗戏',url:'https://higgsfield.ai/zh/guides/e',day:'2026-12-22',takeaway:'四天做完',topic:'视频与创作'},
+  {brand:'Higgsfield',kind:'开源',title:'代码画短片',url:'https://github.com/h/x',day:'',takeaway:'每一帧都用代码画',topic:'视频与创作'}]));
+ const out=run('essaysBlock()');
+ assert.doesNotMatch(out,/<b>智能/);assert.match(out,/值得细看/);
+ assert.ok(out.indexOf('思路')<out.indexOf('作品拆解')&&out.indexOf('作品拆解')<out.indexOf('开源 '));
+ assert.equal(run("filmBreakdown({kind:'指南',title:'我们如何制作打斗戏',url:'https://higgsfield.ai/zh/guides/e',models:[]})"),true);
+ assert.equal(run("filmBreakdown({kind:'指南',title:'用 Kling 4.5 制作打斗戏',url:'https://higgsfield.ai/zh/guides/e',models:['Kling 4.5']})"),false);
+ run('buildGlobalIndex()');assert.equal(run("searchGlobal('每一帧','feature').length"),1);
+ run('state.essays=[]');assert.equal(run('essaysBlock()'),'');
+});
+
+test('model packaging table groups by what Renoise already has and escapes data',async()=>{
+ const script=fs.readFileSync(path.join(root,'site/opportunities.html'),'utf8').match(/<script>([\s\S]*)<\/script>/)[1];
+ const nodes={};const offer={brand:'Higgsfield',title:'<b>x</b>',url:'https://h.example/x',day:'2026-12-16',observed:false,scenes:['广告营销'],hook:'更多爆款',start:'/meta-ads',steps:['一','二']};
+ const row=(name,model,packaging)=>({name,category:'video',day:'2026-12-15',offers:[offer],scenes:['广告营销'],renoise:{model,modelUrl:'https://renoise.ai/m',packaging,pages:[]}});
+ const data={schema:'model-packaging/v1',pagesRead:206,models:[row('M1','version','scene'),row('M2','none','none'),row('M3','version','packaged')],scenes:[{name:'动漫',offers:[offer],renoise:{packaging:'none',pages:[]}}]};
+ const ctx={document:{getElementById:id=>nodes[id]||(nodes[id]={innerHTML:'',textContent:'',scrollIntoView(){}})},location:{hash:''},
+  fetch:u=>Promise.resolve({ok:u.includes('model-packaging'),json:()=>Promise.resolve(data)}),String,Object,Promise};
+ vm.runInNewContext(script,ctx);await new Promise(r=>setTimeout(r,20));
+ const out=nodes.pack.innerHTML;
+ assert.doesNotMatch(out,/<b>x/);assert.match(out,/\/meta-ads/);assert.match(out,/一 → 二/);
+ const at=s=>out.indexOf(s);
+ assert.ok(at('模型已有，还没看到专门的包装')<at('M1')&&at('M1')<at('模型也没看到')&&at('M2')<at('已经在主推')&&at('已经在主推')<at('M3'));
+ assert.match(out,/没看到不代表产品里没有/);
+});
+
 test('competitor rows without a Chinese summary fall back to the original title, never a placeholder',async()=>{
  const {run}=setup();await run('loadAllForTests()');
  assert.equal(run("followZh({featureName:'Meet Higgsfield Anime Studio: Short Story to Anime Video',updateType:'product-release'})"),'');
