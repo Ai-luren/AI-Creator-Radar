@@ -2270,6 +2270,21 @@ test('opportunities page is self-contained, escapes data and shows no unverified
  });
 });
 
+test('articles on how others build things have their own block, are searchable and not listed twice',async()=>{
+ const {run}=setup();await run('loadAllForTests()');
+ run('state.essays='+JSON.stringify([
+  {brand:'OpenAI',kind:'思路',title:'<b>智能界面</b>',url:'https://openai.com/x',day:'2026-12-18',takeaway:'先做好组件',topic:'界面与交互'},
+  {brand:'Higgsfield',kind:'作品拆解',title:'我们如何制作打斗戏',url:'https://higgsfield.ai/zh/guides/e',day:'2026-12-22',takeaway:'四天做完',topic:'视频与创作'},
+  {brand:'Higgsfield',kind:'开源',title:'代码画短片',url:'https://github.com/h/x',day:'',takeaway:'每一帧都用代码画',topic:'视频与创作'}]));
+ const out=run('essaysBlock()');
+ assert.doesNotMatch(out,/<b>智能/);assert.match(out,/值得细看/);
+ assert.ok(out.indexOf('思路')<out.indexOf('作品拆解')&&out.indexOf('作品拆解')<out.indexOf('开源 '));
+ assert.equal(run("filmBreakdown({kind:'指南',title:'我们如何制作打斗戏',url:'https://higgsfield.ai/zh/guides/e',models:[]})"),true);
+ assert.equal(run("filmBreakdown({kind:'指南',title:'用 Kling 4.5 制作打斗戏',url:'https://higgsfield.ai/zh/guides/e',models:['Kling 4.5']})"),false);
+ run('buildGlobalIndex()');assert.equal(run("searchGlobal('每一帧','feature').length"),1);
+ run('state.essays=[]');assert.equal(run('essaysBlock()'),'');
+});
+
 test('competitor rows without a Chinese summary fall back to the original title, never a placeholder',async()=>{
  const {run}=setup();await run('loadAllForTests()');
  assert.equal(run("followZh({featureName:'Meet Higgsfield Anime Studio: Short Story to Anime Video',updateType:'product-release'})"),'');
