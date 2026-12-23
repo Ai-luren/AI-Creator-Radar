@@ -1,0 +1,81 @@
+{
+  "schema": "essay-sources/v1",
+  "sources": [
+    {"brand": "OpenAI", "feed": "https://openai.com/news/engineering/rss.xml", "zh": ["https://openai.com/index/", "https://openai.com/zh-Hans-CN/index/"]},
+    {"brand": "Linear", "feed": "https://linear.app/rss/now.xml"},
+    {"brand": "Vercel", "feed": "https://vercel.com/atom", "path": "/blog/"},
+    {"brand": "Canva", "feed": "https://www.canva.dev/blog/engineering/feed.xml"},
+    {"brand": "Figma", "page": "https://www.figma.com/blog/", "link": "/blog/[a-z0-9]+(?:-[a-z0-9]+){3,}/?"},
+    {"brand": "Descript", "page": "https://www.descript.com/blog", "link": "/blog/article/[a-z0-9-]+"},
+    {"brand": "Claude", "feed": "https://claude.dev/rss.xml"}
+  ],
+  "openSource": {"Higgsfield": "higgsfield-ai", "Runway": "runwayml", "Krea": "krea-ai", "OpenArt": "OpenArt-AI", "Pika": "pika-labs", "HeyGen": "heygen-com",
+                 "Remotion": "remotion-dev", "Lightricks": "Lightricks", "Flova": "FlovaAI", "ComfyUI": "Comfy-Org"},
+  "reviewed": [
+    {
+      "brand": "Higgsfield",
+      "kind": "开源",
+      "url": "https://github.com/higgsfield-ai/higgsfield-video-engineer",
+      "title": "Higgsfield Video Engineer：代码成片，每一帧都用代码画",
+      "originalTitle": "higgsfield-video-engineer",
+      "day": "2026-10-28",
+      "topic": "视频与创作",
+      "takeaway": "角色、场景、动作和声音都写成代码，在自己电脑上渲染；Agent 能从故事一路做到成片。"
+    },
+    {
+      "brand": "Higgsfield",
+      "kind": "开源",
+      "url": "https://github.com/higgsfield-ai/app-templates",
+      "title": "Higgsfield 应用模板：一条命令搭出图片和视频创作站",
+      "originalTitle": "app-templates",
+      "day": "2026-09-25",
+      "topic": "视频与创作",
+      "takeaway": "界面模板和模型分开装，加一个新模型只要一条命令。"
+    },
+    {
+      "brand": "OpenAI",
+      "url": "https://openai.com/zh-Hans-CN/index/how-we-built-intelligent-ui/",
+      "title": "我们如何构建 ChatGPT 的智能界面",
+      "originalTitle": "How we built Intelligent UI in ChatGPT",
+      "day": "2026-12-18",
+      "topic": "界面与交互",
+      "takeaway": "团队把组件和默认样式做好，由模型决定每次怎么拼；回答还没生成完就能操作。"
+    },
+    {
+      "brand": "Descript",
+      "url": "https://claude.com/customers/descript",
+      "title": "Descript 怎么做剪辑 Agent",
+      "originalTitle": "Descript brings creative taste to agentic video editing with Claude",
+      "day": "",
+      "topic": "视频与创作",
+      "takeaway": "从固定流程改成通用 Agent；用户更不能接受它做过头，其次才是审美差一点。"
+    },
+    {
+      "brand": "Google",
+      "url": "https://developers.googleblog.com/en/a2ui-10-build-delightful-fast-reliable-agentic-experiences/",
+      "title": "A2UI 1.0：让 Agent 用界面回答",
+      "originalTitle": "A2UI 1.0: Build delightful, fast, reliable, agentic experiences",
+      "day": "2026-11-11",
+      "topic": "界面与交互",
+      "takeaway": "Agent 只描述要显示什么，应用用自己登记过的组件画出来。"
+    },
+    {
+      "brand": "Timeline Studio",
+      "url": "https://hackernoon.com/designing-transactional-editing-interfaces-for-ai-agents",
+      "title": "给 AI Agent 设计可回退的剪辑接口",
+      "originalTitle": "Designing Transactional Editing Interfaces for AI Agents",
+      "day": "2026-11-17",
+      "topic": "视频与创作",
+      "takeaway": "改动前先列出会变什么；用户中途改过时间线，旧方案就作废重算。"
+    },
+    {
+      "brand": "Flavio Copes",
+      "url": "https://flaviocopes.com/creator-tools-for-agents/",
+      "title": "录屏和剪辑软件要具备什么，Agent 才好用",
+      "originalTitle": "What video recording and editing apps need before an agent can use them",
+      "day": "2026-10-22",
+      "topic": "视频与创作",
+      "takeaway": "明确的杂活直接做，拿不准的剪辑先提案；每一处改动都能单独撤销。"
+    }
+  ]
+}
