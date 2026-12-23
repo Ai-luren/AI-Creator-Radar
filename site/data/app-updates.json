@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-23T06:03:30+00:00",
+  "checkedAt": "2026-12-23T06:47:57+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -1915,12 +1915,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-23T06:03:30+00:00",
       "lastSuccessAt": "2026-12-23T06:03:30+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T07:03:30.956057+00:00"
+      "nextAttemptAt": "2026-12-23T07:03:30.956057+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-model-directory",
@@ -5115,7 +5116,7 @@
       "lastSuccessAt": "2026-12-23T06:03:30+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-23T07:03:30.956057+00:00",
       "role": "competitor",
@@ -5129,7 +5130,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-blog",
@@ -5265,9 +5267,10 @@
       "lastSuccessAt": "2026-12-23T06:03:30+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T07:03:30.956057+00:00"
+      "nextAttemptAt": "2026-12-23T07:03:30.956057+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-home",
@@ -6398,9 +6401,10 @@
       "lastSuccessAt": "2026-12-23T06:03:30+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T07:03:30.956057+00:00"
+      "nextAttemptAt": "2026-12-23T07:03:30.956057+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jimeng-tutorial-nav",
@@ -7089,9 +7093,10 @@
       "lastSuccessAt": "2026-12-23T06:03:30+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T08:03:30.956057+00:00"
+      "nextAttemptAt": "2026-12-23T08:03:30.956057+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "the-decoder-news",
@@ -7112,9 +7117,10 @@
       "lastSuccessAt": "2026-12-23T06:03:30+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T08:03:30.956057+00:00"
+      "nextAttemptAt": "2026-12-23T08:03:30.956057+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "qbitai-news",
@@ -7149,9 +7155,10 @@
       "lastSuccessAt": "2026-12-23T06:03:30+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T08:03:30.956057+00:00"
+      "nextAttemptAt": "2026-12-23T08:03:30.956057+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aibase-news",
@@ -7212,9 +7219,10 @@
       "lastSuccessAt": "2026-12-23T06:03:30+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T08:03:30.956057+00:00"
+      "nextAttemptAt": "2026-12-23T08:03:30.956057+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aibase-daily",
@@ -8540,9 +8548,10 @@
       "lastSuccessAt": "2026-12-23T06:03:30+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T18:03:30.956057+00:00"
+      "nextAttemptAt": "2026-12-23T18:03:30.956057+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "renoise-features",
@@ -10486,10 +10495,11 @@
       "status": "observed",
       "lastSuccessAt": "2026-12-23T06:03:30+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-23T06:03:30+00:00",
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T07:03:30.956057+00:00"
+      "nextAttemptAt": "2026-12-23T07:03:30.956057+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-agent-docs",
@@ -10783,14 +10793,13 @@
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-23T05:18:24+00:00",
+      "checkedAt": "2026-12-23T06:47:57+00:00",
       "lastSuccessAt": "2026-12-23T02:18:04+00:00",
       "status": "probe-unavailable",
       "error": "HTTPError: HTTP Error 503: Service Unavailable",
-      "deferred": true,
-      "consecutiveFailures": 1,
-      "nextAttemptAt": "2026-12-23T06:18:24.506812+00:00",
-      "skipReason": "interval-cooldown"
+      "deferred": false,
+      "consecutiveFailures": 2,
+      "nextAttemptAt": "2026-12-23T07:47:57.165640+00:00"
     },
     {
       "id": "oiioii-youtube",
@@ -11761,12 +11770,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-23T06:03:30+00:00",
       "lastSuccessAt": "2026-12-23T06:03:30+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-23T07:03:30.956057+00:00"
+      "nextAttemptAt": "2026-12-23T07:03:30.956057+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-cn",
@@ -11887,7 +11897,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-23T06:03:30+00:00",
+    "checkedAt": "2026-12-23T06:47:57+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -12883,7 +12893,7 @@
         "nextAttemptAt": "2026-12-23T05:43:24.506812+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -26520,7 +26530,7 @@
   ],
   "summary": {
     "configuredSources": 54,
-    "successfulThisRun": 11,
+    "successfulThisRun": 0,
     "baselineSources": 44,
     "listedModels": 0,
     "reviewedObservations": 41
@@ -26529,12 +26539,12 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 30,
+      "interval-cooldown": 40,
       "navigation-only": 5,
-      "read-success": 11,
+      "read-failed": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 11,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -26543,13 +26553,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-23T06:28:14+00:00",
+    "checkedAt": "2026-12-23T06:48:08+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-23T04:32:53+00:00",
-        "itemsValidatedAt": "2026-12-23T05:17:47+00:00",
+        "fetchedAt": "2026-12-23T06:47:32+00:00",
+        "itemsValidatedAt": "2026-12-23T06:47:32+00:00",
         "selectedItems": 118,
         "hotTopics": 0,
         "errors": [],
@@ -26557,8 +26567,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-23T06:03:02+00:00",
-        "itemsValidatedAt": "2026-12-23T06:03:02+00:00",
+        "fetchedAt": "2026-12-23T06:47:32+00:00",
+        "itemsValidatedAt": "2026-12-23T06:47:32+00:00",
         "selectedItems": 188,
         "hotTopics": 10,
         "errors": [],
@@ -26574,7 +26584,7 @@
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 6,
+        "hotSourceMentionCount": 4,
         "status": "original-observed"
       },
       {
@@ -26755,10 +26765,10 @@
         "freshOfficialReads": 2,
         "configuredQueries": 2,
         "freshAggregateProviders": [
-          "AIHOT",
           "AIPick"
         ],
         "gaps": [
+          "aggregate-query-incomplete",
           "no-relevant-aggregate-sample"
         ]
       },
