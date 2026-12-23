@@ -3,6 +3,8 @@
 
 Public sources only (this site and repository are public):
 - renoise.ai/models and renoise.ai/features: schema.org ItemList of every model and feature page;
+- renoise.ai/sitemap*.xml: studio, feature, guide and blog pages, with what their title, description and
+  headings say, so "do we present this model to users" is answered from our own pages too;
 - the public plugin repository's model-routing guide: model ids Renoise routes to.
 
 A page that fails to load keeps the previous copy; it never turns "has it" into "missing".
@@ -13,6 +15,7 @@ import json
 import re
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -23,7 +26,12 @@ SITE = "https://renoise.ai"
 PLUGIN = "https://raw.githubusercontent.com/renoise-ai/renoise-plugins-official/HEAD/skills/model-routing/references/"
 PLUGIN_PAGE = "https://github.com/renoise-ai/renoise-plugins-official/blob/main/skills/model-routing/references/"
 # Product pages that the feature list leaves out.
-SITE_FEATURES = [("Renoise MCP", "/mcp"), ("Marketing Studio", "/marketing-studio")]
+SITE_FEATURES = [("Renoise MCP", "/mcp"), ("Marketing Studio", "/marketing-studio"), ("Motion Studio", "/motion-studio"),
+                 ("Avatar Studio", "/avatar-studio"), ("Cinematic Studio", "/cinematic-studio")]
+SITEMAPS = ("/sitemap-seo.xml", "/sitemap.xml")
+PAGE_RE = re.compile(r"/(?:(guides|features|blog)/(?!author/)[a-z0-9-]+|[a-z]+-studio)")
+PAGE_KINDS = {"guides": "指南", "features": "功能页", "blog": "博客", None: "工作室"}
+MIN_PAGES = 60
 # Agent abilities documented in the public plugin rather than on a feature page.
 PLUGIN_FEATURES = [("Renoise Agent · 用代码做视频（code-built video）", "skills/director/references/code-built-video.md")]
 PLUGIN_ROOT = PLUGIN.split("skills/")[0]
@@ -125,6 +133,42 @@ def page_text(page, name) -> str:
     return " | ".join(html.unescape(p).strip() for p in parts)[:600]
 
 
+def headline_text(page) -> str:
+    """Title, description and headings: what the page is presented as. Menus and model lists do not count."""
+    body = re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S)
+    main = re.search(r"<main\b.*?</main>", body, re.S)
+    title = re.search(r"<title>(.*?)</title>", page, re.S)
+    desc = re.search(r'name="description" content="([^"]*)', page)
+    parts = [m.group(1) for m in (title, desc) if m] + re.findall(r"<h[12]\b[^>]*>(.*?)</h[12]>", main.group(0) if main else "", re.S)
+    parts = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", p))).strip() for p in parts]
+    return " | ".join(dict.fromkeys(p for p in parts if p))[:900]
+
+
+def site_pages(old, get, today) -> list:
+    """Studio, feature, guide and blog pages; one is read again only when its sitemap date changes, or daily without one."""
+    listed = {}
+    for path in SITEMAPS:
+        for block in re.findall(r"<url>(.*?)</url>", get(SITE + path), re.S):
+            loc = re.search(r"<loc>\s*([^<\s]+)", block)
+            hit = PAGE_RE.fullmatch(loc.group(1)[len(SITE):]) if loc and loc.group(1).startswith(SITE + "/") else None
+            if hit:
+                mod = re.search(r"<lastmod>\s*(\d{4}-\d{2}-\d{2})", block)
+                listed.setdefault(loc.group(1), {"url": loc.group(1), "kind": PAGE_KINDS[hit.group(1)], "modified": mod.group(1) if mod else ""})
+    known = {r["url"]: r for r in old}
+
+    def read(row):
+        before = known.get(row["url"], {})
+        if before.get("text") and before.get("read") == (row["modified"] or today):
+            return {**row, "text": before["text"], "read": before["read"]}
+        try:
+            return {**row, "text": headline_text(get(row["url"])), "read": row["modified"] or today}
+        except Exception:  # noqa: BLE001 - keep what was read before; an unread page stays marked as unread
+            return {**row, "text": before.get("text", ""), "read": before.get("read", "")}
+
+    with ThreadPoolExecutor(6) as pool:
+        return list(pool.map(read, listed.values()))
+
+
 def plugin_ids(text) -> list:
     return sorted(set(s for s in re.findall(r"`([a-z][a-z0-9.-]{3,60})`", text)
                       if s.count("-") and re.search(r"\d", s)) | set(re.findall(r"`(happywan(?:-prime)?)`", text)))
@@ -195,6 +239,7 @@ def refresh(previous, now, get=fetch) -> dict:
     part("models", MIN_MODELS, "url", models)
     part("features", MIN_FEATURES, "url", features)
     part("plugin", MIN_SLUGS, "name", plugin)
+    part("pages", MIN_PAGES, "url", lambda old: site_pages(old, get, today))
     return doc
 
 
@@ -225,7 +270,8 @@ def main():
         print("renoise catalog: nothing read", doc["errors"])
         return 1
     OUTPUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print("renoise catalog:", len(doc["models"]), "models,", len(doc["features"]), "features,", len(doc["plugin"]), "plugin ids,", doc["errors"])
+    print("renoise catalog:", len(doc["models"]), "models,", len(doc["features"]), "features,", len(doc["plugin"]), "plugin ids,",
+          sum(1 for p in doc["pages"] if p["text"]), "of", len(doc["pages"]), "pages read,", doc["errors"])
     return 0
 
 

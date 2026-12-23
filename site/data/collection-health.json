@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-12-23T03:03:10+00:00",
-      "lastSuccessAt": "2026-12-23T03:03:10+00:00",
+      "lastAttemptAt": "2026-12-23T08:03:21+00:00",
+      "lastSuccessAt": "2026-12-23T08:03:21+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -20,16 +20,21 @@
       "consecutiveFailures": 0
     },
     "models-batch": {
-      "lastAttemptAt": "2026-12-23T03:03:10+00:00",
-      "lastSuccessAt": "2026-12-23T03:03:10+00:00",
+      "lastAttemptAt": "2026-12-23T08:03:21+00:00",
+      "lastSuccessAt": "2026-12-23T08:03:21+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
     "resources-batch": {
-      "lastAttemptAt": "2026-12-22T23:18:36+00:00",
+      "lastAttemptAt": "2026-12-23T07:14:06+00:00",
       "lastSuccessAt": "2026-12-22T23:18:36+00:00",
-      "status": "healthy",
-      "consecutiveFailures": 0
+      "status": "degraded",
+      "consecutiveFailures": 3,
+      "failureRunIds": [
+        "51257122741",
+        "51264283997",
+        "51272133833"
+      ]
     },
     "recovery-batch": {
       "lastAttemptAt": "2026-12-22T11:33:09+00:00",
@@ -38,14 +43,20 @@
       "consecutiveFailures": 0
     },
     "maintenance-batch": {
-      "lastAttemptAt": "2026-12-22T04:27:24+00:00",
+      "lastAttemptAt": "2026-12-23T07:14:06+00:00",
       "lastSuccessAt": "2026-12-22T04:27:24+00:00",
-      "status": "healthy",
-      "consecutiveFailures": 0
+      "status": "degraded",
+      "consecutiveFailures": 4,
+      "failureRunIds": [
+        "51250114187",
+        "51257122741",
+        "51264283997",
+        "51272133833"
+      ]
     },
     "aipick-selected": {
-      "lastAttemptAt": "2026-12-23T03:03:10+00:00",
-      "lastSuccessAt": "2026-12-23T03:03:10+00:00",
+      "lastAttemptAt": "2026-12-23T08:03:21+00:00",
+      "lastSuccessAt": "2026-12-23T08:03:21+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     }
@@ -1428,18 +1439,111 @@
       "recoveryRunId": "51219313525",
       "recoveryRunAttempt": "1",
       "recoveryTrigger": "workflow_dispatch"
+    },
+    {
+      "id": "incident-5790391d495076b7a90d1011e1e9508187ae71d30a4cad4a0200156cca56f5fb",
+      "source": "maintenance-batch",
+      "openedAt": "2026-12-23T04:47:57+00:00",
+      "origin": "observed-failure",
+      "firstObservedRunId": "51250114187",
+      "firstObservedTrigger": "workflow_dispatch",
+      "failedRunIds": [
+        "51250114187",
+        "51257122741",
+        "51264283997",
+        "51272133833"
+      ],
+      "failedAttempts": [
+        {
+          "runId": "51250114187",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "51257122741",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "51264283997",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "51272133833",
+          "runAttempt": "1",
+          "trigger": "schedule"
+        }
+      ],
+      "closedAt": null,
+      "lastFailedAt": "2026-12-23T07:14:06+00:00"
+    },
+    {
+      "id": "incident-6635528f7b6199bae45b4d6c9b562a7e19a93f89dc0d396c04c42916b754b553",
+      "source": "resources-batch",
+      "openedAt": "2026-12-23T05:42:04+00:00",
+      "origin": "observed-failure",
+      "firstObservedRunId": "51257122741",
+      "firstObservedTrigger": "workflow_dispatch",
+      "failedRunIds": [
+        "51257122741",
+        "51264283997",
+        "51272133833"
+      ],
+      "failedAttempts": [
+        {
+          "runId": "51257122741",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "51264283997",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "51272133833",
+          "runAttempt": "1",
+          "trigger": "schedule"
+        }
+      ],
+      "closedAt": null,
+      "lastFailedAt": "2026-12-23T07:14:06+00:00"
+    },
+    {
+      "id": "incident-0db765eb3bc08e2160c71dc00c3a4c1f35138320b88536013a44f50f3ac47ef1",
+      "source": "aihot-selected",
+      "openedAt": "2026-12-23T06:03:58+00:00",
+      "origin": "observed-failure",
+      "firstObservedRunId": "51261792902",
+      "firstObservedTrigger": "workflow_dispatch",
+      "failedRunIds": [
+        "51261792902"
+      ],
+      "failedAttempts": [
+        {
+          "runId": "51261792902",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
+        }
+      ],
+      "closedAt": "2026-12-23T06:48:07+00:00",
+      "lastFailedAt": "2026-12-23T06:03:58+00:00",
+      "recoveryRunId": "51269281053",
+      "recoveryRunAttempt": "1",
+      "recoveryTrigger": "workflow_dispatch"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
   "incidentSummary": {
-    "observedIncidents": 44,
-    "openIncidents": 0,
-    "closedIncidents": 44,
+    "observedIncidents": 47,
+    "openIncidents": 2,
+    "closedIncidents": 45,
     "scheduledRecoveries": 3,
-    "otherOrUnknownTriggerRecoveries": 41,
+    "otherOrUnknownTriggerRecoveries": 42,
     "leftCensoredIncidents": 0,
-    "scheduledRecoveryShareOfClosed": 0.06818181818181818,
-    "durationMeasured": 44,
+    "scheduledRecoveryShareOfClosed": 0.06666666666666667,
+    "durationMeasured": 45,
     "maxRecoverySeconds": 43962.0,
     "policy": "Observed workflow-level failure episodes only. A scheduled successful run proves scheduled recovery, not that the root cause was repaired without human intervention. Dispatch/push excluded from scheduled numerator; no denominator of independently adjudicated recoverable failures. Empty cohort is not 100%."
   }

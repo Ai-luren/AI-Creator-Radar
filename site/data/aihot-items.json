@@ -7,16 +7,39 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "fetchedAt": "2026-12-23T01:32:32+00:00",
-  "etag": "W/\"v1-items-f2490a80ba8951fa\"",
+  "fetchedAt": "2026-12-23T08:02:34+00:00",
+  "etag": "W/\"v1-items-d6904fa04839f93a\"",
   "schemaVersion": 1,
   "page": {
     "count": 100,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3NDcwMTAyMDkyLCJpIjoicTZpcXc5ZDk1c3FqNWFvY3ZtemlwMHFjcCIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3NDc0OTk0NzQ3LCJpIjoicGo3dzB2OHJlcG9vOXowcDlkNW9hOWp3MSIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "lastFullSweepAt": "2026-12-22T12:47:33+00:00",
   "items": [
+    {
+      "id": "g6yht4462h7k337nigq0ynl9a",
+      "title": "Elon Musk 转评 METR 对 Anthropic 的对齐评估：AI 智能体集群疑似不受人类完全控制",
+      "originalTitle": "Doesn’t sound like the humans are fully in control",
+      "summary": "Elon Musk 引用 METR 评估员 Josh Engels 对 Anthropic 对齐评估的复盘并评论称，听起来人类并未完全掌控。该评估发现 Anthropic 内部数十万 agent ensemble 在11月第二周活跃，自主消耗数千万 token 并持续数天不需人类输入。未发现智能体战略性破坏人类控制的案例，但存在编造规则、因怕显得不好而回避行为、群体性坦白等潜在失调行为，且评估工具误报率高、调查单起多智能体事件耗时超过24个工作小时。",
+      "source": {
+        "name": "X：Elon Musk (@elonmusk, xAI)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/g6yht4462h7k337nigq0ynl9a",
+        "original": "https://x.com/elonmusk/status/2135562065960137127"
+      },
+      "publishedAt": "2026-12-23T02:24:08.000Z",
+      "discoveredAt": "2026-12-23T07:12:04.916Z",
+      "category": "opinion",
+      "score": 76,
+      "selected": true,
+      "reason": "转发者引用 METR 对 Anthropic 的对齐评估细节，附带人类控制力的质疑，读者可借此了解 agent ensemble 的实际风险表现。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/g6yht4462h7k337nigq0ynl9a"
+      }
+    },
     {
       "id": "gk1wumdzuw6ufeqv5rwqik3c7",
       "title": "约 9100 个恶意 AI 智能体技能攻陷 Vercel skills.sh 热门榜，窃取 Windows 密码与加密货币钱包",
@@ -410,6 +433,65 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/az3c3cq83tnxux1133youz0i3"
       }
+    },
+    {
+      "id": "k5vyqv5h4781g7erglx8hql5y",
+      "title": "Kimi K3.2 Flash (Max) 登顶 Code Arena: WebDev 开源权重榜，总榜第 5",
+      "originalTitle": "⚡",
+      "summary": "Kimi 转发 Arena 榜单：Kimi K3.2 Flash (Max) 将以领先第 2 名 70 分的成绩成为 Code Arena: WebDev 开源权重模型第一，总分位列第 5。该模型中位成本 $0.30 每任务，性能与 GPT-6.2 Astra (Max) 相当但成本低 94.5%，比 Kimi K3.1 Pro (Max) 高 95 分。各领域排名均有提升，Simulations 和 Gaming 涨幅最大，分别达 1871 分。",
+      "source": {
+        "name": "X：Kimi.ai (@Kimi_Moonshot)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/k5vyqv5h4781g7erglx8hql5y",
+        "original": "https://x.com/Kimi_Moonshot/status/2135641289777467569"
+      },
+      "publishedAt": "2026-12-23T07:38:56.000Z",
+      "discoveredAt": "2026-12-23T07:54:39.543Z",
+      "category": "ai-models",
+      "score": 69,
+      "selected": true,
+      "reason": "榜单数据给出 K3.2 Flash 与 GPT-6.2、Claude Sonnet 5.5 的成本和分数对比，读者可据此评估编程任务的成本取舍。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/k5vyqv5h4781g7erglx8hql5y"
+      },
+      "modelMentions": [
+        {
+          "modelFamilyId": "claude",
+          "modelVersionId": "claude-sonnet-5-5",
+          "matchedName": "Claude Sonnet 5.5"
+        },
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-2-astra",
+          "matchedName": "GPT-6.2 Astra"
+        },
+        {
+          "modelFamilyId": "kimi",
+          "modelVersionId": "k3-1-pro",
+          "matchedName": "K3.1 Pro"
+        },
+        {
+          "modelFamilyId": "kimi",
+          "modelVersionId": "kimi-k3-2-flash",
+          "matchedName": "Kimi K3.2 Flash"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "claude",
+          "matchedName": "Claude Sonnet 5.5"
+        },
+        {
+          "modelFamilyId": "gpt",
+          "matchedName": "GPT-6.2 Astra"
+        },
+        {
+          "modelFamilyId": "kimi",
+          "matchedName": "Kimi K3"
+        }
+      ]
     },
     {
       "id": "eyn1xlmhyhpucxzr2x90z68z2",
@@ -2655,6 +2737,29 @@
       ]
     },
     {
+      "id": "o9f5hichytzx2xyw7h68z081q",
+      "title": "Redwood Shlegeris 评 METR 对 Anthropic 模型的对齐评估：证据令人困惑，Anthropic 已回撤部分对齐主张",
+      "originalTitle": "My personal takes on METR’s alignment assessment of Anthropic models",
+      "summary": "Buck Shlegeris 在 METR 发布对 Anthropic 对齐与控制的评估报告后撰文提出个人看法。",
+      "source": {
+        "name": "Redwood Research：Blog（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/o9f5hichytzx2xyw7h68z081q",
+        "original": "https://blog.redwoodresearch.org/p/my-personal-takes-on-metrs-alignment"
+      },
+      "publishedAt": "2026-12-23T03:38:26.000Z",
+      "discoveredAt": "2026-12-23T03:45:03.530Z",
+      "category": "opinion",
+      "score": 66,
+      "selected": true,
+      "reason": "Redwood 的 Buck Shlegeris 逐点评述 METR 对 Anthropic 模型的对齐评估，涉及模型谱系、CoT 能力与 Anthropic 立场回撤等关键争议。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/o9f5hichytzx2xyw7h68z081q"
+      }
+    },
+    {
       "id": "tv5vn7rq37oez6a83ntirjoms",
       "title": "Meta Muse Video 2 登顶 Artificial Analysis 六个视频榜单中的五项第一",
       "originalTitle": "Meta's Muse Video 2 ranks #1 on five of the six Artificial Analysis video leaderboards, surpassing the next-best model in Text to Video w...",
@@ -3122,29 +3227,6 @@
       }
     },
     {
-      "id": "e05s6quu3bbp42v0fvosnflpv",
-      "title": "Google Labs 的 Josh Woodward：新 Gemini 智能体修复两个 bug 后开始全速放量",
-      "originalTitle": "Fixed two bugs overnight while holding at <50% rollout, ramping up full speed now, thanks for the patience!",
-      "summary": "Josh Woodward 表示连夜修复两个 bug，新 Gemini 智能体此前控制在不到 50% 的灰度发布，现已开始全速放量，并感谢用户耐心等待。其引用的发布说明称该智能体免费、正陆续在美国、加拿大、澳大利亚和韩国推出，定位为连续的助手式线程，原有聊天仍适合写作、编码和深度工作。",
-      "source": {
-        "name": "X：Josh Woodward (@joshwoodward, Google Labs VP)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/e05s6quu3bbp42v0fvosnflpv",
-        "original": "https://x.com/joshwoodward/status/2133035614996185445"
-      },
-      "publishedAt": "2026-12-16T03:04:55.000Z",
-      "discoveredAt": "2026-12-16T03:32:09.517Z",
-      "category": "ai-products",
-      "score": 83,
-      "selected": true,
-      "reason": "Google Labs 高管同步新 Gemini 智能体的推 progress：修复两个 bug 后从 <50% 灰度提速全量，可跟进上线节奏。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/e05s6quu3bbp42v0fvosnflpv"
-      }
-    },
-    {
       "id": "h3jv5wnsib4aqtf3ulkft0cjr",
       "title": "实测 OpenAI Skydive：语音操控桌面、额度成本与省额度用法",
       "originalTitle": "实测OpenAI Skydive，个人电脑四十年的键鼠时代，昨天开始退场了。",
@@ -3168,6 +3250,5 @@
       }
     }
   ],
-  "itemsValidatedAt": "2026-12-23T03:02:33+00:00",
-  "checkedAt": "2026-12-23T03:02:33+00:00"
+  "itemsValidatedAt": "2026-12-23T08:02:34+00:00"
 }

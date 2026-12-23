@@ -53,6 +53,8 @@ class CatalogRefresh(unittest.TestCase):
                     return page("models", names + list(extra))
                 if url.endswith("/features"):
                     return page("features", ["Feature %d" % i for i in range(40)])
+                if "sitemap" in url:
+                    return "".join("<url><loc>https://renoise.ai/guides/g-%d</loc><lastmod>2026-12-01</lastmod></url>" % i for i in range(70))
                 if "code-built" in url:
                     raise urllib.error.HTTPError(url, 404, "gone", {}, None)
                 return " ".join("`demo-%d.0`" % i for i in range(9))
@@ -63,7 +65,23 @@ class CatalogRefresh(unittest.TestCase):
         second = c.refresh(first, NOW, get(["Model 99"]))
         self.assertEqual([m["name"] for m in second["models"] if m["firstSeen"]], ["Model 99"])
         third = c.refresh(second, NOW, get(broken=True))
-        self.assertEqual((third["models"], len(third["errors"])), (second["models"], 3))
+        self.assertEqual((third["models"], len(third["errors"])), (second["models"], 4))
+        self.assertEqual(third["pages"], second["pages"])
+
+    def test_pages_are_read_once_until_their_date_changes(self):
+        reads, day = [], ["2026-12-01"]
+        def read(url):
+            if "sitemap" in url:
+                return "<url><loc>https://renoise.ai/guides/ads</loc><lastmod>%s</lastmod></url><url><loc>https://renoise.ai/de/guides/ads</loc></url><url><loc>https://renoise.ai/blog/author/x</loc></url>" % day[0]
+            reads.append(url)
+            return '<title>Ads</title><nav><h2>Menu Kling 9</h2></nav><main><h1>Ads with <b>Muse Video 2</b></h1><p>Kling 9</p></main>'
+        first = c.site_pages([], read, "2026-12-22")
+        self.assertEqual([(p["kind"], p["text"]) for p in first], [("指南", "Ads | Ads with Muse Video 2")])
+        self.assertEqual(c.site_pages(first, read, "2026-12-23"), first)
+        self.assertEqual(len(reads), 1)
+        day[0] = "2026-12-23"
+        c.site_pages(first, read, "2026-12-23")
+        self.assertEqual(len(reads), 2)
 
 
 class GapTable(unittest.TestCase):
