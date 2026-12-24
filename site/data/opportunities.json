@@ -2,8 +2,8 @@
  "schema": "opportunities/v2",
  "windowEnd": "2026-12-24",
  "picks": [
-  "package:kling45preview",
   "feature:model-arena",
+  "package:kling45preview",
   "model:museimage2"
  ],
  "history": {
@@ -16,11 +16,57 @@
    "sig": "version|Higgsfield,TapNow"
   },
   "feature:model-arena": {
-   "since": "2026-12-22",
-   "sig": "none|Higgsfield,LibTV,OiiOii"
+   "since": "2026-12-24",
+   "sig": "none|Higgsfield,LibTV,OiiOii,TapNow"
   }
  },
  "cards": [
+  {
+   "id": "feature:model-arena",
+   "kind": "feature",
+   "title": "模型竞技场",
+   "category": "feature",
+   "why": "",
+   "fact": "Higgsfield、OiiOii、LibTV、TapNow 都在做，最近一家 12-24 发现",
+   "ours": {
+    "level": "none",
+    "url": null,
+    "text": "官网和公开插件里没看到"
+   },
+   "suggestion": "可考虑：同一提示词并排对比多个模型",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "Higgsfield Arena",
+     "url": "https://higgsfield.ai/creator-hub/changelog",
+     "day": "2026-12-05",
+     "observed": false
+    },
+    {
+     "brand": "OiiOii",
+     "title": "模型竞技场入口",
+     "url": "https://www.oiioii.ai/",
+     "day": "2026-12-18",
+     "observed": true
+    },
+    {
+     "brand": "LibTV",
+     "title": "LibTV Arena 视频模型竞技场已开放",
+     "url": "https://www.libtv.com/arena",
+     "day": "2026-12-18",
+     "observed": true
+    },
+    {
+     "brand": "TapNow",
+     "title": "TapNow 模型竞技场已开放",
+     "url": "https://app.tapnow.ai/home/challenge?section=models",
+     "day": "2026-12-24",
+     "observed": true
+    }
+   ],
+   "day": "2026-12-24",
+   "score": 11
+  },
   {
    "id": "package:kling45preview",
    "title": "把 Kling 4.5 Preview 做成场景方案",
@@ -66,45 +112,6 @@
    },
    "suggestion": "可考虑：在 Anime AI Video Generator 里加一个用 Kling 4.5 Preview 做动漫的一键方案",
    "day": "2026-12-23",
-   "score": 9
-  },
-  {
-   "id": "feature:model-arena",
-   "kind": "feature",
-   "title": "模型竞技场",
-   "category": "feature",
-   "why": "",
-   "fact": "Higgsfield、OiiOii、LibTV 都在做，最近一家 12-18 发现",
-   "ours": {
-    "level": "none",
-    "url": null,
-    "text": "官网和公开插件里没看到"
-   },
-   "suggestion": "可考虑：同一提示词并排对比多个模型",
-   "evidence": [
-    {
-     "brand": "Higgsfield",
-     "title": "Higgsfield Arena",
-     "url": "https://higgsfield.ai/creator-hub/changelog",
-     "day": "2026-12-05",
-     "observed": false
-    },
-    {
-     "brand": "OiiOii",
-     "title": "模型竞技场入口",
-     "url": "https://www.oiioii.ai/",
-     "day": "2026-12-18",
-     "observed": true
-    },
-    {
-     "brand": "LibTV",
-     "title": "LibTV Arena 视频模型竞技场已开放",
-     "url": "https://www.libtv.com/arena",
-     "day": "2026-12-18",
-     "observed": true
-    }
-   ],
-   "day": "2026-12-18",
    "score": 9
   },
   {
@@ -500,5 +507,5 @@
    "score": 5
   }
  ],
- "updatedAt": "2026-12-24T00:19:16Z"
+ "updatedAt": "2026-12-24T14:19:29Z"
 }
