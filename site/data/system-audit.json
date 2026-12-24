@@ -1,6 +1,6 @@
 {
   "schema": "radar-system-audit/v1",
-  "checkedAt": "2026-12-24T23:05:38.479692+00:00",
+  "checkedAt": "2026-12-24T23:35:14.325048+00:00",
   "errors": [],
   "releaseEvidenceReview": [
     {
@@ -1129,9 +1129,9 @@
   },
   "sourceCoverage": {
     "reachableSources": 54,
-    "matchingModelSources": 49,
+    "matchingModelSources": 48,
     "recentDatedModelSources": 24,
-    "distinctMatchingEndpoints": 48,
+    "distinctMatchingEndpoints": 47,
     "matchedFamilies": 65,
     "recentDatedFamilies": 34,
     "unmatchedFamilies": [
@@ -1192,13 +1192,13 @@
   },
   "publisherStatementAudit": {
     "errors": [],
-    "checkedAt": "2026-12-24T22:48:54+00:00",
+    "checkedAt": "2026-12-24T23:33:47+00:00",
     "conflicts": [],
     "summary": {
       "records": 3,
       "validUnconflicted": 3,
       "identities": 2,
-      "observedThisRun": 1,
+      "observedThisRun": 0,
       "dateConflicts": 0,
       "byClaimType": {
         "announcement-statement": 1,
@@ -1252,8 +1252,8 @@
     "policy": "Structural integrity and separate availability-statement coverage only. Does not establish first-release dates or replace original article recall."
   },
   "externalLeadCoverage": {
-    "discoveryCheckedAt": "2026-12-24T22:48:23+00:00",
-    "resolutionCheckedAt": "2026-12-24T22:48:42+00:00",
+    "discoveryCheckedAt": "2026-12-24T23:33:13+00:00",
+    "resolutionCheckedAt": "2026-12-24T23:33:30+00:00",
     "leadCount": 460,
     "counts": {
       "article-date-observed": 15,
@@ -7626,7 +7626,7 @@
     "scopeNote": "Counts observed external lead records, not distinct release events or verified omissions. Article-date evidence is not first-release evidence."
   },
   "appUpdates": {
-    "checkedAt": "2026-12-24T22:48:43+00:00",
+    "checkedAt": "2026-12-24T23:33:31+00:00",
     "summary": {
       "configuredSources": 55,
       "successfulThisRun": 6,
@@ -7644,9 +7644,13 @@
         "source-circuit-open": 1
       },
       "attemptedDirectSources": 6,
-      "newObservedRecords": 0,
-      "newRecentDatedProductRecords": 0,
-      "newRecentDatedProductRecordIds": [],
+      "newObservedRecords": 3,
+      "newRecentDatedProductRecords": 3,
+      "newRecentDatedProductRecordIds": [
+        "28092539f6113a56ed208a0f46f4f270da95bad12f84ebe807db975a1414311f",
+        "94aee92ff8fcc06b2b7511b7a76ee839347323e3cb7b85c2bfac900c0eeb7fb4",
+        "ed5d53cb52923860d216c2d7e41a497f905067c6e9363630f3193aaa8d8e1aa5"
+      ],
       "newBaselineOrHistoricalRecords": 0,
       "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
     }
@@ -7676,10 +7680,10 @@
     }
   },
   "independentCoverage": {
-    "checkedAt": "2026-12-24T22:48:53+00:00",
+    "checkedAt": "2026-12-24T23:33:46+00:00",
     "summary": {
       "configuredSources": 3,
-      "successfulThisRun": 3,
+      "successfulThisRun": 0,
       "sourcesWithSuccessfulObservation": 3,
       "sourcesWithCompleteLastPage": 3,
       "recentRepositories": 0,
@@ -7693,7 +7697,7 @@
     }
   },
   "eventClaims": {
-    "checkedAt": "2026-12-24T22:48:54+00:00",
+    "checkedAt": "2026-12-24T23:33:47+00:00",
     "summary": {
       "claims": 50,
       "newClaims": 0,
@@ -7708,7 +7712,7 @@
     }
   },
   "sourceSearch": {
-    "checkedAt": "2026-12-24T22:48:27+00:00",
+    "checkedAt": "2026-12-24T23:33:16+00:00",
     "summary": {
       "activeTargets": 88,
       "attemptedThisRun": 1,
@@ -7733,7 +7737,7 @@
       "aipickError": null,
       "aipickPointers": 3,
       "aihotAttemptedThisRun": 1,
-      "aihotLastSuccessAt": "2026-12-24T22:48:27+00:00",
+      "aihotLastSuccessAt": "2026-12-24T23:33:16+00:00",
       "aihotError": null,
       "aihotPointers": 3,
       "indexLastSuccessAt": "2026-11-28T01:09:27+00:00",
@@ -7742,18 +7746,18 @@
     }
   },
   "productState": {
-    "checkedAt": "2026-12-24T22:48:52+00:00",
+    "checkedAt": "2026-12-24T23:33:46+00:00",
     "summary": {
       "configuredSources": 3,
       "sourcesWithBaseline": 3,
-      "successfulThisRun": 3,
+      "successfulThisRun": 0,
       "newEvents": 0,
       "retainedEvents": 149,
       "listedEntries": 567
     }
   },
   "eventReconciliation": {
-    "checkedAt": "2026-12-24T23:04:09+00:00",
+    "checkedAt": "2026-12-24T23:33:47+00:00",
     "summary": {
       "evidenceCount": 389,
       "newEvidence": 0,
@@ -7904,7 +7908,7 @@
   },
   "p1Readiness": {
     "schema": "p1-readiness/v1",
-    "checkedAt": "2026-12-24T23:05:38.479692+00:00",
+    "checkedAt": "2026-12-24T23:35:14.325048+00:00",
     "gates": {
       "structuralIntegrity": {
         "status": "pass",
@@ -8364,11 +8368,18 @@
           "windowStart": "2026-12-19",
           "windowEnd": "2026-12-25",
           "newRecords": {
-            "observedRecords": 5,
+            "observedRecords": 8,
             "sameOrNextCalendarDay": 4,
-            "medianCalendarDays": 1,
+            "medianCalendarDays": 2.5,
             "maxCalendarDays": 5,
             "rows": [
+              {
+                "id": "28092539f6113a56ed208a0f46f4f270da95bad12f84ebe807db975a1414311f",
+                "brand": "Higgsfield",
+                "publisherDay": "2026-12-21",
+                "firstRecordedAt": "2026-12-24T23:33:31+00:00",
+                "calendarLagDays": 4
+              },
               {
                 "id": "60ea0d3b73d990dfb2e08a389dca660ce90ac0ef2f7212058fe114352e6737b8",
                 "brand": "Higgsfield",
@@ -8384,6 +8395,13 @@
                 "calendarLagDays": 1
               },
               {
+                "id": "94aee92ff8fcc06b2b7511b7a76ee839347323e3cb7b85c2bfac900c0eeb7fb4",
+                "brand": "Higgsfield",
+                "publisherDay": "2026-12-21",
+                "firstRecordedAt": "2026-12-24T23:33:31+00:00",
+                "calendarLagDays": 4
+              },
+              {
                 "id": "c0bb2c937482d1e42f78ba6368ba99a57bf770a6f41b704ba9752ee5fb9f7f30",
                 "brand": "Runway",
                 "publisherDay": "2026-12-21",
@@ -8396,6 +8414,13 @@
                 "publisherDay": "2026-12-20",
                 "firstRecordedAt": "2026-12-24T22:03:26+00:00",
                 "calendarLagDays": 5
+              },
+              {
+                "id": "ed5d53cb52923860d216c2d7e41a497f905067c6e9363630f3193aaa8d8e1aa5",
+                "brand": "Higgsfield",
+                "publisherDay": "2026-12-21",
+                "firstRecordedAt": "2026-12-24T23:33:31+00:00",
+                "calendarLagDays": 4
               },
               {
                 "id": "f56c9358d304e3e98c15f2092cb811ba2b98a1cbb8b28c5032a1462b099430a1",
@@ -8466,432 +8491,432 @@
       "sources": [
         {
           "id": "anthropic-model-news",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "anthropic-model-announcements",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "bfl-blog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 2
         },
         {
           "id": "claude-code-releases",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "deepseek-news",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "elevenlabs-official-rss",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 2
         },
         {
           "id": "elevenlabs-news",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 0
         },
         {
           "id": "elevenlabs-changelog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 3
         },
         {
           "id": "fish-audio-blog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "gemini-api-changelog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 5
         },
         {
           "id": "deepmind-news",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
-          "matchedFamilies": 1
+          "matchedFamilies": 0
         },
         {
           "id": "deepmind-blog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 0
         },
         {
           "id": "google-gemini-news",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 0
         },
         {
           "id": "google-official-feed",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 2
         },
         {
           "id": "kimi-announcement",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "kimi-official-blog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "kuaishou-ir",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "meta-ai-blog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 2
         },
         {
           "id": "meta-models",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "meta-research-blog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 3
         },
         {
           "id": "midjourney-updates",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "minimax-ir",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "minimax-blog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 2
         },
         {
           "id": "minimax-release-notes",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 5
         },
         {
           "id": "mirelo-blog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "mureka-changelog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "niji-blog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "codex-cli-releases",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "openai-news",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 2
         },
         {
           "id": "pixverse-zh-blog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 3
         },
         {
           "id": "pixverse-news",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 2
         },
         {
           "id": "qwen-image-repo",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 2
         },
         {
           "id": "qwen-official-rss",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "qwen-image-updates",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "qwen-agent-releases",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "qwen3-tts-releases",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "qwen-cloud-model-releases",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 2
         },
         {
           "id": "recraft-blog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "sandai-research",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "suno-release",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "topaz-youtube",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 3
         },
         {
           "id": "vidu-api-updates",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 2
         },
         {
           "id": "xai-model-updates",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 0
         },
         {
           "id": "xai-news",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "seed-official",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 4
         },
         {
           "id": "zai-official-blog",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "zai-model-release-notes",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "zhipu-research-index",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "hunyuan-mt3-repo",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "tencent-model-news",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 0
         },
         {
           "id": "hunyuan-image-repo",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "hunyuan-research",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 2
         },
         {
           "id": "hunyuan-video-repo",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 1
         },
         {
           "id": "alibaba-model-studio",
-          "lastSuccessAt": "2026-12-24T22:48:12Z",
-          "ageHours": 0.29,
+          "lastSuccessAt": "2026-12-24T23:32:54Z",
+          "ageHours": 0.04,
           "error": null,
           "deferred": false,
           "matchedFamilies": 9
@@ -8920,7 +8945,7 @@
         "needs-source": 228,
         "probe-unresolved": 51
       },
-      "oldestHours": 667.97,
+      "oldestHours": 668.46,
       "olderThan24Hours": 384,
       "unmeasuredAge": 0,
       "scheduled": 94,
@@ -9320,5 +9345,7 @@
   "dueScopes": [
     "maintenance"
   ],
-  "eligibleScopes": []
+  "eligibleScopes": [
+    "maintenance"
+  ]
 }
