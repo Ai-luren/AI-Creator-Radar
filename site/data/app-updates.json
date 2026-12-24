@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-24T03:03:29+00:00",
+  "checkedAt": "2026-12-24T03:17:55+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -7247,9 +7247,10 @@
       "lastSuccessAt": "2026-12-24T03:03:29+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T05:03:29.349248+00:00"
+      "nextAttemptAt": "2026-12-24T05:03:29.349248+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "the-decoder-news",
@@ -7270,9 +7271,10 @@
       "lastSuccessAt": "2026-12-24T03:03:29+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T05:03:29.349248+00:00"
+      "nextAttemptAt": "2026-12-24T05:03:29.349248+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "qbitai-news",
@@ -7307,9 +7309,10 @@
       "lastSuccessAt": "2026-12-24T03:03:29+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T05:03:29.349248+00:00"
+      "nextAttemptAt": "2026-12-24T05:03:29.349248+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aibase-news",
@@ -7370,9 +7373,10 @@
       "lastSuccessAt": "2026-12-24T03:03:29+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T05:03:29.349248+00:00"
+      "nextAttemptAt": "2026-12-24T05:03:29.349248+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "aibase-daily",
@@ -12048,7 +12052,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-24T03:03:29+00:00",
+    "checkedAt": "2026-12-24T03:17:55+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -13044,7 +13048,7 @@
         "nextAttemptAt": "2026-12-24T03:28:29.349248+00:00"
       }
     },
-    "attemptedThisRun": 1,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -27107,7 +27111,7 @@
   ],
   "summary": {
     "configuredSources": 55,
-    "successfulThisRun": 4,
+    "successfulThisRun": 0,
     "baselineSources": 45,
     "listedModels": 0,
     "reviewedObservations": 49
@@ -27116,12 +27120,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 38,
+      "interval-cooldown": 42,
       "navigation-only": 5,
-      "read-success": 4,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 4,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -27130,14 +27133,14 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-24T03:03:46+00:00",
+    "checkedAt": "2026-12-24T03:18:03+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-24T00:45:58+00:00",
-        "itemsValidatedAt": "2026-12-24T02:32:59+00:00",
-        "selectedItems": 113,
+        "fetchedAt": "2026-12-24T03:17:32+00:00",
+        "itemsValidatedAt": "2026-12-24T03:17:32+00:00",
+        "selectedItems": 112,
         "hotTopics": 0,
         "errors": [],
         "stale": false
@@ -27274,7 +27277,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 29,
+        "originalCount": 30,
         "providers": [
           "AIHOT"
         ],
