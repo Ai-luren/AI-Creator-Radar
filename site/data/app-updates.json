@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-24T08:33:37+00:00",
+  "checkedAt": "2026-12-24T08:41:14+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -7109,9 +7109,10 @@
       "lastSuccessAt": "2026-12-24T08:33:37+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T20:33:37.328896+00:00"
+      "nextAttemptAt": "2026-12-24T20:33:37.328896+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jianying-model-hub",
@@ -12057,7 +12058,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-24T08:33:37+00:00",
+    "checkedAt": "2026-12-24T08:41:14+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -13047,7 +13048,7 @@
         "nextAttemptAt": "2026-12-24T08:58:37.328896+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -27103,7 +27104,7 @@
   ],
   "summary": {
     "configuredSources": 55,
-    "successfulThisRun": 1,
+    "successfulThisRun": 0,
     "baselineSources": 45,
     "listedModels": 0,
     "reviewedObservations": 49
@@ -27113,12 +27114,11 @@
     "sourceDispositions": {
       "alternative-sources": 7,
       "awaiting-aggregate": 1,
-      "interval-cooldown": 40,
+      "interval-cooldown": 41,
       "navigation-only": 5,
-      "read-success": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -27127,7 +27127,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-24T08:33:51+00:00",
+    "checkedAt": "2026-12-24T08:42:19+00:00",
     "window": "7d",
     "sources": [
       {
