@@ -180,6 +180,26 @@ def reconcile(families, updates, sources, status, vendor_topics, today, previous
 
 
 
+def add_seeds(models, seeds):
+    """Declared families join the check; releases reviewed by hand in a seed enter the library once.
+
+    For publishers whose site refuses our server. Returns whether a reviewed release was added."""
+    by_id, added = {family["id"]: family for family in models}, False
+    for seed in seeds:
+        family = by_id.get(seed["id"])
+        if family is None:
+            models.append(seed)
+            added = added or bool(seed.get("versions"))
+            continue
+        have = {key(v.get("name")) for v in family.get("versions", [])}
+        new = [v for v in seed.get("versions", []) if key(v["name"]) not in have]
+        if new:
+            family.setdefault("versions", []).extend(new)
+            family["version"] = " / ".join(dict.fromkeys(v["name"] for v in family["versions"]))
+            added = True
+    return added
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
@@ -188,7 +208,7 @@ def main():
         return json.loads((ROOT / path).read_text(encoding="utf-8"))
     models = read("site/data/models.json")
     known = {family["id"] for family in models}
-    models += [seed for seed in read("config/model-family-seeds.json") if seed["id"] not in known]
+    reviewed = add_seeds(models, read("config/model-family-seeds.json"))
     today = datetime.now(timezone.utc).date()
     result = reconcile(models, read("site/data/model-updates.json")["items"],
                        read("config/model-sources.json"), read("site/data/model-monitor-status.json"),
@@ -196,7 +216,7 @@ def main():
                        read("site/data/model-release-verification-status.json")
                        if (ROOT / "site/data/model-release-verification-status.json").exists() else {})
     if not args.dry_run:
-        if result["confirmed"]:
+        if result["confirmed"] or reviewed:
             write_json(ROOT / "site/data/models.json", [f for f in models if f["id"] in known or f.get("versions")])
         write_json(ROOT / "site/data/model-release-verification-status.json", {
             "checkedAt": datetime.now(timezone.utc).isoformat(), **result})

@@ -1547,29 +1547,43 @@
     }
   },
  {
-  "id": "topaz-docs-latest",
-  "name": "Topaz Labs 官方文档",
-  "type": "docs-latest-release",
-  "url": "https://developer.topazlabs.com/whats-new.md",
+  "id": "topaz-youtube",
+  "name": "Topaz Labs 官方 YouTube",
+  "type": "rss",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRe2W-32N-_uStDULAEdyKA",
   "vendor": "Topaz Labs",
   "official": true,
   "active": true,
-  "sitemapUrl": "https://developer.topazlabs.com/sitemap-pages.xml",
   "modelMatches": {
    "topaz-starlight": [
-    "re:\\bStarlight(?: Fast| Mini| Precise)? \\d+(?:\\.\\d+)*"
+    "re:^(?:Introducing )?Starlight(?: Fast| Mini| Precise)? \\d+(?:\\.\\d+)*(?=[:,]|$)"
    ],
    "topaz-hyperion": [
-    "re:\\bHyperion \\d+(?:\\.\\d+)*(?: HDR| Bit-Depth)?"
+    "re:^(?:Introducing )?Hyperion \\d+(?:\\.\\d+)*(?: HDR| Bit-Depth)?(?=[:,]|$)"
    ],
    "topaz-astra": [
-    "re:\\bAstra \\d+(?:\\.\\d+)*"
+    "re:^(?:Introducing )?Astra \\d+(?:\\.\\d+)*(?=[:,]|$)"
    ]
   },
-  "modelNames": {
-   "topaz-starlight": "Starlight(?: Fast| Mini| Precise)? \\d+(?:\\.\\d+)*",
-   "topaz-hyperion": "Hyperion \\d+(?:\\.\\d+)*(?: HDR| Bit-Depth)?",
-   "topaz-astra": "Astra \\d+(?:\\.\\d+)*"
+  "launchTitles": {
+   "topaz-starlight": [
+    [
+     "^(?:Introducing )?(Starlight(?: Fast| Mini| Precise)? \\d+(?:\\.\\d+)*)(?=[:,]|$)",
+     "{1}"
+    ]
+   ],
+   "topaz-hyperion": [
+    [
+     "^(?:Introducing )?(Hyperion \\d+(?:\\.\\d+)*(?: HDR| Bit-Depth)?)(?=[:,]|$)",
+     "{1}"
+    ]
+   ],
+   "topaz-astra": [
+    [
+     "^(?:Introducing )?(Astra \\d+(?:\\.\\d+)*)(?=[:,]|$)",
+     "{1}"
+    ]
+   ]
   }
  }
 ]

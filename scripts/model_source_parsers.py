@@ -165,37 +165,6 @@ def jsonld_article(page: str, source: dict) -> dict | None:
             "publishedAt": published, "publicationDateKind": "jsonld-datePublished"}
 
 
-def latest_release_items(page: str, sitemap: str, source: dict) -> list[dict]:
-    """Official "What's New" docs page: one `### **Model**` section per model of the latest release.
-
-    The page has no written date. The publisher's sitemap dates both this page and the model's own
-    page; the earlier day is used, so a later wording edit on one of them does not move it."""
-    dates = {normalize_url(html.unescape(url)): parse_date(day) for url, day in re.findall(
-        r"<loc>\s*([^<\s]+)\s*</loc>(?:(?!</url>).)*?<lastmod>\s*([^<\s]+)", sitemap, re.S)}
-    listed = dates.get(normalize_url(source["url"].removesuffix(".md")))
-    sections = re.split(r"(?m)^###\s+", page)[1:]
-    if not listed or not sections:
-        raise ValueError("Expected release sections and a dated sitemap entry")
-    results = []
-    for section in sections:
-        heading = clean_text(section.split("\n", 1)[0].replace("*", ""))
-        if re.match(r"previous release", heading, re.I):
-            break
-        family = next((f for f, pattern in source["modelNames"].items() if re.fullmatch(pattern, heading, re.I)), None)
-        link = re.search(r"\[" + re.escape(heading) + r"\]\((https://[^)\s]+?)(?:\.md)?\)", section)
-        about = re.search(r"(?m)^\*\*" + re.escape(heading) + r"\*\* is [^\n]+", section)
-        own = dates.get(normalize_url(link.group(1))) if link else None
-        if not family or not about or not own:
-            continue
-        statement = clean_text(about.group(0).replace("*", ""))[:300]
-        if re.search(r"\b(?:preview|beta|alpha|early access|waitlist|coming soon)\b", statement, re.I):
-            continue
-        results.append({"title": heading, "summary": "官方文档的最新发布一页列出该型号。", "url": link.group(1),
-                        "publishedAt": min(listed, own), "publicationDateKind": "official-changelog-entry",
-                        "modelId": family, "launchModelNames": [heading], "launchStatement": statement})
-    return results
-
-
 def hunyuan_research_items(page: str, source: dict) -> list[dict]:
     """Tencent Hy public research list. displayPublishTime is the date shown on the article (Beijing day)."""
     payload = json.loads(page)
