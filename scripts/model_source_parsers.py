@@ -165,6 +165,41 @@ def jsonld_article(page: str, source: dict) -> dict | None:
             "publishedAt": published, "publicationDateKind": "jsonld-datePublished"}
 
 
+def release_topic_items(page: str, source: dict) -> list[dict]:
+    """One official forum release post: models listed under its own "New Models" heading.
+
+    The headline may only carry a date ("Release — 11.3.2026"). Models named elsewhere in the
+    post (comparisons, "Moving to Legacy") and replies by users are not releases."""
+    stamp = re.search(r"<meta\b[^>]*property=[\"']article:published_time[\"'][^>]*content=[\"']([^\"']+)", page, re.I)
+    published = parse_date(stamp.group(1)) if stamp else None
+    # The first post ends where the first reply starts.
+    post = re.split(r"itemprop=[\"']comment[\"']", page, maxsplit=1)[0]
+    blocks = [(tag.lower(), clean_text(html.unescape(re.sub(r"<[^>]+>", " ", text))))
+              for tag, text in re.findall(r"<(h[1-6]|p)\b[^>]*>(.*?)</\1>", post, re.I | re.S)]
+    start = next((i for i, (_, text) in enumerate(blocks) if text.casefold() == "new models"), None)
+    if not published or start is None:
+        return []
+    results = []
+    for i, (tag, text) in enumerate(blocks[start + 1:], start + 1):
+        if tag != "p" and not any(re.match(n, text, re.I) for n in source["modelNames"].values()):
+            break
+        for family, pattern in source["modelNames"].items():
+            # "Starlight 2.7 (sl-2.7)", "Astra 2 — Enhanced …" or the bare name on its own line.
+            match = re.fullmatch(rf"({pattern})(?:\s*\([^)]*\))?(?:\s+[—–-]\s+(.+))?", text, re.I)
+            if not match:
+                continue
+            following = blocks[i + 1][1] if i + 1 < len(blocks) else ""
+            about = match.groups()[-1] or following
+            if re.search(r"\b(?:preview|beta|alpha|early access|waitlist|coming soon)\b", text + " " + about, re.I):
+                continue
+            name = match.group(1)
+            results.append({"title": name, "summary": "官方发布帖的新模型一节列出该型号。",
+                            "publishedAt": published, "publicationDateKind": "article-published-metadata",
+                            "modelId": family, "launchModelNames": [name],
+                            "launchStatement": f"New Models: {name} — {about}"[:300]})
+    return results
+
+
 def hunyuan_research_items(page: str, source: dict) -> list[dict]:
     """Tencent Hy public research list. displayPublishTime is the date shown on the article (Beijing day)."""
     payload = json.loads(page)

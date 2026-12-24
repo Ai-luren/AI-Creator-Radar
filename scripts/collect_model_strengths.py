@@ -38,6 +38,8 @@ TAGS = {
         "写实质感": r"photoreal|realis|cinematic|写实|真实感|电影感|质感",
         "高清": r"\b4k\b|1080p|2k\b|high[- ]resolution|高清|分辨率",
         "快速低成本": r"\bfast|faster|flash|turbo|lite|cheap|lower cost|efficien|快速|更快|低成本|性价比|优速",
+        "视频放大": r"upscal|放大|超分",
+        "HDR": r"\bhdr\b",
     },
     "image": {
         "文字渲染": r"text rendering|typograph|legible text|lettering|文字|字体|文本渲染",
@@ -127,6 +129,18 @@ def focus(text, name):
     return text[i:i + EVIDENCE_CHARS]
 
 
+def own_section(text, name, siblings):
+    """One official post announcing several models: keep only this model's part of "New Models"."""
+    low = text.lower()
+    head = text.find("New Models")  # the section heading, not "3 new models!" in a headline
+    start = low.find(name.lower(), head) if head >= 0 else -1
+    if not siblings or start < 0:
+        return text
+    after = start + len(name)
+    ends = [low.find(x, after) for x in [*(s.lower() for s in siblings), "moving to legacy", "changelog"]]
+    return text[start:min([e for e in ends if e >= 0], default=len(text))]
+
+
 VERIFY_NOTE = re.compile(r"官方来源|独立来源|自动(?:确认|推断|核验)|发布标题|结构化发布日期|首发|核验|核实|未经|发布或开放阶段|待复核|可用性目录")
 
 
@@ -135,11 +149,11 @@ def clean_note(note):
     return "".join(p for p in re.split(r"(?<=[。；;])", note or "") if p.strip() and not VERIFY_NOTE.search(p)).strip()
 
 
-def evidence_for(row, updates, fetch=page_text):
+def evidence_for(row, updates, fetch=page_text, siblings=()):
     notes = [clean_note(row.get("summary")), clean_note(row.get("readingSummaryZh"))]
     notes += [clean_note(u.get("summary")) for u in updates if u.get("official") is True
               and u.get("modelId") == row.get("modelFamilyId") and row["modelName"].lower() in str(u.get("title") or "").lower()]
-    page = focus(fetch(row["url"]), row["modelName"])
+    page = focus(own_section(fetch(row["url"]), row["modelName"], siblings), row["modelName"])
     text = " ".join(x for x in [page] + notes if x).strip()[:EVIDENCE_CHARS + 1500]
     return (text, "official-page" if page else "release-notes") if len(text) >= 12 else ("", "")
 
@@ -155,7 +169,8 @@ def candidates(releases, updates, cache, today, fetch=page_text):
         prior = cache.get(row["id"]) or {}
         if prior.get("source") == row["url"] and (prior.get("tags") or prior.get("failedOn") == today.isoformat()):
             continue
-        text, basis = evidence_for(row, updates, fetch)
+        text, basis = evidence_for(row, updates, fetch, [
+            r["modelName"] for r in releases if r.get("url") == row["url"] and r.get("modelName") not in (None, row["modelName"])])
         if not text:
             continue
         out.append({"id": row["id"], "modelName": row["modelName"], "category": row["category"], "url": row["url"],

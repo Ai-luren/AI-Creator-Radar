@@ -161,6 +161,9 @@ function overviewStrengths(){
   ['Kling 4.5 Preview',['动漫','长镜头'],'可灵用动画短片展示这一版的表现，单次生成最长 45 秒。','动漫短片、连续动作分镜','https://www.youtube.com/watch?v=PsKCdnXH3zY','官方样片'],
   ['PixVerse V7',['多镜头叙事','音画同步','长镜头'],'可按 0.1 秒时间点安排切镜、动作与声音。60 秒连续模式仍在测试。','卡点广告、剧情预告','https://pixverse.ai/en/blog/pixverse-v7-prompt-guide','官方指南'],
   ['HappyWan',['长镜头','首尾帧控制'],'支持指定起始和结束画面，单次可生成最长 45 秒的有声视频。','产品转场、一镜到底','https://help.aliyun.com/zh/model-studio/happywan-video-generation-prompt-guide','官方指南'],
+  ['Starlight 2.7',['视频放大','画质修复'],'把 AI 视频和老片放大到 4K，人脸、皮肤、布料更自然，单帧价格和 2.6 一样。','成片交付前放大、老片修复','https://community.topazlabs.com/t/release-12-10-2026-3-new-video-models-starlight-2-7-hyperion-3-hdr-hyperion-3-bit-depth/106162','官方发布'],
+  ['Hyperion 3 HDR',['HDR'],'把普通视频自动转成 HDR，比上一版 2.5 明显更快。','HDR 成片交付','https://community.topazlabs.com/t/release-12-10-2026-3-new-video-models-starlight-2-7-hyperion-3-hdr-hyperion-3-bit-depth/106162','官方发布'],
+  ['Hyperion 3 Bit-Depth',['后期调色'],'把 8-bit 视频转成 10-bit 或 16-bit，不改变亮度，渐变更平滑。','AI 视频调色、后期合成','https://community.topazlabs.com/t/release-12-10-2026-3-new-video-models-starlight-2-7-hyperion-3-hdr-hyperion-3-bit-depth/106162','官方发布'],
   ['Muse Video 2',['视频编辑','原生音频'],'能延长已有镜头，也能生成和编辑带声音的短片。','补拍片尾、延长空镜','https://research.meta.ai/blog/muse-video2-and-image2','官方说明'],
   ['FLUX 3.1 Video',['多模态参考','视频编辑'],'一次生成可同时参考图片、视频和音频。','按品牌素材改编短片','https://bfl.ai/blog/flux-3-1-video','官方说明']
  ];
