@@ -13995,7 +13995,7 @@
     "status": "generated"
   },
   "semanticTitleStatus": {
-    "attemptDay": "2026-12-24",
+    "attemptDay": "2026-12-25",
     "attempts": 1,
     "requested": 1,
     "requestedIds": [
@@ -14022,23 +14022,6 @@
         "idea": "开发Renoise多模态一致性控制台，通过参考图锁定角色特征，并自动同步跨镜头的风格参数与光影设置。",
         "test": "对比组：使用相同提示词生成；实验组：启用Renoise一致性控制台。测量两组视频中角色特征相似度评分。"
       }
-    },
-    "33ee986878d5dfd3db0c35dcd9a33ae85bf522e942b94ac7540915d7f036402d": {
-      "version": 3,
-      "input": {
-        "id": "33ee986878d5dfd3db0c35dcd9a33ae85bf522e942b94ac7540915d7f036402d",
-        "day": "2026-12-18",
-        "brand": "Higgsfield",
-        "title": "Seedance 2.6 and Seedance 2.6 Flash",
-        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "Seedance 2.6 和 Seedance 2.6 Flash 可在 Higgsfield 上生成 4 至 30 秒带声音的视频片段，支持参考、扩展和编辑视频模式。"
-      },
-      "analysis": {
-        "id": "33ee986878d5dfd3db0c35dcd9a33ae85bf522e942b94ac7540915d7f036402d",
-        "pain": "创作者在生成长视频时，难以保持多片段间角色动作与视觉风格的一致性，导致视频拼接后出现明显的跳跃感和不连贯问题。",
-        "idea": "Renoise引入多模态一致性Agent，通过提取参考视频的关键帧特征，在生成后续片段时强制锁定角色骨骼与视觉风格参数。",
-        "test": "对比基准组与实验组，测量在生成5个连续视频片段时，角色特征保持度评分的差异，目标是提升视觉连贯性指标。"
-      }
     }
   },
   "productAnalysisStatus": {
@@ -14053,45 +14036,103 @@
   },
   "semanticHotDigest": {
     "version": 2,
-    "attemptDay": "2026-12-24",
+    "attemptDay": "2026-12-25",
     "attemptCount": 1,
-    "attemptedAt": "2026-12-23T16:18:37.049819+00:00",
-    "fingerprint": "6f45dbd802cfb0871e01b85e8e999ad287c309b37e26581b042f9cc41d5bce9c",
+    "attemptedAt": "2026-12-24T16:02:57.266626+00:00",
+    "fingerprint": "8ef19d91ff32295c4aaa3166e5a820d38d1fdaf01f09291006a41c4165fc586d",
     "requested": 16,
     "status": "generated",
-    "groups": []
+    "groups": [
+      {
+        "result": {
+          "title": "可灵 Kling 4.5 Preview 登顶文生视频与图生视频榜单",
+          "summary": "据报道，可灵 Kling 4.5 Preview 在 Artificial Analysis 评测中位列文生视频与图生视频双榜首，支持生成长达 45 秒的视频并已向订阅用户开放。",
+          "members": [
+            "AIHOT:jb7upjaj134y0l17gewh0pdm0"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIHOT:jb7upjaj134y0l17gewh0pdm0",
+            "provider": "AIHOT",
+            "itemId": "jb7upjaj134y0l17gewh0pdm0",
+            "title": "可灵 Kling 4.5 Preview 登顶文生视频与图生视频双榜单",
+            "url": "https://x.com/Kling_ai/status/2135928273834295543",
+            "timestamp": "2026-12-24T02:39:18.000Z",
+            "story": false,
+            "description": "可灵官方转发 Artificial Analysis 的评测，Kling 4.5 Preview 在 Text to Video 与 Image to Video 两个榜单均排名第一，图生视频领先 PixVerse V7。定价 $14.76/分钟，单次可生成最长 45 秒、含对白、音乐、音效和双声道立体声的视频，现已向 Kling AI 订阅用户及第三方 API 开放。"
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "OpenAI 改进 ChatGPT 和 Codex 声音生成能力",
+          "summary": "据报道，OpenAI 宣布升级 ChatGPT 和 Codex 的声音生成功能，支持生成包含环境音、器乐及语音的高保真立体声，旨在辅助游戏与视频创作。",
+          "members": [
+            "AIHOT:lqfl06ja8j1nna6e8q788ivg4"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIHOT:lqfl06ja8j1nna6e8q788ivg4",
+            "provider": "AIHOT",
+            "itemId": "lqfl06ja8j1nna6e8q788ivg4",
+            "title": "OpenAI 改进 ChatGPT 和 Codex 的声音生成能力",
+            "url": "https://x.com/OpenAIDevs/status/2135893530501685493",
+            "timestamp": "2026-12-24T00:21:15.000Z",
+            "story": false,
+            "description": "OpenAI 宣布改进 ChatGPT 和 Codex 中的声音生成能力，可生成并叠加逼真的音效、环境声、器乐和语音，输出高保真立体声，用于游戏、视频和虚拟世界创作。"
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "Claude Code 推出项目间消息互通功能",
+          "summary": "据报道，Claude Code 的 Projects 功能现已支持项目间互相发送消息，允许模型在不同上下文间获取信息，该功能目前面向 Pro 及以上级别用户开放。",
+          "members": [
+            "AIHOT:t3bd6x87vubkrwolclmuaofcn"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIHOT:t3bd6x87vubkrwolclmuaofcn",
+            "provider": "AIHOT",
+            "itemId": "t3bd6x87vubkrwolclmuaofcn",
+            "title": "Claude Code Projects 支持项目间互相发消息",
+            "url": "https://x.com/ClaudeDevs/status/2135828273934582250",
+            "timestamp": "2026-12-23T20:01:56.000Z",
+            "story": false,
+            "description": "Claude Code 宣布 Projects 现在可以互相发消息。每个项目有独立上下文，需要其他项目的信息时，只需让 Claude 向该项目发消息并把答案带回当前对话。该功能面向 Pro、Max 和 Ultra 用户开放。"
+          }
+        ]
+      },
+      {
+        "result": {
+          "title": "Friend 将 AI 吊坠升级为 AI 智能体并大幅涨价",
+          "summary": "据报道，Friend 公司对其 AI 吊坠产品进行了升级，将其定位为 AI 智能体，并伴随此次更新进行了大幅度的价格上调。",
+          "members": [
+            "AIPick:irrnbn355czjnjheghg9j0ae4"
+          ]
+        },
+        "inputs": [
+          {
+            "id": "AIPick:irrnbn355czjnjheghg9j0ae4",
+            "provider": "AIPick",
+            "itemId": "irrnbn355czjnjheghg9j0ae4",
+            "title": "Friend 将 AI 吊坠升级为 AI 智能体并大幅涨价",
+            "url": "https://aipick.news/story/050f11cd-f1f7-4734-9ac0-5b1b92f71b7f",
+            "timestamp": "2026-12-23T14:03:21.000Z",
+            "story": true,
+            "description": ""
+          }
+        ]
+      }
+    ]
   },
   "propagationSources": {
     "windowDays": 30,
-    "observations": [
-      {
-        "source": {
-          "id": "label:90a3b1d8586eab0bbcc2fdc5",
-          "platform": "wechat-article",
-          "label": "数字生命卡兹克",
-          "identity": "upstream-attributed-label"
-        },
-        "eventKey": "3caa84cf2e4ebf413428fec2f308ebc8",
-        "brand": "Sand.ai",
-        "day": "2026-11-25"
-      }
-    ],
-    "candidates": [
-      {
-        "id": "label:90a3b1d8586eab0bbcc2fdc5",
-        "platform": "wechat-article",
-        "label": "数字生命卡兹克",
-        "identity": "upstream-attributed-label",
-        "distinctEvents": 1,
-        "brands": [
-          "Sand.ai"
-        ],
-        "lastPublishedDay": "2026-11-25",
-        "exclusiveObservedEvents": 1,
-        "sharedObservedEvents": 0,
-        "recentSevenDayEvents": 0
-      }
-    ],
+    "observations": [],
+    "candidates": [],
     "policy": "Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."
   },
   "events": [
@@ -27241,7 +27282,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-24T15:48:48+00:00",
+    "checkedAt": "2026-12-24T16:02:57+00:00",
     "window": "7d",
     "sources": [
       {
@@ -27432,7 +27473,7 @@
     "policy": "Distinct recent selected original-link pointers in available snapshots, not direct platform access, verified update facts or exhaustive coverage. Hot source-name mentions are separate; zero is no sample observation, not an outage."
   },
   "competitorGapDiagnostics": {
-    "day": "2026-12-24",
+    "day": "2026-12-25",
     "brands": [
       {
         "brand": "Higgsfield",
