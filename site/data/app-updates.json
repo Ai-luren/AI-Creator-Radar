@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-24T04:03:29+00:00",
+  "checkedAt": "2026-12-24T04:48:14+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -1901,12 +1901,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-24T04:03:29+00:00",
       "lastSuccessAt": "2026-12-24T04:03:29+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00"
+      "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-model-directory",
@@ -2788,11 +2789,10 @@
       "lastSuccessAt": "2026-12-24T04:03:29+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-24T10:03:29.553482+00:00",
-      "officialFreshnessFallback": "aggregate-not-a-substitute-for-daily-official-read",
-      "coreOfficialGapFallback": "due-core-source-with-incomplete-useful-aggregate-sample"
+      "skipReason": "awaiting-aggregate"
     },
     {
       "id": "flova-public-home",
@@ -5095,7 +5095,7 @@
       "lastSuccessAt": "2026-12-24T04:03:29+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00",
       "role": "competitor",
@@ -5109,7 +5109,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-blog",
@@ -5245,9 +5246,10 @@
       "lastSuccessAt": "2026-12-24T04:03:29+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00"
+      "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-home",
@@ -6378,9 +6380,10 @@
       "lastSuccessAt": "2026-12-24T04:03:29+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00"
+      "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jimeng-tutorial-nav",
@@ -6905,9 +6908,10 @@
       "lastSuccessAt": "2026-12-24T04:03:29+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T10:03:29.553482+00:00"
+      "nextAttemptAt": "2026-12-24T10:03:29.553482+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "capcut-studio-nav",
@@ -9385,9 +9389,10 @@
       "lastSuccessAt": "2026-12-24T04:03:29+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T10:03:29.553482+00:00"
+      "nextAttemptAt": "2026-12-24T10:03:29.553482+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "runway-dev-official-log",
@@ -10637,10 +10642,11 @@
       "status": "observed",
       "lastSuccessAt": "2026-12-24T04:03:29+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-24T04:03:29+00:00",
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00"
+      "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-agent-docs",
@@ -10852,9 +10858,10 @@
       "lastSuccessAt": "2026-12-23T21:48:12+00:00",
       "status": "probe-unavailable",
       "error": "HTTPError: HTTP Error 503: Service Unavailable",
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 1,
-      "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00"
+      "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-youtube",
@@ -10896,14 +10903,13 @@
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-24T01:18:20+00:00",
+      "checkedAt": "2026-12-24T04:48:14+00:00",
       "lastSuccessAt": "2026-12-24T01:18:20+00:00",
-      "status": "observed",
-      "error": null,
-      "deferred": true,
-      "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T04:18:20.227477+00:00",
-      "skipReason": "interval-cooldown"
+      "status": "probe-unavailable",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-24T05:48:14.875952+00:00"
     },
     {
       "id": "flova-youtube",
@@ -10933,14 +10939,13 @@
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-24T03:33:18+00:00",
+      "checkedAt": "2026-12-24T04:48:14+00:00",
       "lastSuccessAt": "2026-12-24T00:18:08+00:00",
       "status": "probe-unavailable",
       "error": "HTTPError: HTTP Error 503: Service Unavailable",
-      "deferred": true,
-      "consecutiveFailures": 1,
-      "nextAttemptAt": "2026-12-24T04:33:18.658320+00:00",
-      "skipReason": "interval-cooldown"
+      "deferred": false,
+      "consecutiveFailures": 2,
+      "nextAttemptAt": "2026-12-24T05:48:14.875952+00:00"
     },
     {
       "id": "oiioii-youtube",
@@ -10957,14 +10962,13 @@
       "type": "product-discovery-feed",
       "role": "competitor",
       "entries": {},
-      "checkedAt": "2026-12-24T01:18:20+00:00",
+      "checkedAt": "2026-12-24T04:48:14+00:00",
       "lastSuccessAt": "2026-12-24T01:18:20+00:00",
-      "status": "observed",
-      "error": null,
-      "deferred": true,
-      "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T04:18:20.227477+00:00",
-      "skipReason": "interval-cooldown"
+      "status": "probe-unavailable",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-24T05:48:14.875952+00:00"
     },
     {
       "id": "runway-youtube",
@@ -10981,14 +10985,13 @@
       "type": "product-discovery-feed",
       "role": "competitor",
       "entries": {},
-      "checkedAt": "2026-12-24T01:18:20+00:00",
+      "checkedAt": "2026-12-24T04:48:14+00:00",
       "lastSuccessAt": "2026-12-24T01:18:20+00:00",
-      "status": "observed",
-      "error": null,
-      "deferred": true,
-      "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T04:18:20.227477+00:00",
-      "skipReason": "interval-cooldown"
+      "status": "probe-unavailable",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-24T05:48:14.875952+00:00"
     },
     {
       "id": "pika-youtube",
@@ -11053,14 +11056,13 @@
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-24T01:18:20+00:00",
+      "checkedAt": "2026-12-24T04:48:14+00:00",
       "lastSuccessAt": "2026-12-24T01:18:20+00:00",
-      "status": "observed",
-      "error": null,
-      "deferred": true,
-      "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T04:18:20.227477+00:00",
-      "skipReason": "interval-cooldown"
+      "status": "probe-unavailable",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-24T05:48:14.875952+00:00"
     },
     {
       "id": "openart-youtube",
@@ -11076,14 +11078,13 @@
       ],
       "type": "product-discovery-feed",
       "entries": {},
-      "checkedAt": "2026-12-24T01:18:20+00:00",
+      "checkedAt": "2026-12-24T04:48:14+00:00",
       "lastSuccessAt": "2026-12-24T01:18:20+00:00",
-      "status": "observed",
-      "error": null,
-      "deferred": true,
-      "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T04:18:20.227477+00:00",
-      "skipReason": "interval-cooldown"
+      "status": "probe-unavailable",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-24T05:48:14.875952+00:00"
     },
     {
       "id": "pixverse-youtube",
@@ -11124,14 +11125,13 @@
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-24T01:18:20+00:00",
+      "checkedAt": "2026-12-24T04:48:14+00:00",
       "lastSuccessAt": "2026-12-24T01:18:20+00:00",
-      "status": "observed",
-      "error": null,
-      "deferred": true,
-      "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T04:18:20.227477+00:00",
-      "skipReason": "interval-cooldown"
+      "status": "probe-unavailable",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-24T05:48:14.875952+00:00"
     },
     {
       "id": "vidu-youtube",
@@ -11147,14 +11147,13 @@
       ],
       "type": "product-discovery-feed",
       "entries": {},
-      "checkedAt": "2026-12-24T01:18:20+00:00",
+      "checkedAt": "2026-12-24T04:48:14+00:00",
       "lastSuccessAt": "2026-12-24T01:18:20+00:00",
-      "status": "observed",
-      "error": null,
-      "deferred": true,
-      "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T04:18:20.227477+00:00",
-      "skipReason": "interval-cooldown"
+      "status": "probe-unavailable",
+      "error": "HTTPError: HTTP Error 503: Service Unavailable",
+      "deferred": false,
+      "consecutiveFailures": 1,
+      "nextAttemptAt": "2026-12-24T05:48:14.875952+00:00"
     },
     {
       "id": "tapnow-bilibili",
@@ -11911,12 +11910,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-24T04:03:29+00:00",
       "lastSuccessAt": "2026-12-24T04:03:29+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00"
+      "nextAttemptAt": "2026-12-24T05:03:29.553482+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-cn",
@@ -12037,7 +12037,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-24T04:03:29+00:00",
+    "checkedAt": "2026-12-24T04:48:14+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -12872,25 +12872,25 @@
         "priority": 20,
         "intervalMinutes": 1440,
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-22T00:48:03+00:00",
+        "lastAttemptAt": "2026-12-24T04:48:14+00:00",
         "status": "observed",
         "error": null,
-        "nextAttemptAt": "2026-12-23T00:48:03.960188+00:00",
+        "nextAttemptAt": "2026-12-25T04:48:14.875952+00:00",
         "counts": {
           "items": 3,
           "wechatOriginalLinks": 0,
           "otherOriginalLinks": 3,
           "missingOriginalLinks": 0,
-          "exactTitleMatches": 0,
+          "exactTitleMatches": 1,
           "hasNextCursor": false,
           "selectedProductFeatures": 0,
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-22T00:48:03+00:00",
+        "countsObservedAt": "2026-12-24T04:48:14+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-6b540b7287e3911a\"",
-        "lastSuccessAt": "2026-12-22T00:48:03+00:00"
+        "etag": "W/\"v1-items-2d4c029408e2ab06\"",
+        "lastSuccessAt": "2026-12-24T04:48:14+00:00"
       },
       {
         "id": "pixverse-products-aihot",
@@ -13014,17 +13014,15 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-24T03:03:29+00:00",
-      "nextAttemptAt": "2026-12-24T03:28:29.349248+00:00"
+      "lastSuccessAt": "2026-12-24T04:48:14+00:00",
+      "nextAttemptAt": "2026-12-24T05:13:14.875952+00:00"
     },
     "providerServices": {
       "AIHOT": {
-        "consecutiveFailures": 3,
-        "error": "HTTPError",
-        "lastSuccessAt": "2026-12-23T19:18:10+00:00",
-        "nextAttemptAt": "2026-12-24T04:18:08.817052+00:00",
-        "errorCode": "server-error",
-        "httpStatus": 522
+        "consecutiveFailures": 0,
+        "error": null,
+        "lastSuccessAt": "2026-12-24T04:48:14+00:00",
+        "nextAttemptAt": "2026-12-24T05:13:14.875952+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
@@ -13033,7 +13031,7 @@
         "nextAttemptAt": "2026-12-24T03:28:29.349248+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -27096,7 +27094,7 @@
   ],
   "summary": {
     "configuredSources": 55,
-    "successfulThisRun": 9,
+    "successfulThisRun": 0,
     "baselineSources": 45,
     "listedModels": 0,
     "reviewedObservations": 49
@@ -27105,13 +27103,13 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 32,
+      "awaiting-aggregate": 1,
+      "interval-cooldown": 33,
       "navigation-only": 5,
-      "read-failed": 1,
-      "read-success": 9,
+      "read-failed": 8,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 10,
+    "attemptedDirectSources": 8,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -27120,13 +27118,13 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-24T04:17:59+00:00",
+    "checkedAt": "2026-12-24T04:48:59+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-24T03:17:32+00:00",
-        "itemsValidatedAt": "2026-12-24T04:02:56+00:00",
+        "fetchedAt": "2026-12-24T04:47:38+00:00",
+        "itemsValidatedAt": "2026-12-24T04:47:38+00:00",
         "selectedItems": 112,
         "hotTopics": 0,
         "errors": [],
@@ -27134,8 +27132,8 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-24T04:02:57+00:00",
-        "itemsValidatedAt": "2026-12-24T04:02:57+00:00",
+        "fetchedAt": "2026-12-24T04:47:39+00:00",
+        "itemsValidatedAt": "2026-12-24T04:47:39+00:00",
         "selectedItems": 180,
         "hotTopics": 10,
         "errors": [],
@@ -27316,7 +27314,7 @@
       {
         "brand": "Higgsfield",
         "readableOfficialSources": 5,
-        "freshOfficialReads": 4,
+        "freshOfficialReads": 3,
         "configuredQueries": 2,
         "freshAggregateProviders": [
           "AIPick"
@@ -27362,7 +27360,7 @@
       {
         "brand": "OiiOii",
         "readableOfficialSources": 4,
-        "freshOfficialReads": 4,
+        "freshOfficialReads": 3,
         "configuredQueries": 2,
         "freshAggregateProviders": [
           "AIHOT",

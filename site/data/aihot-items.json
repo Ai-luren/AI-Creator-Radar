@@ -7,16 +7,39 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "fetchedAt": "2026-12-24T03:17:32+00:00",
-  "etag": "W/\"v1-items-993df34f1d95d902\"",
+  "fetchedAt": "2026-12-24T04:47:38+00:00",
+  "etag": "W/\"v1-items-c64c39874c8f2b52\"",
   "schemaVersion": 1,
   "page": {
     "count": 100,
     "hasMore": true,
-    "nextCursor": "it3.eyJhIjoxNzk3NTUyMzY4NDc5LCJpIjoicG1saHV6bWw4YTE4dWR3NTI4YnhrenZnMiIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
+    "nextCursor": "it3.eyJhIjoxNzk3NTUyNjczMjk5LCJpIjoiYm4zZnpvajRuMTJ2b3h3c2Zrem41bWRqZyIsImMiOiI5MmE3Y2NjYTBmMzkifQ"
   },
   "lastFullSweepAt": "2026-12-23T12:47:40+00:00",
   "items": [
+    {
+      "id": "wzusuwd43ezotysz17kgi1trm",
+      "title": "腾讯混元发布开源模型 Hy4.1 flash，220B 总参数 12B 激活，支持 1M 上下文",
+      "originalTitle": "Tencent-Hunyuan/Hy4.1-flash",
+      "summary": "腾讯混元团队发布 Hy4.1 flash 及其 INT4 量化版，以开源权重形式上线 Hugging Face、ModelScope 和 AtomGit。模型总参数 220B（含 63.5B Engram 参数），每 token 激活约 12B，文本与图像输入、文本输出，上下文窗口达 1M tokens。",
+      "source": {
+        "name": "腾讯混元 GitHub"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/wzusuwd43ezotysz17kgi1trm",
+        "original": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+      },
+      "publishedAt": "2026-12-22T07:17:17.000Z",
+      "discoveredAt": "2026-12-24T04:11:08.641Z",
+      "category": "ai-models",
+      "score": 74,
+      "selected": true,
+      "reason": "官方完整披露了 220B/12B 激活的 MoE 架构细节、混合注意力与 Engram 设计，并给出部署配方和基准数据。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/wzusuwd43ezotysz17kgi1trm"
+      }
+    },
     {
       "id": "lqfl06ja8j1nna6e8q788ivg4",
       "title": "OpenAI 改进 ChatGPT 和 Codex 的声音生成能力",
@@ -2697,29 +2720,6 @@
       ]
     },
     {
-      "id": "pmlhuzml8a18udw528bxkzvg2",
-      "title": "Claude Sheets 正式全量开放，新增连接刷新与动态场景功能",
-      "originalTitle": "Claude Sheets is now generally available",
-      "summary": "Anthropic 宣布 Claude Sheets 正式开放（GA），面向包括 Free 在内的所有计划推出。用户在聊天中让 Claude 生成追踪表、预算或模型，即可得到含标签页和公式的表格，团队可与 Claude 共同继续编辑。",
-      "source": {
-        "name": "Claude 应用发布说明"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/pmlhuzml8a18udw528bxkzvg2",
-        "original": "https://claude.com/changelog/claude-sheets-is-generally-available"
-      },
-      "publishedAt": "2026-12-17T00:00:00.000Z",
-      "discoveredAt": "2026-12-18T00:06:08.479Z",
-      "category": "ai-products",
-      "score": 69,
-      "selected": true,
-      "reason": "原文列出了 Claude Sheets 全量开放的具体新能力，如连接器刷新、动态滑块和透视表，便于判断对表格工作流的改动。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/pmlhuzml8a18udw528bxkzvg2"
-      }
-    },
-    {
       "id": "sczgjsm7gr7ggxp92lh1r0sok",
       "title": "GPT-6.3 Astra (Medium) 上架 Arena，限时开放 Direct Mode 测试",
       "originalTitle": "Exciting update: you can now test GPT-6.3 Astra (Medium) by @OpenAI directly in Arena for a limited time! Head to Direct Mode, and select...",
@@ -3009,6 +3009,5 @@
       }
     }
   ],
-  "itemsValidatedAt": "2026-12-24T04:02:56+00:00",
-  "checkedAt": "2026-12-24T04:02:56+00:00"
+  "itemsValidatedAt": "2026-12-24T04:47:38+00:00"
 }
