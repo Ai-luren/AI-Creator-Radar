@@ -124,6 +124,12 @@ jobs:
             python scripts/collect_aihot.py
           fi
 
+      - name: Optional posts of the official accounts the user follows
+        continue-on-error: true
+        timeout-minutes: 2
+        if: steps.plan.outputs.selected == 'true'
+        run: python scripts/collect_followed_accounts.py
+
       - name: Collect AIPick selected items and hot topics independently
         id: aipick
         continue-on-error: true

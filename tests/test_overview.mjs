@@ -2295,6 +2295,18 @@ test('articles on how others build things have their own block, are searchable a
  run('state.essays=[]');assert.equal(run('essaysBlock()'),'');
 });
 
+test('followed official accounts always show, and sound news passes the news filter',async()=>{
+ const {run}=setup();await run('loadAllForTests()');
+ run("state.followed="+JSON.stringify([{account:'OpenAI Developers',handle:'OpenAIDevs',title:'改进声音<b>生成</b>',summary:'高保真立体声',url:'https://x.com/OpenAIDevs/status/1',publishedAt:'2026-12-24T00:21:15Z',more:[{title:'付费套餐开放',url:'https://x.com/OpenAIDevs/status/2'}]},
+  {account:'OpenAI Developers',handle:'OpenAIDevs',title:'太旧的帖子',summary:'',url:'https://x.com/OpenAIDevs/status/3',publishedAt:'2026-12-10T00:00:00Z'}]));
+ const out=run("followedBlock(Date.parse('2026-12-24T04:00:00Z'))");
+ assert.match(out,/重点账号/);assert.match(out,/2 条帖子/);assert.match(out,/付费套餐开放/);assert.doesNotMatch(out,/<b>生成|太旧/);
+ run('buildGlobalIndex()');assert.equal(run("searchGlobal('高保真立体声','feature').length"),1);
+ run("state.aipick={};state.juyaDaily={};state.juyaWeek=[];state.aihot={items:[{title:'OpenAI 改进 ChatGPT 的声音生成能力',category:'ai-products',publishedAt:'2026-12-24T00:21:15Z',links:{original:'https://x.com/a/status/9'}}]}");
+ assert.equal(run("briefNews(Date.parse('2026-12-24T04:00:00Z')).length"),1);
+ run('state.followed=[]');assert.equal(run('followedBlock(Date.now())'),'');
+});
+
 test('model packaging table groups by what Renoise already has and escapes data',async()=>{
  const script=fs.readFileSync(path.join(root,'site/opportunities.html'),'utf8').match(/<script>([\s\S]*)<\/script>/)[1];
  const nodes={};const offer={brand:'Higgsfield',title:'<b>x</b>',url:'https://h.example/x',day:'2026-12-16',observed:false,scenes:['广告营销'],hook:'更多爆款',start:'/meta-ads',steps:['一','二']};

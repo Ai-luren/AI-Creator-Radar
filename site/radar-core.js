@@ -60,6 +60,7 @@ var dataFiles={
  resourceStatus:['model-resource-status.json',function(x){if(x)state.modelResourceStatus=x}],
  arenaBoards:['arena-boards.json',function(x){if(x){Object.keys(x).forEach(function(k){if(Array.isArray(x[k]))x[k]=x[k].filter(function(b){return !b.gone&&b.rows&&b.rows.length})});state.arenaBoards=x}}],// a category the source may have retired stays hidden until it reads again
  packaging:['scene-packaging.json',function(x){if(x&&x.schema==='scene-packaging/v1')state.scenePackaging=x}],
+ followed:['followed-posts.json',function(x){if(x&&x.schema==='followed-posts/v1')state.followed=x.items||[]}],
  essays:['essays.json',function(x){if(x&&x.schema==='essays/v1')state.essays=x.items||[]}],
  chances:['opportunities.json',function(x){if(x&&x.schema==='opportunities/v2')state.chances=x}],
  gap:['renoise-gap.json',function(x){if(x&&x.schema==='renoise-gap/v1')state.gap=x}],
@@ -72,7 +73,7 @@ var dataFiles={
  creatorDiscovery:['creator-opportunity-discovery.json',function(x){if(x)state.opportunityDiscovery=x}]
 };
 var viewData={
- brief:['appUpdates','release','selected','aipick','juya','juyaWeek','arenaBoards','packaging','gap','chances','essays'],follow:['appUpdates','release','arenaBoards','packaging'],
+ brief:['appUpdates','release','selected','aipick','juya','juyaWeek','arenaBoards','packaging','gap','chances','essays','followed'],follow:['appUpdates','release','arenaBoards','packaging'],
  fresh:['release','selected','aipick'],
  overview:['release','monitor','selected','aihot','juya','canonicalEvents'],
  today:['release','monitor','social','recall'],
@@ -81,7 +82,7 @@ var viewData={
  rankings:['ranking','arenaBoards'],
  feeds:['selected','aihot','juya'],
  topics:['topics','chronicle','models','appUpdates'],
- social:['social','youtube','selected','aipick'],
+ social:['social','youtube','selected','aipick','followed'],
  platforms:['platforms'],
  opportunities:['contests','platforms','creatorStatus','creatorDiscovery']
 };
@@ -134,7 +135,7 @@ function ensureViewData(){
 function ensureSearchData(){
  if(searchLoad)return searchLoad;
  // Search needs model identities, but not the bulky model-to-board evidence snapshots.
- var keys=['release','selected','aihot','juya','models','topics','appUpdates','practice','tutorials','cases','platforms','contests','prompts','resources','social','ranking','packaging','gap','essays'];
+ var keys=['release','selected','aihot','juya','models','topics','appUpdates','practice','tutorials','cases','platforms','contests','prompts','resources','social','ranking','packaging','gap','essays','followed'];
  searchLoad=Promise.all(keys.map(requestData)).then(function(){state.indexReady=true;buildGlobalIndex();if(document.getElementById('globalSearchDialog').open)renderGlobalSearch()});
  return searchLoad;
 }
