@@ -1,6 +1,6 @@
 {
  "schema": "opportunities/v2",
- "windowEnd": "2026-12-23",
+ "windowEnd": "2026-12-24",
  "picks": [
   "package:kling45preview",
   "feature:model-arena",
@@ -108,39 +108,6 @@
    "score": 9
   },
   {
-   "id": "model:museimage2",
-   "title": "Muse Image 2",
-   "category": "image",
-   "why": "适合图像生成、局部编辑与多图合成，支持高分辨率输出。",
-   "evidence": [
-    {
-     "brand": "Runway",
-     "title": "Muse Image 2 on Runway Dev",
-     "url": "https://docs.dev.runwayml.com/changelog/#2026-12-16-muse-image-2-on-runway-dev",
-     "day": "2026-12-16",
-     "observed": false
-    },
-    {
-     "brand": "Higgsfield",
-     "title": "Muse Video 2 & Muse Image 2",
-     "url": "https://higgsfield.ai/creator-hub/changelog",
-     "day": "2026-12-16",
-     "observed": false
-    }
-   ],
-   "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
-   "kind": "gap",
-   "ours": {
-    "level": "none",
-    "url": null,
-    "text": "官网和公开插件里没看到"
-   },
-   "day": "2026-12-16",
-   "fact": "Runway、Higgsfield 已上线，最早 12-16；Higgsfield 图片榜第 1",
-   "suggestion": "可考虑：接入 Muse Image 2",
-   "score": 9
-  },
-  {
    "id": "package:nanobanana3",
    "title": "把 Nano Banana 3 做成场景方案",
    "category": "image",
@@ -207,82 +174,37 @@
    "score": 8
   },
   {
-   "id": "feature:anime-studio",
-   "kind": "feature",
-   "title": "动漫 / 漫画工作室",
-   "category": "feature",
-   "why": "",
-   "fact": "TapNow、Higgsfield、即梦 都在做，最近一家 12-21 发现",
-   "ours": {
-    "level": "page",
-    "url": "https://renoise.ai/features/ai-anime-video-generator",
-    "text": "有相关页面：Anime AI Video Generator"
-   },
-   "suggestion": "可考虑：对照这几家，把现有动漫页扩成短故事出成片的工作室",
+   "id": "model:museimage2",
+   "title": "Muse Image 2",
+   "category": "image",
+   "why": "适合图像生成、局部编辑与多图合成，支持高分辨率输出。",
    "evidence": [
     {
-     "brand": "TapNow",
-     "title": "Animation Studio",
-     "url": "https://app.tapnow.media/home/app-store",
-     "day": "2026-12-18",
-     "observed": true
-    },
-    {
-     "brand": "Higgsfield",
-     "title": "Meet Higgsfield Anime Studio: Short Story to Anime Video",
-     "url": "https://higgsfield.ai/blog/meet-higgsfield-anime-studio",
-     "day": "2026-12-19",
+     "brand": "Runway",
+     "title": "Muse Image 2 on Runway Dev",
+     "url": "https://docs.dev.runwayml.com/changelog/#2026-12-16-muse-image-2-on-runway-dev",
+     "day": "2026-12-16",
      "observed": false
     },
     {
-     "brand": "即梦",
-     "title": "即梦｜漫画工作室产品介绍",
-     "url": "https://jimeng.jianying.com/tutorials",
-     "day": "2026-12-21",
-     "observed": true
-    }
-   ],
-   "day": "2026-12-21",
-   "score": 7
-  },
-  {
-   "id": "feature:short-drama",
-   "kind": "feature",
-   "title": "短剧 / 漫剧工作室",
-   "category": "feature",
-   "why": "",
-   "fact": "Higgsfield、OiiOii、即梦 都在做，最近一家 12-21 发现",
-   "ours": {
-    "level": "page",
-    "url": "https://renoise.ai/features/ai-short-drama-generator",
-    "text": "有相关页面：AI Short Drama Generator"
-   },
-   "suggestion": "可考虑：对照这几家，把现有短剧页扩成从剧本到成片的工作室",
-   "evidence": [
-    {
      "brand": "Higgsfield",
-     "title": "Short Drama",
-     "url": "https://higgsfield.ai/",
-     "day": "2026-11-28",
-     "observed": true
-    },
-    {
-     "brand": "OiiOii",
-     "title": "OiiOii Short Drama",
-     "url": "https://www.oiioii.ai/",
-     "day": "2026-11-30",
-     "observed": true
-    },
-    {
-     "brand": "即梦",
-     "title": "即梦短剧工作室产品手册",
-     "url": "https://jimeng.jianying.com/tutorials",
-     "day": "2026-12-21",
-     "observed": true
+     "title": "Muse Video 2 & Muse Image 2",
+     "url": "https://higgsfield.ai/creator-hub/changelog",
+     "day": "2026-12-16",
+     "observed": false
     }
    ],
-   "day": "2026-12-21",
-   "score": 7
+   "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+   "kind": "gap",
+   "ours": {
+    "level": "none",
+    "url": null,
+    "text": "官网和公开插件里没看到"
+   },
+   "day": "2026-12-16",
+   "fact": "Runway、Higgsfield 已上线，最早 12-16；Higgsfield 图片榜第 1",
+   "suggestion": "可考虑：接入 Muse Image 2",
+   "score": 8
   },
   {
    "id": "package:seedance26",
@@ -337,12 +259,51 @@
    "score": 7
   },
   {
+   "id": "feature:anime-studio",
+   "kind": "feature",
+   "title": "动漫 / 漫画工作室",
+   "category": "feature",
+   "why": "",
+   "fact": "TapNow、Higgsfield、即梦 都在做，最近一家 12-21 发现",
+   "ours": {
+    "level": "page",
+    "url": "https://renoise.ai/features/ai-anime-video-generator",
+    "text": "有相关页面：Anime AI Video Generator"
+   },
+   "suggestion": "可考虑：对照这几家，把现有动漫页扩成短故事出成片的工作室",
+   "evidence": [
+    {
+     "brand": "TapNow",
+     "title": "Animation Studio",
+     "url": "https://app.tapnow.media/home/app-store",
+     "day": "2026-12-18",
+     "observed": true
+    },
+    {
+     "brand": "Higgsfield",
+     "title": "Meet Higgsfield Anime Studio: Short Story to Anime Video",
+     "url": "https://higgsfield.ai/blog/meet-higgsfield-anime-studio",
+     "day": "2026-12-19",
+     "observed": false
+    },
+    {
+     "brand": "即梦",
+     "title": "即梦｜漫画工作室产品介绍",
+     "url": "https://jimeng.jianying.com/tutorials",
+     "day": "2026-12-21",
+     "observed": true
+    }
+   ],
+   "day": "2026-12-21",
+   "score": 6
+  },
+  {
    "id": "feature:code-to-video",
    "kind": "feature",
    "title": "代码成片 / 动效（MG）",
    "category": "feature",
    "why": "",
-   "fact": "即梦、OiiOii、LibTV 都在做，最近一家 12-18 发现",
+   "fact": "OiiOii、LibTV、即梦 都在做，最近一家 12-21 发现",
    "ours": {
     "level": "page",
     "url": "https://renoise.ai/motion-studio",
@@ -350,13 +311,6 @@
    },
    "suggestion": "可考虑：对照这几家的模板和素材参考，看 Motion Studio 还差什么",
    "evidence": [
-    {
-     "brand": "即梦",
-     "title": "动效工作室 · 即梦动效模型专业模式全面升级，价格降低效果提升",
-     "url": "https://jimeng.jianying.com/tutorials/changelog#release-2026-11-24",
-     "day": "2026-11-24",
-     "observed": false
-    },
     {
      "brand": "OiiOii",
      "title": "OiiOii Motion",
@@ -370,9 +324,55 @@
      "url": "https://www.libtv.com/",
      "day": "2026-12-18",
      "observed": true
+    },
+    {
+     "brand": "即梦",
+     "title": "即梦动效工作室使用手册",
+     "url": "https://jimeng.jianying.com/tutorials",
+     "day": "2026-12-21",
+     "observed": true
     }
    ],
-   "day": "2026-12-18",
+   "day": "2026-12-21",
+   "score": 6
+  },
+  {
+   "id": "feature:short-drama",
+   "kind": "feature",
+   "title": "短剧 / 漫剧工作室",
+   "category": "feature",
+   "why": "",
+   "fact": "Higgsfield、OiiOii、即梦 都在做，最近一家 12-21 发现",
+   "ours": {
+    "level": "page",
+    "url": "https://renoise.ai/features/ai-short-drama-generator",
+    "text": "有相关页面：AI Short Drama Generator"
+   },
+   "suggestion": "可考虑：对照这几家，把现有短剧页扩成从剧本到成片的工作室",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "Short Drama",
+     "url": "https://higgsfield.ai/",
+     "day": "2026-11-28",
+     "observed": true
+    },
+    {
+     "brand": "OiiOii",
+     "title": "OiiOii Short Drama",
+     "url": "https://www.oiioii.ai/",
+     "day": "2026-11-30",
+     "observed": true
+    },
+    {
+     "brand": "即梦",
+     "title": "即梦短剧工作室产品手册",
+     "url": "https://jimeng.jianying.com/tutorials",
+     "day": "2026-12-21",
+     "observed": true
+    }
+   ],
+   "day": "2026-12-21",
    "score": 6
   },
   {
@@ -402,32 +402,6 @@
    "score": 6
   },
   {
-   "id": "model:flux31video",
-   "title": "FLUX 3.1 Video",
-   "category": "video",
-   "why": "适合融合图像与音频参考，进行视频编辑及角色一致性创作。",
-   "evidence": [
-    {
-     "brand": "Higgsfield",
-     "title": "FLUX 3.1 Video",
-     "url": "https://higgsfield.ai/creator-hub/changelog",
-     "day": "2026-12-09",
-     "observed": false
-    }
-   ],
-   "sourceUrl": "https://bfl.ai/blog/flux-3-1-video",
-   "kind": "gap",
-   "ours": {
-    "level": "family",
-    "url": "https://github.com/renoise-ai/renoise-plugins-official/blob/main/skills/model-routing/references/video-specialists.md",
-    "text": "有同系列（Flux 3 Video），没看到这一版"
-   },
-   "day": "2026-12-09",
-   "fact": "Higgsfield 已上线，最早 12-09",
-   "suggestion": "可考虑：同系列升级到 FLUX 3.1 Video",
-   "score": 6
-  },
-  {
    "id": "model:flux31image",
    "title": "FLUX 3.1 Image",
    "category": "image",
@@ -454,39 +428,29 @@
    "score": 6
   },
   {
-   "id": "model:elevenlipsync",
-   "title": "Eleven Lipsync",
+   "id": "model:flux31video",
+   "title": "FLUX 3.1 Video",
    "category": "video",
-   "why": "",
-   "evidence": [],
-   "sourceUrl": "https://elevenlabs.io/blog/eleven-lipsync",
-   "kind": "early",
+   "why": "适合融合图像与音频参考，进行视频编辑及角色一致性创作。",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "FLUX 3.1 Video",
+     "url": "https://higgsfield.ai/creator-hub/changelog",
+     "day": "2026-12-09",
+     "observed": false
+    }
+   ],
+   "sourceUrl": "https://bfl.ai/blog/flux-3-1-video",
+   "kind": "gap",
    "ours": {
-    "level": "none",
-    "url": null,
-    "text": "官网和公开插件里没看到"
+    "level": "family",
+    "url": "https://github.com/renoise-ai/renoise-plugins-official/blob/main/skills/model-routing/references/video-specialists.md",
+    "text": "有同系列（Flux 3 Video），没看到这一版"
    },
-   "day": "2026-12-17",
-   "fact": "12-17 发布，跟踪的竞品里还没看到",
-   "suggestion": "可考虑：先试效果，合适就抢先上 Eleven Lipsync",
-   "score": 5
-  },
-  {
-   "id": "model:hyimage35",
-   "title": "Hy Image3.5",
-   "category": "image",
-   "why": "适合电商营销、广告创意、影视及游戏制作中的图像生成与编辑。",
-   "evidence": [],
-   "sourceUrl": "https://hy.tencent.com/research/hy-image35",
-   "kind": "early",
-   "ours": {
-    "level": "none",
-    "url": null,
-    "text": "官网和公开插件里没看到"
-   },
-   "day": "2026-12-17",
-   "fact": "12-17 发布，跟踪的竞品里还没看到",
-   "suggestion": "可考虑：先试效果，合适就抢先上 Hy Image3.5",
+   "day": "2026-12-09",
+   "fact": "Higgsfield 已上线，最早 12-09",
+   "suggestion": "可考虑：同系列升级到 FLUX 3.1 Video",
    "score": 5
   },
   {
@@ -536,5 +500,5 @@
    "score": 5
   }
  ],
- "updatedAt": "2026-12-23T13:04:43Z"
+ "updatedAt": "2026-12-24T00:19:16Z"
 }
