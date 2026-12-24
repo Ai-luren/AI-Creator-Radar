@@ -29,7 +29,7 @@ HIGGSFIELD_VIDEO = [
     ("总榜", "board=video"), ("电影", "board=video&case=cinematic"),
     ("爆款 / 社交内容", "board=video&case=marketing&kind=viral+content"),
     ("商业广告", "board=video&case=marketing&kind=commercial"),
-    ("数字人", "board=video&case=marketing&kind=talking+avatars"),
+    ("数字人", "board=video&case=talking+avatars"),
     ("动画", "board=video&case=animation"),
     ("动作迁移", "board=video&case=vfx+motion&kind=motion+transfer"),
     ("短剧", "board=video&case=short+drama"),
