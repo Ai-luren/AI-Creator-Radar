@@ -126,7 +126,11 @@ try{
   await check('arena provider switching and image snapshot evidence',async()=>{
    await page.goto(base+'?view=rankings&category=video',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    const rankSources=page.getByRole('group',{name:'切换榜单来源'});
-   assert.equal(await rankSources.getByRole('button').count(),4);
+   assert.equal(await rankSources.getByRole('button').count(),5);
+   await rankSources.getByRole('button',{name:'TapNow',exact:true}).click();
+   assert.equal(new URL(page.url()).searchParams.get('source'),'tapnow');
+   assert.match(await page.locator('#rank-tapnow').innerText(),/TapNow Arena · 视频/);
+   await rankSources.getByRole('button',{name:'Higgsfield',exact:true}).click();
    assert.equal(await page.locator('[data-rank-source="higgsfield"]').getAttribute('aria-pressed'),'true');
    assert.equal(await page.locator('#rank-higgsfield table').isVisible(),true);
    assert.ok(await page.locator('#rank-higgsfield tbody tr').count()<=10);
@@ -151,6 +155,7 @@ try{
    assert.match(await page.locator('#rank-oiioii table').innerText(),/材质与光影/);
    assert.equal(await page.locator('#rank-oiioii a').first().getAttribute('href'),'https://www.oiioii.tv/zh/arena');
    await page.locator('[data-rank-view="image"]').click();
+   assert.equal(await rankSources.getByRole('button').count(),4,'TapNow has no image board');
    assert.equal(await page.locator('#rank-oiioii table').count(),0);
    assert.match(await page.locator('#rank-oiioii').innerText(),/未找到可核实的官方图片榜快照/);
    await rankSources.getByRole('button',{name:'LibTV',exact:true}).click();

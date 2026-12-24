@@ -14,7 +14,7 @@ function creatorCompetitorBrands(app){
 var creatorBrand='',creatorPrivate={},creatorBusy=false,creatorLiveCache={},creatorLiveCooldown={};
 function readRankSource(){
  if(state.view!=='rankings')return;
- if(!['','main','higgsfield','libtv','oiioii'].includes(state.rankSource))state.rankSource='';
+ if(!['','main','higgsfield','libtv','oiioii','tapnow'].includes(state.rankSource))state.rankSource='';
 }
 function readCreatorBrand(params){
  var brand=params.get('brand')||'';

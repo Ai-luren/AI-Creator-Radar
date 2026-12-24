@@ -231,7 +231,8 @@ def recency(day: str, today: date) -> int:
 
 
 OVERALL_BOARDS = {"image": [("higgsfield_image", "Higgsfield 图片榜")],
-                  "video": [("higgsfield", "Higgsfield 视频榜"), ("libtv", "LibTV 视频榜"), ("oiioii", "OiiOii 视频榜")]}
+                  "video": [("higgsfield", "Higgsfield 视频榜"), ("libtv", "LibTV 视频榜"), ("oiioii", "OiiOii 视频榜"),
+                            ("tapnow", "TapNow 视频榜")]}
 
 
 def arena_places(arena: dict, name: str, category: str) -> str:

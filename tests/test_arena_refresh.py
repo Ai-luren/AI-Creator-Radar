@@ -35,6 +35,29 @@ class NormalizeTest(unittest.TestCase):
                          ["2", "C", "990", "49%", "1"]], BOARD, "libtv")
 
 
+class TapNowTest(unittest.TestCase):
+    BOARD = {"cols": ["#", "模型", "分数", "胜率", "票数"], "rows": []}
+
+    def test_daily_change_is_not_part_of_the_score(self):
+        rows = m.normalize_tapnow([["1", "HappyWan", "1106+1", "62.3%", "13,740"],
+                                   ["2", "Kling 4.5 Preview", "987", "21.6%", "930"],
+                                   ["3", "PixVerse V7", "907-2", "15.6%", "2,325"]], self.BOARD)
+        self.assertEqual([r[2] for r in rows], ["1106", "987", "907"])
+
+    def test_short_or_disordered_boards_are_rejected(self):
+        good = [["1", "A", "1100", "60%", "9"], ["2", "B", "1000", "50%", "9"], ["3", "C", "900", "40%", "9"]]
+        for bad in (good[:2], [good[0], good[2], good[1]], good[:2] + [["3", "C", "1050", "40%", "9"]]):
+            with self.assertRaises(ValueError):
+                m.normalize_tapnow(bad, self.BOARD)
+
+    def test_a_category_may_hold_two_models(self):
+        board = {"cols": ["#", "模型", "分数", "胜率"], "rows": []}
+        rows = [["1", "A", "1054", "65.1%"], ["2", "B", "946", "34.9%"]]
+        self.assertEqual(m.normalize_tapnow(rows, board), rows)
+        with self.assertRaises(ValueError):
+            m.normalize_tapnow(rows[:1], board)
+
+
 class SyncTest(unittest.TestCase):
     def test_moved_board_keeps_data_and_new_board_is_seeded(self):
         data = {"higgsfield": [

@@ -285,9 +285,9 @@ var briefGroups=['视频','图片','音频','3D','工作室 / 智能体','合作
 var sceneWords=[['广告营销',/广告|营销|带货|投放|品牌|商品|电商|\bads?\b|marketing|commercial|ugc/i],['短剧',/短剧|短漫剧|drama/i],['动漫',/动漫|动画|漫画|二次元|anime|animation|cartoon|comic/i],['电影短片',/电影|短片|影片|大片|film|cinematic|movie/i],['数字人口播',/数字人|口播|对口型|avatar|talking|lip.?sync/i],['音乐 MV',/音乐|\bmv\b|music/i],['游戏 3D',/游戏|3d|game/i],['自媒体',/频道|账号|博主|无脸|faceless|youtube|tiktok|涨粉/i],['代码 / CGI 制作',/代码成片|代码动画|\bcgi\b|houdini|unreal|blender/i]];
 function sceneOf(s){return sceneWords.filter(function(w){return w[1].test(s||'')}).map(function(w){return w[0]})}
 // Arena category boards that speak for a scene.
-var sceneBoards={'广告营销':[['higgsfield','商业广告'],['higgsfield','爆款 / 社交内容'],['oiioii','品牌广告'],['oiioii','电商']],'短剧':[['higgsfield','短剧'],['oiioii','短漫剧']],'动漫':[['higgsfield','动画'],['oiioii','动漫']],'电影短片':[['higgsfield','电影']],'数字人口播':[['higgsfield','数字人']]};
+var sceneBoards={'广告营销':[['higgsfield','商业广告'],['higgsfield','爆款 / 社交内容'],['oiioii','品牌广告'],['oiioii','电商']],'短剧':[['higgsfield','短剧'],['oiioii','短漫剧']],'动漫':[['higgsfield','动画'],['oiioii','动漫'],['tapnow','二维动画'],['tapnow','三维动画']],'电影短片':[['higgsfield','电影']],'数字人口播':[['higgsfield','数字人']]};
 function arenaName(n){return String(n).split('\n').filter(function(l){return !/^(新|仅)/.test(l)}).pop().replace(/ · 仅.*$/,'')}
-function sceneLeaders(){var A=state.arenaBoards||{},B={higgsfield:'Higgsfield',oiioii:'OiiOii'};
+function sceneLeaders(){var A=state.arenaBoards||{},B={higgsfield:'Higgsfield',oiioii:'OiiOii',tapnow:'TapNow'};
  return Object.keys(sceneBoards).map(function(s){return {scene:s,boards:sceneBoards[s].map(function(p){var b=(A[p[0]]||[]).find(function(x){return x.name===p[1]}),top=b?b.rows.filter(function(r){return /^\d+$/.test(r[0])}).slice(0,3).map(function(r){return arenaName(r[1])}):[];return top.length?{brand:B[p[0]],board:p[1],date:b.date,url:b.url,top:top}:null}).filter(Boolean)}}).filter(function(x){return x.boards.length})}
 function sceneKey(n){return String(n).toLowerCase().replace(/\s+/g,'')}
 // Where a model places top 3 on a scene board, e.g. 'Higgsfield 商业广告 #3'.
