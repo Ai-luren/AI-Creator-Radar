@@ -20,8 +20,8 @@
       "consecutiveFailures": 0
     },
     "models-batch": {
-      "lastAttemptAt": "2026-12-24T08:42:19+00:00",
-      "lastSuccessAt": "2026-12-24T08:42:19+00:00",
+      "lastAttemptAt": "2026-12-24T08:57:23+00:00",
+      "lastSuccessAt": "2026-12-24T08:57:23+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -38,12 +38,11 @@
       "consecutiveFailures": 0
     },
     "maintenance-batch": {
-      "lastAttemptAt": "2026-12-24T08:17:52+00:00",
+      "lastAttemptAt": "2026-12-24T08:57:23+00:00",
       "lastSuccessAt": "2026-12-22T04:27:24+00:00",
       "status": "degraded",
-      "consecutiveFailures": 34,
+      "consecutiveFailures": 35,
       "failureRunIds": [
-        "51382773732",
         "51392276017",
         "51401563115",
         "51410778969",
@@ -62,7 +61,8 @@
         "51520715063",
         "51529749477",
         "51534551685",
-        "51543882737"
+        "51543882737",
+        "51550243223"
       ]
     },
     "aipick-selected": {
@@ -1492,7 +1492,8 @@
         "51520715063",
         "51529749477",
         "51534551685",
-        "51543882737"
+        "51543882737",
+        "51550243223"
       ],
       "failedAttempts": [
         {
@@ -1664,10 +1665,15 @@
           "runId": "51543882737",
           "runAttempt": "1",
           "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "51550243223",
+          "runAttempt": "1",
+          "trigger": "push"
         }
       ],
       "closedAt": null,
-      "lastFailedAt": "2026-12-24T08:17:52+00:00"
+      "lastFailedAt": "2026-12-24T08:57:23+00:00"
     },
     {
       "id": "incident-6635528f7b6199bae45b4d6c9b562a7e19a93f89dc0d396c04c42916b754b553",
