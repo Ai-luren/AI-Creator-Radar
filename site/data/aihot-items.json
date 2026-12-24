@@ -7,8 +7,8 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "fetchedAt": "2026-12-24T06:32:37+00:00",
-  "etag": "W/\"v1-items-a69de948c685ae03\"",
+  "fetchedAt": "2026-12-24T07:17:40+00:00",
+  "etag": "W/\"v1-items-9b067ae6f03d490b\"",
   "schemaVersion": 1,
   "page": {
     "count": 100,
@@ -307,9 +307,9 @@
     },
     {
       "id": "ikgrgqfmkn76d9l8eig8io1cj",
-      "title": "vLLM 实现 GLM-5.4 Day-0 支持，754B MoE 循环解码器架构详解",
+      "title": "vLLM 实现对 GLM-5.4 的 Day-0 支持，覆盖 754B MoE 与 1M 上下文",
       "originalTitle": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model",
-      "summary": "vLLM 宣布 Day-0 支持 Z.ai 新发布的多模态 MoE 模型 GLM-5.4，总参数 754B、每 token 激活约 32B，上下文 1M token。",
+      "summary": "vLLM 官方宣布 Day-0 支持 Z.ai 的多模态 MoE 模型 GLM-5.4，该模型总参数 754B、每 token 激活约 32B、上下文 1M，解码器中段 28 层循环执行两次，每 token 实际经过 106 层计算。",
       "source": {
         "name": "vLLM 官方博客（RSS）"
       },
@@ -322,7 +322,7 @@
       "category": "ai-products",
       "score": 74,
       "selected": true,
-      "reason": "原文详解 GLM-5.4 的循环解码器架构和 vLLM 从第一天起的部署方案与性能数据，适合需要评估该模型落地方式的工程读者。",
+      "reason": "vLLM 官方详解对 GLM-5.4 循环解码器的 Day-0 支持方案与 GB300 实测吞吐，部署者可据此评估长上下文智能体场景的可用性。",
       "attribution": {
         "name": "AIHOT",
         "url": "https://aihot.news/items/ikgrgqfmkn76d9l8eig8io1cj"
@@ -2796,29 +2796,6 @@
       }
     },
     {
-      "id": "r3mkxwa60l7tzy94mmkxcytar",
-      "title": "Thinking Machines Lab 发布实时交互模型 Inkling Interaction",
-      "originalTitle": "Introducing Inkling Interaction",
-      "summary": "Thinking Machines Lab 开放 Inkling Interaction 供试用，该模型基于 Inkling 2 家族（约 410B 总参数、约 11.6B 激活参数），主打交互本身具备智能与并行输出。",
-      "source": {
-        "name": "Thinking Machines Lab：News（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/r3mkxwa60l7tzy94mmkxcytar",
-        "original": "https://thinkingmachines.ai/news/inkling-interaction/"
-      },
-      "publishedAt": "2026-12-17T07:00:00.000Z",
-      "discoveredAt": "2026-12-17T19:29:01.785Z",
-      "category": "ai-products",
-      "score": 78,
-      "selected": true,
-      "reason": "原文给出模型架构、训练方法与开放入口的具体细节，读者可以了解实时交互模型的设计思路并直接试用。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/r3mkxwa60l7tzy94mmkxcytar"
-      }
-    },
-    {
       "id": "xwq8fr25f0xg85saouk7kjzzx",
       "title": "美国参议院要求 Nvidia 董事会明年 1 月就芯片走私指控公开作证",
       "originalTitle": "Nvidia’s board told to testify publicly about chip smuggling next year",
@@ -2839,29 +2816,6 @@
       "attribution": {
         "name": "AIHOT",
         "url": "https://aihot.news/items/xwq8fr25f0xg85saouk7kjzzx"
-      }
-    },
-    {
-      "id": "kx01o941ddigcat4ktxoam38c",
-      "title": "Meta 发布语音到语音模型 Muse Realtime Voice 并开放开发者使用",
-      "originalTitle": "Introducing Muse Realtime Voice",
-      "summary": "Meta 发布语音到语音模型 Muse Realtime Voice，用于驱动 AI 智能体的流畅对话，已接入 Muse 并通过 Meta Model API、LiveKit 和 Pipecat 开放给开发者。",
-      "source": {
-        "name": "Meta AI：Research Blog（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/kx01o941ddigcat4ktxoam38c",
-        "original": "https://research.meta.ai/blog/muse-realtime-voice"
-      },
-      "publishedAt": "2026-12-17T07:00:00.000Z",
-      "discoveredAt": "2026-12-17T18:06:02.925Z",
-      "category": "ai-models",
-      "score": 69,
-      "selected": true,
-      "reason": "原文给出该语音模型在 AA Speech-to-Speech Index 等基准的成绩与每小时成本对比，还列出委托机制和定制选项，便于评估现有语音方案的替代性。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/kx01o941ddigcat4ktxoam38c"
       }
     },
     {
@@ -3009,5 +2963,5 @@
       }
     }
   ],
-  "itemsValidatedAt": "2026-12-24T06:32:37+00:00"
+  "itemsValidatedAt": "2026-12-24T07:17:40+00:00"
 }
