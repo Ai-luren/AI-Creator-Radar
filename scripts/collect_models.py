@@ -91,7 +91,6 @@ try:
         version_document_json_items,
         jsonld_article,
         hunyuan_research_items,
-        latest_release_items,
         html_page_items,
         zhipu_research_items,
         niji_release_items,
@@ -133,7 +132,6 @@ except ModuleNotFoundError:
         version_document_json_items,
         jsonld_article,
         hunyuan_research_items,
-        latest_release_items,
         html_page_items,
         zhipu_research_items,
         niji_release_items,
@@ -515,10 +513,6 @@ def fetch_source_once(source: dict, article_cache=None, conditional=None) -> tup
                 items = markdown_release_entries(page, source)
             elif source_type == "jsonld-article-index":
                 items = jsonld_article_items(page, source)
-            elif source_type == "docs-latest-release":
-                req = urllib.request.Request(source["sitemapUrl"], headers={"User-Agent": USER_AGENT})
-                with urllib.request.urlopen(req, timeout=12) as response:
-                    items = latest_release_items(page, response.read(MAX_BYTES).decode("utf-8", errors="replace"), source)
             elif source_type == "hunyuan-research-json":
                 items = hunyuan_research_items(page, source)
             else:
