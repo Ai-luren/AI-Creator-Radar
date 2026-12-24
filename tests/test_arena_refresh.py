@@ -61,7 +61,7 @@ class TapNowTest(unittest.TestCase):
 class SyncTest(unittest.TestCase):
     def test_moved_board_keeps_data_and_new_board_is_seeded(self):
         data = {"higgsfield": [
-            {"name": "数字人", "url": "https://higgsfield.ai/zh/arena?board=video&case=talking+avatars", "gone": 1,
+            {"name": "数字人", "url": "https://higgsfield.ai/zh/arena?board=video&case=marketing&kind=talking+avatars", "gone": 2,
              "date": "2026-12-21", "cols": COLS, "rows": [["1", "A", "1000", "50%", "1"]]},
             {"name": "再创作", "url": "https://higgsfield.ai/zh/arena?board=video&case=remixing", "date": "2026-12-18",
              "cols": COLS, "rows": []}]}
@@ -70,7 +70,7 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(names[:len(m.HIGGSFIELD_VIDEO)], [n for n, _ in m.HIGGSFIELD_VIDEO])
         self.assertEqual(names[-1], "再创作", "unlisted boards wait for the retired check")
         moved = next(b for b in data["higgsfield"] if b["name"] == "数字人")
-        self.assertTrue(moved["url"].endswith("case=marketing&kind=talking+avatars"))
+        self.assertTrue(moved["url"].endswith("board=video&case=talking+avatars"))
         self.assertNotIn("gone", moved)
         self.assertEqual(moved["rows"][0][1], "A")
 
