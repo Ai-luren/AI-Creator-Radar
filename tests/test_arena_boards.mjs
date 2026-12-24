@@ -53,7 +53,7 @@ for(const tab of ['video','image']){
  const providerNav=page.match(/class="tabs ranking-source-tabs"[^>]*>([\s\S]*?)<\/div>/);
  assert.ok(providerNav);
  const providers=[...providerNav[1].matchAll(/data-rank-source="([^"]+)"/g)].map(x=>x[1]);
- assert.deepEqual(Array.from(providers),['higgsfield','main','libtv','oiioii']);
+ assert.deepEqual(Array.from(providers),['higgsfield','main','libtv','oiioii'].concat(tab==='video'?['tapnow']:[]));
  assert.ok(page.indexOf('data-rank-view="image"')<page.indexOf('data-rank-source="higgsfield"'));
  assert.match(page,/模型榜单/);assert.match(page,/各平台自己的榜单/);
  assert.match(page,/aria-label="切换榜单来源"/);
@@ -72,3 +72,8 @@ console.log('Model leaderboard provider-first navigation and evidence-safe image
 assert.equal(c.sceneRankBlock(),'','no scene section without leaders');
 c.sceneLeaders=()=>[{scene:'广告营销',boards:[{brand:'Higgsfield',board:'商业广告',top:['Happy Wan','Seedance 2.5','Muse Video 2']}]}];
 assert.match(c.sceneRankBlock(),/按场景看谁最强.*广告营销.*Higgsfield 商业广告.*1\. Happy Wan  2\. Seedance 2\.5  3\. Muse Video 2/);
+
+c.state.rankTab='video';c.state.rankSource='tapnow';
+c.state.arenaBoards=Object.assign({},arenaBoards,{tapnow:[{name:'总榜',url:'https://app.tapnow.ai/home/challenge?section=models',date:'2026-12-24',cols:['#','模型','分数','胜率','票数'],rows:[['1','HappyWan','1106','62.3%','13,740']]}]});
+assert.match(c.rankingsPage(),/id="rank-tapnow"[^]*TapNow Arena · 视频[^]*HappyWan[^]*1106[^]*13,740/);
+c.state.rankTab='image';assert.match(c.rankingsPage(),/id="rank-higgsfield"/,'TapNow has no image board');

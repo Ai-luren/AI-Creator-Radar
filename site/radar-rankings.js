@@ -1,5 +1,6 @@
 function rankSourceOptions(view){
- return view==='video'||view==='image'?[['higgsfield','Higgsfield'],['main','Artificial Analysis'],['libtv','LibTV'],['oiioii','OiiOii']]:[];
+ var a=[['higgsfield','Higgsfield'],['main','Artificial Analysis'],['libtv','LibTV'],['oiioii','OiiOii']];
+ return view==='video'?a.concat([['tapnow','TapNow']]):view==='image'?a:[];// TapNow has no image board yet
 }
 function rankingSourceNav(view, selected){
  var options=rankSourceOptions(view);
@@ -35,10 +36,10 @@ function creatorArenaReferences(view,selected){
   var imageProvider=selected==='libtv'?'LibTV':'OiiOii',imageUrl=selected==='libtv'?'https://www.libtv.com/arena':'https://www.oiioii.tv/arena';
   return '<section id="rank-'+selected+'" class="rank-board-nav creator-arena-references"><h2>'+imageProvider+' Arena · 图片</h2><p>截至 2026-12-18，未找到可核实的官方图片榜快照。本站不展示未经核实的分数或排名。</p><p><a href="'+imageUrl+'" target="_blank" rel="noopener noreferrer">看实时官方原榜 ↗</a></p></section>';
  }
- var brand={higgsfield:'Higgsfield',libtv:'LibTV',oiioii:'OiiOii'}[selected],image=view==='image';
+ var brand={higgsfield:'Higgsfield',libtv:'LibTV',oiioii:'OiiOii',tapnow:'TapNow'}[selected],image=view==='image';
  if(!brand||!image&&view!=='video')return '';
  var boards=(state.arenaBoards||{})[selected+(image?'_image':'')]||[],index=image?0:(state.arenaChoice||{})[selected]||0;
- var current=boards[index]||boards[0],rootUrl={higgsfield:'https://higgsfield.ai/arena'+(image?'?board=image':''),oiioii:'https://www.oiioii.tv/arena',libtv:'https://www.libtv.com/arena'}[selected];
+ var current=boards[index]||boards[0],rootUrl={higgsfield:'https://higgsfield.ai/arena'+(image?'?board=image':''),oiioii:'https://www.oiioii.tv/arena',libtv:'https://www.libtv.com/arena',tapnow:'https://app.tapnow.ai/home/challenge?section=models'}[selected];
  var start='<section id="rank-'+selected+'" class="rank-board-nav creator-arena-references"><h2>'+brand+' Arena · '+(image?'图片':'视频')+'</h2>';
  if(!current||!current.rows.length)return start+'<p>暂无可读取的榜单快照。<a href="'+rootUrl+'">查看原榜 ↗</a></p></section>';
  var nav=boards.map(function(board,i){
@@ -69,7 +70,7 @@ function unifiedRankingsPage(){
  var rankParent=['music','tts','audio-other'].includes(view)?'music':view,views=[['image','图片'],['video','视频'],['coding','大语言模型'],['music','音频']].map(function(x){return '<button class="tab '+(rankParent===x[0]?'active':'')+'" aria-pressed="'+(rankParent===x[0])+'" data-rank-view="'+x[0]+'">'+x[1]+'</button>'}).join(''),rankSub=rankParent==='music'?'<div class="tabs audio-sub-tabs" role="group" aria-label="音频评测任务">'+[['music','音乐生成'],['tts','语音合成']].map(function(x){return '<button class="tab '+(view===x[0]?'active':'')+'" aria-pressed="'+(view===x[0])+'" data-rank-view="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>':view==='coding'?'<p class="page-desc">当前收录：编程能力原榜，不代表通用语言模型综合能力。</p>':'';
  // Keep old deep links readable while all new navigation uses the three provider tabs.
  var fragment=typeof window==='undefined'?'':String(window.location.hash||'');
- var requested=state.rankSource||({'#rank-blind':'higgsfield','#rank-higgsfield':'higgsfield','#rank-libtv':'libtv','#rank-oiioii':'oiioii','#rank-main-source':'main'})[fragment];
+ var requested=state.rankSource||({'#rank-blind':'higgsfield','#rank-higgsfield':'higgsfield','#rank-libtv':'libtv','#rank-oiioii':'oiioii','#rank-tapnow':'tapnow','#rank-main-source':'main'})[fragment];
  var arenaView=view==='video'||view==='image';
  var selected=arenaView?(requested==='main'?'main':rankSourceOptions(view).some(function(x){return x[0]===requested})?requested:'higgsfield'):'main';
  var category=(state.unifiedRankings.categories||[]).find(function(x){return x.id===view}),videoTasks=[['text-to-video-audio','有声文生视频'],['image-to-video-audio','有声图生视频']],primaryBoards=category&&category.primaryLeaderboards;

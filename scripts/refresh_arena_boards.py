@@ -11,6 +11,10 @@ HOSTS = {"libtv":"www.libtv.com", "oiioii":"www.oiioii.tv", "higgsfield":"higgsf
 # Image boards ride along under their own key; seeded here so data stays Action-written.
 SEEDS = {"higgsfield_image": [{"name": "总榜", "url": "https://higgsfield.ai/zh/arena?board=image", "date": "",
                                "cols": ["#", "模型", "评分", "胜率", "投票"], "rows": []}]}
+TAPNOW_URL = "https://app.tapnow.ai/home/challenge?section=models"
+SEEDS["tapnow"] = [{"name": "总榜", "url": TAPNOW_URL, "date": "", "cols": ["#", "模型", "分数", "胜率", "票数"], "rows": []}] + [
+    {"name": name, "url": TAPNOW_URL, "date": "", "cols": ["#", "模型", "分数", "胜率"], "rows": []}
+    for name in ("三维动画", "人物表演", "白模渲染", "影视特效", "二维动画")]
 CALIBRATING = "校准中"
 GONE_RUNS = 3  # delete a category only after this many runs in a row found it retired
 
@@ -80,7 +84,76 @@ def signature(rows):
     return tuple((r[1], r[2].split("±")[0]) for r in rows)
 
 
+# TapNow draws its category boards as lists: rank, model (with maker), score and win rate.
+TAPNOW_LIST = """el => Array.from(el.querySelectorAll('li'), li => {
+    const leaves = Array.from(li.querySelectorAll('span,strong')).filter(e => !e.children.length)
+        .map(e => e.innerText.trim()).filter(Boolean);
+    return [leaves[0], leaves[1], ...leaves.slice(-2)];
+})"""
+
+
+def normalize_tapnow(cells, board):
+    rows = []
+    for i, row in enumerate(cells, 1):
+        if len(row) != len(board["cols"]) or row[0] != str(i):
+            raise ValueError("incomplete row or rank gap")
+        # The small number after the score is the 24-hour change, not part of the score.
+        score = re.fullmatch(r"(\d+)(?:\s*[+\-−]\d+)?", row[2])
+        if not row[1] or len(row[1]) > 100 or not score:
+            raise ValueError("invalid model or score")
+        if not re.fullmatch(r"\d+(?:\.\d+)?%", row[3]) or float(row[3][:-1]) > 100:
+            raise ValueError("invalid win rate")
+        if len(row) > 4 and not re.fullmatch(r"[\d,]+", row[4]):
+            raise ValueError("invalid votes")
+        rows.append([row[0], row[1], score[1], *row[3:]])
+    # Some categories really hold two models so far; the overall board (with votes) needs three.
+    least = 3 if "票数" in board["cols"] else 2
+    if len(rows) < max(least, len(board["rows"]) - 1) or len({r[1] for r in rows}) != len(rows):
+        raise ValueError("incomplete board")
+    if any(int(a[2]) < int(b[2]) for a, b in zip(rows, rows[1:])):
+        raise ValueError("scores out of order")
+    return rows
+
+
+def read_tapnow(page, board, index, seen):
+    if board["url"] != TAPNOW_URL:
+        raise ValueError("unexpected address")
+    if not index:
+        page.goto(TAPNOW_URL, wait_until="domcontentloaded", timeout=25000)
+        target = page.locator("table").first
+        target.wait_for(state="visible", timeout=20000)
+    else:
+        tab = page.get_by_role("tablist", name="分类榜", exact=True).get_by_role("tab").filter(
+            has=page.get_by_text(board["name"], exact=True))
+        tab.click()
+        target = page.get_by_role("tabpanel").filter(has=page.locator("ol")).first
+    previous = None
+    for _ in range(10):
+        page.wait_for_timeout(750)
+        try:
+            if index:
+                if tab.get_attribute("aria-selected") != "true":
+                    raise ValueError("category not selected")
+                cells = target.evaluate(TAPNOW_LIST)
+            else:
+                table = target.evaluate(TABLE)
+                if not table or table[0] != board["cols"]:
+                    raise ValueError("unexpected columns")
+                cells = table[1:]
+            rows = normalize_tapnow(cells, board)
+        except ValueError:
+            previous = None
+            continue
+        if previous == rows and signature(rows) not in seen:
+            seen.add(signature(rows))
+            return rows
+        previous = rows
+    raise ValueError("unchanged tab or incomplete data")
+
+
 def read_board(page, provider, board, index, seen):
+    if provider == "tapnow":
+        return read_tapnow(page, board, index, seen)
     provider = provider.split("_")[0]
     url = urlsplit(board["url"])
     if url.scheme != "https" or url.netloc != HOSTS[provider] or url.path not in ("/arena", "/zh/arena"):
