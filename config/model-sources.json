@@ -1545,5 +1545,31 @@
         ]
       ]
     }
+  },
+ {
+  "id": "topaz-api-releases",
+  "name": "Topaz Labs 官方发布帖",
+  "type": "release-topic-index",
+  "url": "https://community.topazlabs.com/c/api/135",
+  "vendor": "Topaz Labs",
+  "official": true,
+  "active": true,
+  "articlePath": "href=['\\\"](https://community\\.topazlabs\\.com/t/release-[\\w-]+/\\d+)['\\\"]",
+  "modelMatches": {
+   "topaz-starlight": [
+    "re:\\bStarlight(?: Fast| Mini| Precise)? \\d+(?:\\.\\d+)*"
+   ],
+   "topaz-hyperion": [
+    "re:\\bHyperion \\d+(?:\\.\\d+)*(?: HDR| Bit-Depth)?"
+   ],
+   "topaz-astra": [
+    "re:\\bAstra \\d+(?:\\.\\d+)*"
+   ]
+  },
+  "modelNames": {
+   "topaz-starlight": "Starlight(?: Fast| Mini| Precise)? \\d+(?:\\.\\d+)*",
+   "topaz-hyperion": "Hyperion \\d+(?:\\.\\d+)*(?: HDR| Bit-Depth)?",
+   "topaz-astra": "Astra \\d+(?:\\.\\d+)*"
   }
+ }
 ]
