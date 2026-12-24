@@ -378,7 +378,8 @@ function followEvents(app,release,days,now){
   var dated=chinaDay(e.publisherCalendarDay||e.videoPublishedAt),day=dated||(/^new-/.test(e.kind||'')?chinaDay(e.observedAt):'');
   rows.push({brand:vendor[e.sourceId]||'',day:day,observed:!dated,name:e.featureName||'',t:e.semanticTitleZh,note:followZh(e),area:e.productArea||'',type:labels[e.updateType]||'功能更新',url:e.featureUrl||e.sourceUrl,at:e.publisherReleaseAt||e.videoPublishedAt});
  });
- ((app||{}).reviewedObservations||[]).forEach(function(r){var dated=chinaDay(r.releaseDate||r.historicalEvidenceDate||r.publisherPublishedAt);rows.push({brand:r.brand||vendor[r.sourceId]||'',day:dated||chinaDay(r.observedOn),observed:!dated,name:r.title||r.featureName||'',note:r.note||'',packaged:!!r.packaging,area:r.productArea||'',type:r.kind||'功能更新',url:r.sourceUrl})});
+ // Entries found on competitors' own menus come last, so a reviewed record of the same thing wins.
+ ((app||{}).reviewedObservations||[]).concat(app&&app===state.appUpdates&&state.siteEntries||[]).forEach(function(r){var dated=chinaDay(r.releaseDate||r.historicalEvidenceDate||r.publisherPublishedAt);rows.push({brand:r.brand||vendor[r.sourceId]||'',day:dated||chinaDay(r.observedOn),observed:!dated,name:r.title||r.featureName||'',note:r.note||'',packaged:!!r.packaging,area:r.productArea||'',type:r.kind||'功能更新',url:r.sourceUrl})});
  ((release||{}).platformIntegrations||[]).forEach(function(x){rows.push({brand:String(x.brand||'').replace(/（.*）$/,''),day:chinaDay(x.date),observed:true,name:x.modelName||'',note:x.summary||'',area:'',type:'模型接入',url:x.sourceUrl})});
  var nk=function(v){return String(v||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'')},kept=[];
  rows.filter(function(x){var key=x.brand+'|'+x.name.toLowerCase();if(!x.brand||!x.name||!x.day||calendarAge(x.day,now)<0||seen[key])return false;seen[key]=1;x.recent=withinDays(x.day,days,now);return true}).forEach(function(x){

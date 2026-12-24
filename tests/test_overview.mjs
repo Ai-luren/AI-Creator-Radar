@@ -2114,7 +2114,7 @@ test('tool badges reflect local stars and Astra appears in audio understanding a
 });
 test('competitor follow page groups dated official features by brand and window',async()=>{
  const {run,node,requested}=setup({query:'?view=follow',now:'2026-12-18T05:00:00Z'});await run('loadData()');
- assert.deepEqual([...new Set(requested)].sort(),['app-updates.json','arena-boards.json','model-releases-30d.json','scene-packaging.json']);
+ assert.deepEqual([...new Set(requested)].sort(),['app-updates.json','arena-boards.json','model-releases-30d.json','scene-packaging.json','site-entries.json']);
  run('state.scenePackaging=null');// live packaging data has its own test; keep this one about official features
  const app={sources:[{id:'hf',vendor:'Higgsfield'},{id:'lib',vendor:'LibTV'},{id:'rn',vendor:'Renoise'}],events:[
   {sourceId:'hf',featureName:'Kling 4.5 Preview',publisherCalendarDay:'2026-12-14',updateType:'model-integration',productArea:'视频',sourceUrl:'https://higgsfield.ai/creator-hub/changelog',semanticSummaryZh:'按故事大纲自动分镜'},
@@ -2467,4 +2467,13 @@ test('a first-seen item says how the feature is packaged, other checking remarks
  const html=run("briefSeenRows(followEvents("+JSON.stringify(app)+",{},14,Date.parse('2026-12-24T08:00:00Z')),'新发现').join('')");
  assert.match(html,/模型用自家名字。/);
  assert.doesNotMatch(html,/日期为|不推定/);
+});
+
+test('entries found on competitor menus join the feed without repeating a reviewed record',()=>{
+ const {run}=setup({query:'',now:'2026-12-24T08:00:00Z'});
+ const row=(title,kind)=>({brand:'TapNow',title,kind:kind||'产品 / 功能',observedOn:'2026-12-23',sourceUrl:'https://app.tapnow.ai/home'});
+ run('state.appUpdates={reviewedObservations:['+JSON.stringify(row('电商工作室'))+']};dataFiles.siteEntries[1]('+JSON.stringify({schema:'site-entries/v1',items:[row('电商工作室'),row('官网新入口：模型测评'),row('Kling 5.0','模型接入')]})+')');
+ const html=run("briefSeenRows(followEvents(state.appUpdates,{},14,Date.now()),'新发现').join('')");
+ assert.equal(html.split('电商工作室').length,2);
+ assert.match(html,/官网新入口：模型测评/);assert.match(html,/接入 Kling 5\.0/);
 });
