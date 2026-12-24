@@ -20,8 +20,8 @@
       "consecutiveFailures": 0
     },
     "models-batch": {
-      "lastAttemptAt": "2026-12-24T03:03:46+00:00",
-      "lastSuccessAt": "2026-12-24T03:03:46+00:00",
+      "lastAttemptAt": "2026-12-24T03:33:56+00:00",
+      "lastSuccessAt": "2026-12-24T03:33:56+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -38,12 +38,11 @@
       "consecutiveFailures": 0
     },
     "maintenance-batch": {
-      "lastAttemptAt": "2026-12-24T02:35:01+00:00",
+      "lastAttemptAt": "2026-12-24T03:33:56+00:00",
       "lastSuccessAt": "2026-12-22T04:27:24+00:00",
       "status": "degraded",
-      "consecutiveFailures": 27,
+      "consecutiveFailures": 28,
       "failureRunIds": [
-        "51313172042",
         "51321734279",
         "51330155658",
         "51338770489",
@@ -62,12 +61,13 @@
         "51466752668",
         "51473904046",
         "51483287477",
-        "51492330275"
+        "51492330275",
+        "51501249322"
       ]
     },
     "aipick-selected": {
-      "lastAttemptAt": "2026-12-24T03:03:46+00:00",
-      "lastSuccessAt": "2026-12-24T03:03:46+00:00",
+      "lastAttemptAt": "2026-12-24T03:33:56+00:00",
+      "lastSuccessAt": "2026-12-24T03:33:56+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     }
@@ -1485,7 +1485,8 @@
         "51466752668",
         "51473904046",
         "51483287477",
-        "51492330275"
+        "51492330275",
+        "51501249322"
       ],
       "failedAttempts": [
         {
@@ -1622,10 +1623,15 @@
           "runId": "51492330275",
           "runAttempt": "1",
           "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "51501249322",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
         }
       ],
       "closedAt": null,
-      "lastFailedAt": "2026-12-24T02:35:01+00:00"
+      "lastFailedAt": "2026-12-24T03:33:56+00:00"
     },
     {
       "id": "incident-6635528f7b6199bae45b4d6c9b562a7e19a93f89dc0d396c04c42916b754b553",
