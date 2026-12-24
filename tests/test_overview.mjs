@@ -2459,3 +2459,12 @@ test('model releases show what a model does, not how it was verified',()=>{
  assert.match(page,/GPT Image 3/);assert.match(page,/适合：做实时语音助手/);assert.doesNotMatch(page,/厂商官方发布原文/);
  assert.equal(run('modelReadingSummary(state.modelReleases[1],[])'),'适合做实时语音助手。');
 });
+
+test('a first-seen item says how the feature is packaged, other checking remarks stay hidden',()=>{
+ const {run}=setup({query:'',now:'2026-12-24T08:00:00Z'});
+ const row=(title,note,extra)=>({brand:'LibTV',title,note,kind:'产品 / 功能',observedOn:'2026-12-18',releaseDate:null,sourceUrl:'https://www.libtv.com/',...extra});
+ const app={reviewedObservations:[row('代码成片','模型用自家名字。日期为首次看到的日期，不是上线日。',{packaging:{models:[],scenes:[]}}),row('剪辑器入口','不推定上线日。')]};
+ const html=run("briefSeenRows(followEvents("+JSON.stringify(app)+",{},14,Date.parse('2026-12-24T08:00:00Z')),'新发现').join('')");
+ assert.match(html,/模型用自家名字。/);
+ assert.doesNotMatch(html,/日期为|不推定/);
+});
