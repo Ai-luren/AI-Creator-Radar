@@ -2,38 +2,46 @@ import json
 from pathlib import Path
 import unittest
 
-from scripts.model_source_parsers import release_topic_items
+from scripts.model_source_parsers import latest_release_items
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = next(s for s in json.loads((ROOT / "config/model-sources.json").read_text(encoding="utf-8"))
-              if s["id"] == "topaz-api-releases")
-META = '<meta property="article:published_time" content="2026-12-10T23:48:04+00:00" />'
+              if s["id"] == "topaz-docs-latest")
+DOCS = "https://developer.topazlabs.com/"
+
+
+def sitemap(**days):
+    return "".join(f"<url><loc>{DOCS}{k.replace('_', '-')}</loc><priority>1</priority><lastmod>{v}T19:00:00Z</lastmod></url>"
+                   for k, v in days.items())
+
+
+def section(name, slug, about="is a new model.", prefix=""):
+    return f"### {prefix}**{name}**\n\nVisit the [{name}]({DOCS}{slug}.md) page.\n\n**{name}** {about}\n\n"
 
 
 class TopazReleaseTests(unittest.TestCase):
-    def names(self, body, meta=META):
-        return [(i["title"], i["modelId"], i["publishedAt"][:10]) for i in release_topic_items(meta + body, SOURCE)]
+    def names(self, page, dates):
+        return [(i["title"], i["modelId"], i["publishedAt"][:10], i["url"]) for i in latest_release_items(page, dates, SOURCE)]
 
-    def test_only_models_under_new_models_heading_count(self):
-        body = """<p>Hi</p><li>Starlight 2.7: latest</li><h3>New Models</h3>
-          <p><strong>Starlight 2.7</strong> (<code>sl-2.7</code>)</p><p>Our highest-quality model.</p>
-          <p>Hyperion 3 HDR (hyp-3)</p><p>Faster than Hyperion 2.5.</p>
-          <p>Hyperion 3 Bit-Depth (hbd-1)</p><p>Converts 8-bit video.</p>
-          <h3>Moving to Legacy</h3><p>Starlight Precise 2.6 (slp-2.6)</p>
-          <div itemprop='comment'><h3>New Models</h3><p>Starlight 9</p></div>"""
-        self.assertEqual(self.names(body), [
-            ("Starlight 2.7", "topaz-starlight", "2026-12-10"),
-            ("Hyperion 3 HDR", "topaz-hyperion", "2026-12-10"),
-            ("Hyperion 3 Bit-Depth", "topaz-hyperion", "2026-12-10")])
+    def test_latest_release_models_only_with_earliest_publisher_day(self):
+        page = ("# What's New?\n\n" + section("Starlight 2.7", "sl") + "#### How to Choose\n\nStarlight Mini\n\n"
+                + section("Hyperion 3 HDR", "hdr") + section("Wonder 4", "wonder")
+                + section("Starlight Fast 3", "fast", prefix="Previous Release: "))
+        dates = sitemap(whats_new="2026-12-10", sl="2026-12-10", hdr="2026-12-20", wonder="2026-12-10", fast="2026-10-20")
+        self.assertEqual(self.names(page, dates), [
+            ("Starlight 2.7", "topaz-starlight", "2026-12-10", DOCS + "sl"),
+            ("Hyperion 3 HDR", "topaz-hyperion", "2026-12-10", DOCS + "hdr")])
 
-    def test_dash_form_is_read_and_image_models_are_left_out(self):
-        body = "<h3>New Models</h3><p>Wonder 3 — Upscaling images</p><p>Astra 2 — Creative video upscaling</p><h3>Changelog</h3>"
-        self.assertEqual(self.names(body), [("Astra 2", "topaz-astra", "2026-12-10")])
+    def test_preview_or_undated_model_page_is_not_a_release(self):
+        dates = sitemap(whats_new="2026-12-10", sl="2026-12-10")
+        self.assertEqual(self.names(section("Starlight 3", "sl", "is coming soon to the API."), dates), [])
+        self.assertEqual(self.names(section("Starlight 3", "unknown"), dates), [])
 
-    def test_preview_missing_heading_or_missing_date_is_not_a_release(self):
-        self.assertEqual(self.names("<h3>New Models</h3><p>Starlight 3</p><p>Coming soon to the API.</p>"), [])
-        self.assertEqual(self.names("<p>Starlight 3</p><p>Tips</p>"), [])
-        self.assertEqual(self.names("<h3>New Models</h3><p>Starlight 3</p><p>Ready.</p>", meta=""), [])
+    def test_changed_page_reports_an_error_instead_of_no_news(self):
+        with self.assertRaises(ValueError):
+            latest_release_items("<html>login</html>", sitemap(whats_new="2026-12-10"), SOURCE)
+        with self.assertRaises(ValueError):
+            latest_release_items(section("Starlight 3", "sl"), "", SOURCE)
 
 
 if __name__ == "__main__":

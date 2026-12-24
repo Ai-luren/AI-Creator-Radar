@@ -29,17 +29,6 @@ class ModelStrengthTests(unittest.TestCase):
         with patch.object(m.urllib.request, "urlopen", return_value=io.BytesIO(body)):
             self.assertEqual(m.page_text("https://hy.tencent.com/research/hy-image35"), "Hy Image3.5 正式版发布 今天，我们发布正式版。")
 
-    def test_one_post_with_several_models_gives_each_its_own_text(self):
-        page = ("3 new models! Starlight 2.7, Hyperion 3 HDR. New Models Starlight 2.7 ( sl-2.7 ) Upscales to 4K. "
-                "Hyperion 3 HDR ( hyp-3 ) Converts SDR to HDR. Moving to Legacy Starlight Precise 2.6")
-        rows = [release(id=n, modelName=n, url="https://example.com/post") for n in ("Starlight 2.7", "Hyperion 3 HDR")]
-        got = {r["id"]: r["evidence"] for r in m.candidates(rows, [], {}, TODAY, fetch=lambda url: page)}
-        self.assertIn("Upscales to 4K", got["Starlight 2.7"])
-        self.assertNotIn("SDR", got["Starlight 2.7"])
-        self.assertIn("Converts SDR to HDR", got["Hyperion 3 HDR"])
-        self.assertNotIn("4K", got["Hyperion 3 HDR"])
-        self.assertNotIn("Legacy", got["Hyperion 3 HDR"])
-
     def run_once(self, answer, page=PAGE, rows=None, doc=None):
         doc = doc if doc is not None else {}
         rows = rows or [release()]

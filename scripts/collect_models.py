@@ -91,7 +91,7 @@ try:
         version_document_json_items,
         jsonld_article,
         hunyuan_research_items,
-        release_topic_items,
+        latest_release_items,
         html_page_items,
         zhipu_research_items,
         niji_release_items,
@@ -133,7 +133,7 @@ except ModuleNotFoundError:
         version_document_json_items,
         jsonld_article,
         hunyuan_research_items,
-        release_topic_items,
+        latest_release_items,
         html_page_items,
         zhipu_research_items,
         niji_release_items,
@@ -462,28 +462,6 @@ def apply_recent_model_versions(models: dict, items: list[dict], now: datetime) 
     return changed
 
 
-def release_topic_index_items(page, source):
-    """The newest official release posts of a forum category; each post names its own models."""
-    urls = list(dict.fromkeys(re.findall(source["articlePath"], page)))[:3]
-    if not urls:
-        raise ValueError("Expected release posts in the official listing")
-    items, failures = [], 0
-    for url in urls:
-        url = urljoin(source["url"], url)
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
-            with urllib.request.build_opener(SameHostRedirect()).open(req, timeout=12) as response:
-                raw = response.read(MAX_BYTES + 1)
-        except OSError:
-            failures += 1
-            continue
-        if len(raw) <= MAX_BYTES:
-            items += [{**item, "url": url} for item in release_topic_items(raw.decode("utf-8", errors="replace"), source)]
-    if failures == len(urls):
-        raise ValueError("No release post could be read")
-    return items
-
-
 def fetch_source_once(source: dict, article_cache=None, conditional=None) -> tuple[dict, list[dict], str | None]:
     # conditional is supplied only by the production collector, not independent diagnostics.
     cache = None
@@ -537,8 +515,10 @@ def fetch_source_once(source: dict, article_cache=None, conditional=None) -> tup
                 items = markdown_release_entries(page, source)
             elif source_type == "jsonld-article-index":
                 items = jsonld_article_items(page, source)
-            elif source_type == "release-topic-index":
-                items = release_topic_index_items(page, source)
+            elif source_type == "docs-latest-release":
+                req = urllib.request.Request(source["sitemapUrl"], headers={"User-Agent": USER_AGENT})
+                with urllib.request.urlopen(req, timeout=12) as response:
+                    items = latest_release_items(page, response.read(MAX_BYTES).decode("utf-8", errors="replace"), source)
             elif source_type == "hunyuan-research-json":
                 items = hunyuan_research_items(page, source)
             else:
