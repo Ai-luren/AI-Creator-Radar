@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -319,6 +320,12 @@ def build(today: date) -> dict:
         and (title_agrees(p["title"], u.get("title") or "") or title_agrees(u.get("title") or "", p["title"])) for u in updates)]
     stages = collect_verified_stages(families, today, json.loads((ROOT / "config/chronicle-release-links.json").read_text(encoding="utf-8")).get("modelOnlyStages", []))
     integrations = verified_platform_integrations(families, start, today, stages)
+    # Launches by makers outside the watch list, read from the maker's own page by collect_news_launches.py.
+    launches_path = MODELS.parent / "news-launches.json"
+    launches = json.loads(launches_path.read_text(encoding="utf-8")).get("items", []) if launches_path.exists() else []
+    named = {re.sub(r"[^a-z0-9]", "", str(v.get("name")).lower()) for f in families for v in f.get("versions", [])}
+    launches = [x for x in launches if start.isoformat() <= x["publishedAt"] <= today.isoformat()
+                and re.sub(r"[^a-z0-9]", "", x["modelName"].lower()) not in named]
     return {
         "schema": "model-release-digest/v2",
         "sourceOfTruth": "site/data/models.json",
@@ -330,6 +337,7 @@ def build(today: date) -> dict:
         "items": items,
         "verifiedStages": stages,
         **({"platformIntegrations": integrations} if integrations else {}),
+        **({"newsLaunches": launches} if launches else {}),
         "researchFocus":daily_research_focus(app,today,reviewed_descriptions()),
         "pending": collect_pending(families, updates + recovered, items, today, stages),
     }

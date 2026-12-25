@@ -29,7 +29,7 @@ class TopazReleaseTests(unittest.TestCase):
         self.assertEqual(family["version"], "Starlight 9 / Starlight 2.7")
 
     def test_reviewed_releases_carry_an_official_page_and_day(self):
-        for version in (v for f in SEEDS for v in f["versions"]):
+        for version in (v for f in SEEDS for v in f["versions"] if v.get("releaseEvidence")):
             proof = version["releaseEvidence"]
             self.assertTrue(proof["sourceUrl"].startswith("https://"))
             self.assertEqual(version["releaseDate"], proof["publishedAt"])

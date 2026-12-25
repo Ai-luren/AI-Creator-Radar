@@ -304,17 +304,19 @@ function briefPage(now){
  var block=function(title,meta,inner,view,none){return '<section class="topic-section brief-block"><h2>'+esc(title)+' <small>'+esc(meta)+'</small>'+(view?'<button type="button" class="text-link" data-view="'+view+'">查看全部 →</button>':'')+'</h2>'+(inner||empty(none))+'</section>'};
  var week=followEvents(state.appUpdates,state.modelReleaseData,7,t).filter(function(x){return x.recent&&followBrands.includes(x.brand)&&matches(x.brand+' '+x.name+' '+x.note)});
  // Items without an official date only show when we first saw them, so they never sit under today or yesterday.
- var dated=week.filter(function(x){return !x.observed}),seen=week.filter(function(x){return x.observed}),cd=2,c=dated.filter(function(x){return withinDays(x.day,2,t)});if(!c.length){cd=7;c=dated}
+ var own=function(x){return x.brand==='Renoise'},mine=briefItems(week.filter(function(x){return !x.observed&&own(x)}));
+ var dated=week.filter(function(x){return !x.observed&&!own(x)}),seen=week.filter(function(x){return x.observed}),cd=2,c=dated.filter(function(x){return withinDays(x.day,2,t)});if(!c.length){cd=7;c=dated}
  var items=briefItems(c),groups=briefGroups.map(function(k){var r=items.filter(function(y){return briefGroup(y)===k});return r.length?'<h3 class="bk">'+k+' <small>'+r.length+'</small></h3>'+briefList(r.map(function(y){return briefRow(y,prev)}),4):''}).join('');
  var md=2,f=freshRows(2,t);if(!f.rows.length){md=14;f=freshRows(14,t)}
  var mseen={},models=briefCreativeFirst(f.rows).filter(function(x){return !mseen[x.modelName]&&(mseen[x.modelName]=1)}).map(function(x){var day=chinaDay(x.publishedAt),s=x.strength&&x.strength.bestFor||(/官方发布原文|独立官方来源/.test(x.summary)?'':x.summary);return briefLi(prev&&day>=prev,x.modelName,briefCut((f.also[x.modelName]?'另有 '+f.also[x.modelName].join('、')+'。':'')+String(s||x.vendor+' 的新模型').split(/[。；;]/)[0],44),x.url,day.slice(5)+(x.stage?' · '+releaseStageLabel(x.stage):''))});
  var news=briefNews(t);
- return pageHead('今日速览',chinaDay(t)+' · 竞品、模型、资讯','<span>竞品 '+items.length+' · 模型 '+f.rows.length+' · 资讯 '+news.length+'</span>')
+ return pageHead('今日速览',chinaDay(t)+' · 竞品、模型、资讯','<span>近两天：竞品 '+(cd>2?0:items.length)+' · 模型 '+(md>2?0:f.rows.length)+' · 资讯 '+news.length+'</span>')+sourceAlertLine()
   +briefChanceBlock()
   +briefTogetherBlock(t)
   +briefGapBlock()
   +sceneChanceBlock(t)
   +block('竞品动态',win(cd)+' · 点开看详情',groups,'follow','这几天没有读到竞品官方记录')
+  +(mine.length?block('Renoise 自己','近 7 天',briefList(mine.map(function(y){return briefRow(y,prev,briefGroup(y))}),4)):'')
   +block('模型上新',win(md),briefList(models,6),'fresh','关注名单内这几天没有新模型')
   +followedBlock(t)
   +essaysBlock()

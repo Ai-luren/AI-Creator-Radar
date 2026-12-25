@@ -15,7 +15,8 @@ ROLLING = {
     "juya-daily.json": ["items"], "juya-week.json": ["issues"], "feed-items.json": ["items"],
     "followed-posts.json": ["items"], "essays.json": ["items"], "social-accounts.json": ["posts"],
     "site-entries.json": ["items"], "opportunities.json": ["picks"],
-    "model-releases-30d.json": ["items", "verifiedStages"],
+    "model-releases-30d.json": ["items", "verifiedStages", "newsLaunches"],
+    "app-updates.json": ["sourceAlerts"],
 }
 
 
@@ -30,7 +31,7 @@ def main(data):
         path.write_text(json.dumps(value, ensure_ascii=False), encoding="utf8")
 
     for name, keys in ROLLING.items():
-        edit(name, lambda d: d.update({k: type(d[k])() for k in keys}))
+        edit(name, lambda d: d.update({k: type(d[k])() for k in keys if k in d}))
     edit("aihot-items.json", lambda d: d["page"].update({k: [] for k, v in d["page"].items() if isinstance(v, list)}))
 
     def boards(d):

@@ -2362,7 +2362,7 @@ test('undated model-directory sightings of one brand fold into one row; window l
   {sourceId:'oi',featureName:'Animation Studio',kind:'new-surface',updateType:'product-release',summaryZh:'官方应用页列为最新。',observedAt:'2026-12-17T01:00:00Z'}]};
   state.modelReleases=[{modelName:'Kling 4.5',vendor:'快手',category:'video',publishedAt:'2026-12-10',summary:'长镜头',url:'https://example.com/k'}];state.modelReleaseData={};render()`);
  const out=node('content').innerHTML,seen=out.slice(out.indexOf('官网上新看到的'));
- assert.match(seen,/官网上新看到的 <small>2 条/);assert.match(seen,/<b>OiiOii<\/b><span>官网列出 2 个模型<\/span>/);assert.match(seen,/<p>Kling 4\.5、Magi 2<\/p>/);
+ assert.match(seen,/官网上新看到的 <small>2 条/);assert.match(seen,/<b>OiiOii<\/b><span>官网列出 Kling 4\.5、Magi 2<\/span>/);assert.match(seen,/<p>Kling 4\.5、Magi 2<\/p>/);
  assert.match(seen,/Animation Studio/,'evidence wording never becomes the headline');assert.doesNotMatch(seen,/>官方应用页列为最新/);
  assert.match(out,/模型上新 <small>今天和昨天没有新的，下面是近 14 天的/);
 });
@@ -2504,4 +2504,20 @@ test('official videos on the product updates page show their own date',async()=>
  const {run,node}=setup({query:'?view=today&status=apps',now:'2026-12-25T04:00:00Z'});await run('loadAllForTests()');
  run('state.appUpdates='+JSON.stringify({sources:[{id:'pika-youtube',vendor:'Pika',url:'https://www.youtube.com/@pika'}],events:[{sourceId:'pika-youtube',claimType:'first-party-product-video',featureName:'Muse 2 on Pika',videoPublishedAt:'2026-12-18T19:55:00Z',observedAt:'2026-12-24T01:00:00Z',sourceUrl:'https://www.youtube.com/watch?v=x'}]})+';render()');
  const out=node('content').innerHTML;assert.match(out,/官方视频发布于 2026-12-19/);assert.doesNotMatch(out,/undefined|暂无可靠/);
+});
+
+test('Renoise updates sit apart from competitors, and a quiet source is named on the brief',async()=>{
+ const {run,node}=setup({query:'?view=brief',now:'2030-05-20T04:00:00Z'});await run('loadAllForTests()');
+ const e=(sourceId,name,day)=>({id:sourceId+day,sourceId,claimType:'first-party-product-changelog',updateType:'product-feature',featureName:name,summaryZh:name+'。',publisherCalendarDay:day,sourceUrl:'https://example.com/'+sourceId});
+ run('state.modelReleaseData={items:[],verifiedStages:[],newsLaunches:[{modelName:"Lumo 3",vendor:"Acme",category:"3d",publishedAt:"2030-05-19",url:"https://www.acme.com/lumo",summary:"Acme 发布 3D 模型 Lumo 3"}]};state.modelReleases=[]');
+ run('state.appUpdates='+JSON.stringify({sources:[{id:'renoise-plugin-releases',vendor:'Renoise'}],events:[e('renoise-plugin-releases','插件支持新流程','2030-05-19')],sourceAlerts:[{name:'某资讯源',lastSuccessAt:'2030-05-15T02:00:00Z'}]})+';render()');
+ const out=node('content').innerHTML;
+ assert.match(out,/近两天：竞品 0 · 模型 1 · /);assert.match(out,/来源自检：某资讯源（05-15 起）/);assert.match(out,/<b>Lumo 3<\/b>/);
+ const own=out.indexOf('<h2>Renoise 自己');assert.ok(own>out.indexOf('<h2>竞品动态'));assert.match(out.slice(own),/插件支持新流程/);
+ run('state.appUpdates.sourceAlerts=[];render()');assert.doesNotMatch(node('content').innerHTML,/来源自检/);
+});
+
+test('a brand with many listed models names the first ones',()=>{
+ const {run}=setup({now:'2030-05-20T04:00:00Z'});
+ assert.equal(run("seenModels(['A 1','B 2','C 3','D 4'].map(name=>({name})))"),'官网列出 A 1、B 2、C 3 等 4 个模型');
 });

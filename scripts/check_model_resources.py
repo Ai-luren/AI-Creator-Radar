@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import http.client
 import json
-import socket
 import tempfile
 import urllib.error
 import urllib.request
@@ -51,7 +51,8 @@ def _fetch_status(url: str, method: str = "HEAD") -> tuple[int | None, str, str]
             return response.status, response.geturl(), ""
     except urllib.error.HTTPError as exc:
         return exc.code, exc.geturl(), ""
-    except (urllib.error.URLError, TimeoutError, socket.timeout, ValueError) as exc:
+    # One odd reply (say, more than 100 headers) marks that link unknown; it must not stop the whole check.
+    except (OSError, http.client.HTTPException, ValueError) as exc:
         return None, url, type(exc).__name__
 
 

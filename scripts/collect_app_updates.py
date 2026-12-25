@@ -493,7 +493,8 @@ def parse_product_discovery_feed(raw,source,now):
     if b"<!doctype" in raw.lower() or b"<!entity" in raw.lower():
         raise ValueError("Unexpected feed document declaration")
     try:
-        root=ET.fromstring(raw)
+        # Feeds that cut an excerpt mid-character, or carry control characters, are otherwise fine to read.
+        root=ET.fromstring(re.sub("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]","",raw.decode("utf-8","replace")).encode())
     except ET.ParseError as exc:
         raise ValueError("Invalid RSS XML") from exc
     if source.get("id")=="tapnow-bilibili":
@@ -809,6 +810,29 @@ def refresh_platform_coverage(config, result, data_dir, now):
             "competitorGapDiagnostics":competitor_gap_diagnostics(config,result,now)}
 
 
+BATCH_NAMES={"models-batch":"模型官方来源","recovery-batch":"漏收补查","resources-batch":"教程与案例","maintenance-batch":"教程和资料的链接检查",
+             "aihot-selected":"AIHOT 资讯","aipick-selected":"AIPick 资讯","aihot-daily":"AIHOT 日报","juya-daily":"橘鸦日报"}
+
+
+def source_alerts(config,result,health,monitor,now,days=3):
+    """Sources that used to work and have not been read for days, so a silent stop shows on the page.
+
+    Retired sources are left out; so are ones that never worked, which are a setup question."""
+    retired={s["id"] for s in config.get("sources",[]) if s.get("retiredReason")}
+    seen=[(s.get("name"),s.get("lastSuccessAt")) for s in result.get("sources",[]) if s.get("id") not in retired and s.get("status")=="probe-unavailable"]
+    seen+=[(s.get("name"),s.get("lastSuccessAt")) for s in monitor.get("sources",[]) if s.get("active") and s.get("error")]
+    seen+=[(BATCH_NAMES.get(k,k),r.get("lastSuccessAt")) for k,r in health.get("sources",{}).items() if r.get("consecutiveFailures")]
+    rows=[]
+    for name,last in seen:
+        try:
+            quiet=now-datetime.fromisoformat(str(last).replace("Z","+00:00"))
+        except (ValueError,TypeError):
+            continue
+        if quiet>=timedelta(days=days):
+            rows.append({"name":name,"lastSuccessAt":last})
+    return sorted(rows,key=lambda r:(r["lastSuccessAt"],r["name"]))
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--dry-run",action="store_true")
@@ -832,6 +856,12 @@ def main():
         releases=[*digest.get("items",[]),*official_watch_leads(digest.get("pending",[]),now,intake)]
         result=collect(config,previous,datetime.now(timezone.utc),releases=releases,snapshots=read_selected_snapshots(ROOT/"site/data"),summary_queue=queue)
     result=refresh_platform_coverage(config,result,ROOT/"site/data",datetime.now(timezone.utc))
+    if a.coverage_only:
+        # Runs after collection_health.py, so this run's outcome counts.
+        states=[read(path) if path.exists() else {} for path in (ROOT/"site/data/collection-health.json",ROOT/"site/data/model-monitor-status.json")]
+        result["sourceAlerts"]=source_alerts(config,result,*states,datetime.now(timezone.utc))
+        for row in result["sourceAlerts"]:
+            print("::warning::Source not read since "+row["lastSuccessAt"]+": "+row["name"])
     print("Platform coverage:",json.dumps(result["platformCoverage"],ensure_ascii=False))
     if not a.coverage_only:
         print("App updates:",json.dumps(result["summary"],ensure_ascii=False))
