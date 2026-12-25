@@ -571,7 +571,15 @@ def open_with_retry(opener,req,attempts=4,pause=1.5):
             time.sleep(pause)
 
 
-def app_probe_retry_at(exc, now, count):
+def circuit_length(last_success, now):
+    """A source that worked in the last two weeks is tried daily; only a long-dead page waits a week.
+
+    Two hiccups within hours used to silence a working source for seven days."""
+    last=parse_stamp(last_success)
+    return timedelta(days=1 if last and now-last<=timedelta(days=14) else 7)
+
+
+def app_probe_retry_at(exc, now, count, last_success=None):
     if flaky_youtube(exc) and "www.youtube.com" in str(getattr(exc,"filename","") or ""):
         return (now+timedelta(hours=1)).isoformat()
     delay=timedelta(minutes=min(720,60*2**min(count-1,3)))
@@ -585,9 +593,9 @@ def app_probe_retry_at(exc, now, count):
         if str(reset).isdigit() and headers.get("X-RateLimit-Remaining")=="0":
             delay=max(delay,datetime.fromtimestamp(int(reset),timezone.utc)-now+timedelta(minutes=1))
     # Repeated inaccessible/changed pages are not a critical path. A second
-    # failure opens a seven-day circuit rather than spending every run on it.
+    # failure opens a circuit rather than spending every run on it.
     if count>=2:
-        delay=max(delay,timedelta(days=7))
+        delay=max(delay,circuit_length(last_success,now))
     elif isinstance(exc,urllib.error.HTTPError) and exc.code==403 and (exc.headers or {}).get("X-RateLimit-Remaining")!="0":
         delay=max(delay,timedelta(days=1))
     return (now+delay).isoformat()
@@ -747,7 +755,10 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                 spec["id"] in OFFICIAL_VIDEO_CHANNELS and flaky_youtube(old.get("error"))):
             last_failure=parse_stamp(old.get("checkedAt"))
             if last_failure:
-                next_at=max(next_at or now,last_failure+timedelta(days=7))
+                circuit=circuit_length(old.get("lastSuccessAt"),now)
+                # Our own parsing trouble has no server-set wait to respect, so an older, longer wait gives way.
+                ours=circuit<timedelta(days=7) and not str(old.get("error")).startswith("HTTPError")
+                next_at=last_failure+circuit if ours else max(next_at or now,last_failure+circuit)
                 row["nextAttemptAt"]=next_at.isoformat()
                 if next_at>now:
                     row["skipReason"]="source-circuit-open"
@@ -763,7 +774,7 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
             count=int(old.get("consecutiveFailures",0))+1
             sources.append({**row,"entries":entries,"checkedAt":stamp,"lastSuccessAt":old.get("lastSuccessAt"),
                             "status":"probe-unavailable","error":f"{type(exc).__name__}: {str(exc)[:160]}","deferred":False,
-                            "consecutiveFailures":count,"nextAttemptAt":app_probe_retry_at(exc,now,count)})
+                            "consecutiveFailures":count,"nextAttemptAt":app_probe_retry_at(exc,now,count,old.get("lastSuccessAt"))})
             continue
         merged,surface_version,candidates=merge_source_observations(spec,old,entries,fresh,events,now)
         if spec.get("type")=="product-surface":
