@@ -115,7 +115,9 @@ def audit(families, topics, config):
                     or milestone.get("datePrecision") != ("month" if len(event.get("date", "")) == 7 else "day")
                     or milestone.get("stage") not in {"release", "early-access", "general-availability", "api-availability", "preview", "alpha", "announcement", "official-introduction", "development-milestone", "documented-availability", "model-update"}):
                 errors.append(f"Invalid historical milestone: {key} / {aid}")
-    if set(model_only)-model_only_seen:
+    # A family declared in the seeds joins models.json on the next collection run.
+    declared = {s.get("chronicleAuditId") for f in read("config/model-family-seeds.json") for v in f.get("versions", []) for s in v.get("historicalMilestones", [])}
+    if set(model_only)-model_only_seen-declared:
         errors.append("Unreferenced model-only reviewed stage")
     seen = set()
     for link in config["links"]:
