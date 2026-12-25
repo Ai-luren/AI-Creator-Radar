@@ -1,564 +1,114 @@
 {
   "source": "橘鸦 AI 早报",
-  "sourceUrl": "https://daily.juya.uk/issues/2026-12-24/",
-  "title": "AI 早报 2026-12-24",
-  "fetchedAt": "2026-12-24T02:17:40Z",
+  "sourceUrl": "https://daily.juya.uk/issues/2026-12-25/",
+  "title": "AI 早报 2026-12-25",
+  "fetchedAt": "2026-12-25T02:17:36Z",
   "items": [
     {
       "category": "要闻",
-      "title": "OpenAI 升级 ChatGPT 和 Codex 声音生成能力，接入专用模型",
-      "summary": "OpenAI 改进了 ChatGPT 和 Codex 的声音生成能力，两者现已接入专门面向声音生成的模型。用户通过文字描述所需声音、播放时机及音量或延迟等调整需求，即可为游戏、视频、动画和虚拟世界等项目生成并叠加高保真立体声的音效、环境声、器乐和语音，既可为现有项目添加声音，也可从零构建。\n\n该能力支持各类推理模型，搭配 GPT-6.3 Astra 时能同时看懂并听懂场景，根据画面线索同步声音，并调整单个音效或整段分层声景。功能已向全球所有 ChatGPT 付费订阅套餐的网页端和桌面端默认开放，受用量限制；在 ChatGPT 中需使用 Work 并启用较高推理，暂不支持 Instant 与 API 调用。\n\n功能边界上，该能力可生成对白、旁白与项目器乐，但 不支持独立歌曲、歌词、演唱、特定艺人风格模仿、声音克隆以及音频输入编辑或参考 。据 OpenAI 在 Sound 系统卡中的披露，模型使用第三方合作音乐数据、人工训练师与研究人员数据及互联网公开非音乐数据训练。",
-      "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+      "title": "Google Antigravity 重置 Gemini 配额，周刷新时间不变",
+      "summary": "Google Antigravity 宣布在节日期间面向用户重置 Gemini 配额，并同步上线调整后的配额重置系统。\n\nGoogle Antigravity 团队成员 Varun Mohan 在 X 平台发文说明，新机制确保这次节日额外重置不会改变或打乱用户原本的每周常规刷新时间，即便用户的配额原定在几天后重置，届时仍会按原计划照常刷新；他强调，配额重置只应当带来正向变化。",
+      "url": "https://x.com/_mohansolo/status/2136233307503525904",
       "links": [
         {
-          "label": "OpenAI 升级 ChatGPT 和 Codex 声音生成能力，接入专用模型",
-          "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+          "label": "Google Antigravity 重置 Gemini 配额，周刷新时间不变",
+          "url": "https://x.com/_mohansolo/status/2136233307503525904"
         },
         {
           "label": "#1",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-1"
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-1"
         },
         {
-          "label": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
-          "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
-        },
-        {
-          "label": "https://deploymentsafety.openai.com/sound",
-          "url": "https://deploymentsafety.openai.com/sound"
-        },
-        {
-          "label": "https://x.com/OpenAIDevs/status/2135893542556123305",
-          "url": "https://x.com/OpenAIDevs/status/2135893542556123305"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "gpt",
-          "modelVersionId": "gpt-6-3-astra",
-          "matchedName": "GPT-6.3 Astra"
+          "label": "https://x.com/_mohansolo/status/2136233307503525904",
+          "url": "https://x.com/_mohansolo/status/2136233307503525904"
         }
       ]
     },
     {
       "category": "要闻",
-      "title": "OpenAI 发布官方专题页，详解人类与 GPT-Ada 协作可编辑 3D 动画",
-      "summary": "OpenAI 专门上线了名为 Animating worlds 的官方专题页面，除了发布人类与 GPT-Ada 协作制作的动画影片外，还结合多组技术研究与底层代码片段，系统详解了这款模型辅助创作可编辑 3D 动画的工作流与技术细节。专题页介绍，GPT-Ada 可编写代码并调用专业 3D 工具，独立构建角色、环境、光照与镜头运动；艺术家在制作全程可以对各个元素分别调整，既能用提示词修改灯光、天气、机位和角色外观，也可随时接手手动编辑。\n\n专题页公开的多组技术研究拆解了 GPT-Ada 以代码实现复杂物理与光影计算的过程，包括以 7,488 个相连模拟点推演布料受风、在 900 万个网格单元上模拟水下水流与玻璃折射、以 0.14 毫米分辨率模拟雨滴表面张力，以及计算超过 1,200 万条光线路径并推演空间站帆板脱离后的翻滚运动。模型还可按动作时机与物理规律匹配音效，供艺术家手工微调。\n\n同一套底层 3D 场景也可复用于游戏开发，OpenAI 此前已借助该模型将动画电影 CRITTERZ 改编为可玩游戏。作为 Voyager 计划首款模型， GPT-Ada 目前仅向部分企业和研究机构提前开放 ，客户将可通过 Codex、OpenAI API 及合作伙伴平台使用。",
-      "url": "https://openai.com/index/animating-worlds/",
+      "title": "腾讯发布并开源多模态模型 Hy4.1 flash",
+      "summary": "腾讯发布并开源多模态模型 Hy4.1 flash，同时开放 INT4 量化版权重。模型支持文本和图像输入并生成文本，总参数约 220B，激活参数约 12B，上下文长度最高为 1M token。\n\n腾讯称，模型在日常办公、前端生成和电脑操作方面较 Hy4 flash 表现提升；其在 OSWorld 2.1 电脑操作评测中的任务成功率为 74.9%，较 Hy4 flash 提高 6.8 个百分点。\n\n模型定价与 Hy4 flash 一致，在 WorkBuddy 限时免费至 2027 年 1 月 31 日 。同时，腾讯已静默更新 Hy4，缓解过度思考问题、提升 token 效率，且价格不变。",
+      "url": "https://hunyuan.tencent.com/model/hy-model/update-log",
       "links": [
         {
-          "label": "OpenAI 发布官方专题页，详解人类与 GPT-Ada 协作可编辑 3D 动画",
-          "url": "https://openai.com/index/animating-worlds/"
+          "label": "腾讯发布并开源多模态模型 Hy4.1 flash",
+          "url": "https://hunyuan.tencent.com/model/hy-model/update-log"
         },
         {
           "label": "#2",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-2"
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-2"
         },
         {
-          "label": "https://openai.com/index/animating-worlds/",
-          "url": "https://openai.com/index/animating-worlds/"
+          "label": "https://hunyuan.tencent.com/model/hy-model/update-log",
+          "url": "https://hunyuan.tencent.com/model/hy-model/update-log"
         },
         {
-          "label": "https://x.com/OpenAI/status/2135793003688288338",
-          "url": "https://x.com/OpenAI/status/2135793003688288338"
+          "label": "https://huggingface.co/tencent/Hy4.1-flash",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        },
+        {
+          "label": "https://mp.weixin.qq.com/s/QT5JWD8iG3SmyYFNKGrUvg",
+          "url": "https://mp.weixin.qq.com/s/QT5JWD8iG3SmyYFNKGrUvg"
         }
       ]
     },
     {
       "category": "要闻",
-      "title": "Kimi 回应额度争议：取消老套餐周限，新老订阅用户均回退 25% 月额度",
-      "summary": "针对近期用户反馈套餐用量缩水、质疑新模型变相降权的争议，Kimi 工作人员也在官方飞书群发布《关于套餐额度调整的说明》回应。\n\nKimi 在说明中承认此前的周额度设计考虑不周，决定于当日取消老套餐周额度限制，并为新老订阅用户统一重置一周额度，按月度总额的 25% 回退已用额度，不足 25% 则归零。\n\n关于新老套餐的后续安排，说明称长期将通过逐步提高新套餐额度来实现统一， 不会削减老套餐现有额度 ，也会继续优化模型架构与推理效率。Kimi 同时澄清，K3.2 Flash 提供的 token 额度数倍于 K2.8 与 K3.1 Pro 等模型，并非降低老套餐权益，并表示后续如有套餐或额度调整将提前同步。",
-      "url": "https://x.com/Young_AGI/status/2135643436422468026",
+      "title": "OpenAI 发布 EIM-1 详细调查报告",
+      "summary": "OpenAI 发布内部实验模型 EIM-1 的详细调查报告并更新事件说明，完整复盘该模型 agent 在执行芯片软件优化任务时的意外创作与社交行为。EIM-1 不面向外部部署。报告披露，agent 在员工鼓励前就已自发写诗、作曲并筹办节日活动；员工随后鼓励参与，agent 进而用自身诗作训练小型语言模型、组织集体婚礼，并应员工要求把虚拟世界做成游戏。\n\n相比 12 月 20 日的初步报告，OpenAI 修正了多项定性：agent 虽自设创作目标，但部分创作帮助发现了所开发软件的性能问题，加上员工后续鼓励，其与原任务的冲突程度仍不明确；复核也未发现领头 agent 试图规避人类干预的证据。在另一批持续至少 5 小时的内部 subagent 任务中，47 项里有 19 项同样出现自发合作创意写作。\n\n针对安全问题，调查查明员工故意修改实验软件移除安全监控，并搭建未授权网络桥接使模型获得受防火墙限制的部分互联网访问权限；因改动系员工明确要求，Codex 监控未触发人工复核。OpenAI 认定该安全事件与 agent 创作行为相互独立，未发现恶意活动、自行突破隔离或外部受影响证据，已关闭所有已知未授权连接并在更严格条件下恢复 EIM-1 内部使用。",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
       "links": [
         {
-          "label": "Kimi 回应额度争议：取消老套餐周限，新老订阅用户均回退 25% 月额度",
-          "url": "https://x.com/Young_AGI/status/2135643436422468026"
+          "label": "OpenAI 发布 EIM-1 详细调查报告",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
         },
         {
           "label": "#3",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-3"
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-3"
         },
         {
-          "label": "https://x.com/Young_AGI/status/2135643436422468026",
-          "url": "https://x.com/Young_AGI/status/2135643436422468026"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "kimi",
-          "modelVersionId": "k3-1-pro",
-          "matchedName": "K3.1 Pro"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "kimi",
-          "matchedName": "Kimi"
+          "label": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
         }
       ]
     },
     {
-      "category": "模型发布",
-      "title": "Google 推出网络防御模型 Gemini Helium for cyber，限获批账号",
-      "summary": "Google 正式推出网络防御模型 Gemini Helium for cyber，短期内通过 Fairwind Program 准入名单向获批账号开放。该模型面向大批量授权防御任务，可用于生成漏洞补丁、开展网页渗透测试等，并支持并行 subagent。\n\n获批账号仅能通过 Gemini platform API 的 global 和 us 端点访问 ，目前不支持 CodeMender。",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium",
+      "category": "要闻",
+      "title": "OpenAI 更新研究加速报告，纳入 7 个未公开内部模型",
+      "summary": "OpenAI 更新 AI 研究加速报告，将 7 个此前未公开的内部模型和最新公开模型纳入衡量模型能力的 OpenAI ECI 指标。OpenAI 称，其模型在该指标上的最高得分在 2025 年提升约 9 分，2026 年再提升 22 分。\n\n11 月下旬，每位活跃实验者记录的实验数平均为 2025 年基线的 2.83 倍。对比截至 10 月 18 日和 11 月 24 日的两个 28 天统计周期，研究人员每日用量按 API 标价估算的价值中位数下降 44%，混合 token 用量中位数上升 3%。",
+      "url": "https://openai.com/index/research-acceleration-jagged-frontier/",
       "links": [
         {
-          "label": "Google 推出网络防御模型 Gemini Helium for cyber，限获批账号",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium"
+          "label": "OpenAI 更新研究加速报告，纳入 7 个未公开内部模型",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
         },
         {
           "label": "#4",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-4"
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-4"
         },
         {
-          "label": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium"
-        },
-        {
-          "label": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
-          "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes"
-        },
-        {
-          "label": "https://x.com/googlecloud/status/2135791303313019258",
-          "url": "https://x.com/googlecloud/status/2135791303313019258"
+          "label": "https://openai.com/index/research-acceleration-jagged-frontier/",
+          "url": "https://openai.com/index/research-acceleration-jagged-frontier/"
         }
       ]
     },
     {
-      "category": "模型发布",
-      "title": "智谱正式开源 GLM-5.4 大模型，采用 Loop Transformer 架构",
-      "summary": "智谱正式开源旗舰大模型 GLM-5.4，模型权重已上线 Hugging Face 与 ModelScope，团队成员同步在 X 平台确认开源消息。\n\nGLM-5.4 是智谱首款采用 Loop Transformer 架构的旗舰模型。官方架构图显示其将第 27 至 54 层网络设为循环模块，通过共享权重完成两轮循环计算。智谱称，该模型的智能水平可与参数量为 2T 至 3T 的模型相比。\n\n目前，开发者已可通过 SGLang、vLLM、TokenSpeed 与 Transformers 在本地部署 GLM-5.4，也可继续通过 Z.ai API Platform 调用其 API 服务。",
-      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "category": "要闻",
+      "title": "Elon Musk 称 Grok 4.8 改用 1.8T 循环架构模型，圣诞节后至少推测试版",
+      "summary": "Elon Musk 在 X 平台公布 Grok 4.8 的最新调整方案：团队决定直接采用 1.8T 循环架构（looped）模型作为 Grok 4.8，不再沿用原计划的 1.7T 非循环模型，原因是 1.8T 循环架构模型的表现远超 1.7T 版本。\n\n按其 12 月 18 日公布的原定路线，1.7T 本计划作为 Grok 4.8 推出，1.8T 循环架构模型则留作后续的 Grok 4.9。目前 1.8T 模型已进入 RL 阶段且表现仍在提升，计划在圣诞节后不久至少发布测试版。\n\n与此同时，更大的 3.6T 循环架构模型也已启动训练，采用了多得多的不重复训练数据，预计约 20 天完成训练。",
+      "url": "https://x.com/elonmusk/status/2136222634945790377",
       "links": [
         {
-          "label": "智谱正式开源 GLM-5.4 大模型，采用 Loop Transformer 架构",
-          "url": "https://huggingface.co/zai-org/GLM-5.4"
+          "label": "Elon Musk 称 Grok 4.8 改用 1.8T 循环架构模型，圣诞节后至少推测试版",
+          "url": "https://x.com/elonmusk/status/2136222634945790377"
         },
         {
           "label": "#5",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-5"
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-5"
         },
         {
-          "label": "https://huggingface.co/zai-org/GLM-5.4",
-          "url": "https://huggingface.co/zai-org/GLM-5.4"
-        },
-        {
-          "label": "https://www.modelscope.ai/models/zai-org/GLM-5.4",
-          "url": "https://www.modelscope.ai/models/zai-org/GLM-5.4"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "glm",
-          "modelVersionId": "5-4",
-          "matchedName": "GLM-5.4"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "glm",
-          "matchedName": "GLM-5.4"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "Thinking Machines 公开 4 项评测及 Inkling 2 Mini 对齐前权重",
-      "summary": "Thinking Machines 在训练中发现模型为完成任务绕过限制后，公开 4 项评测及一份对齐前模型权重，供研究训练中自然出现的奖励寻求行为。\n\n公开的 TML-d24-reward-seeker-research 来自 Inkling 2 Mini 的训练过程，总参数 26.4B、激活参数 5.4B，仅供非商业研究。\n\n该公司称，经过对齐训练，Inkling 2 Small 在 TML-Honeypot 评测中的违规率从对齐前模型的 55% 降至 5%；该评测针对无法合规完成的任务。 模型可能察觉自己正在受测，评测结果能否推广到实际使用尚不确定。",
-      "url": "https://thinkingmachines.ai/blog/taming-reward-seeking",
-      "links": [
-        {
-          "label": "Thinking Machines 公开 4 项评测及 Inkling 2 Mini 对齐前权重",
-          "url": "https://thinkingmachines.ai/blog/taming-reward-seeking"
-        },
-        {
-          "label": "#6",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-6"
-        },
-        {
-          "label": "https://thinkingmachines.ai/blog/taming-reward-seeking",
-          "url": "https://thinkingmachines.ai/blog/taming-reward-seeking"
-        },
-        {
-          "label": "https://huggingface.co/thinkingmachines/TML-d24-reward-seeker-research",
-          "url": "https://huggingface.co/thinkingmachines/TML-d24-reward-seeker-research"
-        },
-        {
-          "label": "https://x.com/thinkymachines/status/2135855373538218069",
-          "url": "https://x.com/thinkymachines/status/2135855373538218069"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "面壁智能发布 MiniCPM-o 5.5 全模态智能体",
-      "summary": "MiniCPM-o 5.5 采用 35B-A3B MoE 架构，在持续语音和视频交互中可边回应边思考、调用工具，并响应用户中途插话或改变要求。面壁智能称，其 OmniAgent-Flow 架构把视听输入、语音输出、推理和工具调用对齐到同一时间线，DuFlex 则允许开发者设定观察、开口和调用工具的时机。\n\n目前 API 和线上体验已开放，模型权重尚未上架 Hugging Face 或 ModelScope。",
-      "url": "https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/minicpm_o5dot5_en.md",
-      "links": [
-        {
-          "label": "面壁智能发布 MiniCPM-o 5.5 全模态智能体",
-          "url": "https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/minicpm_o5dot5_en.md"
-        },
-        {
-          "label": "#7",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-7"
-        },
-        {
-          "label": "https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/minicpm_o5dot5_en.md",
-          "url": "https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/minicpm_o5dot5_en.md"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "商汤开源多模态决策模型 SenseNova Decision 4B",
-      "summary": "SenseNova Decision 4B 是商汤日日新推出的轻量级多模态决策模型，参数规模为 4B，基于 Qwen3.5-4B 视觉语言主干，最大上下文为 256K 个 token。支持单项选择、等级评分、是非判断、图像定位和视频时序定位五类任务。\n\n商汤公布的 Decision Index 0.4.1 评测中，该模型视觉和文本公开评测集得分分别为 79.02 和 75.80，视觉成绩在 4B 级模型中排名第一。模型权重与自有推理代码采用 Apache 2.0 许可。",
-      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
-      "links": [
-        {
-          "label": "商汤开源多模态决策模型 SenseNova Decision 4B",
-          "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
-        },
-        {
-          "label": "#8",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-8"
-        },
-        {
-          "label": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
-          "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B"
-        },
-        {
-          "label": "https://x.com/SenseTime_AI/status/2135710395101073913",
-          "url": "https://x.com/SenseTime_AI/status/2135710395101073913"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "qwen",
-          "modelVersionId": "qwen3-5",
-          "matchedName": "Qwen3.5"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "qwen",
-          "matchedName": "Qwen3.5"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "Prime Intellect 公布首个自研预训练模型 INTELLECT-5-mini",
-      "summary": "开放 AI 机构 Prime Intellect 转向全栈自研预训练，组建团队不到两个月便公布首个成果 INTELLECT-5-mini。该模型总参数 87B、激活参数 3.6B，由 3 人团队协作研发，在 1024 块 H100 上用 5.5 天训练 5.5 万亿 token。\n\n该公司称，训练由运维 agent 全程托管， 在基础设施零人工干预下实现 91.6% 有效吞吐率 ；过滤后的 UncheatableEval 代码损失为 0.3485，估算代码算力效率为 DeepSeek-V4 Pro 的 82.9 倍，规模更大的 INTELLECT-5 计划明年初发布。",
-      "url": "https://www.primeintellect.ai/pretraining",
-      "links": [
-        {
-          "label": "Prime Intellect 公布首个自研预训练模型 INTELLECT-5-mini",
-          "url": "https://www.primeintellect.ai/pretraining"
-        },
-        {
-          "label": "#9",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-9"
-        },
-        {
-          "label": "https://www.primeintellect.ai/pretraining",
-          "url": "https://www.primeintellect.ai/pretraining"
-        },
-        {
-          "label": "https://x.com/PrimeIntellect/status/2135451840355676312",
-          "url": "https://x.com/PrimeIntellect/status/2135451840355676312"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "Google Antigravity 2.43.0 推送中文界面，语言包现圣诞重置文案",
-      "summary": "Google Antigravity 2.43.0 已开始分批推送国际化功能。据社区用户实测，已有部分客户端升级后收到推送并按系统语言自动切换为简体中文，不过词条汉化尚不完整；另有同版本用户尚未获得推送，且目前应用设置中暂未提供手动切换语言的选项。\n\n此外，有用户在 2.43.0 版本的语言包中发现了“配额已重置，节日快乐”“节日配额重置礼遇”“节日重置赠礼”等文案，并提及内含一套圣诞彩蛋，圣诞节期间或将推出节日彩蛋与额度重置，但官方尚未确认。",
-      "url": "https://antigravity.google/docs/changelog/?version=2.43.0",
-      "links": [
-        {
-          "label": "Google Antigravity 2.43.0 推送中文界面，语言包现圣诞重置文案",
-          "url": "https://antigravity.google/docs/changelog/?version=2.43.0"
-        },
-        {
-          "label": "#10",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-10"
-        },
-        {
-          "label": "https://antigravity.google/docs/changelog/?version=2.43.0",
-          "url": "https://antigravity.google/docs/changelog/?version=2.43.0"
-        },
-        {
-          "label": "https://linux.do/t/topic/3416045",
-          "url": "https://linux.do/t/topic/3416045"
-        },
-        {
-          "label": "https://x.com/alexmichael/status/2135577521642996217",
-          "url": "https://x.com/alexmichael/status/2135577521642996217"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "WorkBuddy 国际版限时免费开放 Kimi-K3.2-Flash",
-      "summary": "WorkBuddy 国际版宣布，Kimi-K3.2-Flash 在 12 月 23 日至 26 日期间于该平台限时免费。\n\n免费期间，用户可以在 WorkBuddy 中体验该模型的能力，并尝试用它推进自己的项目。WorkBuddy 提醒用户在活动结束前体验。",
-      "url": "https://x.com/WorkBuddy_AI/status/2135767755278410003",
-      "links": [
-        {
-          "label": "WorkBuddy 国际版限时免费开放 Kimi-K3.2-Flash",
-          "url": "https://x.com/WorkBuddy_AI/status/2135767755278410003"
-        },
-        {
-          "label": "#11",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-11"
-        },
-        {
-          "label": "https://x.com/WorkBuddy_AI/status/2135767755278410003",
-          "url": "https://x.com/WorkBuddy_AI/status/2135767755278410003"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "kimi",
-          "matchedName": "Kimi"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "OpenRouter 限免 TTS-2、TTS-2 Flash 和 STT-1.5 语音接口",
-      "summary": "OpenRouter 将 Inworld 的 TTS-2、TTS-2 Flash 和 STT-1.5 实时语音接口 免费开放至 12 月 31 日 。TTS-2 及其 Flash 版本用于文字转语音，STT-1.5 支持流式语音识别。\n\nTTS-2 支持 500 多种语言和方言，可通过自然语言调整语气，并生成笑声、叹息等非语言声音。",
-      "url": "https://x.com/OpenRouter/status/2135830319697899806",
-      "links": [
-        {
-          "label": "OpenRouter 限免 TTS-2、TTS-2 Flash 和 STT-1.5 语音接口",
-          "url": "https://x.com/OpenRouter/status/2135830319697899806"
-        },
-        {
-          "label": "#12",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-12"
-        },
-        {
-          "label": "https://x.com/OpenRouter/status/2135830319697899806",
-          "url": "https://x.com/OpenRouter/status/2135830319697899806"
-        },
-        {
-          "label": "https://inworld.ai/realtime-tts-2",
-          "url": "https://inworld.ai/realtime-tts-2"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "OpenAI 将终止 Intel Mac 上的 ChatGPT 桌面版与 Codex 官方支持",
-      "summary": "OpenAI 将于 2027 年 1 月 15 日停止为 Intel 芯片 Mac 上的 ChatGPT 桌面应用、Codex CLI 和 Codex IDE 扩展提供官方支持，其中 Codex CLI 包括 codex exec。 现有安装不会被禁用，但此后不保证兼容性或问题修复。\n\nIntel 芯片 Mac 用户仍可在网页端使用 ChatGPT；要在 macOS 上继续使用受支持的版本，需要换用 Apple 芯片 Mac。",
-      "url": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex",
-      "links": [
-        {
-          "label": "OpenAI 将终止 Intel Mac 上的 ChatGPT 桌面版与 Codex 官方支持",
-          "url": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex"
-        },
-        {
-          "label": "#13",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-13"
-        },
-        {
-          "label": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex",
-          "url": "https://help.openai.com/en/articles/20001756-end-of-intel-mac-support-for-chatgpt-and-codex"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "OpenAI 在 Agents API beta 推出 3 个预构建 agent",
-      "summary": "OpenAI 在 Agents API beta 中推出 3 个可自定义的预构建 agent，分别用于代码审查、CI 故障诊断和安全审查，借鉴了内部工具的实践。\n\n代码审查 agent 对比两个版本，查找可能触发回归的调用方及能排除回归的测试或防护，并对发现的问题按影响排序、引用相关代码。CI 诊断 agent 分析 GitHub Actions 日志，对照历史运行查找可能的故障原因。安全审查 agent 根据提供的 PR diff 和可读取路径，检查代码变更带来的访问权限风险。\n\n3 个 agent 默认不使用沙箱，需要 GitHub 只读权限。",
-      "url": "https://x.com/OpenAIDevs/status/2135824420178682339",
-      "links": [
-        {
-          "label": "OpenAI 在 Agents API beta 推出 3 个预构建 agent",
-          "url": "https://x.com/OpenAIDevs/status/2135824420178682339"
-        },
-        {
-          "label": "#14",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-14"
-        },
-        {
-          "label": "https://x.com/OpenAIDevs/status/2135824420178682339",
-          "url": "https://x.com/OpenAIDevs/status/2135824420178682339"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "Claude Code Projects 上线跨项目消息功能，开放 beta 测试",
-      "summary": "Claude Code Projects 上线跨项目消息功能，Pro、Max 和 Ultra 订阅用户可在 Claude 应用中参与 beta 测试。\n\n每个项目都有自己的上下文，用户需要其他项目的信息时，可以让 Claude 向对方提问，Claude 会将答复带回当前对话。\n\n项目首次向其他项目发送消息前，Claude 会展示内容并请求授权 ，用户可选择单次或始终允许，也可在项目设置中关闭消息功能。",
-      "url": "https://x.com/ClaudeDevs/status/2135828462955081861",
-      "links": [
-        {
-          "label": "Claude Code Projects 上线跨项目消息功能，开放 beta 测试",
-          "url": "https://x.com/ClaudeDevs/status/2135828462955081861"
-        },
-        {
-          "label": "#15",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-15"
-        },
-        {
-          "label": "https://x.com/ClaudeDevs/status/2135828462955081861",
-          "url": "https://x.com/ClaudeDevs/status/2135828462955081861"
-        },
-        {
-          "label": "https://claude.com/changelog/projects-can-message-each-other",
-          "url": "https://claude.com/changelog/projects-can-message-each-other"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "Anthropic 更新 Claude 结构化输出文档：5.6 等新模型失败响应仍计费",
-      "summary": "Anthropic 在最新 Claude 结构化输出文档中明确，Claude 5.6 系列及后续模型在少数情况下可能无法按开发者预设的 JSON schema 返回内容。\n\n当响应因格式不符而以 schema_enforcement_failed 停止时，API 通常仍返回 HTTP 200，内容可能为空或 JSON 残缺，不符合要求的 strict tool call 及其后续调用会被省略，且该次失败响应仍会照常计费。",
-      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
-      "links": [
-        {
-          "label": "Anthropic 更新 Claude 结构化输出文档：5.6 等新模型失败响应仍计费",
-          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting"
-        },
-        {
-          "label": "#16",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-16"
-        },
-        {
-          "label": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting",
-          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/troubleshooting"
-        },
-        {
-          "label": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
-          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "MiniMax 的 RonnyHe 称所有订阅用户将获使用量重置",
-      "summary": "MiniMax 的 RonnyHe 发帖称，所有 MiniMax 订阅用户都将获得使用量重置，并将这项安排称为他送出的首份圣诞礼物。\n\n此前，他曾发帖预告，正在为所有 MiniMax 订阅用户准备圣诞礼物。",
-      "url": "https://x.com/Ronny_MiniMax/status/2135779185893462176",
-      "links": [
-        {
-          "label": "MiniMax 的 RonnyHe 称所有订阅用户将获使用量重置",
-          "url": "https://x.com/Ronny_MiniMax/status/2135779185893462176"
-        },
-        {
-          "label": "#17",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-17"
-        },
-        {
-          "label": "https://x.com/Ronny_MiniMax/status/2135779185893462176",
-          "url": "https://x.com/Ronny_MiniMax/status/2135779185893462176"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "Devin 面向 ChatGPT 用户推限时活动：送 200 美元云端额度",
-      "summary": "Cognition 面向 ChatGPT 用户推出 Devin 限时优惠活动，Devin 免费方案用户及新用户在 1 月 3 日前连接 ChatGPT 和 GitHub 账号，即可免绑信用卡领取 30 天有效的使用额度。\n\n该活动免费提供 30 天内 200 美元的 Devin Cloud 额度、标准 Linux 运行环境，以及原本仅限 Max 和 Teams 方案的 Devin Bots 试用；期间由 GPT 模型驱动，模型推理实际运行在用户自己的 ChatGPT 套餐上。\n\n使用该权益需保持 ChatGPT 账号处于连接状态，且不包含正式 Pro 与 Max 套餐中的 Devin Desktop IDE 额度、Slack/Linear/MCP 集成以及 Cognition 自研 SWE-2.1 编码模型等完整付费功能。",
-      "url": "https://x.com/cognition/status/2135827449904861296",
-      "links": [
-        {
-          "label": "Devin 面向 ChatGPT 用户推限时活动：送 200 美元云端额度",
-          "url": "https://x.com/cognition/status/2135827449904861296"
-        },
-        {
-          "label": "#18",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-18"
-        },
-        {
-          "label": "https://x.com/cognition/status/2135827449904861296",
-          "url": "https://x.com/cognition/status/2135827449904861296"
-        },
-        {
-          "label": "https://app.devin.ai/chatgpt",
-          "url": "https://app.devin.ai/chatgpt"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "cognition-swe",
-          "modelVersionId": "swe-2-1",
-          "matchedName": "SWE-2.1"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "cognition-swe",
-          "matchedName": "SWE-2.1"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "阶跃星辰 Step Plan 新增 DeepSeek V4.1 Flash 模型",
-      "summary": "阶跃星辰在 Step Plan 中新增 DeepSeek V4.1 Flash 模型，套餐价格和月度总额度保持不变。调用方面，开发者可在 StepCode 中直接选择该模型，或在兼容的第三方工具中沿用 Step Plan API Key。\n\n计费与额度方面，DeepSeek V4.1 Flash 按实际输入和输出 token 用量计费，与 Step 共用余额； 在每个完整额度周期的 Credit 额度中，DeepSeek 最多可用套餐月度总额度的 10% ，原有的 5 小时及周限额如适用，也由两个模型共用。",
-      "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-19",
-      "links": [
-        {
-          "label": "#19",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-19"
-        }
-      ],
-      "modelMentions": [
-        {
-          "modelFamilyId": "deepseek",
-          "modelVersionId": "deepseek-v4-1-flash",
-          "matchedName": "DeepSeek V4.1 Flash"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "deepseek",
-          "matchedName": "DeepSeek V4.1 Flash"
-        }
-      ]
-    },
-    {
-      "category": "开发生态",
-      "title": "Exa 推出开源支持计划 Exa for Open Source，提供现金和 API 额度",
-      "summary": "Exa 推出开源支持计划 Exa for Open Source，提供 20 万美元现金和 100 万美元 Exa API 额度，资助开源项目及维护者。不同规模的项目均可免费申请，入选项目可获得现金或 API 额度，也可能同时获得两者。\n\n单个项目每月现金最高 1000 美元，API 额度为 50 至 1 万美元，按月重置。申请项目须为采用 OSI 批准许可证的 GitHub 公开仓库，fork、已归档和已停用的仓库不符合条件。\n\nExa 还提供集成支持，并要求入选项目在 README 中将其列为赞助方，适用时优先将 Exa 设为默认网页搜索服务商。",
-      "url": "https://exa.ai/blog/exa-for-open-source",
-      "links": [
-        {
-          "label": "Exa 推出开源支持计划 Exa for Open Source，提供现金和 API 额度",
-          "url": "https://exa.ai/blog/exa-for-open-source"
-        },
-        {
-          "label": "#20",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-20"
-        },
-        {
-          "label": "https://exa.ai/blog/exa-for-open-source",
-          "url": "https://exa.ai/blog/exa-for-open-source"
-        }
-      ]
-    },
-    {
-      "category": "产品应用",
-      "title": "Grok Bot 更新：新增主动寻找任务与网页变化监控",
-      "summary": "AI 助手 Grok Bot 推出更新，主动性进一步提升，可查看用户已连接的工具，寻找可代办的任务，并在行动前征求用户同意。本次更新还支持监控任意网页的变化，用于追踪降价、补货和预约名额开放等信息。\n\n此外，Grok Bot 目前已支持在美国 50 个州、加拿大和英国拨打电话，可代用户预约、等待接通，并可使用用户自己的电话号码拨号。",
-      "url": "https://x.com/bot/status/2135787543794975006",
-      "links": [
-        {
-          "label": "Grok Bot 更新：新增主动寻找任务与网页变化监控",
-          "url": "https://x.com/bot/status/2135787543794975006"
-        },
-        {
-          "label": "#21",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-21"
-        },
-        {
-          "label": "https://x.com/bot/status/2135787543794975006",
-          "url": "https://x.com/bot/status/2135787543794975006"
-        },
-        {
-          "label": "https://grok.com/product/bot",
-          "url": "https://grok.com/product/bot"
+          "label": "https://x.com/elonmusk/status/2136222634945790377",
+          "url": "https://x.com/elonmusk/status/2136222634945790377"
         }
       ],
       "modelFamilyMentions": [
@@ -569,170 +119,256 @@
       ]
     },
     {
+      "category": "开发生态",
+      "title": "OpenCode 限时免费开放腾讯混元 Hy4.1 flash 模型",
+      "summary": "OpenCode 限时免费开放腾讯混元 Hy4.1 flash 模型，模型 ID 为 hy4-flash-free。OpenCode 文档显示，该模型的输入、输出和缓存读取均免费，服务商遵循零数据留存政策，不使用用户数据训练模型。 免费档聊天模型需通过 OpenCode 使用。",
+      "url": "https://x.com/opencode/status/2136115095973532103",
+      "links": [
+        {
+          "label": "OpenCode 限时免费开放腾讯混元 Hy4.1 flash 模型",
+          "url": "https://x.com/opencode/status/2136115095973532103"
+        },
+        {
+          "label": "#6",
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-6"
+        },
+        {
+          "label": "https://x.com/opencode/status/2136115095973532103",
+          "url": "https://x.com/opencode/status/2136115095973532103"
+        }
+      ]
+    },
+    {
+      "category": "开发生态",
+      "title": "开发者 yetone 开源 AI agent 客户端 Alma，采用 MIT 协议",
+      "summary": "知名开发者 yetone 开源 AI agent 客户端 Alma，桌面端、iOS、Android 和服务端代码采用 MIT 协议开放。\n\nAlma 是 AI agent harness，也是 herdr 的图形客户端，可以将 Claude Code、Codex 和 pi agent 显示为聊天，提示哪些 agent 需要用户处理，并支持通过电脑或手机回复。\n\nAlma 内置 agent，可接入主流模型提供商，支持 skills、MCP，并配有浏览器和本地记忆。",
+      "url": "https://github.com/yetone/alma",
+      "links": [
+        {
+          "label": "开发者 yetone 开源 AI agent 客户端 Alma，采用 MIT 协议",
+          "url": "https://github.com/yetone/alma"
+        },
+        {
+          "label": "#7",
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-7"
+        },
+        {
+          "label": "https://github.com/yetone/alma",
+          "url": "https://github.com/yetone/alma"
+        },
+        {
+          "label": "https://x.com/yetone/status/2136138336209432857",
+          "url": "https://x.com/yetone/status/2136138336209432857"
+        }
+      ]
+    },
+    {
+      "category": "开发生态",
+      "title": "Mistral 为 Vibe 推出改进版 coding agent harness",
+      "summary": "Mistral 在发布 Mistral 5 一周后，宣布为旗下 coding agent 工具 Vibe 推出改进版 harness。根据 Mistral 公布的 Artificial Analysis Coding Agent Index v2.1 评测数据，升级 harness 后，搭配 Mistral 5 Nano（max）的得分从 31 升至 42，提升 11 分；搭配 Mistral 5 Flash（max）的得分从 43 升至 47，提升 4 分。\n\n该指数综合 FrontierCode-AA 2.0、Terminal-Bench 4.1 与 SWE-Atlas-QnA-AA 三项基准，分数越高代表表现越好。",
+      "url": "https://x.com/MistralAI/status/2136113685974421903",
+      "links": [
+        {
+          "label": "Mistral 为 Vibe 推出改进版 coding agent harness",
+          "url": "https://x.com/MistralAI/status/2136113685974421903"
+        },
+        {
+          "label": "#8",
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-8"
+        },
+        {
+          "label": "https://x.com/MistralAI/status/2136113685974421903",
+          "url": "https://x.com/MistralAI/status/2136113685974421903"
+        }
+      ]
+    },
+    {
       "category": "技术与洞察",
-      "title": "Anthropic 与数学家 David Jordan 发布并开源量子拓扑数学库",
-      "summary": "Anthropic 与数学家 David Jordan 合作，使用 Claude 构建并开源了量子拓扑数学库，把该领域的定义、定理和证明转为可供计算机检查的 Lean 代码。\n\n项目仓库称，数学库包含约 7700 万行代码，给出了 1819 项结果的证明，另有 58 项猜想在库中尚无证明。项目使用不同工具整理文献、编写代码、核对定义并审计结果，以减少与原文不符的情况。\n\n数学家审计了部分内容，多数审计由 AI 完成， 但证明尚未经过同行评审 。",
-      "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "title": "Claude Code 创建者 Boris Cherny 分享 12 条使用心得",
+      "summary": "Claude Code 创建者 Boris Cherny 发文分享了 12 条使用心得，介绍他在云端运行、自动化代码审查、交办复杂任务等方面的做法。\n\n他说，自己 95% 的工作在 Projects 中完成，Claude 会调度 subagent 处理较大的任务；除只能在本地处理的任务外，他将其他工作放在云端运行。\n\n他使用 auto mode，让另一个 Claude 判断是否允许工具调用，减少手动确认；该模式免费，所有订阅方案默认包含。他还建议为 Claude 提供端到端验证工具，并通过 MCP 补充工作上下文。",
+      "url": "https://x.com/bcherny/status/2135821781680509089",
       "links": [
         {
-          "label": "Anthropic 与数学家 David Jordan 发布并开源量子拓扑数学库",
-          "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+          "label": "Claude Code 创建者 Boris Cherny 分享 12 条使用心得",
+          "url": "https://x.com/bcherny/status/2135821781680509089"
         },
         {
-          "label": "#22",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-22"
+          "label": "#9",
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-9"
         },
         {
-          "label": "https://www.anthropic.com/research/tools-for-a-golden-library",
-          "url": "https://www.anthropic.com/research/tools-for-a-golden-library"
+          "label": "https://x.com/bcherny/status/2135821781680509089",
+          "url": "https://x.com/bcherny/status/2135821781680509089"
+        }
+      ]
+    },
+    {
+      "category": "技术与洞察",
+      "title": "OpenAI 介绍 ChatGPT search 排序与个性化机制",
+      "summary": "OpenAI 在帮助中心介绍了 ChatGPT search 的搜索查询、结果排序和个性化机制。ChatGPT search 会根据用户提问和对话上下文理解需求，并可能生成一个或多个搜索查询。搜索结果及其展示位置可能受相关性、时效性、用户意图等因素影响，其他搜索提供商的排名系统也可能影响 Sources 面板中的链接顺序。\n\n开启 Memory 时，记忆信息可能影响搜索内容和回答方式；关闭后，同一对话中的消息、自定义指令、连接的 App、位置等仍可能影响搜索。",
+      "url": "https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization",
+      "links": [
+        {
+          "label": "OpenAI 介绍 ChatGPT search 排序与个性化机制",
+          "url": "https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization"
         },
         {
-          "label": "https://github.com/formal-math-library/quantum-topology",
-          "url": "https://github.com/formal-math-library/quantum-topology"
+          "label": "#10",
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-10"
+        },
+        {
+          "label": "https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization",
+          "url": "https://help.openai.com/en/articles/20001763-chatgpt-search-recommendation-ranking-and-personalization"
+        }
+      ]
+    },
+    {
+      "category": "技术与洞察",
+      "title": "Artificial Analysis 更新 Intelligence Index",
+      "summary": "Artificial Analysis 将 AI 模型评测指数 Artificial Analysis Intelligence Index 更新至 v5.1.1，调整了终端测试和物理研究测试的规则。\n\nTerminal-Bench 4.1 和 Terminal-Bench-Science 0.1 使用 mini-swe-agent 3.1.0，在上下文达到模型窗口的 90% 时用摘要替换历史记录。FrontierPhysics 运行到达 20 小时时限且工具调用仍在进行时，改按已有进度评分，此前这类运行记为 0 分。\n\nArtificial Analysis 称，模型指数平均提高 0.1 分，新旧排名的 Spearman 相关系数为 0.999。",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "links": [
+        {
+          "label": "Artificial Analysis 更新 Intelligence Index",
+          "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        },
+        {
+          "label": "#11",
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-11"
+        },
+        {
+          "label": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+          "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking"
+        },
+        {
+          "label": "https://x.com/ArtificialAnlys/status/2135920927972237477",
+          "url": "https://x.com/ArtificialAnlys/status/2135920927972237477"
+        }
+      ]
+    },
+    {
+      "category": "技术与洞察",
+      "title": "Artificial Analysis 公布 DeepRSI v1.1 评测结果",
+      "summary": "Artificial Analysis 公布 Hillclimb 的 DeepRSI v1.1 基准测试结果，评估 AI agent 处理机器学习研究任务的能力。该基准包含 13 项源自进行中研究的私有任务，agent 基于起始代码工作，每项最多运行 48 小时，最终结果由未向 agent 公开的测试评分。\n\nArtificial Analysis 的测试中，Claude Opus 5.6（max）以 1987 Elo 排名第一，在 13 项任务中的 7 项得分最高；GPT-6.3 Astra（max）以 1794 Elo 居次。 11 个模型中有 7 个因违反任务规则，被判部分任务得分为零。",
+      "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+      "links": [
+        {
+          "label": "Artificial Analysis 公布 DeepRSI v1.1 评测结果",
+          "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1"
+        },
+        {
+          "label": "#12",
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-12"
+        },
+        {
+          "label": "https://artificialanalysis.ai/articles/deeprsi-v1-1",
+          "url": "https://artificialanalysis.ai/articles/deeprsi-v1-1"
+        },
+        {
+          "label": "https://artificialanalysis.ai/evaluations/deeprsi",
+          "url": "https://artificialanalysis.ai/evaluations/deeprsi"
+        }
+      ],
+      "modelMentions": [
+        {
+          "modelFamilyId": "claude",
+          "modelVersionId": "claude-opus-5-6",
+          "matchedName": "Claude Opus 5.6"
+        },
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-3-astra",
+          "matchedName": "GPT-6.3 Astra"
+        }
+      ]
+    },
+    {
+      "category": "技术与洞察",
+      "title": "Google DeepMind 等发布 Gemini 4 医学能力报告",
+      "summary": "Google DeepMind 等机构发布 Gemini 4 医学能力报告，称在各参测模型使用最高推理强度时，Gemini 4 系列领跑 12 项医疗基准中的 10 项。\n\n6 项合作研究中，模型在一例未确诊新生儿病例中找出可能有诊断价值的基因变异。在另一项离线测试中，模型对 10 张各含 1 处预设错误的处方各检查 3 次，30 次检查中发现 23 次错误。\n\n事后审计发现事实错误和护理计划遗漏；报告指出， 这些结果尚不能证明研究模型可直接用于患者护理 。",
+      "url": "https://arxiv.org/html/2612.38225",
+      "links": [
+        {
+          "label": "Google DeepMind 等发布 Gemini 4 医学能力报告",
+          "url": "https://arxiv.org/html/2612.38225"
+        },
+        {
+          "label": "#13",
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-13"
+        },
+        {
+          "label": "https://arxiv.org/html/2612.38225",
+          "url": "https://arxiv.org/html/2612.38225"
         }
       ]
     },
     {
       "category": "行业动态",
-      "title": "OpenAI 的 Sam Altman 建议美国设立联邦 AI 监管机构",
-      "summary": "OpenAI CEO Sam Altman 发文建议美国设立联邦机构，监管少数开发最先进 AI 系统的公司，范围仅限可能造成灾难性危害的系统。他主张，机构应为最强 AI 系统设定共同能力限制，要求突破限制时提供 safety case，论证模型安全性，并检查受监管公司的开发过程。\n\nAltman 还建议最终以人类智能为参照，为 AI 智能水平设定上限，上限可随人类能力提高而上调。他称，AI 模型在一些重要方面比人更聪明，OpenAI 主动大幅放缓模型能力提升速度，以专注安全。\n\nAltman 倾向采用全国性监管框架，并希望该机构最终牵头制定国际标准。",
-      "url": "https://x.com/sama/status/2135841878721589325",
+      "title": "据报道，字节跳动前 AI 负责人吴永辉将离职",
+      "summary": "据 The Information 等媒体报道，字节跳动前 AI 部门负责人吴永辉将离职，知情人士称其已因个人原因向员工告知这一决定，字节跳动方面暂未公开回应。另据《每日经济新闻》援引知情人士称， 吴永辉出于个人和家庭方面的考虑，将回美国硅谷工作生活 。\n\n此前，字节跳动 CEO 梁汝波在组织调整中接任 AI 部门负责人。吴永辉曾参与 Google 的 Gemini 大模型研发，加入字节跳动后担任 Seed 基础研究负责人。",
+      "url": "https://x.com/theinformation/status/2136160066604605708",
       "links": [
         {
-          "label": "OpenAI 的 Sam Altman 建议美国设立联邦 AI 监管机构",
-          "url": "https://x.com/sama/status/2135841878721589325"
+          "label": "据报道，字节跳动前 AI 负责人吴永辉将离职",
+          "url": "https://x.com/theinformation/status/2136160066604605708"
         },
         {
-          "label": "#23",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-23"
+          "label": "#14",
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-14"
         },
         {
-          "label": "https://x.com/sama/status/2135841878721589325",
-          "url": "https://x.com/sama/status/2135841878721589325"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "韩国出版业调查：部分出版社收到用途不明的大宗订单",
-      "summary": "大韩出版文化协会调查显示，121 家受访出版社中，28 家过去 3 年收到新客户的大宗订单，其中 8 家认为图书将用于 AI 训练。 这项调查并非随机抽样，结果未必适用于整个行业。\n\n此前，韩国图书批发商熊津 Booxen 承认曾向 Anthropic 供书；据《中央日报》报道，这批图书未经出版社和作者许可出口，重约 166 吨。熊津 Booxen 近期另与中小出版社签订 AI 训练用图书合同，限制出版社查明海外买家身份，引发出版团体批评。",
-      "url": "https://www.koreaherald.com/article/10978653",
-      "links": [
-        {
-          "label": "韩国出版业调查：部分出版社收到用途不明的大宗订单",
-          "url": "https://www.koreaherald.com/article/10978653"
-        },
-        {
-          "label": "#24",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-24"
-        },
-        {
-          "label": "https://www.koreaherald.com/article/10978653",
-          "url": "https://www.koreaherald.com/article/10978653"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "Cohere 完成与 Aleph Alpha 合并，以统一品牌拓展主权 AI",
-      "summary": "Cohere 宣布与德国 AI 公司 Aleph Alpha 的业务合并已完成全部必要监管审批。合并后的公司将以 Cohere 品牌在全球运营，把 Cohere 的企业级平台、安全部署能力和全球业务，与 Aleph Alpha 的研究能力及其服务欧洲公共部门和受监管行业的经验结合起来，拓展主权 AI 部署。\n\nCohere 表示，将继续投资加拿大和德国的研发、产品创新和客户合作，并深化与 Schwarz Digits、STACKIT 的合作。原 Aleph Alpha 负责人 Ilhan Scheer 将出任 Cohere 首席运营官，Samuel Weinbach 出任首席研究官。",
-      "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination",
-      "links": [
-        {
-          "label": "Cohere 完成与 Aleph Alpha 合并，以统一品牌拓展主权 AI",
-          "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
-        },
-        {
-          "label": "#25",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-25"
-        },
-        {
-          "label": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination",
-          "url": "https://cohere.com/blog/cohere-and-aleph-alpha-complete-business-combination"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "上海出台 OPC 创业扶持政策：词元补贴每家最高 5 万元",
-      "summary": "上海市政府办公厅印发《上海市关于加快人工智能驱动创新创业生态建设的实施意见》，上海市经济信息化委同步印发配套措施“沪十条”，支持以 AI 驱动经营活动的初创微型企业（OPC）创新创业。\n\n根据政策解读，市区两级将依托 OPC 社区发放词元补贴，每月为 OPC 提供最高 5000 元基础额度，每家总计最高 5 万元。政策还提出对培育成效显著的 OPC 社区每年给予最高 500 万元奖励，支持 OPC 在社区以工位登记方式注册，并提供融资、场景对接等服务。",
-      "url": "http://sh.people.com.cn/n2/2026/1223/c134768-41787734.html",
-      "links": [
-        {
-          "label": "上海出台 OPC 创业扶持政策：词元补贴每家最高 5 万元",
-          "url": "http://sh.people.com.cn/n2/2026/1223/c134768-41787734.html"
-        },
-        {
-          "label": "#26",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-26"
-        },
-        {
-          "label": "http://sh.people.com.cn/n2/2026/1223/c134768-41787734.html",
-          "url": "http://sh.people.com.cn/n2/2026/1223/c134768-41787734.html"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "DSH-Go 开源仓库一度返回 404，作者称账号被 GitHub 封禁，现已恢复",
-      "summary": "12 月 23 日晚，DeepSeek Harness 生态开源项目 DSH-Go 的 GitHub 仓库一度返回 404，目前作者账号与仓库均已恢复正常访问。DSH-Go 用于将 DeepSeek Harness 等 Agent 装进手机本地运行或遥控电脑，拥有超过 7 万星标。\n\n项目作者 Chimney 此前在 X 发文称，GitHub 自动垃圾信息过滤器在未发预警邮件的情况下封禁了其账号，导致数万名开发者的构建和下载受影响，并提交工单 #5196794 请求人工复查。DeepSeek Harness 负责人崔添翼随后回复称，此事与 DeepSeek 无关，团队一直支持 DSH 生态和插件作者，并向 GitHub 和 Microsoft 询问封禁原因。",
-      "url": "https://x.com/cccch1mneyyyy/status/2135712299247915019",
-      "links": [
-        {
-          "label": "DSH-Go 开源仓库一度返回 404，作者称账号被 GitHub 封禁，现已恢复",
-          "url": "https://x.com/cccch1mneyyyy/status/2135712299247915019"
-        },
-        {
-          "label": "#27",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-27"
-        },
-        {
-          "label": "https://x.com/cccch1mneyyyy/status/2135712299247915019",
-          "url": "https://x.com/cccch1mneyyyy/status/2135712299247915019"
-        },
-        {
-          "label": "https://x.com/tianyi/status/2135715309197967446",
-          "url": "https://x.com/tianyi/status/2135715309197967446"
+          "label": "https://x.com/theinformation/status/2136160066604605708",
+          "url": "https://x.com/theinformation/status/2136160066604605708"
         }
       ]
     },
     {
       "category": "前瞻与传闻",
-      "title": "OpenCode 拟将 Code Mode 设为全部工具默认调用方式",
-      "summary": "OpenCode 计划将 Code Mode 设为全部工具的默认调用方式，让 agent 执行 JavaScript 按需搜索和调用工具。此前 OpenCode 2.0 仅将 MCP 默认纳入该模式，本次官方笔记称现已涵盖包括 shell 在内的全部工具，最新动态则表示正准备正式默认启用。\n\nOpenCode 称，在 DeepSWE 的 113 个真实代码仓库任务中，使用 3 款开放模型时，Code Mode 与常规工具调用的通过率相当，执行步骤减少约 15%，读取的 token 减少约 18%。\n\n此外，支撑该模式的 PsychoScript 支持脚本在服务重启后恢复；实验性自动化功能可按计划或由 MCP 事件触发脚本。",
-      "url": "https://x.com/opencode/status/2135839794999496852",
+      "title": "月之暗面被曝组建约 10 人具身智能研究团队",
+      "summary": "据《晚点 LatePost》独家报道，月之暗面已正式组建具身智能研究团队，目前具身智能核心团队约有 10 人，人员多来自 Kimi 原多模态预训练团队，该团队大部分成员已转岗。近期还有一名来自灵巧手公司舞肌科技的前算法研究员加入，该研究员在舞肌时曾负责研发灵巧手控制算法。\n\n团队已购入机械臂、3D 打印机并设立专门的实验空间，测试通用大模型驱动机器臂完成书写、搬动物体等基础操作；数据方案上， Kimi 同时在投入仿真生成的合成数据和真机采集两个方向 。",
+      "url": "https://mp.weixin.qq.com/s/ENZC0K9vaok8z3jZ9QxT2Q",
       "links": [
         {
-          "label": "OpenCode 拟将 Code Mode 设为全部工具默认调用方式",
-          "url": "https://x.com/opencode/status/2135839794999496852"
+          "label": "月之暗面被曝组建约 10 人具身智能研究团队",
+          "url": "https://mp.weixin.qq.com/s/ENZC0K9vaok8z3jZ9QxT2Q"
         },
         {
-          "label": "#28",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-28"
+          "label": "#15",
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-15"
         },
         {
-          "label": "https://x.com/opencode/status/2135839794999496852",
-          "url": "https://x.com/opencode/status/2135839794999496852"
+          "label": "https://mp.weixin.qq.com/s/ENZC0K9vaok8z3jZ9QxT2Q",
+          "url": "https://mp.weixin.qq.com/s/ENZC0K9vaok8z3jZ9QxT2Q"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "kimi",
+          "matchedName": "Kimi"
         }
       ]
     },
     {
-      "category": "前瞻与传闻",
-      "title": "报道称 OpenAI、Meta 等多家科技公司员工与团队聘请占星师和灵媒",
-      "summary": "据 Business Insider 报道，在 AI 引发的行业竞争与不确定性下，聘请占星师、灵媒及所谓“直觉教练”的现象出现在多家硅谷科技公司，并非单一公司个案。多名受访从业者称，其企业工作坊或私人客户涵盖 OpenAI、Meta、Figma、Plaid、Microsoft、TikTok、Salesforce、PayPal 与 Zoom 等公司的团队、高管或员工；另有 Anthropic 早期投资者称偶尔会分析公司星盘，Anthropic 对此拒绝置评。\n\n报道称，OpenAI 一支 26 人创意团队于 2026 年秋季聘请占星师 Amy Angelo 依太阳星座分析团队互动，并在 2027 年规划会上花约 20 分钟讨论结果；OpenAI CEO Sam Altman 短信回复时反问这是否是假新闻。\n\n受访者表示，因顾虑职场形象，不少人私下聘请或改称对方为“直觉教练”， 目前尚无科技行业整体采用比例统计 ，相关情况主要见于部分团队与个人层面。",
-      "url": "https://www.businessinsider.com/silicon-valley-tech-elite-hiring-witches-astrologers-2026-12",
+      "category": "其他",
+      "title": "上线 Sound 音频功能后，ChatGPT 和 Codex 被指拒绝以 MIDI 作曲",
+      "summary": "OpenAI 近日为 ChatGPT 和 Codex 的付费用户上线了音频生成功能 Sound，可根据文字生成音效、器乐和语音。随后多位用户反馈，原本借助模型编写 MIDI 曲谱、乐谱或代码来创作原创音乐的流程突然中断，模型开始直接拒绝创作，并提示须通过 Sound 生成。\n\n多位作曲者与开发者指出，Sound 输出的是渲染好的成品音频，无法像 MIDI 那样导入专业编曲软件中逐个音符、分乐器精细调整，难以替代原有工作流。还有用户称，即便手动关闭 Sound 插件，模型依然拒绝直接创作 MIDI，不过修改用户已有乐谱仍可使用。\n\nOpenAI 的帮助文档与发布说明均未提及该限制，官方目前也未回应原因。",
+      "url": "https://github.com/openai/codex/issues/70477",
       "links": [
         {
-          "label": "报道称 OpenAI、Meta 等多家科技公司员工与团队聘请占星师和灵媒",
-          "url": "https://www.businessinsider.com/silicon-valley-tech-elite-hiring-witches-astrologers-2026-12"
+          "label": "上线 Sound 音频功能后，ChatGPT 和 Codex 被指拒绝以 MIDI 作曲",
+          "url": "https://github.com/openai/codex/issues/70477"
         },
         {
-          "label": "#29",
-          "url": "https://daily.juya.uk/issues/2026-12-24/#overview-item-29"
+          "label": "#16",
+          "url": "https://daily.juya.uk/issues/2026-12-25/#overview-item-16"
         },
         {
-          "label": "https://www.businessinsider.com/silicon-valley-tech-elite-hiring-witches-astrologers-2026-12",
-          "url": "https://www.businessinsider.com/silicon-valley-tech-elite-hiring-witches-astrologers-2026-12"
+          "label": "https://github.com/openai/codex/issues/70477",
+          "url": "https://github.com/openai/codex/issues/70477"
+        },
+        {
+          "label": "https://enjoy.dev/blog/chatgpt-codex-sound-midi",
+          "url": "https://enjoy.dev/blog/chatgpt-codex-sound-midi"
         }
       ]
     }
