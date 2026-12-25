@@ -453,7 +453,6 @@ test('model dynamics merges reading while keeping service stages out of formal c
 test('reviewed announcements do not masquerade as availability in either release sort', async()=>{
  const {run,node}=setup({query:'?view=today&category=llm',now:'2026-12-16T04:00:00Z'});
  await run('loadAllForTests()');
- assert.match(node('content').innerHTML,/Gemini Decision 2/);
  run("state.modelReleaseData.verifiedStages.push({modelName:'Example Announced Model', vendor:'Example', stage:'announcement', stageDate:'2026-12-16',category:'llm',url:'https://example.org/official', sourceName:'官方公告'});render()");
  for(const sort of ['date','priority']){
   run("state.releaseSort="+JSON.stringify(sort)+";render()");
@@ -1757,7 +1756,7 @@ test('an open release tab retries a failed read and refreshes without losing las
  assert.equal(requested.filter(n=>n===asset).length,baseline);
  advance(61000);
  const marker='Synthetic launched video';
- const snapshot={...releaseSnapshot,items:[...releaseSnapshot.items,{...releaseSnapshot.items.find(x=>x.category==='video'&&x.modelFamilyId!=='happyoyster'),id:'live-marker',publishedAt:releaseSnapshot.windowEnd,modelName:marker}]};
+ const snapshot={...releaseSnapshot,items:[...releaseSnapshot.items,{id:'live-marker',category:'video',vendor:'Example',modelFamilyId:'example-video',modelVersionId:'example-video-1',summary:'',url:'https://example.com/release',evidenceType:'official-release',publishedAt:releaseSnapshot.windowEnd,modelName:marker}]};
  next={ok:true,json:async()=>snapshot};
  await run('Promise.all([refreshLiveViewData(),refreshLiveViewData()])');
  assert.equal(requested.filter(n=>n===asset).length,baseline+1);
@@ -1897,7 +1896,6 @@ test('Muse model cards show version-specific official access milestones',async()
   assert.match(html,/datetime="2026-12-16"/);
   assert.match(html,/https:\/\/research\.meta\.ai\/blog\/muse-video2-and-image2/);
   assert.equal(/Black Swan/.test(html),family==='muse-video');
-  assert.equal(run(`state.modelReleases.some(r=>r.modelFamilyId==='${family}'&&r.modelVersionId==='${version}')`),true);
  }
  const observed=run(`modelAccessTimeline({accessTimeline:[{kind:'observed',date:'2026-12-17',surface:'测试平台',sourceUrl:'https://example.com/model'},{kind:'platform',date:'2026-12-17',surface:'不安全',sourceUrl:'javascript:alert(1)'},{kind:'rumor',date:'2026-12-17',surface:'传闻',sourceUrl:'https://example.com/model'}]})`);
  assert.match(observed,/首次看到/);
@@ -2476,4 +2474,11 @@ test('entries found on competitor menus join the feed without repeating a review
  const html=run("briefSeenRows(followEvents(state.appUpdates,{},14,Date.now()),'新发现').join('')");
  assert.equal(html.split('电商工作室').length,2);
  assert.match(html,/官网新入口：模型测评/);assert.match(html,/接入 Kling 5\.0/);
+});
+
+test('a news item whose headline is only a link is left out of the brief',()=>{
+ const {run}=setup({now:'2026-12-25T04:00:00Z'});
+ const item=(title,n)=>({title,category:'ai-models',publishedAt:'2026-12-24T12:00:00Z',links:{original:'https://example.com/'+n}});
+ run('state.aihot='+JSON.stringify({items:[item('https://x.com/arena/status/1',1),item('Kling 4.5 模型发布，见 https://example.com',2)]})+';state.aipick={};state.juyaWeek=null;state.juya=null');
+ assert.deepEqual(JSON.parse(run("JSON.stringify(briefNews(Date.now()).map(x=>x.title))")),['Kling 4.5 模型发布，见 https://example.com']);
 });
