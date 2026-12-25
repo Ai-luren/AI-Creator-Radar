@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-25T06:12:56+00:00",
+  "checkedAt": "2026-12-25T06:24:36+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -1901,12 +1901,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-25T06:12:56+00:00",
       "lastSuccessAt": "2026-12-25T06:12:56+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T07:12:56.831233+00:00"
+      "nextAttemptAt": "2026-12-25T07:12:56.831233+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-model-directory",
@@ -5149,7 +5150,7 @@
       "lastSuccessAt": "2026-12-25T06:12:56+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-25T07:12:56.831233+00:00",
       "role": "competitor",
@@ -5163,7 +5164,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-blog",
@@ -5299,9 +5301,10 @@
       "lastSuccessAt": "2026-12-25T06:12:56+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T07:12:56.831233+00:00"
+      "nextAttemptAt": "2026-12-25T07:12:56.831233+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-home",
@@ -6432,9 +6435,10 @@
       "lastSuccessAt": "2026-12-25T06:12:56+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T07:12:56.831233+00:00"
+      "nextAttemptAt": "2026-12-25T07:12:56.831233+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jimeng-tutorial-nav",
@@ -7524,7 +7528,7 @@
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T14:04:23+00:00",
           "lastObservedAt": "2026-12-21T23:33:05+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         },
         "42ce30960549f21c2c95bff4081de56e76e9afc59bb17a16fca6c0ca1d153308": {
           "featureName": "即梦首发上线Seedance2.6，字节视频AI重回全球巅峰！重建圆明园太惊艳",
@@ -7537,17 +7541,16 @@
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T14:04:23+00:00",
           "lastObservedAt": "2026-12-21T23:33:05+00:00",
-          "visibleInLatestRead": true
+          "visibleInLatestRead": false
         }
       },
-      "checkedAt": "2026-12-22T03:20:40+00:00",
-      "lastSuccessAt": "2026-12-21T23:33:05+00:00",
-      "status": "probe-unavailable",
-      "error": "ValueError: Invalid RSS XML",
-      "deferred": true,
-      "consecutiveFailures": 2,
-      "nextAttemptAt": "2026-12-29T03:20:40.280290+00:00",
-      "skipReason": "source-circuit-open"
+      "checkedAt": "2026-12-25T06:24:36+00:00",
+      "lastSuccessAt": "2026-12-25T06:24:36+00:00",
+      "status": "observed",
+      "error": null,
+      "deferred": false,
+      "consecutiveFailures": 0,
+      "nextAttemptAt": "2026-12-25T08:24:36.774202+00:00"
     },
     {
       "id": "rundown-ai-news",
@@ -10718,10 +10721,11 @@
       "status": "observed",
       "lastSuccessAt": "2026-12-25T06:12:56+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-25T06:12:56+00:00",
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T07:12:56.831233+00:00"
+      "nextAttemptAt": "2026-12-25T07:12:56.831233+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-agent-docs",
@@ -11969,12 +11973,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-25T06:12:56+00:00",
       "lastSuccessAt": "2026-12-25T06:12:56+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T07:12:56.831233+00:00"
+      "nextAttemptAt": "2026-12-25T07:12:56.831233+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-cn",
@@ -12095,7 +12100,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-25T06:12:56+00:00",
+    "checkedAt": "2026-12-25T06:24:36+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -13084,7 +13089,7 @@
         "nextAttemptAt": "2026-12-25T06:37:56.831233+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -13297,7 +13302,7 @@
           "动漫"
         ]
       },
-      "note": "首页主推 Animation Studio × Kling 4.5 Preview，文案「从一段热血片头，到一部原创动画」。日期为首次看到 banner 的日期，不是上线日。"
+      "note": "主推 Animation Studio × Kling 4.5 Preview，文案「从一段热血片头，到一部原创动画」。日期为首次看到 banner 的日期，不是上线日。"
     },
     {
       "id": "tapnow-banana-3-editor-banner-20261222",
@@ -27285,7 +27290,7 @@
   ],
   "summary": {
     "configuredSources": 55,
-    "successfulThisRun": 6,
+    "successfulThisRun": 1,
     "baselineSources": 45,
     "listedModels": 0,
     "reviewedObservations": 51
@@ -27294,12 +27299,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 36,
+      "interval-cooldown": 42,
       "navigation-only": 5,
-      "read-success": 6,
-      "source-circuit-open": 1
+      "read-success": 1
     },
-    "attemptedDirectSources": 6,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -27308,7 +27312,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-25T06:13:22+00:00",
+    "checkedAt": "2026-12-25T06:25:05+00:00",
     "window": "7d",
     "sources": [
       {
@@ -27648,14 +27652,5 @@
     ],
     "policy": "Source/query health sample only; not independent event recall, not evidence that no update exists."
   },
-  "sourceAlerts": [
-    {
-      "name": "新智元 · 官网 RSS（公众号同步）",
-      "lastSuccessAt": "2026-12-21T23:33:05+00:00"
-    },
-    {
-      "name": "教程和资料的链接检查",
-      "lastSuccessAt": "2026-12-22T04:27:24+00:00"
-    }
-  ]
+  "sourceAlerts": []
 }
