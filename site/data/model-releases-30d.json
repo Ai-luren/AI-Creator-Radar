@@ -4,7 +4,7 @@
   "windowDays": 30,
   "windowStart": "2026-11-26",
   "windowEnd": "2026-12-25",
-  "updatedAt": "2026-12-25T04:03:00Z",
+  "updatedAt": "2026-12-25T04:16:35Z",
   "categories": [
     "video",
     "image",
@@ -170,7 +170,15 @@
       "modelVersionId": "gemini-helium",
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-22",
-      "verificationMethod": "automatic-single-official"
+      "verificationMethod": "automatic-single-official",
+      "strength": {
+        "tags": [
+          "编程",
+          "智能体",
+          "长上下文"
+        ],
+        "bestFor": "适合大批量任务、编程和操作电脑，上下文最长 100 万 token。"
+      }
     },
     {
       "id": "auto-39f963636062614d2395",
@@ -210,7 +218,13 @@
       "modelVersionId": "eleven-lipsync",
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-22",
-      "verificationMethod": "automatic-single-official"
+      "verificationMethod": "automatic-single-official",
+      "strength": {
+        "tags": [
+          "口型同步"
+        ],
+        "bestFor": "给视频换配音后，让说话的人口型对上新声音，其他人保持原样。"
+      }
     },
     {
       "id": "official-meta-muse-video-2-20261216",
@@ -602,7 +616,15 @@
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-22",
       "verificationMethod": "automatic-single-official",
-      "audioSubtype": "语音识别 ASR"
+      "audioSubtype": "语音识别 ASR",
+      "strength": {
+        "tags": [
+          "语音转文字",
+          "实时低延迟",
+          "多语言"
+        ],
+        "bestFor": "实时语音转文字，电话和嘈杂环境更准，支持 88 种语言。"
+      }
     },
     {
       "id": "auto-8036855909df69a1676b",
@@ -619,7 +641,14 @@
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-22",
       "verificationMethod": "automatic-single-official",
-      "audioSubtype": "语音识别 ASR"
+      "audioSubtype": "语音识别 ASR",
+      "strength": {
+        "tags": [
+          "语音转文字",
+          "多语言"
+        ],
+        "bestFor": "录音转文字，单次最长 8 小时，带逐词时间，支持 93 种语言。"
+      }
     },
     {
       "id": "official-midjourney-v9-20261209",
@@ -793,7 +822,14 @@
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-22",
       "verificationMethod": "automatic-single-official",
-      "audioSubtype": "实时语音交互"
+      "audioSubtype": "实时语音交互",
+      "strength": {
+        "tags": [
+          "多语言",
+          "实时低延迟"
+        ],
+        "bestFor": "实时语音翻译，支持 70 多种语言互译，不到 2 秒开始出声。"
+      }
     },
     {
       "id": "auto-4c20f88e31cf18fc1ae6",
@@ -810,7 +846,13 @@
       "evidenceType": "official-release",
       "verifiedAt": "2026-12-22",
       "verificationMethod": "automatic-single-official",
-      "audioSubtype": "实时语音交互"
+      "audioSubtype": "实时语音交互",
+      "strength": {
+        "tags": [
+          "实时低延迟"
+        ],
+        "bestFor": "实时语音对话，可快速应答，也可先思考再处理多步任务。"
+      }
     },
     {
       "id": "seed-audio-1-5-20261130",

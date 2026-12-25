@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-25T04:03:00+00:00",
+  "checkedAt": "2026-12-25T04:15:09+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -10938,9 +10938,10 @@
       "lastSuccessAt": "2026-12-24T20:33:15+00:00",
       "status": "probe-unavailable",
       "error": "HTTPError: HTTP Error 503: Service Unavailable",
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 2,
-      "nextAttemptAt": "2026-12-25T05:03:00.783482+00:00"
+      "nextAttemptAt": "2026-12-25T05:03:00.783482+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-youtube",
@@ -12100,7 +12101,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-25T04:03:00+00:00",
+    "checkedAt": "2026-12-25T04:15:09+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -12134,7 +12135,7 @@
         "id": "jimeng-seedaudio",
         "label": "SeedAudio",
         "term": "SeedAudio",
-        "lastAttemptAt": "2026-12-24T15:48:27+00:00",
+        "lastAttemptAt": "2026-12-25T04:15:09+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -12148,9 +12149,9 @@
         },
         "countsObservedAt": "2026-12-18T23:03:04+00:00",
         "status": "unchanged",
-        "lastSuccessAt": "2026-12-24T15:48:27+00:00",
+        "lastSuccessAt": "2026-12-25T04:15:09+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-25T03:48:27.816501+00:00",
+        "nextAttemptAt": "2026-12-25T16:15:09.394674+00:00",
         "priority": 4,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
@@ -13018,7 +13019,7 @@
         "intervalMinutes": 720,
         "category": "ai-products",
         "queuedAt": "2026-11-28T06:49:40+00:00",
-        "lastAttemptAt": "2026-12-24T13:18:19+00:00",
+        "lastAttemptAt": "2026-12-25T04:15:09+00:00",
         "counts": {
           "items": 30,
           "wechatOriginalLinks": 0,
@@ -13030,13 +13031,13 @@
           "selectedModelIntegrations": 0,
           "selectedCreatorSignals": 0
         },
-        "countsObservedAt": "2026-12-24T13:18:19+00:00",
+        "countsObservedAt": "2026-12-25T04:15:09+00:00",
         "status": "observed",
-        "lastSuccessAt": "2026-12-24T13:18:19+00:00",
+        "lastSuccessAt": "2026-12-25T04:15:09+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-25T01:18:19.795155+00:00",
+        "nextAttemptAt": "2026-12-25T16:15:09.394674+00:00",
         "queryLaneVersion": 2,
-        "etag": "W/\"v1-items-56a7652f41a69cf0\""
+        "etag": "W/\"v1-items-a20d08a0c7395b46\""
       },
       {
         "id": "gemini-app-aipick",
@@ -13071,24 +13072,24 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-25T03:40:52+00:00",
-      "nextAttemptAt": "2026-12-25T04:05:52.827325+00:00"
+      "lastSuccessAt": "2026-12-25T04:15:09+00:00",
+      "nextAttemptAt": "2026-12-25T04:40:09.394674+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-25T03:40:52+00:00",
-        "nextAttemptAt": "2026-12-25T04:05:52.827325+00:00"
+        "lastSuccessAt": "2026-12-25T04:15:09+00:00",
+        "nextAttemptAt": "2026-12-25T04:40:09.394674+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-25T03:40:52+00:00",
-        "nextAttemptAt": "2026-12-25T04:05:52.827325+00:00"
+        "lastSuccessAt": "2026-12-25T04:15:09+00:00",
+        "nextAttemptAt": "2026-12-25T04:40:09.394674+00:00"
       }
     },
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 2,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -27298,12 +27299,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 41,
+      "interval-cooldown": 42,
       "navigation-only": 5,
-      "read-failed": 1,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 1,
+    "attemptedDirectSources": 0,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -27312,7 +27312,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-25T04:03:11+00:00",
+    "checkedAt": "2026-12-25T04:15:39+00:00",
     "window": "7d",
     "sources": [
       {
@@ -27326,10 +27326,10 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-25T03:39:37+00:00",
-        "itemsValidatedAt": "2026-12-25T03:39:37+00:00",
+        "fetchedAt": "2026-12-25T04:14:45+00:00",
+        "itemsValidatedAt": "2026-12-25T04:14:45+00:00",
         "selectedItems": 180,
-        "hotTopics": 4,
+        "hotTopics": 2,
         "errors": [],
         "stale": false
       }
@@ -27339,11 +27339,11 @@
         "id": "douyin",
         "label": "抖音",
         "role": "social",
-        "originalCount": 34,
+        "originalCount": 33,
         "providers": [
           "AIPick"
         ],
-        "hotSourceMentionCount": 2,
+        "hotSourceMentionCount": 1,
         "status": "original-observed"
       },
       {
@@ -27409,7 +27409,7 @@
           "AIHOT",
           "AIPick"
         ],
-        "hotSourceMentionCount": 1,
+        "hotSourceMentionCount": 0,
         "status": "original-observed"
       },
       {
