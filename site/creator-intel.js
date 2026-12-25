@@ -388,12 +388,16 @@ function followEvents(app,release,days,now){
   if(!d)return kept.push(x);if(!d.t)d.t=x.t;if((x.note||'').length>(d.note||'').length){d.note=x.note;d.url=x.url}if(!d.note)d.note=x.note});
  return kept.sort(function(a,b){return b.day.localeCompare(a.day)});
 }
-var briefNewsRe=/视频(?!号)|声音|立体声|环境音|sound|图像|图片|生图|绘画|音频|音乐|歌曲|配音|tts|音效|播客|动画|动漫|漫剧|短剧|影视|电影|剪辑|镜头|特效|3D|数字人|海报|创作|video|image|audio|music|voice|film|anime|seedance|seedream|kling|可灵|veo|sora|runway|hailuo|海螺|vidu|pixverse|即梦|midjourney|flux|banana|imagen|suno|eleven|lyria|higgsfield|tapnow|libtv|oiioii|flova|happywan|magi/i;
+var briefNewsRe=/视频(?!号)|声音|立体声|环境音|图像|图片|生图|绘画|音频|音乐|歌曲|配音|音效|播客|动画|动漫|漫剧|短剧|影视|电影|剪辑|镜头|特效|3D|数字人|海报|(?:内容|AI|AIGC|视觉)\s?创作|创作(?:者|工具|平台)|可灵|海螺|即梦|\b(?:sound|tts|videos?|images?|audio|music|voice|films?|anime|seedance|seedream|kling|veo|sora|runway|hailuo|vidu|pixverse|midjourney|flux|banana|imagen|suno|eleven\w*|lyria|higgsfield|tapnow|libtv|oiioii|flova|happywan|magi)(?![a-z])/i;
+// Security, safety audits, test scores and policy are about models but not something to create with;
+// they only show folded under the launch they belong to.
+var briefOffRe=/网络(?:安全|防御|攻击)|\bcyber|漏洞|木马|恶意|密码学|审计|监管|监控|对齐|作弊|失当|出口管制|调查|安全(?:评估|监督|事件|论证|测试)|评测|测评|基准|得分|benchmark|\barena\b|权重榜|编码榜|智能指数|系统卡|限流|额度|配额|\bRNA\b|医学|科学发现/i;
 function briefCut(s,n){s=String(s||'').trim();return s.length>n?s.slice(0,n-1)+'…':s}
 // One short plain-Chinese headline per competitor item; the long note stays behind a click.
 function briefTitle(x){
  var z=/[\u4e00-\u9fff]/,n=x.name.replace(/^(Introducing|Meet)\s+/i,'').replace(/\s+on\s+[A-Z]\w*\b.*$/,'').replace(/\s+(and|&)\s+/g,' / '),s=((x.note||'').split(/[。；;]/)[0].split(/[，,]/).filter(function(c){return !/^在|时$/.test(c)})[0]||'').replace(/^用户(可以|可通过|可)?\s*/,'');
- if(x.type==='模型接入')return '接入 '+briefCut(n,36);
+ // "X now does Y" is an upgrade of something already there, so it reads from its description instead.
+ if(x.type==='模型接入'&&!/\bnow\b/i.test(n))return '接入 '+briefCut(n,36);
  return briefCut(String(x.t||(z.test(x.name)&&!/[A-Za-z]+ [A-Za-z]+ [A-Za-z]+/.test(x.name)?x.name:z.test(s)&&!/官方|官网|应用页|页面|列出|确认/.test(s)?s:n)).split(x.brand+' 上的 ').join('').replace(x.brand+' ','').replace(/^[×|:：·\s-]+/,''),40);
 }
 function briefKind(x,title){var s=title+' '+x.name+' '+x.area;return /工作室|studio|agent|智能体|skill|插件|画布|canvas|剪辑/i.test(s)?'工作室 / 智能体':/合作|伙伴|partner|营销|marketing|大赛|比赛|奖池|促销|折扣/i.test(s)?'合作 / 营销':followKinds(s).filter(function(k){return k!=='Agent'})[0]||'其他'}
@@ -410,7 +414,7 @@ function briefRank(title){return /3D ?打印/i.test(title)?1:briefNewsRe.test(ti
 function briefCreativeFirst(rows){return rows.filter(function(x){return x.category!=='llm'}).concat(rows.filter(function(x){return x.category==='llm'}))}
 function juyaPicker(issues,day){return '<div class="filter-row" role="group" aria-label="橘鸦刊期">'+issues.map(function(x){var d=briefIssueDay(x);return '<button class="filter-chip '+(d===day?'active':'')+'" aria-pressed="'+(d===day)+'" data-juya-issue="'+d+'">'+d.slice(5)+' · '+x.items.length+' 条</button>'}).join('')+'</div>'}
 // Juya headlines about a major vendor's new product; offers, quotas and trials stay out.
-function juyaLaunch(x){return /^(要闻|产品应用)$/.test(x.category||'')&&/^(OpenAI|Google|Meta|Anthropic|Apple|Microsoft|微软|字节|腾讯|阿里|快手|剪映|百度|美团).{0,24}(推出|发布|上线|升级|改进|开放)/i.test(x.title)&&!/试点|活动|额度|用量|计费|测试|账号/.test(x.title)}
+function juyaLaunch(x){return /^(要闻|产品应用)$/.test(x.category||'')&&/^(OpenAI|Google|Meta|Anthropic|Apple|Microsoft|微软|字节|腾讯|阿里|快手|剪映|百度|美团).{0,24}(推出|发布|上线|升级|改进|开放)/i.test(x.title)&&!/试点|活动|额度|用量|计费|测试|账号|报告/.test(x.title)}
 function briefGram(s){var t=String(s).toLowerCase().replace(/[^a-z0-9.\u4e00-\u9fff]/g,''),g=new Set();for(var i=0;i<t.length-1;i++)g.add(t.substr(i,2));return g}
 function followCard(x,meta){return '<article class="release-card"><div class="release-meta"><time>'+esc(x.day)+(x.observed?' 观察到':'')+'</time>'+meta+'</div><div class="release-main"><h3>'+esc(x.name)+'</h3>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div><div class="release-actions">'+(x.fit?'<p class="release-access">'+esc(x.fit)+'</p>':'')+(safeUrl(x.url)==='#'?'':'<a href="'+safeUrl(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.link||'官方原文')+' ↗</a>')+'</div></article>'}
 function followSection(id,title,cards,emptyText){var first=cards.slice(0,8),rest=cards.slice(8);return '<section class="topic-section" id="'+id+'"><h2>'+esc(title)+' <small>'+cards.length+' 条</small></h2>'+(cards.length?'<div class="release-grid">'+first.join('')+'</div>'+(rest.length?'<details><summary>其余 '+rest.length+' 条</summary><div class="release-grid">'+rest.join('')+'</div></details>':''):empty(emptyText))+'</section>'}
@@ -476,7 +480,7 @@ function briefGroup(y){return y.v?'视频':y.more.length?briefKind({name:'',area
 function briefRow(y,prev,label){var fresh=prev&&y.day>=prev,d=y.day.slice(5);label=label||y.brand;
  if(y.v){var ms=[];y.v.forEach(function(v){briefModels(v.name+' '+(v.t||'')).forEach(function(m){if(ms.indexOf(m[1])<0)ms.push(m[1])})});return briefLi(fresh,label,'发了 '+y.v.length+' 条演示视频'+(ms.length?'：'+ms.slice(0,4).join('、')+(ms.length>4?' 等':''):''),y.v[0].url,d,'<ul>'+y.v.map(function(v){return '<li>'+briefLink(v.url,briefCut((v.note||v.name).replace(/^官方演示视频：/,''),48))+'</li>'}).join('')+'</ul>')}
  if(y.more.length)return briefLi(fresh,label,y.area+' · '+(y.more.length+1)+' 项更新',y.x.url,d,'<ul>'+[y.x].concat(y.more).map(function(v){return '<li>'+briefLink(v.url,briefTitle(v))+'</li>'}).join('')+'</ul>');
- var x=y.x,note=/尚无可靠|平台页面列出该项/.test(x.note)||x.note===y.title?'':x.note;return briefLi(fresh,label,y.title,x.url,d,note?'<p>'+esc(note)+' '+briefLink(x.url,'原文 ↗')+'</p>':'')}
+ var x=y.x,note=/^平台日志确认接入|平台页面列出该项/.test(x.note)||x.note===y.title?'':x.note;return briefLi(fresh,label,y.title,x.url,d,note?'<p>'+esc(note)+' '+briefLink(x.url,'原文 ↗')+'</p>':'')}
 var followWatch={video:/\bkling|可灵|seedance|hailuo|海螺|vidu|pixverse|wan|magi|veo|muse|grok|lip ?sync|starlight|hyperion|\bastra/i,image:/seedream|seededit|midjourney|niji|gpt|nano banana|imagen|muse/i,audio:/seed|minimax|mureka|eleven|suno|\budio|lyria|gemini|gpt|mirelo|muse/i,llm:/gpt|claude|gemini|deepseek|kimi|minimax|grok/i};
 function freshRows(days,now){
  var groups=[['video','视频'],['image','图片'],['audio','音频'],['llm','大语言模型']],watch=function(x,n){return groups.some(function(g){return (x?categoryFilter(x,g[0]):n.k.includes(g[1]))&&followWatch[g[0]].test(x?x.modelName:n.t)})};

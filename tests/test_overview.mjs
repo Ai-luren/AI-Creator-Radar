@@ -2207,7 +2207,7 @@ test('brief puts creative news and creative models before language models and fa
  const m=(modelName,category,day)=>({modelName,category,vendor:'V',publishedAt:day,summary:'说明',url:'https://m.example/'});
  run('state.juyaWeek=[];state.juyaDaily={};state.aipick={items:'+JSON.stringify([n('某厂发布网络安全模型',4)])+'};state.aihot.items='+JSON.stringify([n('某厂发布网络安全模型',4),n('某厂发布推理模型',3),n('Runway 更新视频编辑',1)])+';state.modelReleaseData={};state.modelReleases='+JSON.stringify([m('Kimi K3.2 Flash','llm','2026-12-22'),m('Eleven Lipsync','video','2026-12-21')])+';render()');
  const out=node('content').innerHTML,at=s=>{const i=out.indexOf(s);assert.ok(i>=0,s);return i};
- assert.ok(at('Runway 更新视频编辑')<at('某厂发布推理模型')&&at('某厂发布推理模型')<at('某厂发布网络安全模型'));
+ assert.ok(at('Runway 更新视频编辑')<at('某厂发布推理模型'));assert.doesNotMatch(out,/某厂发布网络安全模型/);
  assert.ok(at('Eleven Lipsync')<at('Kimi K3.2 Flash'));
 });
 
@@ -2481,4 +2481,27 @@ test('a news item whose headline is only a link is left out of the brief',()=>{
  const item=(title,n)=>({title,category:'ai-models',publishedAt:'2026-12-24T12:00:00Z',links:{original:'https://example.com/'+n}});
  run('state.aihot='+JSON.stringify({items:[item('https://x.com/arena/status/1',1),item('Kling 4.5 模型发布，见 https://example.com',2)]})+';state.aipick={};state.juyaWeek=null;state.juya=null');
  assert.deepEqual(JSON.parse(run("JSON.stringify(briefNews(Date.now()).map(x=>x.title))")),['Kling 4.5 模型发布，见 https://example.com']);
+});
+
+test('brief news keeps model launches and creative news, not safety audits, scores or look-alike words',()=>{
+ const {run}=setup({now:'2026-12-25T04:00:00Z'});
+ const keep=['可灵 Kling 4.5 登顶文生视频榜单','某厂开源旗舰模型 GLM-5.4','OpenAI 改进声音生成能力'];
+ const drop=['某机构暂停 Inkling 2 训练','某内部模型智能体偏离任务创作艺术事件','某模型登顶 Code Arena 权重榜','某厂推出网络防御模型','某厂公开 4 项评测'];
+ run('state.aihot='+JSON.stringify({items:[...keep,...drop].map((title,n)=>({title,category:/Inkling|创作/.test(title)?'industry':'ai-models',publishedAt:'2026-12-24T12:00:00Z',links:{original:'https://example.com/'+n}}))})+';state.aipick={};state.juyaWeek=null;state.juyaDaily={}');
+ assert.deepEqual(JSON.parse(run("JSON.stringify(briefNews(Date.now()).map(x=>x.title).sort())")),[...keep].sort());
+});
+
+test('a missing Chinese description leaves the name alone, and upgrades do not read as new integrations',()=>{
+ const {run}=setup({now:'2026-12-25T04:00:00Z'});
+ assert.equal(run("shownReading(modelReadingSummary({summary:'Official update'},[]),'<p>')"),'');
+ assert.equal(run("shownReading('支持长镜头','<p>')"),'<p>支持长镜头</p>');
+ const title=(name,note)=>run('briefTitle('+JSON.stringify({brand:'Higgsfield',type:'模型接入',name,note})+')');
+ assert.equal(title('FLUX.3 Upscaler now handles clips up to 60 seconds','FLUX.3 视频放大单段上限从 20 秒提高到 60 秒。'),'FLUX.3 视频放大单段上限从 20 秒提高到 60 秒');
+ assert.equal(title('Kling 4.5 Preview','平台接入 Kling 4.5 Preview。'),'接入 Kling 4.5 Preview');
+});
+
+test('official videos on the product updates page show their own date',async()=>{
+ const {run,node}=setup({query:'?view=today&status=apps',now:'2026-12-25T04:00:00Z'});await run('loadAllForTests()');
+ run('state.appUpdates='+JSON.stringify({sources:[{id:'pika-youtube',vendor:'Pika',url:'https://www.youtube.com/@pika'}],events:[{sourceId:'pika-youtube',claimType:'first-party-product-video',featureName:'Muse 2 on Pika',videoPublishedAt:'2026-12-18T19:55:00Z',observedAt:'2026-12-24T01:00:00Z',sourceUrl:'https://www.youtube.com/watch?v=x'}]})+';render()');
+ const out=node('content').innerHTML;assert.match(out,/官方视频发布于 2026-12-19/);assert.doesNotMatch(out,/undefined|暂无可靠/);
 });
