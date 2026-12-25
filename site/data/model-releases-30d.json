@@ -4,7 +4,7 @@
   "windowDays": 30,
   "windowStart": "2026-11-26",
   "windowEnd": "2026-12-25",
-  "updatedAt": "2026-12-25T05:33:09Z",
+  "updatedAt": "2026-12-25T06:13:56Z",
   "categories": [
     "video",
     "image",
@@ -37,6 +37,30 @@
           "智能体"
         ],
         "bestFor": "适合处理高负载的文档分析、信息提取及自动化研究工作。"
+      }
+    },
+    {
+      "id": "review-20261225-zonos3-small",
+      "publishedAt": "2026-12-22",
+      "category": "audio",
+      "vendor": "Zyphra",
+      "modelName": "ZONOS3-Small",
+      "summary": "一个模型同时做配音、语音识别和声音理解；可以克隆声音，也能用文字描述控制语气。",
+      "access": "Apache 2.0 开源",
+      "url": "https://www.zyphra.com/our-work/zonos3-small",
+      "sourceName": "Zyphra 官方发布文章",
+      "modelFamilyId": "zonos",
+      "modelVersionId": "zonos3-small",
+      "evidenceType": "official-release",
+      "verifiedAt": "2026-12-25",
+      "strength": {
+        "tags": [
+          "语音配音",
+          "声音克隆",
+          "情感表达",
+          "语音转文字"
+        ],
+        "bestFor": "适合视频配音工作，能通过文字指令精准控制语气、情感和背景音效，并支持多角色声音克隆。"
       }
     },
     {
@@ -879,6 +903,36 @@
     }
   ],
   "verifiedStages": [
+    {
+      "id": "stage-model-stage-voxtral-3-1-20261221",
+      "stageDate": "2026-12-21",
+      "stage": "preview",
+      "category": "audio",
+      "vendor": "Mistral AI",
+      "modelName": "Voxtral 3.1",
+      "summary": "四个语音模型公开预览：三个做转录，其中一个可实时转写；一个做配音，支持 39 种语言和声音克隆。",
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "sourceName": "Mistral 官方更新日志",
+      "modelFamilyId": "voxtral",
+      "modelVersionId": "voxtral-3-1",
+      "verifiedAt": "2026-12-25",
+      "access": "Mistral API 与 AI Studio 公开预览"
+    },
+    {
+      "id": "stage-model-stage-martel-20261221",
+      "stageDate": "2026-12-21",
+      "stage": "announcement",
+      "category": "3d",
+      "vendor": "World Labs",
+      "modelName": "Martel",
+      "summary": "用一张图生成可以走动的 3D 场景，能在常用 3D 软件里继续编辑。",
+      "url": "https://worldlabs.ai/blog/martel",
+      "sourceName": "World Labs 官方博客",
+      "modelFamilyId": "world-labs-martel",
+      "modelVersionId": "martel",
+      "verifiedAt": "2026-12-25",
+      "access": "官方文章介绍了研究和演示，没有写开放使用的方式"
+    },
     {
       "id": "stage-model-stage-seedance-2-6-ark-20261218",
       "stageDate": "2026-12-18",
