@@ -130,12 +130,13 @@ class ProductLinks(VisibleText):
 
 
 class JianyingModelMenu(HTMLParser):
-    """The 剪映 site's collapsed 模型广场 menu (opened by click), scoped by its test ids.
+    """The 剪映 site's collapsed 模型广场 (now 功能与模型) menu, scoped by its test ids.
 
-    Only anchors inside ``nav-model-plaza-dropdown`` with an ``nav-model-item-<slug>``
+    Only anchors inside one of ``MENUS`` with an ``nav-model-item-<slug>``
     id are read; the model name is the first text and a ``nav-model-badge`` span is
     the publisher's own badge (首发 etc.). No dates are read: none are published.
     """
+    MENUS={"nav-model-plaza-dropdown","nav-features-models-dropdown"}
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.depth=0
@@ -149,7 +150,7 @@ class JianyingModelMenu(HTMLParser):
             return
         self.depth+=1
         testid=a.get("data-testid") or ""
-        if self.menu_depth is None and testid=="nav-model-plaza-dropdown":
+        if self.menu_depth is None and testid in self.MENUS:
             self.menu_depth=self.depth
         elif self.menu_depth is not None and tag=="a" and testid.startswith("nav-model-item-"):
             self.item={"slug":testid[len("nav-model-item-"):],"href":a.get("href",""),"parts":[],"badge":"","depth":self.depth}
@@ -490,8 +491,6 @@ def parse_product_surface(page,source):
     elif source["id"]=="jianying-model-hub":
         # 剪映 Hub model plaza: a catalogue listing in the site menu, not a dated
         # launch. The publisher's 首发 badge is kept as a label, never as a date.
-        if not all(x in text for x in ("剪映","模型广场")):
-            raise ValueError("Jianying model plaza navigation missing")
         menu=JianyingModelMenu()
         menu.feed(page)
         menu.close()

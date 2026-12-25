@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from scripts.plan_refresh import GROUPS, plan, execution_plan
+from scripts.plan_refresh import GROUPS, plan, execution_plan, site_entries_due
 
 
 class RefreshPlannerTests(unittest.TestCase):
@@ -35,6 +35,13 @@ class RefreshPlannerTests(unittest.TestCase):
         self.assertFalse(any(plan(self.data, "schedule", now=self.now).values()))
         result = plan(self.data, "push", now=self.now)
         self.assertEqual({k for k, v in result.items() if v}, {"models"})
+
+    def test_competitor_menus_are_read_every_second_round(self):
+        def due(minutes, scope="due"):
+            (self.data / "site-entries.json").write_text(json.dumps({"checkedAt": (self.now - timedelta(minutes=minutes)).isoformat()}), encoding="utf-8")
+            return site_entries_due(self.data, scope, self.now)
+        self.assertTrue(site_entries_due(self.data, now=self.now), "never read")
+        self.assertEqual([due(26), due(56), due(-5), due(56, "models")], [False, True, True, False])
 
     def test_collector_push_preserves_selected_cooldown(self):
         for group in GROUPS:

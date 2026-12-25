@@ -8,7 +8,7 @@
       "role": "discovery",
       "url": "https://aiguanchao.com/feed/featured.xml",
       "type": "product-discovery-feed",
-      "minIntervalMinutes": 720,
+      "minIntervalMinutes": 50,
       "links": [
         {
           "kind": "精选与原文",
@@ -26,10 +26,6 @@
       "type": "product-surface",
       "minIntervalMinutes": 1440,
       "links": [],
-      "aggregateQueryIds": [
-        "flova-aihot",
-        "flova-aipick"
-      ],
       "retiredFor": [
         "flova-changelog",
         "flova-model-directory"
@@ -43,7 +39,7 @@
       "role": "competitor",
       "url": "https://www.flova.ai/en/docs/changelog/",
       "type": "dated-changelog",
-      "minIntervalMinutes": 60,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方 Agent 插件",
@@ -64,17 +60,13 @@
       "role": "competitor",
       "url": "https://www.flova.ai/en/docs/features/generation/models/",
       "type": "product-surface",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方更新日志",
           "url": "https://www.flova.ai/en/docs/changelog/",
           "access": "目录仅确认文档列出的可选模型；接入日期以明确日志为准"
         }
-      ],
-      "aggregateQueryIds": [
-        "flova-aihot",
-        "flova-aipick"
       ]
     },
     {
@@ -84,7 +76,7 @@
       "role": "competitor",
       "type": "product-surface",
       "url": "https://www.flova.ai/en/",
-      "minIntervalMinutes": 720,
+      "minIntervalMinutes": 20,
       "links": []
     },
     {
@@ -107,7 +99,7 @@
       "lookupUrl": "https://itunes.apple.com/lookup?id=6477489729&country=us&entity=software",
       "trackId": 6477489729,
       "expectedName": "Google Gemini",
-      "minIntervalMinutes": 720,
+      "minIntervalMinutes": 20,
       "links": []
     },
     {
@@ -116,7 +108,7 @@
       "vendor": "Higgsfield",
       "url": "https://higgsfield.ai/creator-hub/changelog",
       "type": "higgs-changelog",
-      "minIntervalMinutes": 60,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "New drops / 产品入口",
@@ -148,7 +140,7 @@
       "role": "competitor",
       "type": "config-list",
       "url": "https://higgsfield.ai/blog",
-      "minIntervalMinutes": 60,
+      "minIntervalMinutes": 20,
       "links": [],
       "listConfig": {
         "parseMode": "html",
@@ -175,10 +167,6 @@
       "type": "product-surface",
       "minIntervalMinutes": 360,
       "links": [],
-      "aggregateQueryIds": [
-        "higgsfield-aihot",
-        "higgsfield-aipick"
-      ],
       "retiredFor": [
         "higgsfield-changelog",
         "higgsfield-blog",
@@ -193,7 +181,7 @@
       "role": "competitor",
       "url": "https://github.com/higgsfield-ai/skills",
       "type": "github-feature-merge",
-      "minIntervalMinutes": 720,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方合并记录",
@@ -243,7 +231,7 @@
       "url": "https://jimeng.jianying.com/tutorials/changelog",
       "role": "first-party",
       "type": "dated-changelog",
-      "minIntervalMinutes": 60,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "飞书版更新日志",
@@ -259,7 +247,7 @@
       "role": "competitor",
       "url": "https://jimeng.jianying.com/tutorials",
       "type": "product-surface",
-      "minIntervalMinutes": 1440,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "飞书版教程专区",
@@ -277,7 +265,7 @@
       "lookupUrl": "https://itunes.apple.com/lookup?id=6503676563&country=cn&entity=software",
       "trackId": 6503676563,
       "expectedName": "即梦",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 20,
       "links": []
     },
     {
@@ -287,7 +275,7 @@
       "role": "first-party",
       "url": "https://www.capcut.com/blog",
       "type": "product-surface",
-      "minIntervalMinutes": 720,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "全部工具",
@@ -303,7 +291,7 @@
       "role": "first-party",
       "url": "https://www.jianying.com/",
       "type": "product-surface",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "模型广场专题页",
@@ -319,7 +307,7 @@
       "role": "discovery",
       "url": "https://kreatorflow.ai/news/rss.xml",
       "type": "product-discovery-feed",
-      "minIntervalMinutes": 720,
+      "minIntervalMinutes": 50,
       "links": [
         {
           "kind": "创作资讯",
@@ -335,7 +323,7 @@
       "role": "discovery",
       "type": "product-discovery-feed",
       "url": "https://www.testingcatalog.com/rss/",
-      "minIntervalMinutes": 120,
+      "minIntervalMinutes": 50,
       "links": [
         {
           "kind": "发现线索",
@@ -351,7 +339,7 @@
       "role": "discovery",
       "type": "product-discovery-feed",
       "url": "https://the-decoder.com/feed/",
-      "minIntervalMinutes": 120,
+      "minIntervalMinutes": 50,
       "links": [
         {
           "kind": "发现线索",
@@ -367,7 +355,7 @@
       "role": "discovery",
       "type": "product-discovery-feed",
       "url": "https://www.qbitai.com/feed",
-      "minIntervalMinutes": 120,
+      "minIntervalMinutes": 50,
       "links": [
         {
           "kind": "发现线索",
@@ -383,7 +371,7 @@
       "role": "discovery",
       "type": "config-list",
       "url": "https://news.aibase.com/zh/news",
-      "minIntervalMinutes": 120,
+      "minIntervalMinutes": 50,
       "listConfig": {
         "parseMode": "html",
         "itemSelector": "a[href^=/zh/news/]",
@@ -410,7 +398,7 @@
       "role": "discovery",
       "type": "config-list",
       "url": "https://news.aibase.com/zh/daily",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 50,
       "listConfig": {
         "parseMode": "html",
         "itemSelector": "a[href^=/zh/daily/]",
@@ -437,7 +425,7 @@
       "role": "discovery",
       "type": "config-list",
       "url": "https://ai-bot.cn/daily-ai-news/",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 50,
       "listConfig": {
         "parseMode": "html",
         "itemSelector": "div.news-item",
@@ -467,7 +455,7 @@
       "role": "discovery",
       "type": "product-discovery-feed",
       "url": "https://aiera.com.cn/feed/",
-      "minIntervalMinutes": 120,
+      "minIntervalMinutes": 50,
       "links": [
         {
           "kind": "发现线索",
@@ -483,7 +471,7 @@
       "role": "discovery",
       "type": "product-discovery-feed",
       "url": "https://rss.beehiiv.com/feeds/2R3C6Bt5wj.xml",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 50,
       "links": [
         {
           "kind": "发现线索",
@@ -499,7 +487,7 @@
       "role": "competitor",
       "url": "https://github.com/liblib-ai/marketplace",
       "type": "github-plugin-release",
-      "minIntervalMinutes": 720,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方插件提交记录",
@@ -546,7 +534,7 @@
       "role": "competitor",
       "url": "https://www.libtv.com/",
       "type": "product-surface",
-      "minIntervalMinutes": 180,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "3D-BOX 官方说明",
@@ -562,12 +550,8 @@
       "role": "competitor",
       "url": "https://www.oiioii.ai/",
       "type": "product-surface",
-      "minIntervalMinutes": 1440,
-      "links": [],
-      "aggregateQueryIds": [
-        "oiioii-aihot",
-        "oiioii-aipick"
-      ]
+      "minIntervalMinutes": 20,
+      "links": []
     },
     {
       "id": "oiioii-changelog-entry",
@@ -576,7 +560,7 @@
       "role": "competitor",
       "url": "https://www.oiioii.ai/zh/changelog",
       "type": "dated-changelog",
-      "minIntervalMinutes": 180,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方模型目录",
@@ -597,7 +581,7 @@
       "role": "competitor",
       "url": "https://www.oiioii.ai/zh/explore/models",
       "type": "product-surface",
-      "minIntervalMinutes": 180,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "产品更新日志",
@@ -622,7 +606,7 @@
       "role": "competitor",
       "url": "https://renoise.tv/features/ai-video-editor",
       "type": "product-surface",
-      "minIntervalMinutes": 720,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方 Mac 入口",
@@ -638,7 +622,7 @@
       "url": "https://renoise.ai/features",
       "role": "competitor",
       "type": "product-surface",
-      "minIntervalMinutes": 720,
+      "minIntervalMinutes": 20,
       "links": []
     },
     {
@@ -674,7 +658,7 @@
       "role": "competitor",
       "url": "https://github.com/renoise-ai/renoise-plugins-official",
       "type": "github-tag-release",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 20,
       "links": []
     },
     {
@@ -684,7 +668,7 @@
       "role": "competitor",
       "url": "https://docs.dev.runwayml.com/changelog.xml",
       "type": "dated-changelog",
-      "minIntervalMinutes": 60,
+      "minIntervalMinutes": 20,
       "links": []
     },
     {
@@ -694,12 +678,8 @@
       "role": "competitor",
       "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
       "type": "product-surface",
-      "minIntervalMinutes": 1440,
-      "links": [],
-      "aggregateQueryIds": [
-        "tapnow-aihot",
-        "tapnow-aipick"
-      ]
+      "minIntervalMinutes": 20,
+      "links": []
     },
     {
       "id": "tapnow-app-catalog",
@@ -708,7 +688,7 @@
       "role": "competitor",
       "type": "product-surface",
       "url": "https://app.tapnow.media/home/app-store",
-      "minIntervalMinutes": 720,
+      "minIntervalMinutes": 20,
       "links": []
     },
     {
@@ -718,7 +698,7 @@
       "role": "competitor",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJseBI5X3K2D59uPGUMuJlg",
       "type": "product-discovery-feed",
-      "minIntervalMinutes": 360,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方视频",
@@ -734,7 +714,7 @@
       "role": "competitor",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCh13OyDSm-Kb8ij3yZArtFg",
       "type": "product-discovery-feed",
-      "minIntervalMinutes": 180,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方视频",
@@ -750,7 +730,7 @@
       "role": "competitor",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCr4IPvFLl00oOOwKQ-wWP8w",
       "type": "product-discovery-feed",
-      "minIntervalMinutes": 180,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方视频",
@@ -766,7 +746,7 @@
       "role": "competitor",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpj1BYddVfBG-nzADvcig5w",
       "type": "product-discovery-feed",
-      "minIntervalMinutes": 180,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方视频",
@@ -782,7 +762,7 @@
       "role": "competitor",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUBqu_z5uP0AZhYtuyFZB3g",
       "type": "product-discovery-feed",
-      "minIntervalMinutes": 180,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方视频",
@@ -797,7 +777,7 @@
       "vendor": "Pika",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0SclYU4iiQRihtmDnak-gQ",
       "type": "product-discovery-feed",
-      "minIntervalMinutes": 180,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方视频",
@@ -812,7 +792,7 @@
       "vendor": "OpenArt",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbSmO2zxCs6m7Ve2CVd6mtg",
       "type": "product-discovery-feed",
-      "minIntervalMinutes": 180,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方视频",
@@ -827,7 +807,7 @@
       "vendor": "PixVerse",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJoeb3B-z9P-co-XVpFmMaQ",
       "type": "product-discovery-feed",
-      "minIntervalMinutes": 180,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方视频",
@@ -842,7 +822,7 @@
       "vendor": "Vidu",
       "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChF9964qVeqdSL9MkzBwCig",
       "type": "product-discovery-feed",
-      "minIntervalMinutes": 180,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方视频",
@@ -879,7 +859,7 @@
       "role": "competitor",
       "url": "https://docs.tapnow.ai/en/docs/changelog",
       "type": "dated-changelog",
-      "minIntervalMinutes": 60,
+      "minIntervalMinutes": 20,
       "links": [
         {
           "kind": "官方 MCP / 外部 Agent",

@@ -20,29 +20,30 @@ class ParallelSnapshotValidationTests(unittest.TestCase):
 
     def run_validation(self, fail=None):
         def runner(command, **kwargs):
-            cwd = kwargs["cwd"]
-            self.calls.append((command, cwd))
+            cwd, part = kwargs["cwd"], kwargs["env"]["TEST_PART"]
+            self.calls.append((command, part))
             if command[1] == "-m":
                 self.assertEqual(cwd, self.root)
             else:
                 self.assertNotEqual(cwd, self.root)
                 self.assertEqual((cwd / "site/snapshot.json").read_text(), "original")
                 self.assertTrue((cwd / "tests/test_overview.mjs").is_file())
-            return SimpleNamespace(returncode=1 if fail in command else 0, stdout="gate output")
+            return SimpleNamespace(returncode=1 if fail in (*command, part) else 0, stdout="gate output")
         with redirect_stdout(io.StringIO()):
             return validate(self.root, runner=runner)
 
-    def test_all_four_existing_gates_are_required(self):
+    def test_every_gate_and_every_part_of_the_page_tests_is_required(self):
         self.assertEqual(self.run_validation(), 0)
-        self.assertEqual(len(self.calls), 4)
+        self.assertEqual(len(self.calls), 6)
+        self.assertEqual(sorted(part for command, part in self.calls if command[0] == "node"), ["1/3", "2/3", "3/3"])
         self.assertEqual((self.root / "site/snapshot.json").read_text(), "original")
 
-    def test_failure_in_either_lane_blocks_publication(self):
-        for failure in ("unittest", "tests/test_overview.mjs", "scripts/validate_model_links.py", "scripts/audit_model_completeness.py"):
+    def test_failure_in_any_lane_blocks_publication(self):
+        for failure in ("unittest", "1/3", "2/3", "3/3", "scripts/validate_model_links.py", "scripts/audit_model_completeness.py"):
             with self.subTest(failure=failure):
                 self.calls.clear()
                 self.assertEqual(self.run_validation(failure), 1)
-                self.assertEqual(len(self.calls), 4)
+                self.assertEqual(len(self.calls), 6)
 
     def test_lane_launch_failure_blocks_publication(self):
         def runner(command, **kwargs):

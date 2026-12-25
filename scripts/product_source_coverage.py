@@ -130,35 +130,6 @@ def shared_model_watch_leads(targeted,snapshots,now):
     return sorted(leads.values(),key=lambda r:(r["reportPublishedAt"],r["brand"],r["url"]),reverse=True)[:120]
 
 
-def aggregate_coverage(spec,targeted,now,snapshots=None):
-    """Selected-report coverage, not a proof of completeness or release facts."""
-    ids=spec.get("aggregateQueryIds")
-    if not ids:
-        return None
-    observed={q["id"]:q for q in targeted.get("queries",[])}
-    rows=[observed.get(qid,{}) for qid in ids]
-    if len(rows)!=2 or {r.get("provider","AIPick") for r in rows}!={"AIHOT","AIPick"}:
-        return {"status":"awaiting-aggregate","missingLanes":[]}
-    limit=now-timedelta(hours=12)
-    fresh=[]
-    for r in rows:
-        last=parse_stamp(r.get("lastAttemptAt"))
-        if not last or last<limit or last>now:
-            return {"status":"awaiting-aggregate","missingLanes":[]}
-        success=parse_stamp(r.get("lastSuccessAt"))
-        counts=r.get("counts") or {}
-        if r.get("status") in {"observed","unchanged"} and success and limit<=success<=now and all(k in counts for k in ("selectedProductFeatures","selectedModelIntegrations")):
-            fresh.append(counts)
-    lanes=("selectedProductFeatures","selectedModelIntegrations")
-    queried={lane for lane in lanes if any(c.get(lane,0)>0 for c in fresh)}
-    visible=readable_competitor_lanes(snapshots,spec.get("vendor") or rows[0].get("term"),now)
-    missing=[lane for lane in lanes if lane not in queried or lane not in visible]
-    return {"status":"aggregate-gap" if missing else "aggregate-covered-sample","missingLanes":missing,
-            "queryLanes":sorted(queried),"readableLanes":sorted(visible),
-            "successfulProviders":len(fresh),"policy":"Require both query and readable selected evidence; not exhaustive coverage."}
-
-
-
 # Recognize content permalinks, not merely an approved domain. Opaque
 # redirect links are deliberately not treated as resolved post identities.
 PLATFORM_CONTENT_PATHS={
@@ -307,73 +278,6 @@ def propagation_feature_name(title,brand):
     return name[1]
 
 
-def propagation_official_gap(spec,previous,snapshots,now):
-    """Existing fresh snapshots can authorize an existing official probe once.
-    No new endpoint, query, author identity, sponsorship or release inference.
-    A successful source read newer than the signal satisfies this probe trigger;
-    source cooldown and circuit breaker are still enforced by collect().
-    """
-    brand=spec.get("vendor")
-    if not spec.get("aggregateQueryIds") or not brand or spec.get("type") not in {"higgs-changelog","dated-changelog","product-surface"}:
-        return []
-    groups={}
-    for payload in (snapshots or {}).values():
-        if not isinstance(payload,dict):
-            continue
-        stamp=selected_validation_stamp(payload)
-        for story,items in ((False,payload.get("items",[])),(True,payload.get("hotTopics",[]))):
-            stamp=selected_validation_stamp(payload,"hotTopics" if story else "items")
-            if not stamp or not now-timedelta(hours=12)<=stamp<=now:
-                continue
-            for item in items if isinstance(items,list) else []:
-                if not isinstance(item,dict) or not story and item.get("selected") is not True:
-                    continue
-                date=parse_stamp(item.get("latestAt") if story else item.get("publishedAt"))
-                if not date or not now-timedelta(days=3)<=date<=now:
-                    continue
-                name=propagation_feature_name(item.get("title"),brand)
-                if not name:
-                    continue
-                links=item.get("links") or {}
-                if not isinstance(links,dict) or not story and links.get("story"):
-                    continue
-                url=links.get("story" if story else "original")
-                if not isinstance(url,str):
-                    continue
-                try:
-                    u=urlsplit(url)
-                    host=u.hostname
-                    if not host or u.username or u.password or u.port not in (None,443) or not (u.scheme=="https" or u.scheme=="http" and host=="mp.weixin.qq.com" and re.match(r"^/s(?:/|$)",u.path)):
-                        continue
-                except ValueError:
-                    continue
-                group=groups.setdefault(name.casefold(),{"name":name,"originals":set(),"story":False,"latest":date})
-                if story:
-                    labels=item.get("sourceNames")
-                    if host not in {"aihot.news","aipick.news"} or not re.fullmatch(r"/story/[A-Za-z0-9-]{1,128}",u.path) or not isinstance(labels,list) or len({x.strip() for x in labels if isinstance(x,str) and x.strip()})<2:
-                        continue
-                    group["story"]=True
-                else:
-                    # Drop tracking query parameters; preserve identifiers on
-                    # query-addressed WeChat and YouTube permalinks.
-                    q=parse_qs(u.query)
-                    identity=tuple((k,tuple(q[k])) for k in ("__biz","mid","idx","sn","v") if k in q)
-                    group["originals"].add((host.lower(),u.path.rstrip("/"),identity))
-                group["latest"]=max(group["latest"],date)
-    last=parse_stamp(next((s.get("lastSuccessAt") for s in previous.get("sources",[]) if s.get("id")==spec["id"]),None))
-    source_ids={s["id"] for s in previous.get("sources",[]) if s.get("vendor")==brand}|{spec["id"]}
-    evidence=[e.get("featureName","") for e in previous.get("events",[]) if e.get("sourceId") in source_ids and e.get("claimType") in {"first-party-product-changelog","first-party-plugin-release","first-party-developer-change"}]
-    result=[]
-    for g in groups.values():
-        if not (g["story"] or len(g["originals"])>=2) or last and last>=g["latest"]:
-            continue
-        name=g["name"]
-        pattern=re.compile((r"(?<![A-Za-z0-9])" if re.match(r"[A-Za-z0-9]",name) else "")+re.escape(name)+(r"(?![A-Za-z0-9])" if re.search(r"[A-Za-z0-9]$",name) else ""),re.I)
-        if not any(isinstance(e,str) and pattern.search(e) for e in evidence):
-            result.append(name)
-    return sorted(result)[:3]
-
-
 def propagation_source_identity(item,platforms):
     """Public post account identifiers or upstream-attributed labels, never guessed authors."""
     links=item.get("links") or {}
@@ -490,70 +394,6 @@ def propagation_source_learning(config,previous,snapshots,releases,now):
     # a reliability/author-verification score. Preserve bounded ledger and ties.
     rows.sort(key=lambda x:(x["recentSevenDayEvents"],x["exclusiveObservedEvents"],x["distinctEvents"],x["lastPublishedDay"],x["id"]),reverse=True)
     return {"windowDays":30,"observations":observations,"candidates":rows[:60],"policy":"Named relevant events only; exclusivity is within the bounded observed ledger, not a real-world exclusive or first release. Upstream-attributed labels are not verified authors. No automatic subscriptions."}
-
-
-def official_freshness_fallback(spec,old,targeted,now):
-    """An aggregate sample cannot indefinitely prevent a due official-source read."""
-    if spec.get("type") not in {"higgs-changelog","dated-changelog","product-surface"} or not spec.get("aggregateQueryIds"):
-        return False
-    last=parse_stamp(old.get("lastSuccessAt"))
-    if last:
-        if last<=now-timedelta(hours=24):
-            return True
-        # Dated logs and a bounded set of high-yield public product/model
-        # surfaces have independent discovery value during an upstream outage.
-        # Their existing nextAttemptAt and source circuit are enforced by collect().
-        core_surface=(spec.get("type")=="product-surface" and spec.get("id") in {
-            "higgsfield-home","libtv-home","oiioii-model-directory","flova-model-directory"})
-        if spec.get("type") in {"higgs-changelog","dated-changelog"} or core_surface:
-            return any(
-                q.get("id") in spec["aggregateQueryIds"]
-                and targeted.get("providerServices",{}).get(q.get("provider","AIPick"),{}).get("error")
-                for q in targeted.get("queries",[])
-            )
-        return False
-    # New official source: retain aggregate-first bootstrap unless the relevant
-    # provider is failing or the initial query has waited a full day.
-    for q in targeted.get("queries",[]):
-        if q.get("id") not in spec["aggregateQueryIds"]:
-            continue
-        service=targeted.get("providerServices",{}).get(q.get("provider","AIPick"),{})
-        queued=parse_stamp(q.get("queuedAt"))
-        if service.get("error") or (queued and queued<=now-timedelta(hours=24)):
-            return True
-    return False
-
-
-def core_official_gap_due(spec, old, targeted, coverage, snapshots, now):
-    """A mature core source may fill a known reading gap at its existing cadence.
-
-    A single provider's empty sample is not absence of news. Do not wait for
-    the second query when a due, established official source can fill the gap.
-    Bootstrap, healthy covered samples and source-local cooldown remain intact.
-    """
-    if not coverage or coverage.get("status") != "awaiting-aggregate":
-        return False
-    if spec.get("id") not in {"higgsfield-changelog", "flova-changelog",
-            "tapnow-changelog", "higgsfield-home", "libtv-home",
-            "oiioii-model-directory", "flova-model-directory"}:
-        return False
-    last = parse_stamp(old.get("lastSuccessAt"))
-    due = parse_stamp(old.get("nextAttemptAt"))
-    if not last or not due or due > now or last > now:
-        return False
-    if now - last < timedelta(minutes=spec["minIntervalMinutes"]):
-        return False
-    ids = set(spec.get("aggregateQueryIds", []))
-    recent = [q for q in targeted.get("queries", []) if q.get("id") in ids
-              and q.get("status") in {"observed", "unchanged"}
-              and (stamp := parse_stamp(q.get("lastSuccessAt")))
-              and now - timedelta(hours=12) <= stamp <= now]
-    if not recent:
-        return False
-    lanes = {"selectedProductFeatures", "selectedModelIntegrations"}
-    counted = {lane for lane in lanes if any((q.get("counts") or {}).get(lane, 0) > 0 for q in recent)}
-    visible = readable_competitor_lanes(snapshots, spec.get("vendor"), now)
-    return bool(lanes - (counted & visible))
 
 
 def product_run_diagnostics(sources, previous, events, now):

@@ -1,11 +1,17 @@
 
-import test from 'node:test';
+import nodeTest from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+
+// TEST_PART=2/3 runs every third test, starting with the second; validate_snapshot.py runs the parts side by side.
+const [part,parts]=(process.env.TEST_PART||'1/1').split('/').map(Number);
+assert.ok(Number.isInteger(parts)&&Number.isInteger(part)&&part>=1&&part<=parts,'TEST_PART must look like 2/3');
+let seen=0;
+function test(...args){if(seen++%parts===part-1)nodeTest(...args)}
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const html=fs.readFileSync(path.join(root,'site/index.html'),'utf8');

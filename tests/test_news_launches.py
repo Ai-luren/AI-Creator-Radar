@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import check_model_resources as links  # noqa: E402
 import collect_app_updates as apps  # noqa: E402
 import collect_news_launches as m  # noqa: E402
+from collect_site_entries import PAGES, last_reads  # noqa: E402
 
 TODAY = date(2030, 5, 20)
 PAGE = "<title>Meet Lumo 3 | Acme</title><h1>Lumo 3</h1><p>May 18, 2030</p><p>A voice model.</p>"
@@ -65,26 +66,22 @@ class SourceSelfCheckTests(unittest.TestCase):
         monitor = {"sources": [{"name": "某厂官网", "active": True, "error": "HTTP 500", "lastSuccessAt": "2030-05-12T00:00:00Z"}]}
         self.assertEqual([x["name"] for x in apps.source_alerts(config, result, health, monitor, now)],
                          ["某厂官网", "quiet", "教程和资料的链接检查"])
+        # One page of a brand that keeps failing is enough to name the brand.
+        (_, front), (_, second) = PAGES["TapNow"]
+        state = {"brands": {"TapNow": {"pages": {front: "2030-05-20", second: "2030-05-14", "https://example.com/left": "2030-01-01"}}}}
+        self.assertEqual([x["name"] for x in apps.source_alerts({}, {}, {}, {}, now, others=last_reads(state))], ["TapNow 官网入口"])
 
-    def test_a_source_that_worked_lately_is_tried_again_the_next_day(self):
+    def test_two_hiccups_do_not_silence_a_source_that_worked_lately(self):
         now = datetime(2030, 5, 20, 12, tzinfo=timezone.utc)
-        spec = {"id": "feed", "name": "某资讯源", "vendor": "某资讯源", "url": "https://example.com/feed", "links": [],
-                "type": "product-discovery-feed", "minIntervalMinutes": 120}
+        lately, long_ago = "2030-05-17T00:00:00+00:00", "2030-04-01T00:00:00+00:00"
 
-        def tried(last_success, failed_hours_ago, error="ValueError: Invalid RSS XML"):
-            calls = []
-            old = {"schema": "app-updates/v1", "events": [], "sources": [{
-                "id": "feed", "status": "probe-unavailable", "consecutiveFailures": 2, "error": error, "lastSuccessAt": last_success,
-                "checkedAt": (now - timedelta(hours=failed_hours_ago)).isoformat(), "nextAttemptAt": (now + timedelta(days=4)).isoformat()}]}
-            apps.collect({"sources": [spec]}, old, now, fetcher=lambda s: calls.append(s["id"]) or {})
-            return bool(calls)
-        self.assertTrue(tried("2030-05-17T00:00:00+00:00", 30))
-        self.assertFalse(tried("2030-05-17T00:00:00+00:00", 3))
-        # Long dead, never worked, or told to wait by the server: the longer wait stands.
-        self.assertFalse(tried("2030-04-01T00:00:00+00:00", 30))
-        self.assertFalse(tried(None, 30))
-        self.assertFalse(tried("2030-05-17T00:00:00+00:00", 30, "HTTPError: HTTP Error 429: Too Many Requests"))
-        self.assertEqual(datetime.fromisoformat(apps.app_probe_retry_at(ValueError("x"), now, 2, "2030-05-17T00:00:00+00:00")) - now, timedelta(days=1))
+        def hours(error, failures, last_success):
+            return (datetime.fromisoformat(apps.app_probe_retry_at(error, now, failures, last_success)) - now) / timedelta(hours=1)
+        self.assertEqual([hours(ValueError("x"), n, lately) for n in (1, 2, 3, 4, 9)], [1, 2, 4, 8, 8])
+        # Long dead or never worked: once a week. Turned away: once a day at most.
+        self.assertEqual([hours(ValueError("x"), 2, seen) for seen in (long_ago, None)], [168, 168])
+        refused = apps.urllib.error.HTTPError("https://example.com", 403, "Forbidden", {}, None)
+        self.assertEqual([hours(refused, n, lately) for n in (1, 2)], [24, 24])
 
     def test_one_odd_reply_does_not_stop_the_link_check(self):
         import http.client

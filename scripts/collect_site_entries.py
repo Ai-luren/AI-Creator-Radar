@@ -163,6 +163,15 @@ def read_page(page, url):
     return found
 
 
+def last_reads(state):
+    """When each brand's pages were last all read, for the source alerts on the page."""
+    for brand, urls in PAGES.items():
+        read = state.get("brands", {}).get(brand, {}).get("pages", {})
+        days = [read[url] for _, url in urls if url in read]
+        if days:
+            yield brand + " 官网入口", min(days) + "T23:59:59+08:00"
+
+
 def load(path, default):
     return json.loads(path.read_text(encoding="utf8")) if path.exists() else default
 

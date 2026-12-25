@@ -24,6 +24,7 @@ on:
       - 'scripts/scheduler_manifest.py'
       - 'scripts/collection_health.py'
       - 'scripts/publication_guard.py'
+      - 'scripts/content_changes.py'
       - 'scripts/persist_data.sh'
       - 'scripts/run_collection_batch.py'
       - 'scripts/validate_snapshot.py'
@@ -66,6 +67,8 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       changed: ${{ steps.persist.outputs.changed }}
+      news: ${{ steps.news.outputs.news }}
+      site_entries: ${{ steps.plan.outputs.site_entries }}
       validated_revision: ${{ steps.validated.outputs.revision }}
       critical_incident: ${{ steps.health.outputs.critical_incident }}
       publication_status: ${{ steps.publication.outputs.publication_status }}
@@ -169,6 +172,7 @@ jobs:
         run: test ! -e .radar-collection-fatal
 
       - name: Validate creator opportunity records
+        if: steps.plan.outputs.collect == 'true'
         run: |
           python scripts/check_creator_links.py --dry-run
           python scripts/collect_creator_opportunities.py --dry-run
@@ -263,10 +267,19 @@ jobs:
         if: steps.plan.outputs.collect == 'true'
         run: python scripts/preflight.py --digest-only --repair-digest
 
+      # A round that only brought new check times is saved, but neither checked again nor published.
+      - name: See whether readers would find anything new
+        id: news
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python scripts/content_changes.py --output "$GITHUB_OUTPUT"
+
       - name: Check production page and overview payload budget
+        if: steps.plan.outputs.collect == 'true' && steps.news.outputs.news != 'false'
         run: node tests/check_payload_budget.mjs
 
       - name: Validate regenerated snapshot in isolated parallel lanes
+        if: steps.plan.outputs.collect == 'true' && steps.news.outputs.news != 'false'
         run: python scripts/validate_snapshot.py
 
       - name: Check that records do not contradict each other
@@ -291,7 +304,7 @@ jobs:
 
       - name: Note the commit that was just validated
         id: validated
-        if: steps.persist.outputs.changed == 'true'
+        if: steps.persist.outputs.changed == 'true' && steps.news.outputs.news != 'false'
         run: echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Detect unpublished committed site on no-change runs
@@ -301,7 +314,7 @@ jobs:
 
   publish:
     needs: collect
-    if: always() && !cancelled() && github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.scope == 'deploy-only') || (needs.collect.result == 'success' && (needs.collect.outputs.changed == 'true' || needs.collect.outputs.publication_status == 'stale')))
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && ((github.event_name == 'workflow_dispatch' && inputs.scope == 'deploy-only') || (needs.collect.result == 'success' && needs.collect.outputs.news != 'false' && (needs.collect.outputs.changed == 'true' || needs.collect.outputs.publication_status == 'stale')))
     permissions:
       contents: read
       actions: read
@@ -311,6 +324,15 @@ jobs:
     with:
       force: ${{ github.event_name == 'workflow_dispatch' && inputs.scope == 'deploy-only' }}
       validated_revision: ${{ needs.collect.outputs.validated_revision || '' }}
+
+  # Competitors' own menus, about once an hour. In this run and after its push, so the two never
+  # write main at the same time; what it finds goes online with the next round.
+  entries:
+    needs: collect
+    if: needs.collect.outputs.site_entries == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/site-entries.yml
 
   report-integrity-incident:
     needs: [collect, publish]
