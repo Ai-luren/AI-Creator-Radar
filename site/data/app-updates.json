@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-24T23:33:31+00:00",
+  "checkedAt": "2026-12-25T00:18:17+00:00",
   "sources": [
     {
       "id": "aiguanchao-featured",
@@ -1901,12 +1901,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-24T23:33:31+00:00",
       "lastSuccessAt": "2026-12-24T23:33:31+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T00:33:31.633435+00:00"
+      "nextAttemptAt": "2026-12-25T00:33:31.633435+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-model-directory",
@@ -1923,8 +1924,15 @@
       "type": "product-surface",
       "role": "competitor",
       "aggregateCoverage": {
-        "status": "awaiting-aggregate",
-        "missingLanes": []
+        "status": "aggregate-gap",
+        "missingLanes": [
+          "selectedProductFeatures",
+          "selectedModelIntegrations"
+        ],
+        "queryLanes": [],
+        "readableLanes": [],
+        "successfulProviders": 2,
+        "policy": "Require both query and readable selected evidence; not exhaustive coverage."
       },
       "surfaceParserVersion": 2,
       "entries": {
@@ -2791,7 +2799,7 @@
       "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-25T04:48:43.795540+00:00",
-      "skipReason": "awaiting-aggregate"
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "flova-public-home",
@@ -5142,7 +5150,7 @@
       "lastSuccessAt": "2026-12-24T23:33:31+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
       "nextAttemptAt": "2026-12-25T00:33:31.633435+00:00",
       "role": "competitor",
@@ -5156,7 +5164,8 @@
         "readableLanes": [],
         "successfulProviders": 2,
         "policy": "Require both query and readable selected evidence; not exhaustive coverage."
-      }
+      },
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-blog",
@@ -5292,9 +5301,10 @@
       "lastSuccessAt": "2026-12-24T23:33:31+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T00:33:31.633435+00:00"
+      "nextAttemptAt": "2026-12-25T00:33:31.633435+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "higgsfield-home",
@@ -6425,9 +6435,10 @@
       "lastSuccessAt": "2026-12-24T23:33:31+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T00:33:31.633435+00:00"
+      "nextAttemptAt": "2026-12-25T00:33:31.633435+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "jimeng-tutorial-nav",
@@ -7276,18 +7287,17 @@
           "updateType": "discovery-report",
           "productArea": "第三方报道",
           "firstObservedAt": "2026-12-20T13:07:25+00:00",
-          "lastObservedAt": "2026-12-24T22:03:26+00:00",
+          "lastObservedAt": "2026-12-25T00:18:17+00:00",
           "visibleInLatestRead": true
         }
       },
-      "checkedAt": "2026-12-24T22:03:26+00:00",
-      "lastSuccessAt": "2026-12-24T22:03:26+00:00",
+      "checkedAt": "2026-12-25T00:18:17+00:00",
+      "lastSuccessAt": "2026-12-25T00:18:17+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T00:03:26.400941+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-25T02:18:17.399397+00:00"
     },
     {
       "id": "the-decoder-news",
@@ -7304,14 +7314,13 @@
       "type": "product-discovery-feed",
       "role": "discovery",
       "entries": {},
-      "checkedAt": "2026-12-24T22:03:26+00:00",
-      "lastSuccessAt": "2026-12-24T22:03:26+00:00",
+      "checkedAt": "2026-12-25T00:18:17+00:00",
+      "lastSuccessAt": "2026-12-25T00:18:17+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T00:03:26.400941+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-25T02:18:17.399397+00:00"
     },
     {
       "id": "qbitai-news",
@@ -7342,14 +7351,13 @@
           "visibleInLatestRead": false
         }
       },
-      "checkedAt": "2026-12-24T22:03:26+00:00",
-      "lastSuccessAt": "2026-12-24T22:03:26+00:00",
+      "checkedAt": "2026-12-25T00:18:17+00:00",
+      "lastSuccessAt": "2026-12-25T00:18:17+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T00:03:26.400941+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-25T02:18:17.399397+00:00"
     },
     {
       "id": "aibase-news",
@@ -7393,14 +7401,13 @@
           "visibleInLatestRead": false
         }
       },
-      "checkedAt": "2026-12-24T22:03:26+00:00",
-      "lastSuccessAt": "2026-12-24T22:03:26+00:00",
+      "checkedAt": "2026-12-25T00:18:17+00:00",
+      "lastSuccessAt": "2026-12-25T00:18:17+00:00",
       "status": "observed",
       "error": null,
-      "deferred": true,
+      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T00:03:26.400941+00:00",
-      "skipReason": "interval-cooldown"
+      "nextAttemptAt": "2026-12-25T02:18:17.399397+00:00"
     },
     {
       "id": "aibase-daily",
@@ -10698,10 +10705,11 @@
       "status": "observed",
       "lastSuccessAt": "2026-12-24T23:33:31+00:00",
       "error": null,
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-24T23:33:31+00:00",
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T00:33:31.633435+00:00"
+      "nextAttemptAt": "2026-12-25T00:33:31.633435+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-agent-docs",
@@ -11082,18 +11090,6 @@
           "featureName": "Seedance 2.6 on Pika",
           "videoPublishedAt": "2026-12-18T19:55:36+00:00",
           "sourceUrl": "https://www.youtube.com/watch?v=fwEA1STKJss",
-          "category": "app",
-          "claimType": "first-party-product-video",
-          "updateType": "product-demo",
-          "productArea": "官方视频",
-          "firstObservedAt": "2026-12-22T06:32:24+00:00",
-          "lastObservedAt": "2026-12-24T22:03:26+00:00",
-          "visibleInLatestRead": true
-        },
-        "pptg130z0WE": {
-          "featureName": "3D Models on Pika",
-          "videoPublishedAt": "2026-12-18T00:07:11+00:00",
-          "sourceUrl": "https://www.youtube.com/watch?v=pptg130z0WE",
           "category": "app",
           "claimType": "first-party-product-video",
           "updateType": "product-demo",
@@ -11961,12 +11957,13 @@
         }
       },
       "status": "observed",
-      "deferred": false,
+      "deferred": true,
       "checkedAt": "2026-12-24T23:33:31+00:00",
       "lastSuccessAt": "2026-12-24T23:33:31+00:00",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-25T00:33:31.633435+00:00"
+      "nextAttemptAt": "2026-12-25T00:33:31.633435+00:00",
+      "skipReason": "interval-cooldown"
     },
     {
       "id": "tapnow-seed-audio-1-5-model-cn",
@@ -12087,7 +12084,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-24T23:33:31+00:00",
+    "checkedAt": "2026-12-25T00:18:17+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -12345,7 +12342,7 @@
         "label": "Flova",
         "term": "Flova",
         "provider": "AIHOT",
-        "lastAttemptAt": "2026-12-24T09:48:08+00:00",
+        "lastAttemptAt": "2026-12-25T00:18:17+00:00",
         "counts": {
           "items": 0,
           "wechatOriginalLinks": 0,
@@ -12358,10 +12355,10 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-24T09:48:08+00:00",
-        "status": "observed",
-        "lastSuccessAt": "2026-12-24T09:48:08+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-25T00:18:17+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-24T21:48:08.132274+00:00",
+        "nextAttemptAt": "2026-12-25T12:18:17.399397+00:00",
         "priority": 0,
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
@@ -12544,7 +12541,7 @@
         "term": "OiiOii",
         "provider": "AIPick",
         "priority": 0,
-        "lastAttemptAt": "2026-12-24T11:48:21+00:00",
+        "lastAttemptAt": "2026-12-25T00:18:17+00:00",
         "counts": {
           "items": 2,
           "wechatOriginalLinks": 1,
@@ -12557,10 +12554,10 @@
           "selectedCreatorSignals": 0
         },
         "countsObservedAt": "2026-12-24T11:48:21+00:00",
-        "status": "observed",
-        "lastSuccessAt": "2026-12-24T11:48:21+00:00",
+        "status": "unchanged",
+        "lastSuccessAt": "2026-12-25T00:18:17+00:00",
         "error": null,
-        "nextAttemptAt": "2026-12-24T23:48:21.746965+00:00",
+        "nextAttemptAt": "2026-12-25T12:18:17.399397+00:00",
         "intervalMinutes": 720,
         "queuedAt": "2026-11-28T06:49:40+00:00",
         "queryLaneVersion": 2,
@@ -13060,21 +13057,21 @@
     "service": {
       "consecutiveFailures": 0,
       "error": null,
-      "lastSuccessAt": "2026-12-24T23:33:31+00:00",
-      "nextAttemptAt": "2026-12-24T23:58:31.633435+00:00"
+      "lastSuccessAt": "2026-12-25T00:18:17+00:00",
+      "nextAttemptAt": "2026-12-25T00:43:17.399397+00:00"
     },
     "providerServices": {
       "AIHOT": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-24T23:33:31+00:00",
-        "nextAttemptAt": "2026-12-24T23:58:31.633435+00:00"
+        "lastSuccessAt": "2026-12-25T00:18:17+00:00",
+        "nextAttemptAt": "2026-12-25T00:43:17.399397+00:00"
       },
       "AIPick": {
         "consecutiveFailures": 0,
         "error": null,
-        "lastSuccessAt": "2026-12-24T23:33:31+00:00",
-        "nextAttemptAt": "2026-12-24T23:58:31.633435+00:00"
+        "lastSuccessAt": "2026-12-25T00:18:17+00:00",
+        "nextAttemptAt": "2026-12-25T00:43:17.399397+00:00"
       }
     },
     "attemptedThisRun": 2,
@@ -14615,21 +14612,6 @@
       "updateType": "product-demo",
       "productArea": "官方视频",
       "semanticTitleZh": "PixVerse 推出 Seedance 2.6 Flash | 生成更快，消耗更少"
-    },
-    {
-      "id": "653e0652cf750555451b150185628fbfcf103646c284423eccac42f7adc213f7",
-      "sourceId": "pika-youtube",
-      "sourceUrl": "https://www.youtube.com/watch?v=pptg130z0WE",
-      "kind": "first-party-product-video",
-      "observedAt": "2026-12-22T06:32:24+00:00",
-      "releaseDate": null,
-      "featureName": "3D Models on Pika",
-      "videoPublishedAt": "2026-12-18T00:07:11+00:00",
-      "category": "app",
-      "claimType": "first-party-product-video",
-      "updateType": "product-demo",
-      "productArea": "官方视频",
-      "semanticTitleZh": "Pika 上的 3D 模型"
     },
     {
       "id": "5a67a12251be8c723f9ba3e33b27e4a555779ab40818b9b84461409ff661bd4e",
@@ -27278,7 +27260,7 @@
   ],
   "summary": {
     "configuredSources": 55,
-    "successfulThisRun": 6,
+    "successfulThisRun": 4,
     "baselineSources": 45,
     "listedModels": 0,
     "reviewedObservations": 51
@@ -27287,32 +27269,27 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "awaiting-aggregate": 1,
-      "interval-cooldown": 35,
+      "interval-cooldown": 38,
       "navigation-only": 5,
-      "read-success": 6,
+      "read-success": 4,
       "source-circuit-open": 1
     },
-    "attemptedDirectSources": 6,
-    "newObservedRecords": 3,
-    "newRecentDatedProductRecords": 3,
-    "newRecentDatedProductRecordIds": [
-      "28092539f6113a56ed208a0f46f4f270da95bad12f84ebe807db975a1414311f",
-      "94aee92ff8fcc06b2b7511b7a76ee839347323e3cb7b85c2bfac900c0eeb7fb4",
-      "ed5d53cb52923860d216c2d7e41a497f905067c6e9363630f3193aaa8d8e1aa5"
-    ],
+    "attemptedDirectSources": 4,
+    "newObservedRecords": 0,
+    "newRecentDatedProductRecords": 0,
+    "newRecentDatedProductRecordIds": [],
     "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-24T23:47:58+00:00",
+    "checkedAt": "2026-12-25T00:18:34+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
         "fetchedAt": "2026-12-24T23:32:42+00:00",
-        "itemsValidatedAt": "2026-12-24T23:32:42+00:00",
+        "itemsValidatedAt": "2026-12-25T00:17:31+00:00",
         "selectedItems": 107,
         "hotTopics": 0,
         "errors": [],
@@ -27320,10 +27297,10 @@
       },
       {
         "provider": "AIPick",
-        "fetchedAt": "2026-12-24T23:32:53+00:00",
-        "itemsValidatedAt": "2026-12-24T23:32:53+00:00",
+        "fetchedAt": "2026-12-25T00:17:38+00:00",
+        "itemsValidatedAt": "2026-12-25T00:17:38+00:00",
         "selectedItems": 180,
-        "hotTopics": 5,
+        "hotTopics": 4,
         "errors": [],
         "stale": false
       }
@@ -27398,7 +27375,7 @@
         "id": "wechat-article",
         "label": "微信公众号",
         "role": "social",
-        "originalCount": 11,
+        "originalCount": 10,
         "providers": [
           "AIHOT",
           "AIPick"
