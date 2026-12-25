@@ -20,6 +20,7 @@ Sources (official pages only):
 Output: site/data/scene-packaging.json
 """
 import html
+import http.client
 import json
 import re
 import urllib.request
@@ -40,6 +41,7 @@ ACADEMY_SITEMAP = "https://higgsfield.ai/academy/sitemap.xml"
 MAX_GUIDES = 40
 MAX_COURSES = 60
 KEEP_DAYS = 120
+REREAD_HOURS = 20  # known pages rarely change; new ones are still looked for on every run
 
 # Same scene words as site/radar-overview.js sceneOf(); keep the two in step.
 SCENES = [
@@ -59,6 +61,10 @@ MODEL_RE = re.compile(
 ONE_CLICK = r"复刻|一键|\brecreate\b|one[- ]click"
 LOOP = r"每周|下周|再来一轮|下一轮|weekly|every week|next week"
 FILES = r"\.md\b|\.csv\b|下载技能|技能和追踪表|skill file|download"
+
+# Higgsfield's home page answers with more than the 100 header lines Python accepts by default,
+# so the page that links new guides first was never read.
+http.client._MAXHEADERS = 1000
 
 
 def fetch(url):
@@ -150,15 +156,15 @@ def page_facts(page):
     return title, summary, day[:10] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", day[:10]) else ""
 
 
-def collect_posts(previous):
+def collect_posts(previous, reread=True):
     """Higgsfield's own studio posts: one per model or studio, showing what to make with it."""
     try:
         urls = list(dict.fromkeys(re.findall(BLOG_RE, fetch(BLOG_SITEMAP))))[:MAX_POSTS]
     except Exception as error:  # noqa: BLE001
         print("blog sitemap skipped", str(error)[:80])
         urls = []
-    items = {}
-    for url in urls:
+    items, known = {}, set() if reread else {x["url"] for x in previous.values()}
+    for url in (u for u in urls if u not in known):
         try:
             page = fetch(url)
         except Exception as error:  # noqa: BLE001
@@ -177,10 +183,13 @@ def collect_posts(previous):
     return list({**{k: x for k, x in previous.items() if x["kind"] == "博客"}, **items}.values())
 
 
-def collect_guides(previous=None):
+def collect_guides(previous=None, reread=True):
     known = [x["url"] for x in (previous or {}).values() if x["kind"] == "指南"]
     queue, seen, items = list(dict.fromkeys(GUIDE_SEEDS + known)), set(), []
-    while queue and len(seen) < MAX_GUIDES:
+    if not reread:
+        queue, seen = [u for u in GUIDE_SEEDS if u not in known], set(known)
+    limit = len(seen) + MAX_GUIDES
+    while queue and len(seen) < limit:
         url = queue.pop(0)
         if url in seen:
             continue
@@ -243,12 +252,15 @@ def main():
     except (OSError, ValueError):
         doc = {}
     previous = {x["id"]: x for x in doc.get("items", [])}
-    guides = collect_guides(previous) + collect_posts(previous)
+    last = doc.get("rereadAt")
+    reread = not last or now - datetime.fromisoformat(last) >= timedelta(hours=REREAD_HOURS)
+    guides = collect_guides(previous, reread) + collect_posts(previous, reread)
     courses = collect_courses(previous, today, baseline=not previous)
     cutoff = (now.date() - timedelta(days=KEEP_DAYS)).isoformat()
     items = [x for x in guides + courses if x["day"] >= cutoff or x.get("baseline")]
     items.sort(key=lambda x: (x["day"], x["id"]), reverse=True)
     OUTPUT.write_text(json.dumps({"schema": "scene-packaging/v1", "updatedAt": now.isoformat(timespec="seconds"),
+                                  "rereadAt": now.isoformat(timespec="seconds") if reread else last,
                                   "items": items}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     print("scene packaging:", len(guides), "guides and posts,", len(courses), "courses")
 

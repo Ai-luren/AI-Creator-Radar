@@ -39,7 +39,7 @@
 - **创作机会**：`creator-contests.json`、`creator-link-status.json`、`creator-opportunity-discovery.json`。
 - **官方社媒**：`social-accounts.json`、`social-platforms.json`。
 - **发现与证据**：`cross-platform-discovery.json`、`lead-resolution.json`、`model-intake.json`、`model-release-verification-status.json`、`release-recall-status.json`。
-- **运行治理**：`collection-health.json`（尝试、成功和连续失败）、`scheduler-health.json`（到期与可重试边界）、`system-audit.json`（结构和覆盖审计）；线上 `deploy-revision.json` 为发布产物。
+- **运行治理**：`collection-health.json`（尝试、成功和连续失败）、`scheduler-health.json`（到期与可重试边界）；线上 `deploy-revision.json` 为发布产物。
 
 ## 本地检查
 

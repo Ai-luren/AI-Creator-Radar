@@ -61,10 +61,32 @@ class RepositoryHygieneTests(unittest.TestCase):
         self.assertNotIn("model-evaluations.json", page)
         self.assertNotIn("social-trends.json", page)
 
+    def test_retired_evidence_ledger_is_archived_and_nothing_live_uses_it(self):
+        import hashlib
+        from scripts.run_collection_batch import RETIRED_OUTPUTS as outputs
+        archive = ROOT / "archive/retired-evidence-ledger"
+        rows = [line.split(" ", 1) for line in (archive / "blobs.txt").read_text(encoding="utf-8").splitlines()]
+        names = [name for _, name in rows]
+        for expected, name in rows:
+            raw = (archive / name).read_bytes()
+            self.assertEqual(hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\x00" + raw).hexdigest(), expected, name)
+            if not name.startswith("site/"):  # the cloud writer clears the live snapshots
+                self.assertFalse((ROOT / name).exists(), name)
+        self.assertEqual({f"site/data/{n}.json" for n in outputs}, {n for n in names if n.startswith("site/")})
+        modules = {Path(n).stem for n in names if n.startswith("scripts/")}
+        live = [*(ROOT / "scripts").glob("*.py"), *(ROOT / ".github/workflows").glob("*.y*ml")]
+        for path in live:
+            words = set(re.findall(r"\w+", path.read_text(encoding="utf-8")))
+            self.assertFalse(words & modules, str(path))
+        page = "\n".join(p.read_text(encoding="utf-8") for p in [ROOT / "site/index.html", *(ROOT / "site").glob("*.js")])
+        for name in outputs:
+            self.assertNotIn(name + ".json", page)
+
     def test_current_documentation_links_resolve(self):
         paths = list(ROOT.glob("*.md")) + list((ROOT / "docs").rglob("*.md"))
         paths += list((ROOT / "ops").rglob("*.md")) + list((ROOT / ".agents").rglob("*.md"))
-        paths += [ROOT / "archive/README.md", ROOT / "archive/legacy-news/README.md"]
+        paths += [ROOT / "archive/README.md", ROOT / "archive/legacy-news/README.md",
+                  ROOT / "archive/retired-evidence-ledger/README.md"]
         for path in paths:
             for link in re.findall(r"\[[^\]\n]*\]\(([^)\s]+)\)", path.read_text(encoding="utf-8")):
                 parsed = urlsplit(link)

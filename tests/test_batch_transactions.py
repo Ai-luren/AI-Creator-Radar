@@ -28,13 +28,6 @@ class BatchTests(unittest.TestCase):
         self.assertEqual(failures, expected)
         self.assertIn("::warning::" + warning, output.getvalue())
 
-    def test_historical_network_repair_is_maintenance_only(self):
-        for group in ("models", "recovery"):
-            scripts = [s for t in BATCHES[group][1] for s in t]
-            self.assertNotIn("collect_historical_evidence", scripts)
-            self.assertIn("collect_event_reconciliation", scripts)
-        self.assertIn(("collect_historical_evidence", "collect_event_reconciliation"), BATCHES["maintenance"][1])
-
     def test_no_unconsumed_social_trends_or_evaluation_network_collectors(self):
         active = {script for _, transactions in BATCHES.values() for transaction in transactions for script in transaction}
         self.assertNotIn("collect_social_trends", active)

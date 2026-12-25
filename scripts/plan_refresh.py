@@ -11,13 +11,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = {
-    "models": (("model-monitor-status.json", "checkedAt"), ("chronicle-updates-status.json", "checkedAt"), ("model-releases-30d.json", "updatedAt"), ("cross-platform-discovery.json", "checkedAt"), ("lead-resolution.json", "checkedAt"), ("model-intake.json", "checkedAt"), ("release-recall-status.json", "checkedAt"), ("model-release-verification-status.json", "checkedAt"), ("event-reconciliation.json", "checkedAt"), ("product-state.json", "checkedAt"), ("source-search.json", "checkedAt"), ("event-claims.json", "checkedAt"), ("independent-coverage.json", "checkedAt"), ("app-updates.json", "checkedAt")),
+    "models": (("model-monitor-status.json", "checkedAt"), ("chronicle-updates-status.json", "checkedAt"), ("model-releases-30d.json", "updatedAt"), ("cross-platform-discovery.json", "checkedAt"), ("lead-resolution.json", "checkedAt"), ("model-intake.json", "checkedAt"), ("release-recall-status.json", "checkedAt"), ("model-release-verification-status.json", "checkedAt"), ("source-search.json", "checkedAt"), ("app-updates.json", "checkedAt")),
     "selected": (("aihot-items.json", "fetchedAt"),),
     "aipick": (("aipick-data.json", "fetchedAt"),),
     "aihot_daily": (("aihot-daily.json", "fetchedAt"),),
     "juya_daily": (("juya-daily.json", "fetchedAt"),),
     "resources": (("resource-status.json", "checkedAt"), ("reference-rankings.json", "fetchedAt"), ("maomu-rankings.json", "checkedAt"), ("unified-rankings.json", "calculatedAt")),
-    "maintenance": (("model-resource-status.json", "checkedAt"), ("creator-link-status.json", "checkedAt"), ("creator-opportunity-discovery.json", "checkedAt"), ("historical-evidence.json", "checkedAt")),
+    "maintenance": (("model-resource-status.json", "checkedAt"), ("creator-link-status.json", "checkedAt"), ("creator-opportunity-discovery.json", "checkedAt")),
 }
 INTERVAL_MINUTES = {"models": 25, "selected": 25, "aipick": 25, "aihot_daily": 10, "juya_daily": 10, "resources": 350, "maintenance": 1430}
 MANUAL = {
@@ -74,8 +74,7 @@ def read_stamp(data_dir, filename, field):
 
 DAILY_HOURS = {"aihot_daily": 8, "juya_daily": 10}
 CHINA = timezone(timedelta(hours=8))
-MORNING_CRON = "5,15 0,2 * * *"  # old workflow attempts may still be rerun
-MORNING_CRONS = {MORNING_CRON, "15,25 0,2 * * *"}
+MORNING_CRON = "15,25 0,2 * * *"
 
 
 def daily_due(data_dir, group, now):
@@ -115,7 +114,8 @@ def retry_after(data_dir, group, now):
         attempt = datetime.fromisoformat(record["lastAttemptAt"].replace("Z", "+00:00"))
         if attempt.tzinfo is None or attempt > now:
             return None
-        return attempt + timedelta(minutes=15 if count == 1 else 30)
+        # A slow daily batch that keeps failing needs a fix, not 48 more tries a day.
+        return attempt + timedelta(minutes=15 if count == 1 else 180 if group in SLOW_GROUPS and count >= 4 else 30)
     except (OSError, ValueError, TypeError, AttributeError, KeyError):
         # Missing or invalid health metadata must not hide overdue snapshots.
         return None
@@ -132,7 +132,7 @@ def plan(data_dir, event, scope="", now=None, schedule="", respect_backoff=True)
         raise ValueError("Unsupported production event")
     result = {}
     for group, inputs in GROUPS.items():
-        if event == 'schedule' and schedule in MORNING_CRONS and group not in DAILY_HOURS:
+        if event == 'schedule' and schedule == MORNING_CRON and group not in DAILY_HOURS:
             result[group] = False
             continue
         if group in DAILY_HOURS:
@@ -149,9 +149,10 @@ def plan(data_dir, event, scope="", now=None, schedule="", respect_backoff=True)
             minutes = 120
         stamps = [read_stamp(data_dir, filename, field) for filename, field in inputs]
         result[group] = any(stamp is None or stamp > now or now - stamp >= timedelta(minutes=minutes) for stamp in stamps)
-    if respect_backoff:
+    # A push may be the fix itself, so whatever is due runs at once.
+    if respect_backoff and event != "push":
         for group, due in result.items():
-            if not due or (event == "push" and group == "models"):
+            if not due:
                 continue
             retry = retry_after(data_dir, group, now)
             if retry is not None and now < retry:

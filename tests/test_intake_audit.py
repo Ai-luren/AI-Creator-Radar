@@ -58,6 +58,6 @@ class IntakeAuditTests(unittest.TestCase):
     def test_adversarial_audit_separates_coverage_from_structural_errors(self):
         families=[{"id":"demo","vendor":"Vendor","category":"llm","versions":[{"id":"v1","name":"Demo 1"}]}]
         data={"models":families,"topics":[],"digest":{"items":[]},"recall":{"negativeControls":[{"incorrectConfirmedIds":["bad"]}]}}
-        result=inspect(data,{"links":[],"vendorTopics":{}},self.now)
+        result=inspect(data,{"links":[],"vendorTopics":{}})
         self.assertIn("Negative-control article incorrectly confirmed",result["errors"])
         self.assertEqual(result["counts"]["missingEvidence"],1)

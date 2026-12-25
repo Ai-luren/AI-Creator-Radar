@@ -15,4 +15,5 @@
 
 现行运行、设计和数据规则以[根 README](../README.md)、[维护索引](../docs/README.md)为准。本目录其他历史 Markdown 保留原时点内容，不随现行调度状态覆盖。
 
+- [退役核对流程](retired-evidence-ledger/README.md)：2026-12-25 退役的影子证据账本、验收报告和没有页面使用的脚本，含最后一版数据、配置、测试和文档段落。
 - [退役阅读采集器](retired-reading-collectors/README.md)：保留最后版本的 Google Trends RSS、模型测评候选脚本、专用测试和原始快照；不参与线上调度、模型关联或发布包。

@@ -24,6 +24,10 @@ on:
       force:
         type: boolean
         default: false
+      validated_revision:
+        description: "Commit the collector validated minutes ago; the same checks are not repeated on it"
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -60,7 +64,14 @@ jobs:
           package-manager-cache: false
       - name: Check committed page and overview payload budget
         run: node tests/check_payload_budget.mjs
+      - name: Compare with the commit the collector just validated
+        id: validated
+        env:
+          REVISION: ${{ inputs.validated_revision }}
+        run: |
+          if [ "$REVISION" = "$(git rev-parse HEAD)" ]; then echo "same=true" >> "$GITHUB_OUTPUT"; fi
       - name: Validate committed code and snapshots
+        if: steps.validated.outputs.same != 'true'
         run: python scripts/validate_snapshot.py
       - name: Check whether this site tree is already published
         id: publication

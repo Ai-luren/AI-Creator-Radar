@@ -95,6 +95,29 @@ class OfficialChannelTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_product_discovery_feed(feed("Seedance 2.6 on Pika"),source,NOW)
 
+    def test_a_youtube_outage_is_not_retried_for_every_channel(self):
+        import io, urllib.error, urllib.request
+        from scripts import collect_app_updates as apps
+        calls=[]
+        class Down:
+            def open(self,req,timeout):
+                calls.append(req.full_url)
+                raise urllib.error.HTTPError(req.full_url,503,"Service Unavailable",{},io.BytesIO())
+        class Up:
+            def open(self,req,timeout):
+                return "ok"
+        req=urllib.request.Request("https://www.youtube.com/feeds/videos.xml?channel_id=x")
+        apps.YOUTUBE_OUTAGE["channels"]=0
+        try:
+            for _ in range(4):
+                with self.assertRaises(urllib.error.HTTPError):
+                    apps.open_with_retry(Down(),req,pause=0)
+            self.assertEqual(len(calls),4+4+1+1)
+            self.assertEqual(apps.open_with_retry(Up(),req),"ok")
+            self.assertEqual(apps.YOUTUBE_OUTAGE["channels"],0,"one answer means it is back")
+        finally:
+            apps.YOUTUBE_OUTAGE["channels"]=0
+
     def test_random_youtube_503_does_not_open_the_week_long_circuit(self):
         import urllib.error
         from scripts.collect_app_updates import app_probe_retry_at

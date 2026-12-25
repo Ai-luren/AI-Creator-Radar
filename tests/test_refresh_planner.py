@@ -42,19 +42,6 @@ class RefreshPlannerTests(unittest.TestCase):
         self.assertTrue(plan(self.data, "schedule", now=self.now)["selected"])
         self.assertFalse(plan(self.data, "push", now=self.now)["selected"])
 
-    def test_old_or_missing_historical_evidence_only_makes_maintenance_due(self):
-        for group in GROUPS:
-            self.stamp(group)
-        path = self.data / "historical-evidence.json"
-        path.write_text(json.dumps({"checkedAt": (self.now - timedelta(days=2)).isoformat()}))
-        for missing in (False, True):
-            if missing:
-                path.unlink()
-            result = plan(self.data, "schedule", now=self.now)
-            self.assertFalse(result["models"])
-            self.assertTrue(result["maintenance"])
-            self.assertFalse(plan(self.data, "workflow_dispatch", "models", self.now)["maintenance"])
-
     def test_retired_snapshot_timestamps_do_not_trigger_refresh(self):
         for group in GROUPS:
             self.stamp(group)
@@ -79,7 +66,7 @@ class RefreshPlannerTests(unittest.TestCase):
         for group in ("aihot_daily", "juya_daily"):
             name, field = GROUPS[group][0]
             (self.data / name).write_text(json.dumps({field: "2026-11-26T23:50:00Z", "title": "2026-11-26"}), encoding="utf-8")
-        result = plan(self.data, "schedule", now=morning, schedule="5,15 0,2 * * *")
+        result = plan(self.data, "schedule", now=morning, schedule="15,25 0,2 * * *")
         self.assertTrue(result["aihot_daily"])
         self.assertFalse(result["juya_daily"])
         self.assertFalse(result["models"])
@@ -109,6 +96,17 @@ class RefreshPlannerTests(unittest.TestCase):
             self.assertTrue(plan(self.data, "workflow_dispatch", "models", self.now)["models"])
             self.assertTrue(plan(self.data, "push", now=self.now)["models"])
             self.assertTrue(plan(self.data, "schedule", now=self.now + timedelta(minutes=minutes))["models"])
+
+    def test_a_push_retries_a_failed_slow_group_at_once_and_the_clock_waits_longer(self):
+        for group in GROUPS:
+            self.stamp(group, 1500)
+        path = self.data / "collection-health.json"
+        for count, minutes in [(3, 30), (4, 180), (60, 180)]:
+            path.write_text(json.dumps({"sources": {"maintenance-batch": {
+                "status": "degraded", "consecutiveFailures": count, "lastAttemptAt": self.now.isoformat()}}}), encoding="utf-8")
+            self.assertTrue(plan(self.data, "push", now=self.now)["maintenance"], "the push may be the fix")
+            self.assertFalse(plan(self.data, "schedule", now=self.now + timedelta(minutes=minutes - 1))["maintenance"])
+            self.assertTrue(plan(self.data, "schedule", now=self.now + timedelta(minutes=minutes))["maintenance"])
 
     def test_invalid_or_recovered_health_does_not_hide_stale_data(self):
         self.stamp("models", 120)

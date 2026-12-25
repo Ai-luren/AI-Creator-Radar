@@ -16,7 +16,6 @@ on:
       - 'scripts/model_source_policy.py'
       - 'scripts/model_release_ledger.py'
       - 'scripts/snapshot_io.py'
-      - 'scripts/event_reconciliation_evidence.py'
       - 'scripts/build_*.py'
       - 'scripts/check_*.py'
       - 'scripts/link_model_records.py'
@@ -29,9 +28,6 @@ on:
       - 'scripts/run_collection_batch.py'
       - 'scripts/validate_snapshot.py'
       - 'scripts/audit_radar_system.py'
-      - 'scripts/audit_p1_readiness.py'
-      - 'scripts/audit_same_stage_recall.py'
-      - 'scripts/report_acceptance.py'
       - 'config/**'
       - '.github/workflows/update-site.yml'
   schedule:
@@ -70,6 +66,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       changed: ${{ steps.persist.outputs.changed }}
+      validated_revision: ${{ steps.validated.outputs.revision }}
       critical_incident: ${{ steps.health.outputs.critical_incident }}
       publication_status: ${{ steps.publication.outputs.publication_status }}
     timeout-minutes: 45
@@ -272,9 +269,9 @@ jobs:
       - name: Validate regenerated snapshot in isolated parallel lanes
         run: python scripts/validate_snapshot.py
 
-      - name: Publish cross-module integrity audit
+      - name: Check that records do not contradict each other
         if: steps.plan.outputs.collect == 'true'
-        run: python scripts/audit_radar_system.py --write --summary "$GITHUB_STEP_SUMMARY"
+        run: python scripts/audit_radar_system.py
 
       - name: Record validated collection heartbeat and next due time
         if: steps.plan.outputs.collect == 'true'
@@ -292,6 +289,11 @@ jobs:
         if: steps.plan.outputs.collect == 'true'
         run: bash scripts/persist_data.sh
 
+      - name: Note the commit that was just validated
+        id: validated
+        if: steps.persist.outputs.changed == 'true'
+        run: echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
       - name: Detect unpublished committed site on no-change runs
         id: publication
         if: steps.persist.outputs.changed != 'true'
@@ -308,6 +310,7 @@ jobs:
     uses: ./.github/workflows/deploy-pages.yml
     with:
       force: ${{ github.event_name == 'workflow_dispatch' && inputs.scope == 'deploy-only' }}
+      validated_revision: ${{ needs.collect.outputs.validated_revision || '' }}
 
   report-integrity-incident:
     needs: [collect, publish]

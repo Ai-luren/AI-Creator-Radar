@@ -16,9 +16,9 @@ import re
 from urllib.parse import urlencode, urlsplit, urljoin, parse_qs
 
 try:
-    from scripts.collect_product_state import parse_stamp
+    from scripts.snapshot_io import parse_stamp
 except ModuleNotFoundError:
-    from collect_product_state import parse_stamp
+    from snapshot_io import parse_stamp
 
 MAX_CHANGELOG_ROWS=400
 HIGGS_CHANGELOG="https://higgsfield.ai/creator-hub/changelog"

@@ -10,12 +10,12 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 
 try:
-    from scripts.collect_product_state import parse_stamp
+    from scripts.snapshot_io import parse_stamp
     from scripts.product_model_watch import (
         china_calendar_day, REVIEW_CALENDAR_DAYS, RETIRED_PRODUCT_SOURCE_IDS,
     )
 except ModuleNotFoundError:
-    from collect_product_state import parse_stamp
+    from snapshot_io import parse_stamp
     from product_model_watch import (
         china_calendar_day, REVIEW_CALENDAR_DAYS, RETIRED_PRODUCT_SOURCE_IDS,
     )

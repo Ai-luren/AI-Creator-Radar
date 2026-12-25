@@ -10,8 +10,10 @@ from urllib.parse import urlsplit
 
 try:
     from scripts.model_source_parsers import MAX_ITEMS_PER_SOURCE
+    from scripts.snapshot_io import parse_stamp
 except ModuleNotFoundError:
     from model_source_parsers import MAX_ITEMS_PER_SOURCE
+    from snapshot_io import parse_stamp
 
 FEED_CACHE_MAX_AGE = timedelta(hours=6)
 
@@ -87,6 +89,14 @@ def access_retry_at(error, now, minimum):
         except (ValueError, TypeError, OverflowError):
             pass
     return minimum
+
+
+def circuit_length(last_success, now):
+    """A source that worked in the last two weeks is tried daily; only a long-dead page waits a week.
+
+    Two hiccups within hours used to silence a working source for seven days."""
+    last=parse_stamp(last_success)
+    return timedelta(days=1 if last and now-last<=timedelta(days=14) else 7)
 
 
 def retryable_source_error(error: str) -> bool:

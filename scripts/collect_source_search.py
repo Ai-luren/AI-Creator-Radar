@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bounded independent news-index lookup for unresolved model leads.
+"""Bounded lookup of unresolved model leads in the two curated indexes (AIHOT, AIPick).
 
 No paid API, guessed publisher paths, benchmark URLs, or inferred release dates.
 """
@@ -14,8 +14,6 @@ import io
 import json
 from pathlib import Path
 import re
-import subprocess
-import sys
 import urllib.error
 import urllib.request
 from urllib.parse import urlencode, urlsplit
@@ -35,16 +33,12 @@ except ModuleNotFoundError:
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "site/data/source-search.json"
-ENDPOINT = "https://api.gdeltproject.org/api/v2/doc/doc"
-ATTRIBUTION = {"name": "GDELT DOC 2.0", "url": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/"}
 AIHOT_ENDPOINT = "https://aihot.news/api/v1/items"
 AIHOT_ATTRIBUTION = {"name": "AIHOT", "url": "https://aihot.news"}
 AIPICK_ENDPOINT = "https://aipick.news/api/v1/items"
 AIPICK_ATTRIBUTION = {"name": "AIPick", "url": "https://aipick.news"}
 MAX_BYTES = 2 * 1024 * 1024
-BROAD_DEADLINE_SECONDS = 8
-BROAD_SOCKET_TIMEOUT_SECONDS = 6
-OPEN_STATES = {"needs-source", "probe-unresolved", "awaiting-probe", "needs-product-identity", "needs-repository-identity"}
+NAMES_PER_RUN = 3
 
 
 def stable_id(*parts):
@@ -119,7 +113,7 @@ def scheduling_day(value):
         return None
 
 
-def build_targets(families, discovery, reconciliation, product_state):
+def build_targets(families, discovery):
     index = model_index(families)
     names = {(f["id"], v["id"]): (safe_name(v.get("name")) or safe_name((v.get("releaseEvidence") or {}).get("modelName")))
              for f in families for v in f.get("versions", [])}
@@ -161,225 +155,7 @@ def build_targets(families, discovery, reconciliation, product_state):
                 # existing bounded index budget, not a direct arbitrary URL probe.
                 add(candidate_name(lead.get("title")), None, lead["id"], lead.get("firstSeenAt"),
                     reported=lead.get("reportedAt"), discovery_backed=True)
-    for task in reconciliation.get("tasks", []):
-        if task.get("state") not in OPEN_STATES:
-            continue
-        obj = task.get("identity") or {}
-        identity = (obj.get("modelFamilyId"), obj.get("modelVersionId"))
-        if identity in names:
-            add(names[identity], identity, task["id"], task.get("firstDetectedAt"), reported=task.get("reportedDay") or task.get("reportedReleaseDate") or task.get("repositoryCreatedAt"))
-        elif task.get("taskType") in {"product-observation", "independent-repository"}:
-            add(task.get("modelName"), None, task["id"], task.get("firstDetectedAt"), reported=task.get("reportedReleaseDate") or task.get("repositoryCreatedAt") or task.get("reportedDay"))
-    for event in product_state.get("events", []):
-        if event.get("eventType") not in {"added-to-catalog", "baseline-recent-reported-date"}:
-            continue
-        if event.get("identity"):
-            continue
-        name = (event.get("product") or {}).get("name")
-        identity = identify(index, name)
-        if not identity:
-            add(name, None, event["id"], event.get("observedAt"), reported=(event.get("product") or {}).get("reportedReleaseDate"))
     return targets
-
-
-def unverified_channel_pointer(raw):
-    """Retain a discovered original social/WeChat URL, not an official proof."""
-    try:
-        p = urlsplit(raw or "")
-        if p.scheme != "https" or p.username or p.password or p.port not in (None, 443):
-            return None
-        if p.hostname in {"x.com", "twitter.com", "www.x.com", "www.twitter.com"} and re.fullmatch(r"/[A-Za-z0-9_]{1,15}/status/[0-9]{10,25}/?", p.path):
-            return "https://x.com" + p.path.rstrip("/")
-        if p.hostname == "mp.weixin.qq.com" and re.fullmatch(r"/s/[A-Za-z0-9_-]{8,100}", p.path):
-            return "https://mp.weixin.qq.com" + p.path
-    except (ValueError, TypeError):
-        pass
-    return None
-
-
-def local_context(target, discovery, reconciliation, product_state, index, allowed):
-    """Reuse persisted observations without manufacturing independent evidence.
-
-    Existing catalog facts and prior observations are context, not fresh recall
-    or proof that the reported event occurred. This path requires no network.
-    """
-    obj = target.get("identity") or {}
-    identity = (obj.get("modelFamilyId"), obj.get("modelVersionId"))
-    if not all(identity):
-        values = repository_backed_names(discovery).get(str(target.get("query") or "").casefold(), [])
-        if len({row["url"] for _, row in values}) != 1:
-            return []
-        # Prefer the configured listing observation if it exists; otherwise
-        # retain the exact original URL and original briefing attribution.
-        values.sort(key=lambda pair: (pair[1].get("dateKind") != "repository-created-at", pair[1]["id"]))
-        return [{"kind": "repository-pointer-unverified", "sourceUrl": row["url"],
-                 "sourceRecordId": row["id"], "sourceId": row["sourceId"],
-                 "assertedDate": None, "originalVerificationAt": None,
-                 "lastObservedAt": row.get("lastSeenAt") or row.get("firstSeenAt"),
-                 "provenance": "existing-discovery"} for _, row in values[:1]]
-    records = {}
-
-    def add(row):
-        records[stable_id(row["kind"], row["sourceUrl"], row.get("sourceRecordId"),
-                          row.get("assertedDate"))] = row
-
-    for row in reconciliation.get("evidence", []):
-        if (row.get("modelFamilyId"), row.get("modelVersionId")) != identity or not url_key(row.get("sourceUrl")):
-            continue
-        add({"kind": row["claimType"], "sourceUrl": row["sourceUrl"],
-             "sourceRecordId": row["id"], "assertedDate": row.get("assertedDate"),
-             "originalVerificationAt": row.get("originalVerificationAt"),
-             "datePrecision": row.get("datePrecision"), "provenance": "persisted-evidence"})
-    for lead in discovery.get("items", []):
-        if lead.get("dateKind") == "repository-created-at":
-            continue
-        if identify(index, lead.get("title"), lead.get("titleHints") or ()) != identity:
-            continue
-        channel = unverified_channel_pointer(lead.get("url"))
-        if channel:
-            add({"kind": "publisher-channel-pointer-unverified", "sourceUrl": channel,
-                 "sourceRecordId": lead["id"], "sourceId": lead["sourceId"],
-                 "assertedDate": None, "originalVerificationAt": None,
-                 "lastObservedAt": lead.get("lastSeenAt") or lead.get("firstSeenAt"),
-                 "provenance": "existing-discovery"})
-        for raw in lead.get("officialArticleUrls", []):
-            url = article_url(raw, allowed)
-            if url:
-                add({"kind": "original-url-pointer", "sourceUrl": url,
-                     "sourceRecordId": lead["id"], "sourceId": lead["sourceId"],
-                     "assertedDate": None, "originalVerificationAt": None,
-                     "lastObservedAt": lead.get("lastSeenAt") or lead.get("firstSeenAt"),
-                     "provenance": "existing-discovery"})
-    for source in product_state.get("sources", []):
-        if not source.get("lastSuccessAt") or not url_key(source.get("url")):
-            continue
-        for key, entry in source.get("entries", {}).items():
-            product = entry.get("product") or {}
-            if entry.get("missingChecks", 0) or identify(index, product.get("name")) != identity:
-                continue
-            add({"kind": "catalog-listing-observed", "sourceUrl": source["url"],
-                 "sourceRecordId": key, "sourceId": source["id"],
-                 "assertedDate": None, "originalVerificationAt": source["lastSuccessAt"],
-                 "reportedReleaseDate": product.get("reportedReleaseDate"),
-                 "firstObservedAt": entry.get("firstSeenAt"),
-                 "provenance": "product-catalog"})
-    # Retain the explicit distinction between dated primary evidence,
-    # unverified pointers, and third-party product listing observations.
-    return sorted(records.values(), key=lambda r: (r["kind"], r["sourceUrl"],
-                  r.get("sourceRecordId") or ""))[:40]
-
-
-def parse_results(payload, target, allowed, families):
-    if not isinstance(payload, dict) or not isinstance(payload.get("articles"), list):
-        raise ValueError("Unexpected GDELT response schema")
-    index = model_index(families)
-    expected = target.get("identity")
-    exact = re.compile(r"(?<![A-Za-z0-9.])" + re.escape(target["query"]) +
-                       r"(?![A-Za-z0-9.]|[-_][A-Za-z0-9]|\s+(?:pro|plus|flash|mini|lite|live|medical|fast|preview|ultra|max|omni|next|code|instruct)\b)", re.I)
-    results = {}
-    for item in payload["articles"][:30]:
-        if not isinstance(item, dict):
-            continue
-        title = clean_text(item.get("title") or "")
-        url = https_url(item.get("url"))
-        if not title or not url or non_release_title(title):
-            continue
-        if expected:
-            found = identify(index, title)
-            if found != (expected["modelFamilyId"], expected["modelVersionId"]):
-                continue
-        elif not exact.search(title):
-            continue
-        key = url_key(url)
-        if not key:
-            continue
-        seen = str(item.get("seendate") or "")
-        if not re.fullmatch(r"\d{8}T\d{6}Z", seen):
-            seen = None
-        results[key] = {"url": url, "title": title[:240], "domain": urlsplit(url).hostname,
-                        "indexSeenAt": seen, "officialCandidateUrl": article_url(url, allowed) or None,
-                        "claimType": "index-discovery", "attribution": ATTRIBUTION}
-    return sorted(results.values(), key=lambda row: (not bool(row["officialCandidateUrl"]), row["url"]))[:20]
-
-
-def fetch(target, allowed, families):
-    # Query exact model names; result titles are independently checked again.
-    query = urlencode({"query": '"' + target["query"] + '"', "mode": "artlist", "format": "json",
-                       "maxrecords": 30, "timespan": "3m", "sort": "HybridRel"})
-    req = urllib.request.Request(ENDPOINT + "?" + query,
-                                 headers={"Accept": "application/json", "User-Agent": USER_AGENT})
-    with urllib.request.build_opener(SameHostRedirect()).open(req, timeout=BROAD_SOCKET_TIMEOUT_SECONDS) as response:
-        body = response.read(MAX_BYTES + 1)
-    if len(body) > MAX_BYTES:
-        raise ValueError("Index response exceeds size limit")
-    return parse_results(json.loads(body), target, allowed, families)
-
-
-class BroadSearchDeadlineExceeded(TimeoutError):
-    pass
-
-
-def broad_search_worker():
-    """One fixed-provider, read-only request; only the parent persists results."""
-    request = json.load(sys.stdin)
-    try:
-        rows = fetch(request["target"],request["allowed"],request["families"])
-        response = {"rows":rows}
-    except urllib.error.HTTPError as exc:
-        response = {"httpError":exc.code,"reason":str(exc.reason)[:120],
-                    "retryAfter":exc.headers.get("Retry-After","") if exc.headers else ""}
-    except (OSError,ValueError,TypeError) as exc:
-        response = {"error":f"{type(exc).__name__}: {str(exc)[:160]}"}
-    print(json.dumps(response,ensure_ascii=False))
-    return 0
-
-
-def bounded_broad_fetch(target,allowed,families,runner=subprocess.run):
-    payload = json.dumps({"target":target,"allowed":allowed,"families":families},ensure_ascii=False)
-    try:
-        completed = runner([sys.executable,str(Path(__file__).resolve()),"--broad-search-worker"],
-                           input=payload,text=True,capture_output=True,check=True,timeout=BROAD_DEADLINE_SECONDS)
-    except subprocess.TimeoutExpired as exc:
-        raise BroadSearchDeadlineExceeded(f"GDELT hard wall-clock budget {BROAD_DEADLINE_SECONDS}s") from exc
-    except subprocess.SubprocessError as exc:
-        raise OSError("GDELT worker failed") from exc
-    obj = json.loads(completed.stdout)
-    if not isinstance(obj,dict):
-        raise ValueError("Invalid GDELT worker response")
-    if "httpError" in obj:
-        code = obj["httpError"]
-        if type(code) is not int or not 400<=code<=599:
-            raise ValueError("Invalid GDELT HTTP error")
-        raise urllib.error.HTTPError(ENDPOINT,code,obj.get("reason",""),
-                                     {"Retry-After":obj.get("retryAfter","")},None)
-    if "error" in obj:
-        raise OSError(obj["error"])
-    if not isinstance(obj.get("rows"),list):
-        raise ValueError("Missing GDELT worker rows")
-    return obj["rows"]
-
-
-def broad_fallback_ready(target,now,recent_cutoff,providers):
-    """A normal aggregator cooldown is not an observed coverage gap."""
-    # The caller already admits only current seven-day targets. A retained
-    # old firstDetectedAt must not bypass aggregators on a distinct fresh report.
-    if not (target.get("identity") or target.get("repositoryBacked") or target.get("discoveryBacked")):
-        return True
-    # Targets with existing index pointers are intentionally not re-queried
-    # by the aggregate adapter; allow their ordinary due broad recovery.
-    if any(row.get("officialCandidateUrl") for row in target.get("results",[])):
-        return True
-    for prefix,state,configured in providers:
-        if not configured:
-            continue
-        attempted = stamp(target.get(prefix+"LastAttemptAt"))
-        until = stamp(state.get("nextAttemptAt"))
-        if attempted is not None and attempted<=now:
-            continue
-        if state.get("error") and until is not None and until>now:
-            continue
-        return False
-    return True
 
 
 def parse_aihot_pointers(payload, target, allowed, families, provider="aihot-targeted"):
@@ -465,11 +241,11 @@ def fetch_aipick(target, allowed, families, etag=None):
     return fetch_aggregator(target,allowed,families,etag,"aipick-targeted")
 
 
-def search(families, discovery, reconciliation, product_state, previous, allowed, now, fetcher=fetch, aihot_fetcher=None, aipick_fetcher=None):
+def search(families, discovery, previous, allowed, now, aihot_fetcher=None, aipick_fetcher=None):
     if previous and previous.get("schema") != "source-search/v1":
         raise ValueError("Unknown source search schema")
     checked = now.isoformat(timespec="seconds")
-    active = build_targets(families, discovery, reconciliation, product_state)
+    active = build_targets(families, discovery)
     old = {t["id"]: t for t in previous.get("targets", [])}
     if len(old) != len(previous.get("targets", [])):
         raise ValueError("Duplicate source search target")
@@ -482,8 +258,6 @@ def search(families, discovery, reconciliation, product_state, previous, allowed
     for tid, prior in old.items():
         if tid not in targets:
             targets[tid] = {**prior, "active": False}
-    service = dict(previous.get("service", {}))
-    cooldown = stamp(service.get("nextAttemptAt"))
     def recent_tier(target):
         # Match the reader's China-local calendar windows, not the time a
         # historical feed was ingested. Retain original detection for audit.
@@ -493,21 +267,16 @@ def search(families, discovery, reconciliation, product_state, previous, allowed
         age = ((now + timedelta(hours=8)).date() - datetime.fromisoformat(day).date()).days
         return 0 if 0 <= age <= 2 else 1 if 3 <= age <= 6 else 2
 
-    due = [t for t in targets.values() if t["active"] and recent_tier(t) < 2 and
-           (not stamp(t.get("nextAttemptAt")) or stamp(t["nextAttemptAt"]) <= now)]
     # Latest three days first, then the rest of the seven-day window.
     # Older targets keep local context but receive no index requests.
     def priority_key(t):
         return (recent_tier(t), -datetime.fromisoformat(t["priorityDay"]).date().toordinal())
 
-    due.sort(key=lambda t: (*priority_key(t), t.get("nextAttemptAt") or t["firstDetectedAt"], t["id"]))
     attempted = 0
-    # Use existing high-quality aggregation before broad search. Independent
-    # providers keep their own health and per-target cooldown. One request total.
+    # The two curated indexes keep their own health and per-target cooldown. One request total.
     aihot_service = dict(previous.get("aihotService", {}))
     aipick_service = dict(previous.get("aipickService", {}))
     aihot_attempted = aipick_attempted = 0
-    recent_cutoff = now - timedelta(days=7)
 
     def eligible(prefix, provider_state):
         until = stamp(provider_state.get("nextAttemptAt"))
@@ -558,74 +327,32 @@ def search(families, discovery, reconciliation, product_state, previous, allowed
             provider_state.update(lastAttemptAt=checked,lastSuccessAt=checked,error=None,
                                   consecutiveFailures=0,nextAttemptAt=(now+timedelta(minutes=30)).isoformat())
 
+    def ask(rows, provider, prefix, provider_state, fetch_fn):
+        for asked, target in enumerate(rows[:NAMES_PER_RUN], 1):
+            search_aggregated(target, provider, prefix, provider_state, fetch_fn)
+            if provider_state["error"]:
+                break
+        return asked
+
     if not attempted:
         primary=eligible("aihot",aihot_service) if aihot_fetcher else []
         secondary=eligible("aipick",aipick_service) if aipick_fetcher else []
         if primary:
-            aihot_attempted=attempted=1
-            search_aggregated(primary[0],"aihot-targeted","aihot",aihot_service,aihot_fetcher)
+            aihot_attempted=attempted=ask(primary,"aihot-targeted","aihot",aihot_service,aihot_fetcher)
         elif secondary:
-            aipick_attempted=attempted=1
-            search_aggregated(secondary[0],"aipick-targeted","aipick",aipick_service,aipick_fetcher)
-    providers = (("aihot",aihot_service,aihot_fetcher is not None),
-                 ("aipick",aipick_service,aipick_fetcher is not None))
-    broad_due = [t for t in due if broad_fallback_ready(t,now,recent_cutoff,providers)]
-    if not attempted and broad_due and (not cooldown or cooldown <= now):
-        target = broad_due[0]
-        attempted = 1
-        try:
-            results = fetcher(target, allowed, families)
-            if not isinstance(results, list):
-                raise ValueError("Invalid search results")
-        except (OSError, ValueError, TypeError) as exc:
-            count = int(service.get("consecutiveFailures", 0)) + 1
-            delay = min(1440, 60 * 2 ** min(count, 5))
-            if isinstance(exc,BroadSearchDeadlineExceeded):
-                # A deadline may hide a late rate-limit response; do not
-                # increase pressure on a slow provider by retrying immediately.
-                delay = max(delay,360)
-            if isinstance(exc, urllib.error.HTTPError):
-                retry = exc.headers.get("Retry-After", "") if exc.headers else ""
-                if str(retry).isdigit():
-                    delay = max(delay, min(1440, (int(retry) + 59) // 60))
-                if exc.code in {403, 429}:
-                    delay = max(delay, 360)
-            service.update(lastAttemptAt=checked, error=f"{type(exc).__name__}: {str(exc)[:160]}",
-                           consecutiveFailures=count, nextAttemptAt=(now+timedelta(minutes=delay)).isoformat())
-            target.update(lastAttemptAt=checked, status="index-unavailable",
-                          nextAttemptAt=service["nextAttemptAt"])
-        else:
-            # Previously observed links survive temporary search failure or result rotation.
-            retained = {url_key(r["url"]): r for r in target.get("results", [])}
-            for row in results:
-                key = url_key(row["url"])
-                prior = retained.get(key, {})
-                retained[key] = {**row, "firstObservedAt": prior.get("firstObservedAt") or checked,
-                                 "lastObservedAt": checked}
-            cutoff = (now - timedelta(days=90)).isoformat()
-            target.update(results=sorted((r for r in retained.values() if r["lastObservedAt"] >= cutoff),
-                                         key=lambda r: (r["lastObservedAt"], r["url"]), reverse=True)[:40],
-                          lastAttemptAt=checked, lastSuccessfulSearchAt=checked,
-                          status="index-candidates" if results else "no-matching-index-results",
-                          nextAttemptAt=(now+timedelta(hours=24)).isoformat())
-            service.update(lastAttemptAt=checked, lastSuccessAt=checked, error=None,
-                           consecutiveFailures=0, nextAttemptAt=(now+timedelta(minutes=30)).isoformat())
-    index = model_index(families)
+            aipick_attempted=attempted=ask(secondary,"aipick-targeted","aipick",aipick_service,aipick_fetcher)
     active_rows = [t for t in targets.values() if t["active"]]
-    for target in active_rows:
-        target["localContext"] = local_context(target, discovery, reconciliation, product_state, index, allowed)
-    counts = Counter(t.get("status", "awaiting-search") for t in active_rows)
-    return {"schema": "source-search/v1", "checkedAt": checked, "service": service, "aihotService": aihot_service, "aipickService": aipick_service,
+    for target in targets.values():
+        for retired in ("localContext", "status", "lastAttemptAt", "lastSuccessfulSearchAt", "nextAttemptAt"):
+            target.pop(retired, None)
+    counts = Counter(t.get("aihotStatus") or t.get("aipickStatus") or "awaiting-search" for t in active_rows)
+    return {"schema": "source-search/v1", "checkedAt": checked, "aihotService": aihot_service, "aipickService": aipick_service,
             "targets": sorted(targets.values(), key=lambda t: t["id"]),
             "summary": {"activeTargets": len(active_rows), "attemptedThisRun": attempted,
                         "targetStates": dict(sorted(counts.items())),
                         "priorityTargetCounts": {"latestThreeDays": sum(recent_tier(t)==0 for t in active_rows),
                                                  "remainingSevenDays": sum(recent_tier(t)==1 for t in active_rows),
                                                  "outsideHotWindowOrUnknown": sum(recent_tier(t)==2 for t in active_rows)},
-                        "broadDeferredForAggregators": len(due)-len(broad_due),
-                        "broadDeadlineSeconds": BROAD_DEADLINE_SECONDS,
-                        "targetsWithLocalContext": sum(bool(t["localContext"]) for t in active_rows),
-                        "localContextRecords": sum(len(t["localContext"]) for t in active_rows),
                         "officialCandidates": sum(bool(r.get("officialCandidateUrl")) for t in active_rows for r in t.get("results", [])),
                         "indexReports": sum(not r.get("officialCandidateUrl") for t in active_rows for r in t.get("results", [])),
                         "aipickAttemptedThisRun": aipick_attempted,
@@ -635,9 +362,7 @@ def search(families, discovery, reconciliation, product_state, previous, allowed
                         "aihotAttemptedThisRun": aihot_attempted,
                         "aihotLastSuccessAt": aihot_service.get("lastSuccessAt"),
                         "aihotError": aihot_service.get("error"),
-                        "aihotPointers": sum(r.get("provider")=="aihot-targeted" for t in active_rows for r in t.get("results", [])),
-                        "indexLastSuccessAt": service.get("lastSuccessAt"),
-                        "indexError": service.get("error"), "nextIndexAttemptAt": service.get("nextAttemptAt")},
+                        "aihotPointers": sum(r.get("provider")=="aihot-targeted" for t in active_rows for r in t.get("results", []))},
             "policy": "Search only unresolved observed names. Search hits and index observation times are not release facts, and mirrors are not independent official sources."}
 
 
@@ -657,16 +382,17 @@ def augment_discovery(discovery, search_state):
                 continue
             seen.add(rid)
             provider=result.get("provider")
-            aggregate=provider in {"aihot-targeted","aipick-targeted"}
+            if provider not in {"aihot-targeted","aipick-targeted"}:
+                continue
             items.append({"id": rid, "title": result["title"], "url": url,
-                          "sourceId": provider if aggregate else "gdelt-doc",
-                          "sourceName": {"aihot-targeted":"AIHOT 定向寻源","aipick-targeted":"AIPick 定向寻源"}.get(provider,"GDELT DOC 2.0"),
+                          "sourceId": provider,
+                          "sourceName": {"aihot-targeted":"AIHOT 定向寻源","aipick-targeted":"AIPick 定向寻源"}[provider],
                           "titleHints": [target["query"]], "officialArticleUrls": [url],
                           "reportedAt": None, "dateKind": "index-observed-only",
                           "firstSeenAt": result["firstObservedAt"], "lastSeenAt": result["lastObservedAt"],
                           "verificationStatus": "unverified-lead",
-                          "attribution": {"aihot-targeted":AIHOT_ATTRIBUTION,"aipick-targeted":AIPICK_ATTRIBUTION}.get(provider,ATTRIBUTION),
-                          **({"discoveryPointer":result["discoveryPointer"]} if aggregate else {}),
+                          "attribution": {"aihot-targeted":AIHOT_ATTRIBUTION,"aipick-targeted":AIPICK_ATTRIBUTION}[provider],
+                          "discoveryPointer": result["discoveryPointer"],
                           "searchTargetId": target["id"]})
     return {**discovery, "items": items}
 
@@ -675,7 +401,6 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--discovery", type=Path)
-    p.add_argument("--product-state", type=Path)
     p.add_argument("--report", type=Path)
     args = p.parse_args()
     directory = ROOT / "site/data"
@@ -683,9 +408,7 @@ def main():
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() or not optional else {}
     config = read(ROOT / "config/cross-platform-sources.json")
     result = search(read(directory / "models.json"), read(args.discovery or directory / "cross-platform-discovery.json"),
-                    read(directory / "event-reconciliation.json", True),
-                    read(args.product_state or directory / "product-state.json", True),
-                    read(OUTPUT, True), config["officialArticleHosts"], datetime.now(timezone.utc), fetcher=bounded_broad_fetch, aihot_fetcher=fetch_aihot, aipick_fetcher=fetch_aipick)
+                    read(OUTPUT, True), config["officialArticleHosts"], datetime.now(timezone.utc), aihot_fetcher=fetch_aihot, aipick_fetcher=fetch_aipick)
     print("Source search:", json.dumps(result["summary"], ensure_ascii=False))
     if args.report:
         write_json(args.report, result)
@@ -695,4 +418,4 @@ def main():
 
 
 if __name__ == "__main__":
-    raise SystemExit(broad_search_worker() if sys.argv[1:]==["--broad-search-worker"] else main())
+    raise SystemExit(main())

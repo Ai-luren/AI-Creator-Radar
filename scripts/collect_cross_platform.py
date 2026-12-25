@@ -24,8 +24,10 @@ except ModuleNotFoundError:
 
 try:
     from scripts.event_identity import associate_leads
+    from scripts.model_source_policy import circuit_length
 except ModuleNotFoundError:
     from event_identity import associate_leads
+    from model_source_policy import circuit_length
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config/cross-platform-sources.json"
@@ -292,7 +294,7 @@ def collect(config, previous, now, fetcher=fetch):
         if prior.get('error') and prior.get('consecutiveFailures',0)>=2:
             try:
                 ts=datetime.fromisoformat(prior.get('checkedAt','').replace('Z','+00:00'))
-                if ts.tzinfo is not None: stamps.append(ts+timedelta(days=7))
+                if ts.tzinfo is not None: stamps.append(ts+circuit_length(prior.get('lastSuccessAt'),now))
             except (AttributeError,ValueError,TypeError):
                 pass
         return max(stamps,default=None)
@@ -350,7 +352,7 @@ def collect(config, previous, now, fetcher=fetch):
         failures = int(prior.get("consecutiveFailures", 0)) + 1 if error and prior.get("url")==source["url"] else int(bool(error))
         delay = min(24 * 60, 30 * (2 ** min(failures, 6))) if error else 0
         if failures>=2:
-            delay=max(delay,7*24*60)
+            delay=max(delay,int(circuit_length(prior.get("lastSuccessAt"),now).total_seconds()//60))
         elif error and ("HTTP Error 403" in error or "HTTP 403" in error):
             delay=max(delay,24*60)
         next_attempt = now + timedelta(minutes=delay) if delay else None

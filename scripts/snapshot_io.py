@@ -3,7 +3,17 @@ from __future__ import annotations
 
 import json
 import tempfile
+from datetime import datetime
 from pathlib import Path
+
+
+def parse_stamp(value):
+    try:
+        dt = datetime.fromisoformat(str(value or "").replace("Z", "+00:00"))
+        return dt if dt.tzinfo else None
+    except ValueError:
+        return None
+
 
 def load_json(path: Path, fallback):
     try:
