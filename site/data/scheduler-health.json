@@ -1,13 +1,13 @@
 {
   "schema": "scheduler-health/v1",
-  "generatedAt": "2026-12-25T01:05:29.813797+00:00",
-  "nextDueAt": "2026-12-25T01:05:29.813797+00:00",
+  "generatedAt": "2026-12-25T01:15:49.892225+00:00",
+  "nextDueAt": "2026-12-25T01:27:49.892225+00:00",
   "trigger": {
-    "event": "workflow_dispatch",
-    "runId": "51698487952",
+    "event": "schedule",
+    "runId": "51699937654",
     "attempt": "1",
-    "schedule": "",
-    "scope": "due"
+    "schedule": "5,35 * * * *",
+    "scope": ""
   },
   "groups": {
     "models": {
@@ -49,8 +49,8 @@
     "maintenance": {
       "oldestSnapshotAt": "2026-12-22T04:27:04+00:00",
       "due": true,
-      "eligible": true,
-      "retryAfter": null
+      "eligible": false,
+      "retryAfter": "2026-12-25T01:44:10+00:00"
     }
   },
   "deferredSlowGroups": [],
