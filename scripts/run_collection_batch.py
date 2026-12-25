@@ -12,19 +12,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RECOVERY = ("collect_cross_platform", "collect_source_search", "collect_resolve_model_leads", "collect_model_intake", "build_model_release_digest", "collect_chronicle_updates", "collect_release_recall")
-PRODUCT_STATE = ("collect_product_state",)
-RECONCILE = ("collect_event_reconciliation",)
-EVENT_CLAIMS = ("collect_event_claims",)
-INDEPENDENT_AUDIT = ("collect_independent_audit",)
-HISTORICAL_EVIDENCE = ("collect_historical_evidence",)  # passive queue reconciliation; explicit repair opt-in only
 APP_UPDATES = ("collect_app_updates",)
 BATCHES = {
-    "models": (420, (("collect_models", "collect_verify_model_releases", "build_model_release_digest", "collect_chronicle_updates", "collect_release_recall"), RECOVERY, APP_UPDATES, PRODUCT_STATE, INDEPENDENT_AUDIT, EVENT_CLAIMS, RECONCILE)),
-    "recovery": (180, (RECOVERY, APP_UPDATES, PRODUCT_STATE, INDEPENDENT_AUDIT, EVENT_CLAIMS, RECONCILE)),
+    "models": (420, (("collect_models", "collect_verify_model_releases", "build_model_release_digest", "collect_chronicle_updates", "collect_release_recall"), RECOVERY, APP_UPDATES)),
+    "recovery": (180, (RECOVERY, APP_UPDATES)),
     "resources": (540, (("collect_resources",), ("collect_rankings", "collect_maomu_rankings", "build_unified_rankings"))),
-    "maintenance": (540, (("check_model_resources",), ("check_creator_links",), ("collect_creator_opportunities",), HISTORICAL_EVIDENCE + RECONCILE)),
+    "maintenance": (540, (("check_model_resources",), ("check_creator_links",), ("collect_creator_opportunities",))),
 }
 BASELINE = Path("config/unified-ranking-baseline.json")
+# Outputs nothing reads any more; last copies are in archive/retired-evidence-ledger. The cloud
+# writer clears them because the files change on main too often for a pull request to delete.
+RETIRED_OUTPUTS = ("event-claims", "event-reconciliation", "historical-evidence", "independent-coverage", "product-state", "system-audit")
 
 
 def run_batch(root, transactions, seconds, runner=subprocess.run, clock=time.monotonic):
@@ -89,6 +87,8 @@ def main():
     parser.add_argument("group", choices=BATCHES)
     args = parser.parse_args()
     seconds, transactions = BATCHES[args.group]
+    for name in RETIRED_OUTPUTS:
+        (ROOT / "site/data" / (name + ".json")).unlink(missing_ok=True)
     try:
         failures = run_batch(ROOT, transactions, seconds)
     except Exception:

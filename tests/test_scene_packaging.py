@@ -66,6 +66,30 @@ class ScenePackagingTest(unittest.TestCase):
         self.assertEqual((x["title"], x["day"], x["scenes"]), ("我们如何制作 CGI 打斗戏", "2026-12-22", ["代码 / CGI 制作"]))
         self.assertEqual((x["steps"], x["tools"], x["command"]), (["材质和灯光"], ["Seed Audio"], "/film-bible"))
 
+    def test_between_daily_rereads_only_new_pages_are_downloaded(self):
+        blog = "https://higgsfield.ai/@higgsfield.studio/blogs/"
+        pages = {m.HOME: '<a href="/zh/guides/kept">x</a><a href="/zh/guides/fresh">x</a>', m.GUIDE_ROOT + "fresh": GUIDE,
+                 m.BLOG_SITEMAP: "<loc>" + blog + "old</loc><loc>" + blog + "new</loc>", blog + "new": GUIDE}
+        old = {"higgsfield:kept": {"id": "higgsfield:kept", "kind": "指南", "url": m.GUIDE_ROOT + "kept", "day": "2026-12-01"},
+               "higgsfield:old": {"id": "higgsfield:old", "kind": "博客", "url": blog + "old", "day": "2026-12-01"}}
+        asked = []
+
+        def fake(url):
+            asked.append(url)
+            if url not in pages:
+                raise OSError("404")
+            return pages[url]
+        m.fetch, saved = fake, m.fetch
+        try:
+            guides, posts = m.collect_guides(old, reread=False), m.collect_posts(old, reread=False)
+        finally:
+            m.fetch = saved
+        self.assertNotIn(m.GUIDE_ROOT + "kept", asked)
+        self.assertNotIn(blog + "old", asked)
+        self.assertIn(blog + "new", asked)
+        self.assertEqual({x["id"] for x in guides}, {"higgsfield:kept", "higgsfield:fresh"})
+        self.assertIn("higgsfield:old", {x["id"] for x in posts})
+
     def test_studio_posts_get_a_chinese_title_and_beijing_day(self):
         url = "https://higgsfield.ai/@higgsfield.studio/blogs/kling"
         pages = {m.BLOG_SITEMAP: f"<loc>{url}</loc><loc>https://higgsfield.ai/@someone/blogs/x</loc>",

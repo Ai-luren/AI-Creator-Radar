@@ -33,11 +33,11 @@ python3 scripts/serve_local.py --port 8080 --no-open
 
 1. Actions 触发；plan_refresh 根据持久化时间与退避决定到期组。AIHOT 精选、AIPick 和两份日报独立采集。
 2. models 事务先执行 collect_models → collect_verify_model_releases → build_model_release_digest → collect_chronicle_updates → collect_release_recall。官方采集保留候选信息，不直接把自动发现写成权威发布；核验器才有受控目录写入权。
-3. RECOVERY 事务执行 collect_cross_platform → collect_source_search → collect_resolve_model_leads → collect_model_intake → build_model_release_digest → collect_chronicle_updates → collect_release_recall。source_search 读取已有对账和产品状态，存在跨轮次反馈。若 models 未到期但 AIHOT 精选或任一日报成功，工作流可单独运行 recovery 组；当前条件不含 AIPick 单独成功。
-4. models/recovery 的后续独立事务依次处理 app_updates、product_state、independent_audit、event_claims、event_reconciliation。历史维护事务另含 historical_evidence 和 event_reconciliation。事务失败恢复数据目录及排名基线，回滚失败阻断持久化；保留有效旧快照。
-5. resources 和 maintenance 是独立组。前者更新创作资源和榜单，后者检查链接、发现创作机会和处理历史证据。
+3. RECOVERY 事务执行 collect_cross_platform → collect_source_search → collect_resolve_model_leads → collect_model_intake → build_model_release_digest → collect_chronicle_updates → collect_release_recall。source_search 只读外部线索和模型库，向 AIHOT／AIPick 定向查询。若 models 未到期但 AIHOT 精选或任一日报成功，工作流可单独运行 recovery 组；当前条件不含 AIPick 单独成功。
+4. models/recovery 的后续独立事务处理 app_updates。事务失败恢复数据目录及排名基线，回滚失败阻断持久化；保留有效旧快照。
+5. resources 和 maintenance 是独立组。前者更新创作资源和榜单，后者检查链接、发现创作机会。
 6. 事务之后，工作流执行跨模块模型引用链接、简报健康记录、app_updates --coverage-only、可选语义摘要、最终发布摘要一致性修复。注意：这几步并不都在 run_collection_batch 的事务内。
-7. 通过载荷预算、快照验证后，生成系统审计和调度心跳，持久化数据。独立 Pages 发布工作流发布经过验证的精确 artifact；在线 deploy-revision.json 用于确认发布版本。无数据变化时也检查是否存在未发布的提交。
+7. 通过载荷预算、快照验证后，通过结构审计（audit_radar_system，只检查不写文件）后生成调度心跳，持久化数据。独立 Pages 发布工作流发布经过验证的精确 artifact；在线 deploy-revision.json 用于确认发布版本。无数据变化时也检查是否存在未发布的提交。
 
 因此，不能因为 build_model_release_digest、collect_chronicle_updates、collect_release_recall 在不同事务中重复出现，就认定它们是可删除冗余：先验证每个阶段的输入变化与最终发布语义。
 
@@ -58,11 +58,6 @@ python3 scripts/serve_local.py --port 8080 --no-open
 | `source-search.json` | 观察/运行 | collect_source_search |
 | `lead-resolution.json` | 观察 | collect_resolve_model_leads |
 | `model-intake.json` | 待核验 | collect_model_intake |
-| `event-claims.json` | 证据 | collect_event_claims |
-| `event-reconciliation.json` | 证据/待核验 | collect_event_reconciliation |
-| `product-state.json` | 观察 | collect_product_state，公开目录差分不是发布证据 |
-| `independent-coverage.json` | 审计 | collect_independent_audit |
-| `historical-evidence.json` | 证据/待核验 | collect_historical_evidence |
 | `topics.json` | 历史事实/派生 | 人工维护历史及 collect_chronicle_updates；link_model_records 补引用 |
 | `chronicle-updates-status.json` | 运行 | collect_chronicle_updates |
 | `app-updates.json` | 观察/派生/运行 | collect_app_updates（事件、信源、覆盖）；collect_semantic_summaries（摘要、分析、热点、待摘要证据） |
@@ -93,7 +88,6 @@ python3 scripts/serve_local.py --port 8080 --no-open
 | `social-platforms.json` | 工具目录 | 维护者；link_model_records 补引用（名称是历史遗留） |
 | `collection-health.json` | 运行 | collection_health |
 | `scheduler-health.json` | 运行 | scheduler_manifest |
-| `system-audit.json` | 审计 | audit_radar_system --write |
 | `news-today.json` | 历史保留 | 不参与现行简报/全局检索，删除前核查外部引用 |
 
 线上生成的 deploy-revision.json 不属于提交快照。历史排名试算可能另写 config/unified-ranking-baseline.json，属于事务回滚范围。人工维护项的更细历史写入来源不在本次索引证明范围，修改前以调用者和 Git 历史为准。
@@ -157,13 +151,13 @@ python3 scripts/serve_local.py --port 8080 --no-open
 
 条件 RSS 缓存版本由采集器、纯解析器、标准化及请求策略四个文件共同计算；任何依赖变更均使旧解析结果失效。实际请求、文章探测、备用地址及隔离子进程暂保留在 collect_models，原超时与回滚门禁不变。
 
-### 跨周期证据与事件对账边界
+### 跨周期证据边界
 
-`model_release_ledger.py` 负责当前候选证据分组、存量证明指纹检查、跨周期复用与冲突隔离，仅返回核验输入，不修改权威目录。`collect_verify_model_releases.py` 仍是自动双源确认及受控写入入口。`event_reconciliation_evidence.py` 负责影子证据投影、历史证据与日期冲突；`collect_event_reconciliation.py` 负责待核验任务状态、来源查询关联和运行快照。两套账本语义不同：影子证据不能直接作为自动确认授权。model intake 直接依赖证据名称规则，不再依赖核验器入口。原有 schema、稳定 ID、时间戳及任务保留策略不变。
+`model_release_ledger.py` 负责当前候选证据分组、存量证明指纹检查、跨周期复用与冲突隔离，仅返回核验输入，不修改权威目录。`collect_verify_model_releases.py` 仍是自动双源确认及受控写入入口。影子证据账本及其对账、声明、产品状态、独立覆盖采集已于 2026-12-25 退役，见 [归档说明](../archive/retired-evidence-ledger/README.md)。model intake 直接依赖证据名称规则，不再依赖核验器入口。原有 schema、稳定 ID、时间戳及任务保留策略不变。
 
 ### 快照 IO 与生产事务
 
-公共 JSON 读取、原子替换集中在 `scripts/snapshot_io.py`；旧 `collect_models` 导出兼容保留。核验、候选暂存、事件对账、召回与系统审计直接使用快照 IO，不再为了读写文件导入完整采集器。`run_collection_batch.py` 保留现有独立事务、时间预算、数据目录备份、回滚与发布阻断。models 和 recovery 均运行派生快照构建是有意的事务边界：第二事务失败时第一事务已验证结果仍可保留；未验证等价前不直接去掉重复构建。其他采集模块的专用 IO 尚未统一，不扩大迁移范围。
+公共 JSON 读取、原子替换集中在 `scripts/snapshot_io.py`；旧 `collect_models` 导出兼容保留。核验、候选暂存与召回直接使用快照 IO，不再为了读写文件导入完整采集器。`run_collection_batch.py` 保留现有独立事务、时间预算、数据目录备份、回滚与发布阻断。models 和 recovery 均运行派生快照构建是有意的事务边界：第二事务失败时第一事务已验证结果仍可保留；未验证等价前不直接去掉重复构建。其他采集模块的专用 IO 尚未统一，不扩大迁移范围。
 
 ### 可选 Gemini 产品分析恢复
 

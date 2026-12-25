@@ -197,9 +197,11 @@ function competitorBriefRows(app,reports,social,now,integrations){
  });
  return rows.sort(function(a,b){return b.day.localeCompare(a.day)||competitorEvidenceRank(a)-competitorEvidenceRank(b)||a.brand.localeCompare(b.brand)});
 }
+var modelPatterns={};
 function competitorModelPattern(name){
+ if(modelPatterns[name])return modelPatterns[name];
  var core=String(name||'').trim().split(/[\s_-]+/).map(function(s){return s.replace(/[.*+?^$()|[\]\\]/g,function(c){return '\\'+c})}).join('[\\s_-]*');
- return new RegExp('(^|[^a-z0-9])'+core+'(?![a-z0-9.]|[-_][a-z0-9]|\\s+(?:pro|fast|lite|flash|mini|max|turbo|ultra|preview|plus)\\b)','i');
+ return modelPatterns[name]=new RegExp('(^|[^a-z0-9])'+core+'(?![a-z0-9.]|[-_][a-z0-9]|\\s+(?:pro|fast|lite|flash|mini|max|turbo|ultra|preview|plus)\\b)','i');
 }
 // Earliest observed official dated integration, not a global first launch.
 function earliestIntegrationEvidence(rows,launch,now){

@@ -38,8 +38,8 @@ jobs:
         run: python scripts/validate_snapshot.py
       - name: Validate refresh planning on production snapshots (read only)
         run: python scripts/plan_refresh.py --event schedule --output /tmp/radar-plan.txt
-      - name: Validate JavaScript tests
-        run: node --test tests/test_scheduler_worker.mjs tests/test_deploy_verified_pages.cjs tests/canonical-events.test.cjs tests/model-library-taxonomy.test.cjs tests/test_arena_boards.mjs tests/test_overview.mjs
+      - name: Validate the other JavaScript tests (page tests ran in the wrapper above)
+        run: node --test tests/test_scheduler_worker.mjs tests/test_deploy_verified_pages.cjs tests/canonical-events.test.cjs tests/model-library-taxonomy.test.cjs tests/test_arena_boards.mjs
       - name: Validate model references and evidence
         run: |
           python scripts/audit_radar_system.py
@@ -63,15 +63,10 @@ jobs:
           python scripts/collect_models.py --dry-run --report /tmp/radar-source-probe.json
           python scripts/collect_cross_platform.py --dry-run --report /tmp/radar-cross-probe.json
           RADAR_GITHUB_API_TOKEN="$GH_TOKEN" python scripts/collect_app_updates.py --dry-run --report /tmp/radar-app-probe.json
-          python scripts/collect_product_state.py --dry-run --report /tmp/radar-product-probe.json
-          python scripts/collect_source_search.py --dry-run --discovery /tmp/radar-cross-probe.json --product-state /tmp/radar-product-probe.json --report /tmp/radar-search-probe.json
+          python scripts/collect_source_search.py --dry-run --discovery /tmp/radar-cross-probe.json --report /tmp/radar-search-probe.json
           python scripts/collect_resolve_model_leads.py --dry-run --discovery /tmp/radar-cross-probe.json --source-search /tmp/radar-search-probe.json --report /tmp/radar-proof-probe.json
           python scripts/collect_release_recall.py --dry-run --probe /tmp/radar-source-probe.json --recovery /tmp/radar-proof-probe.json
           python scripts/collect_model_intake.py --dry-run --resolution /tmp/radar-proof-probe.json
-          python scripts/collect_event_claims.py --dry-run --probe /tmp/radar-source-probe.json --resolution /tmp/radar-proof-probe.json --report /tmp/radar-claims-probe.json
-          python scripts/collect_independent_audit.py --dry-run --report /tmp/radar-independent-probe.json
-          python scripts/collect_historical_evidence.py --dry-run --resolution /tmp/radar-proof-probe.json --report /tmp/radar-historical-probe.json
-          python scripts/collect_event_reconciliation.py --dry-run --discovery /tmp/radar-cross-probe.json --resolution /tmp/radar-proof-probe.json --product-state /tmp/radar-product-probe.json --source-search /tmp/radar-search-probe.json --independent /tmp/radar-independent-probe.json --historical /tmp/radar-historical-probe.json
       - name: Upload source diagnostics
         if: (github.event_name == 'workflow_dispatch' && inputs.probe_sources) || (github.event_name == 'pull_request' && steps.probe_needed.outputs.models == 'true')
         uses: actions/upload-artifact@v7
@@ -81,12 +76,8 @@ jobs:
             /tmp/radar-source-probe.json
             /tmp/radar-cross-probe.json
             /tmp/radar-proof-probe.json
-            /tmp/radar-product-probe.json
             /tmp/radar-app-probe.json
             /tmp/radar-search-probe.json
-            /tmp/radar-claims-probe.json
-            /tmp/radar-independent-probe.json
-            /tmp/radar-historical-probe.json
           retention-days: 7
 
       - name: Read-only opportunity discovery diagnostics

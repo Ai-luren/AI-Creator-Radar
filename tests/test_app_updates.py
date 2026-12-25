@@ -459,33 +459,6 @@ class AppUpdatesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_product_surface(page, {**spec, "url": "https://www.liblib.tv/"})
 
-    def test_libtv_canonical_home_recovers_once_from_persisted_redirect(self):
-        spec = {**self.spec, "id": "libtv-home", "url": "https://www.libtv.com/",
-                "type": "product-surface", "aggregateQueryIds": []}
-        old = {**spec, "status": "probe-unavailable", "surfaceParserVersion": 2,
-               "error": "HTTPError: HTTP Error 308: Cross-host article redirect rejected",
-               "checkedAt": (self.now-timedelta(hours=1)).isoformat(),
-               "nextAttemptAt": (self.now+timedelta(days=6)).isoformat(),
-               "consecutiveFailures": 3, "entries": {}}
-        config = {"sources": [spec]}
-        previous = {"schema":"app-updates/v1", "sources": [old], "events": []}
-        calls = []
-        def failed(source):
-            calls.append(source["url"])
-            raise ValueError("Current homepage unreadable")
-        first = collect(config, previous, self.now, failed)
-        second = collect(config, first, self.now+timedelta(hours=1), failed)
-        self.assertEqual(calls, [spec["url"]])
-        self.assertEqual(first["sources"][0]["checkedAt"], self.now.isoformat())
-        self.assertTrue(second["sources"][0]["deferred"])
-        from scripts.collect_app_updates import parse_product_surface
-        fresh = collect(config, previous, self.now, lambda _: parse_product_surface(
-            "<main>LibTV 版本更新记录 新建画布创作 <p>LibTV 画布</p></main>", spec))
-        self.assertEqual(fresh["sources"][0]["status"], "observed")
-        self.assertEqual(fresh["sources"][0]["consecutiveFailures"], 0)
-        self.assertEqual(fresh["events"][0]["kind"], "baseline-product-surface")
-        self.assertIsNone(fresh["events"][0]["releaseDate"])
-
     def test_libtv_explicit_lifecycle_notices_are_observations_not_inferred_withdrawals(self):
         from scripts.collect_app_updates import parse_product_surface
         spec={**self.spec,"id":"libtv-home","url":"https://www.libtv.com/","type":"product-surface"}
@@ -1255,31 +1228,7 @@ class CoreSurfaceOutageFallbackTests(unittest.TestCase):
         self.assertEqual(calls,[])
 
 
-class ProductCalendarLatencyTests(unittest.TestCase):
-    def test_observed_new_and_baseline_records_are_separate_and_not_sla(self):
-        from scripts.audit_p1_readiness import product_calendar_latency
-        now=datetime(2026,11,29,16,30,tzinfo=timezone.utc)
-        base={"sourceId":"a","claimType":"first-party-product-changelog","kind":"new-changelog-entry",
-              "publisherCalendarDay":"2026-11-29","observedAt":"2026-11-29T16:00:00+00:00"}
-        events=[{**base,"id":"new"},
-                {**base,"id":"old","kind":"baseline-changelog-entry","publisherCalendarDay":"2026-11-25"},
-                {**base,"id":"month","publisherCalendarDay":None},
-                {**base,"id":"future","observedAt":"2026-11-29T17:00:00+00:00"},
-                {**base,"id":"negative","publisherCalendarDay":"2026-11-30","observedAt":"2026-11-29T15:00:00+00:00"},
-                {**base,"id":"dup"},{**base,"id":"dup"},
-                {**base,"id":"external","claimType":"external-product-report"},
-                {**base,"id":"other","sourceId":"b"}]
-        data={"app_updates":{"sources":[{"id":"a","vendor":"Flova","role":"competitor"},{"id":"b","role":"discovery"}],"events":events}}
-        result=product_calendar_latency(data,now)
-        self.assertEqual(result["windowStart"],"2026-11-24")
-        self.assertEqual(result["windowEnd"],"2026-11-30")
-        self.assertEqual(result["newRecords"]["observedRecords"],1)
-        self.assertEqual(result["newRecords"]["medianCalendarDays"],1)
-        self.assertEqual(result["baselineOrBackfill"]["medianCalendarDays"],5)
-        self.assertEqual(result["baselineOrBackfill"]["sameOrNextCalendarDay"],0)
-        self.assertEqual(result["excluded"],{"missing-day-precision":1,"invalid-observation-chronology":2,"missing-or-duplicate-id":2})
-        self.assertEqual(result["status"],"observed-only")
-        self.assertEqual(product_calendar_latency({},now)["status"],"no-eligible-observations")
+
 
 
 

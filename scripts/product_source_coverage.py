@@ -11,9 +11,9 @@ import re
 from urllib.parse import urlencode, urlsplit, parse_qs
 
 try:
-    from scripts.collect_product_state import parse_stamp
+    from scripts.snapshot_io import parse_stamp
 except ModuleNotFoundError:
-    from collect_product_state import parse_stamp
+    from snapshot_io import parse_stamp
 
 try:
     from scripts.product_model_watch import (

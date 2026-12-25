@@ -58,7 +58,12 @@ function modelMentionLinks(record){var refs=(record&&record.modelMentions||[]).c
 function empty(t){return '<div class="empty">'+esc(t)+'</div>'}
 
 var chinaDayFormatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'});
+var chinaDays={};
 function chinaDay(value){
+ if(typeof value==='string')return Object.hasOwn(chinaDays,value)?chinaDays[value]:chinaDays[value]=chinaDayOf(value);
+ return chinaDayOf(value);
+}
+function chinaDayOf(value){
  if(typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value))return isNaN(Date.parse(value))?'':value;
  var d=new Date(value);if(!value||isNaN(d))return '';
  var parts=chinaDayFormatter.formatToParts(d),out={};parts.forEach(function(p){out[p.type]=p.value});return out.year+'-'+out.month+'-'+out.day;

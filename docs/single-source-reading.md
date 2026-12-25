@@ -15,4 +15,4 @@
 - 前端：「模型上新」删除「最新线索 · 未经官方核实」区块；单源确认的条目显示「官方单源」标签。
 - 用当前数据空跑：新确认 GPT-Live-1.2（OpenAI，12-18）一条，其余维持原状。
 
-`scripts/single_source_reading.py`（#300）仍供机会卡挑选使用。
+`single_source_reading.py`（#300）没有页面使用，已移到 `archive/retired-evidence-ledger/`。

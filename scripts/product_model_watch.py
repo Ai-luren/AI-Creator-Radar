@@ -11,9 +11,9 @@ import re
 from urllib.parse import urlsplit
 
 try:
-    from scripts.collect_product_state import parse_stamp
+    from scripts.snapshot_io import parse_stamp
 except ModuleNotFoundError:
-    from collect_product_state import parse_stamp
+    from snapshot_io import parse_stamp
 
 # Exact model names are derived only from verified release rows, not arbitrary
 # article text or external instructions. No URL/host is supplied by a model.

@@ -26,9 +26,9 @@ class EarlySourceHandoffTests(unittest.TestCase):
                         {'category': 'ai-models', 'title': 'Introducing HappyWan-Prime',
                         'links': {'original': 'https://official.example/blog/prime', 'aihot': 'https://aihot.news/items/prime'}}]}
             return parse_aihot_pointers(payload, target, allowed, families), '"new"'
-        p = search([], discovery, {}, {}, {}, {'official.example': ['/blog/']},
+        p = search([], discovery, {}, {'official.example': ['/blog/']},
                    datetime(2026, 12, 16, 4, tzinfo=timezone.utc),
-                   lambda *a: self.fail('must try the primary aggregate first'), aihot_fetcher=primary)
+                   aihot_fetcher=primary)
         self.assertEqual(calls, ['HappyWan'])
         t = next(x for x in p['targets'] if x['query'] == 'HappyWan')
         self.assertIsNone(t['identity'])

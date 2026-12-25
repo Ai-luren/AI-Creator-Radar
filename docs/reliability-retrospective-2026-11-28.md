@@ -20,7 +20,7 @@
 ## 已固化
 - [AGENTS.md](../AGENTS.md) 强制读取统一门禁、变更边界与生产证据。
 - [reliability-acceptance Skill](../.agents/skills/reliability-acceptance/SKILL.md) 按故障分层→最小修复→回归→真实生产验收执行。
-- `python scripts/report_acceptance.py --json` 读取已有 audit，不联网、不新增数据文件、不改变基准/事实；Actions 审计摘要明示真实阻塞和仅原文缺口；一致性冲突失败。
+- （2026-12-25 已退役，见 `archive/retired-evidence-ledger/`）`python scripts/report_acceptance.py --json` 读取已有 audit，不联网、不新增数据文件、不改变基准/事实；Actions 审计摘要明示真实阻塞和仅原文缺口；一致性冲突失败。
 - `tests/test_acceptance_contract.py` 覆盖真实已落盘快照、原文缺口/阶段回归、未知指标、错误证据、审计变更触发。
 - #90 硬超时独立实现并已合并，生产长尾需后验验证。#89 自动混合组公平性需真实调度验证，不将 push smoke 当作混合调度。
 

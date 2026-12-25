@@ -35,8 +35,17 @@ class PipelineContractTests(unittest.TestCase):
         self.assertNotIn("git push --force", persist)
         self.assertLess(text.index("run: python scripts/validate_snapshot.py"), text.index("run: bash scripts/persist_data.sh"))
         self.assertIn("run: python scripts/validate_snapshot.py", text)
-        self.assertIn('run: python scripts/audit_radar_system.py --write --summary "$GITHUB_STEP_SUMMARY"', text)
-        self.assertLess(text.index("python scripts/audit_radar_system.py --write"), text.index("run: bash scripts/persist_data.sh"))
+        self.assertIn("run: python scripts/audit_radar_system.py", text)
+        self.assertLess(text.index("run: python scripts/audit_radar_system.py"), text.index("run: bash scripts/persist_data.sh"))
+
+    def test_only_the_very_commit_the_collector_validated_skips_the_second_check(self):
+        caller = (ROOT / ".github/workflows/update-site.yml").read_text()
+        deploy = (ROOT / ".github/workflows/deploy-pages.yml").read_text()
+        self.assertLess(caller.index("run: python scripts/validate_snapshot.py"), caller.index("id: validated"))
+        self.assertLess(caller.index("run: bash scripts/persist_data.sh"), caller.index("id: validated"))
+        self.assertIn("validated_revision: ${{ needs.collect.outputs.validated_revision || '' }}", caller)
+        self.assertIn('if [ "$REVISION" = "$(git rev-parse HEAD)" ]', deploy)
+        self.assertIn("if: steps.validated.outputs.same != 'true'\n        run: python scripts/validate_snapshot.py", deploy)
 
     def test_pages_artifacts_are_isolated_by_run_and_attempt(self):
         workflow = (ROOT / ".github/workflows/deploy-pages.yml").read_text()

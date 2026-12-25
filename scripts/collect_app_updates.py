@@ -22,11 +22,13 @@ from collections import Counter
 
 try:
     from scripts.collect_models import SameHostRedirect, USER_AGENT, write_json
-    from scripts.collect_product_state import parse_stamp
+    from scripts.snapshot_io import parse_stamp
+    from scripts.model_source_policy import circuit_length
     from scripts.collect_semantic_summaries import sync_pending_evidence, reviewed_keys
 except ModuleNotFoundError:
     from collect_models import SameHostRedirect, USER_AGENT, write_json
-    from collect_product_state import parse_stamp
+    from snapshot_io import parse_stamp
+    from model_source_policy import circuit_length
     from collect_semantic_summaries import sync_pending_evidence, reviewed_keys
 
 try:
@@ -560,23 +562,25 @@ def flaky_youtube(error):
     return "HTTP Error 503" in str(error or "")
 
 
+YOUTUBE_OUTAGE={"channels":0}
+
+
 def open_with_retry(opener,req,attempts=4,pause=1.5):
+    # Two channels in a row that never answered mean YouTube is down, not unlucky: ask the rest once.
+    if YOUTUBE_OUTAGE["channels"]>=2:
+        attempts=1
     for attempt in range(attempts):
         try:
-            return opener.open(req,timeout=18)
+            response=opener.open(req,timeout=18)
+            YOUTUBE_OUTAGE["channels"]=0
+            return response
         except urllib.error.HTTPError as exc:
-            if exc.code!=503 or attempt==attempts-1 or urlsplit(req.full_url).hostname!="www.youtube.com":
+            youtube=exc.code==503 and urlsplit(req.full_url).hostname=="www.youtube.com"
+            if not youtube or attempt==attempts-1:
+                YOUTUBE_OUTAGE["channels"]+=youtube
                 raise
             exc.close()
             time.sleep(pause)
-
-
-def circuit_length(last_success, now):
-    """A source that worked in the last two weeks is tried daily; only a long-dead page waits a week.
-
-    Two hiccups within hours used to silence a working source for seven days."""
-    last=parse_stamp(last_success)
-    return timedelta(days=1 if last and now-last<=timedelta(days=14) else 7)
 
 
 def app_probe_retry_at(exc, now, count, last_success=None):
@@ -742,16 +746,8 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
                 sources.append({**row,"entries":entries,"status":old.get("status","awaiting-aggregate"),"deferred":True,"skipReason":coverage["status"]})
                 continue
         row.pop("skipReason",None)
-        # The old LibTV host triggered a seven-day redirect cooldown. Try the
-        # already-migrated canonical host once without dropping observation history.
-        recover_libtv=(spec["id"]=="libtv-home" and spec["url"]=="https://www.libtv.com/"
-                       and old.get("status")=="probe-unavailable"
-                       and old.get("error")=="HTTPError: HTTP Error 308: Cross-host article redirect rejected"
-                       and not old.get("canonicalRedirectRetriedAt"))
-        next_at=None if recover_libtv else parse_stamp(old.get("nextAttemptAt"))
-        if recover_libtv:
-            row["canonicalRedirectRetriedAt"]=stamp
-        elif int(old.get("consecutiveFailures",0))>=2 and old.get("status")=="probe-unavailable" and not (
+        next_at=parse_stamp(old.get("nextAttemptAt"))
+        if int(old.get("consecutiveFailures",0))>=2 and old.get("status")=="probe-unavailable" and not (
                 spec["id"] in OFFICIAL_VIDEO_CHANNELS and flaky_youtube(old.get("error"))):
             last_failure=parse_stamp(old.get("checkedAt"))
             if last_failure:

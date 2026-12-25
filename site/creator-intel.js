@@ -384,7 +384,7 @@ function followEvents(app,release,days,now){
  var nk=function(v){return String(v||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'')},kept=[];
  rows.filter(function(x){var key=x.brand+'|'+x.name.toLowerCase();if(!x.brand||!x.name||!x.day||calendarAge(x.day,now)<0||seen[key])return false;seen[key]=1;x.recent=withinDays(x.day,days,now);return true}).forEach(function(x){
   // Same brand, same day, one name inside the other (blog post + changelog entry): one item, richer text wins.
-  var a=nk(x.name),d=kept.find(function(y){var b=nk(y.name),m=a.length<b.length?a:b;return y.brand===x.brand&&y.day===x.day&&m.length>=8&&(a.indexOf(b)>=0||b.indexOf(a)>=0)});
+  var a=nk(x.name),d=kept.find(function(y){if(y.brand!==x.brand||y.day!==x.day)return false;var b=nk(y.name);return Math.min(a.length,b.length)>=8&&(a.indexOf(b)>=0||b.indexOf(a)>=0)});
   if(!d)return kept.push(x);if(!d.t)d.t=x.t;if((x.note||'').length>(d.note||'').length){d.note=x.note;d.url=x.url}if(!d.note)d.note=x.note});
  return kept.sort(function(a,b){return b.day.localeCompare(a.day)});
 }
