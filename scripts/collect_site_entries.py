@@ -20,7 +20,8 @@ PAGES = {
     "LibTV": [("", "https://www.libtv.com/"), ("模型竞技场", "https://www.libtv.com/arena")],
     "OiiOii": [("", "https://www.oiioii.ai/zh/"), ("模型竞技场", "https://www.oiioii.ai/zh/arena")],
     "Higgsfield": [("", "https://higgsfield.ai/zh"), ("模型竞技场", "https://higgsfield.ai/zh/arena?board=video")],
-    "Flova": [("", "https://flova.tv/zh-CN/")],
+    # flova.tv sends readers outside China (such as Actions) to flova.ai, and the other way round.
+    "Flova": [("", "https://www.flova.ai/en/")],
     "CapCut": [("", "https://www.capcut.com/"), ("AI 工具", "https://www.capcut.com/magic-tools")],
     "剪映": [("", "https://www.jianying.com/")],
     "即梦": [("", "https://jimeng.jianying.com/ai-tool/home")],
