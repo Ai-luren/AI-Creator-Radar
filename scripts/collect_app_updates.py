@@ -2,8 +2,11 @@
 """Observe first-party creative app surfaces; never infer formal model launch."""
 from __future__ import annotations
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
+from functools import partial
 from urllib.robotparser import RobotFileParser
+import http.client
 import hashlib
 import gzip
 import io
@@ -23,12 +26,14 @@ from collections import Counter
 try:
     from scripts.collect_models import SameHostRedirect, USER_AGENT, write_json
     from scripts.snapshot_io import parse_stamp
-    from scripts.model_source_policy import circuit_length
+    from scripts.collect_site_entries import last_reads
+    from scripts.model_source_policy import dead_page_pause
     from scripts.collect_semantic_summaries import sync_pending_evidence, reviewed_keys
 except ModuleNotFoundError:
     from collect_models import SameHostRedirect, USER_AGENT, write_json
     from snapshot_io import parse_stamp
-    from model_source_policy import circuit_length
+    from collect_site_entries import last_reads
+    from model_source_policy import dead_page_pause
     from collect_semantic_summaries import sync_pending_evidence, reviewed_keys
 
 try:
@@ -64,7 +69,7 @@ try:
         china_calendar_day, release_calendar_age, RETIRED_PRODUCT_SOURCE_IDS,
         RETIRED_PRODUCT_BRANDS, MODEL_WATCH_BRANDS, MODEL_WATCH_NAME, valid_watch_term,
         model_watch_queries, model_watch_pattern, model_watch_counts, official_watch_leads,
-        creator_launch_signal, product_query_lane, model_watch_official_gap,
+        creator_launch_signal, product_query_lane,
     )
 except ModuleNotFoundError:
     from product_model_watch import (
@@ -72,23 +77,21 @@ except ModuleNotFoundError:
         china_calendar_day, release_calendar_age, RETIRED_PRODUCT_SOURCE_IDS,
         RETIRED_PRODUCT_BRANDS, MODEL_WATCH_BRANDS, MODEL_WATCH_NAME, valid_watch_term,
         model_watch_queries, model_watch_pattern, model_watch_counts, official_watch_leads,
-        creator_launch_signal, product_query_lane, model_watch_official_gap,
+        creator_launch_signal, product_query_lane,
     )
 
 try:
     from scripts.product_source_coverage import (
-        readable_competitor_lanes, aggregate_coverage, PLATFORM_CONTENT_PATHS,
+        readable_competitor_lanes, PLATFORM_CONTENT_PATHS,
         platform_key, snapshot_platform_coverage, propagation_feature_name,
-        propagation_official_gap, propagation_source_identity,
-        propagation_source_learning, official_freshness_fallback, core_official_gap_due, product_run_diagnostics,
+        propagation_source_identity, propagation_source_learning, product_run_diagnostics,
         competitor_gap_diagnostics, shared_model_watch_leads,
     )
 except ModuleNotFoundError:
     from product_source_coverage import (
-        readable_competitor_lanes, aggregate_coverage, PLATFORM_CONTENT_PATHS,
+        readable_competitor_lanes, PLATFORM_CONTENT_PATHS,
         platform_key, snapshot_platform_coverage, propagation_feature_name,
-        propagation_official_gap, propagation_source_identity,
-        propagation_source_learning, official_freshness_fallback, core_official_gap_due, product_run_diagnostics,
+        propagation_source_identity, propagation_source_learning, product_run_diagnostics,
         competitor_gap_diagnostics, shared_model_watch_leads,
     )
 
@@ -596,16 +599,28 @@ def app_probe_retry_at(exc, now, count, last_success=None):
         reset=headers.get("X-RateLimit-Reset","")
         if str(reset).isdigit() and headers.get("X-RateLimit-Remaining")=="0":
             delay=max(delay,datetime.fromtimestamp(int(reset),timezone.utc)-now+timedelta(minutes=1))
-    # Repeated inaccessible/changed pages are not a critical path. A second
-    # failure opens a circuit rather than spending every run on it.
+        if exc.code==403 and headers.get("X-RateLimit-Remaining")!="0":
+            delay=max(delay,timedelta(days=1))
     if count>=2:
-        delay=max(delay,circuit_length(last_success,now))
-    elif isinstance(exc,urllib.error.HTTPError) and exc.code==403 and (exc.headers or {}).get("X-RateLimit-Remaining")!="0":
-        delay=max(delay,timedelta(days=1))
+        delay=max(delay,dead_page_pause(last_success,now))
     return (now+delay).isoformat()
 
 
-def fetch(source):
+def robots_rules(host,known):
+    """The site's robots.txt, read once per run."""
+    if host not in known:
+        request=urllib.request.Request("https://"+host+"/robots.txt",headers={"User-Agent":USER_AGENT,"Accept":"text/plain"})
+        with urllib.request.build_opener(SameHostRedirect()).open(request,timeout=8) as response:
+            raw=response.read(256*1024+1)
+        if len(raw)>256*1024 or b"<html" in raw.lower():
+            raise ValueError("Invalid robots response")
+        rules=RobotFileParser()
+        rules.parse(raw.decode("utf-8").splitlines())
+        known[host]=rules
+    return known[host]
+
+
+def fetch(source,robots=None):
     is_feed=source.get("type")=="product-discovery-feed"
     is_store=source.get("type")=="apple-store-version"
     is_plugin=source.get("type") in {"github-plugin-release","github-feature-merge","github-tag-release"}
@@ -636,14 +651,7 @@ def fetch(source):
         if source.get("type")=="dated-changelog" and DATED_CHANGELOGS.get(source["id"])!=url:
             raise ValueError("Unapproved dated changelog")
         # Same-host fixed endpoints and robots policy, no alternate identity.
-        robots=urllib.request.Request("https://"+urlsplit(url).hostname+"/robots.txt",headers={"User-Agent":USER_AGENT,"Accept":"text/plain"})
-        with urllib.request.build_opener(SameHostRedirect()).open(robots,timeout=8) as response:
-            raw=response.read(256*1024+1)
-        if len(raw)>256*1024 or b"<html" in raw.lower():
-            raise ValueError("Invalid robots response")
-        rules=RobotFileParser()
-        rules.parse(raw.decode("utf-8").splitlines())
-        if not rules.can_fetch(USER_AGENT,url):
+        if not robots_rules(urlsplit(url).hostname,{} if robots is None else robots).can_fetch(USER_AGENT,url):
             raise ValueError("Changelog robots policy disallows access")
     is_json_list=source.get("type")=="config-list" and source["listConfig"]["parseMode"]=="json"
     req=plugin_request(source['id']) if is_plugin else urllib.request.Request(url,headers={"Accept":"application/rss+xml, application/atom+xml, application/xml" if (is_feed or source["id"]=="runway-dev-official-log") else "application/json" if (is_store or is_json_list) else "text/html,application/xhtml+xml,*/*;q=0.8" if source.get("type")=="config-list" else "text/html","User-Agent":USER_AGENT})
@@ -679,18 +687,47 @@ def read_selected_snapshots(data_dir):
     return snapshots
 
 
-def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releases=None,snapshots=None,summary_queue=None):
+READERS=8
+READ_ERRORS=(OSError,ValueError,TypeError,http.client.HTTPException)
+# What a source's row keeps from the last run; the rest is written anew.
+CARRIED=("entries","checkedAt","lastSuccessAt","status","error","consecutiveFailures","nextAttemptAt","surfaceParserVersion")
+
+
+def read_together(specs,fetcher):
+    """Read all due sources at the same time, one page after another within a site: {id: (rows, error)}."""
+    sites={}
+    for spec in specs:
+        sites.setdefault(urlsplit(spec["url"]).hostname,[]).append(spec)
+
+    def read(site):
+        rows={}
+        for spec in site:
+            try:
+                rows[spec["id"]]=(fetcher(spec),None)
+            except READ_ERRORS as exc:
+                rows[spec["id"]]=(None,exc)
+        return rows
+
+    results={}
+    with ThreadPoolExecutor(max_workers=READERS) as pool:
+        for rows in pool.map(read,sites.values()):
+            results.update(rows)
+    return results
+
+
+def collect(config,previous,now,fetcher=None,target_fetcher=fetch_target,releases=None,snapshots=None,summary_queue=None):
     if previous and previous.get("schema")!="app-updates/v1":
         raise ValueError("Unexpected app updates schema")
+    fetcher=fetcher or partial(fetch,robots={})
     stamp=now.isoformat(timespec="seconds")
     prior={s["id"]:s for s in previous.get("sources",[])}
     events=retained_events(previous,now)
     evidence_candidates=[]
     targeted=collect_targeted(config.get("targetedDiscovery"),previous.get("targetedDiscovery",{}),now,target_fetcher,releases,snapshots)
-    sources=[]
+    sources,due=[],[]
     for spec in config["sources"]:
         old=prior.get(spec["id"],{})
-        row={**old,**{k:spec[k] for k in ("id","name","vendor","url","links")}}
+        row={**{k:old[k] for k in CARRIED if k in old},**{k:spec[k] for k in ("id","name","vendor","url","links")}}
         row["type"]=spec.get("type","visible-model-labels")
         if spec.get("role"): row["role"]=spec["role"]
         # Preserve original links and failure history without scheduling dead endpoints.
@@ -721,40 +758,17 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
         if spec["id"]=="higgsfield-changelog" and spec.get("type")=="higgs-changelog":
             entries={k:correct_model_improvement(v) for k,v in entries.items()}
             row["entries"]=entries
-        coverage=aggregate_coverage(spec,targeted,now,snapshots)
-        model_gaps=model_watch_official_gap(spec,targeted,previous,now)
-        if model_gaps:
-            row["modelWatchGap"]=model_gaps
-        else:
-            row.pop("modelWatchGap",None)
-        propagation_gaps=propagation_official_gap(spec,previous,snapshots,now)
-        if propagation_gaps:
-            row["propagationGap"]=propagation_gaps
-        else:
-            row.pop("propagationGap",None)
-        row.pop("officialFreshnessFallback",None)
-        row.pop("coreOfficialGapFallback",None)
-        if coverage is not None:
-            fallback=coverage["status"]!="aggregate-gap" and official_freshness_fallback(spec,old,targeted,now)
-            row["aggregateCoverage"]=coverage
-            if fallback:
-                row["officialFreshnessFallback"]="aggregate-not-a-substitute-for-daily-official-read"
-            core_gap=core_official_gap_due(spec,old,targeted,coverage,snapshots,now)
-            if core_gap:
-                row["coreOfficialGapFallback"]="due-core-source-with-incomplete-useful-aggregate-sample"
-            if coverage["status"]!="aggregate-gap" and not model_gaps and not propagation_gaps and not fallback and not core_gap:
-                sources.append({**row,"entries":entries,"status":old.get("status","awaiting-aggregate"),"deferred":True,"skipReason":coverage["status"]})
-                continue
-        row.pop("skipReason",None)
         next_at=parse_stamp(old.get("nextAttemptAt"))
-        if int(old.get("consecutiveFailures",0))>=2 and old.get("status")=="probe-unavailable" and not (
+        last_success=parse_stamp(old.get("lastSuccessAt"))
+        if old.get("status")=="observed" and last_success:
+            # Counted from the last good read, so a shorter interval in the config works at once.
+            next_at=last_success+timedelta(minutes=spec["minIntervalMinutes"])
+        elif int(old.get("consecutiveFailures",0))>=2 and old.get("status")=="probe-unavailable" and not (
                 spec["id"] in OFFICIAL_VIDEO_CHANNELS and flaky_youtube(old.get("error"))):
             last_failure=parse_stamp(old.get("checkedAt"))
-            if last_failure:
-                circuit=circuit_length(old.get("lastSuccessAt"),now)
-                # Our own parsing trouble has no server-set wait to respect, so an older, longer wait gives way.
-                ours=circuit<timedelta(days=7) and not str(old.get("error")).startswith("HTTPError")
-                next_at=last_failure+circuit if ours else max(next_at or now,last_failure+circuit)
+            pause=dead_page_pause(old.get("lastSuccessAt"),now)
+            if last_failure and pause:
+                next_at=max(next_at or now,last_failure+pause)
                 row["nextAttemptAt"]=next_at.isoformat()
                 if next_at>now:
                     row["skipReason"]="source-circuit-open"
@@ -762,15 +776,18 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
             row.setdefault("skipReason","interval-cooldown")
             sources.append({**row,"entries":entries,"deferred":True})
             continue
-        try:
-            fresh=fetcher(spec)
-            if not fresh and not is_feed:
-                raise ValueError("Empty app observations")
-        except (OSError,ValueError,TypeError) as exc:
+        due.append((len(sources),spec,old,row,entries,is_feed))
+        sources.append(row)
+    results=read_together([item[1] for item in due],fetcher)
+    for place,spec,old,row,entries,is_feed in due:
+        fresh,exc=results[spec["id"]]
+        if exc is None and not fresh and not is_feed:
+            exc=ValueError("Empty app observations")
+        if exc is not None:
             count=int(old.get("consecutiveFailures",0))+1
-            sources.append({**row,"entries":entries,"checkedAt":stamp,"lastSuccessAt":old.get("lastSuccessAt"),
+            sources[place]={**row,"entries":entries,"checkedAt":stamp,"lastSuccessAt":old.get("lastSuccessAt"),
                             "status":"probe-unavailable","error":f"{type(exc).__name__}: {str(exc)[:160]}","deferred":False,
-                            "consecutiveFailures":count,"nextAttemptAt":app_probe_retry_at(exc,now,count,old.get("lastSuccessAt"))})
+                            "consecutiveFailures":count,"nextAttemptAt":app_probe_retry_at(exc,now,count,old.get("lastSuccessAt"))}
             continue
         merged,surface_version,candidates=merge_source_observations(spec,old,entries,fresh,events,now)
         if spec.get("type")=="product-surface":
@@ -778,9 +795,9 @@ def collect(config,previous,now,fetcher=fetch,target_fetcher=fetch_target,releas
         evidence_candidates.extend(candidates)
         if summary_queue is not None:
             summary_queue.extend(candidates)
-        sources.append({**row,"entries":merged,"checkedAt":stamp,"lastSuccessAt":stamp,"status":"observed",
+        sources[place]={**row,"entries":merged,"checkedAt":stamp,"lastSuccessAt":stamp,"status":"observed",
                         "error":None,"deferred":False,"consecutiveFailures":0,
-                        "nextAttemptAt":(now+timedelta(minutes=spec["minIntervalMinutes"])).isoformat()})
+                        "nextAttemptAt":(now+timedelta(minutes=spec["minIntervalMinutes"])).isoformat()}
     result={"schema":"app-updates/v1","checkedAt":stamp,"sources":sources,"targetedDiscovery":targeted,
             "reviewedObservations":config.get("reviewedObservations",[]),
             "studioDirectory":config.get("studioDirectory",[]),
@@ -821,7 +838,7 @@ BATCH_NAMES={"models-batch":"模型官方来源","recovery-batch":"漏收补查"
              "aihot-selected":"AIHOT 资讯","aipick-selected":"AIPick 资讯","aihot-daily":"AIHOT 日报","juya-daily":"橘鸦日报"}
 
 
-def source_alerts(config,result,health,monitor,now,days=3):
+def source_alerts(config,result,health,monitor,now,days=3,others=()):
     """Sources that used to work and have not been read for days, so a silent stop shows on the page.
 
     Retired sources are left out; so are ones that never worked, which are a setup question."""
@@ -830,7 +847,7 @@ def source_alerts(config,result,health,monitor,now,days=3):
     seen+=[(s.get("name"),s.get("lastSuccessAt")) for s in monitor.get("sources",[]) if s.get("active") and s.get("error")]
     seen+=[(BATCH_NAMES.get(k,k),r.get("lastSuccessAt")) for k,r in health.get("sources",{}).items() if r.get("consecutiveFailures")]
     rows=[]
-    for name,last in seen:
+    for name,last in [*seen,*others]:
         try:
             quiet=now-datetime.fromisoformat(str(last).replace("Z","+00:00"))
         except (ValueError,TypeError):
@@ -865,8 +882,9 @@ def main():
     result=refresh_platform_coverage(config,result,ROOT/"site/data",datetime.now(timezone.utc))
     if a.coverage_only:
         # Runs after collection_health.py, so this run's outcome counts.
-        states=[read(path) if path.exists() else {} for path in (ROOT/"site/data/collection-health.json",ROOT/"site/data/model-monitor-status.json")]
-        result["sourceAlerts"]=source_alerts(config,result,*states,datetime.now(timezone.utc))
+        health,monitor,entries=[read(path) if path.exists() else {} for path in (ROOT/"site/data"/name for name in
+                                ("collection-health.json","model-monitor-status.json","site-entries-state.json"))]
+        result["sourceAlerts"]=source_alerts(config,result,health,monitor,datetime.now(timezone.utc),others=last_reads(entries))
         for row in result["sourceAlerts"]:
             print("::warning::Source not read since "+row["lastSuccessAt"]+": "+row["name"])
     print("Platform coverage:",json.dumps(result["platformCoverage"],ensure_ascii=False))

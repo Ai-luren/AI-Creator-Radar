@@ -160,6 +160,16 @@ def plan(data_dir, event, scope="", now=None, schedule="", respect_backoff=True)
     return result
 
 
+# Two rounds apart. Not a group: it runs after the round is saved, so it is never why the watchdog starts one.
+SITE_ENTRIES_MINUTES = 45
+
+
+def site_entries_due(data_dir, scope="", now=None):
+    now = now or datetime.now(timezone.utc)
+    stamp = read_stamp(data_dir, "site-entries.json", "checkedAt")
+    return scope in ("", "due", "all") and (stamp is None or not timedelta(0) <= now - stamp < timedelta(minutes=SITE_ENTRIES_MINUTES))
+
+
 HOT_GROUPS = frozenset(("models", "selected", "aipick", "aihot_daily", "juya_daily"))
 SLOW_GROUPS = frozenset(("resources", "maintenance"))
 
@@ -210,6 +220,7 @@ def main():
     with args.output.open("a", encoding="utf-8") as stream:
         for key, value in result.items():
             stream.write(f"{key}={str(value).lower()}\n")
+        stream.write(f"site_entries={str(site_entries_due(args.data_dir, args.scope)).lower()}\n")
         stream.write("deferred_slow_groups=" + json.dumps(deferred, separators=(",", ":")) + "\n")
     print("Collector plan:", json.dumps(result, sort_keys=True), "deferred slow groups:", deferred)
 

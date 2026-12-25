@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class ProductObservationBoundaryTests(unittest.TestCase):
     def test_existing_exports_point_to_domain_rules(self):
         for module, names in (
-            (watch, ("china_calendar_day", "release_calendar_age", "valid_watch_term", "model_watch_queries", "model_watch_pattern", "model_watch_counts", "creator_launch_signal", "product_query_lane", "model_watch_official_gap")),
-            (coverage, ("readable_competitor_lanes", "aggregate_coverage", "platform_key", "snapshot_platform_coverage", "propagation_feature_name", "propagation_official_gap", "propagation_source_identity", "propagation_source_learning", "official_freshness_fallback", "competitor_gap_diagnostics")),
+            (watch, ("china_calendar_day", "release_calendar_age", "valid_watch_term", "model_watch_queries", "model_watch_pattern", "model_watch_counts", "creator_launch_signal", "product_query_lane")),
+            (coverage, ("readable_competitor_lanes", "platform_key", "snapshot_platform_coverage", "propagation_feature_name", "propagation_source_identity", "propagation_source_learning", "competitor_gap_diagnostics")),
         ):
             for name in names:
                 with self.subTest(name=name):

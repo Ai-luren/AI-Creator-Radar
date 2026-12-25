@@ -246,34 +246,8 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertEqual(result["summary"]["successfulThisRun"],0)
         self.assertEqual(result["events"],[])
 
-    def test_aggregate_first_coverage_defers_only_after_both_provider_queries(self):
-        from scripts.collect_app_updates import aggregate_coverage
-        spec={"aggregateQueryIds":["a","b"],"vendor":"Higgsfield"}
-        snapshots=self.readable_fixture()
-        def row(key,provider,features,models):
-            return {"id":key,"provider":provider,"status":"observed","lastAttemptAt":self.now.isoformat(),"lastSuccessAt":self.now.isoformat(),"counts":{"selectedProductFeatures":features,"selectedModelIntegrations":models}}
-        first=row("a","AIHOT",0,4)
-        second=row("b","AIPick",3,0)
-        self.assertEqual(aggregate_coverage(spec,{"queries":[first]},self.now)["status"],"awaiting-aggregate")
-        self.assertEqual(aggregate_coverage(spec,{"queries":[first,second]},self.now)["status"],"aggregate-gap")
-        self.assertEqual(aggregate_coverage(spec,{"queries":[first,second]},self.now,snapshots)["status"],"aggregate-covered-sample")
-        second["counts"]["selectedProductFeatures"]=0
-        result=aggregate_coverage(spec,{"queries":[first,second]},self.now,snapshots)
-        self.assertEqual(result["status"],"aggregate-gap")
-        self.assertEqual(result["missingLanes"],["selectedProductFeatures"])
-        self.assertEqual(aggregate_coverage(spec,{"queries":[first,second]},self.now+timedelta(hours=13))["status"],"awaiting-aggregate")
-
     def readable_fixture(self):
         return {"AIHOT":{"fetchedAt":self.now.isoformat(),"items":[{"title":"Higgsfield 新功能","selected":True,"publishedAt":self.now.isoformat(),"links":{"original":"https://higgsfield.ai/blog/feature"}},{"title":"MAGI-2 模型接入 Higgsfield","selected":True,"publishedAt":self.now.isoformat(),"links":{"original":"https://higgsfield.ai/blog/model"}}]}}
-
-    def test_aggregate_first_skips_direct_probe_and_preserves_existing_events(self):
-        cfg={"sources":[{**self.spec,"vendor":"Higgsfield","aggregateQueryIds":["a","b"]}],"targetedDiscovery":{"intervalMinutes":480,"globalIntervalMinutes":25,"queries":[{"id":"a","term":"Higgsfield","provider":"AIHOT"},{"id":"b","term":"Higgsfield","provider":"AIPick"}]}}
-        first=collect(cfg,{},self.now,lambda *_:self.fail("wait for both aggregate queries"),lambda *_:({"selectedProductFeatures":2,"selectedModelIntegrations":0},"a"))
-        self.assertEqual(first["sources"][0]["skipReason"],"awaiting-aggregate")
-        second=collect(cfg,first,self.now+timedelta(minutes=30),lambda *_:self.fail("no duplicate probe when both lanes covered"),lambda *_:({"selectedProductFeatures":0,"selectedModelIntegrations":2},"b"),snapshots=self.readable_fixture())
-        self.assertEqual(second["sources"][0]["skipReason"],"aggregate-covered-sample")
-        self.assertEqual(second["summary"]["successfulThisRun"],0)
-        self.assertEqual(second["events"],[])
 
     def test_priority_bands_keep_existing_budget_and_lower_secondary_frequency(self):
         from scripts.collect_app_updates import collect_targeted
@@ -442,7 +416,7 @@ class AppUpdatesTests(unittest.TestCase):
         canonical = "https://www.libtv.com/"
         self.assertEqual(configured["url"], canonical)
         self.assertEqual(PRODUCT_SURFACES["libtv-home"], canonical)
-        spec = {**self.spec, **configured, "aggregateQueryIds": []}
+        spec = {**self.spec, **configured}
         page = "<main>LibTV 版本更新记录 新建画布创作 <p>LibTV 画布</p></main>"
         old = {**spec, "url": "https://www.liblib.tv/", "surfaceParserVersion": 2,
                "lastSuccessAt": (self.now-timedelta(days=1)).isoformat(),
@@ -583,79 +557,6 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertNotIn("profileUrl",by["Creator A"])
         self.assertEqual(propagation_source_learning(cfg,first,snapshots,[],self.now),first)
         self.assertEqual(propagation_source_learning(cfg,first,{},[],self.now+timedelta(days=30))["observations"],[])
-
-    def test_named_propagation_gap_reuses_official_probe_and_respects_existing_cooldown(self):
-        from scripts.collect_app_updates import propagation_official_gap
-        spec={"id":"hf","name":"Higgsfield","vendor":"Higgsfield","type":"higgs-changelog","url":"https://higgsfield.ai/creator-hub/changelog","links":[],"minIntervalMinutes":360,"aggregateQueryIds":["a","b"]}
-        def item(title,url):
-            return {"title":title,"selected":True,"publishedAt":self.now.isoformat(),"links":{"original":url}}
-        first=item("实测 Higgsfield 新功能 Magic","https://example.org/one")
-        second=item("Higgsfield 新功能 Magic 上线","https://mp.weixin.qq.com/s/exampletwo")
-        duplicate=item("实测 Higgsfield 新功能 Magic","https://example.org/one?utm_source=duplicate")
-        snapshots={"AIPick":{"fetchedAt":self.now.isoformat(),"items":[first,duplicate,second,item("Higgsfield 新功能 Magic 折扣体验","https://example.org/promo")]}}
-        self.assertEqual(propagation_official_gap(spec,{},snapshots,self.now),["Magic"])
-        single={"AIPick":{**snapshots["AIPick"],"items":[first,duplicate]}}
-        self.assertEqual(propagation_official_gap(spec,{},single,self.now),[])
-        prior={"schema":"app-updates/v1","sources":[{**spec,"lastSuccessAt":self.now.isoformat()}],"events":[]}
-        self.assertEqual(propagation_official_gap(spec,prior,snapshots,self.now),[])
-        prior={"schema":"app-updates/v1","sources":[{**spec,"nextAttemptAt":(self.now+timedelta(hours=1)).isoformat()}],"events":[]}
-        cfg={"sources":[spec],"targetedDiscovery":{"intervalMinutes":720,"globalIntervalMinutes":25,"queries":[{"id":"a","term":"Higgsfield","provider":"AIHOT"},{"id":"b","term":"Higgsfield","provider":"AIPick"}]}}
-        got=collect(cfg,prior,self.now,lambda _:self.fail("honor cooldown"),lambda *_:({"items":0},"e"),snapshots=snapshots)
-        self.assertEqual(got["sources"][0]["propagationGap"],["Magic"])
-        self.assertTrue(got["sources"][0]["deferred"])
-        calls=[]
-        got=collect(cfg,{},self.now,lambda source:(calls.append(source["id"]) or {}),lambda *_:({"items":0},"e"),snapshots=snapshots)
-        self.assertEqual(calls,["hf"])
-        self.assertEqual(got["sources"][0]["propagationGap"],["Magic"])
-        self.assertEqual(got["events"],[])
-
-    def test_model_watch_gap_enables_existing_official_probe_but_respects_cooldown(self):
-        from scripts.collect_app_updates import model_watch_official_gap
-        spec={"id":"hf","name":"Higgsfield","vendor":"Higgsfield","type":"higgs-changelog","url":"https://higgsfield.ai/creator-hub/changelog","links":[],"minIntervalMinutes":360}
-        rows=[{"modelWatch":True,"modelFamilyId":"seedance","modelVersionId":"35","term":"Seedance 3.5",
-               "provider":provider,"publisherCalendarDay":self.now.date().isoformat(),"lastAttemptAt":self.now.isoformat()} for provider in ("AIHOT","AIPick")]
-        self.assertEqual(model_watch_official_gap(spec,{"queries":rows[:1]},{},self.now),[])
-        self.assertEqual(model_watch_official_gap(spec,{"queries":rows},{},self.now),["Seedance 3.5"])
-        prior={"sources":[spec],"events":[{"sourceId":"hf","claimType":"first-party-product-changelog","updateType":"model-integration",
-               "featureName":"Seedance 3.5","publisherCalendarDay":self.now.date().isoformat()}]}
-        self.assertEqual(model_watch_official_gap(spec,{"queries":rows},prior,self.now),[])
-        self.assertEqual(model_watch_official_gap(spec,{"queries":rows},{},self.now+timedelta(hours=13)),[])
-        release={"modelName":"Seedance 3.5","modelFamilyId":"seedance","modelVersionId":"35","category":"video",
-                 "publishedAt":self.now.date().isoformat(),"verifiedAt":self.now.date().isoformat(),
-                 "evidenceType":"official-release","url":"https://example.org/official"}
-        cfg={"sources":[{**spec,"aggregateQueryIds":["a","b"]}],"targetedDiscovery":{"intervalMinutes":720,"globalIntervalMinutes":25,
-             "maxProvidersPerRun":2,"queries":[{"id":"a","term":"Higgsfield","provider":"AIHOT"},{"id":"b","term":"Higgsfield","provider":"AIPick"}]}}
-        previous={"schema":"app-updates/v1","sources":[{**spec,"nextAttemptAt":(self.now+timedelta(hours=1)).isoformat()}],"events":[]}
-        got=collect(cfg,previous,self.now,lambda _:self.fail("must honor source cooldown"),lambda *_:({"items":0},"e"),releases=[release])
-        self.assertEqual(got["sources"][0]["modelWatchGap"],["Seedance 3.5"])
-        self.assertTrue(got["sources"][0]["deferred"])
-        self.assertEqual(got["summary"]["successfulThisRun"],0)
-
-    def test_single_fresh_model_mention_can_fill_provider_gap_without_confirming_adoption(self):
-        from scripts.collect_app_updates import model_watch_official_gap, collect
-        now=datetime(2026,11,30,6,tzinfo=timezone.utc)
-        spec={"id":"libtv-home","name":"LibTV","vendor":"LibTV","type":"product-surface",
-              "url":"https://www.libtv.com/","links":[],"minIntervalMinutes":360}
-        base={"modelWatch":True,"modelFamilyId":"magi-2","modelVersionId":"magi-2",
-              "term":"MAGI-2","publisherCalendarDay":"2026-11-24"}
-        stale={**base,"provider":"AIHOT","status":"unavailable",
-               "lastAttemptAt":(now-timedelta(days=1)).isoformat()}
-        fresh={**base,"provider":"AIPick","status":"unchanged","lastSuccessAt":now.isoformat(),
-               "lastAttemptAt":now.isoformat(),"counts":{"modelWatchBrandMentions":{"LibTV":1}}}
-        target={"queries":[stale,fresh]}
-        self.assertEqual(model_watch_official_gap(spec,target,{},now),["MAGI-2"])
-        self.assertEqual(model_watch_official_gap({**spec,"vendor":"Flova"},target,{},now),[])
-        for patch in ({"status":"unavailable"},{"error":"HTTPError"},
-                      {"lastSuccessAt":(now-timedelta(hours=13)).isoformat()},
-                      {"lastSuccessAt":(now+timedelta(hours=1)).isoformat()},
-                      {"counts":{"modelWatchBrandMentions":{"LibTV":0}}},
-                      {"counts":{"modelWatchBrandMentions":{"LibTV":True}}}):
-            self.assertEqual(model_watch_official_gap(spec,{"queries":[stale,{**fresh,**patch}]},{},now),[],patch)
-        prior={"sources":[spec],"events":[{"sourceId":"libtv-home","claimType":"first-party-product-changelog",
-               "updateType":"model-integration","featureName":"MAGI-2","publisherCalendarDay":"2026-11-24"}]}
-        self.assertEqual(model_watch_official_gap(spec,target,prior,now),[])
-        self.assertEqual(model_watch_official_gap(spec,target,{},now+timedelta(days=1)),[])
-        self.assertEqual(model_watch_official_gap(spec,{"queries":[fresh]}, {},now),[])
 
     def test_verified_sensenova_image_model_fills_existing_third_watch_slot(self):
         from scripts.collect_app_updates import model_watch_queries, valid_watch_term, model_watch_pattern
@@ -825,8 +726,10 @@ class AppUpdatesTests(unittest.TestCase):
         self.assertTrue(all(x["surfaceStage"]=="catalog-listed" and x["featureUrl"].startswith("https://www.jianying.com/pc/models/") for x in rows.values()))
         first=collect({"sources":[spec]},{},self.now,lambda _:rows)
         self.assertTrue(all(e["kind"]=="baseline-product-surface" and e["releaseDate"] is None for e in first["events"]))
+        renamed=page.replace("模型广场","功能与模型").replace("nav-model-plaza-dropdown","nav-features-models-dropdown")
+        self.assertEqual(parse_product_surface(renamed,spec),rows)
         with self.assertRaises(ValueError):parse_product_surface("<main>剪映 模型广场</main>",spec)
-        with self.assertRaises(ValueError):parse_product_surface(page.replace("模型广场","模型"),spec)
+        with self.assertRaises(ValueError):parse_product_surface(page.replace("nav-model-plaza-dropdown","footer"),spec)
 
 class StudioDirectoryTests(unittest.TestCase):
     def test_capcut_menu_lists_studios_and_models_without_dates(self):
@@ -1130,106 +1033,85 @@ class AlternativeProductSourcesTests(unittest.TestCase):
         self.assertTrue(all(e["releaseDate"] is None and e["kind"]=="baseline-product-surface" for e in result["events"]))
 
 
-class OfficialFreshnessFallbackTests(unittest.TestCase):
-    def test_stale_official_read_is_not_blocked_by_aggregate_and_cooldown_still_applies(self):
-        from scripts.collect_app_updates import collect
-        now=datetime(2026,11,29,12,tzinfo=timezone.utc)
-        spec={"id":"flova-changelog","name":"Flova","vendor":"Flova","type":"dated-changelog","url":"https://www.flova.ai/en/docs/changelog/","minIntervalMinutes":360,"links":[],"aggregateQueryIds":["a","b"]}
-        cfg={"sources":[spec],"targetedDiscovery":{"intervalMinutes":720,"globalIntervalMinutes":25,"queries":[{"id":"a","term":"Flova","provider":"AIHOT"},{"id":"b","term":"Flova","provider":"AIPick"}]}}
-        old={"schema":"app-updates/v1","sources":[{**spec,"lastSuccessAt":(now-timedelta(hours=25)).isoformat(),"status":"observed","entries":{},"nextAttemptAt":(now-timedelta(hours=1)).isoformat()}],"events":[]}
-        calls=[]
-        def fetch(source):
-            calls.append(source["id"])
-            return {"event":{"featureName":"New Feature","publisherCalendarDay":"2026-11-29","claimType":"first-party-product-changelog","updateType":"product-feature","sourceUrl":spec["url"]}}
-        result=collect(cfg,old,now,fetch,lambda *_:({"selectedProductFeatures":0,"selectedModelIntegrations":0},""))
-        self.assertEqual(calls,["flova-changelog"])
-        self.assertIn("officialFreshnessFallback",result["sources"][0])
+class ReadingTogetherTests(unittest.TestCase):
+    now=datetime(2030,5,20,12,tzinfo=timezone.utc)
+    page="<main>创作 画布 <span>SeedAudio 1.5</span></main>"
+
+    def spec(self,sid,host,**more):
+        return {"id":sid,"name":sid,"vendor":"某竞品","url":f"https://{host}/{sid}","links":[],
+                "anchors":["创作","画布"],"modelPrefixes":["SeedAudio"],"minIntervalMinutes":20,**more}
+
+    def test_sites_are_read_at_the_same_time_and_pages_of_one_site_in_turn(self):
+        import threading
+        both=threading.Barrier(2,timeout=10)
+        specs=[self.spec("a1","a.example"),self.spec("b1","b.example"),self.spec("a2","a.example")]
+        order=[]
+        def fetch(spec):
+            order.append(spec["id"])
+            if spec["id"] in {"a1","b1"}:
+                both.wait()  # only passes while both sites are being read
+            return parse_surface(self.page,spec)
+        result=collect({"sources":specs},{},self.now,fetch)
+        self.assertLess(order.index("a1"),order.index("a2"))
+        self.assertEqual([s["id"] for s in result["sources"]],["a1","b1","a2"])
+        self.assertEqual({s["status"] for s in result["sources"]},{"observed"})
+
+    def test_one_broken_reply_does_not_stop_the_other_sites(self):
+        import http.client
+        def fetch(spec):
+            if spec["id"]=="cut":
+                raise http.client.IncompleteRead(b"")
+            return parse_surface(self.page,spec)
+        result=collect({"sources":[self.spec("cut","a.example"),self.spec("fine","b.example")]},{},self.now,fetch)
+        self.assertEqual([s["status"] for s in result["sources"]],["probe-unavailable","observed"])
+
+    def test_official_page_is_read_whatever_the_aggregators_say(self):
+        def down(*_):
+            raise OSError("aggregator down")
+        discovery={"intervalMinutes":720,"globalIntervalMinutes":25,"queries":[{"id":"a","term":"某竞品","provider":"AIHOT"}]}
+        result=collect({"sources":[self.spec("home","a.example",type="product-surface")],"targetedDiscovery":discovery},{},self.now,
+                       lambda _:{"x":{"featureName":"新功能","claimType":"first-party-product-surface","productArea":"公开功能入口",
+                                      "updateType":"surface-observation","featureUrl":"https://a.example/x"}},down)
         self.assertEqual(result["sources"][0]["status"],"observed")
-        # Provider failure must not override the source's own circuit breaker.
-        old["sources"][0].update(status="probe-unavailable",consecutiveFailures=2,checkedAt=(now-timedelta(hours=1)).isoformat(),nextAttemptAt=(now+timedelta(days=7)).isoformat())
-        blocked=collect(cfg,old,now,lambda *_:self.fail("source cooldown"),lambda *_:({"items":0},""))
-        self.assertTrue(blocked["sources"][0]["deferred"])
 
-    def test_new_official_bootstrap_waits_normally_but_not_on_failed_provider(self):
-        from scripts.collect_app_updates import official_freshness_fallback
-        now=datetime(2026,11,29,12,tzinfo=timezone.utc)
-        spec={"type":"product-surface","aggregateQueryIds":["a","b"]}
-        target={"queries":[{"id":"a","provider":"AIHOT","queuedAt":now.isoformat()}],"providerServices":{}}
-        self.assertFalse(official_freshness_fallback(spec,{},target,now))
-        target["providerServices"]["AIHOT"]={"error":"HTTPError"}
-        self.assertTrue(official_freshness_fallback(spec,{},target,now))
-        self.assertFalse(official_freshness_fallback(spec,{"lastSuccessAt":(now-timedelta(hours=12)).isoformat()},target,now))
+    def test_a_shorter_interval_counts_from_the_last_good_read(self):
+        def read(minutes_ago):
+            calls=[]
+            old={"schema":"app-updates/v1","events":[],"sources":[{"id":"home","status":"observed","entries":{},
+                 "lastSuccessAt":(self.now-timedelta(minutes=minutes_ago)).isoformat(),"nextAttemptAt":(self.now+timedelta(days=1)).isoformat()}]}
+            collect({"sources":[self.spec("home","a.example")]},old,self.now,lambda s:calls.append(s["id"]) or parse_surface(self.page,s))
+            return bool(calls)
+        self.assertTrue(read(25))
+        self.assertFalse(read(10))
 
+    def test_every_official_page_is_due_on_every_round(self):
+        import json
+        from pathlib import Path
+        from scripts.plan_refresh import INTERVAL_MINUTES
+        config=json.loads((Path(__file__).resolve().parents[1]/"config/app-update-sources.json").read_text(encoding="utf-8"))
+        for source in config["sources"]:
+            if source.get("retiredFor") or source.get("type")=="navigation-only":
+                continue
+            with self.subTest(source["id"]):
+                self.assertLess(source["minIntervalMinutes"],60 if source.get("role")=="discovery" else INTERVAL_MINUTES["models"])
 
-    def test_due_dated_log_bypasses_failed_aggregate_but_respects_own_cooldown(self):
-        from scripts.collect_app_updates import collect, official_freshness_fallback
-        now=datetime(2026,11,29,12,tzinfo=timezone.utc)
-        spec={"id":"flova-changelog","name":"Flova","vendor":"Flova","type":"dated-changelog","url":"https://www.flova.ai/en/docs/changelog/","minIntervalMinutes":360,"links":[],"aggregateQueryIds":["a","b"]}
-        queries=[{"id":"a","term":"Flova","provider":"AIHOT"},{"id":"b","term":"Flova","provider":"AIPick"}]
-        cfg={"sources":[spec],"targetedDiscovery":{"intervalMinutes":720,"globalIntervalMinutes":25,"queries":queries}}
-        source={**spec,"lastSuccessAt":(now-timedelta(hours=7)).isoformat(),"status":"observed","entries":{},"nextAttemptAt":(now-timedelta(hours=1)).isoformat()}
-        target={"queries":queries,"providerServices":{"AIHOT":{"error":"HTTPError","consecutiveFailures":4,"nextAttemptAt":(now+timedelta(hours=2)).isoformat()}}}
-        self.assertTrue(official_freshness_fallback(spec,source,target,now))
-        self.assertFalse(official_freshness_fallback(spec,source,{**target,"providerServices":{}},now))
-        self.assertFalse(official_freshness_fallback({**spec,"type":"product-surface"},source,target,now))
-        old={"schema":"app-updates/v1","sources":[source],"events":[],"targetedDiscovery":target}
-        calls=[]
-        def fetch(row):
-            calls.append(row["id"])
-            return {"event":{"featureName":"New Feature","publisherCalendarDay":"2026-11-29","claimType":"first-party-product-changelog","updateType":"product-feature","sourceUrl":spec["url"]}}
-        def target_fetch(row,etag):
-            self.assertNotEqual(row["provider"],"AIHOT")
-            return {"items":0,"selectedProductFeatures":0,"selectedModelIntegrations":0},"tag"
-        result=collect(cfg,old,now,fetch,target_fetch)
-        self.assertEqual(calls,["flova-changelog"])
-        self.assertIn("officialFreshnessFallback",result["sources"][0])
-        self.assertEqual(result["events"][0]["publisherCalendarDay"],"2026-11-29")
-        calls.clear()
-        collect(cfg,result,now+timedelta(minutes=30),fetch,target_fetch)
-        self.assertEqual(calls,[])
-        old["sources"][0].update(status="probe-unavailable",consecutiveFailures=2,checkedAt=now.isoformat(),nextAttemptAt=(now+timedelta(days=7)).isoformat())
-        collect(cfg,old,now,fetch,target_fetch)
-        self.assertEqual(calls,[])
-
-
-
-
-class CoreSurfaceOutageFallbackTests(unittest.TestCase):
-    def test_existing_core_surfaces_follow_due_interval_during_provider_failure(self):
-        from scripts.collect_app_updates import collect, official_freshness_fallback
-        now=datetime(2026,11,29,16,30,tzinfo=timezone.utc)
-        queries=[{"id":"a","term":"Higgsfield","provider":"AIHOT"},{"id":"b","term":"Higgsfield","provider":"AIPick"}]
-        target={"queries":queries,"providerServices":{"AIHOT":{"error":"HTTPError","consecutiveFailures":5,"nextAttemptAt":(now+timedelta(hours=15)).isoformat()}}}
-        spec={"id":"higgsfield-home","name":"Higgsfield","vendor":"Higgsfield","type":"product-surface","url":"https://higgsfield.ai/","links":[],"minIntervalMinutes":360,"aggregateQueryIds":["a","b"]}
-        source={**spec,"status":"observed","entries":{},"lastSuccessAt":(now-timedelta(hours=8)).isoformat(),"nextAttemptAt":(now-timedelta(hours=2)).isoformat(),"surfaceParserVersion":2}
-        for sid in ("higgsfield-home","libtv-home","oiioii-model-directory","flova-model-directory"):
-            self.assertTrue(official_freshness_fallback({**spec,"id":sid},source,target,now))
-        self.assertFalse(official_freshness_fallback({**spec,"id":"flova-agent-docs"},source,target,now))
-        self.assertFalse(official_freshness_fallback(spec,source,{**target,"providerServices":{}},now))
-        cfg={"sources":[spec],"targetedDiscovery":{"intervalMinutes":720,"globalIntervalMinutes":25,"queries":queries}}
-        old={"schema":"app-updates/v1","sources":[source],"events":[],"targetedDiscovery":target}
-        calls=[]
-        def fetch(row):
-            calls.append(row["id"])
-            return {"feature":{"featureName":"Feature","claimType":"first-party-product-surface","productArea":"公开功能入口","updateType":"surface-observation","featureUrl":spec["url"]}}
-        def target_fetch(row,etag):
-            self.assertNotEqual(row["provider"],"AIHOT")
-            return {"items":0,"selectedProductFeatures":0,"selectedModelIntegrations":0},"tag"
-        result=collect(cfg,old,now,fetch,target_fetch)
-        self.assertEqual(calls,["higgsfield-home"])
-        self.assertEqual(result["sources"][0]["status"],"observed")
-        self.assertEqual(result["events"][0]["kind"],"new-product-surface")
-        self.assertNotIn("publisherCalendarDay",result["events"][0])
-        calls.clear()
-        collect(cfg,result,now+timedelta(minutes=30),fetch,target_fetch)
-        self.assertEqual(calls,[])
-        old["sources"][0].update(status="probe-unavailable",consecutiveFailures=2,checkedAt=now.isoformat(),nextAttemptAt=(now+timedelta(days=7)).isoformat())
-        collect(cfg,old,now,fetch,target_fetch)
-        self.assertEqual(calls,[])
-
-
-
-
+    def test_robots_file_is_read_once_per_site_and_still_obeyed(self):
+        import io
+        from unittest.mock import patch
+        from scripts import collect_app_updates as apps
+        pages=[{"id":key,"type":"product-surface","url":url} for key,url in apps.PRODUCT_SURFACES.items() if url.startswith("https://www.flova.ai/")]
+        self.assertGreater(len(pages),1)
+        asked=[]
+        def answer(request,timeout):
+            asked.append(request.full_url)
+            return io.BytesIO(b"User-agent: *\nDisallow: /\n")
+        with patch.object(apps.urllib.request,"build_opener") as opener:
+            opener.return_value.open.side_effect=answer
+            robots={}
+            for page in pages:
+                with self.assertRaisesRegex(ValueError,"robots policy"):
+                    apps.fetch(page,robots)
+        self.assertEqual(asked,["https://www.flova.ai/robots.txt"])
 
 
 class ProductQueryLaneTests(unittest.TestCase):

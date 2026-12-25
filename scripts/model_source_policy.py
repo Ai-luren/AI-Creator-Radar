@@ -91,12 +91,13 @@ def access_retry_at(error, now, minimum):
     return minimum
 
 
-def circuit_length(last_success, now):
-    """A source that worked in the last two weeks is tried daily; only a long-dead page waits a week.
+def dead_page_pause(last_success, now):
+    """A page with no good read in two weeks is left alone for a week at a time.
 
-    Two hiccups within hours used to silence a working source for seven days."""
+    One that worked more recently gets no pause beyond its growing retry delay: two hiccups
+    within hours must not silence it for a day."""
     last=parse_stamp(last_success)
-    return timedelta(days=1 if last and now-last<=timedelta(days=14) else 7)
+    return timedelta(0) if last and now-last<=timedelta(days=14) else timedelta(days=7)
 
 
 def retryable_source_error(error: str) -> bool:

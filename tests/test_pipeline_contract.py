@@ -47,6 +47,16 @@ class PipelineContractTests(unittest.TestCase):
         self.assertIn('if [ "$REVISION" = "$(git rev-parse HEAD)" ]', deploy)
         self.assertIn("if: steps.validated.outputs.same != 'true'\n        run: python scripts/validate_snapshot.py", deploy)
 
+    def test_competitor_menus_are_read_after_the_round_is_saved(self):
+        # A timer of its own pushed in the middle of collections, and the round that lost was thrown away.
+        watch = (ROOT / ".github/workflows/site-entries.yml").read_text()
+        job = (ROOT / ".github/workflows/update-site.yml").read_text().split("\n  entries:", 1)[1].split("\n\n", 1)[0]
+        self.assertIn("workflow_call:", watch)
+        self.assertNotIn("schedule:", watch)
+        self.assertIn("needs: collect", job)
+        self.assertIn("contents: write", job)
+        self.assertIn("uses: ./.github/workflows/site-entries.yml", job)
+
     def test_pages_artifacts_are_isolated_by_run_and_attempt(self):
         workflow = (ROOT / ".github/workflows/deploy-pages.yml").read_text()
         caller = (ROOT / ".github/workflows/update-site.yml").read_text()

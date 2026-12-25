@@ -23,31 +23,35 @@ def revision(root=ROOT):
     return {'commit': git('HEAD'), 'siteTree': git('HEAD:site')}
 
 
-def status(expected, opener=urlopen):
-    """Unknown transport/payload errors must not be treated as a stale site."""
+def lookup(expected, opener=urlopen):
+    """(status, commit that is online). Unknown transport/payload errors must not be treated as a stale site."""
     if not SHA.fullmatch(expected):
         raise ValueError('Invalid expected site tree')
     request = Request(URL + '?tree=' + expected, headers={'Cache-Control': 'no-cache', 'Accept': 'application/json'})
     try:
         with opener(request, timeout=8) as response:
             if response.geturl().split('?', 1)[0] != URL:
-                return 'unknown'
+                return 'unknown', None
             body = response.read(4097)
         if len(body) > 4096:
-            return 'unknown'
+            return 'unknown', None
         data = json.loads(body)
         if not isinstance(data, dict) or not SHA.fullmatch(str(data.get('commit', ''))):
-            return 'unknown'
+            return 'unknown', None
         if 'siteTree' not in data:
-            return 'stale'  # migrate a valid legacy marker once
+            return 'stale', data['commit']  # migrate a valid legacy marker once
         tree = data['siteTree']
         if not isinstance(tree, str) or not SHA.fullmatch(tree):
-            return 'unknown'
-        return 'current' if tree == expected else 'stale'
+            return 'unknown', None
+        return 'current' if tree == expected else 'stale', data['commit']
     except HTTPError as exc:
-        return 'stale' if exc.code == 404 else 'unknown'
+        return 'stale' if exc.code == 404 else 'unknown', None
     except (URLError, OSError, ValueError):
-        return 'unknown'
+        return 'unknown', None
+
+
+def status(expected, opener=urlopen):
+    return lookup(expected, opener)[0]
 
 
 def verify_live(expected, opener=urlopen, now=None):
