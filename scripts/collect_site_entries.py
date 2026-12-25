@@ -31,6 +31,17 @@ WITHOUT_SCRIPTS = {"Flova"}
 KEEP_DAYS = 45
 BURST = 12  # this many new entries at once is a redesign or another language, not launches
 LEAST = 5   # fewer entries than this means the page did not load properly
+HEADINGS = 3  # this many new views of one page at once are its category headings
+# Plain menu words that say nothing about what a product can do.
+GENERIC = re.compile(r"^(?:(?:我的|全部|新建|最近)?(?:项目|作品|资产|素材|文件|草稿|画布)|首页|主页|工作空间|工作台|更多|全部|探索|发现|搜索|设置|通知|消息|产品|功能|"
+                     r"(?:my |all |new )?(?:projects?|assets?|files?|works?)|home|workspace|more|all|explore|discover|search|settings|products?|features?)$", re.I)
+# A renamed entry that gains one of these words is still worth reporting.
+PRODUCT = re.compile(r"工作室|竞技场|智能体|技能|studio|arena|agent|skill", re.I)
+# Shared by many different features, so sharing one of these does not make a rename.
+COMMON = {"视频", "图片", "图像", "音频", "video", "image", "audio"}
+# Published on 2026-12-25 before menu renames were recognised; can go once KEEP_DAYS have passed.
+RETRACTED = {("剪映", "官网新入口：" + label) for label in
+             ("功能与模型", "AI 创作与成片", "智能剪辑与字幕", "画面与后编辑", "音频与配音", "插件与开放生态")}
 SOON = re.compile(r"即将上线|即将推出|敬请期待|coming soon", re.I)
 BADGE = re.compile(r"^(?:new|hot|beta|pro|free|top|新|热门?|顶部|推荐|限免|免费|无限|unlimited|内测|公测|首发|收起|[\d\s.,+%#·|/\\→↗›>-]*)$", re.I)
 # Account, legal, help, promotion and contest entries are not product launches.
@@ -100,6 +111,21 @@ def title_of(entry, page):
     return where + entry["label"] + " 已开放" if entry.get("opened") else "官网新入口：" + where + entry["label"]
 
 
+def renamed(label, gone):
+    """The old name if this entry replaces one that left the menu and shares a word with it.
+
+    A new model version is never a rename: Kling 5.0 taking the place of Kling 4.5 is news."""
+    if MODEL.match(label):
+        return ""
+    words = {w for t in re.findall(r"[\u4e00-\u9fff]+", label) for w in (t[i:i + 2] for i in range(len(t) - 1))}
+    words |= set(re.findall(r"[a-z]{4,}", label.lower()))
+    words -= COMMON
+    for old in gone:
+        if not MODEL.match(old) and any(w in old.lower() for w in words) and set(PRODUCT.findall(label.lower())) <= set(PRODUCT.findall(old.lower())):
+            return old
+    return ""
+
+
 def absorb(brand, page, url, entries, state, today, run):
     """Compare one page with what is known; return the entries confirmed as new.
 
@@ -109,6 +135,10 @@ def absorb(brand, page, url, entries, state, today, run):
     pages = state.setdefault("pages", {})
     baseline = url not in pages
     pages[url] = today
+    menus = state.setdefault("menus", {})
+    now_shown = {norm(v["label"]) for v in entries.values()}
+    gone = [old for old in menus.get(url, []) if norm(old) not in now_shown]
+    menus[url] = sorted({v["label"] for v in entries.values()})
     labels = {norm(v["label"]) for v in known.values() if not v.get("soon")}
     fresh = {}
     for key, entry in entries.items():
@@ -122,6 +152,23 @@ def absorb(brand, page, url, entries, state, today, run):
             known[key] = {"label": entry["label"], **({"soon": True} if entry["soon"] else {})}
             continue
         fresh[key] = entry
+    views = {}
+    for key in fresh:
+        base = key.split("?")[0]
+        if base != key and (base in entries or base in known):
+            views.setdefault(base, []).append(key)
+    headings = {key for keys in views.values() if len(keys) >= HEADINGS for key in keys}
+    names = set()
+    for key, entry in list(fresh.items()):
+        name, old = norm(entry["label"]), renamed(entry["label"], gone)
+        if not entry.get("opened") and (key in headings or old or GENERIC.match(entry["label"])):
+            print(brand, url, "not a launch:", entry["label"], "(was " + old + ")" if old else "")
+            known[key] = {"label": entry["label"]}
+            del fresh[key]
+        elif name in names:
+            del fresh[key]  # the same entry twice in one menu; known by its name once the first is confirmed
+        else:
+            names.add(name)
     for key in [k for k, v in pending.items() if v["page"] == url and k not in fresh]:
         del pending[key]
     if len(fresh) > BURST:
@@ -172,6 +219,10 @@ def last_reads(state):
             yield brand + " 官网入口", min(days) + "T23:59:59+08:00"
 
 
+def published(item):
+    return (item["brand"], item["title"]) not in RETRACTED and not GENERIC.match(item["title"].split("：", 1)[-1])
+
+
 def load(path, default):
     return json.loads(path.read_text(encoding="utf8")) if path.exists() else default
 
@@ -207,7 +258,7 @@ def main():
     if not pages:
         raise SystemExit("No page could be read; previous data preserved")
     oldest = (now.date() - timedelta(days=KEEP_DAYS)).isoformat()
-    items = sorted((x for x in items if x["observedOn"] >= oldest), key=lambda x: x["observedOn"], reverse=True)
+    items = sorted((x for x in items if x["observedOn"] >= oldest and published(x)), key=lambda x: x["observedOn"], reverse=True)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     OUT.write_text(json.dumps({"schema": "site-entries/v1", "checkedAt": now.isoformat(timespec="seconds"),
                                "pages": pages, "failed": failed, "items": items}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")

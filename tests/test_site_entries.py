@@ -75,6 +75,34 @@ class AbsorbTest(unittest.TestCase):
         self.assertEqual(self.run_page(state, redesign, "2026-12-22"), [])
         self.assertEqual(self.run_page(state, redesign, "2026-12-23"), [])
 
+    def twice(self, state, raw):
+        return self.run_page(state, raw, "2026-12-21") + self.run_page(state, raw, "2026-12-22")
+
+    def test_a_renamed_menu_and_its_category_headings_are_not_launches(self):
+        state = {}
+        self.run_page(state, BASE + [(["模型广场"], "")], "2026-12-20")
+        menu = [(["功能与模型"], ""), (["功能与模型"], "/pc/features")]
+        menu += [([t], "/pc/features?cat=%d" % i) for i, t in enumerate(("创作与成片", "剪辑与字幕", "音频与配音"))]
+        self.assertEqual(self.twice(state, BASE + menu), [])
+
+    def test_a_replacement_that_brings_a_product_is_still_reported(self):
+        state = {}
+        self.run_page(state, BASE + [(["短片"], ""), (["视频增强"], ""), (["Kling 4.5"], "")], "2026-12-20")
+        items = self.twice(state, BASE + [(["短片工作室"], ""), (["视频翻译"], ""), (["Kling 5.0"], "")])
+        self.assertEqual([x["title"].split(" · ")[-1] for x in items], ["短片工作室", "视频翻译", "Kling 5.0"])
+
+    def test_plain_words_are_dropped_and_one_name_is_reported_once(self):
+        state = {}
+        self.run_page(state, BASE, "2026-12-20")
+        items = self.twice(state, BASE + [(["项目"], ""), (["模型测评"], ""), (["模型测评"], "/evaluate")])
+        self.assertEqual([x["title"] for x in items], ["官网新入口：模型竞技场 · 模型测评"])
+        self.assertEqual(self.twice(state, BASE + [(["模型测评"], ""), (["模型测评"], "/evaluate")]), [])
+
+    def test_records_published_by_mistake_are_withdrawn(self):
+        rows = [{"brand": "剪映", "title": "官网新入口：功能与模型"}, {"brand": "OiiOii", "title": "官网新入口：项目"},
+                {"brand": "OiiOii", "title": "官网新入口：模型测评"}, {"brand": "剪映", "title": "Kling 5.0"}]
+        self.assertEqual([m.published(x) for x in rows], [False, False, True, True])
+
     def test_models_read_as_model_integrations(self):
         state = {}
         self.run_page(state, BASE, "2026-12-20")
