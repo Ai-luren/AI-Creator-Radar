@@ -39,6 +39,21 @@ jobs:
           trap 'kill $! 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node tests/test_browser_visual.mjs
+      - name: Repeat with all rolling content replaced, so no check relies on what is on the site today
+        if: matrix.engine == 'chromium'
+        env:
+          RADAR_BROWSER_DEPS: /tmp/radar-browser
+          RADAR_SCREENSHOTS: /tmp/radar-screenshots/aged
+          RADAR_BROWSER_ENGINE: chromium
+        run: |
+          cp -r . /tmp/radar-aged
+          python3 tests/age_data.py /tmp/radar-aged/site/data
+          cd /tmp/radar-aged
+          node --test tests/test_scheduler_worker.mjs tests/test_deploy_verified_pages.cjs tests/canonical-events.test.cjs tests/model-library-taxonomy.test.cjs tests/test_arena_boards.mjs tests/test_overview.mjs
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/radar-aged-server.log 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node tests/test_browser_visual.mjs
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v7
