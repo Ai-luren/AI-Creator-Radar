@@ -7,15 +7,15 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "fetchedAt": "2026-12-25T19:32:37+00:00",
-  "etag": "W/\"v1-items-46786ebc0d7c7d38\"",
+  "fetchedAt": "2026-12-25T20:17:52+00:00",
+  "etag": "W/\"v1-items-a7d4f1621cc6a153\"",
   "schemaVersion": 1,
   "page": {
-    "count": 96,
+    "count": 93,
     "hasMore": false,
     "nextCursor": null
   },
-  "lastFullSweepAt": "2026-12-25T19:32:37+00:00",
+  "lastFullSweepAt": "2026-12-25T20:17:52+00:00",
   "items": [
     {
       "id": "hq0io3psqpz19xvz2ogfelrlr",
@@ -2527,99 +2527,7 @@
           "matchedName": "Muse Glimmer 1.5"
         }
       ]
-    },
-    {
-      "id": "u8268mrf29jh7zn490oofcc0l",
-      "title": "OpenAI 发布研究：测量人类对智能体主导 AI 研究的监督能力",
-      "originalTitle": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
-      "summary": "OpenAI 发布内部调查报告，测量研究者对其 AI 智能体研究决策的监督和理解程度。基于对 4 月 1 日至 11 月 30 日的 150,000 个内部上下文窗口分析，Codex 做出的研究设计决策数量增长 16 倍，同期流量增长为 8 倍；20% 的研究对话包含至少一个智能体驱动的设计决策。",
-      "source": {
-        "name": "OpenAI 官网动态"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/u8268mrf29jh7zn490oofcc0l",
-        "original": "https://openai.com/index/human-oversight-of-ai-research"
-      },
-      "publishedAt": "2026-12-18T11:30:00.000Z",
-      "discoveredAt": "2026-12-18T20:19:05.248Z",
-      "category": "paper",
-      "score": 63,
-      "selected": true,
-      "reason": "OpenAI 用内部实测数据量化了研究者对 Codex 决策的理解程度，给出了人类监督能力的可复用测量基线。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/u8268mrf29jh7zn490oofcc0l"
-      }
-    },
-    {
-      "id": "w2tm1yd5j8y17f085qas7n8aq",
-      "title": "Google 用 Gemini 驱动的 Cogentic 系统在数论、博弈论等领域取得多项数学证明突破",
-      "originalTitle": "Mathematical proof discovery with Gemini",
-      "summary": "Google Research 发布博客，介绍基于 Gemini 4 Argon、Gemini 4 Carbon、Gemini 4 Neon 的多智能体系统 Cogentic 在数学与理论计算机科学多项开放问题上取得进展。",
-      "source": {
-        "name": "Google Research：Blog（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/w2tm1yd5j8y17f085qas7n8aq",
-        "original": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
-      },
-      "publishedAt": "2026-12-18T00:00:00.000Z",
-      "discoveredAt": "2026-12-18T19:48:13.361Z",
-      "category": "paper",
-      "score": 82,
-      "selected": true,
-      "reason": "Google 官方披露 Gemini 多智能体系统 Cogentic 在数论、博弈论等多个方向取得的定理级进展，并交代 Lean 4 形式化验证与专家核实流程。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/w2tm1yd5j8y17f085qas7n8aq"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "gemini",
-          "modelVersionId": "gemini-4-argon",
-          "matchedName": "Gemini 4 Argon"
-        },
-        {
-          "modelFamilyId": "gemini",
-          "modelVersionId": "gemini-4-carbon",
-          "matchedName": "Gemini 4 Carbon"
-        },
-        {
-          "modelFamilyId": "gemini",
-          "modelVersionId": "gemini-4-neon",
-          "matchedName": "Gemini 4 Neon"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gemini",
-          "matchedName": "Gemini 4 Argon"
-        }
-      ]
-    },
-    {
-      "id": "fxululp3x8nbo6qnboxm6ycn4",
-      "title": "Anthropic 员工分享 Claude Code 本地规划加云端执行的混合工作流",
-      "originalTitle": "My loop: plan locally, commit and push the plan, send it off with --cloud, then claude --teleport to finish by hand.",
-      "summary": "作者分享自己的 Claude Code 使用循环：本地做规划，提交并推送计划，用 --cloud 发送到云端执行，再用 claude --teleport 拉回本地手动收尾。他说明云端会话可以拉下来，但正在运行的本地会话不能推上去；该能力面向 Pro、Max、Ultra、Team 和 Enterprise 席位。",
-      "source": {
-        "name": "X：Ado Kukic（Anthropic 开发者关系，Claude Code） (@adocomplete)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/fxululp3x8nbo6qnboxm6ycn4",
-        "original": "https://x.com/adocomplete/status/2134000754390171915"
-      },
-      "publishedAt": "2026-12-18T19:00:02.000Z",
-      "discoveredAt": "2026-12-18T19:40:22.927Z",
-      "category": "tip",
-      "score": 65,
-      "selected": true,
-      "reason": "作者以第一手身份给出 Claude Code 云端会话与本地续写的可复用工作流，并明确了可下拉、不可上推的会话限制。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/fxululp3x8nbo6qnboxm6ycn4"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-25T19:32:37+00:00"
+  "itemsValidatedAt": "2026-12-25T20:17:52+00:00"
 }
