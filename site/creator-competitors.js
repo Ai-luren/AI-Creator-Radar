@@ -230,6 +230,8 @@ function meaningfulReadingSummary(value){
  if(!/[\u3400-\u9fff]/.test(s)||/^(官方(?:更新日志|日志日期|产品页面|公开功能入口)|已核实|厂商官方发布原文|两条不同官方站点|请查看官方原文|模型接入$|功能更新$)/.test(s))return '';
  return s;
 }
+// A model or feature without a Chinese description shows its name only, never a stand-in sentence.
+function shownReading(s,tag){s=/^暂无可靠/.test(s||'')?'':s||'';return tag&&s?tag+esc(s)+(tag==='<p>'?'</p>':'</small>'):s}
 function modelReadingSummary(item,models){
  var direct=meaningfulReadingSummary(item.readingSummaryZh)||meaningfulReadingSummary(item.summary)||(item.strength||{}).bestFor;if(direct)return direct;
  var refs=item.modelMentions||[];
@@ -250,13 +252,13 @@ function productReadingSummary(e,models){
  var title=e.featureName||e.modelName||'',day=e.publisherCalendarDay||e.publisherCalendarMonth||'',row=reviewedProductSummaries.find(function(r){return r[0]===e.sourceId&&r[1]===day&&r[2]===title&&newsUrlKey(r[4])===newsUrlKey(e.sourceUrl)});
  if(row)return row[3];
  var direct=meaningfulReadingSummary(e.summaryZh)||meaningfulReadingSummary(e.note)||meaningfulReadingSummary(e.semanticSummaryZh);if(direct)return direct;
+ // Only translate unambiguous literal titles, never infer from branding.
+ var exact={'Seedream 5.5 now supports 4K':'Seedream 5.5 新增 4K 输出支持。','Seedance 2.5 now supports 4K':'Seedance 2.5 新增 4K 输出支持。','Chinese language support':'新增中文语言支持。','Standalone video upscaler':'新增独立视频超分工具。','Upload spreadsheet documents':'支持上传电子表格文档。','Start a project with a Skill':'可使用 Skill 启动项目。','Expert mode for music generation':'音乐生成新增专家模式。','Enable up to 40 Skills per project':'每个项目最多启用 40 个 Skill。','Team collaboration in projects and the asset library':'项目与资产库支持团队协作。','FLUX.3 Upscaler now handles clips up to 60 seconds':'FLUX.3 视频放大单段上限从 20 秒提高到 60 秒。帧率跟随原片，最高 30 fps；创意模式最多放大 5 倍。','Sound Effects':'给成片自动配音效，Agent 找出关键画面，从音效库挑选或现场生成，并和动作对齐；保留原声和音乐，不新增配乐或人声。','Claude Opus 5.6 and Claude Sonnet 5.6':'Supercomputer 接入 Claude Opus / Sonnet 5.6，前者用于代码、分析和设计等复杂任务，后者用于日常任务。'};
+ if(Object.hasOwn(exact,title)&&productDatedEvent(e))return exact[title];
  if(e.updateType==='model-integration'){
   var refs=productChronicleModelRefs(e,models),s=modelReadingSummary({modelMentions:refs},models);
-  return s.indexOf('暂无可靠')===0?'平台日志确认接入 '+title+'；具体能力和开放范围尚无可靠中文说明。':'平台接入 '+title+'。模型原生能力：'+s+'（平台具体开放能力以原文为准。）';
+  return s.indexOf('暂无可靠')===0?'平台日志确认接入 '+title+'。':'平台接入 '+title+'。模型原生能力：'+s+'（平台具体开放能力以原文为准。）';
  }
- // Only translate unambiguous literal titles, never infer from branding.
- var exact={'Seedream 5.5 now supports 4K':'Seedream 5.5 新增 4K 输出支持。','Seedance 2.5 now supports 4K':'Seedance 2.5 新增 4K 输出支持。','Chinese language support':'新增中文语言支持。','Standalone video upscaler':'新增独立视频超分工具。','Upload spreadsheet documents':'支持上传电子表格文档。','Start a project with a Skill':'可使用 Skill 启动项目。','Expert mode for music generation':'音乐生成新增专家模式。','Enable up to 40 Skills per project':'每个项目最多启用 40 个 Skill。','Team collaboration in projects and the asset library':'项目与资产库支持团队协作。'};
- if(Object.hasOwn(exact,title)&&productDatedEvent(e))return exact[title];
  var literal=literalProductCapability(e);if(literal)return literal;
  return '暂无可靠中文功能概述，请查看原始证据。';
 }
@@ -426,7 +428,7 @@ function creatorFacingUpdate(row){
 function competitorBriefPage(head,toolbar,reports,now,term,diagnostics){
  var app=state.appUpdates||{},all=verifiedCompetitorFacts(competitorBriefRows(app,reports,state.social||{},now,(state.modelReleaseData||{}).platformIntegrations)).filter(creatorFacingUpdate),brands=term?[term]:creatorCompetitorBrands(app).slice().sort(function(a,b){var ai=competitorBriefPriority.indexOf(a),bi=competitorBriefPriority.indexOf(b);return (ai<0?999:ai)-(bi<0?999:bi)||a.localeCompare(b)});
  var filtered=all.filter(function(r){return brands.includes(r.brand)&&matches([r.brand,r.title,productReadingTitle(r.title),r.kind,r.note].join(' '))});
- function event(r){return '<div class="vendor-event"><time>'+esc(r.day.slice(5))+'</time><div class="vendor-event-main"><strong>'+esc(productReadingTitle(r.title))+'</strong><small>'+esc(competitorKindLabel(r.kind)+' · '+r.proof)+'</small>'+(r.note?'<small class="reading-summary">'+esc(r.note)+'</small>':'')+(r.researchTask?'<details class="vendor-note"><summary>'+esc(r.researchTask.method)+' · 建议实验</summary>'+(r.designAnalysis?'<p><strong>潜在痛点：</strong>'+esc(r.designAnalysis.pain)+'</p><p><strong>Renoise 构想：</strong>'+esc(r.designAnalysis.idea)+'</p><p><strong>最小验证：</strong>'+esc(r.designAnalysis.test)+'</p>':'')+researchHandoffMarkup(r.researchTask.text)+'</details>':'')+((r.alternates||[]).length?'<details class="vendor-note"><summary>补充证据</summary>'+r.alternates.map(function(a){return creatorLink(a.url,a.proof)}).join(' · ')+'</details>':'')+'</div>'+creatorLink(r.url,'原文')+'</div>'}
+ function event(r){return '<div class="vendor-event"><time>'+esc(r.day.slice(5))+'</time><div class="vendor-event-main"><strong>'+esc(productReadingTitle(r.title))+'</strong><small>'+esc(competitorKindLabel(r.kind)+' · '+r.proof)+'</small>'+shownReading(r.note,'<small class="reading-summary">')+(r.researchTask?'<details class="vendor-note"><summary>'+esc(r.researchTask.method)+' · 建议实验</summary>'+(r.designAnalysis?'<p><strong>潜在痛点：</strong>'+esc(r.designAnalysis.pain)+'</p><p><strong>Renoise 构想：</strong>'+esc(r.designAnalysis.idea)+'</p><p><strong>最小验证：</strong>'+esc(r.designAnalysis.test)+'</p>':'')+researchHandoffMarkup(r.researchTask.text)+'</details>':'')+((r.alternates||[]).length?'<details class="vendor-note"><summary>补充证据</summary>'+r.alternates.map(function(a){return creatorLink(a.url,a.proof)}).join(' · ')+'</details>':'')+'</div>'+creatorLink(r.url,'原文')+'</div>'}
  function recentFor(brand){return filtered.filter(function(r){return r.brand===brand&&withinDays(r.day,7,new Date(now))})}
  function hasRecentFacts(brand){return all.some(function(r){return r.brand===brand&&withinDays(r.day,7,new Date(now))})}
  if(term){

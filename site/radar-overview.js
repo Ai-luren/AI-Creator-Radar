@@ -348,17 +348,17 @@ function briefNews(t){
  [['AIHOT',(state.aihot||{}).items],['AIPick',a.items],['AIPick',a.hotTopics,1],['橘鸦',juyaNews()]].forEach(function(s){(s[1]||[]).forEach(function(x){
   var l=x.links||{},when=x.publishedAt||x.latestAt||'',c=nn[x.category]||x.category||'热议',g;
   // Papers and broad industry news stay out unless the headline is about models or creative media.
-  if(!x.title||/^https?:\S+$/.test(x.title)||!(t-Date.parse(when)<1728e5)||!(/模型/.test(c)||briefNewsRe.test(x.title)||s[0]==='橘鸦'&&juyaLaunch(x))||!matches(x.title))return;
+  if(!x.title||/^https?:\S+$/.test(x.title)||!(t-Date.parse(when)<1728e5)||!(briefNewsRe.test(x.title)||/模型/.test(c)||s[0]==='橘鸦'&&juyaLaunch(x))||!matches(x.title))return;
   g=briefGram(x.title);var d=pool.find(function(p){var n=0;g.forEach(function(v){if(p.g.has(v))n++});return n/Math.min(g.size,p.g.size)>(p.src.indexOf(s[0])<0?.6:.8)});// one source rarely repeats itself: near titles there are usually two events
   if(d){if(d.src.indexOf(s[0])<0)d.src.push(s[0]);return}
-  pool.push({g:g,title:x.title,c:c,when:when,src:[s[0]],url:s[2]?l.story||l.aihot:l.original||l.aihot||x.url})})});
- pool.sort(function(a,b){return b.src.length-a.src.length||Date.parse(b.when)-Date.parse(a.when)});
+  pool.push({off:!briefNewsRe.test(x.title)&&briefOffRe.test(x.title),g:g,title:x.title,c:c,when:when,src:[s[0]],url:s[2]?l.story||l.aihot:l.original||l.aihot||x.url})})});
+ pool.sort(function(a,b){return a.off-b.off||b.src.length-a.src.length||Date.parse(b.when)-Date.parse(a.when)});
  // Reports naming the same model version share one row, led by the launch report; the others open on click.
  var out=[];
  pool.forEach(function(x){
   x.m=(x.title.match(/[a-z]+[ -]?v?\d+\.\d+/gi)||[]).map(function(s){return s.toLowerCase().replace(/[ -]/g,'')});x.more=[];
   var hit=out.filter(function(y){return y.m.some(function(k){return x.m.indexOf(k)>=0})}),y=hit[0];
-  if(!y)return out.push(x);
+  if(!y)return x.off||out.push(x);
   var all=hit.reduce(function(l,h){return l.concat(h,h.more)},[]).concat(x),lead=all.find(function(z){return /发布|推出/.test(z.title)})||y;
   all.forEach(function(z){z.more=[]});lead.more=all.filter(function(z){return z!==lead});lead.m=all.reduce(function(l,z){return l.concat(z.m)},[]);
   out[out.indexOf(y)]=lead;out=out.filter(function(z){return z===lead||hit.indexOf(z)<0});

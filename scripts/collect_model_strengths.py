@@ -4,6 +4,7 @@
 One optional Gemini call per run turns official text into a few fixed tags and one
 plain-Chinese "good for" line. Every tag must be backed by a word in the official
 text, and every number in the line must appear there too; anything else is dropped.
+Readings written by hand from the official text (config/model-readings.json) win and need no call.
 Output: site/data/model-strengths.json (cache keyed by release id + evidence hash).
 """
 import hashlib
@@ -18,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "site/data"
 OUTPUT = DATA / "model-strengths.json"
+REVIEWED = ROOT / "config/model-readings.json"
 MAX_PER_RUN = 8
 EVIDENCE_CHARS = 3500
 UA = "Mozilla/5.0 (compatible; AI-Creator-Radar/1.0; +https://github.com/Ai-luren/AI-Creator-Radar)"
@@ -40,6 +42,7 @@ TAGS = {
         "快速低成本": r"\bfast|faster|flash|turbo|lite|cheap|lower cost|efficien|快速|更快|低成本|性价比|优速",
         "视频放大": r"upscal|放大|超分",
         "HDR": r"\bhdr\b",
+        "口型同步": r"lip[- ]?sync|口型",
     },
     "image": {
         "文字渲染": r"text rendering|typograph|legible text|lettering|文字|字体|文本渲染",
@@ -61,6 +64,7 @@ TAGS = {
         "声音克隆": r"clon|voice design|克隆|复刻",
         "实时低延迟": r"real[- ]?time|low[- ]latency|streaming|实时|低延迟",
         "情感表达": r"emotion|expressive|情感|情绪|表现力",
+        "语音转文字": r"transcri|speech[- ]to[- ]text|转写|语音识别|语音转文字",
         "视频配乐": r"video[- ]to[- ](?:audio|music|sound)|for video|soundtrack|配乐|为视频",
     },
     "llm": {
@@ -191,6 +195,21 @@ def valid(row, item):
     return {"tags": tags, "bestFor": best.rstrip("。") + "。"}
 
 
+def apply_reviewed(doc, releases, reviewed):
+    """Put hand-written readings in the cache; return whether anything changed."""
+    cache, changed = doc.setdefault("items", {}), False
+    by_version = {x["modelVersionId"]: x for x in reviewed}
+    for row in releases:
+        x = by_version.get(row.get("modelVersionId"))
+        if not x:
+            continue
+        entry = {"modelName": row["modelName"], "category": row["category"], "source": row["url"], "basis": "reviewed",
+                 "evidenceUrl": x["evidenceUrl"], "tags": x["tags"], "bestFor": x["bestFor"], "generatedOn": x["reviewedOn"]}
+        if cache.get(row["id"]) != entry:
+            cache[row["id"]], changed = entry, True
+    return changed
+
+
 def enrich(doc, releases, updates, today, provider, fetch=page_text):
     cache = doc.setdefault("items", {})
     rows = candidates(releases, updates, cache, today, fetch)
@@ -215,18 +234,20 @@ def enrich(doc, releases, updates, today, provider, fetch=page_text):
 
 
 def main():
-    if not (os.environ.get("RADAR_SUMMARY_ENABLED") == "true" and os.environ.get("RADAR_SUMMARY_API_KEY") and os.environ.get("RADAR_SUMMARY_MODEL")):
-        print("model strengths: provider disabled")
-        return 0
-    from collect_semantic_summaries import request_json
-    model, key = os.environ["RADAR_SUMMARY_MODEL"], os.environ["RADAR_SUMMARY_API_KEY"]
     releases = json.loads((DATA / "model-releases-30d.json").read_text(encoding="utf-8")).get("items", [])
-    path = DATA / "model-updates.json"
-    updates = json.loads(path.read_text(encoding="utf-8")).get("items", []) if path.exists() else []
     doc = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
     doc.setdefault("schema", "model-strengths/v1")
-    today = datetime.now(timezone(timedelta(hours=8))).date()
-    if enrich(doc, releases, updates, today, lambda p: request_json(p, model, key, timeout=45)):
+    changed = apply_reviewed(doc, releases, json.loads(REVIEWED.read_text(encoding="utf-8")))
+    if os.environ.get("RADAR_SUMMARY_ENABLED") == "true" and os.environ.get("RADAR_SUMMARY_API_KEY") and os.environ.get("RADAR_SUMMARY_MODEL"):
+        from collect_semantic_summaries import request_json
+        model, key = os.environ["RADAR_SUMMARY_MODEL"], os.environ["RADAR_SUMMARY_API_KEY"]
+        path = DATA / "model-updates.json"
+        updates = json.loads(path.read_text(encoding="utf-8")).get("items", []) if path.exists() else []
+        today = datetime.now(timezone(timedelta(hours=8))).date()
+        changed = enrich(doc, releases, updates, today, lambda p: request_json(p, model, key, timeout=45)) or changed
+    else:
+        print("model strengths: provider disabled")
+    if changed:
         doc["updatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         OUTPUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"model strengths: {sum(1 for v in doc.get('items', {}).values() if v.get('tags'))} readings")

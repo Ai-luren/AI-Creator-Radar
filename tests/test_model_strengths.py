@@ -23,6 +23,22 @@ def release(**kw):
 
 
 class ModelStrengthTests(unittest.TestCase):
+    def test_reviewed_readings_are_valid_and_win_without_a_call(self):
+        rows = json.loads(m.REVIEWED.read_text(encoding="utf-8"))
+        vocab = {t for tags in m.TAGS.values() for t in tags}
+        self.assertEqual(len({x["modelVersionId"] for x in rows}), len(rows))
+        for x in rows:
+            self.assertTrue(x["tags"] and set(x["tags"]) <= vocab, x["modelVersionId"])
+            self.assertTrue(x["evidenceUrl"].startswith("https://"))
+            self.assertRegex(x["bestFor"], r"[\u4e00-\u9fff]")
+            self.assertLessEqual(len(x["bestFor"]), 60)
+        row = release(modelVersionId=rows[0]["modelVersionId"])
+        doc = {"items": {row["id"]: {"source": row["url"], "failedOn": TODAY.isoformat()}}}
+        self.assertTrue(m.apply_reviewed(doc, [row], rows))
+        self.assertEqual(doc["items"][row["id"]]["bestFor"], rows[0]["bestFor"])
+        self.assertFalse(m.apply_reviewed(doc, [row], rows))
+        self.assertEqual(m.candidates([row], [], doc["items"], TODAY, lambda url: PAGE), [])
+
     def test_hy_article_text_skips_unpublished_comments_and_layout(self):
         content = '@@@coverCard\n[style]\nmargin = "1px"\n<!--内部草稿\n第二行-->\n今天，我们发布正式版。'
         body = json.dumps({"data": {"list": [{"customUrl": "hy-image35", "title": "Hy Image3.5 正式版发布", "content": content}]}}).encode()
