@@ -26,6 +26,8 @@ PAGES = {
     "剪映": [("", "https://www.jianying.com/")],
     "即梦": [("", "https://jimeng.jianying.com/ai-tool/home")],
 }
+# Flova sends its whole menu in the page itself; its scripts then take the closed menus out again.
+WITHOUT_SCRIPTS = {"Flova"}
 KEEP_DAYS = 45
 BURST = 12  # this many new entries at once is a redesign or another language, not launches
 LEAST = 5   # fewer entries than this means the page did not load properly
@@ -175,7 +177,8 @@ def main():
     with sync_playwright() as engine:
         browser = engine.chromium.launch()
         for brand, urls in PAGES.items():
-            context = browser.new_context(locale="zh-CN", viewport={"width": 1600, "height": 1000})
+            context = browser.new_context(locale="zh-CN", viewport={"width": 1600, "height": 1000},
+                                          java_script_enabled=brand not in WITHOUT_SCRIPTS)
             for name, url in urls:
                 page = context.new_page()
                 try:

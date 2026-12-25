@@ -294,10 +294,13 @@ try{
    assert.equal(new URL(page.url()).searchParams.get('brand'),'Runway');
    await page.getByRole('button',{name:'全部',exact:true}).click();
    await page.getByRole('button',{name:'LibTV',exact:true}).click();
-   assert.match(await weekly.innerText(),/竞技场与榜单/);
+   // Which kinds show depends on the last seven days; the label wording is covered in test_overview.
+   assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/LibTV · 近7天动态/);
+   assert.doesNotMatch(await weekly.innerText(),/竞技场 \/ 榜单|undefined|NaN/);
    await page.getByRole('button',{name:'全部',exact:true}).click();
    await page.getByRole('button',{name:'Renoise',exact:true}).click();
-   assert.match(await weekly.innerText(),/工作流 \/ 插件 \/ API/);
+   assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/Renoise · 近7天动态/);
+   assert.doesNotMatch(await weekly.innerText(),/undefined|NaN/);
    await page.getByRole('button',{name:'全部',exact:true}).click();
    await page.getByRole('button',{name:'OiiOii',exact:true}).click();
    assert.equal(await weekly.count(),1);
