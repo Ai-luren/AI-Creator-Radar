@@ -2,12 +2,13 @@
   "schemaVersion": 1,
   "sources": {
     "aihot-selected": {
-      "lastAttemptAt": "2026-12-26T17:49:18+00:00",
+      "lastAttemptAt": "2026-12-26T18:18:41+00:00",
       "lastSuccessAt": "2026-12-26T17:03:31+00:00",
       "status": "degraded",
-      "consecutiveFailures": 1,
+      "consecutiveFailures": 2,
       "failureRunIds": [
-        "51984907454"
+        "51984907454",
+        "51988562060"
       ]
     },
     "aihot-daily": {
@@ -23,8 +24,8 @@
       "consecutiveFailures": 0
     },
     "models-batch": {
-      "lastAttemptAt": "2026-12-26T17:49:18+00:00",
-      "lastSuccessAt": "2026-12-26T17:49:18+00:00",
+      "lastAttemptAt": "2026-12-26T18:18:41+00:00",
+      "lastSuccessAt": "2026-12-26T18:18:41+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     },
@@ -47,8 +48,8 @@
       "consecutiveFailures": 0
     },
     "aipick-selected": {
-      "lastAttemptAt": "2026-12-26T17:49:18+00:00",
-      "lastSuccessAt": "2026-12-26T17:49:18+00:00",
+      "lastAttemptAt": "2026-12-26T18:18:41+00:00",
+      "lastSuccessAt": "2026-12-26T18:18:41+00:00",
       "status": "healthy",
       "consecutiveFailures": 0
     }
@@ -2071,17 +2072,23 @@
       "firstObservedRunId": "51984907454",
       "firstObservedTrigger": "workflow_dispatch",
       "failedRunIds": [
-        "51984907454"
+        "51984907454",
+        "51988562060"
       ],
       "failedAttempts": [
         {
           "runId": "51984907454",
           "runAttempt": "1",
           "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "51988562060",
+          "runAttempt": "1",
+          "trigger": "workflow_dispatch"
         }
       ],
       "closedAt": null,
-      "lastFailedAt": "2026-12-26T17:49:18+00:00"
+      "lastFailedAt": "2026-12-26T18:18:41+00:00"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
