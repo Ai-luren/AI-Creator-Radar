@@ -1,12 +1,12 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-26T13:18:42+00:00",
+  "checkedAt": "2026-12-26T14:03:11+00:00",
   "aihotService": {
-    "lastAttemptAt": "2026-12-26T13:18:42+00:00",
-    "lastSuccessAt": "2026-12-26T13:18:42+00:00",
-    "error": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
-    "consecutiveFailures": 1,
-    "nextAttemptAt": "2026-12-26T13:48:42.476916+00:00"
+    "lastAttemptAt": "2026-12-26T14:03:11+00:00",
+    "lastSuccessAt": "2026-12-26T14:03:11+00:00",
+    "error": null,
+    "consecutiveFailures": 0,
+    "nextAttemptAt": "2026-12-26T14:33:11.207027+00:00"
   },
   "aipickService": {
     "lastAttemptAt": "2026-12-26T10:33:05+00:00",
@@ -2279,11 +2279,11 @@
       "aipickLastSuccessAt": "2026-12-26T09:02:52+00:00",
       "aipickStatus": "unchanged",
       "aipickNextAttemptAt": "2026-12-27T09:02:52.542854+00:00",
-      "aihotLastAttemptAt": "2026-12-26T13:18:42+00:00",
+      "aihotLastAttemptAt": "2026-12-26T14:03:11+00:00",
       "aihotETag": "W/\"v1-items-7bfeded787fe8a26\"",
-      "aihotLastSuccessAt": "2026-12-25T13:03:15+00:00",
-      "aihotStatus": "index-unavailable",
-      "aihotNextAttemptAt": "2026-12-26T13:48:42.476916+00:00"
+      "aihotLastSuccessAt": "2026-12-26T14:03:11+00:00",
+      "aihotStatus": "unchanged",
+      "aihotNextAttemptAt": "2026-12-27T14:03:11.207027+00:00"
     },
     {
       "id": "f17fa690996146359356dbfdd068ac8d696f3c59be20e6a19e96342a6d3e776f",
@@ -2355,13 +2355,13 @@
   ],
   "summary": {
     "activeTargets": 67,
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 1,
     "targetStates": {
       "awaiting-search": 13,
       "index-candidates": 4,
-      "index-unavailable": 4,
+      "index-unavailable": 3,
       "no-matching-index-results": 23,
-      "unchanged": 23
+      "unchanged": 24
     },
     "priorityTargetCounts": {
       "latestThreeDays": 6,
@@ -2374,9 +2374,9 @@
     "aipickLastSuccessAt": "2026-12-26T10:33:05+00:00",
     "aipickError": null,
     "aipickPointers": 2,
-    "aihotAttemptedThisRun": 2,
-    "aihotLastSuccessAt": "2026-12-26T13:18:42+00:00",
-    "aihotError": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
+    "aihotAttemptedThisRun": 1,
+    "aihotLastSuccessAt": "2026-12-26T14:03:11+00:00",
+    "aihotError": null,
     "aihotPointers": 3
   },
   "policy": "Search only unresolved observed names. Search hits and index observation times are not release facts, and mirrors are not independent official sources."
