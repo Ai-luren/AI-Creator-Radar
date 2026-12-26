@@ -1,12 +1,12 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-26T12:03:07+00:00",
+  "checkedAt": "2026-12-26T12:48:39+00:00",
   "aihotService": {
-    "lastAttemptAt": "2026-12-26T09:47:59+00:00",
+    "lastAttemptAt": "2026-12-26T12:48:39+00:00",
     "lastSuccessAt": "2026-12-26T09:47:59+00:00",
-    "error": null,
-    "consecutiveFailures": 0,
-    "nextAttemptAt": "2026-12-26T10:17:59.174356+00:00"
+    "error": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
+    "consecutiveFailures": 1,
+    "nextAttemptAt": "2026-12-26T13:18:39.495422+00:00"
   },
   "aipickService": {
     "lastAttemptAt": "2026-12-26T10:33:05+00:00",
@@ -280,9 +280,9 @@
       "aipickLastSuccessAt": "2026-12-26T08:18:10+00:00",
       "aipickStatus": "no-matching-index-results",
       "aipickNextAttemptAt": "2026-12-27T08:18:10.953524+00:00",
-      "aihotLastAttemptAt": "2026-12-25T12:18:03+00:00",
-      "aihotStatus": "no-matching-index-results",
-      "aihotNextAttemptAt": "2026-12-26T12:18:03.801045+00:00",
+      "aihotLastAttemptAt": "2026-12-26T12:48:39+00:00",
+      "aihotStatus": "index-unavailable",
+      "aihotNextAttemptAt": "2026-12-26T13:18:39.495422+00:00",
       "aihotETag": "W/\"v1-items-38a23351933e6498\"",
       "aihotLastSuccessAt": "2026-12-25T12:18:03+00:00"
     },
@@ -2355,12 +2355,12 @@
   ],
   "summary": {
     "activeTargets": 67,
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "targetStates": {
       "awaiting-search": 13,
       "index-candidates": 4,
-      "index-unavailable": 3,
-      "no-matching-index-results": 24,
+      "index-unavailable": 4,
+      "no-matching-index-results": 23,
       "unchanged": 23
     },
     "priorityTargetCounts": {
@@ -2374,9 +2374,9 @@
     "aipickLastSuccessAt": "2026-12-26T10:33:05+00:00",
     "aipickError": null,
     "aipickPointers": 2,
-    "aihotAttemptedThisRun": 0,
+    "aihotAttemptedThisRun": 1,
     "aihotLastSuccessAt": "2026-12-26T09:47:59+00:00",
-    "aihotError": null,
+    "aihotError": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
     "aihotPointers": 3
   },
   "policy": "Search only unresolved observed names. Search hits and index observation times are not release facts, and mirrors are not independent official sources."
