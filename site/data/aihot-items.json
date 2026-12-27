@@ -7,16 +7,39 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "fetchedAt": "2026-12-27T06:02:40+00:00",
-  "etag": "W/\"v1-items-079216a11cf30c18\"",
+  "fetchedAt": "2026-12-27T06:47:40+00:00",
+  "etag": "W/\"v1-items-3a568f5543539971\"",
   "schemaVersion": 1,
   "page": {
     "count": 88,
     "hasMore": false,
     "nextCursor": null
   },
-  "lastFullSweepAt": "2026-12-27T06:02:40+00:00",
+  "lastFullSweepAt": "2026-12-27T06:47:40+00:00",
   "items": [
+    {
+      "id": "jpn8ed6cf833qc6c9c329g4a9",
+      "title": "Addy Osmani 分享让智能体 shift left 修正出错流程的方法与提示词",
+      "originalTitle": "When you notice yourself catching an agent error, ask it to shift left.",
+      "summary": "Addy Osmani 提出，发现智能体出错时让它 shift left，把检查尽量前移到错误最早可被捕获的环节。例如智能体漏写权限检查时，让它写一个对缺少权限检查的 endpoint 必然失败的测试并接入 CI，下次智能体会在 review 前自行修复；类型或 lint 规则比测试更早暴露问题，复杂并发可用 TLA+ 在写代码前检查设计。",
+      "source": {
+        "name": "X：Addy Osmani (@addyosmani)"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/jpn8ed6cf833qc6c9c329g4a9",
+        "original": "https://x.com/addyosmani/status/2137071457217786299"
+      },
+      "publishedAt": "2026-12-27T06:21:54.000Z",
+      "discoveredAt": "2026-12-27T06:25:02.574Z",
+      "category": "tip",
+      "score": 77,
+      "selected": true,
+      "reason": "作者给出了 shift left 的完整方法、检查手段排序和可复用提示词，读者可直接用于纠正智能体重复出错的工作流。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/jpn8ed6cf833qc6c9c329g4a9"
+      }
+    },
     {
       "id": "w9m0euhjf1378mz2wduqduhak",
       "title": "Boris Cherny 分享在大型旧代码库试用 Claude Code 的提示词：从历史 bug 反推 CI 检查",
@@ -2381,30 +2404,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/e0bw9snz0fekljesw6zgboddz"
       }
-    },
-    {
-      "id": "flv25a9dmvw9dy4yals2bp92w",
-      "title": "OpenAI 发布 896 页证明，宣称解决千禧年大奖难题 Birch and Swinnerton-Dyer 猜想",
-      "originalTitle": "OpenAI just solved another Millennium Prize Problem, the Birch and Swinnerton-Dyer conjecture.",
-      "summary": "OpenAI 发布 896 页论文，宣称证明了有理数域上椭圆曲线的 Birch and Swinnerton-Dyer 猜想中的秩猜想，即对每条椭圆曲线 E/Q，E(Q) 的秩等于 L(E, s) 在 1 处零点的阶。该问题是自 20 世纪 60 年代初悬置至今、奖金 100 万美元的千禧年大奖难题，证明全文可通过论文链接查阅。",
-      "source": {
-        "name": "X：Rohan Paul (@rohanpaul_ai)"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/flv25a9dmvw9dy4yals2bp92w",
-        "original": "https://x.com/rohanpaul_ai/status/2134529067810795788"
-      },
-      "publishedAt": "2026-12-20T05:59:22.000Z",
-      "discoveredAt": "2026-12-20T06:25:55.537Z",
-      "category": "paper",
-      "score": 76,
-      "selected": true,
-      "reason": "材料指向 896 页证明全文的公开入口，关注 AI 参与数学前沿问题的人可以直接查看原始证明。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/flv25a9dmvw9dy4yals2bp92w"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-27T06:02:40+00:00"
+  "itemsValidatedAt": "2026-12-27T06:47:40+00:00"
 }
