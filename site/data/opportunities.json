@@ -1,9 +1,9 @@
 {
  "schema": "opportunities/v2",
- "windowEnd": "2026-12-26",
+ "windowEnd": "2026-12-27",
  "picks": [
-  "feature:model-arena",
   "package:nanobanana3",
+  "feature:code-to-video",
   "model:mirelosfx21"
  ],
  "history": {
@@ -26,55 +26,13 @@
   "feature:model-arena": {
    "since": "2026-12-24",
    "sig": "none|Higgsfield,LibTV,OiiOii,TapNow"
+  },
+  "feature:code-to-video": {
+   "since": "2026-12-27",
+   "sig": "page|Higgsfield,LibTV,OiiOii,即梦"
   }
  },
  "cards": [
-  {
-   "id": "feature:model-arena",
-   "kind": "feature",
-   "title": "模型竞技场",
-   "category": "feature",
-   "why": "",
-   "fact": "Higgsfield、OiiOii、LibTV、TapNow 都在做，最近一家 12-24 发现",
-   "ours": {
-    "level": "none",
-    "url": null,
-    "text": "官网和公开插件里没看到"
-   },
-   "suggestion": "可考虑：同一提示词并排对比多个模型",
-   "evidence": [
-    {
-     "brand": "Higgsfield",
-     "title": "Higgsfield Arena",
-     "url": "https://higgsfield.ai/creator-hub/changelog",
-     "day": "2026-12-05",
-     "observed": false
-    },
-    {
-     "brand": "OiiOii",
-     "title": "模型竞技场入口",
-     "url": "https://www.oiioii.ai/",
-     "day": "2026-12-18",
-     "observed": true
-    },
-    {
-     "brand": "LibTV",
-     "title": "LibTV Arena 视频模型竞技场已开放",
-     "url": "https://www.libtv.com/arena",
-     "day": "2026-12-18",
-     "observed": true
-    },
-    {
-     "brand": "TapNow",
-     "title": "TapNow 模型竞技场已开放",
-     "url": "https://app.tapnow.ai/home/challenge?section=models",
-     "day": "2026-12-24",
-     "observed": true
-    }
-   ],
-   "day": "2026-12-24",
-   "score": 11
-  },
   {
    "id": "package:nanobanana3",
    "title": "把 Nano Banana 3 做成场景方案",
@@ -396,52 +354,6 @@
    "score": 5
   },
   {
-   "id": "feature:agent-mcp",
-   "kind": "feature",
-   "title": "Agent / MCP 接入",
-   "category": "feature",
-   "why": "",
-   "fact": "LibTV、Higgsfield、TapNow、Flova 都在做，最近一家 11-28 发现",
-   "ours": {
-    "level": "page",
-    "url": "https://renoise.ai/mcp",
-    "text": "有相关页面：Renoise MCP"
-   },
-   "suggestion": "可考虑：把 Renoise 的 MCP 接入放到更显眼的位置",
-   "evidence": [
-    {
-     "brand": "LibTV",
-     "title": "LibTV Codex 插件 1.1.0 · 新增 libtv-use 顶层通用创作与模型路由技能",
-     "url": "https://github.com/liblib-ai/marketplace/commit/742d09d219629b74322226145d957734df9dd8a9",
-     "day": "2026-11-27",
-     "observed": false
-    },
-    {
-     "brand": "Higgsfield",
-     "title": "MCP",
-     "url": "https://higgsfield.ai/",
-     "day": "2026-11-28",
-     "observed": true
-    },
-    {
-     "brand": "TapNow",
-     "title": "TapNow MCP 外部 Agent 创作入口",
-     "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
-     "day": "2026-11-28",
-     "observed": true
-    },
-    {
-     "brand": "Flova",
-     "title": "Flova 官方 Agent 插件 / MCP / Skills",
-     "url": "https://www.flova.ai/en/agent-mcp/",
-     "day": "2026-11-28",
-     "observed": true
-    }
-   ],
-   "day": "2026-11-28",
-   "score": 5
-  },
-  {
    "id": "model:zonos3small",
    "title": "ZONOS3-Small",
    "category": "audio",
@@ -494,6 +406,91 @@
    "fact": "12-21 发布，跟踪的竞品里还没看到",
    "suggestion": "可考虑：先试效果，合适就抢先上 Voxtral 3.1",
    "score": 4
+  },
+  {
+   "id": "feature:agent-mcp",
+   "kind": "feature",
+   "title": "Agent / MCP 接入",
+   "category": "feature",
+   "why": "",
+   "fact": "Higgsfield、TapNow、Flova 都在做，最近一家 11-28 发现",
+   "ours": {
+    "level": "page",
+    "url": "https://renoise.ai/mcp",
+    "text": "有相关页面：Renoise MCP"
+   },
+   "suggestion": "可考虑：把 Renoise 的 MCP 接入放到更显眼的位置",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "MCP",
+     "url": "https://higgsfield.ai/",
+     "day": "2026-11-28",
+     "observed": true
+    },
+    {
+     "brand": "TapNow",
+     "title": "TapNow MCP 外部 Agent 创作入口",
+     "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
+     "day": "2026-11-28",
+     "observed": true
+    },
+    {
+     "brand": "Flova",
+     "title": "Flova 官方 Agent 插件 / MCP / Skills",
+     "url": "https://www.flova.ai/en/agent-mcp/",
+     "day": "2026-11-28",
+     "observed": true
+    }
+   ],
+   "day": "2026-11-28",
+   "score": 4
+  },
+  {
+   "id": "feature:model-arena",
+   "kind": "feature",
+   "title": "模型竞技场",
+   "category": "feature",
+   "why": "",
+   "fact": "Higgsfield、OiiOii、LibTV、TapNow 都在做，最近一家 12-24 发现",
+   "ours": {
+    "level": "none",
+    "url": null,
+    "text": "官网和公开插件里没看到"
+   },
+   "suggestion": "可考虑：同一提示词并排对比多个模型",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "Higgsfield Arena",
+     "url": "https://higgsfield.ai/creator-hub/changelog",
+     "day": "2026-12-05",
+     "observed": false
+    },
+    {
+     "brand": "OiiOii",
+     "title": "模型竞技场入口",
+     "url": "https://www.oiioii.ai/",
+     "day": "2026-12-18",
+     "observed": true
+    },
+    {
+     "brand": "LibTV",
+     "title": "LibTV Arena 视频模型竞技场已开放",
+     "url": "https://www.libtv.com/arena",
+     "day": "2026-12-18",
+     "observed": true
+    },
+    {
+     "brand": "TapNow",
+     "title": "TapNow 模型竞技场已开放",
+     "url": "https://app.tapnow.ai/home/challenge?section=models",
+     "day": "2026-12-24",
+     "observed": true
+    }
+   ],
+   "day": "2026-12-24",
+   "score": 10
   },
   {
    "id": "package:kling45preview",
@@ -576,5 +573,5 @@
    "score": 8
   }
  ],
- "updatedAt": "2026-12-26T00:18:43Z"
+ "updatedAt": "2026-12-27T00:18:42Z"
 }
