@@ -1,12 +1,12 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-27T19:18:28+00:00",
+  "checkedAt": "2026-12-27T20:03:01+00:00",
   "aihotService": {
-    "lastAttemptAt": "2026-12-27T18:48:36+00:00",
+    "lastAttemptAt": "2026-12-27T20:03:01+00:00",
     "lastSuccessAt": "2026-12-27T16:33:05+00:00",
     "error": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
-    "consecutiveFailures": 2,
-    "nextAttemptAt": "2026-12-27T19:48:36.003256+00:00"
+    "consecutiveFailures": 3,
+    "nextAttemptAt": "2026-12-27T22:03:01.662996+00:00"
   },
   "aipickService": {
     "lastAttemptAt": "2026-12-27T15:48:01+00:00",
@@ -1142,9 +1142,9 @@
       "aipickLastSuccessAt": "2026-12-27T15:48:01+00:00",
       "aipickStatus": "unchanged",
       "aipickNextAttemptAt": "2026-12-28T15:48:01.593376+00:00",
-      "aihotLastAttemptAt": "2026-12-26T19:02:59+00:00",
-      "aihotStatus": "unchanged",
-      "aihotNextAttemptAt": "2026-12-27T19:02:59.254334+00:00",
+      "aihotLastAttemptAt": "2026-12-27T20:03:01+00:00",
+      "aihotStatus": "index-unavailable",
+      "aihotNextAttemptAt": "2026-12-27T22:03:01.662996+00:00",
       "aihotETag": "W/\"v1-items-90abb0979d675e2b\"",
       "aihotLastSuccessAt": "2026-12-26T19:02:59+00:00"
     },
@@ -2355,13 +2355,13 @@
   ],
   "summary": {
     "activeTargets": 67,
-    "attemptedThisRun": 0,
+    "attemptedThisRun": 1,
     "targetStates": {
       "awaiting-search": 13,
       "index-candidates": 4,
-      "index-unavailable": 4,
+      "index-unavailable": 5,
       "no-matching-index-results": 21,
-      "unchanged": 25
+      "unchanged": 24
     },
     "priorityTargetCounts": {
       "latestThreeDays": 2,
@@ -2374,7 +2374,7 @@
     "aipickLastSuccessAt": "2026-12-27T15:48:01+00:00",
     "aipickError": null,
     "aipickPointers": 2,
-    "aihotAttemptedThisRun": 0,
+    "aihotAttemptedThisRun": 1,
     "aihotLastSuccessAt": "2026-12-27T16:33:05+00:00",
     "aihotError": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
     "aihotPointers": 3
