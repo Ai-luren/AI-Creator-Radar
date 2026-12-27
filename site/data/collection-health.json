@@ -29,13 +29,10 @@
       "consecutiveFailures": 0
     },
     "resources-batch": {
-      "lastAttemptAt": "2026-12-27T03:41:39+00:00",
-      "lastSuccessAt": "2026-12-26T21:33:35+00:00",
-      "status": "degraded",
-      "consecutiveFailures": 1,
-      "failureRunIds": [
-        "52051117641"
-      ]
+      "lastAttemptAt": "2026-12-27T04:18:33+00:00",
+      "lastSuccessAt": "2026-12-27T04:18:33+00:00",
+      "status": "healthy",
+      "consecutiveFailures": 0
     },
     "recovery-batch": {
       "lastAttemptAt": "2026-12-26T20:03:09+00:00",
@@ -2181,8 +2178,11 @@
           "trigger": "workflow_dispatch"
         }
       ],
-      "closedAt": null,
-      "lastFailedAt": "2026-12-27T03:41:39+00:00"
+      "closedAt": "2026-12-27T04:18:33+00:00",
+      "lastFailedAt": "2026-12-27T03:41:39+00:00",
+      "recoveryRunId": "52055694989",
+      "recoveryRunAttempt": "1",
+      "recoveryTrigger": "workflow_dispatch"
     },
     {
       "id": "incident-558802651e40f1896b8292d9352925846e5c72accdad60141a5e6694f7ed8095",
@@ -2208,13 +2208,13 @@
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
   "incidentSummary": {
     "observedIncidents": 61,
-    "openIncidents": 2,
-    "closedIncidents": 59,
+    "openIncidents": 1,
+    "closedIncidents": 60,
     "scheduledRecoveries": 3,
-    "otherOrUnknownTriggerRecoveries": 56,
+    "otherOrUnknownTriggerRecoveries": 57,
     "leftCensoredIncidents": 0,
-    "scheduledRecoveryShareOfClosed": 0.05084745762711865,
-    "durationMeasured": 59,
+    "scheduledRecoveryShareOfClosed": 0.05,
+    "durationMeasured": 60,
     "maxRecoverySeconds": 178628.0,
     "policy": "Observed workflow-level failure episodes only. A scheduled successful run proves scheduled recovery, not that the root cause was repaired without human intervention. Dispatch/push excluded from scheduled numerator; no denominator of independently adjudicated recoverable failures. Empty cohort is not 100%."
   }
