@@ -1,10 +1,10 @@
 {
  "schema": "opportunities/v2",
- "windowEnd": "2026-12-27",
+ "windowEnd": "2026-12-28",
  "picks": [
-  "package:nanobanana3",
   "feature:code-to-video",
-  "model:mirelosfx21"
+  "package:musevideo2",
+  "model:midjourneyv9"
  ],
  "history": {
   "model:museimage2": {
@@ -15,9 +15,17 @@
    "since": "2026-12-25",
    "sig": "none|Runway"
   },
+  "model:midjourneyv9": {
+   "since": "2026-12-28",
+   "sig": "family|OiiOii"
+  },
   "package:kling45preview": {
    "since": "2026-12-22",
    "sig": "version|Higgsfield,TapNow"
+  },
+  "package:musevideo2": {
+   "since": "2026-12-28",
+   "sig": "version|Higgsfield"
   },
   "package:nanobanana3": {
    "since": "2026-12-25",
@@ -33,32 +41,6 @@
   }
  },
  "cards": [
-  {
-   "id": "package:nanobanana3",
-   "title": "把 Nano Banana 3 做成场景方案",
-   "category": "image",
-   "why": "适合进行精细的对象级图像编辑与自定义风格的视觉创作。",
-   "evidence": [
-    {
-     "brand": "TapNow",
-     "title": "Banana 3 图片编辑器",
-     "url": "https://app.tapnow.media/home/app-store",
-     "day": "2026-12-22",
-     "observed": true
-    }
-   ],
-   "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
-   "kind": "package",
-   "fact": "TapNow 已用它做了图片编辑方案",
-   "ours": {
-    "level": "version",
-    "text": "模型已有；相关页面：AI Photo Editor",
-    "url": "https://renoise.ai/features/ai-photo-editor"
-   },
-   "suggestion": "可考虑：在 AI Photo Editor 里加一个用 Nano Banana 3 做图片编辑的一键方案",
-   "day": "2026-12-22",
-   "score": 7
-  },
   {
    "id": "feature:code-to-video",
    "kind": "feature",
@@ -146,32 +128,6 @@
    "score": 7
   },
   {
-   "id": "model:mirelosfx21",
-   "title": "Mirelo SFX 2.1",
-   "category": "audio",
-   "why": "适合根据视频画面同步生成具有空间感的立体声音效。",
-   "evidence": [
-    {
-     "brand": "Runway",
-     "title": "Mirelo SFX 2.1 on Runway Dev",
-     "url": "https://docs.dev.runwayml.com/changelog/#2026-12-15-mirelo-sfx-2-1-on-runway-dev",
-     "day": "2026-12-15",
-     "observed": false
-    }
-   ],
-   "sourceUrl": "https://mirelo.ai/blog/mirelo-sfx-2-1-runway",
-   "kind": "gap",
-   "ours": {
-    "level": "none",
-    "url": null,
-    "text": "官网和公开插件里没看到"
-   },
-   "day": "2026-12-15",
-   "fact": "Runway 已上线，最早 12-15",
-   "suggestion": "可考虑：接入 Mirelo SFX 2.1",
-   "score": 7
-  },
-  {
    "id": "feature:anime-studio",
    "kind": "feature",
    "title": "动漫 / 漫画工作室",
@@ -202,45 +158,6 @@
     {
      "brand": "即梦",
      "title": "即梦｜漫画工作室产品介绍",
-     "url": "https://jimeng.jianying.com/tutorials",
-     "day": "2026-12-21",
-     "observed": true
-    }
-   ],
-   "day": "2026-12-21",
-   "score": 6
-  },
-  {
-   "id": "feature:short-drama",
-   "kind": "feature",
-   "title": "短剧 / 漫剧工作室",
-   "category": "feature",
-   "why": "",
-   "fact": "Higgsfield、OiiOii、即梦 都在做，最近一家 12-21 发现",
-   "ours": {
-    "level": "page",
-    "url": "https://renoise.ai/features/ai-short-drama-generator",
-    "text": "有相关页面：AI Short Drama Generator"
-   },
-   "suggestion": "可考虑：对照这几家，把现有短剧页扩成从剧本到成片的工作室",
-   "evidence": [
-    {
-     "brand": "Higgsfield",
-     "title": "Short Drama",
-     "url": "https://higgsfield.ai/",
-     "day": "2026-11-28",
-     "observed": true
-    },
-    {
-     "brand": "OiiOii",
-     "title": "OiiOii Short Drama",
-     "url": "https://www.oiioii.ai/",
-     "day": "2026-11-30",
-     "observed": true
-    },
-    {
-     "brand": "即梦",
-     "title": "即梦短剧工作室产品手册",
      "url": "https://jimeng.jianying.com/tutorials",
      "day": "2026-12-21",
      "observed": true
@@ -328,6 +245,38 @@
    "score": 6
   },
   {
+   "id": "feature:short-drama",
+   "kind": "feature",
+   "title": "短剧 / 漫剧工作室",
+   "category": "feature",
+   "why": "",
+   "fact": "OiiOii、即梦 都在做，最近一家 12-21 发现",
+   "ours": {
+    "level": "page",
+    "url": "https://renoise.ai/features/ai-short-drama-generator",
+    "text": "有相关页面：AI Short Drama Generator"
+   },
+   "suggestion": "可考虑：对照这几家，把现有短剧页扩成从剧本到成片的工作室",
+   "evidence": [
+    {
+     "brand": "OiiOii",
+     "title": "OiiOii Short Drama",
+     "url": "https://www.oiioii.ai/",
+     "day": "2026-11-30",
+     "observed": true
+    },
+    {
+     "brand": "即梦",
+     "title": "即梦短剧工作室产品手册",
+     "url": "https://jimeng.jianying.com/tutorials",
+     "day": "2026-12-21",
+     "observed": true
+    }
+   ],
+   "day": "2026-12-21",
+   "score": 5
+  },
+  {
    "id": "model:flux31video",
    "title": "FLUX 3.1 Video",
    "category": "video",
@@ -369,81 +318,6 @@
    "day": "2026-12-22",
    "fact": "12-22 发布，跟踪的竞品里还没看到",
    "suggestion": "可考虑：先试效果，合适就抢先上 ZONOS3-Small",
-   "score": 4
-  },
-  {
-   "id": "model:martel",
-   "title": "Martel",
-   "category": "3d",
-   "why": "用一张图生成可以走动的 3D 场景，能在常用 3D 软件里继续编辑",
-   "evidence": [],
-   "sourceUrl": "https://worldlabs.ai/blog/martel",
-   "kind": "early",
-   "ours": {
-    "level": "none",
-    "url": null,
-    "text": "官网和公开插件里没看到"
-   },
-   "day": "2026-12-21",
-   "fact": "12-21 发布，跟踪的竞品里还没看到",
-   "suggestion": "可考虑：先试效果，合适就抢先上 Martel",
-   "score": 4
-  },
-  {
-   "id": "model:voxtral31",
-   "title": "Voxtral 3.1",
-   "category": "audio",
-   "why": "四个语音模型公开预览：三个做转录，其中一个可实时转写",
-   "evidence": [],
-   "sourceUrl": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
-   "kind": "early",
-   "ours": {
-    "level": "none",
-    "url": null,
-    "text": "官网和公开插件里没看到"
-   },
-   "day": "2026-12-21",
-   "fact": "12-21 发布，跟踪的竞品里还没看到",
-   "suggestion": "可考虑：先试效果，合适就抢先上 Voxtral 3.1",
-   "score": 4
-  },
-  {
-   "id": "feature:agent-mcp",
-   "kind": "feature",
-   "title": "Agent / MCP 接入",
-   "category": "feature",
-   "why": "",
-   "fact": "Higgsfield、TapNow、Flova 都在做，最近一家 11-28 发现",
-   "ours": {
-    "level": "page",
-    "url": "https://renoise.ai/mcp",
-    "text": "有相关页面：Renoise MCP"
-   },
-   "suggestion": "可考虑：把 Renoise 的 MCP 接入放到更显眼的位置",
-   "evidence": [
-    {
-     "brand": "Higgsfield",
-     "title": "MCP",
-     "url": "https://higgsfield.ai/",
-     "day": "2026-11-28",
-     "observed": true
-    },
-    {
-     "brand": "TapNow",
-     "title": "TapNow MCP 外部 Agent 创作入口",
-     "url": "https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
-     "day": "2026-11-28",
-     "observed": true
-    },
-    {
-     "brand": "Flova",
-     "title": "Flova 官方 Agent 插件 / MCP / Skills",
-     "url": "https://www.flova.ai/en/agent-mcp/",
-     "day": "2026-11-28",
-     "observed": true
-    }
-   ],
-   "day": "2026-11-28",
    "score": 4
   },
   {
@@ -571,7 +445,59 @@
    "fact": "Runway、Higgsfield 已上线，最早 12-16；Higgsfield 图片榜第 1",
    "suggestion": "可考虑：接入 Muse Image 2",
    "score": 8
+  },
+  {
+   "id": "package:nanobanana3",
+   "title": "把 Nano Banana 3 做成场景方案",
+   "category": "image",
+   "why": "适合进行精细的对象级图像编辑与自定义风格的视觉创作。",
+   "evidence": [
+    {
+     "brand": "TapNow",
+     "title": "Banana 3 图片编辑器",
+     "url": "https://app.tapnow.media/home/app-store",
+     "day": "2026-12-22",
+     "observed": true
+    }
+   ],
+   "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+   "kind": "package",
+   "fact": "TapNow 已用它做了图片编辑方案",
+   "ours": {
+    "level": "version",
+    "text": "模型已有；相关页面：AI Photo Editor",
+    "url": "https://renoise.ai/features/ai-photo-editor"
+   },
+   "suggestion": "可考虑：在 AI Photo Editor 里加一个用 Nano Banana 3 做图片编辑的一键方案",
+   "day": "2026-12-22",
+   "score": 7
+  },
+  {
+   "id": "model:mirelosfx21",
+   "title": "Mirelo SFX 2.1",
+   "category": "audio",
+   "why": "适合根据视频画面同步生成具有空间感的立体声音效。",
+   "evidence": [
+    {
+     "brand": "Runway",
+     "title": "Mirelo SFX 2.1 on Runway Dev",
+     "url": "https://docs.dev.runwayml.com/changelog/#2026-12-15-mirelo-sfx-2-1-on-runway-dev",
+     "day": "2026-12-15",
+     "observed": false
+    }
+   ],
+   "sourceUrl": "https://mirelo.ai/blog/mirelo-sfx-2-1-runway",
+   "kind": "gap",
+   "ours": {
+    "level": "none",
+    "url": null,
+    "text": "官网和公开插件里没看到"
+   },
+   "day": "2026-12-15",
+   "fact": "Runway 已上线，最早 12-15",
+   "suggestion": "可考虑：接入 Mirelo SFX 2.1",
+   "score": 7
   }
  ],
- "updatedAt": "2026-12-27T00:18:42Z"
+ "updatedAt": "2026-12-28T00:18:27Z"
 }
