@@ -2,7 +2,7 @@
  "schema": "opportunities/v2",
  "windowEnd": "2026-12-28",
  "picks": [
-  "feature:desktop-app",
+  "feature:code-to-video",
   "package:musevideo2",
   "model:midjourneyv9"
  ],
@@ -36,8 +36,8 @@
    "sig": "none|Higgsfield,LibTV,OiiOii,TapNow"
   },
   "feature:code-to-video": {
-   "since": "2026-12-27",
-   "sig": "page|Higgsfield,LibTV,OiiOii,即梦"
+   "since": "2026-12-28",
+   "sig": "page|Higgsfield,LibTV,OiiOii,TapNow,即梦"
   },
   "feature:desktop-app": {
    "since": "2026-12-28",
@@ -45,6 +45,59 @@
   }
  },
  "cards": [
+  {
+   "id": "feature:code-to-video",
+   "kind": "feature",
+   "title": "代码成片 / 动效（MG）",
+   "category": "feature",
+   "why": "",
+   "fact": "OiiOii、LibTV、Higgsfield、即梦、TapNow 都在做，最近一家 12-28 发现",
+   "ours": {
+    "level": "page",
+    "url": "https://renoise.ai/motion-studio",
+    "text": "有相关页面：Motion Studio"
+   },
+   "suggestion": "可考虑：对照这几家的模板和素材参考，看 Motion Studio 还差什么",
+   "evidence": [
+    {
+     "brand": "OiiOii",
+     "title": "OiiOii Motion",
+     "url": "https://www.oiioii.ai/",
+     "day": "2026-11-30",
+     "observed": true
+    },
+    {
+     "brand": "LibTV",
+     "title": "代码成片",
+     "url": "https://www.libtv.com/",
+     "day": "2026-12-18",
+     "observed": true
+    },
+    {
+     "brand": "Higgsfield",
+     "title": "Higgsfield Arena adds a Code to Video (LLM) category",
+     "url": "https://higgsfield.ai/creator-hub/changelog",
+     "day": "2026-12-20",
+     "observed": false
+    },
+    {
+     "brand": "即梦",
+     "title": "即梦动效工作室使用手册",
+     "url": "https://jimeng.jianying.com/tutorials",
+     "day": "2026-12-21",
+     "observed": true
+    },
+    {
+     "brand": "TapNow",
+     "title": "Opus 5.5 做代码视频、MiniMax M4 做游戏的工作室",
+     "url": "https://app.tapnow.ai/home/app-store?detail=skill&name=opus-motion-studio",
+     "day": "2026-12-28",
+     "observed": true
+    }
+   ],
+   "day": "2026-12-28",
+   "score": 8
+  },
   {
    "id": "feature:desktop-app",
    "kind": "feature",
@@ -90,52 +143,6 @@
    ],
    "day": "2026-12-28",
    "score": 8
-  },
-  {
-   "id": "feature:code-to-video",
-   "kind": "feature",
-   "title": "代码成片 / 动效（MG）",
-   "category": "feature",
-   "why": "",
-   "fact": "OiiOii、LibTV、Higgsfield、即梦 都在做，最近一家 12-21 发现",
-   "ours": {
-    "level": "page",
-    "url": "https://renoise.ai/motion-studio",
-    "text": "有相关页面：Motion Studio"
-   },
-   "suggestion": "可考虑：对照这几家的模板和素材参考，看 Motion Studio 还差什么",
-   "evidence": [
-    {
-     "brand": "OiiOii",
-     "title": "OiiOii Motion",
-     "url": "https://www.oiioii.ai/",
-     "day": "2026-11-30",
-     "observed": true
-    },
-    {
-     "brand": "LibTV",
-     "title": "代码成片",
-     "url": "https://www.libtv.com/",
-     "day": "2026-12-18",
-     "observed": true
-    },
-    {
-     "brand": "Higgsfield",
-     "title": "Higgsfield Arena adds a Code to Video (LLM) category",
-     "url": "https://higgsfield.ai/creator-hub/changelog",
-     "day": "2026-12-20",
-     "observed": false
-    },
-    {
-     "brand": "即梦",
-     "title": "即梦动效工作室使用手册",
-     "url": "https://jimeng.jianying.com/tutorials",
-     "day": "2026-12-21",
-     "observed": true
-    }
-   ],
-   "day": "2026-12-21",
-   "score": 7
   },
   {
    "id": "package:musevideo2",
@@ -549,5 +556,5 @@
    "score": 7
   }
  ],
- "updatedAt": "2026-12-28T06:32:35Z"
+ "updatedAt": "2026-12-28T13:31:11Z"
 }
