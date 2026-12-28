@@ -2212,7 +2212,7 @@ test('brief page groups competitors by kind, keeps undated finds apart and keeps
  assert.match(out,/<h3 class="bk">工作室 \/ 智能体 <small>1<\/small>/);assert.match(out,/<span>画布模板<\/span>/);assert.match(out,/<p>画布支持模板，长说明放在详情里。/);
  const today=out.split('官网上新看到的')[0];assert.doesNotMatch(today,/新入口/);assert.match(out,/<details class="topic-section brief-block"><summary>官网上新看到的 <small>1 条/);
  const news=out.slice(out.indexOf('<h2>资讯'));
- assert.match(news,/Mistral 发布新模型<\/a><small>AIHOT \/ AIPick<\/small>/);assert.match(news,/某公司发布视频生成工具/);assert.match(news,/Seedance 2\.6 实测/);
+ assert.match(news,/Mistral 发布新模型<\/a><small>2 个来源 · AIHOT \/ AIPick<\/small>/);assert.match(news,/某公司发布视频生成工具/);assert.match(news,/Seedance 2\.6 实测/);
  assert.doesNotMatch(news,/数学证明|芯片融资|重置额度/);assert.match(out,/data-view="follow"/);
 });
 
@@ -2646,4 +2646,22 @@ test('the brief can look back at one day of the last week, and a stale day falls
  run("state.briefDay='2030-05-16';render()");assert.match(node('content').innerHTML,/05-16 没有：竞品动态、模型上新、资讯</);
  assert.match(run('routeQuery()'),/day=2030-05-16/);
  for(const stale of ['','2030-05-13','2030-05-21','x']){run('state.briefDay='+JSON.stringify(stale)+';render()');const now=node('content').innerHTML;assert.match(now,/aria-pressed="true" data-brief-day="">今天和昨天</);assert.match(now,/音色库上线/)}
+});
+
+test('news reported by more outlets and more recently comes first, inside creative and other news alike',()=>{
+ const {run}=setup({now:'2030-05-20T12:00:00Z'});
+ const hot=(title,latestAt,sourceNames,n)=>({title,latestAt,sourceNames,links:{original:'https://site'+n+'.com/a',story:'https://story.com/'+n}});
+ const item=(title,publishedAt,original,name)=>({title,category:'ai-models',publishedAt,source:{name},links:{original}});
+ const order=(aihot,aipick,day)=>{run('state.aihot='+JSON.stringify({items:aihot})+';state.aipick='+JSON.stringify(aipick)+';state.juya=null;state.juyaDaily={};state.juyaWeek=null');return JSON.parse(run('JSON.stringify(briefNews(Date.now(),'+JSON.stringify(day||'')+').map(x=>[x.title,x.n]))'))};
+ const rows=order([
+  item('甲厂模型上线','2030-05-20T11:00:00Z','https://a.com/1','甲'),
+  item('视频旧闻一则','2030-05-19T00:00:00Z','https://b.com/1','乙'),
+  item('视频新闻今天','2030-05-20T10:00:00Z','https://c.com/1','丙')],
+  {items:[],hotTopics:[hot('多家在说的音乐工具','2030-05-19T13:00:00Z',['公众号 · 子','丑','寅 · AI','卯'],1),hot('同一作者的动画预告','2030-05-19T01:00:00Z',['抖音 · 辰','公众号 · 辰'],2),hot('平台搜到的短剧做法','2030-05-18T14:00:00Z',['抖音 · 办公搜「一」','抖音 · 话题 #二'],3)]});
+ assert.deepEqual(rows,[['多家在说的音乐工具',4],['视频新闻今天',1],['同一作者的动画预告',1],['视频旧闻一则',1],['平台搜到的短剧做法',1],['甲厂模型上线',1]]);
+ // The same page passed on by two digests is one outlet; other pages about the same launch add up.
+ const same='https://www.acme.com/lumo';
+ const merged=order([item('Acme 发布 Lumo-Prime 模型','2030-05-20T01:00:00Z',same,'Acme'),item('首个 AI 模型来了：Acme 推出 Lumo-Prime，附上手感受','2030-05-20T02:00:00Z','https://x.com/reviewer/status/1','X：Reviewer (@reviewer)')],{items:[item('Acme 发布 Lumo-Prime 模型','2030-05-20T01:00:00Z',same,'Acme News')]});
+ assert.equal(merged.length,1);assert.equal(merged[0][1],2);
+ run('state.view="brief"');assert.match(run('briefPage(Date.now())'),/<small>2 个来源<\/small><\/summary><ul><li>[\s\S]*AIHOT \/ AIPick/);
 });

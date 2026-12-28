@@ -320,7 +320,7 @@ function briefPage(now){
   +block('模型上新',win(md),briefList(models,6),'fresh','关注名单内这几天没有新模型')
   +followedBlock(t,D)
   +(D?'':essaysBlock())
-  +block('资讯',(news.length?(on||'近两天')+' · ':'')+'只留模型和创作相关，创作类在前，右边是来源',briefList(news.map(function(p){return briefLi(0,p.c,p.title,p.url,p.src.join(' / ')+(p.more.length?' · 相关 '+(p.more.length+1)+' 条':''),p.more.length?'<ul>'+[p].concat(p.more).map(function(x){return '<li>'+briefLink(x.url,x.title)+' <small>'+esc(x.src.join(' / '))+'</small></li>'}).join('')+'</ul>':'')}),8),'','近两天没有和模型、创作相关的资讯')
+  +block('资讯',(news.length?(on||'近两天')+' · ':'')+'只留模型和创作相关，创作类在前，报的来源多、时间新的往前排',briefList(news.map(function(p){return briefLi(0,p.c,p.title,p.url,(p.n>1?p.n+' 个来源':'')+(p.n>1&&p.more.length?'':(p.n>1?' · ':'')+p.src.join(' / ')+(p.more.length?' · 相关 '+(p.more.length+1)+' 条':'')),p.more.length?'<ul>'+[p].concat(p.more).map(function(x){return '<li>'+briefLink(x.url,x.title)+' <small>'+esc(x.src.join(' / '))+'</small></li>'}).join('')+'</ul>':'')}),8),'','近两天没有和模型、创作相关的资讯')
   +(D?gone.length?'<p class="page-desc">'+on+' 没有：'+gone.join('、')+'</p>':'':briefSeenBlock(seen));
 }
 // One section per scene: which brands moved there, plus their packaged use cases.
@@ -345,27 +345,35 @@ function competitorFollowPage(now){
  return pageHead('竞品功能','各家最近在做什么','<span>近 '+days+' 天 · '+total+' 条</span>')+followWindowSelect()+briefTogetherBlock(t)+by2+nav+(pick==='all'?'':studioBlock(pick))+body+(pick==='all'?studioBlock(pick):'')+(quiet.length?'<p class="page-desc">近 '+days+' 天没有官方记录：'+esc(quiet.join('、'))+'</p>':'')+'<p class="page-desc">每家完整历史见 <button type="button" class="text-link" data-view="topics">厂商发展史</button>。</p>';
 }
 function briefList(rows,n){if(rows.length<n+2)n=rows.length;return rows.length?'<ul class="bl">'+rows.slice(0,n).join('')+'</ul>'+(rows.length>n?'<details class="more"><summary>其余 '+(rows.length-n)+' 条</summary><ul class="bl">'+rows.slice(n).join('')+'</ul></details>':''):''}
+// Who first reported an item: the site or account behind the link, whichever digest passed it on. WeChat links hide the account, so its name counts.
+function newsOutlet(x,url){var m=/^https?:\/\/(?:www\.)?([^/:?#]+)(?:\/@?([^/?#]+))?/i.exec(url||''),name=(x.source||{}).name||'';if(!m||/weixin/.test(m[1]))return outletName(name)||'?';return (/^(x|twitter)\.com$/i.test(m[1])?m[2]||m[1]:m[1].split('.').slice(-2)[0]).toLowerCase()}
+// One author on two platforms is one outlet; finds from a platform search count as that platform.
+function outletName(n){var m=/^(公众号|X|抖音|TikTok|小红书|B站|快手)\s*[·：]\s*(.+)/.exec(n)||[n,'',n];return (/搜「|话题/.test(m[2])?m[1]:m[2]).split(/\s*[·：（(]/)[0].toLowerCase()}
+// More outlets lift a story, age sinks it: a day-old story needs twice the outlets of a fresh one.
+function newsHeat(x,t){var all=[x].concat(x.more),u=function(k){return new Set([].concat.apply([],all.map(function(z){return z[k]}))).size};x.n=Math.max.apply(0,all.map(function(z){return z.hot}).concat(u('from')));
+ return (x.n+u('src'))/(1+Math.max(0,t-Math.max.apply(0,all.map(function(z){return Date.parse(z.when)})))/864e5)}
 function briefNews(t,D){
  var nn={'ai-models':'模型','ai-products':'产品',tip:'技巧',paper:'论文',industry:'行业',opinion:'观点'},pool=[],a=state.aipick||{};
  [['AIHOT',(state.aihot||{}).items],['AIPick',a.items],['AIPick',a.hotTopics,1],['橘鸦',juyaNews()]].forEach(function(s){(s[1]||[]).forEach(function(x){
-  var l=x.links||{},when=x.publishedAt||x.latestAt||'',c=nn[x.category]||x.category||'热议',g;
+  var l=x.links||{},when=x.publishedAt||x.latestAt||'',from=newsOutlet(x,l.original||x.url),hot=new Set((x.sourceNames||[]).map(outletName)).size,c=nn[x.category]||x.category||'热议',g;
   // Papers and broad industry news stay out unless the headline is about models or creative media.
   if(!x.title||/^https?:\S+$/.test(x.title)||!(D?chinaDay(when)===D:t-Date.parse(when)<1728e5)||!(briefNewsRe.test(x.title)||/模型/.test(c)||s[0]==='橘鸦'&&juyaLaunch(x))||!matches(x.title))return;
   g=briefGram(x.title);var d=pool.find(function(p){var n=0;g.forEach(function(v){if(p.g.has(v))n++});return n/Math.min(g.size,p.g.size)>(p.src.indexOf(s[0])<0?.6:.8)});// one source rarely repeats itself: near titles there are usually two events
-  if(d){if(d.src.indexOf(s[0])<0)d.src.push(s[0]);return}
-  pool.push({off:!briefNewsRe.test(x.title)&&briefOffRe.test(x.title),g:g,title:x.title,c:c,when:when,src:[s[0]],url:s[2]?l.story||l.aihot:l.original||l.aihot||x.url})})});
+  if(d){if(d.src.indexOf(s[0])<0)d.src.push(s[0]);d.from.push(from);d.hot=Math.max(d.hot,hot);return}
+  pool.push({off:!briefNewsRe.test(x.title)&&briefOffRe.test(x.title),g:g,title:x.title,c:c,when:when,src:[s[0]],from:[from],hot:hot,url:s[2]?l.story||l.aihot:l.original||l.aihot||x.url})})});
  pool.sort(function(a,b){return a.off-b.off||b.src.length-a.src.length||Date.parse(b.when)-Date.parse(a.when)});
  // Reports naming the same model version share one row, led by the launch report; the others open on click.
  var out=[];
  pool.forEach(function(x){
-  x.m=(x.title.match(/[a-z]+[ -]?v?\d+\.\d+/gi)||[]).map(function(s){return s.toLowerCase().replace(/[ -]/g,'')});x.more=[];
+  x.m=(x.title.match(/[a-z]+[ -]?v?\d+\.\d+/gi)||[]).concat((/(?:发布|推出)[^，,：]{0,20}?\b([a-z]+-[a-z]{3,})/i.exec(x.title)||[]).slice(1)).map(function(s){return s.toLowerCase().replace(/[ -]/g,'')});x.more=[];
   var hit=out.filter(function(y){return y.m.some(function(k){return x.m.indexOf(k)>=0})}),y=hit[0];
   if(!y)return x.off||out.push(x);
   var all=hit.reduce(function(l,h){return l.concat(h,h.more)},[]).concat(x),lead=all.find(function(z){return /发布|推出/.test(z.title)})||y;
   all.forEach(function(z){z.more=[]});lead.more=all.filter(function(z){return z!==lead});lead.m=all.reduce(function(l,z){return l.concat(z.m)},[]);
   out[out.indexOf(y)]=lead;out=out.filter(function(z){return z===lead||hit.indexOf(z)<0});
  });
- return out.sort(function(a,b){return briefRank(a.title)-briefRank(b.title)});
+ out.forEach(function(x){x.heat=newsHeat(x,t)});
+ return out.sort(function(a,b){return briefRank(a.title)-briefRank(b.title)||b.heat-a.heat});
 }
 // Several brands doing the same thing within a month (the latest this week) read as one line: the same model, or the same kind of feature.
 var briefFeat=[['模型竞技场',/arena|竞技场/i],['动漫 / 漫画工作室',/(anime|animation) studio|(动漫|动画|漫画)工作室/i],['MCP',/\bmcp\b/i],['桌面端',/桌面(端|版|客户端|应用)|PC 客户端|\bdesktop\b/i],['数字人',/数字人|avatar|lip ?sync|对口型/i],['音乐',/音乐|music|歌曲/i],['3D',/\b3D\b|建模|白模/i],['剧本 / 分镜',/剧本|分镜|storyboard/i]],
