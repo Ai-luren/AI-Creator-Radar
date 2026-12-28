@@ -1,7 +1,8 @@
 """Refresh only visible, distinct public Arena tables. Keep last good per board."""
 import json
 import re
-from datetime import datetime, timedelta, timezone
+import subprocess
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright, Error
@@ -16,6 +17,7 @@ SEEDS["tapnow"] = [{"name": "总榜", "url": TAPNOW_URL, "date": "", "cols": ["#
     {"name": name, "url": TAPNOW_URL, "date": "", "cols": ["#", "模型", "分数", "胜率"], "rows": []}
     for name in ("三维动画", "人物表演", "白模渲染", "影视特效", "二维动画")]
 CALIBRATING = "校准中"
+HISTORY_DAYS = 7  # rank changes on the page compare with a week ago
 GONE_RUNS = 3  # delete a category only after this many runs in a row found it retired
 
 
@@ -222,6 +224,50 @@ def read_dimensions(page, board, rows):
     return dimensions
 
 
+def model_name(value):
+    """Plain model name without the "new" or "text only" marks; same rule as arenaName() on the page."""
+    lines = [x for x in str(value).split("\n") if not re.match("新|仅", x)]
+    return re.sub(r" · 仅.*$", "", lines[-1]) if lines else str(value)
+
+
+def record_ranks(board, day=None, rows=None):
+    """Remember who ranked where, one entry per change, reaching back HISTORY_DAYS."""
+    day = day or board["date"]
+    ranks = {model_name(r[1]): r[0] for r in (rows or board["rows"])}
+    history = [h for h in board.get("history", []) if h["date"] < day]
+    if not history or history[-1]["ranks"] != ranks:
+        history.append({"date": day, "ranks": ranks})
+    # The last entry at or before the cutoff still describes the order on that day.
+    cutoff = (date.fromisoformat(day) - timedelta(days=HISTORY_DAYS)).isoformat()
+    while len(history) > 1 and history[1]["date"] <= cutoff:
+        history.pop(0)
+    board["history"] = history
+
+
+def past_snapshots():
+    """Earlier versions of the data file kept by git, oldest first."""
+    def git(*args):
+        return subprocess.run(["git", *args], cwd=DATA.parent, check=True, capture_output=True, text=True, timeout=60).stdout
+    try:
+        commits = git("log", "--reverse", "--since=16 days ago", "--format=%H", "--", DATA.name).split()
+        return [json.loads(git("show", f"{c}:./{DATA.name}")) for c in commits]
+    except (OSError, subprocess.SubprocessError, ValueError) as error:
+        print("rank history not backfilled", str(error)[:100])
+        return []
+
+
+def backfill_ranks(data, snapshots):
+    """Boards without history yet start from the versions already saved."""
+    for provider, boards in data.items():
+        for board in boards:
+            if board.get("history"):
+                continue
+            for old in snapshots:
+                for past in old.get(provider, []):
+                    if past["name"] == board["name"] and past.get("date") and past.get("rows"):
+                        record_ranks(board, past["date"], past["rows"])
+
+
 def sync_higgsfield(data):
     boards = data.setdefault("higgsfield", [])
     by_name = {b["name"]: b for b in boards}
@@ -243,6 +289,8 @@ def main():
     for key, boards in SEEDS.items():
         data.setdefault(key, boards)
     sync_higgsfield(data)
+    if any(not b.get("history") for boards in data.values() for b in boards):
+        backfill_ranks(data, past_snapshots())
     today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()
     count = 0
     changed = False
@@ -276,6 +324,7 @@ def main():
                     continue
                 board.pop("gone", None)
                 board.update(rows=rows, date=today)
+                record_ranks(board)
                 count += 1
                 print(provider, board["name"], len(rows))
             page.close()

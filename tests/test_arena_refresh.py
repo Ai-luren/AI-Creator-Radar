@@ -35,6 +35,38 @@ class NormalizeTest(unittest.TestCase):
                          ["2", "C", "990", "49%", "1"]], BOARD, "libtv")
 
 
+class RankHistoryTest(unittest.TestCase):
+    @staticmethod
+    def rows(*names):
+        return [[str(i), n, "1000", "50%", "1"] for i, n in enumerate(names, 1)]
+
+    def test_only_changes_are_kept_and_a_week_back_stays_known(self):
+        board = {}
+        for day, names in (("2030-01-01", "AB"), ("2030-01-02", "AB"), ("2030-01-03", "BA"), ("2030-01-09", "BA")):
+            m.record_ranks(board, day, self.rows(*names))
+        self.assertEqual([h["date"] for h in board["history"]], ["2030-01-01", "2030-01-03"])
+        m.record_ranks(board, "2030-01-10", self.rows(*"BAC"))
+        self.assertEqual([h["date"] for h in board["history"]], ["2030-01-03", "2030-01-10"])
+
+    def test_a_second_reading_on_one_day_replaces_the_first(self):
+        board = {}
+        m.record_ranks(board, "2030-01-01", self.rows(*"AB"))
+        m.record_ranks(board, "2030-01-01", self.rows(*"BA"))
+        self.assertEqual(board["history"], [{"date": "2030-01-01", "ranks": {"B": "1", "A": "2"}}])
+
+    def test_marks_are_not_part_of_the_model_name(self):
+        self.assertEqual({m.model_name(x) for x in ("K 1", "K 1\n仅 T2V", "新\nK 1", "K 1 · 仅文生视频")}, {"K 1"})
+
+    def test_backfill_uses_saved_versions_once(self):
+        saved = [{"x": [{"name": "总榜", "date": d, "rows": self.rows(*n)}]} for d, n in (("2030-01-01", "AB"), ("2030-01-02", "BA"))]
+        kept = [{"date": "2030-01-02", "ranks": {"Z": "1"}}]
+        data = {"x": [{"name": "总榜"}, {"name": "新榜"}], "y": [{"name": "总榜", "history": list(kept)}]}
+        m.backfill_ranks(data, saved)
+        self.assertEqual([h["date"] for h in data["x"][0]["history"]], ["2030-01-01", "2030-01-02"])
+        self.assertNotIn("history", data["x"][1])
+        self.assertEqual(data["y"][0]["history"], kept)
+
+
 class TapNowTest(unittest.TestCase):
     BOARD = {"cols": ["#", "模型", "分数", "胜率", "票数"], "rows": []}
 

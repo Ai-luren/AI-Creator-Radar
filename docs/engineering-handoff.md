@@ -75,6 +75,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 | `tutorials.json` | 研究资料 | 维护者 |
 | `creator-prompts.json` | 创作资料 | 维护者 |
 | `model-resource-status.json` | 运行 | check_model_resources |
+| `arena-boards.json` | 原榜快照 | refresh_arena_boards；每张榜的 `history` 记最近一周的名次变化，缺失时从 git 旧版本补 |
 | `reference-rankings.json` | 原榜快照 | collect_rankings |
 | `maomu-rankings.json` | 原榜快照 | collect_maomu_rankings |
 | `leaderboard-reference-snapshots.json` | 参考输入 | 维护者核实原始榜单快照 |
