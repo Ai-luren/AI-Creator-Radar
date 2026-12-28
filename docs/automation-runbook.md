@@ -2,7 +2,7 @@
 
 ## 独立工作流
 
-- **Publish validated GitHub Pages**（`deploy-pages.yml`）：main 的网页/测试/发布配置变更直接验证已提交快照并发布。不访问外部采集来源。定时采集成功提交新数据后显式调用同一个发布流程；GITHUB_TOKEN 的 push 不会自动触发另一个 push 工作流。
+- **Publish validated GitHub Pages**（`deploy-pages.yml`）：main 的网页/测试/发布配置变更直接验证已提交快照并发布。不访问外部采集来源。定时采集成功提交新数据后显式调用同一个发布流程；GITHUB_TOKEN 的 push 不会自动触发另一个 push 工作流。发布前由 `scripts/stamp_assets.py` 给待发布副本里的脚本和样式加上按内容生成的 `?v=`，更新后刷新一次即为新版；仓库里的文件保持原名，新增脚本不用手写版本号。
 - **Refresh radar data**（`update-site.yml`）：定时、手动及采集代码/配置变更时检查到期组。普通 UI 和文档修改不启动全网采集。独立串行；采集期间 main 变更时不覆盖新数据，下一次触发补采。
 - PR 的静态、Chromium、WebKit 验证独立运行，取消已被新提交替代的验证；一批修改合成一次提交后开 PR。只有明确浏览器崩溃或断开才允许一次新上下文重试，断言、运行时异常和普通超时仍是失败。
 
