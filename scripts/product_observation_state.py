@@ -6,7 +6,7 @@ stable; the mutable events index is local to one collection run.
 """
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 import hashlib
 
 try:
@@ -32,10 +32,19 @@ def correct_model_improvement(row):
     return row
 
 
+def current_report(row, now):
+    """Whether a news or video entry is still within its week.
+
+    Lists give a day without a time, so this counts whole days exactly as config_list_adapter.keep
+    does. A stricter count here would drop an entry that the next reading adds again as new."""
+    stamp=parse_stamp(row.get("videoPublishedAt") or row.get("reportPublishedAt"))
+    return bool(stamp) and china_calendar_day(stamp)>=(now-timedelta(days=7)).date()
+
+
 def retained_events(previous, now):
     """Keep historical events except retired sources and expired discovery reports."""
     return {e["id"]:correct_model_improvement(e) if e.get("sourceId")=="higgsfield-changelog" else e
-            for e in previous.get("events",[]) if e.get("sourceId") not in RETIRED_PRODUCT_SOURCE_IDS and (e.get("claimType") not in {"external-product-report","first-party-product-video"} or (parse_stamp(e.get("videoPublishedAt") or e.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7))}
+            for e in previous.get("events",[]) if e.get("sourceId") not in RETIRED_PRODUCT_SOURCE_IDS and (e.get("claimType") not in {"external-product-report","first-party-product-video"} or current_report(e,now))}
 
 
 def merge_source_observations(spec, old, entries, fresh, events, now):

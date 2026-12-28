@@ -103,6 +103,21 @@ class AbsorbTest(unittest.TestCase):
                 {"brand": "OiiOii", "title": "官网新入口：模型测评"}, {"brand": "剪映", "title": "Kling 5.0"}]
         self.assertEqual([m.published(x) for x in rows], [False, False, True, True])
 
+    def test_small_tools_of_one_day_become_one_item_and_stay_one(self):
+        def new(label, brand="Flova", day="2026-12-25"):
+            return {"brand": brand, "title": m.NEW + label, "observedOn": day, "kind": "产品 / 功能", "sourceUrl": "https://example.com/" + brand}
+        rows = [new("Fight Generator"), new("Video to Anime"), new("Audio Remover"), new("模型竞技场"), new("风格实验室"),
+                {**new("x"), "title": "Kling 5.0", "kind": "模型接入"}, new("动画梦"), new("Lyric Video", day="2026-12-26"), new("画面修复", "OiiOii")]
+        once = m.together(rows)
+        merged = [x for x in once if x.get("tools")]
+        self.assertEqual([(x["title"], x["note"]) for x in merged],
+                         [("官网新增 4 个小工具：Fight Generator 等", "Fight Generator、Video to Anime、Audio Remover、动画梦")])
+        self.assertEqual({x["title"] for x in once} - {merged[0]["title"]},
+                         {m.NEW + x for x in ("模型竞技场", "风格实验室", "Lyric Video", "画面修复")} | {"Kling 5.0"})
+        self.assertEqual(m.together(once), once)
+        later = [x for x in m.together(once + [new("Santa Video"), new("Audio Remover")]) if x.get("tools")]
+        self.assertEqual([x["title"] for x in later], ["官网新增 5 个小工具：Fight Generator 等"])
+
     def test_models_read_as_model_integrations(self):
         state = {}
         self.run_page(state, BASE, "2026-12-20")

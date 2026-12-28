@@ -167,6 +167,14 @@ jobs:
         if: steps.plan.outputs.maintenance == 'true'
         run: python scripts/run_collection_batch.py maintenance
 
+      # AIHOT's outages last longer than the ten seconds above, so ask once more after the slow steps.
+      - name: Ask AIHOT once more if it was unreachable earlier
+        id: aihot_again
+        continue-on-error: true
+        timeout-minutes: 1
+        if: steps.aihot.outcome == 'failure'
+        run: python scripts/collect_aihot.py
+
       - name: Block persistence after a fatal transaction or rollback error
         if: always() && !cancelled()
         run: test ! -e .radar-collection-fatal
@@ -185,7 +193,7 @@ jobs:
         id: health
         if: steps.plan.outputs.collect == 'true'
         env:
-          AIHOT_SELECTED: ${{ steps.aihot.outcome }}
+          AIHOT_SELECTED: ${{ steps.aihot_again.outcome == 'success' && 'success' || steps.aihot.outcome }}
           AIPICK_SELECTED: ${{ steps.aipick.outcome }}
           AIHOT_DAILY: ${{ steps.aihot_daily.outcome }}
           JUYA_DAILY: ${{ steps.juya_daily.outcome }}

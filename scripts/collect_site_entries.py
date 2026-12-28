@@ -37,6 +37,10 @@ GENERIC = re.compile(r"^(?:(?:我的|全部|新建|最近)?(?:项目|作品|资�
                      r"(?:my |all |new )?(?:projects?|assets?|files?|works?)|home|workspace|more|all|explore|discover|search|settings|products?|features?)$", re.I)
 # A renamed entry that gains one of these words is still worth reporting.
 PRODUCT = re.compile(r"工作室|竞技场|智能体|技能|studio|arena|agent|skill", re.I)
+# Named on its own even when a site adds many entries on one day.
+IMPORTANT = re.compile(PRODUCT.pattern + r"|实验室|工厂|工作台|平台|插件|画布|社区|\blab\b|plugin|canvas|\bmcp\b|\bapi\b|community", re.I)
+NEW = "官网新入口："
+TOOLS = 3  # this many small tools of one brand on one day are told as one item
 # Shared by many different features, so sharing one of these does not make a rename.
 COMMON = {"视频", "图片", "图像", "音频", "video", "image", "audio"}
 # Published on 2026-12-25 before menu renames were recognised; can go once KEEP_DAYS have passed.
@@ -108,7 +112,7 @@ def title_of(entry, page):
     if MODEL.match(entry["label"]):
         return entry["label"]
     where = page + " · " if page else ""
-    return where + entry["label"] + " 已开放" if entry.get("opened") else "官网新入口：" + where + entry["label"]
+    return where + entry["label"] + " 已开放" if entry.get("opened") else NEW + where + entry["label"]
 
 
 def renamed(label, gone):
@@ -223,6 +227,25 @@ def published(item):
     return (item["brand"], item["title"]) not in RETRACTED and not GENERIC.match(item["title"].split("：", 1)[-1])
 
 
+def together(items):
+    """Several small tools a site added on one day become one item; safe to run on its own output."""
+    singles, groups = [], {}
+    for item in items:
+        labels = item.get("tools") or ([item["title"][len(NEW):]] if item["title"].startswith(NEW) and not IMPORTANT.search(item["title"]) else [])
+        if labels:
+            group = groups.setdefault((item["brand"], item["observedOn"], item["sourceUrl"]), {"item": item, "labels": []})
+            group["labels"] += [x for x in labels if x not in group["labels"]]
+        else:
+            singles.append(item)
+    for (brand, day, url), group in groups.items():
+        rest = {"brand": brand, "observedOn": day, "kind": group["item"]["kind"], "sourceUrl": url}
+        if len(group["labels"]) >= TOOLS:
+            singles.append({**rest, "title": f"官网新增 {len(group['labels'])} 个小工具：{group['labels'][0]} 等", "note": "、".join(group["labels"]), "tools": group["labels"]})
+        else:
+            singles += [{**rest, "title": NEW + label} for label in group["labels"]]
+    return singles
+
+
 def load(path, default):
     return json.loads(path.read_text(encoding="utf8")) if path.exists() else default
 
@@ -258,7 +281,7 @@ def main():
     if not pages:
         raise SystemExit("No page could be read; previous data preserved")
     oldest = (now.date() - timedelta(days=KEEP_DAYS)).isoformat()
-    items = sorted((x for x in items if x["observedOn"] >= oldest and published(x)), key=lambda x: x["observedOn"], reverse=True)
+    items = sorted(together([x for x in items if x["observedOn"] >= oldest and published(x)]), key=lambda x: x["observedOn"], reverse=True)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
     OUT.write_text(json.dumps({"schema": "site-entries/v1", "checkedAt": now.isoformat(timespec="seconds"),
                                "pages": pages, "failed": failed, "items": items}, ensure_ascii=False, indent=1) + "\n", encoding="utf8")

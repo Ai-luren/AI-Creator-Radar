@@ -47,6 +47,15 @@ class PipelineContractTests(unittest.TestCase):
         self.assertIn('if [ "$REVISION" = "$(git rev-parse HEAD)" ]', deploy)
         self.assertIn("if: steps.validated.outputs.same != 'true'\n        run: python scripts/validate_snapshot.py", deploy)
 
+    def test_aihot_is_asked_again_only_after_a_failure_and_before_its_health_is_recorded(self):
+        flow = (ROOT / ".github/workflows/update-site.yml").read_text(encoding="utf-8")
+        again = flow.index("id: aihot_again")
+        self.assertLess(flow.index("id: maintenance_batch"), again)
+        self.assertLess(again, flow.index("id: health"))
+        self.assertIn("if: steps.aihot.outcome == 'failure'", flow[again:again + 250])
+        self.assertIn("continue-on-error: true", flow[again:again + 250])
+        self.assertIn("AIHOT_SELECTED: ${{ steps.aihot_again.outcome == 'success' && 'success' || steps.aihot.outcome }}", flow)
+
     def test_competitor_menus_are_read_after_the_round_is_saved(self):
         # A timer of its own pushed in the middle of collections, and the round that lost was thrown away.
         watch = (ROOT / ".github/workflows/site-entries.yml").read_text()
