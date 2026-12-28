@@ -94,9 +94,11 @@ function unifiedRankingsPage(){
  var nav=rankingSourceNav(view,selected),subtitle=arenaView&&selected!=='main'?'各平台自己的榜单':'其他能力评测参考';
  var principle=selected==='main'?'<strong>Artificial Analysis 独立评测</strong><p>保留第三方评测原始口径，不与各平台竞技场分数合并。</p>':'<strong>每个平台单独一张榜，分数不能互相比</strong><p>各家打分方法和投票人数都不同；榜单上写的是读取日期。分数后的 ± 是误差，两个模型的范围重叠时，名次先后不能当真。</p>';
  var head=pageHead('模型榜单',subtitle,'实时分数看平台原榜')+
-  '<div class="tabs ranking-view-tabs">'+views+'</div>'+nav+rankSub+
-  '<div class="rank-board-nav rank-principles">'+principle+'</div>';
- if(arenaView&&selected!=='main')return head+(view==='video'?rankLeadersLine()+sceneRankBlock():'')+creatorArenaReferences(view,selected);
+  '<div class="tabs ranking-view-tabs">'+views+'</div>'+nav+rankSub;
+ principle='<div class="rank-board-nav rank-principles">'+principle+'</div>';
+ // The chosen platform's board comes first; what every platform shares follows, or switching looks like nothing changed.
+ if(arenaView&&selected!=='main')return head+creatorArenaReferences(view,selected)+principle+(view==='video'?rankLeadersLine()+sceneRankBlock():'');
+ head+=principle;
  if(!category)return head+empty(view==='audio-other'?'暂无可核验的语音识别、实时交互及综合音频原榜；不混用音乐或语音合成分数。':'榜单数据尚未生成。运行 scripts/build_unified_rankings.py 更新。');
  function renderBoard(primary){
  if(!primary)return empty('这个类别尚无经过来源确认的原榜快照。');
