@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const arenaBoards=JSON.parse(readFileSync(new URL('../site/data/arena-boards.json',import.meta.url),'utf8'));
-const arenaName=vm.runInNewContext('('+readFileSync(new URL('../site/radar-overview.js',import.meta.url),'utf8').match(/^function arenaName.*$/m)[0]+')');
-const c={esc:String,creatorOriginalUrl:String,arenaName,state:{arenaBoards}};
+const names=vm.createContext({});
+vm.runInContext(readFileSync(new URL('../site/radar-overview.js',import.meta.url),'utf8').match(/^function arena(?:Name|Spelling).*$/mg).join('\n'),names);
+const c={esc:String,creatorOriginalUrl:String,arenaName:names.arenaName,arenaSpelling:names.arenaSpelling,state:{arenaBoards}};
 vm.createContext(c);
 vm.runInContext(readFileSync(new URL('../site/radar-rankings.js',import.meta.url),'utf8'),c);
 const higgsVideo=c.creatorArenaReferences("video","higgsfield");
@@ -15,14 +16,8 @@ const higgsImage=c.creatorArenaReferences("image","higgsfield");
 c.state.arenaBoards=Object.assign({},arenaBoards,{higgsfield_image:[]});
 assert.match(c.creatorArenaReferences("image","higgsfield"),/暂无可读取的榜单快照.*board=image/);
 c.state.arenaBoards=arenaBoards;
-const libImage=c.creatorArenaReferences("image","libtv");
-const oiiImage=c.creatorArenaReferences("image","oiioii");
 assert.match(higgsImage,/Higgsfield Arena · 图片.*2026-12-21 · 总榜 · 3 条.*Muse Image 2.*1072±23.*3,693.*Seedream 5.5/);
 assert.doesNotMatch(higgsImage,/Black Swan|分项榜/);
-assert.doesNotMatch(libImage,/<table/);
-assert.doesNotMatch(oiiImage,/<table/);
-assert.match(libImage,/未找到可核实的官方图片榜快照.*https:\/\/www\.libtv\.com\/arena/);
-assert.match(oiiImage,/未找到可核实的官方图片榜快照.*https:\/\/www\.oiioii\.tv\/arena/);
 assert.match(higgsVideo,/higgsfield\.ai\/zh\/arena\?board=video/);
 assert.match(higgsVideo,/Black Swan 已揭晓.*Muse Video 2/);
 assert.match(higgsVideo,/model=muse-video&amp;version=muse-video-2/);
@@ -54,25 +49,24 @@ for(const tab of ['video','image']){
  const providerNav=page.match(/class="tabs ranking-source-tabs"[^>]*>([\s\S]*?)<\/div>/);
  assert.ok(providerNav);
  const providers=[...providerNav[1].matchAll(/data-rank-source="([^"]+)"/g)].map(x=>x[1]);
- assert.deepEqual(Array.from(providers),['higgsfield','main','libtv','oiioii'].concat(tab==='video'?['tapnow']:[]));
+ assert.deepEqual(Array.from(providers),['higgsfield','main'].concat(tab==='video'?['libtv','oiioii','tapnow']:[]));
  assert.ok(page.indexOf('data-rank-view="image"')<page.indexOf('data-rank-source="higgsfield"'));
  assert.match(page,/模型榜单/);assert.match(page,/各平台自己的榜单/);
  assert.match(page,/aria-label="切换榜单来源"/);
  assert.match(page,/data-rank-view="image"[^>]*>图片/);
  assert.match(page,/rank-higgsfield/);
  c.state.rankSource='libtv';const lib=c.rankingsPage();
- assert.match(lib,/aria-pressed="true" data-rank-source="libtv"/);
- if(tab==='video')assert.match(lib,/id="rank-libtv"[^]*<table/);else assert.doesNotMatch(lib,/<table/);
+ if(tab==='image'){assert.match(lib,/id="rank-higgsfield"/,'a platform without an image board falls back to the first one');continue}
+ assert.match(lib,/aria-pressed="true" data-rank-source="libtv"/);assert.match(lib,/id="rank-libtv"[^]*<table/);
  c.state.rankSource='oiioii';const oii=c.rankingsPage();
  assert.match(oii,/aria-pressed="true" data-rank-source="oiioii"/);
  assert.match(oii,/https:\/\/www\.oiioii\.tv\/arena/);
- if(tab==='image')assert.doesNotMatch(oii,/<table/);
 }
 console.log('Model leaderboard provider-first navigation and evidence-safe image states verified');
 
 assert.equal(c.sceneRankBlock(),'','no scene section without leaders');
-c.sceneLeaders=()=>[{scene:'广告营销',boards:[{brand:'Higgsfield',board:'商业广告',top:['Happy Wan','Seedance 2.5','Muse Video 2']}]}];
-assert.match(c.sceneRankBlock(),/按场景看谁最强.*广告营销.*Higgsfield 商业广告.*1\. Happy Wan  2\. Seedance 2\.5  3\. Muse Video 2/);
+c.sceneLeaders=()=>[{scene:'广告营销',boards:[{brand:'Higgsfield',board:'商业广告',top:['HappyWan','Seedance 2.5','Muse Video 2']},{brand:'OiiOii',board:'电商',top:['HappyWan','Seedance 2.6']}]}];
+assert.match(c.sceneRankBlock(),/按场景看谁最强.*广告营销 <small>第 1 名：HappyWan（2 个榜）<\/small>.*Higgsfield 商业广告<\/td><td>HappyWan<\/td><td>Seedance 2\.5<\/td><td>Muse Video 2<.*OiiOii 电商<\/td><td>HappyWan<\/td><td>Seedance 2\.6<\/td><td>—</);
 
 c.state.rankTab='video';c.state.rankSource='tapnow';
 c.state.arenaBoards=Object.assign({},arenaBoards,{tapnow:[{name:'总榜',url:'https://app.tapnow.ai/home/challenge?section=models',date:'2026-12-24',cols:['#','模型','分数','胜率','票数'],rows:[['1','HappyWan','1106','62.3%','13,740']]}]});
@@ -91,3 +85,12 @@ assert.match(same,/比第 2 名 B 高 100 分。和 01-05 比：名次没变。/
 for(const none of [undefined,[{date:'2030-01-10',ranks:{A:'1',B:'2'}}]])assert.doesNotMatch(show(sample([['1','A','1200'],['2','B','1100']],none)),/ 比：|rank-move/,'nothing earlier to compare with');
 c.state.arenaBoards={higgsfield:[sample([['1','Happy X\n仅 T2V','9']])],tapnow:[sample([['1','HappyX','9']])],oiioii:[sample([['1','Z','9']])]};
 assert.match(c.rankLeadersLine(),/总榜第 1 名：<b>Happy X<\/b>（Higgsfield、TapNow），<b>Z<\/b>（OiiOii）/);
+
+// Code-to-video board: offered under 大语言模型 only once it has been read.
+c.state.rankTab='coding';c.state.rankSource='';c.state.arenaBoards={};
+assert.doesNotMatch(c.rankingsPage(),/data-rank-source/);
+c.state.arenaBoards={higgsfield_llm:[{name:'总榜',url:'https://higgsfield.ai/zh/arena?board=llm',date:'2026-12-28',cols:['#','模型','评分'],rows:[['1','Model A','1303±32'],['2','Model B','1182±34']]},{name:'代码影片',url:'https://higgsfield.ai/zh/arena?board=llm&case=code+films',date:'2026-12-28',cols:['#','模型','评分'],rows:[['1','Model B','1297±48'],['2','Model A','1170±51']]}]};
+assert.match(c.rankingsPage(),/aria-pressed="true" data-rank-source="higgsfield">Higgsfield 代码生视频[^]*代码生视频<\/h2>[^]*data-arena-provider="higgsfield_llm" data-arena-index="1"[^]*<td>Model A/);
+c.state.arenaChoice={higgsfield_llm:1};assert.match(c.rankingsPage(),/<td>1<\/td><td>Model B/);
+c.state.rankSource='main';assert.doesNotMatch(c.rankingsPage(),/rank-higgsfield/);
+assert.equal(c.arenaName('新\nHappy Wan'),'HappyWan');assert.equal(c.arenaName('Magi 2'),'MAGI-2');assert.equal(c.arenaName('MiniMax-H3'),'MiniMax H3');

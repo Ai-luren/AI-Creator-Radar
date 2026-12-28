@@ -12,10 +12,15 @@ HOSTS = {"libtv":"www.libtv.com", "oiioii":"www.oiioii.tv", "higgsfield":"higgsf
 # Image boards ride along under their own key; seeded here so data stays Action-written.
 SEEDS = {"higgsfield_image": [{"name": "总榜", "url": "https://higgsfield.ai/zh/arena?board=image", "date": "",
                                "cols": ["#", "模型", "评分", "胜率", "投票"], "rows": []}]}
+# How well language models write code that renders as a video.
+SEEDS["higgsfield_llm"] = [{"name": name, "url": "https://higgsfield.ai/zh/arena?board=llm" + case, "date": "",
+                            "cols": ["#", "模型", "评分", "胜率", "投票"], "rows": []}
+                           for name, case in (("总榜", ""), ("代码动效", "&case=code+motion"), ("代码影片", "&case=code+films"),
+                                              ("Blender 复刻", "&case=blender+recreation"))]
 TAPNOW_URL = "https://app.tapnow.ai/home/challenge?section=models"
-SEEDS["tapnow"] = [{"name": "总榜", "url": TAPNOW_URL, "date": "", "cols": ["#", "模型", "分数", "胜率", "票数"], "rows": []}] + [
-    {"name": name, "url": TAPNOW_URL, "date": "", "cols": ["#", "模型", "分数", "胜率"], "rows": []}
-    for name in ("三维动画", "人物表演", "白模渲染", "影视特效", "二维动画")]
+# TapNow replaced its category boards on 2026-12-28.
+TAPNOW = [("总榜", ""), ("电影", "cinematic"), ("动画", "animation"), ("短剧", "short_drama"), ("数字人和 UGC", "talking_avatar"),
+          ("营销广告", "marketing"), ("VFX 和动效", "vfx_motion")]
 CALIBRATING = "校准中"
 HISTORY_DAYS = 7  # rank changes on the page compare with a week ago
 GONE_RUNS = 3  # delete a category only after this many runs in a row found it retired
@@ -86,14 +91,6 @@ def signature(rows):
     return tuple((r[1], r[2].split("±")[0]) for r in rows)
 
 
-# TapNow draws its category boards as lists: rank, model (with maker), score and win rate.
-TAPNOW_LIST = """el => Array.from(el.querySelectorAll('li'), li => {
-    const leaves = Array.from(li.querySelectorAll('span,strong')).filter(e => !e.children.length)
-        .map(e => e.innerText.trim()).filter(Boolean);
-    return [leaves[0], leaves[1], ...leaves.slice(-2)];
-})"""
-
-
 def normalize_tapnow(cells, board):
     rows = []
     for i, row in enumerate(cells, 1):
@@ -109,7 +106,7 @@ def normalize_tapnow(cells, board):
             raise ValueError("invalid votes")
         rows.append([row[0], row[1], score[1], *row[3:]])
     # Some categories really hold two models so far; the overall board (with votes) needs three.
-    least = 3 if "票数" in board["cols"] else 2
+    least = 3 if board.get("name", "总榜") == "总榜" else 2
     if len(rows) < max(least, len(board["rows"]) - 1) or len({r[1] for r in rows}) != len(rows):
         raise ValueError("incomplete board")
     if any(int(a[2]) < int(b[2]) for a, b in zip(rows, rows[1:])):
@@ -117,33 +114,27 @@ def normalize_tapnow(cells, board):
     return rows
 
 
-def read_tapnow(page, board, index, seen):
-    if board["url"] != TAPNOW_URL:
+def read_tapnow(page, board, seen):
+    if not board["url"].startswith(TAPNOW_URL):
         raise ValueError("unexpected address")
-    if not index:
-        page.goto(TAPNOW_URL, wait_until="domcontentloaded", timeout=25000)
-        target = page.locator("table").first
-        target.wait_for(state="visible", timeout=20000)
-    else:
-        tab = page.get_by_role("tablist", name="分类榜", exact=True).get_by_role("tab").filter(
-            has=page.get_by_text(board["name"], exact=True))
-        tab.click()
-        target = page.get_by_role("tabpanel").filter(has=page.locator("ol")).first
+    page.goto(board["url"], wait_until="domcontentloaded", timeout=25000)
+    tab = page.get_by_role("navigation", name="应用场景", exact=True).get_by_role("button").filter(
+        has_text=re.compile("^" + re.escape(board["name"]) + r"\s*(?:校准中)?$"))
+    tab.wait_for(state="visible", timeout=20000)
+    target = page.locator("table").first
     previous = None
     for _ in range(10):
         page.wait_for_timeout(750)
+        if CALIBRATING in tab.inner_text():
+            raise ValueError("official ranking still calibrating")
         try:
-            if index:
-                if tab.get_attribute("aria-selected") != "true":
-                    raise ValueError("category not selected")
-                cells = target.evaluate(TAPNOW_LIST)
-            else:
-                table = target.evaluate(TABLE)
-                if not table or table[0] != board["cols"]:
-                    raise ValueError("unexpected columns")
-                cells = table[1:]
-            rows = normalize_tapnow(cells, board)
-        except ValueError:
+            if tab.get_attribute("aria-current") != "true":
+                raise ValueError("category not selected")
+            table = target.evaluate(TABLE, timeout=2000)
+            if not table or table[0] != board["cols"]:
+                raise ValueError("unexpected columns")
+            rows = normalize_tapnow(table[1:], board)
+        except (Error, ValueError):
             previous = None
             continue
         if previous == rows and signature(rows) not in seen:
@@ -155,7 +146,7 @@ def read_tapnow(page, board, index, seen):
 
 def read_board(page, provider, board, index, seen):
     if provider == "tapnow":
-        return read_tapnow(page, board, index, seen)
+        return read_tapnow(page, board, seen)
     provider = provider.split("_")[0]
     url = urlsplit(board["url"])
     if url.scheme != "https" or url.netloc != HOSTS[provider] or url.path not in ("/arena", "/zh/arena"):
@@ -284,11 +275,20 @@ def sync_higgsfield(data):
     boards[:] = synced + list(by_name.values())
 
 
+def sync_tapnow(data):
+    by_name = {b["name"]: b for b in data.get("tapnow", [])}
+    cols = ["#", "模型", "分数", "胜率", "票数"]
+    # Categories TapNow no longer has are dropped; earlier versions of the file keep their last reading.
+    data["tapnow"] = [{**by_name.get(name, {"date": "", "rows": []}), "name": name, "cols": cols,
+                       "url": TAPNOW_URL + ("&case=" + case if case else "")} for name, case in TAPNOW]
+
+
 def main():
     data = json.loads(DATA.read_text(encoding="utf8"))
     for key, boards in SEEDS.items():
         data.setdefault(key, boards)
     sync_higgsfield(data)
+    sync_tapnow(data)
     if any(not b.get("history") for boards in data.values() for b in boards):
         backfill_ranks(data, past_snapshots())
     today = datetime.now(timezone(timedelta(hours=8))).date().isoformat()

@@ -83,14 +83,24 @@ class TapNowTest(unittest.TestCase):
                 m.normalize_tapnow(bad, self.BOARD)
 
     def test_a_category_may_hold_two_models(self):
-        board = {"cols": ["#", "模型", "分数", "胜率"], "rows": []}
-        rows = [["1", "A", "1054", "65.1%"], ["2", "B", "946", "34.9%"]]
+        board = {**self.BOARD, "name": "电影"}
+        rows = [["1", "A", "1054", "65.1%", "9"], ["2", "B", "946", "34.9%", "9"]]
         self.assertEqual(m.normalize_tapnow(rows, board), rows)
         with self.assertRaises(ValueError):
             m.normalize_tapnow(rows[:1], board)
 
 
 class SyncTest(unittest.TestCase):
+    def test_tapnow_follows_the_current_categories(self):
+        rows = [["1", "A", "1000", "50%", "1"]]
+        data = {"tapnow": [{"name": "总榜", "url": m.TAPNOW_URL, "date": "2026-12-27", "cols": COLS, "rows": rows, "history": [1]},
+                           {"name": "旧分类", "url": m.TAPNOW_URL, "date": "2026-12-27", "cols": COLS, "rows": rows}]}
+        m.sync_tapnow(data)
+        self.assertEqual([b["name"] for b in data["tapnow"]], [n for n, _ in m.TAPNOW])
+        self.assertEqual((data["tapnow"][0]["rows"], data["tapnow"][0]["history"]), (rows, [1]))
+        self.assertTrue(all(b["url"].startswith(m.TAPNOW_URL) and not b["rows"] for b in data["tapnow"][1:]))
+        self.assertEqual(len({b["url"] for b in data["tapnow"]}), len(m.TAPNOW))
+
     def test_moved_board_keeps_data_and_new_board_is_seeded(self):
         data = {"higgsfield": [
             {"name": "数字人", "url": "https://higgsfield.ai/zh/arena?board=video&case=marketing&kind=talking+avatars", "gone": 2,

@@ -34,12 +34,13 @@ LEAST = 5   # fewer entries than this means the page did not load properly
 HEADINGS = 3  # this many new views of one page at once are its category headings
 # Plain menu words that say nothing about what a product can do.
 GENERIC = re.compile(r"^(?:(?:我的|全部|新建|最近)?(?:项目|作品|资产|素材|文件|草稿|画布)|首页|主页|工作空间|工作台|更多|全部|探索|发现|搜索|设置|通知|消息|产品|功能|"
-                     r"(?:my |all |new )?(?:projects?|assets?|files?|works?)|home|workspace|more|all|explore|discover|search|settings|products?|features?)$", re.I)
+                     r"(?:my |all |new )?(?:projects?|assets?|files?|works?)|home|workspace|more|all|explore|discover|search|settings|products?|features?|总榜|综合|[\w' &-]+ prompts?)$", re.I)
 # A renamed entry that gains one of these words is still worth reporting.
 PRODUCT = re.compile(r"工作室|竞技场|智能体|技能|studio|arena|agent|skill", re.I)
 # Named on its own even when a site adds many entries on one day.
 IMPORTANT = re.compile(PRODUCT.pattern + r"|桌面|客户端|desktop|实验室|工厂|工作台|平台|插件|画布|社区|\blab\b|plugin|canvas|\bmcp\b|\bapi\b|community", re.I)
 NEW = "官网新入口："
+ARENA = NEW + "模型竞技场 · "
 TOOLS = 3  # this many small tools of one brand on one day are told as one item
 # Shared by many different features, so sharing one of these does not make a rename.
 COMMON = {"视频", "图片", "图像", "音频", "video", "image", "audio"}
@@ -239,14 +240,25 @@ def published(item):
 
 def together(items):
     """Several small tools a site added on one day become one item; safe to run on its own output."""
-    singles, groups = [], {}
+    singles, groups, boards = [], {}, {}
     for item in items:
+        # New categories of one model arena are one change, not one launch each.
+        labels = item.get("categories") or ([item["title"][len(ARENA):]] if item["title"].startswith(ARENA) else [])
+        if labels:
+            group = boards.setdefault((item["brand"], item["observedOn"], item["sourceUrl"]), {"item": item, "labels": []})
+            group["labels"] += [x for x in labels if x not in group["labels"]]
+            continue
         labels = item.get("tools") or ([item["title"][len(NEW):]] if item["title"].startswith(NEW) and not IMPORTANT.search(item["title"]) else [])
         if labels:
             group = groups.setdefault((item["brand"], item["observedOn"], item["sourceUrl"]), {"item": item, "labels": []})
             group["labels"] += [x for x in labels if x not in group["labels"]]
         else:
             singles.append(item)
+    for group in boards.values():
+        labels = [x for x in group["labels"] if x not in ("总榜", "综合")] or group["labels"]
+        singles.append(group["item"] if len(labels) == 1 else
+                       {**{k: v for k, v in group["item"].items() if k in ("brand", "observedOn", "kind", "sourceUrl")},
+                        "title": f"模型竞技场新增 {len(labels)} 个分类：{labels[0]} 等", "note": "、".join(labels), "categories": labels})
     for (brand, day, url), group in groups.items():
         rest = {"brand": brand, "observedOn": day, "kind": group["item"]["kind"], "sourceUrl": url}
         if len(group["labels"]) >= TOOLS:
