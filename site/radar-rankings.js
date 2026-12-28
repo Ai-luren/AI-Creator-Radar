@@ -29,6 +29,21 @@ function selectRankSource(b){
 // Which models lead each scene, read straight from the arena category boards.
 function sceneRankBlock(){var L=typeof sceneLeaders==='function'?sceneLeaders():[];if(!L.length)return '';
  return '<section class="rank-board-nav creator-arena-references" id="rank-scenes"><h2>按场景看谁最强</h2><p>各平台分类榜前三，名次以原榜为准，不跨平台合并。</p>'+L.map(function(x){return '<h3 class="bk">'+esc(x.scene)+'</h3><ul class="bl">'+x.boards.map(function(b){return '<li><b>'+esc(b.brand+' '+b.board)+'</b><span>'+esc(b.top.map(function(m,i){return (i+1)+'. '+m}).join('  '))+'</span></li>'}).join('')+'</ul>'}).join('')+'</section>'}
+// Who leads each overall board; names differ only by spacing between platforms.
+function rankLeadersLine(){var A=state.arenaBoards||{},by={};
+ [['higgsfield','Higgsfield'],['libtv','LibTV'],['oiioii','OiiOii'],['tapnow','TapNow']].forEach(function(p){var b=(A[p[0]]||[])[0],r=b&&b.rows.find(function(r){return r[0]==='1'});if(r){var n=arenaName(r[1]),k=rankKey(n);(by[k]=by[k]||{n:n,p:[]}).p.push(p[1])}});
+ var L=Object.values(by).sort(function(a,b){return b.p.length-a.p.length});
+ return L.length?'<p class="rank-lead">总榜第 1 名：'+L.map(function(x){return '<b>'+esc(x.n)+'</b>（'+x.p.join('、')+'）'}).join('，')+'</p>':''}
+function rankKey(n){return arenaName(n).toLowerCase().replace(/[\s-]/g,'')}
+// The order a week before the reading, or the oldest one we kept.
+function rankBefore(b){var h=b.history||[],t=new Date(Date.parse(b.date)-6048e5||0).toISOString().slice(0,10),x=h.filter(function(e){return e.date<=t}).pop()||h[0],m={};
+ if(!x||x.date>=b.date)return null;Object.keys(x.ranks).forEach(function(k){m[rankKey(k)]=x.ranks[k]});return {day:x.date>t?x.date:t,ranks:m}}
+// Places gained (+) or lost (-), a label for a model that was not listed or had too few votes for a rank, 0 when unknown.
+function rankMove(r,w){if(!w||!+r[0])return 0;var p=w.ranks[rankKey(r[1])];return +p?p-r[0]:p?'刚有名次':'新上榜'}
+function rankLead(b,w){var R=b.rows.filter(function(r){return +r[0]}),s=R.slice(0,2).map(function(r){var p=String(r[2]).replace(/,/g,'').split('±');return [+p[0],+p[1]||0]});if(R.length<2)return '';
+ var gap=Math.round((s[0][0]-s[1][0])*10)/10,a=esc(arenaName(R[0][1])),z=esc(arenaName(R[1][1])),N=[],U=[];
+ R.forEach(function(r){var m=rankMove(r,w),n=esc(arenaName(r[1]));if(m&&!+m)N.push(m+' '+n+' 第 '+r[0]);else if(m>0)U.push(n+' 升 '+m+' 名')});
+ return '<p class="rank-lead"><b>'+a+'</b> 第 1，'+(gap<=s[0][1]+s[1][1]?'和第 2 名 '+z+' 分不出高下（差 '+gap+' 分'+(s[0][1]?'，在误差内':'')+'）':'比第 2 名 '+z+' 高 '+gap+' 分')+'。'+(w?'和 '+w.day.slice(5)+' 比：'+(N.concat(U).join('；')||'名次没变')+'。':'')+'</p>'}
 // Verified public snapshot; ranks and score scales belong to the original Arena.
 function creatorArenaReferences(view,selected){
  selected=selected||'higgsfield';
@@ -53,17 +68,17 @@ function creatorArenaReferences(view,selected){
   }).join('')+'</div>';
   if(chosen!=='综合排行'){
    var data=dims[chosen];
-   current=Object.assign({},current,{name:current.name+' · '+chosen,cols:['#','模型',chosen+'得分'],rows:data.slice(1)});
+   current=Object.assign({},current,{dimension:1,name:current.name+' · '+chosen,cols:['#','模型',chosen+'得分'],rows:data.slice(1)});
   }
  }
- var link=creatorOriginalUrl(current.url)||rootUrl;
+ var link=creatorOriginalUrl(current.url)||rootUrl,was=current.dimension?null:rankBefore(current);
  var meta='<p>'+esc(current.date)+' · '+esc(current.name)+' · '+current.rows.length+' 条 · <a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">查看官方原榜 ↗</a></p>';
  var table='<div class="rank-table-wrap" role="region" tabindex="0" aria-label="'+esc(current.name)+'" style="overflow-x:auto">'+(image?'<table class="rank-table rank-table-curated">':'<table class="rank-table" style="width:max-content;min-width:100%;white-space:nowrap">')+'<thead><tr>'+current.cols.map(function(v){return '<th scope="col">'+esc(v)+'</th>'}).join('')+'</tr></thead><tbody>'+current.rows.map(function(row){
-  return '<tr>'+row.map(function(v){return '<td>'+esc(String(v))+'</td>'}).join('')+'</tr>';
+  var m=rankMove(row,was);return '<tr>'+row.map(function(v,i){return '<td>'+esc(String(v))+(i===1&&m?' <small class="rank-move'+(m<0?'">↓'+-m:' up">'+(m>0?'↑'+m:m))+'</small>':'')+'</td>'}).join('')+'</tr>';
  }).join('')+'</tbody></table></div>';
  var note=selected==='higgsfield'&&!image?'<p id="rank-blind">— 表示原榜未列名次；校准中表示票数还不够，官方暂未给分。<a href="?view=models&amp;category=video&amp;model=muse-video&amp;version=muse-video-2">Black Swan 已揭晓 · Muse Video 2 ↗</a></p>':'';
  if(selected==='oiioii')note='<a href="'+rootUrl+'">竞技场首页 ↗</a>';
- return start+(boards.length>1?'<div class="tabs" style="flex-wrap:wrap" role="group" aria-label="分项榜">'+nav+'</div>':'')+metrics+meta+table+note+'</section>';
+ return start+(boards.length>1?'<div class="tabs" style="flex-wrap:wrap" role="group" aria-label="分项榜">'+nav+'</div>':'')+metrics+rankLead(current,was)+meta+table+note+'</section>';
 }
 function unifiedRankingsPage(){
  var view=RANKING_VIEWS.some(function(x){return x[0]===state.rankTab})?state.rankTab:'image';state.rankTab=view;
@@ -81,11 +96,11 @@ function unifiedRankingsPage(){
  var head=pageHead('模型榜单',subtitle,'实时分数看平台原榜')+
   '<div class="tabs ranking-view-tabs">'+views+'</div>'+nav+rankSub+
   '<div class="rank-board-nav rank-principles">'+principle+'</div>';
- if(arenaView&&selected!=='main')return head+(view==='video'?sceneRankBlock():'')+creatorArenaReferences(view,selected);
+ if(arenaView&&selected!=='main')return head+(view==='video'?rankLeadersLine()+sceneRankBlock():'')+creatorArenaReferences(view,selected);
  if(!category)return head+empty(view==='audio-other'?'暂无可核验的语音识别、实时交互及综合音频原榜；不混用音乐或语音合成分数。':'榜单数据尚未生成。运行 scripts/build_unified_rankings.py 更新。');
  function renderBoard(primary){
  if(!primary)return empty('这个类别尚无经过来源确认的原榜快照。');
- var rows=primary.rows||[],displayRows=rows.slice(0,10).filter(function(row){return matches([row.name,row.provider].join(' '))});
+ var rows=primary.rows||[],lead=rows[1]&&rows[0].rank===1&&rows[1].rank===2?rankLead({rows:rows.slice(0,2).map(function(r){return [r.rank,r.name,r.score+(r.ciHigh!=null&&r.ciLow!=null?'±'+(r.ciHigh-r.ciLow)/2:'')]})}):'',displayRows=rows.slice(0,10).filter(function(row){return matches([row.name,row.provider].join(' '))});
  var rankLabel=function(row){var value='原榜 #'+row.rank;if(row.rankRange&&row.rankRange.length===2&&(row.rankRange[0]!==row.rank||row.rankRange[1]!==row.rank))value+=' · 名次范围 #'+row.rankRange[0]+'–#'+row.rankRange[1];return value};
  var maxScore=Math.max(0,...rows.slice(0,10).map(function(r){return r.score!=null&&Number.isFinite(Number(r.score))?Number(r.score):0}));
  var body=displayRows.map(function(row){
@@ -105,7 +120,7 @@ function unifiedRankingsPage(){
  var meta='<div class="rank-board-nav"><strong>'+esc(primary.sourceName)+' · 主榜合资格候选前 10</strong><p>'+esc(primary.snapshotPublisher||'')+' · '+sourceDate+checked+scope+' · 显示 '+displayRows.length+' / '+rows.length+' 个合资格候选</p>'+method()+'</div>';
  var table=displayRows.length?'<div class="rank-snapshot"><div class="rank-snapshot-meta"><span>'+esc(primary.sourceName)+' · '+esc(primary.evaluationVersion||'原榜版本待核实')+'</span><span>'+sourceDate+'</span></div><p class="table-scroll-hint">横向滑动查看原榜分数与样本量。</p><div class="rank-table-wrap" role="region" tabindex="0" aria-label="原榜表格，可横向滚动"><table class="rank-table rank-table-curated"><thead><tr><th scope="col">原榜</th><th scope="col">模型 / 厂商</th><th scope="col">'+esc(primary.scoreLabel||'原榜分数')+'</th><th scope="col">'+esc(primary.sampleLabel||'样本量')+'</th></tr></thead><tbody>'+body+'</tbody></table></div><div class="rank-pagination"><span>最多显示前 10 个合资格候选；保留来源原榜名次，不把过滤后的顺序重新标成官方名次。</span></div></div>':empty(state.query?'没有匹配的主榜候选；可清除当前页面筛选。':'当前来源没有可显示的榜单记录。');
  var foot='<div class="footer"><span>跨来源试算仅保留在审计数据中，尚未通过可比性验证，不作为主榜名次。</span><span>'+sourceLink+'</span></div>';
- return table+meta+foot
+ return lead+table+meta+foot
  }
  if(view==='video')return head+'<section id="rank-main-source" aria-label="Artificial Analysis">'+taskTabs+'<div class="rank-video-dual">'+videoTasks.map(function(task){return '<section class="rank-task-panel'+(state.rankVideoTask===task[0]?' rank-task-selected':'')+'" aria-label="'+esc(task[1])+'"><h2 class="rank-task-heading">'+esc(task[1])+'</h2>'+renderBoard(primaryBoards&&primaryBoards[task[0]])+'</section>'}).join('')+'</div></section>';
  if(view==='image')return head+'<section id="rank-main-source" aria-label="Artificial Analysis 图像评测">'+renderBoard(category.primaryLeaderboard)+'</section>';

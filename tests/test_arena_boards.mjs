@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const arenaBoards=JSON.parse(readFileSync(new URL('../site/data/arena-boards.json',import.meta.url),'utf8'));
-const c={esc:String,creatorOriginalUrl:String,state:{arenaBoards}};
+const arenaName=vm.runInNewContext('('+readFileSync(new URL('../site/radar-overview.js',import.meta.url),'utf8').match(/^function arenaName.*$/m)[0]+')');
+const c={esc:String,creatorOriginalUrl:String,arenaName,state:{arenaBoards}};
 vm.createContext(c);
 vm.runInContext(readFileSync(new URL('../site/radar-rankings.js',import.meta.url),'utf8'),c);
 const higgsVideo=c.creatorArenaReferences("video","higgsfield");
@@ -77,3 +78,16 @@ c.state.rankTab='video';c.state.rankSource='tapnow';
 c.state.arenaBoards=Object.assign({},arenaBoards,{tapnow:[{name:'总榜',url:'https://app.tapnow.ai/home/challenge?section=models',date:'2026-12-24',cols:['#','模型','分数','胜率','票数'],rows:[['1','HappyWan','1106','62.3%','13,740']]}]});
 assert.match(c.rankingsPage(),/id="rank-tapnow"[^]*TapNow Arena · 视频[^]*HappyWan[^]*1106[^]*13,740/);
 c.state.rankTab='image';assert.match(c.rankingsPage(),/id="rank-higgsfield"/,'TapNow has no image board');
+
+// Conclusion and rank changes, on sample boards only.
+const sample=(rows,history,extra)=>Object.assign({name:'总榜',url:'https://www.oiioii.tv/arena',date:'2030-01-10',cols:['#','模型','评分'],rows,history},extra);
+const show=board=>{c.state.arenaBoards={oiioii:[board]};c.state.arenaChoice={};return c.creatorArenaReferences('video','oiioii')};
+const old=[{date:'2029-12-20',ranks:{D:'1',A:'2',B:'3'}},{date:'2030-01-01',ranks:{A:'1',B:'2','C-1':'3',E:'—'}},{date:'2030-01-08',ranks:{B:'1',A:'2'}}];
+const moved=show(sample([['1','B','1,200±10'],['2','N','1190±10'],['3','A','1100±10'],['4','C 1','1000±10'],['5','E','900±10'],['—','F','校准中']],old));
+assert.match(moved,/<b>B<\/b> 第 1，和第 2 名 N 分不出高下（差 10 分，在误差内）。和 01-03 比：新上榜 N 第 2；刚有名次 E 第 5；B 升 1 名。/);
+assert.match(moved,/B <small class="rank-move up">↑1<[^]*N <small class="rank-move up">新上榜<[^]*A <small class="rank-move">↓2<[^]*C 1 <small class="rank-move">↓1<[^]*<td>F<\/td>/);
+const same=show(sample([['1','A','1200'],['2','B','1100']],[{date:'2030-01-05',ranks:{A:'1',B:'2'}}]));
+assert.match(same,/比第 2 名 B 高 100 分。和 01-05 比：名次没变。/);assert.doesNotMatch(same,/rank-move/);
+for(const none of [undefined,[{date:'2030-01-10',ranks:{A:'1',B:'2'}}]])assert.doesNotMatch(show(sample([['1','A','1200'],['2','B','1100']],none)),/ 比：|rank-move/,'nothing earlier to compare with');
+c.state.arenaBoards={higgsfield:[sample([['1','Happy X\n仅 T2V','9']])],tapnow:[sample([['1','HappyX','9']])],oiioii:[sample([['1','Z','9']])]};
+assert.match(c.rankLeadersLine(),/总榜第 1 名：<b>Happy X<\/b>（Higgsfield、TapNow），<b>Z<\/b>（OiiOii）/);
