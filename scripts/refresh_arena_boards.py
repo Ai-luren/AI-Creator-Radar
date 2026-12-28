@@ -76,7 +76,7 @@ def normalize(table, board, provider):
             if col == "投票":
                 valid = re.fullmatch(r"[\d,]+", value)
             elif col == "刊例价":
-                valid = re.fullmatch(r"\d+(?:\.\d+)?\s*元/秒", value)
+                valid = re.fullmatch(r"\d+(?:\.\d+)?\s*元/[秒张]", value)
             else:
                 valid = re.fullmatch(r"\d+(?:\.\d+)?%", value) and float(value[:-1]) <= 100
             if not valid:
@@ -275,6 +275,50 @@ def sync_higgsfield(data):
     boards[:] = synced + list(by_name.values())
 
 
+# These platforms rank only video models so far; an image tab is read as soon as one opens.
+IMAGE_WATCH = {"libtv": "https://www.libtv.com/arena", "oiioii": "https://www.oiioii.tv/zh/arena", "tapnow": TAPNOW_URL}
+IMAGE_TAB = re.compile(r"^\s*(?:AI\s*)?(?:图片|图像|生图|文生图|图生图)(?:模型)?(?:生成|编辑)?\s*(?:总?榜|排行榜|竞技场)?\s*(?:新)?\s*$")
+
+
+def read_image_board(page, provider, videos):
+    """The platform's image board, or None while it has none."""
+    url = IMAGE_WATCH[provider]
+    page.goto(url, wait_until="domcontentloaded", timeout=25000)
+    page.locator("table").first.wait_for(state="visible", timeout=20000)
+    tab = None
+    for role in ("tab", "button"):
+        found = page.get_by_role(role).filter(has_text=IMAGE_TAB)
+        # A menu button of the same name may exist outside the page itself.
+        for i in range(found.count()):
+            item = found.nth(i)
+            if item.is_visible() and item.is_enabled() and not item.evaluate("e => !!e.closest('header,aside,footer,[role=menu]')"):
+                tab = item
+                break
+        if tab:
+            break
+    if not tab:
+        return None
+    tab.click()
+    seen = {signature(b["rows"]) for b in videos if b["rows"]}
+    previous = None
+    for _ in range(12):
+        page.wait_for_timeout(750)
+        try:
+            table = page.locator("table").first.evaluate(TABLE, timeout=2000)
+            if not table or table[0][:2] != ["#", "模型"] or table[0][2:3] not in (["总分"], ["评分"], ["分数"]):
+                raise ValueError("unexpected columns")
+            board = {"name": "总榜", "url": url, "cols": table[0], "rows": []}
+            rows = normalize_tapnow(table[1:], board) if provider == "tapnow" else normalize(table, board, provider)
+        except (Error, ValueError):
+            previous = None
+            continue
+        # The same table as a video board means the page has not switched.
+        if rows == previous and signature(rows) not in seen:
+            return {**board, "rows": rows}
+        previous = rows
+    raise ValueError("image tab found but its table could not be read")
+
+
 def sync_tapnow(data):
     by_name = {b["name"]: b for b in data.get("tapnow", [])}
     cols = ["#", "模型", "分数", "胜率", "票数"]
@@ -297,6 +341,8 @@ def main():
     with sync_playwright() as engine:
         browser = engine.chromium.launch()
         for provider, boards in data.items():
+            if provider.endswith("_image") and provider[:-6] in IMAGE_WATCH:
+                continue  # read below
             page = browser.new_page(locale="zh-CN", viewport={"width":1600,"height":1000})
             page.set_default_timeout(8000)
             seen = set()
@@ -327,6 +373,21 @@ def main():
                 record_ranks(board)
                 count += 1
                 print(provider, board["name"], len(rows))
+            page.close()
+        for provider in IMAGE_WATCH:
+            page = browser.new_page(locale="zh-CN", viewport={"width":1600,"height":1000})
+            page.set_default_timeout(8000)
+            try:
+                board = read_image_board(page, provider, data.get(provider, []))
+                if board:
+                    old = (data.get(provider + "_image") or [{}])[0]
+                    board.update(date=today, history=old.get("history", []))
+                    record_ranks(board)
+                    data[provider + "_image"] = [board]
+                    count += 1
+                print(provider, "image board", len(board["rows"]) if board else "not open yet")
+            except (Error, ValueError) as error:
+                print("::warning::" + provider, "image board not read:", str(error)[:100])
             page.close()
         browser.close()
     if not count and not changed:

@@ -41,6 +41,8 @@ PRODUCT = re.compile(r"工作室|竞技场|智能体|技能|studio|arena|agent|s
 IMPORTANT = re.compile(PRODUCT.pattern + r"|桌面|客户端|desktop|实验室|工厂|工作台|平台|插件|画布|社区|\blab\b|plugin|canvas|\bmcp\b|\bapi\b|community", re.I)
 NEW = "官网新入口："
 ARENA = NEW + "模型竞技场 · "
+# An image board in a model arena is news even when "图片" is already a word elsewhere in the menus.
+IMAGE_BOARD = re.compile(r"^(?:AI\s*)?(?:图片|图像|生图|文生图|图生图|image|text to image)(?:模型)?(?:生成|编辑)?\s*(?:总?榜|排行榜|竞技场|arena)?$", re.I)
 TOOLS = 3  # this many small tools of one brand on one day are told as one item
 # Shared by many different features, so sharing one of these does not make a rename.
 COMMON = {"视频", "图片", "图像", "音频", "video", "image", "audio"}
@@ -117,6 +119,8 @@ def clean(raw, base):
 def title_of(entry, page):
     if MODEL.match(entry["label"]):
         return entry["label"]
+    if page == "模型竞技场" and IMAGE_BOARD.match(entry["label"]):
+        return "模型竞技场上线图片榜"
     where = page + " · " if page else ""
     return where + entry["label"] + " 已开放" if entry.get("opened") else NEW + where + entry["label"]
 
@@ -141,6 +145,11 @@ def absorb(brand, page, url, entries, state, today, run):
 
     Pages of one site share a menu, so a second sighting only counts from another run."""
     known = state.setdefault("known", {})
+    images = set()
+    if page == "模型竞技场":
+        # Kept apart from a tab of the same name on another page of the site.
+        entries = {("arena:" + key if not v["path"] and IMAGE_BOARD.match(v["label"]) else key): v for key, v in entries.items()}
+        images = {key for key in entries if key.startswith("arena:")}
     pending = state.setdefault("pending", {})
     pages = state.setdefault("pages", {})
     baseline = url not in pages
@@ -163,7 +172,7 @@ def absorb(brand, page, url, entries, state, today, run):
                 fresh[key] = {**entry, "opened": True}
             continue
         # The same words at a new address is a move, not a launch.
-        if baseline or first_desktop and DESKTOP.search(entry["label"]) or entry["soon"] or norm(entry["label"]) in labels:
+        if baseline or first_desktop and DESKTOP.search(entry["label"]) or entry["soon"] or norm(entry["label"]) in labels and key not in images:
             known[key] = {"label": entry["label"], **({"soon": True} if entry["soon"] else {})}
             continue
         fresh[key] = entry
@@ -176,7 +185,7 @@ def absorb(brand, page, url, entries, state, today, run):
     names = set()
     for key, entry in list(fresh.items()):
         name, old = norm(entry["label"]), renamed(entry["label"], gone)
-        if not entry.get("opened") and (key in headings or old or GENERIC.match(entry["label"])):
+        if not entry.get("opened") and key not in images and (key in headings or old or GENERIC.match(entry["label"])):
             print(brand, url, "not a launch:", entry["label"], "(was " + old + ")" if old else "")
             known[key] = {"label": entry["label"]}
             del fresh[key]

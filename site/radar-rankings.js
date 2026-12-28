@@ -1,7 +1,7 @@
 function rankSourceOptions(view){
  var a=[['higgsfield','Higgsfield'],['main','Artificial Analysis']];
  if(view==='video')return a.concat([['libtv','LibTV'],['oiioii','OiiOii'],['tapnow','TapNow']]);
- if(view==='image')return a;// the other platforms only rank video models
+ if(view==='image')return a.concat([['libtv','LibTV'],['oiioii','OiiOii'],['tapnow','TapNow']].filter(function(x){return ((state.arenaBoards||{})[x[0]+'_image']||[]).length}));// shown once the platform has an image board
  return view==='coding'&&((state.arenaBoards||{}).higgsfield_llm||[]).length?[['higgsfield','Higgsfield 代码生视频'],['main','Arena 编程']]:[];
 }
 function rankingSourceNav(view, selected){

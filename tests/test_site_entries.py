@@ -64,7 +64,7 @@ class AbsorbTest(unittest.TestCase):
         self.run_page(state, BASE, "2026-12-20")
         opened = [r for r in BASE if r[0][0] != "图片"] + [(["图片"], "")]
         self.run_page(state, opened, "2026-12-21")
-        self.assertEqual([x["title"] for x in self.run_page(state, opened, "2026-12-22")], ["模型竞技场 · 图片 已开放"])
+        self.assertEqual([x["title"] for x in self.run_page(state, opened, "2026-12-22")], ["模型竞技场上线图片榜"])
 
     def test_moves_and_redesigns_are_not_launches(self):
         state = {}
@@ -117,6 +117,19 @@ class AbsorbTest(unittest.TestCase):
         self.assertEqual(m.together(once), once)
         later = [x for x in m.together(once + [new("Santa Video"), new("Audio Remover")]) if x.get("tools")]
         self.assertEqual([x["title"] for x in later], ["官网新增 5 个小工具：Fight Generator 等"])
+
+    def test_an_image_board_in_an_arena_is_news_even_when_the_word_is_known(self):
+        url, tabs = "https://a.example/arena", [(["总榜"], ""), (["文生视频榜"], "")]
+        for label in ("图片", "图片榜", "文生图榜"):
+            state = {}
+            m.absorb("A", "", "https://a.example/", m.clean([([label], ""), (["项目"], "")], url), state, "2026-12-28", "a")
+            m.absorb("A", "模型竞技场", url, m.clean(tabs, url), state, "2026-12-28", "a")
+            now = m.clean(tabs + [([label], "")], url)
+            self.assertEqual(m.absorb("A", "模型竞技场", url, now, state, "2026-12-29", "b"), [])
+            items = m.absorb("A", "模型竞技场", url, now, state, "2026-12-29", "c")
+            self.assertEqual([x["title"] for x in items], ["模型竞技场上线图片榜"], label)
+            self.assertTrue(m.published(items[0]))
+            self.assertEqual(m.absorb("A", "模型竞技场", url, now, state, "2026-12-30", "d"), [])
 
     def test_new_arena_categories_of_one_day_become_one_item(self):
         def new(label, day="2026-12-28"):

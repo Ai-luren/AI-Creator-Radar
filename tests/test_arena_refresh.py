@@ -117,5 +117,46 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(moved["rows"][0][1], "A")
 
 
+
+class FakePage:
+    """A page with one table; clicking the image tab swaps it."""
+    def __init__(self, tab, video, image):
+        self.tab, self.table, self.image, self.role = tab, video, image, None
+        self.first = self
+
+    def goto(self, *a, **k): pass
+    def wait_for(self, **k): pass
+    def wait_for_timeout(self, ms): pass
+    def locator(self, name): return self
+    def get_by_role(self, role): self.role = role; return self
+    def filter(self, has_text): self.hit = self.role == "tab" and bool(has_text.search(self.tab)); return self
+    def count(self): return int(self.hit)
+    def nth(self, i): return self
+    def is_visible(self): return True
+    def is_enabled(self): return True
+    def click(self): self.table = self.image
+    def evaluate(self, script, **k): return self.table if script == m.TABLE else False
+
+
+class ImageBoardTest(unittest.TestCase):
+    HEAD = ["#", "模型", "总分", "胜率", "刊例价"]
+    VIDEO = [HEAD, ["1", "V1", "1100", "60%", "1 元/秒"], ["2", "V2", "1000", "50%", "1 元/秒"], ["3", "V3", "900", "40%", "1 元/秒"]]
+    IMAGE = [HEAD, ["1", "I1", "1100", "60%", "0.2 元/张"], ["2", "I2", "1000", "50%", "0.2 元/张"], ["3", "I3", "900", "40%", "0.2 元/张"]]
+
+    def read(self, tab, image):
+        return m.read_image_board(FakePage(tab, self.VIDEO, image), "libtv", [{"rows": self.VIDEO[1:]}])
+
+    def test_an_image_board_is_read_once_it_opens(self):
+        for closed in ("文生视频榜", "图片 即将上线", "图生视频榜"):
+            self.assertIsNone(self.read(closed, self.IMAGE), closed)
+        for tab in ("图片", "图片榜", "文生图榜"):
+            self.assertEqual(self.read(tab, self.IMAGE)["rows"], self.IMAGE[1:], tab)
+
+    def test_a_video_or_unknown_table_is_never_saved_as_the_image_board(self):
+        for table in (self.VIDEO, [["模型", "价格"], ["I1", "1"]], []):
+            with self.assertRaises(ValueError):
+                self.read("图片榜", table)
+
+
 if __name__ == "__main__":
     unittest.main()
