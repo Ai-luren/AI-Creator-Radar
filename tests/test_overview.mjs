@@ -2628,3 +2628,22 @@ test('platform history takes checked and first-seen records, says when a date is
  assert.match(html,/接入 Seedance 9\.0[\s\S]*模型接入 · 首次看到/);assert.match(html,/模型竞技场已开放[\s\S]*可以盲选对比视频模型/);
  assert.match(html,/1 项小更新[\s\S]*Seedance 1\.0/);assert.doesNotMatch(html,/来源对不上|新工具|竞技场入口/);
 });
+
+test('the brief can look back at one day of the last week, and a stale day falls back to today',async()=>{
+ const {run,node}=setup({query:'?view=brief&day=2030-05-18',now:'2030-05-20T04:00:00Z'});await run('loadAllForTests()');
+ const e=(name,day)=>({id:name,sourceId:'tap',claimType:'first-party-product-changelog',updateType:'product-feature',featureName:name,summaryZh:name+'。',publisherCalendarDay:day,sourceUrl:'https://example.com/'+encodeURIComponent(name)});
+ const news=(title,publishedAt)=>({title,category:'ai-models',publishedAt,links:{original:'https://example.com/n'+publishedAt}});
+ run('state.modelReleaseData={items:[],verifiedStages:[],newsLaunches:[["Lumo 3","2030-05-18"],["Lumo 4","2030-05-19"]].map(x=>({modelName:x[0],vendor:"Acme",category:"3d",publishedAt:x[1],url:"https://www.acme.com/"+x[1],summary:"Acme 发布 3D 模型"}))};state.modelReleases=[];state.aipick={};state.juya=null;state.juyaDaily={};state.juyaWeek=null');
+ run('state.followed='+JSON.stringify([['当天的帖子','2030-05-18T03:00:00Z'],['别天的帖子','2030-05-19T03:00:00Z']].map(([title,publishedAt])=>({title,publishedAt,account:'A',handle:'a',summary:'s',url:'https://x.com/a/status/1'}))));
+ run('state.appUpdates='+JSON.stringify({sources:[{id:'tap',vendor:'TapNow'}],events:[e('故事板上线','2030-05-18'),e('音色库上线','2030-05-19')],reviewedObservations:[{sourceId:'tap',brand:'TapNow',kind:'产品 / 功能',title:'镜头库入口',observedOn:'2030-05-17',sourceUrl:'https://example.com/lens',note:'可选镜头。'}]}));
+ // 16:30 UTC is already the next day in China.
+ run('state.aihot='+JSON.stringify({items:[news('Kling 7.0 模型发布','2030-05-18T01:00:00Z'),news('Vidu 9.0 模型发布','2030-05-18T16:30:00Z')]})+';render()');
+ const past=node('content').innerHTML;
+ assert.match(past,/aria-pressed="true" data-brief-day="2030-05-18">前天 05-18</);assert.match(past,/05-18：竞品 1 · 模型 1 · 资讯 1/);
+ for(const s of ['故事板上线','Lumo 3','当天的帖子','Kling 7.0'])assert.ok(past.includes(s),s);
+ for(const s of ['音色库上线','Lumo 4','别天的帖子','Vidu 9.0','今日机会','值得细看'])assert.ok(!past.includes(s),s);
+ run("state.briefDay='2030-05-17';render()");const seen=node('content').innerHTML;assert.match(seen,/05-17：竞品 1 /);assert.match(seen,/<details open[^>]*><summary>官网上新看到的[\s\S]*镜头库入口/);
+ run("state.briefDay='2030-05-16';render()");assert.match(node('content').innerHTML,/05-16 没有：竞品动态、模型上新、资讯</);
+ assert.match(run('routeQuery()'),/day=2030-05-16/);
+ for(const stale of ['','2030-05-13','2030-05-21','x']){run('state.briefDay='+JSON.stringify(stale)+';render()');const now=node('content').innerHTML;assert.match(now,/aria-pressed="true" data-brief-day="">今天和昨天</);assert.match(now,/音色库上线/)}
+});
