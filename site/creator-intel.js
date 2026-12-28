@@ -379,7 +379,9 @@ function followEvents(app,release,days,now){
   rows.push({brand:vendor[e.sourceId]||'',day:day,observed:!dated,name:e.featureName||'',t:e.semanticTitleZh,note:followZh(e),area:e.productArea||'',type:labels[e.updateType]||'功能更新',url:e.featureUrl||e.sourceUrl,at:e.publisherReleaseAt||e.videoPublishedAt});
  });
  // Entries found on competitors' own menus come last, so a reviewed record of the same thing wins.
- ((app||{}).reviewedObservations||[]).concat(app&&app===state.appUpdates&&state.siteEntries||[]).forEach(function(r){var dated=chinaDay(r.releaseDate||r.historicalEvidenceDate||r.publisherPublishedAt);rows.push({brand:r.brand||vendor[r.sourceId]||'',day:dated||chinaDay(r.observedOn),observed:!dated,name:r.title||r.featureName||'',note:r.note||'',packaged:!!r.packaging,area:r.productArea||'',type:r.kind||'功能更新',url:r.sourceUrl})});
+ ((app||{}).reviewedObservations||[]).concat(app&&app===state.appUpdates&&state.siteEntries||[]).forEach(function(r){var dated=chinaDay(r.releaseDate||r.historicalEvidenceDate||r.publisherPublishedAt);rows.push({brand:r.brand||vendor[r.sourceId]||'',day:dated||chinaDay(r.observedOn),observed:!dated,name:r.title||r.featureName||'',note:r.note||'',packaged:!!r.packaging,area:r.productArea||'',type:r.kind||'功能更新',url:r.sourceUrl,told:r.announcementUrl})});
+ // The launch video of something already described in a reviewed record is the same news.
+ var told=rows.map(function(r){return r.told}).filter(Boolean);rows=rows.filter(function(r){return r.type!=='官方视频'||told.indexOf(r.url)<0});
  ((release||{}).platformIntegrations||[]).forEach(function(x){rows.push({brand:String(x.brand||'').replace(/（.*）$/,''),day:chinaDay(x.date),observed:true,name:x.modelName||'',note:x.summary||'',area:'',type:'模型接入',url:x.sourceUrl})});
  var nk=function(v){return String(v||'').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'')},kept=[];
  rows.filter(function(x){var key=x.brand+'|'+x.name.toLowerCase();if(!x.brand||!x.name||!x.day||calendarAge(x.day,now)<0||seen[key])return false;seen[key]=1;x.recent=withinDays(x.day,days,now);return true}).forEach(function(x){
@@ -395,10 +397,11 @@ var briefOffRe=/网络(?:安全|防御|攻击)|\bcyber|漏洞|木马|恶意|密�
 function briefCut(s,n){s=String(s||'').trim();return s.length>n?s.slice(0,n-1)+'…':s}
 // One short plain-Chinese headline per competitor item; the long note stays behind a click.
 function briefTitle(x){
+ if(x.type==='官方视频'){var plain=function(s){return String(s||'').replace(/^(第\s*\d+\s*天|day\s*\d+)\s*/i,'').replace(/\p{Extended_Pictographic}|\uFE0F/gu,'').replace(/[！!]+$/,'').trim()};x=Object.assign({},x,{name:plain(x.name),t:plain(x.t)})}
  var z=/[\u4e00-\u9fff]/,n=x.name.replace(/^(Introducing|Meet)\s+/i,'').replace(/\s+on\s+[A-Z]\w*\b.*$/,'').replace(/\s+(and|&)\s+/g,' / '),s=((x.note||'').split(/[。；;]/)[0].split(/[，,]/).filter(function(c){return !/^在|时$/.test(c)})[0]||'').replace(/^用户(可以|可通过|可)?\s*/,'');
  // "X now does Y" is an upgrade of something already there, so it reads from its description instead.
  if(x.type==='模型接入'&&!/\bnow\b/i.test(n))return '接入 '+briefCut(n,36);
- return briefCut(String(x.t||(z.test(x.name)&&!/[A-Za-z]+ [A-Za-z]+ [A-Za-z]+/.test(x.name)?x.name:z.test(s)&&!/官方|官网|应用页|页面|列出|确认/.test(s)?s:n)).split(x.brand+' 上的 ').join('').replace(x.brand+' ','').replace(/^[×|:：·\s-]+/,''),40);
+ return briefCut(String(x.t||(z.test(x.name)&&!/[A-Za-z]+ [A-Za-z]+ [A-Za-z]+/.test(x.name)?x.name:z.test(s)&&!/官方|官网|应用页|页面|列出|确认/.test(s)?s:n)).split(x.brand+' 上的 ').join('').replace(x.brand+' ','').replace(/^[×|:：·\s-]+/,'').replace(/[，,]?(新增)?以下(特性|功能|内容)[：:]?$/,''),40);
 }
 function briefKind(x,title){var s=title+' '+x.name+' '+x.area;return /工作室|studio|agent|智能体|skill|插件|画布|canvas|剪辑/i.test(s)?'工作室 / 智能体':/合作|伙伴|partner|营销|marketing|大赛|比赛|奖池|促销|折扣/i.test(s)?'合作 / 营销':followKinds(s).filter(function(k){return k!=='Agent'})[0]||'其他'}
 // Juya issues of the last seven days, newest first; the daily file wins for its own day.
@@ -471,11 +474,13 @@ function searchFeatures(){var out=[];
  (state.essays||[]).forEach(function(x){out.push([x.title,[x.brand,x.kind,x.day].filter(Boolean).join(' · '),[x.takeaway,x.originalTitle,x.topic,'值得细看'].join(' '),x.url])});
  return out}
 function briefLi(fresh,label,title,url,extra,detail){var h=(fresh?'<span class="pill blue">新</span>':'')+'<b>'+esc(label)+'</b>',e=extra?'<small>'+esc(extra)+'</small>':'';return '<li>'+(detail?'<details><summary>'+h+'<span>'+esc(title)+'</span>'+e+'</summary>'+detail+'</details>':h+briefLink(url,title)+e)+'</li>'}
+// A video that announces a product (not a model demo) is news by itself.
+function launchVideo(x){var s=x.name+' '+(x.t||'');return /上线|来了|推出|\b(is here|is live|introducing|now available|launch(es|ed)?)\b/i.test(s)&&!briefModels(s).length}
 // One row per thing a competitor did: demo videos of one brand fold into one row, as do same-day updates of one product area.
 function briefItems(c){
  var items=[],demo={},ov=function(a,b){a=briefGram(a);b=briefGram(b);var n=0;a.forEach(function(v){if(b.has(v))n++});return n/Math.min(a.size,b.size)>.8};
  c.forEach(function(x){
-  if(x.type==='官方视频'){if(!demo[x.brand])items.push(demo[x.brand]={brand:x.brand,day:x.day,v:[]});return demo[x.brand].v.push(x)}
+  if(x.type==='官方视频'&&!launchVideo(x)){if(!demo[x.brand])items.push(demo[x.brand]={brand:x.brand,day:x.day,v:[]});return demo[x.brand].v.push(x)}
   var title=briefTitle(x),area=/[\u4e00-\u9fff]/.test(x.area)&&x.type!=='模型接入'&&!/官方/.test(x.area)?x.area:'',d=items.find(function(y){return y.x&&y.brand===x.brand&&y.day===x.day&&(area&&y.area===area||ov(y.title,title))});
   if(!d)return items.push({brand:x.brand,day:x.day,title:title,x:x,area:area,more:[]});if(area&&d.area===area&&!ov(d.title,title))return d.more.push(x);if(title.length>d.title.length)d.title=title;if((x.note||'').length>(d.x.note||'').length)d.x=x});
  return items;

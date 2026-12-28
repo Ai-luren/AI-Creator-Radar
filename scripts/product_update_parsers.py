@@ -243,6 +243,10 @@ def parse_product_surface(page,source):
     """Observe named public product surfaces, not the authenticated editor or changelog."""
     if PRODUCT_SURFACES.get(source["id"])!=source["url"]:
         raise ValueError("Unapproved public product surface")
+    if source["id"]=="oiioii-agent-home":
+        # The announcement bar rotates: whichever slides are off turn at this
+        # second are marked aria-hidden, though every visitor sees them.
+        page=re.sub(r"<[^<>]*data-home-v3-promo-slide[^<>]*>",lambda m:m[0].replace('aria-hidden="true"',""),page)
     parser=ProductLinks()
     parser.feed(page)
     parser.close()

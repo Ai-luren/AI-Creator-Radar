@@ -292,7 +292,7 @@ function sceneLeaders(){var A=state.arenaBoards||{},B={higgsfield:'Higgsfield',o
 function sceneKey(n){return String(n).toLowerCase().replace(/\s+/g,'')}
 // Where a model places top 3 on a scene board, e.g. 'Higgsfield 商业广告 #3'.
 function modelScenePlaces(name,scene){var k=sceneKey(name),out=[];sceneLeaders().forEach(function(s){if(scene&&s.scene!==scene)return;s.boards.forEach(function(b){var i=b.top.map(sceneKey).indexOf(k);if(i>=0)out.push(b.brand+' '+b.board+' #'+(i+1))})});return out}
-function briefTogetherBlock(t){var r=briefTogether(followEvents(state.appUpdates,state.modelReleaseData,30,t).filter(function(x){return x.recent&&matches(x.brand+' '+x.name+' '+x.note)}),t);return r.length?'<section class="topic-section brief-block"><h2>几家同时在做 <small>近 30 天至少 3 家做了同一件事，右边是先后间隔，日期不全的写最近一次</small></h2>'+briefList(r,5)+'</section>':''}
+function briefTogetherBlock(t){var a=followEvents(state.appUpdates,state.modelReleaseData,30,t).filter(function(x){return matches(x.brand+' '+x.name+' '+x.note)}),r=briefTogether(a.filter(function(x){return x.recent}),t,a.filter(function(x){return !x.recent}));return r.length?'<section class="topic-section brief-block"><h2>几家同时在做 <small>近 30 天至少 3 家做了同一件事，右边是先后间隔，日期不全的写最近一次</small></h2>'+briefList(r,5)+'</section>':''}
 // What competitors already offer and Renoise's public pages do not; the full table lives on opportunities.html.
 function chancePicks(){var d=state.chances||{},by={};(d.cards||[]).forEach(function(c){by[c.id]=c});return (d.picks||[]).map(function(id){return by[id]}).filter(Boolean)}
 function briefChanceBlock(){var rows=chancePicks().filter(function(c){return matches(c.title+' '+c.fact)});
@@ -316,7 +316,7 @@ function briefPage(now){
   +briefGapBlock()
   +sceneChanceBlock(t)
   +block('竞品动态',win(cd)+' · 点开看详情',groups,'follow','这几天没有读到竞品官方记录')
-  +(mine.length?block('自家产品','近 7 天',briefList(mine.map(function(y){return briefRow(y,prev,briefGroup(y))}),4)):'')
+  +(mine.length?block('Renoise 自己','近 7 天',briefList(mine.map(function(y){return briefRow(y,prev,briefGroup(y))}),4)):'')
   +block('模型上新',win(md),briefList(models,6),'fresh','关注名单内这几天没有新模型')
   +followedBlock(t)
   +essaysBlock()
@@ -368,18 +368,20 @@ function briefNews(t){
  return out.sort(function(a,b){return briefRank(a.title)-briefRank(b.title)});
 }
 // Several brands doing the same thing within a month (the latest this week) read as one line: the same model, or the same kind of feature.
-var briefFeat=[['模型竞技场',/arena|竞技场/i],['动漫 / 漫画工作室',/(anime|animation) studio|(动漫|动画|漫画)工作室/i],['MCP',/\bmcp\b/i],['数字人',/数字人|avatar|lip ?sync|对口型/i],['音乐',/音乐|music|歌曲/i],['3D',/\b3D\b|建模|白模/i],['剧本 / 分镜',/剧本|分镜|storyboard/i]],
+var briefFeat=[['模型竞技场',/arena|竞技场/i],['动漫 / 漫画工作室',/(anime|animation) studio|(动漫|动画|漫画)工作室/i],['MCP',/\bmcp\b/i],['桌面端',/桌面(端|版|客户端|应用)|PC 客户端|\bdesktop\b/i],['数字人',/数字人|avatar|lip ?sync|对口型/i],['音乐',/音乐|music|歌曲/i],['3D',/\b3D\b|建模|白模/i],['剧本 / 分镜',/剧本|分镜|storyboard/i]],
  briefModelRe=/\b(seedance|kling|muse|happy ?wan|veo|sora|nano ?banana|gpt|mirelo|pixverse|krea|fish audio|seedream|hailuo|vidu|flux|midjourney|suno|magi)(?:[\s-]*(sfx|image|video|prime))?[\s-]*v?([a-z]?\d+(?:\.\d+)?(?![\dk]))?/gi;
 function briefModels(s){var m,r=[];briefModelRe.lastIndex=0;while((m=briefModelRe.exec(s)))r.push([(m[1]+(m[3]||'')).toLowerCase().replace(/ /g,''),m[1]+(m[3]?' '+m[3]:''),m[2]||'']);return r}
-function briefTogether(rows,t){
+function briefTogether(rows,t,past){
  var g={},hm=function(x){return x.at?new Date(Date.parse(x.at)+288e5).toISOString().slice(11,16):''},key=function(x){return x.day+hm(x)},add=function(k,name,x,feat,v){var e=g[k]||(g[k]={name:name,feat:feat,by:{},v:{}}),o=e.by[x.brand];if(v)e.v[v[0].toUpperCase()+v.slice(1).toLowerCase()]=1;if(!o||key(x)<key(o))e.by[x.brand]=x};
  rows.forEach(function(x){var s=x.name+' '+(x.t||'')+' '+x.area;
   // A maker's own channel ("Seedance 2.6 on PixVerse") does not adopt its own model.
   briefModels(s).forEach(function(m){if(m[0].indexOf(x.brand.toLowerCase()))add(m[0],m[1],x,0,m[2])});
-  briefFeat.forEach(function(f){if(f[1].test(s))add(f[0],f[0],x,1)})});
+  briefFeat.forEach(function(f){if(f[1].test(s))add(f[0],f[0],x,f[1])})});
  // A model named without a version joins the one versioned entry of its family.
  Object.keys(g).forEach(function(k){if(g[k].feat||/\d$/.test(k))return;var v=Object.keys(g).filter(function(o){return o!==k&&o.indexOf(k)===0&&/\d$/.test(o)});if(v.length!==1)return;for(var b in g[k].by)if(!g[v[0]].by[b])g[v[0]].by[b]=g[k].by[b];delete g[k]});
  return Object.keys(g).map(function(k){var e=g[k];return {e:e,r:e.by.Renoise,l:Object.keys(e.by).filter(function(b){return b!=='Renoise'}).map(function(b){return e.by[b]}).sort(function(a,b){return key(a).localeCompare(key(b))})}}).filter(function(z){return z.l.length>2&&withinDays(z.l[z.l.length-1].day,7,t)}).sort(function(a,b){return b.l.length-a.l.length||key(b.l[b.l.length-1]).localeCompare(key(a.l[a.l.length-1]))}).map(function(z){
   var l=z.l,a=l[0],b=l[l.length-1],v=Object.keys(z.e.v),m=(Date.parse(b.at)-Date.parse(a.at))/6e4,span=l.some(function(x){return x.observed})?'最近 '+b.day.slice(5):a.day!==b.day?(Date.parse(b.day)-Date.parse(a.day))/864e5+1+' 天内':m>=0&&m<60?Math.max(1,Math.round(m))+' 分钟内':'同一天';
-  return briefLi(0,l.length+' 家',(z.e.feat?'都在做':'都上了 ')+z.e.name+(v.length?' 系列（含 '+v.join('、')+'）':'')+'：'+l.map(function(x){return x.brand}).join('、'),a.url,span,'<ul>'+l.map(function(x){return '<li>'+briefLink(x.url,x.brand+' '+x.day.slice(5)+(x.observed?' 发现':hm(x)?' '+hm(x):'')+' · '+briefTitle(x))+'</li>'}).join('')+'</ul>'+(z.r?'<p>Renoise '+z.r.day.slice(5)+' 也有</p>':''))});
+  // Brands that had the feature before this month are named too, so nobody looks missing.
+  var had={};if(z.e.feat)(past||[]).forEach(function(x){if(x.brand!=='Renoise'&&!z.e.by[x.brand]&&z.e.feat.test(x.name+' '+(x.t||'')+' '+x.area)&&!(had[x.brand]&&had[x.brand].day<=x.day))had[x.brand]=x});had=Object.keys(had).map(function(b){return briefLink(had[b].url,b+' '+had[b].day)}).join('、');
+  return briefLi(0,l.length+' 家',(z.e.feat?'都在做':'都上了 ')+z.e.name+(v.length?' 系列（含 '+v.join('、')+'）':'')+'：'+l.map(function(x){return x.brand}).join('、')+(z.r?'；Renoise 也有':''),a.url,span,'<ul>'+l.map(function(x){return '<li>'+briefLink(x.url,x.brand+' '+x.day.slice(5)+(x.observed?' 发现':hm(x)?' '+hm(x):'')+' · '+briefTitle(x))+'</li>'}).join('')+(z.r?'<li>'+briefLink(z.r.url,'Renoise '+(z.r.observed?'':z.r.day.slice(5)+' ')+'· '+briefTitle(z.r))+'</li>':'')+'</ul>'+(had?'<p>更早就有：'+had+'</p>':''))});
 }

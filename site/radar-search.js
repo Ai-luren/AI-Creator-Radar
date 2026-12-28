@@ -6,7 +6,7 @@ function searchCompact(v){return searchNormal(v).replace(/[^\p{L}\p{N}]/gu,'')}
 function buildGlobalIndex(){
  var index=[],seen=new Set();
  function add(type,title,meta,terms,action){if(!title||!action)return;var key=type+'|'+JSON.stringify(action)+'|'+title;if(seen.has(key))return;seen.add(key);var plain=searchNormal([title,meta,terms].join(' '));index.push({type:type,title:String(title),meta:String(meta||''),plain:plain,compact:searchCompact(plain),name:searchNormal(title),nameCompact:searchCompact(title),action:action})}
- function external(url){if(ownLink(url))return route('topics',{activeTopic:'product-renoise'});return safeUrl(url)!=='#'?{url:url}:null}
+ function external(url){return safeUrl(url)!=='#'?{url:url}:null}
  function route(view,options){return {view:view,options:options||{}}}
  (state.models||[]).forEach(function(f){add('model',f.name,f.vendor+' · '+categoryName(f.category)+' · 家族',(f.aliases||[]).join(' ')+' '+(f.note||''),{family:f.id});(f.versions||[]).forEach(function(v){add('model',v.name,[f.vendor,categoryName(f.category),v.releaseDate||'发布日期待确认'].join(' · '),[f.name,f.id,v.id,(f.aliases||[]).join(' '),v.note,(v.leaderboardAliases||[]).map(function(a){return a.name}).join(' ')].join(' '),{family:f.id,version:v.id})})});
  (state.modelReleases||[]).forEach(function(x){add('release',x.modelName,[x.vendor,x.publishedAt,'已核实'].join(' · '),shownReading(modelReadingSummary(x,state.models)),x.modelFamilyId?{family:x.modelFamilyId,version:x.modelVersionId}:external(x.url))});

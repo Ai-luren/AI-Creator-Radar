@@ -118,6 +118,18 @@ class AbsorbTest(unittest.TestCase):
         later = [x for x in m.together(once + [new("Santa Video"), new("Audio Remover")]) if x.get("tools")]
         self.assertEqual([x["title"] for x in later], ["官网新增 5 个小工具：Fight Generator 等"])
 
+    def test_desktop_downloads_are_read_and_existing_ones_are_a_baseline(self):
+        menu = [(["下载桌面端"], "/download"), (["Get desktop app"], "/desktop"), (["下载"], "/download/app"), (["桌面端优惠"], "/x")]
+        entries = m.clean(menu, "https://a.example/")
+        self.assertEqual({v["label"] for v in entries.values()}, {"下载桌面端", "Get desktop app"})
+        # The page was already watched before desktop entries were read: what is there now is not news.
+        state = {"pages": {"https://a.example/": "2026-12-01"}}
+        for run in "ab":
+            self.assertEqual(m.absorb("A", "", "https://a.example/", entries, state, "2026-12-28", run), [])
+        later = {**entries, **m.clean([(["PC 客户端"], "/pc")], "https://a.example/")}
+        self.assertEqual(m.absorb("A", "", "https://a.example/", later, state, "2026-12-29", "c"), [])
+        self.assertEqual([x["title"] for x in m.absorb("A", "", "https://a.example/", later, state, "2026-12-29", "d")], ["官网新入口：PC 客户端"])
+
     def test_models_read_as_model_integrations(self):
         state = {}
         self.run_page(state, BASE, "2026-12-20")

@@ -137,6 +137,14 @@ class GapTable(unittest.TestCase):
         self.assertEqual({x["brand"] for x in card["evidence"]}, brands)
         self.assertEqual({x["brand"] for x in gap["competitors"]}, brands)
 
+    def test_desktop_trend_finds_every_wording_and_our_own_page(self):
+        titles = {"LibTV": "LibTV 桌面端上线", "即梦": "即梦全新推出 PC 客户端", "Flova": "Koda for Desktop is here!", "Vidu": "桌面壁纸模板"}
+        records = [{"brand": k, "title": v, "url": "https://x.example", "day": "2026-12-20", "observed": False} for k, v in titles.items()]
+        catalog = {"features": [{"name": name, "url": "https://renoise.ai" + path} for name, path in c.SITE_FEATURES]}
+        row = next(t for t in b.feature_gaps(records, catalog, b.load_studios(), date(2026, 12, 22)) if t["id"] == "desktop-app")
+        self.assertEqual({x["brand"] for x in row["competitors"]}, {"LibTV", "即梦", "Flova"})
+        self.assertEqual(row["renoise"]["level"], "page")
+
 
 if __name__ == "__main__":
     unittest.main()

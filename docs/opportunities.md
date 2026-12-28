@@ -10,6 +10,8 @@
   - `feature`：近 30 天至少 2 家竞品在做的同类功能（`config/feature-studios.json` 的 `trends`）；
   - `package`：Renoise 有这个模型，竞品近 14 天把它做成了场景方案（首次读取时就存在的页面不算新动作）。同时列出 Renoise 对应场景的公开页面。采集读不到的（如 TapNow 首页 banner）由人看过官方页面后，写进 `config/app-update-sources.json` 的 `reviewedObservations`，用 `packaging` 注明模型和场景；
   - `early`：7 天内发布、跟踪的竞品还没人上。
+- 加一个新的功能类别要改两处：`config/feature-studios.json` 的 `trends`（机会卡、差距表）和 `site/radar-overview.js` 的 `briefFeat`（首页「几家同时在做」）。
+- 人工核对的记录如果对应一条官方发布视频，在 `config/app-update-sources.json` 的记录里写 `announcementUrl`，页面就不会把同一件事显示两次。
 - 只看视频、图片、音频、3D。语言、编程、实时对话和转写模型不出卡。
 - 排序分：没看到的比有同系列的高，竞品越多越高，越新越高。三张先取不同来源，不够再补；同一系列（如 FLUX 3.1 Image / Video）只占一张。
 - 同一张连续放 3 天、竞品和 Renoise 状态都没变，就让位给下一张；有新竞品加入会重新计算。没有够格的就不凑数。
