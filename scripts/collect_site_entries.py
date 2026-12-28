@@ -38,7 +38,7 @@ GENERIC = re.compile(r"^(?:(?:我的|全部|新建|最近)?(?:项目|作品|资�
 # A renamed entry that gains one of these words is still worth reporting.
 PRODUCT = re.compile(r"工作室|竞技场|智能体|技能|studio|arena|agent|skill", re.I)
 # Named on its own even when a site adds many entries on one day.
-IMPORTANT = re.compile(PRODUCT.pattern + r"|实验室|工厂|工作台|平台|插件|画布|社区|\blab\b|plugin|canvas|\bmcp\b|\bapi\b|community", re.I)
+IMPORTANT = re.compile(PRODUCT.pattern + r"|桌面|客户端|desktop|实验室|工厂|工作台|平台|插件|画布|社区|\blab\b|plugin|canvas|\bmcp\b|\bapi\b|community", re.I)
 NEW = "官网新入口："
 TOOLS = 3  # this many small tools of one brand on one day are told as one item
 # Shared by many different features, so sharing one of these does not make a rename.
@@ -59,6 +59,9 @@ MODEL = re.compile(
     r"^(?:(?:dreamina |openai |google )?(?:seedance|seedream|seed (?:audio|speech)|kling|可灵|muse (?:image|video)|happy ?wan|wan|veo|sora|nano ?banana|banana|gpt|"
     r"gemini|mirelo|pixverse|krea|hailuo|海螺|vidu|flux|midjourney|suno|magi|minimax|runway|eleven|fish audio|topaz|starlight|grok|hunyuan|混元|qwen|luma|ray|claude|kimi|glm|deepseek)"
     r"(?:[\s-]*(?:sfx|image|video|omni|imagine|speech|music|audio|v))*[\s-]*v?[\d.]+|happy ?wan$)", re.I)
+# "Download" entries are dropped as a rule, but a desktop app is a product of its own.
+DESKTOP = re.compile(r"桌面(?:端|版|客户端|应用)|(?:PC|电脑) ?(?:客户端|端|版)|\bdesktop\b", re.I)
+DOWNLOAD = re.compile(r"下载|download", re.I)
 READ = """() => {
   const texts = e => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), r = []; let n;
     while ((n = w.nextNode())) { const p = n.parentElement;
@@ -100,7 +103,9 @@ def clean(raw, base):
         words = [t for t in texts if not BADGE.match(t) and not SOON.search(t)]
         label = words[0] if words else ""
         path = path_of(href, base)
-        if not 2 <= len(label) <= 28 or not norm(label) or SKIP_LABEL.search(label) or SKIP_PATH.search(path):
+        desktop = DESKTOP.search(label)
+        skip = SKIP_LABEL.search(DOWNLOAD.sub("", label) if desktop else label) or SKIP_PATH.search(DOWNLOAD.sub("", path) if desktop else path)
+        if not 2 <= len(label) <= 28 or not norm(label) or skip:
             continue
         key = path or "tab:" + norm(label)
         if key not in found:
@@ -139,6 +144,11 @@ def absorb(brand, page, url, entries, state, today, run):
     pages = state.setdefault("pages", {})
     baseline = url not in pages
     pages[url] = today
+    # Desktop entries were not read before 2026-12-28, so the first reading of them is a baseline too.
+    desktop_read = state.setdefault("desktop", [])
+    first_desktop = url not in desktop_read
+    if first_desktop:
+        desktop_read.append(url)
     menus = state.setdefault("menus", {})
     now_shown = {norm(v["label"]) for v in entries.values()}
     gone = [old for old in menus.get(url, []) if norm(old) not in now_shown]
@@ -152,7 +162,7 @@ def absorb(brand, page, url, entries, state, today, run):
                 fresh[key] = {**entry, "opened": True}
             continue
         # The same words at a new address is a move, not a launch.
-        if baseline or entry["soon"] or norm(entry["label"]) in labels:
+        if baseline or first_desktop and DESKTOP.search(entry["label"]) or entry["soon"] or norm(entry["label"]) in labels:
             known[key] = {"label": entry["label"], **({"soon": True} if entry["soon"] else {})}
             continue
         fresh[key] = entry

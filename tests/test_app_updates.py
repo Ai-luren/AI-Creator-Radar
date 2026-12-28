@@ -920,6 +920,15 @@ class CoreMultichannelTests(unittest.TestCase):
         for page in (base+"<p>Motion</p>",base+"<div hidden>"+menu+"</div>",base+"<script>"+menu+"</script>"):
             self.assertEqual({r["featureName"] for r in parse_product_surface(page,spec).values()},{"Oii Plugin"})
 
+    def test_oiioii_rotating_announcement_is_read_whichever_slide_is_showing(self):
+        from scripts.collect_app_updates import parse_product_surface,PRODUCT_SURFACES
+        spec={"id":"oiioii-agent-home","url":PRODUCT_SURFACES["oiioii-agent-home"]}
+        slide=lambda text,hidden:f'<span aria-hidden="{hidden}" class="x" data-home-v3-promo-slide="true"><a>{text}</a></span>'
+        for first in ("true","false"):
+            other="false" if first=="true" else "true"
+            page="<h1>OiiOii</h1><nav>Oii Studio</nav>"+slide("Oii Plugin is live!",first)+slide("Download Desktop",other)+'<p aria-hidden="true">Oii CLI is live!</p>'
+            self.assertEqual({r["featureName"] for r in parse_product_surface(page,spec).values()},{"Oii Plugin","OiiOii 桌面端"})
+
 
 class ProductChangelogRecallTests(unittest.TestCase):
     def test_model_integrations_and_existing_capability_improvements_are_distinct(self):

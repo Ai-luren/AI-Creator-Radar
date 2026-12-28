@@ -1442,6 +1442,27 @@ test('shared moves keep real dates, name model variants, and leave out look-alik
  assert.equal(old[0].day,'2026-03-18');assert.equal(old[0].recent,false);assert.equal(old[0].observed,false);
 });
 
+test('desktop apps read as one shared move, and brands that had one earlier are named',()=>{
+ const {run}=setup({query:'',now:'2026-12-22T05:00:00Z'});
+ const row=(brand,name,day='2026-12-18')=>({brand,name,day,t:'',area:'',note:'',url:'https://example.com/'+brand});
+ const now=[row('LibTV','LibTV 桌面端上线'),row('即梦','即梦推出 PC 客户端'),row('Flova','Koda for Desktop is here!'),row('Pika','桌面壁纸模板')];
+ const past=[row('TapNow','Download TapNow Desktop for Windows','2026-08-25'),row('LibTV','LibTV 桌面端内测','2026-07-01'),row('Runway','Desktop','2026-06-01')];
+ const html=run('briefTogether('+JSON.stringify(now)+',Date.now(),'+JSON.stringify(past)+').join("")');
+ assert.match(html,/3 家<\/b><span>都在做桌面端：[^<]*<\/span>/);assert.doesNotMatch(html,/Pika/);
+ const earlier=html.slice(html.indexOf('更早就有'));
+ assert.match(earlier,/TapNow 2026-08-25/);assert.match(earlier,/Runway 2026-06-01/);assert.doesNotMatch(earlier,/LibTV/);
+});
+
+test('a product launch video stands alone; model demos stay folded; a reviewed record replaces its own video',()=>{
+ const {run}=setup({query:'',now:'2026-12-22T05:00:00Z'});
+ const video=(id,name,zh)=>({sourceId:'s',featureName:name,semanticTitleZh:zh,claimType:'first-party-product-video',updateType:'product-demo',videoPublishedAt:'2026-12-21T03:00:00Z',sourceUrl:'https://www.youtube.com/watch?v='+id});
+ const app={sources:[{id:'s',vendor:'Flova'}],events:[video('a','Day 1 🚀 Nova for Desktop is here!','第1天 🚀 桌面版 Nova 来了！'),video('b','Kling 4.5 is here on Flova','Kling 4.5 来了'),video('c','How to cut a trailer','预告片怎么剪')]};
+ const list=doc=>run('briefItems(followEvents('+JSON.stringify(doc)+',{},30,Date.now())).map(function(y){return y.v?y.v.length+" 条视频":y.title})');
+ assert.deepEqual([...list(app)].sort(),['2 条视频','桌面版 Nova 来了'].sort());
+ const reviewed={...app,reviewedObservations:[{brand:'Flova',title:'桌面版 Nova 上线',releaseDate:'2026-12-21',observedOn:'2026-12-22',sourceUrl:'https://nova.example/',announcementUrl:'https://www.youtube.com/watch?v=a'}]};
+ assert.deepEqual([...list(reviewed)].sort(),['2 条视频','桌面版 Nova 上线'].sort());
+});
+
 test('Renoise gap block lists only what competitors have and we do not, and escapes data',()=>{
  const {run}=setup({query:'',now:'2026-12-22T05:00:00Z'});
  const c=[{brand:'Runway',title:'<img src=x>',url:'https://r.example/x',day:'2026-12-16',observed:false}];

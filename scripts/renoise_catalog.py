@@ -27,7 +27,7 @@ PLUGIN = "https://raw.githubusercontent.com/renoise-ai/renoise-plugins-official/
 PLUGIN_PAGE = "https://github.com/renoise-ai/renoise-plugins-official/blob/main/skills/model-routing/references/"
 # Product pages that the feature list leaves out.
 SITE_FEATURES = [("Renoise MCP", "/mcp"), ("Marketing Studio", "/marketing-studio"), ("Motion Studio", "/motion-studio"),
-                 ("Avatar Studio", "/avatar-studio"), ("Cinematic Studio", "/cinematic-studio")]
+                 ("Avatar Studio", "/avatar-studio"), ("Cinematic Studio", "/cinematic-studio"), ("Renoise Desktop", "/desktop")]
 SITEMAPS = ("/sitemap-seo.xml", "/sitemap.xml")
 PAGE_RE = re.compile(r"/(?:(guides|features|blog)/(?!author/)[a-z0-9-]+|[a-z]+-studio)")
 PAGE_KINDS = {"guides": "指南", "features": "功能页", "blog": "博客", None: "工作室"}
