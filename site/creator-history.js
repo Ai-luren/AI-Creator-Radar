@@ -174,18 +174,16 @@ function topicsPage(){
   var years=Array.from(new Set(allDates.map(function(x){return x.slice(0,4)}))).filter(function(x){return /^\d{4}$/.test(x)}).sort().reverse();var yearFilter='<div class="topic-v2-filters"><label class="compact-select">年份<select data-topic-year><option value="all">全部年份</option>'+years.map(function(y){return '<option value="'+esc(y)+'" '+(state.topicYear===y?'selected':'')+'>'+esc(y)+' 年</option>'}).join('')+'</select></label></div>';
   return heading+'<section class="topic-detail"><div class="topic-detail-actions"><button data-topic-back>← 返回厂商列表</button><a href="'+safeUrl(source)+'" target="_blank" rel="noopener noreferrer">'+'查看来源目录 ↗'+'</a></div><div class="topic-milestone-title"><h2>发展大事记</h2><span>'+(chronology?esc(chronology)+' 年至今 · ':'')+esc(updated)+'</span></div>'+categoryFilter+yearFilter+'<div aria-live="polite">'+topicMilestoneMarkup(t)+'</div><div class="topic-detail-source">'+(t.group==='创作平台'?'历史证据包括官方日志、明确日期的官方发布和经核对的历史披露；原帖日期、公告日期及实测日期不等于首次上线。无日期的功能说明独立展示。'+(verifiedCount?'':' 当前未取得完整核验的历史证据。')+' <a href="?view=feeds&amp;briefing=competitors">查看竞品动态 ↗</a> · <a href="?view=feeds&amp;briefing=matrix">功能矩阵 ↗</a>':'仅展示已核验历史；不代表厂商完整历史。')+'</div></section>'+(t.productBrand?productChronicleCurrentMarkup(state.appUpdates,t.productBrand):'')
  }
- // Creation platforms first, then the ones that also train models, then model vendors; minor vendors stay folded.
- var ownModel=['product-jimeng','sandai'],coreIds=['openai','anthropic','google','bytedance','kuaishou','minimax','qwen','deepseek','shengshu','pixverse','suno','elevenlabs','mureka','midjourney'];
+ // One rule: vendors that mainly make video, image or sound tools on their own models sit in the middle group
+ // (video, then image, then sound); general model labs, and any vendor not listed yet, are model vendors.
+ var ownModel=['product-jimeng','kuaishou','minimax','shengshu','pixverse','qwen','sandai','midjourney','suno','mureka','elevenlabs'],labs=['openai','google','anthropic','bytedance','deepseek','meta','xai','kimi'];
  var all=currentChronicleTopics().filter(function(t){return (t.group==='创作平台'||t.group==='公司与模型')&&matches([t.name,t.description].join(' '))});
- var rank=function(t){var i=priorityCompetitors.indexOf(t.productBrand);return i<0?99:i};
- var both=all.filter(function(t){return ownModel.includes(t.id)||firstPartyProducts.includes(t.productBrand)}).sort(function(a,b){return ownModel.indexOf(a.id)-ownModel.indexOf(b.id)}),rest=all.filter(function(t){return !both.includes(t)});
- var platforms=rest.filter(function(t){return t.group==='创作平台'}).sort(function(a,b){return rank(a)-rank(b)}),vendors=rest.filter(function(t){return t.group==='公司与模型'});
- var core=vendors.filter(function(t){return coreIds.includes(t.id)}).sort(function(a,b){return coreIds.indexOf(a.id)-coreIds.indexOf(b.id)}),others=vendors.filter(function(t){return !coreIds.includes(t.id)});
- var grid=function(items){return '<div class="topic-grid">'+items.map(topicCard).join('')+'</div>'};
- var group=function(title,items){return items.length?'<section class="topic-section"><div class="topic-section-head"><h2>'+title+'</h2></div>'+grid(items)+'</section>':''};
+ var by=function(order,key){var at=function(t){var i=order.indexOf(t[key]);return i<0?99:i};return function(a,b){return at(a)-at(b)}};
+ var both=all.filter(function(t){return ownModel.includes(t.id)}).sort(by(ownModel,'id')),rest=all.filter(function(t){return !both.includes(t)});
+ var platforms=rest.filter(function(t){return t.group==='创作平台'}).sort(by(priorityCompetitors,'productBrand')),vendors=rest.filter(function(t){return t.group==='公司与模型'}).sort(by(labs,'id'));
+ var group=function(title,items){return items.length?'<section class="topic-section"><div class="topic-section-head"><h2>'+title+'</h2></div><div class="topic-grid">'+items.map(topicCard).join('')+'</div></section>':''};
  var waiting=!state.query&&!vendors.length?empty(state.dataErrors['topics.json']?'模型厂商没读到，刷新再试。':'正在读取模型厂商…'):'';
- return pageHead('厂商发展史','点开一家，看它什么时候发了什么。',state.chronicleSync.checkedAt?'更新于 '+esc(date(state.chronicleSync.checkedAt)):'')+group('创作平台',platforms)+group('自己有模型的创作平台',both)+group('模型厂商',core)+waiting+
-  (others.length?'<details class="topic-section"'+(state.query?' open':'')+'><summary>其他厂商 '+others.length+' 家</summary>'+grid(others)+'</details>':'')+(all.length||waiting?'':empty('没有匹配的厂商。'));
+ return pageHead('厂商发展史','点开一家，看它什么时候发了什么。',state.chronicleSync.checkedAt?'更新于 '+esc(date(state.chronicleSync.checkedAt)):'')+group('创作平台',platforms)+group('自己有模型的创作平台',both)+group('模型厂商',vendors)+waiting+(all.length||waiting?'':empty('没有匹配的厂商。'));
 }
 
 

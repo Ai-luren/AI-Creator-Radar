@@ -2560,16 +2560,17 @@ test('our own product is shown as 自家 with no link to its pages',async()=>{
  assert.match(nodes.gap.innerHTML,/M1 \| 自家/);assert.match(nodes.gap.innerHTML,/lib\.example/);assert.doesNotMatch(nodes.gap.innerHTML,/renoise/i);
 });
 
-test('vendor timeline index groups the vendors, shows the latest record and folds minor ones',()=>{
+test('vendor timeline index groups the vendors by one rule and shows the latest record',()=>{
  const {run}=setup({query:'?view=topics',now:'2030-05-20T12:00:00+08:00'});
  const row=date=>({date,title:'发布 '+date,url:'https://example.org/'+date,verificationStatus:'已核实'});
  const vendor=(id,name,...dates)=>({id,name,group:'公司与模型',domain:'example.org',milestones:dates.map(row)});
  assert.match(run('topicsPage()'),/正在读取模型厂商/);
- run('state.topics='+JSON.stringify([vendor('sandai','Sand.ai','2030-05-01'),vendor('openai','OpenAI','2030-04-02','2030-05-03'),vendor('xai','xAI','2029-12-31')]));
- const page=run('topicsPage()'),at=s=>page.indexOf(s);
- assert.ok(at('<h2>创作平台')<at('product-renoise')&&at('product-renoise')<at('<h2>自己有模型的创作平台'));
- assert.ok(at('product-jimeng')<at('"sandai"')&&at('"sandai"')<at('<h2>模型厂商')&&at('<h2>模型厂商')<at('"openai"')&&at('"openai"')<at('<summary>其他厂商 1 家')&&at('<summary>其他厂商 1 家')<at('"xai"'));
- assert.match(page,/最近记录 05-03/);assert.match(page,/最近记录 2029-12-31/);assert.doesNotMatch(page,/条历史记录|正在读取|没有匹配/);
- run("state.query='xAI'");assert.match(run('topicsPage()'),/<details class="topic-section" open>/);
+ run('state.topics='+JSON.stringify([vendor('brand-new','新厂商','2029-12-31'),vendor('suno','Suno','2030-05-01'),vendor('kuaishou','快手','2030-05-01'),vendor('xai','xAI','2030-05-01'),vendor('openai','OpenAI','2030-04-02','2030-05-03')]));
+ const page=run('topicsPage()');
+ const groups=page.split('<h2>').slice(1).map(s=>[s.slice(0,s.indexOf('<')),Array.from(s.matchAll(/data-topic="([^"]+)"/g),m=>m[1])]);
+ assert.deepEqual(groups.map(g=>g[0]),['创作平台','自己有模型的创作平台','模型厂商']);
+ assert.ok(groups[0][1].includes('product-renoise'));
+ assert.deepEqual(groups[1][1],['product-jimeng','kuaishou','suno']);assert.deepEqual(groups[2][1],['openai','xai','brand-new']);
+ assert.match(page,/最近记录 05-03/);assert.match(page,/最近记录 2029-12-31/);assert.doesNotMatch(page,/条历史记录|正在读取|没有匹配|其他厂商/);
  run("state.query='没有这家'");assert.match(run('topicsPage()'),/没有匹配的厂商/);
 });
