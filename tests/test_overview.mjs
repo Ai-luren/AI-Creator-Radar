@@ -2528,13 +2528,11 @@ test('a brand with many listed models names the first ones',()=>{
  assert.equal(run("seenModels(['A 1','B 2','C 3','D 4'].map(name=>({name})))"),'官网列出 A 1、B 2、C 3 等 4 个模型');
 });
 
-test('prompts page copies our own templates, only links to the AIHOT collection and follows the search',()=>{
- const {run,node}=setup({query:'?view=prompts'});
- run("dataSettled.prompts=true;state.promptTemplates={items:[{id:'demo',title:'样例模板',category:'视频',body:'镜头 <一>'}]};state.view='prompts'");
- const html=run('promptsPage()');
- assert.match(html,/<pre>镜头 &lt;一&gt;<\/pre>/);assert.match(html,/data-copy-template="demo"/);
- const links=html.match(/https:\/\/aihot\.news\/prompts\/[a-z0-9-]+/g);
+test('prompts page links to every AIHOT prompt and follows the search',()=>{
+ const {run}=setup({query:'?view=prompts'});
+ const pages=html=>(html.match(/https:\/\/aihot\.news\/prompts\/[a-z0-9-]+/g)||[]);
+ const links=pages(run('promptsPage()'));
  assert.equal(links.length,run('aihotPrompts.reduce((n,g)=>n+g[1].length,0)'));assert.equal(new Set(links).size,links.length);
- run("state.query='样例'");const found=run('promptsPage()');assert.match(found,/样例模板/);assert.doesNotMatch(found,/aihot\.news\/prompts/);
+ run("state.query=aihotPrompts[0][1][0][1]");assert.ok(pages(run('promptsPage()')).includes(links[0]));assert.ok(pages(run('promptsPage()')).length<links.length);
  run("state.query='没有这样的词'");assert.match(run('promptsPage()'),/没有匹配的提示词/);
 });

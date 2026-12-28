@@ -84,7 +84,7 @@ var viewData={
  feeds:['selected','aihot','juya'],
  topics:['topics','chronicle','models','appUpdates'],
  social:['social','youtube','selected','aipick','followed'],
- platforms:['platforms'],prompts:['prompts'],
+ platforms:['platforms'],prompts:[],
  opportunities:['contests','platforms','creatorStatus','creatorDiscovery']
 };
 function currentDataKeys(){return Array.from(new Set((viewData[state.view]||viewData.overview).concat(state.view==='today'&&state.releaseMode==='apps'?['appUpdates']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['aipick']:[],state.view==='feeds'&&['competitors','vendors','hot','cases'].includes(state.briefingTab)?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='juya'?['juyaWeek']:[],state.view==='feeds'&&state.briefingTab==='innovation'?['release','appUpdates','aipick','repoRadar']:[],state.view==='feeds'&&state.briefingTab==='matrix'?['appUpdates']:[],state.view==='feeds'&&state.briefingTab==='competitors'?['release','social']:[],state.view==='feeds'&&state.briefingTab==='hot'?['release','social']:[],state.view==='platforms'&&state.platformCategory==='opensource'?['repoRadar']:[],state.selectedModelId?viewData.models:[])))}

@@ -108,7 +108,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 | platforms | 创作工具；opensource 模式加载开源数据 |
 | opportunities | 创作机会 |
 | practice | 案例与教程 |
-| prompts | 提示词：本站模板全文可复制；AIHOT 的 Prompt 合集只放名称、自写说明和链接，转载全文须先取得其书面授权（见 aihot.news/terms） |
+| prompts | 提示词：AIHOT 的 Prompt 合集只放名称、自写说明和链接，转载全文须先取得其书面授权（见 aihot.news/terms） |
 
 具体延迟加载依赖看 currentDataKeys；全局搜索与模型详情可额外加载数据。旧 evaluations 路由兼容映射到 today。当前独立开源创新侧栏尚不是此基线的事实，不在本文虚构新路由。
 
