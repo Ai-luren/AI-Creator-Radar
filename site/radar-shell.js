@@ -31,6 +31,7 @@ function render(){
  else if(state.view==='social')content.innerHTML=socialPage();
  else if(state.view==='platforms')content.innerHTML=platformsPage();
  else if(state.view==='opportunities')content.innerHTML=opportunitiesPage();
+ else if(state.view==='prompts')content.innerHTML=promptsPage();
  else content.innerHTML=overviewPage();
  if(state.view!=='overview'||state.selectedModelId){
   var failed=currentDataKeys().map(function(k){return dataFiles[k][0]}).filter(function(n){return state.dataErrors[n]});if(failed.length)content.insertAdjacentHTML('afterbegin','<p class="overview-notice" role="status">部分数据未加载：'+esc(failed.join('、'))+'。当前结果可能不完整，请刷新重试。</p>');
