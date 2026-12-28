@@ -303,8 +303,9 @@ try{
    assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/LibTV · 近7天动态/);
    assert.doesNotMatch(await weekly.innerText(),/竞技场 \/ 榜单|undefined|NaN/);
    await page.getByRole('button',{name:'全部',exact:true}).click();
-   await page.getByRole('button',{name:'Renoise',exact:true}).click();
-   assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/Renoise · 近7天动态/);
+   await page.getByRole('button',{name:'自家',exact:true}).click();
+   assert.match(await weekly.getByRole('heading',{level:2}).innerText(),/自家 · 近7天动态/);
+   assert.doesNotMatch(await page.locator('body').innerText(),/renoise/i);assert.equal(await page.locator('a[href*="renoise." i]').count(),0);
    assert.doesNotMatch(await weekly.innerText(),/undefined|NaN/);
    await page.getByRole('button',{name:'全部',exact:true}).click();
    await page.getByRole('button',{name:'OiiOii',exact:true}).click();

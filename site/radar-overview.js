@@ -316,7 +316,7 @@ function briefPage(now){
   +briefGapBlock()
   +sceneChanceBlock(t)
   +block('竞品动态',win(cd)+' · 点开看详情',groups,'follow','这几天没有读到竞品官方记录')
-  +(mine.length?block('Renoise 自己','近 7 天',briefList(mine.map(function(y){return briefRow(y,prev,briefGroup(y))}),4)):'')
+  +(mine.length?block('自家产品','近 7 天',briefList(mine.map(function(y){return briefRow(y,prev,briefGroup(y))}),4)):'')
   +block('模型上新',win(md),briefList(models,6),'fresh','关注名单内这几天没有新模型')
   +followedBlock(t)
   +essaysBlock()
