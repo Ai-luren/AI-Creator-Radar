@@ -97,11 +97,13 @@ except ModuleNotFoundError:
 
 try:
     from scripts.product_observation_state import (
+        current_report,
         PRODUCT_SURFACE_PARSER_VERSION, correct_model_improvement,
         retained_events, merge_source_observations,
     )
 except ModuleNotFoundError:
     from product_observation_state import (
+        current_report,
         PRODUCT_SURFACE_PARSER_VERSION, correct_model_improvement,
         retained_events, merge_source_observations,
     )
@@ -754,7 +756,7 @@ def collect(config,previous,now,fetcher=None,target_fetcher=fetch_target,release
         entries=old.get("entries",{})
         is_feed=spec.get("type")=="product-discovery-feed" or (spec.get("type")=="config-list" and spec.get("role")=="discovery")
         if is_feed:
-            entries={k:v for k,v in entries.items() if (parse_stamp(v.get("videoPublishedAt") or v.get("reportPublishedAt")) or datetime.min.replace(tzinfo=timezone.utc))>=now-timedelta(days=7)}
+            entries={k:v for k,v in entries.items() if current_report(v,now)}
         if spec["id"]=="higgsfield-changelog" and spec.get("type")=="higgs-changelog":
             entries={k:correct_model_improvement(v) for k,v in entries.items()}
             row["entries"]=entries

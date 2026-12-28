@@ -36,6 +36,7 @@ try:
         find_date,
         match_model,
         make_item,
+        is_test_version,
         update_identity,
         merge_item,
     )
@@ -48,6 +49,7 @@ except ModuleNotFoundError:
         find_date,
         match_model,
         make_item,
+        is_test_version,
         update_identity,
         merge_item,
     )
@@ -752,7 +754,7 @@ def main() -> int:
     observed_upper_bound = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
     by_id = {}
     for item in previous_updates.get("items", []):
-        if item.get("id"):
+        if item.get("id") and not is_test_version(item):
             by_id[item["id"]] = item
     existing_keys = {update_identity(item): key for key, item in by_id.items()}
     status_entries = []
@@ -769,6 +771,8 @@ def main() -> int:
             success_count += 1
             incoming = [make_item(item, source, models, now_iso, observed_upper_bound) for item in raw_items]
             for item in incoming:
+                if is_test_version(item):
+                    continue  # still counts as a successful reading below
                 key = update_identity(item)
                 item_id = existing_keys.get(key) or item["id"]
                 if item_id in by_id and update_identity(by_id[item_id])[:3] != key[:3]:

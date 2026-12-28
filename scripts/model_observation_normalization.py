@@ -13,6 +13,9 @@ PRE_RELEASE_TERMS = (
     "join the waitlist", "即将开放", "即将上线", "即将发布", "发布预告",
     "开放预约", "开启预约", "预约体验", "候补名单", "内测招募",
 )
+TEST_VERSION = re.compile(r"(?:[a-z]+-)?v?\d+(?:\.\d+)+[-.]?(?:alpha|beta|rc|dev|nightly|canary|pre)(?:[-.]?\d+)*$", re.I)
+
+
 def clean_text(value: str) -> str:
     value = re.sub(r"<[^>]+>", " ", value or "")
     return re.sub(r"\s+", " ", html.unescape(value)).strip()
@@ -147,6 +150,11 @@ def make_item(raw: dict, source: dict, models: dict, now_iso: str, observed_uppe
            if observed_upper_bound and raw.get("publicationDateKind")=="feed-published"
            and raw.get("preciseFeedPublishedAt") and raw["preciseFeedPublishedAt"]==raw.get("publishedAt") else {}),
     }
+
+
+def is_test_version(item: dict) -> bool:
+    """A title that is only a test build number, such as 0.181.0-alpha.32. News about a preview model is not one."""
+    return bool(TEST_VERSION.match(str(item.get("title") or "").strip()))
 
 
 def update_identity(item: dict) -> tuple:
