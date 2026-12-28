@@ -13,7 +13,7 @@ function routeString(p,k){return String(p.get(k)||'').slice(0,180)}
 function routeId(v){return /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,160}$/.test(v||'')?v:null}
 function applyRoute(search){
  state.routeNotice='';
- var p=new URLSearchParams(search),v=p.get('view');if(v==='evaluations')v='today';state.view=Object.prototype.hasOwnProperty.call(labels,v)?v:'brief';
+ var p=new URLSearchParams(String(search||'').replace('brand=own','brand=Renoise')),v=p.get('view');if(v==='evaluations')v='today';state.view=Object.prototype.hasOwnProperty.call(labels,v)?v:'brief';
  Object.keys(routeDefaults).forEach(function(k){state[k]=routeDefaults[k]});
  (routeFields[state.view]||[]).forEach(function(k){var value=routeString(p,routeNames[k]);if(!value)return;if(routeChoices[k]&&!routeChoices[k].includes(value))return;if(k==='activeTopic'){state[k]=routeId(value);return}state[k]=value});
  readCreatorBrand(p);readRankSource();state.query=routeString(p,'q');state.selectedModelId=routeId(p.get('model'));state.selectedVersionId=state.selectedModelId?routeId(p.get('version')):null;state.modelDetailReturn=null;
@@ -23,7 +23,7 @@ function routeQuery(){
  var p=new URLSearchParams();p.set('view',state.view);
  (routeFields[state.view]||[]).forEach(function(k){if(state[k]!=null&&state[k]!==''&&state[k]!==routeDefaults[k])p.set(routeNames[k],String(state[k]))});
  writeCreatorBrand(p);if(state.query)p.set('q',state.query.slice(0,180));if(state.selectedModelId){p.set('model',state.selectedModelId);if(state.selectedVersionId)p.set('version',state.selectedVersionId)}
- return '?'+p.toString();
+ return '?'+p.toString().replace('brand=Renoise','brand=own');
 }
 function currentScroll(){var t=content.querySelector('.model-table-wrap');return {y:window.scrollY||0,tableTop:t?t.scrollTop:0,tableLeft:t?t.scrollLeft:0}}
 function saveRoute(push,extra){if(!window.history||restoringRoute)return;var prior=window.history.state||{},entry=Object.assign({},push?{}:prior,{radar:true,scroll:currentScroll()},extra||{});if(push)window.history.pushState(entry,'',routeQuery());else window.history.replaceState(entry,'',routeQuery()+(window.location.hash||''))}
