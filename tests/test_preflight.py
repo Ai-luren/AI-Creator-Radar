@@ -52,7 +52,7 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(scopes(['scripts/collect_model_intake.py', 'config/creator-opportunity-sources.json']), {'models': True, 'opportunities': True})
         self.assertEqual(scopes(['scripts/build_model_release_digest.py']), {'models': True, 'opportunities': False})
 
-    def test_payload_budget_counts_utf8_bytes_and_rejects_both_overruns(self):
+    def test_payload_budget_counts_utf8_bytes_and_only_warns_when_over(self):
         import subprocess
         from scripts.preflight import ROOT
         fixture = Path(self.temp.name)
@@ -75,37 +75,39 @@ class PreflightTests(unittest.TestCase):
             return subprocess.run(['node', '--input-type=module', '-e',
                 "import {checkPayloadBudget} from './tests/check_payload_budget.mjs'; checkPayloadBudget(process.argv[1]);",
                 str(fixture)], cwd=ROOT, capture_output=True, text=True)
-        self.assertEqual(check().returncode, 0)
+        def warnings():
+            result = check()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            return [line for line in result.stdout.splitlines() if line.startswith('::warning::')]
+        def only(name):
+            found = warnings()
+            self.assertEqual(len(found), 1, found)
+            self.assertIn(name, found[0])
+        self.assertEqual(warnings(), [])
         page.write_bytes(page.read_bytes() + b'x')
-        result = check()
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn('HTML + CSS + JS exceeds 320 KiB', result.stderr)
+        only('HTML + CSS + JS')
         page.write_bytes(page.read_bytes()[:-1])
         for asset in (css, core, ui):
             original = asset.read_bytes()
             asset.write_bytes(original + b'x')
-            result = check()
-            self.assertNotEqual(result.returncode, 0)
-            self.assertIn('HTML + CSS + JS exceeds 320 KiB', result.stderr)
+            only('HTML + CSS + JS')
             asset.write_bytes(original)
         page.write_bytes(links)
         creator = site / 'creator-intel.js'
         page.write_bytes(links + b'<script src="creator-intel.js"></script>')
         creator.write_bytes(b'x' * (260 * 1024))
-        self.assertEqual(check().returncode, 0)
+        self.assertEqual(warnings(), [])
         creator.write_bytes(creator.read_bytes() + b'x')
-        result = check()
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn('creator scripts exceed 260 KiB', result.stderr)
+        only('creator scripts')
         creator.write_bytes(b'x' * (260 * 1024))
         summaries = site / 'reviewed-product-summaries.js'
         summaries.write_bytes(b'x' * (64 * 1024))
         page.write_bytes(links + b'<script src="reviewed-product-summaries.js"></script><script src="creator-intel.js"></script>')
-        self.assertEqual(check().returncode, 0, 'generated summaries never count toward the creator code budget')
+        self.assertEqual(warnings(), [], 'generated summaries never count toward the creator code budget')
         page.write_bytes(links)
         (data / files[0]).write_bytes(b'x' * (512 * 1024 - 8))
-        self.assertEqual(check().returncode, 0)
+        self.assertEqual(warnings(), [])
         (data / files[0]).write_bytes(b'x' * (512 * 1024 - 7))
-        result = check()
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn('overview snapshots exceed 512 KiB', result.stderr)
+        only('overview data')
+        core.write_bytes(b'')
+        self.assertNotEqual(check().returncode, 0, 'an empty script still fails')

@@ -1,4 +1,6 @@
-// One payload contract for offline preflight and both browser engines.
+// One payload check for offline preflight and both browser engines.
+// Sizes only warn (user decision 2026-12-28): growth stays visible but never blocks a merge, a refresh or a publish.
+// Broken structure (missing, empty or duplicate files) still fails.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,6 +13,8 @@ export const OVERVIEW_LIMIT=512*1024;
 export const CREATOR_LIMIT=260*1024;
 export const OPPORTUNITY_PAGE_LIMIT=120*1024;
 export function checkPayloadBudget(directory=root){
+ // "::warning::" shows up on the run page in GitHub Actions.
+ const warn=(bytes,limit,what)=>{if(bytes>limit)console.log('::warning::'+what+' is '+Math.ceil(bytes/1024)+' KiB, over the '+limit/1024+' KiB guide; check whether the page still opens fast')};
  const htmlBytes=fs.statSync(path.join(directory,'site/index.html')).size;
  const cssBytes=fs.statSync(path.join(directory,'site/radar.css')).size;
  const html=fs.readFileSync(path.join(directory,'site/index.html'),'utf8');
@@ -24,18 +28,18 @@ export function checkPayloadBudget(directory=root){
  const creatorScripts=Array.from(html.matchAll(/<script src="((?:creator-[a-z0-9-]+|reviewed-product-summaries)\.js)"><\/script>/g),m=>m[1]);
  assert.equal(new Set(creatorScripts).size,creatorScripts.length,'duplicate creator script');
  // Only hand-written creator code counts: reviewed-product-summaries.js is generated data that grows with each refresh,
- // so counting it would let a routine data update fail the budget.
+ // so counting it would let a routine data update set off the warning.
  const creatorBytes=creatorScripts.reduce((n,name)=>{const size=fs.statSync(path.join(directory,'site',name)).size;assert.ok(size>0,'creator script empty: '+name);return name==='reviewed-product-summaries.js'?n:n+size},0);
- assert.ok(creatorBytes<=CREATOR_LIMIT,'creator scripts exceed 260 KiB (generated summaries not counted); review intelligence code growth');
+ warn(creatorBytes,CREATOR_LIMIT,'creator scripts');
  const overviewBytes=OVERVIEW_FILES.reduce((n,f)=>n+fs.statSync(path.join(directory,'site/data',f)).size,0);
  const canonical=path.join(directory,'site/data/canonical-events.json');
  const canonicalBytes=fs.existsSync(canonical)?fs.statSync(canonical).size:0;
  console.log('BUDGET HTML '+htmlBytes+' + CSS '+cssBytes+' + JS '+jsBytes+' / '+HTML_LIMIT+' bytes; overview JSON '+(overviewBytes+canonicalBytes)+' / '+OVERVIEW_LIMIT+' bytes');
- assert.ok(htmlBytes+cssBytes+jsBytes<=HTML_LIMIT,'HTML + CSS + JS exceeds 320 KiB; review initial payload growth');
- assert.ok(overviewBytes+canonicalBytes<=OVERVIEW_LIMIT,'overview snapshots exceed 512 KiB; review data growth');
+ warn(htmlBytes+cssBytes+jsBytes,HTML_LIMIT,'HTML + CSS + JS');
+ warn(overviewBytes+canonicalBytes,OVERVIEW_LIMIT,'overview data');
  const oppPath=path.join(directory,'site/opportunities.html');
  const oppBytes=fs.existsSync(oppPath)?fs.statSync(oppPath).size:0;
- if(oppBytes){const opp=fs.readFileSync(oppPath,'utf8');assert.ok(!/<script src=|<link rel="stylesheet"/.test(opp),'opportunities page must stay self-contained');assert.ok(oppBytes<=OPPORTUNITY_PAGE_LIMIT,'opportunities page exceeds 120 KiB')}
+ if(oppBytes){const opp=fs.readFileSync(oppPath,'utf8');assert.ok(!/<script src=|<link rel="stylesheet"/.test(opp),'opportunities page must stay self-contained');warn(oppBytes,OPPORTUNITY_PAGE_LIMIT,'opportunities page')}
  console.log('BUDGET opportunities page '+oppBytes+' / '+OPPORTUNITY_PAGE_LIMIT+' bytes');
  return {htmlBytes,cssBytes,jsBytes,creatorBytes,overviewBytes,oppBytes};
 }
