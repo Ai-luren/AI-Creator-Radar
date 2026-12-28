@@ -258,7 +258,7 @@ function productReadingSummary(e,models){
  if(Object.hasOwn(exact,title)&&productDatedEvent(e))return exact[title];
  var direct=meaningfulReadingSummary(e.summaryZh)||meaningfulReadingSummary(e.note)||meaningfulReadingSummary(e.semanticSummaryZh);if(direct)return direct;
  if(e.updateType==='model-integration'){
-  var refs=productChronicleModelRefs(e,models),s=modelReadingSummary({modelMentions:refs},models);
+  var refs=chronicleModelsIn(e.featureName,models),s=modelReadingSummary({modelMentions:refs},models);
   return s.indexOf('暂无可靠')===0?'平台日志确认接入 '+title+'。':'平台接入 '+title+'。模型原生能力：'+s+'（平台具体开放能力以原文为准。）';
  }
  var literal=literalProductCapability(e);if(literal)return literal;

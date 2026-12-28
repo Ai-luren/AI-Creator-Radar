@@ -26,6 +26,7 @@ UPDATES_FILE = ROOT / "site/data/model-updates.json"
 STATUS_FILE = ROOT / "site/data/chronicle-updates-status.json"
 
 CONFIG_FILE = ROOT / "config/chronicle-release-links.json"
+HISTORY_FILE = ROOT / "config/vendor-history.json"
 ALLOWED_UPDATE_TYPES = {"release", "model-release", "announcement"}
 PENDING_STATUS = "官方一手来源自动收录 · 待复核"
 
@@ -309,6 +310,22 @@ def sync_automatic_confirmations(topics, families):
     return synced
 
 
+def apply_vendor_history(topics, history):
+    """Copy hand-checked milestones and stage titles from config; everything else stays as collected."""
+    by_id = {t.get("id"): t for t in topics if t.get("group") == "公司与模型"}
+    for topic_id, stages in history.get("stages", {}).items():
+        if topic_id in by_id:
+            by_id[topic_id]["stages"] = sorted(stages, key=lambda s: s["from"])
+    for item in history.get("milestones", []):
+        topic = by_id.get(item["topicId"])
+        if not topic:
+            continue
+        node = {k: v for k, v in item.items() if k != "topicId"}
+        rest = [e for e in topic.get("milestones", []) if e.get("auditId") != node["auditId"]]
+        topic["milestones"] = sorted(rest + [node], reverse=True,
+                                     key=lambda e: (str(e.get("date", "")), str(e.get("title", ""))))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Append official model updates to company chronologies.")
     parser.add_argument("--dry-run", action="store_true", help="Report changes without writing files.")
@@ -323,6 +340,7 @@ def main() -> int:
     merged, status = merge_official_updates(topics, updates, checked_at)
     status["candidateDateCorrections"] = len(corrections)
     status["automaticallyConfirmed"] = sync_automatic_confirmations(merged, read_json(ROOT / "site/data/models.json"))
+    apply_vendor_history(merged, read_json(HISTORY_FILE))
     print(
         "Chronicles: {added} official-source nodes added; {considered} updates considered; unmatched vendors: {unmatched}".format(
             added=status["added"], considered=status["officialUpdatesConsidered"],

@@ -24,6 +24,25 @@ class ChronicleUpdateTests(unittest.TestCase):
             {"id": "video", "group": "技术方向", "name": "视频生成", "milestones": []},
         ]
 
+    def test_vendor_history_config_adds_checked_nodes_once_and_sorted_stages(self):
+        history = {"stages": {"openai": [{"from": "2026-01", "title": "后"}, {"from": "2025-01", "title": "前"}],
+                              "missing": [{"from": "2025-01", "title": "x"}]},
+                   "milestones": [{"topicId": "openai", "auditId": "a1", "date": "2026-02-01", "title": "新节点"},
+                                  {"topicId": "missing", "auditId": "a2", "date": "2026-02-01", "title": "无此厂商"}]}
+        for _ in range(2):
+            chronicles.apply_vendor_history(self.topics, history)
+        self.assertEqual([m["title"] for m in self.topics[0]["milestones"]], ["新节点", "人工核验旧节点"])
+        self.assertEqual([s["title"] for s in self.topics[0]["stages"]], ["前", "后"])
+
+    def test_vendor_history_config_is_complete(self):
+        history = json.loads(chronicles.HISTORY_FILE.read_text(encoding="utf-8"))
+        known = set(chronicles.vendor_topics().values())
+        self.assertLessEqual(set(history["stages"]), known)
+        for item in history["milestones"]:
+            self.assertIn(item["topicId"], known)
+            self.assertTrue(item["url"].startswith("https://") and item["verificationStatus"].startswith("已核实"))
+            self.assertTrue(item["auditId"] and item["summary"] and chronicles.parse_date(item["date"]))
+
     def test_adds_official_model_release_with_source_and_review_label(self):
         updates = [
             {

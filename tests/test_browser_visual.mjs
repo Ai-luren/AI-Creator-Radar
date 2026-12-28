@@ -380,7 +380,7 @@ try{
    await page.locator('.topic-event').first().waitFor();assert.equal(local.length,0);assert.ok(await page.locator('.topic-year-count').count()>0);const firstEvent=page.locator('.topic-event-disclosure').first();assert.equal(await firstEvent.evaluate(el=>el.open),false);await firstEvent.locator('summary').click();assert.equal(await firstEvent.evaluate(el=>el.open),true);await page.locator('[data-topic-events="collapse"]').click();assert.equal(await firstEvent.evaluate(el=>el.open),false);
    await page.goto(base+'?view=topics&topic=google&review=pending',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    assert.equal(await page.locator('[data-topic-review="pending"],.topic-event-review.pending').count(),0);
-   assert.equal(await page.evaluate(()=>Array.from(document.querySelectorAll('.topic-event-title')).every(el=>publishedChronicleRows(currentChronicleTopics().find(t=>t.id==='google')).some(m=>m.title===el.textContent))),true);
+   assert.equal(await page.evaluate(()=>Array.from(document.querySelectorAll('.topic-event-title')).every((t=>el=>publishedChronicleRows(t).some(m=>historyTitle(m,t)===el.textContent))(currentChronicleTopics().find(t=>t.id==='google')))),true);
    assert.equal(await page.evaluate(()=>topicMilestoneCounts(currentChronicleTopics().find(t=>t.id==='google')).verified),await page.locator('.topic-event').count());
    assert.equal(await page.evaluate(()=>{const base={title:'Injected candidate',url:'https://example.com/pending',date:'2026-11-27',verificationStatus:'已核实'};return [publishedChronicleNode({...base,externalUnreviewed:true}),publishedChronicleNode({...base,autoCollected:true}),publishedChronicleNode({...base,autoCollected:true,verificationMethod:'automatic-dual-official',automaticReleaseEventId:'test',corroboratingSources:[]})].some(Boolean)}),false);
    await page.locator('[data-topic-cat="image"]').click();assert.equal(await page.evaluate(()=>state.topicCategory),'image');
@@ -396,7 +396,7 @@ try{
    await page.goto(base+'?view=topics',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    assert.deepEqual(await page.locator('.topic-card').evaluateAll(els=>els.slice(0,6).map(el=>el.dataset.topic)),['product-higgsfield','product-libtv','product-tapnow','product-oiioii','product-flova','product-renoise']);
    await page.locator('[data-topic="product-higgsfield"]').click();await page.locator('.topic-event').filter({hasText:'MAGI-2'}).first().waitFor();
-   await page.locator('[data-topic-cat="integration"]').click();assert.ok(await page.evaluate(()=>document.querySelectorAll('.topic-event').length>0&&Array.from(document.querySelectorAll('.topic-event-kind')).every(el=>el.textContent==='模型接入')));
+   await page.locator('[data-topic-cat="integration"]').click();assert.ok(await page.evaluate(()=>document.querySelectorAll('.topic-event').length>0&&Array.from(document.querySelectorAll('.topic-event-kind')).every(el=>el.textContent.startsWith('模型接入'))));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
    await page.screenshot({path:path.join(out,label+'-product-history.png')});
    await page.goto(base+'?view=today&days=30',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);

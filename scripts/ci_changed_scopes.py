@@ -3,7 +3,7 @@ import os
 from pathlib import PurePosixPath
 import subprocess
 
-MODEL_FILES = {'model-sources', 'cross-platform-sources', 'release-recall-benchmark', 'chronicle-release-links', 'app-update-sources'}
+MODEL_FILES = {'model-sources', 'cross-platform-sources', 'release-recall-benchmark', 'chronicle-release-links', 'vendor-history', 'app-update-sources'}
 MODEL_SCRIPTS = {'collect_models', 'collect_cross_platform', 'collect_resolve_model_leads', 'collect_release_recall', 'collect_verify_model_releases', 'collect_model_intake', 'collect_chronicle_updates', 'build_model_release_digest', 'event_identity', 'collect_source_search', 'collect_app_updates', 'product_update_parsers', 'product_model_watch', 'product_source_coverage', 'product_observation_state', 'model_observation_normalization', 'model_release_evidence', 'model_source_parsers', 'model_source_policy', 'model_release_ledger', 'snapshot_io', 'audit_radar_system'}
 
 

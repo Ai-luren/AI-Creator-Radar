@@ -58,7 +58,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 | `source-search.json` | 观察/运行 | collect_source_search |
 | `lead-resolution.json` | 观察 | collect_resolve_model_leads |
 | `model-intake.json` | 待核验 | collect_model_intake |
-| `topics.json` | 历史事实/派生 | 人工维护历史及 collect_chronicle_updates；link_model_records 补引用 |
+| `topics.json` | 历史事实/派生 | 人工维护历史及 collect_chronicle_updates（阶段标题与核对过的补录节点来自 `config/vendor-history.json`）；link_model_records 补引用 |
 | `chronicle-updates-status.json` | 运行 | collect_chronicle_updates |
 | `app-updates.json` | 观察/派生/运行 | collect_app_updates（事件、信源、覆盖）；collect_semantic_summaries（摘要、分析、热点、待摘要证据） |
 | `aihot-items.json` | 原始精选 | collect_aihot；link_model_records 补引用 |
