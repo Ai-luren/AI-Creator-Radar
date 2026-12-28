@@ -1713,8 +1713,8 @@ test('static shell loads unique scripts and starts once, only after all dependen
  assert.equal(calls,1);
  assert.deepEqual(listeners,['visibilitychange','pageshow',60000]);
 });
-test('each of the ten public routes loads its own data and renders without duplicate fetches',async()=>{
- for(const view of ['overview','today','models','rankings','feeds','topics','social','platforms','practice','opportunities']){
+test('each of the public routes loads its own data and renders without duplicate fetches',async()=>{
+ for(const view of ['overview','today','models','rankings','feeds','topics','social','platforms','practice','opportunities','prompts']){
   const {run,node,requested}=setup({query:'?view='+view});
   await run('loadData()');
   assert.equal(run('state.view'),view);
@@ -2526,4 +2526,15 @@ test('Renoise updates sit apart from competitors, and a quiet source is named on
 test('a brand with many listed models names the first ones',()=>{
  const {run}=setup({now:'2030-05-20T04:00:00Z'});
  assert.equal(run("seenModels(['A 1','B 2','C 3','D 4'].map(name=>({name})))"),'官网列出 A 1、B 2、C 3 等 4 个模型');
+});
+
+test('prompts page copies our own templates, only links to the AIHOT collection and follows the search',()=>{
+ const {run,node}=setup({query:'?view=prompts'});
+ run("dataSettled.prompts=true;state.promptTemplates={items:[{id:'demo',title:'样例模板',category:'视频',body:'镜头 <一>'}]};state.view='prompts'");
+ const html=run('promptsPage()');
+ assert.match(html,/<pre>镜头 &lt;一&gt;<\/pre>/);assert.match(html,/data-copy-template="demo"/);
+ const links=html.match(/https:\/\/aihot\.news\/prompts\/[a-z0-9-]+/g);
+ assert.equal(links.length,run('aihotPrompts.reduce((n,g)=>n+g[1].length,0)'));assert.equal(new Set(links).size,links.length);
+ run("state.query='样例'");const found=run('promptsPage()');assert.match(found,/样例模板/);assert.doesNotMatch(found,/aihot\.news\/prompts/);
+ run("state.query='没有这样的词'");assert.match(run('promptsPage()'),/没有匹配的提示词/);
 });
