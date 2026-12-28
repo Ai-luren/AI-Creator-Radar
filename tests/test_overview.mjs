@@ -2468,6 +2468,17 @@ test('scene radar: arena category leaders, competitor packaging and the scene vi
  assert.doesNotMatch(out,/<h2>音乐 MV/,'a long note mentioning music does not file a model under music');
 });
 
+test('switching the video arena platform shows its own board before anything all platforms share',async()=>{
+ const {run}=setup({query:'',now:'2026-12-21T05:00:00Z'});await run('loadData()');
+ run("setView('rankings',{rankTab:'video'})");await run('ensureViewData()');
+ run(`state.arenaBoards=Object.fromEntries(['higgsfield','libtv','oiioii','tapnow'].map(p=>[p,[{name:'总榜',url:'u',date:'2026-12-21',cols:['#','模型','评分'],rows:[['1',p+' top','1100±9'],['2','Other','1000±9']]},{name:'商业广告',url:'u',date:'2026-12-21',cols:['#','模型','评分'],rows:[['1',p+' ad','1100±9'],['2','Other','1000±9']]}]]))`);
+ for(const p of ['higgsfield','libtv','oiioii','tapnow']){
+  const out=run(`state.rankSource='${p}';unifiedRankingsPage()`),own=out.indexOf('id="rank-'+p+'"'),row=out.indexOf('<td>'+p+' top');
+  assert.ok(own>0&&row>own,p+' shows its own board');
+  for(const shared of ['rank-principles','总榜第 1 名','id="rank-scenes"'])assert.ok(out.indexOf(shared)>row,p+': '+shared+' follows the board');
+ }
+});
+
 test('arena categories flagged as possibly retired stay hidden until they read again',async()=>{
  const {run}=setup({query:'',now:'2026-12-21T05:00:00Z'});
  run("dataFiles.arenaBoards[1]({higgsfield:[{name:'总榜',rows:[['1','A']]},{name:'数字人',gone:1,rows:[['1','A']]},{name:'新分类',rows:[]}]})");
