@@ -1,0 +1,390 @@
+{
+ "schema": 1,
+ "note": "厂商发展史的人工部分：stages 是阶段标题（from 起生效，新事件自动归入最后一段），milestones 是核对过、自动来源收不到的节点。由 scripts/collect_chronicle_updates.py 写入 topics.json。",
+ "stages": {
+  "kuaishou": [
+   {
+    "from": "2024-06",
+    "title": "从做出视频到 1.6：先把生成做稳"
+   },
+   {
+    "from": "2025-04",
+    "title": "2.x：视频和图片一起换代"
+   },
+   {
+    "from": "2025-12",
+    "title": "声音、参考和编辑进到同一套模型"
+   },
+   {
+    "from": "2026-09",
+    "title": "4.0 一代：镜头更长，参考更多"
+   }
+  ],
+  "minimax": [
+   {
+    "from": "2022-04",
+    "title": "从文字模型起步"
+   },
+   {
+    "from": "2024-08",
+    "title": "视频、音乐、语音、图片各出一个模型"
+   },
+   {
+    "from": "2025-06",
+    "title": "开源推理模型，开始做智能体"
+   },
+   {
+    "from": "2026-05",
+    "title": "多种素材用一个模型处理，做出创作工作台"
+   }
+  ],
+  "shengshu": [
+   {
+    "from": "2024-11",
+    "title": "让多个角色和物体保持一致"
+   },
+   {
+    "from": "2025-09",
+    "title": "Q2：分出多个型号，加上生图"
+   },
+   {
+    "from": "2026-01",
+    "title": "Q3：视频自带声音"
+   },
+   {
+    "from": "2026-09",
+    "title": "实时数字角色，参考图更多"
+   }
+  ],
+  "pixverse": [
+   {
+    "from": "2024-01",
+    "title": "从文生视频、图生视频起步"
+   },
+   {
+    "from": "2025-08",
+    "title": "V5：通过 API 对外开放"
+   },
+   {
+    "from": "2026-01",
+    "title": "实时世界和影视专用模型分开做"
+   },
+   {
+    "from": "2026-12",
+    "title": "V7：长镜头自带声音，接进 ChatGPT"
+   }
+  ],
+  "qwen": [
+   {
+    "from": "2023-07",
+    "title": "从画图和文字模型起步"
+   },
+   {
+    "from": "2025-04",
+    "title": "Qwen3 与 Wan 2.2，图像模型成形"
+   },
+   {
+    "from": "2025-11",
+    "title": "千问 App 上线，视频和图片一起更新"
+   },
+   {
+    "from": "2026-08",
+    "title": "视频到 30 秒，语音模型补齐"
+   },
+   {
+    "from": "2026-12",
+    "title": "45 秒有声视频和实时世界"
+   }
+  ],
+  "sandai": [
+   {
+    "from": "2025-04",
+    "title": "开源视频模型 MAGI-1"
+   },
+   {
+    "from": "2025-10",
+    "title": "画面和声音一起生成"
+   },
+   {
+    "from": "2026-08",
+    "title": "MAGI-2：最长 30 秒的有声视频"
+   }
+  ],
+  "midjourney": [
+   {
+    "from": "2022-11",
+    "title": "V4 到 V6：专心做图"
+   },
+   {
+    "from": "2025-04",
+    "title": "V7，并做出第一个视频模型"
+   },
+   {
+    "from": "2026-03",
+    "title": "V8 到 V9：更快、更清晰，文字更准"
+   }
+  ],
+  "suno": [
+   {
+    "from": "2024-03",
+    "title": "v3 到 v4：AI 写歌向所有人开放"
+   },
+   {
+    "from": "2025-05",
+    "title": "人声更自然，免费版也换新模型"
+   },
+   {
+    "from": "2026-03",
+    "title": "用自己的声音和喜好写歌"
+   },
+   {
+    "from": "2026-09",
+    "title": "v6 分三档，编曲工具加强"
+   }
+  ],
+  "mureka": [
+   {
+    "from": "2024-02",
+    "title": "早期版本"
+   },
+   {
+    "from": "2025-03",
+    "title": "先推理再写歌，开放 API"
+   },
+   {
+    "from": "2026-01",
+    "title": "V8 到 V9.5：编曲更强，加入混音"
+   },
+   {
+    "from": "2026-12",
+    "title": "单独合成歌声和乐器"
+   }
+  ],
+  "elevenlabs": [
+   {
+    "from": "2023-04",
+    "title": "多语种配音"
+   },
+   {
+    "from": "2023-11",
+    "title": "更快的语音，适合实时对话"
+   },
+   {
+    "from": "2025-06",
+    "title": "语气更有表现力，开始做音乐"
+   },
+   {
+    "from": "2026-10",
+    "title": "音效、转写、配音、对口型逐个补齐"
+   }
+  ],
+  "openai": [
+   {
+    "from": "2019-02",
+    "title": "从写字到画图"
+   },
+   {
+    "from": "2022-11",
+    "title": "ChatGPT 推出，能听会看"
+   },
+   {
+    "from": "2024-09",
+    "title": "先想再答，开始替人干活"
+   },
+   {
+    "from": "2025-08",
+    "title": "GPT-5 一代：编程、视频、图片一起推进"
+   },
+   {
+    "from": "2026-09",
+    "title": "GPT-6 一代：型号分工，常驻智能体"
+   }
+  ],
+  "google": [
+   {
+    "from": "2022-04",
+    "title": "从 PaLM 到 Gemini"
+   },
+   {
+    "from": "2024-05",
+    "title": "视频和图片模型起步"
+   },
+   {
+    "from": "2025-05",
+    "title": "视频有了声音，做出电影工具 Flow"
+   },
+   {
+    "from": "2026-05",
+    "title": "Gemini Omni 登场，图片和音乐继续更新"
+   },
+   {
+    "from": "2026-09",
+    "title": "Gemini 4 一代：实时对话、图片、音乐都换新"
+   }
+  ],
+  "anthropic": [
+   {
+    "from": "2023-03",
+    "title": "Claude 1 到 3：助手成形"
+   },
+   {
+    "from": "2024-06",
+    "title": "会写代码，会操作电脑"
+   },
+   {
+    "from": "2025-05",
+    "title": "Claude 4 一代：按能力分档"
+   },
+   {
+    "from": "2026-06",
+    "title": "Claude 5 一代：新增高能力专项版本"
+   }
+  ],
+  "bytedance": [
+   {
+    "from": "2024-05",
+    "title": "豆包家族亮相，图片模型先行"
+   },
+   {
+    "from": "2025-06",
+    "title": "视频模型 Seedance 起步"
+   },
+   {
+    "from": "2026-02",
+    "title": "视频、图片、语音、3D 同时换代"
+   },
+   {
+    "from": "2026-07-31",
+    "title": "单次生成 30 秒，声音和 3D 更好控制"
+   }
+  ],
+  "deepseek": [
+   {
+    "from": "2024-03",
+    "title": "代码与视觉模型起步"
+   },
+   {
+    "from": "2024-11",
+    "title": "R1：先想再答"
+   },
+   {
+    "from": "2025-08",
+    "title": "V3.x：长文本更省算力"
+   },
+   {
+    "from": "2026-08",
+    "title": "V4：能看图，分 Pro 和 Flash"
+   }
+  ],
+  "meta": [
+   {
+    "from": "2023-02",
+    "title": "开放 LLaMA 和视觉模型"
+   },
+   {
+    "from": "2024-10",
+    "title": "视频生成研究，AI 做成独立应用"
+   },
+   {
+    "from": "2026-04",
+    "title": "换成 Muse 系列，图片和视频都有"
+   },
+   {
+    "from": "2026-10",
+    "title": "Muse 分出多条线，图片和视频到第二代"
+   }
+  ],
+  "xai": [
+   {
+    "from": "2023-11",
+    "title": "Grok 起步，开放权重"
+   },
+   {
+    "from": "2025-02",
+    "title": "会推理，会用工具"
+   },
+   {
+    "from": "2026-06",
+    "title": "图片、视频、语音补齐"
+   }
+  ],
+  "kimi": [
+   {
+    "from": "2025-01",
+    "title": "长思考与多模态起步"
+   },
+   {
+    "from": "2025-07",
+    "title": "K2：智能体和写代码"
+   },
+   {
+    "from": "2026-07",
+    "title": "K3：能看图，处理更长的内容"
+   }
+  ]
+ },
+ "milestones": [
+  {
+   "topicId": "suno",
+   "auditId": "review-20261228-suno-studio-2-1",
+   "date": "2026-12-21",
+   "kind": "产品",
+   "title": "Suno Studio 2.1：上传视频直接配乐",
+   "summary": "可以上传视频，在 Studio 里直接配乐；也能微调人声音高，常用工具集中到一个快捷菜单。",
+   "url": "https://suno.com/release-notes",
+   "sourceName": "Suno 官方更新日志",
+   "verificationStatus": "已核实：官方发布",
+   "verificationDate": "2026-12-28",
+   "modelCategory": [
+    "audio"
+   ]
+  },
+  {
+   "topicId": "suno",
+   "auditId": "review-20261228-suno-spin",
+   "date": "2026-12-17",
+   "kind": "产品",
+   "title": "Suno Spin：不写提示词，边听边改歌",
+   "summary": "在手机上选曲风、人声、乐器和速度，下一首就按新的设置来。",
+   "url": "https://suno.com/release-notes",
+   "sourceName": "Suno 官方更新日志",
+   "verificationStatus": "已核实：官方发布",
+   "verificationDate": "2026-12-28",
+   "modelCategory": [
+    "audio"
+   ]
+  },
+  {
+   "topicId": "pixverse",
+   "auditId": "review-20261228-pixverse-chatgpt-v7",
+   "date": "2026-12-16",
+   "kind": "产品",
+   "title": "PixVerse 的 ChatGPT 插件接入 V7",
+   "summary": "在一段对话里想创意、出分镜、生成视频，还能做简单编辑；另有广告电商、影视和科普视频的引导流程。",
+   "url": "https://pixverse.ai/zh/blog/pixverse-upgrades-chatgpt-plugin-with-v7",
+   "sourceName": "PixVerse 官方博客",
+   "verificationStatus": "已核实：官方发布",
+   "verificationDate": "2026-12-28",
+   "modelCategory": [
+    "video"
+   ]
+  },
+  {
+   "topicId": "mureka",
+   "auditId": "review-20261228-mureka-synth",
+   "date": "2026-12-24",
+   "kind": "模型发布",
+   "title": "Mureka-Synth 歌声与乐器合成模型发布",
+   "summary": "给一小段参考声音和乐谱，就能唱出整首歌，中英文都行，也能合成乐器。",
+   "url": "https://www.cs.com.cn/ssgs/01/2026/12/24/detail_2026122410061727.html",
+   "sourceName": "中国证券报",
+   "verificationStatus": "已核实：两家媒体报道公司发布",
+   "verificationDate": "2026-12-28",
+   "modelCategory": [
+    "audio"
+   ],
+   "verificationUrl": "https://tech.ifeng.com/c/8z7EdM2RQQO",
+   "reviewedProductHistory": true
+  }
+ ]
+}

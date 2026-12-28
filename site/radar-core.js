@@ -82,7 +82,7 @@ var viewData={
  practice:['practice','tutorials','resourceStatus','prompts','cases','resources','models'],
  rankings:['ranking','arenaBoards'],
  feeds:['selected','aihot','juya'],
- topics:['topics','chronicle','models','appUpdates'],
+ topics:['topics','chronicle','models','appUpdates','release'],
  social:['social','youtube','selected','aipick','followed'],
  platforms:['platforms'],prompts:[],
  opportunities:['contests','platforms','creatorStatus','creatorDiscovery']

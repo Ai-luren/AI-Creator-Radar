@@ -419,7 +419,7 @@ test('V3.4 grouped model library preserves flat view and family links',async()=>
 });
 test('V3.4 chronology keeps evidence in default collapsed disclosure',async()=>{
  const {run,node}=setup({query:'?view=topics&topic=openai'});await run('loadAllForTests()');run("setView('topics',{activeTopic:'openai'})");
- assert.match(node('content').innerHTML,/<details class="topic-event-disclosure"><summary/);assert.doesNotMatch(node('content').innerHTML,/<details class="topic-event-disclosure" open/);assert.match(node('content').innerHTML,/原始公告/);assert.match(node('content').innerHTML,/data-topic-events="expand"/);
+ assert.match(node('content').innerHTML,/<details class="topic-event-disclosure"><summary/);assert.doesNotMatch(node('content').innerHTML,/<details class="topic-event-disclosure" open/);assert.match(node('content').innerHTML,/官方原文/);assert.match(node('content').innerHTML,/data-topic-events="expand"/);
 });
 test('history publication gate retains audited and proof-backed nodes, rejects unverified stages',()=>{
  const {run}=setup();const base={date:'2026-11-17',title:'Model A 发布',kind:'模型',url:'https://example.com/a'};
@@ -941,7 +941,7 @@ test('reviewed LibTV product milestones are explicit media evidence, not officia
  run('state.appUpdates='+JSON.stringify({sources:[source],events:[],reviewedObservations:items.concat([{...items[0],id:'bad',title:'Unproven launch',verificationUrl:items[0].sourceUrl},{...items[0],id:'promo',title:'Promo trailer',featureName:'Promo trailer'}])})+';render()');
  const markup=node('content').innerHTML;
  assert.match(markup,/datetime="2026-03-18"/);assert.match(markup,/datetime="2026-07-14"/);
- assert.match(markup,/媒体交叉报道（非官方日志）/);assert.match(markup,/原始报道/);assert.doesNotMatch(markup,/Unproven launch|Promo trailer/);
+ assert.match(markup,/>媒体报道</);assert.match(markup,/原始报道/);assert.doesNotMatch(markup,/Unproven launch|Promo trailer/);
  assert.equal(run("topicMilestoneCounts(currentChronicleTopics().find(t=>t.id==='product-libtv')).verified"),4);
  assert.equal(run("competitorBriefRows(state.appUpdates,[],{},Date.now()).length"),0);
  run("setView('today',{releaseMode:'apps'})");await run('ensureViewData()');
@@ -954,7 +954,7 @@ test('official GitHub plugin releases are one shared dated product event, never 
  const event={id:'plugin',sourceId:source.id,sourceUrl:url+'/commit/'+'a'.repeat(40),claimType:'first-party-plugin-release',publisherCalendarDay:'2026-11-27',featureName:'LibTV Codex 插件 1.1.0 · 新增 libtv-use',productVersion:'1.1.0',productArea:'Codex / MCP / Skills',updateType:'product-release',observedAt:'2026-11-28T10:00:00Z'};
  const app={sources:[source],events:[event]};
  run('state.appUpdates='+JSON.stringify(app)+';render()');
- assert.match(node('content').innerHTML,/LibTV Codex 插件 1\.1\.0/);assert.match(node('content').innerHTML,/官方插件发布提交/);
+ assert.match(node('content').innerHTML,/1 项小更新[\s\S]*Codex 插件 1\.1\.0/);
  const rows=JSON.parse(run('JSON.stringify(competitorBriefRows(state.appUpdates,[],{},Date.now()))'));
  assert.equal(rows[0].proof,'官方插件发布提交');assert.equal(rows[0].kind,'插件更新');
  const matrix=JSON.parse(run('JSON.stringify(competitorMatrixRows(state.appUpdates,Date.now(),[]))'));
@@ -971,7 +971,7 @@ test('historical observed product capabilities do not claim release dates or ent
  const source=config.sources.find(s=>s.id==='libtv-entry');
  run('state.appUpdates='+JSON.stringify({sources:[source],events:[],reviewedObservations:items.concat([{...items[0],id:'bad-date',title:'False launch',releaseDate:'2026-08-11'},{...items[0],id:'bad-method',title:'Unknown evidence',observationMethod:'unreviewed'},{...items[0],id:'bad-launch',title:'False release',updateType:'product-release'}])})+';render()');
  const markup=node('content').innerHTML;
- assert.match(markup,/datetime="2026-08-11"/);assert.match(markup,/datetime="2026-11-01"/);assert.match(markup,/截至该日已实测/);assert.match(markup,/非首发日期/);
+ assert.match(markup,/datetime="2026-08-11"/);assert.match(markup,/datetime="2026-11-01"/);assert.match(markup,/>媒体实测</);
  assert.doesNotMatch(markup,/False launch|Unknown evidence|False release/);
  assert.equal(run("topicMilestoneCounts(currentChronicleTopics().find(t=>t.id==='product-libtv')).verified"),2);
  assert.equal(run("competitorBriefRows(state.appUpdates,[],{},Date.now()).length"),0);
@@ -1401,13 +1401,11 @@ test('current product capability evidence stays separate from dates and recent n
  const good=config.reviewedObservations.find(e=>e.id==='rn-current-agent');
  const bad=[{...good,id:'bad-index',title:'Unverified index',observationMethod:'官方页面搜索索引'},{...good,id:'bad-domain',title:'Bad domain',sourceUrl:'https://example.com/agent'}];
  run('state.appUpdates='+JSON.stringify({sources:config.sources,events:[],reviewedObservations:config.reviewedObservations.concat(bad)})+';render()');
- assert.match(node('content').innerHTML,/当前功能图谱/);assert.match(node('content').innerHTML,/Renoise Agent/);assert.doesNotMatch(node('content').innerHTML,/Unverified index|Bad domain/);
+ assert.doesNotMatch(node('content').innerHTML,/Unverified index|Bad domain/);
  assert.equal(run("productChronicleTopics(state.appUpdates,[]).find(t=>t.id==='product-renoise').milestones.length"),0);
  assert.ok(run("productChronicleTopics(state.appUpdates,[]).find(t=>t.id==='product-oiioii').milestones.some(r=>r.date==='2026-06-16'&&r.historicalObservation)"));
  assert.ok(!run("competitorBriefRows(state.appUpdates,[],{},Date.now()).some(r=>r.title.includes('Renoise 插件 1.0.0'))"));
  assert.ok(config.sources.every(s=>!['Pippit','小云雀'].includes(s.vendor)));
- const lifecycle={sources:[{id:'libtv-home',vendor:'LibTV',role:'competitor',type:'product-surface',url:'https://www.liblib.tv/',entries:{a:{featureName:'MAGI-2 模型即将下架',surfaceStage:'lifecycle-notice',claimType:'first-party-product-surface',lastObservedAt:'2026-11-29T01:00:00Z',visibleInLatestRead:true}}}]};
- assert.doesNotMatch(run('productChronicleCurrentMarkup('+JSON.stringify(lifecycle)+',"LibTV")'),/MAGI-2/);
 });
 
 test('video capability comparison resolves exact canonical IDs and retains mode-specific evidence',async()=>{
@@ -1497,8 +1495,8 @@ test('removed minor platforms stay out of history while reviewed evidence guards
  assert.doesNotMatch(JSON.stringify(cfg),/shotlab|updream|dreamina/i);
  for(const id of ['product-shotlab','product-updream','product-dreamina','cursor','zhipu','tencent'])assert.equal(run('currentChronicleTopics().some(t=>t.id==='+JSON.stringify(id)+')'),false);
  const good=cfg.reviewedObservations.find(x=>x.id==='oiioii-2-0-20260616-reviewed');
- const bad={...app,reviewedObservations:[{...good,sourceUrl:'https://www.bilibili.com/video/unrelated/'},{...good,releaseDate:'2026-06-16'}]};
- assert.equal(run('productChronicleTopics('+JSON.stringify(bad)+',[]).find(t=>t.id==="product-oiioii").indexedEvidence.length'),0);
+ const bad={...app,reviewedObservations:[{...good,verificationUrl:good.sourceUrl},{...good,releaseDate:'2026-06-16'}]};
+ assert.equal(run('productChronicleTopics('+JSON.stringify(bad)+',[]).find(t=>t.id==="product-oiioii").milestones.length'),0);
  assert.ok(run('competitorBriefRows(state.appUpdates,[],{},Date.now()).every(r=>r.title!=="MiniMax H3 接入公告")'));
  // The reviewed configuration is persisted on main only after collection;
  // exercise it before deployment, not only with the old committed snapshot.
@@ -2574,6 +2572,59 @@ test('vendor timeline index groups the vendors by one rule and shows the latest 
  assert.deepEqual(groups.map(g=>g[0]),['创作平台','自己有模型的创作平台','模型厂商']);
  assert.ok(groups[0][1].includes('product-renoise'));
  assert.deepEqual(groups[1][1],['product-jimeng','kuaishou','suno']);assert.deepEqual(groups[2][1],['openai','xai','brand-new']);
- assert.match(page,/最近记录 05-03/);assert.match(page,/最近记录 2029-12-31/);assert.doesNotMatch(page,/条历史记录|正在读取|没有匹配|其他厂商/);
+ assert.match(page,/05-03 · 发布 2030-05-03/);assert.match(page,/2029-12-31 · 发布 2029-12-31/);assert.doesNotMatch(page,/条历史记录|正在读取|没有匹配|其他厂商/);
  run("state.query='没有这家'");assert.match(run('topicsPage()'),/没有匹配的厂商/);
+});
+
+const vendorHistory=(now,milestones,versions,extra={})=>{
+ const {run}=setup({now});
+ const models=[{id:'fam',vendor:'快手',name:'Kling',category:'video',versions}];
+ run('state.models='+JSON.stringify(models)+';state.topics='+JSON.stringify([{id:'kuaishou',name:'快手',group:'公司与模型',milestones,...extra}])+';state.appUpdates={}');
+ return {run,rows:JSON.parse(run("JSON.stringify(publishedChronicleRows(currentChronicleTopics().find(t=>t.id==='kuaishou')))"))};
+};
+const officialRow=(date,title,version,name,extra={})=>({date,title,kind:'模型发布',url:'https://kling.ai/'+date+version,autoCollected:true,sourceTier:'official-primary',verificationStatus:'官方一手来源自动收录 · 待复核',modelMentions:[{modelFamilyId:'fam',modelVersionId:version,matchedName:name}],...extra});
+
+test('an official release shows without a second review; guides, reviews and repeats of it do not',()=>{
+ const versions=[{id:'v9p',name:'Kling 9.5 Preview'},{id:'v8',name:'Kling 8.0'},{id:'v7',name:'Kling 7.0'}];
+ const {rows}=vendorHistory('2030-05-20T12:00:00+08:00',[
+  officialRow('2030-05-01','Kling 9.5 Preview is Now Live!','v9p','Kling 9.5 Preview'),
+  officialRow('2030-05-10','Kling 9.5 Preview: A New Era','v9p','Kling 9.5 Preview'),
+  officialRow('2030-04-01','Inside Kling 8.0: A Complete Guide','v8','Kling 8.0'),
+  officialRow('2030-04-02','Kling 7.0 Review','v7','Kling 7.0'),
+  officialRow('2030-04-03','Kling 7.0 is here','v7','Kling 7.0',{sourceTier:'aggregator'})
+ ],versions);
+ assert.deepEqual(rows.map(r=>[r.date,r.title]),[['2030-05-01','Kling 9.5 Preview 发布']]);
+});
+test('one release told twice becomes one row, but a preview and its release stay apart',()=>{
+ const mention=[{modelFamilyId:'fam',modelVersionId:'v8',matchedName:'Kling 8.0'}],ok={verificationStatus:'已核实',modelMentions:mention};
+ const {rows}=vendorHistory('2030-05-20T12:00:00+08:00',[
+  {date:'2030-04-01',title:'快手发布 Kling 8.0',summary:'支持更长镜头。',url:'https://kling.ai/a',...ok},
+  {date:'2030-04-02',title:'Kling 8.0 · 发布',url:'https://kling.ai/b',...ok},
+  {date:'2030-04',title:'Kling 8.0 上线',url:'https://kling.ai/c',...ok},
+  {date:'2030-04-01',title:'Kling 8.0 预览',url:'https://kling.ai/d',...ok}
+ ],[{id:'v8',name:'Kling 8.0'}]);
+ assert.deepEqual(rows.map(r=>r.title),['快手发布 Kling 8.0','Kling 8.0 预览']);
+});
+test('vendor timeline reads as stages with plain notes, and falls back to years without stages',()=>{
+ const rows=[{date:'2030-04-01',title:'Kling 8.0 发布',summary:'Kling 8.0 于 2030-04-01 发布，单次生成 60 秒。该节点应与预览版区分。',url:'https://kling.ai/a',verificationStatus:'已核实'},{date:'2029-01-02',title:'Kling 1.0 发布',url:'https://kling.ai/b',verificationStatus:'已核实'}];
+ const show=extra=>vendorHistory('2030-05-20T12:00:00+08:00',rows,[],extra).run("topicMilestoneMarkup(currentChronicleTopics().find(t=>t.id==='kuaishou'))");
+ const staged=show({stages:[{from:'2029-01',title:'起步'},{from:'2030-02',title:'镜头更长'}]});
+ assert.match(staged,/镜头更长 <small>2030\.02 起[\s\S]*Kling 8\.0[\s\S]*起步 <small>2029\.01 起[\s\S]*Kling 1\.0/);
+ assert.match(staged,/>单次生成 60 秒。</);assert.doesNotMatch(staged,/该节点|2030-04-01 发布/);
+ assert.match(show({}),/2030 年<[\s\S]*2029 年</);
+});
+test('platform history takes checked and first-seen records, says when a date is only first seen, and folds small changes',()=>{
+ const {run}=setup({now:'2030-05-20T12:00:00+08:00'});
+ const app={sources:[{id:'home',vendor:'LibTV',role:'competitor',type:'product-surface',url:'https://www.libtv.com/'}],
+  reviewedObservations:[{sourceId:'home',brand:'LibTV',kind:'产品 / 功能',title:'LibTV 模型竞技场已开放',releaseDate:null,observedOn:'2030-05-10',sourceUrl:'https://www.libtv.com/arena',note:'可以盲选对比视频模型。'},
+   {sourceId:'other',brand:'LibTV',kind:'产品 / 功能',title:'来源对不上',observedOn:'2030-05-10',sourceUrl:'https://www.libtv.com/x',note:'x'}],
+  events:[{sourceId:'home',kind:'new-product-surface',featureName:'SD 9.0',productArea:'首页模型入口',observedAt:'2030-05-12T02:00:00Z'},
+   {sourceId:'home',kind:'new-product-surface',featureName:'模型竞技场入口',productArea:'模型竞技场',observedAt:'2030-05-11T02:00:00Z'},
+   {sourceId:'home',kind:'new-product-surface',featureName:'Seedance 1.0',productArea:'官方模型目录',observedAt:'2030-05-12T02:00:00Z'},
+   {sourceId:'home',kind:'new-product-surface',featureName:'新工具',surfaceStage:'coming-soon',observedAt:'2030-05-12T02:00:00Z'}]};
+ const models=[{id:'sd',vendor:'字节跳动 Seed',versions:[{id:'s9',name:'Seedance 9.0',releaseDate:'2030-05-09'},{id:'s1',name:'Seedance 1.0',releaseDate:'2025-06-11'}]}];
+ run('state.models='+JSON.stringify(models)+';state.appUpdates='+JSON.stringify(app));
+ const html=run("topicMilestoneMarkup(currentChronicleTopics().find(t=>t.id==='product-libtv'))");
+ assert.match(html,/接入 Seedance 9\.0[\s\S]*模型接入 · 首次看到/);assert.match(html,/模型竞技场已开放[\s\S]*可以盲选对比视频模型/);
+ assert.match(html,/1 项小更新[\s\S]*Seedance 1\.0/);assert.doesNotMatch(html,/来源对不上|新工具|竞技场入口/);
 });
