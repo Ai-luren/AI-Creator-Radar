@@ -69,6 +69,7 @@ content.addEventListener('click',function(e){
  b=e.target.closest('[data-practice-category]');if(b){state.practiceCategory=b.dataset.practiceCategory;render();return}
  b=e.target.closest('[data-practice-type]');if(b){state.modelPracticeType=b.dataset.practiceType;render();return}
 
+ b=e.target.closest('[data-brief-day]');if(b){state.briefDay=b.dataset.briefDay;render();return}
  b=e.target.closest('[data-follow]');if(b){state.followBrand=b.dataset.follow;render();return}
  b=e.target.closest('[data-follow-by]');if(b){state.followBy=b.dataset.followBy;render();return}
  b=e.target.closest('[data-release-mode]');if(b){state.releaseMode=b.dataset.releaseMode;render();return}
