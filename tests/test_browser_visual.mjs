@@ -395,7 +395,7 @@ try{
    await page.goto(base+'?view=topics&topic=sandai',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
    assert.equal(await page.locator('.topic-event').filter({has:page.locator('time[datetime="2026-11-24"]')}).filter({hasText:'MAGI-2'}).count(),1);
    await page.goto(base+'?view=topics',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);
-   assert.deepEqual(await page.locator('.topic-card').evaluateAll(els=>els.slice(0,5).map(el=>el.dataset.topic)),['product-higgsfield','product-libtv','product-tapnow','product-oiioii','product-flova']);
+   assert.deepEqual(await page.locator('.topic-card').evaluateAll(els=>els.slice(0,6).map(el=>el.dataset.topic)),['product-higgsfield','product-libtv','product-tapnow','product-oiioii','product-flova','product-renoise']);
    await page.locator('[data-topic="product-higgsfield"]').click();await page.locator('.topic-event').filter({hasText:'MAGI-2'}).first().waitFor();
    await page.locator('[data-topic-cat="integration"]').click();assert.ok(await page.evaluate(()=>document.querySelectorAll('.topic-event').length>0&&Array.from(document.querySelectorAll('.topic-event-kind')).every(el=>el.textContent==='模型接入')));
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));

@@ -1,4 +1,4 @@
-// The site is public, so our own product is shown as 「自家」 with no link to its pages.
+// The site is public, so our own product is shown as 「自家」 with no logo and no link to its pages.
 // Data, filters and search keep the real name; only what is drawn on screen changes.
 // 厂商发展史 is the exception: it is a public timeline and keeps the name and links.
 var ownNamePattern=/@?renoise(?:\.(?:ai|tv))?(?:-?\w+)*/gi;
@@ -23,6 +23,7 @@ function hideOwnName(root){
   var label=ownLinkText(a.textContent);if(!label){a.remove();return}
   var span=document.createElement('span');if(a.children.length)span.append.apply(span,Array.from(a.childNodes));else span.textContent=label;a.replaceWith(span);
  });
+ root.querySelectorAll('img[src*="renoise" i]').forEach(function(img){var box=img.closest('.brand-box'),label=box&&box.querySelector('.brand-fallback');if(label){label.textContent='自家';label.style.visibility='visible'}img.remove()});
  [root].concat(Array.from(root.querySelectorAll('[aria-label],[title],[placeholder],[alt]'))).forEach(function(el){
   ownAttributes.forEach(function(name){var value=el.getAttribute(name);if(value&&/renoise/i.test(value))el.setAttribute(name,ownText(value))});
  });
