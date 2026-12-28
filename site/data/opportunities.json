@@ -2,7 +2,7 @@
  "schema": "opportunities/v2",
  "windowEnd": "2026-12-28",
  "picks": [
-  "feature:code-to-video",
+  "feature:desktop-app",
   "package:musevideo2",
   "model:midjourneyv9"
  ],
@@ -38,9 +38,59 @@
   "feature:code-to-video": {
    "since": "2026-12-27",
    "sig": "page|Higgsfield,LibTV,OiiOii,即梦"
+  },
+  "feature:desktop-app": {
+   "since": "2026-12-28",
+   "sig": "page|Flova,LibTV,OiiOii,即梦"
   }
  },
  "cards": [
+  {
+   "id": "feature:desktop-app",
+   "kind": "feature",
+   "title": "桌面端",
+   "category": "feature",
+   "why": "",
+   "fact": "即梦、LibTV、OiiOii、Flova 都在做，最近一家 12-28",
+   "ours": {
+    "level": "page",
+    "url": "https://renoise.ai/desktop",
+    "text": "有相关页面：Renoise Desktop"
+   },
+   "suggestion": "可考虑：对照这几家，看桌面端还差哪些系统和本地能力",
+   "evidence": [
+    {
+     "brand": "即梦",
+     "title": "即梦全新推出 PC 客户端：面向专业创作者提供电脑端创作工具，新增以下特性",
+     "url": "https://jimeng.jianying.com/tutorials/changelog#release-2026-12-03",
+     "day": "2026-12-03",
+     "observed": false
+    },
+    {
+     "brand": "LibTV",
+     "title": "LibTV 桌面端上线",
+     "url": "https://www.liblib.tv/",
+     "day": "2026-12-03",
+     "observed": true
+    },
+    {
+     "brand": "OiiOii",
+     "title": "OiiOii 桌面端更新到 v0.5",
+     "url": "https://www.oiioii.ai/desktop",
+     "day": "2026-12-25",
+     "observed": false
+    },
+    {
+     "brand": "Flova",
+     "title": "Day 1 🚀 Flova Koda for Desktop is here!",
+     "url": "https://www.youtube.com/watch?v=HUIqmodLbfE",
+     "day": "2026-12-28",
+     "observed": false
+    }
+   ],
+   "day": "2026-12-28",
+   "score": 8
+  },
   {
    "id": "feature:code-to-video",
    "kind": "feature",
@@ -499,5 +549,5 @@
    "score": 7
   }
  ],
- "updatedAt": "2026-12-28T00:18:27Z"
+ "updatedAt": "2026-12-28T06:32:35Z"
 }
