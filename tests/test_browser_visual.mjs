@@ -74,7 +74,7 @@ try{
     assert.equal(await page.locator('.rank-model > .rank-original-link').count(),0,'no mixed provider rows on source-specific arena boards');
     assert.equal(await page.locator('.rank-row-evidence').count(),0);
     assert.equal(await page.locator('.creator-arena-references').count(),1);
-    assert.equal(await page.locator('.ranking-source-tabs [data-rank-source]').count(),2);
+    assert.ok(await page.locator('.ranking-source-tabs [data-rank-source]').count()>=2);
     assert.equal(await page.locator('[data-rank-source="higgsfield"]').getAttribute('aria-pressed'),'true');
     assert.ok(await page.locator('.rank-table:visible tbody tr').count()>0);
     const providerTop=await page.locator('[data-rank-source="higgsfield"]').evaluate(el=>el.getBoundingClientRect().top);
@@ -160,7 +160,7 @@ try{
    assert.match(await page.locator('#rank-oiioii table').innerText(),/材质与光影/);
    assert.equal(await page.locator('#rank-oiioii a').first().getAttribute('href'),'https://www.oiioii.tv/zh/arena');
    await page.locator('[data-rank-view="image"]').click();
-   assert.equal(await rankSources.getByRole('button').count(),2,'only platforms with an image board');
+   assert.equal(await rankSources.getByRole('button').count(),await page.evaluate(()=>2+['libtv','oiioii','tapnow'].filter(k=>(state.arenaBoards[k+'_image']||[]).length).length),'only platforms with an image board');
    assert.equal(await page.locator('#rank-higgsfield table').isVisible(),true);
    await page.reload();await page.locator('#rank-higgsfield table').waitFor();
   });

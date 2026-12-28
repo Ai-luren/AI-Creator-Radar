@@ -94,3 +94,8 @@ assert.match(c.rankingsPage(),/aria-pressed="true" data-rank-source="higgsfield"
 c.state.arenaChoice={higgsfield_llm:1};assert.match(c.rankingsPage(),/<td>1<\/td><td>Model B/);
 c.state.rankSource='main';assert.doesNotMatch(c.rankingsPage(),/rank-higgsfield/);
 assert.equal(c.arenaName('新\nHappy Wan'),'HappyWan');assert.equal(c.arenaName('Magi 2'),'MAGI-2');assert.equal(c.arenaName('MiniMax-H3'),'MiniMax H3');
+
+// Image boards of other platforms appear by themselves once they have been read.
+c.state.rankTab='image';c.state.rankSource='libtv';
+c.state.arenaBoards={higgsfield_image:[{name:'总榜',url:'https://higgsfield.ai/zh/arena?board=image',date:'2026-12-28',cols:['#','模型','评分'],rows:[['1','Model A','1100'],['2','Model B','1000']]}],libtv_image:[{name:'总榜',url:'https://www.libtv.com/arena',date:'2026-12-28',cols:['#','模型','总分'],rows:[['1','Model C','1100'],['2','Model D','1000']]}]};
+{const html=c.rankingsPage();assert.match(html,/aria-pressed="true" data-rank-source="libtv"[^]*LibTV Arena · 图片[^]*<td>Model C/);assert.doesNotMatch(html,/data-rank-source="oiioii"/)}
