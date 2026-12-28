@@ -7,15 +7,15 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "fetchedAt": "2026-12-28T16:17:34+00:00",
-  "etag": "W/\"v1-items-7ba365469986e7b2\"",
+  "fetchedAt": "2026-12-28T17:33:02+00:00",
+  "etag": "W/\"v1-items-2e5988b614b8285f\"",
   "schemaVersion": 1,
   "page": {
-    "count": 88,
+    "count": 83,
     "hasMore": false,
     "nextCursor": null
   },
-  "lastFullSweepAt": "2026-12-28T16:17:34+00:00",
+  "lastFullSweepAt": "2026-12-28T17:33:02+00:00",
   "items": [
     {
       "id": "lsjbf8qslmnhk6ebjnamhxylz",
@@ -2269,135 +2269,7 @@
         "name": "AIHOT",
         "url": "https://aihot.news/items/zv3ee7ttwueua6juq57v040m2"
       }
-    },
-    {
-      "id": "gx6lspo49o9rhcqcr72nmcfh9",
-      "title": "World Labs 发布 Martel：基于 Atlas 微调的持久化 3D 世界生成器",
-      "originalTitle": "Martel: A Persistent 3D World Generator",
-      "summary": "World Labs 发布 Martel，在 Atlas 基础模型上微调，直接在 3D 中生成世界，而非像 Atlas 那样通过视图聚合构建场景。",
-      "source": {
-        "name": "World Labs 官方博客"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/gx6lspo49o9rhcqcr72nmcfh9",
-        "original": "https://worldlabs.ai/blog/martel"
-      },
-      "publishedAt": "2026-12-21T00:00:00.000Z",
-      "discoveredAt": "2026-12-21T17:11:10.180Z",
-      "category": "paper",
-      "score": 65,
-      "selected": true,
-      "reason": "官方详解 Martel 与 Atlas 在视图、体素、代码三种 3D 表征上的取舍，对理解世界模型的生成路径有直接参考价值。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/gx6lspo49o9rhcqcr72nmcfh9"
-      },
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "world-labs-martel",
-          "matchedName": "Martel"
-        }
-      ]
-    },
-    {
-      "id": "eybpokowtl7td795n1c5figlb",
-      "title": "OpenHands 宣布加入 micro1 成为开源智能体团队",
-      "originalTitle": "OpenHands is joining micro1",
-      "summary": "OpenHands 官方宣布加入 micro1，28 名 agentic SDLC 专家连同开源平台和企业客户一并加入，作为其 Open Source Agents 团队。",
-      "source": {
-        "name": "OpenHands 官方博客"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/eybpokowtl7td795n1c5figlb",
-        "original": "https://www.openhands.dev/blog/openhands-joins-micro1"
-      },
-      "publishedAt": "2026-12-21T00:00:00.000Z",
-      "discoveredAt": "2026-12-21T17:11:07.240Z",
-      "category": "industry",
-      "score": 66,
-      "selected": true,
-      "reason": "作者亲自宣布收购安排，明确开源平台不改变、企业版将与 Cortex 整合，读者可据此评估对现有工作流的影响。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/eybpokowtl7td795n1c5figlb"
-      }
-    },
-    {
-      "id": "h5lioaj0l9owt9624glx7zw1y",
-      "title": "Liquid AI 发布 LFM3-DFlash2 草稿模型加速端侧推理",
-      "originalTitle": "LFM3-DFlash2: Hardware-Aware Draft Trees for Edge Devices",
-      "summary": "Liquid AI 发布面向 LFM3-1.7B 和 LFM3-VL-2B 的 DFlash2 草稿模型，已上架 Hugging Face，并按芯片内存与算力比例调整草稿树大小。",
-      "source": {
-        "name": "Liquid AI 模型与工程博客（网页）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/h5lioaj0l9owt9624glx7zw1y",
-        "original": "https://www.liquid.ai/blog/lfm3-dflash2"
-      },
-      "publishedAt": "2026-12-20T16:00:00.000Z",
-      "discoveredAt": "2026-12-21T17:06:02.247Z",
-      "category": "ai-models",
-      "score": 60,
-      "selected": true,
-      "reason": "原文按芯片内存与算力比例设计草稿树并给出实测吞吐，读者可以据此评估边缘设备上投机解码的可迁移做法。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/h5lioaj0l9owt9624glx7zw1y"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "qwen3-tts",
-          "modelVersionId": "1-7b",
-          "matchedName": "1.7B"
-        }
-      ]
-    },
-    {
-      "id": "r50iezqcyhtqy4r7nfkgjoeav",
-      "title": "JFrog 发现 skills.sh 上超 4000 个恶意 agent skills 投放 Windows 信息窃取木马",
-      "originalTitle": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
-      "summary": "JFrog 研究团队披露 skills.sh 目录遭大规模投毒，共发现 5,050 个恶意 skills，其中 3,778 个发布在 33 个免费 surge.sh 站点上，累计约 1.01 亿次可疑安装，攻击者通过伪造安装量把这些 skills 推上 Hot 和 Trending 榜首。",
-      "source": {
-        "name": "Hacker News：AI 热帖"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/r50iezqcyhtqy4r7nfkgjoeav",
-        "original": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
-      },
-      "publishedAt": "2026-12-20T16:00:00.000Z",
-      "discoveredAt": "2026-12-21T16:41:04.056Z",
-      "category": "industry",
-      "score": 86,
-      "selected": true,
-      "reason": "原文逐层拆解了攻击链和检测规则，读者可以据此核查自己是否安装过受影响的 agent skills。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/r50iezqcyhtqy4r7nfkgjoeav"
-      }
-    },
-    {
-      "id": "whi6ys902o1e6z1rbb15foyuz",
-      "title": "OpenRouter 推出 :tee 加密推理，支持 16 个模型防止提供商读取提示词",
-      "originalTitle": "Encrypted inference on OpenRouter: add :tee and your provider can't read your prompts",
-      "summary": "OpenRouter 推出 :tee 加密推理功能，在模型 slug 后加 :tee 或设置 provider.tee: true，请求只会路由到在可信执行环境（TEE）内运行模型的提供商，提供商无法读取提示词和回复。",
-      "source": {
-        "name": "OpenRouter：Announcements（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/whi6ys902o1e6z1rbb15foyuz",
-        "original": "https://openrouter.ai/blog/announcements/tee-encrypted-inference/"
-      },
-      "publishedAt": "2026-12-21T00:00:00.000Z",
-      "discoveredAt": "2026-12-21T16:38:11.477Z",
-      "category": "ai-products",
-      "score": 74,
-      "selected": true,
-      "reason": "原文说明了 :tee 的加密机制、适用边界和 16 个可用模型，还明确了它相对 ZDR 的实际差异。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/whi6ys902o1e6z1rbb15foyuz"
-      }
     }
   ],
-  "itemsValidatedAt": "2026-12-28T16:17:34+00:00"
+  "itemsValidatedAt": "2026-12-28T17:33:02+00:00"
 }
