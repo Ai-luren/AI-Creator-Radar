@@ -23,7 +23,7 @@ function routeQuery(){
  var p=new URLSearchParams();p.set('view',state.view);
  (routeFields[state.view]||[]).forEach(function(k){if(state[k]!=null&&state[k]!==''&&state[k]!==routeDefaults[k])p.set(routeNames[k],String(state[k]))});
  writeCreatorBrand(p);if(state.query)p.set('q',state.query.slice(0,180));if(state.selectedModelId){p.set('model',state.selectedModelId);if(state.selectedVersionId)p.set('version',state.selectedVersionId)}
- return '?'+p.toString().replace('brand=Renoise','brand=own');
+ return '?'+p.toString();
 }
 function currentScroll(){var t=content.querySelector('.model-table-wrap');return {y:window.scrollY||0,tableTop:t?t.scrollTop:0,tableLeft:t?t.scrollLeft:0}}
 function saveRoute(push,extra){if(!window.history||restoringRoute)return;var prior=window.history.state||{},entry=Object.assign({},push?{}:prior,{radar:true,scroll:currentScroll()},extra||{});if(push)window.history.pushState(entry,'',routeQuery());else window.history.replaceState(entry,'',routeQuery()+(window.location.hash||''))}

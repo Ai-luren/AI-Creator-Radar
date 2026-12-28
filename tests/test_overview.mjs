@@ -2407,8 +2407,8 @@ test('brief puts three or more brands doing the same model or feature on one lin
   {sourceId:'h',featureName:'Kling 4.5 Preview',publisherCalendarDay:'2026-12-18',updateType:'model-integration'}]};state.modelReleaseData={};render()`);
  const out=node('content').innerHTML;
  assert.ok(out.indexOf('几家同时在做')<out.indexOf('竞品动态'),'the shared move comes first');
- assert.match(out,/<b>3 家<\/b><span>都上了 Seedance 2\.6：Runway、Higgsfield、TapNow<\/span><small>8 分钟内<\/small>/);
- assert.match(out,/<p>Renoise 12-18 也有<\/p>/);
+ assert.match(out,/<b>3 家<\/b><span>都上了 Seedance 2\.6：Runway、Higgsfield、TapNow；Renoise 也有<\/span><small>8 分钟内<\/small>/);
+ assert.match(out,/<li><(?:a|span)[^>]*>Renoise 12-18 · [^<]*Seedance 2\.6/,'our own entry is in the same list');
  assert.doesNotMatch(out,/都在做动漫工作室/,'two brands may be chance');assert.doesNotMatch(out,/都上了 Kling/);
 });
 
@@ -2540,7 +2540,7 @@ test('Renoise updates sit apart from competitors, and a quiet source is named on
  run('state.appUpdates='+JSON.stringify({sources:[{id:'renoise-plugin-releases',vendor:'Renoise'}],events:[e('renoise-plugin-releases','插件支持新流程','2030-05-19')],sourceAlerts:[{name:'某资讯源',lastSuccessAt:'2030-05-15T02:00:00Z'}]})+';render()');
  const out=node('content').innerHTML;
  assert.match(out,/近两天：竞品 0 · 模型 1 · /);assert.match(out,/来源自检：某资讯源（05-15 起）/);assert.match(out,/<b>Lumo 3<\/b>/);
- const own=out.indexOf('<h2>自家产品');assert.ok(own>out.indexOf('<h2>竞品动态'));assert.match(out.slice(own),/插件支持新流程/);
+ const own=out.indexOf('<h2>Renoise 自己');assert.ok(own>out.indexOf('<h2>竞品动态'));assert.match(out.slice(own),/插件支持新流程/);
  run('state.appUpdates.sourceAlerts=[];render()');assert.doesNotMatch(node('content').innerHTML,/来源自检/);
 });
 
@@ -2558,27 +2558,9 @@ test('prompts page links to every AIHOT prompt and follows the search',()=>{
  run("state.query='没有这样的词'");assert.match(run('promptsPage()'),/没有匹配的提示词/);
 });
 
-test('our own product is shown as 自家 with no link to its pages',async()=>{
- const {run}=setup();const text=s=>run('ownText('+JSON.stringify(s)+')');
- assert.equal(text('只查了 Renoise 官网'),'只查了自家官网');assert.equal(text('Renoise Agent 插件 1.0'),'自家 Agent 插件 1.0');
- assert.equal(text('LibTV、Renoise、@renoiseai、renoise.ai'),'LibTV、自家、自家、自家');assert.equal(text('Higgsfield'),'Higgsfield');
- assert.equal(run("ownLink('https://renoise.ai/x')&&ownLink('https://github.com/renoise-ai/y')"),true);
- assert.equal(run("ownLink('?view=topics&topic=product-renoise')||ownLink('https://example.org/x?q=renoise')"),false);
- assert.equal(run("ownLinkText('证据原文 ↗')+ownLinkText('官方 Mac 入口 ↗')"),'');assert.equal(run("ownLinkText('AI Song Generator ↗')"),'AI Song Generator');
- // The address bar hides the name too, and both the new and the old address open the same page.
- for(const brand of ['own','Renoise']){
-  run('applyRoute('+JSON.stringify('?view=feeds&briefing=competitors&brand='+brand)+')');assert.match(run('routeQuery()'),/brand=own/);
- }
- // The vendor timeline is the one page that keeps the name; the rest of the screen does not.
- const shown=(view,inside)=>run("state.view='"+view+"';ownNameShown({nodeType:1,closest:()=>"+(inside?'({})':'null')+"})");
- assert.equal(shown('topics',true),true);assert.equal(shown('topics',false),false);assert.equal(shown('brief',true),false);
- const page=fs.readFileSync(path.join(root,'site/opportunities.html'),'utf8'),script=page.match(/<script>([\s\S]*)<\/script>/)[1];
- assert.doesNotMatch(page.replace(script,''),/renoise/i);
- const nodes={},rows=[{name:'M1',category:'video',day:'2026-12-15',renoise:{level:'version',title:'M1 | Renoise',url:'https://renoise.ai/models/m1'},competitors:[{brand:'LibTV',day:'2026-12-14',url:'https://lib.example/m1'}]}];
- const ctx={document:{getElementById:id=>nodes[id]||(nodes[id]={innerHTML:'',textContent:'',scrollIntoView(){}})},location:{hash:''},String,Object,Promise,
-  fetch:u=>Promise.resolve({ok:u.includes('renoise-gap'),json:()=>Promise.resolve({schema:'renoise-gap/v1',models:rows,features:[]})})};
- vm.runInNewContext(script,ctx);await new Promise(r=>setTimeout(r,20));
- assert.match(nodes.gap.innerHTML,/M1 \| 自家/);assert.match(nodes.gap.innerHTML,/lib\.example/);assert.doesNotMatch(nodes.gap.innerHTML,/renoise/i);
+test('an address saved while the product name was hidden still opens the same page',()=>{
+ const {run}=setup();
+ for(const brand of ['own','Renoise']){run('applyRoute('+JSON.stringify('?view=feeds&briefing=competitors&brand='+brand)+')');assert.match(run('routeQuery()'),/brand=Renoise/)}
 });
 
 test('vendor timeline index groups the vendors by one rule and shows the latest record',()=>{

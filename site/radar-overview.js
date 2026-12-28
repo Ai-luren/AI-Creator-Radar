@@ -316,7 +316,7 @@ function briefPage(now){
   +briefGapBlock()
   +sceneChanceBlock(t)
   +block('竞品动态',win(cd)+' · 点开看详情',groups,'follow','这几天没有读到竞品官方记录')
-  +(mine.length?block('自家产品','近 7 天',briefList(mine.map(function(y){return briefRow(y,prev,briefGroup(y))}),4)):'')
+  +(mine.length?block('Renoise 自己','近 7 天',briefList(mine.map(function(y){return briefRow(y,prev,briefGroup(y))}),4)):'')
   +block('模型上新',win(md),briefList(models,6),'fresh','关注名单内这几天没有新模型')
   +followedBlock(t)
   +essaysBlock()
@@ -383,5 +383,5 @@ function briefTogether(rows,t,past){
   var l=z.l,a=l[0],b=l[l.length-1],v=Object.keys(z.e.v),m=(Date.parse(b.at)-Date.parse(a.at))/6e4,span=l.some(function(x){return x.observed})?'最近 '+b.day.slice(5):a.day!==b.day?(Date.parse(b.day)-Date.parse(a.day))/864e5+1+' 天内':m>=0&&m<60?Math.max(1,Math.round(m))+' 分钟内':'同一天';
   // Brands that had the feature before this month are named too, so nobody looks missing.
   var had={};if(z.e.feat)(past||[]).forEach(function(x){if(x.brand!=='Renoise'&&!z.e.by[x.brand]&&z.e.feat.test(x.name+' '+(x.t||'')+' '+x.area)&&!(had[x.brand]&&had[x.brand].day<=x.day))had[x.brand]=x});had=Object.keys(had).map(function(b){return briefLink(had[b].url,b+' '+had[b].day)}).join('、');
-  return briefLi(0,l.length+' 家',(z.e.feat?'都在做':'都上了 ')+z.e.name+(v.length?' 系列（含 '+v.join('、')+'）':'')+'：'+l.map(function(x){return x.brand}).join('、'),a.url,span,'<ul>'+l.map(function(x){return '<li>'+briefLink(x.url,x.brand+' '+x.day.slice(5)+(x.observed?' 发现':hm(x)?' '+hm(x):'')+' · '+briefTitle(x))+'</li>'}).join('')+'</ul>'+(had?'<p>更早就有：'+had+'</p>':'')+(z.r?'<p>Renoise '+(z.r.observed?'':z.r.day.slice(5)+' ')+'也有</p>':''))});
+  return briefLi(0,l.length+' 家',(z.e.feat?'都在做':'都上了 ')+z.e.name+(v.length?' 系列（含 '+v.join('、')+'）':'')+'：'+l.map(function(x){return x.brand}).join('、')+(z.r?'；Renoise 也有':''),a.url,span,'<ul>'+l.map(function(x){return '<li>'+briefLink(x.url,x.brand+' '+x.day.slice(5)+(x.observed?' 发现':hm(x)?' '+hm(x):'')+' · '+briefTitle(x))+'</li>'}).join('')+(z.r?'<li>'+briefLink(z.r.url,'Renoise '+(z.r.observed?'':z.r.day.slice(5)+' ')+'· '+briefTitle(z.r))+'</li>':'')+'</ul>'+(had?'<p>更早就有：'+had+'</p>':''))});
 }

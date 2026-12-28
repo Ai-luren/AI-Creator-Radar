@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>差距与机会</title>
+  <title>Renoise 差距与机会</title>
   <style>
     :root{color-scheme:light;--bg:#f5f5f7;--surface:#fff;--ink:#1d1d1f;--muted:#6e6e73;--line:#e3e3e8;--blue:#1764c0;--blue2:#2676df;--soft:#f1f2f4}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
@@ -27,43 +27,42 @@
     .gt{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow-x:auto;margin-bottom:12px}
     table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:10px 14px;border-top:1px solid var(--line)}thead th{border-top:0;color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
     tbody th{font-weight:600;min-width:130px}td a{margin-right:4px}.pill.no{color:#b3261e;border-color:#f0c4c0;background:#fdf3f2}.pill.old{color:#8a5a00;border-color:#ecd9ae;background:#fdf8ec}.br{display:inline-block;margin-right:12px;white-space:nowrap}.offer{margin:0 0 10px}.offer:last-child{margin:0}code{background:var(--soft);border-radius:4px;padding:1px 6px;font-size:13px}#gap details{margin-bottom:12px}#gap summary{padding:4px 0 8px}
-    @media(max-width:600px){.gt thead{display:none}.gt tr{display:block;border-top:1px solid var(--line);padding:10px 14px}.gt tr:first-child{border-top:0}.gt th,.gt td{display:block;border:0;padding:2px 0}#pack td:last-child::before{content:"自家";font-weight:600;display:block;margin-top:6px}main{padding:16px 12px 40px}header{padding:18px}h1{font-size:22px}.cards{grid-template-columns:1fr}}
+    @media(max-width:600px){.gt thead{display:none}.gt tr{display:block;border-top:1px solid var(--line);padding:10px 14px}.gt tr:first-child{border-top:0}.gt th,.gt td{display:block;border:0;padding:2px 0}#pack td:last-child::before{content:"Renoise";font-weight:600;display:block;margin-top:6px}main{padding:16px 12px 40px}header{padding:18px}h1{font-size:22px}.cards{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>差距与机会</h1>
-    <p>每天最多挑 3 个值得看的：发生了什么、自家有没有、一句可考虑的方向。做什么由你定。</p>
+    <h1>Renoise 差距与机会</h1>
+    <p>每天最多挑 3 个值得看的：发生了什么、Renoise 有没有、一句可考虑的方向。做什么由你定。</p>
     <p class="meta" id="meta">加载中…</p>
     <p class="meta"><a href="./index.html?view=fresh">返回模型上新 ↗</a> · <a href="../docs/opportunities.md">生成规则 ↗</a></p>
   </header>
   <section id="picks" aria-label="今日机会"></section>
   <section id="pack" aria-label="模型包装对照"></section>
-  <section id="gap" aria-label="差距表"></section>
+  <section id="gap" aria-label="Renoise 差距表"></section>
   <section id="rest" aria-label="其他机会"></section>
 </main>
 <script>
 (function(){
   var CAT={video:'视频',image:'图片',audio:'音频',music:'音乐',tts:'语音','3d':'3D',feature:'功能'};
   var KIND={gap:['别家有，我们没看到','no'],feature:['多家在做','hook'],package:['竞品做成了现成方案','hook'],early:['刚发布，还没人上','ok']};
-  // Our own product shows as 「自家」 without links, same as creator-own-name.js on the main page.
-  function esc(s){return String(s==null?'':s).replace(/@?renoise(?:\.(?:ai|tv))?(?:-?\w+)*/gi,'自家').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function safe(u){return /^https:\/\//.test(u||'')&&!/renoise/i.test(u)?esc(u):''}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function safe(u){return /^https:\/\//.test(u||'')?esc(u):''}
   function link(x){var u=safe(x.url);var t=esc(x.title||x.url);return u?'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>':t}
   function card(c){
     var k=KIND[c.kind]||KIND.feature,ev=c.evidence||[],o=c.ours||{};
     if(c.kind==='feature'&&o.level==='none')k=['多家在做，我们没看到','no'];
     return '<article><div><h2>'+esc(c.title)+'</h2><div class="meta">'+esc(CAT[c.category]||c.category)+' · <span class="pill '+k[1]+'">'+k[0]+'</span></div></div>'+
       '<div class="row">'+esc(c.fact)+(c.why?'<div class="meta">'+esc(c.why)+'</div>':'')+'</div>'+
-      '<div class="row"><strong>自家</strong>'+(o.url?link({url:o.url,title:o.text}):esc(o.text))+'</div>'+
+      '<div class="row"><strong>Renoise</strong>'+(o.url?link({url:o.url,title:o.text}):esc(o.text))+'</div>'+
       (c.suggestion?'<div class="suggest">'+esc(c.suggestion)+'</div>':'')+
       (ev.length||c.sourceUrl?'<details><summary>看证据</summary><ul>'+ev.map(function(x){return '<li><strong>'+esc(x.brand)+'</strong> '+link(x)+' <span class="meta">'+esc(String(x.day||'').slice(5))+(x.observed?' 发现':'')+'</span></li>'}).join('')+(safe(c.sourceUrl)?'<li>'+link({url:c.sourceUrl,title:'模型官方发布'})+'</li>':'')+'</ul></details>':'')+
     '</article>';
   }
   function gapTable(rows,feat){
     var R={version:['已有','ok'],page:['有相关页面','ok'],family:['有同系列，没看到这一版','old'],none:['没看到','no']};
-    return '<div class="gt"><table><thead><tr><th scope="col">'+(feat?'功能':'模型')+'</th><th scope="col">谁有了</th><th scope="col">自家</th></tr></thead><tbody>'+rows.map(function(m){
+    return '<div class="gt"><table><thead><tr><th scope="col">'+(feat?'功能':'模型')+'</th><th scope="col">谁有了</th><th scope="col">Renoise</th></tr></thead><tbody>'+rows.map(function(m){
       var r=m.renoise||{},p=R[r.level]||R.none,cs=m.competitors||[];
       return '<tr><th scope="row">'+esc(m.name)+(feat?'':'<div class="meta">'+esc(CAT[m.category]||m.category)+' · '+esc(String(m.day||'').slice(5))+' 发布</div>')+'</th><td>'+
         (cs.length?cs.map(function(c){return '<span class="br">'+link({url:c.url,title:c.brand})+'<span class="meta">'+esc(c.day.slice(5))+(c.observed?' 发现':'')+'</span></span>'}).join(''):'<span class="meta">跟踪的竞品里还没看到</span>')+'</td><td><span class="pill '+p[1]+'">'+p[0]+'</span>'+
@@ -86,13 +85,13 @@
       (scene?'':'<div class="meta">模型：'+(r.model==='version'?(safe(r.modelUrl)?link({url:r.modelUrl,title:'已有'}):'已有'):r.model==='family'?'有同系列，没看到这一版':'没看到')+'</div>')+
       '<span class="pill '+p[1]+'">'+p[0]+'</span>'+r.pages.map(function(x){return '<div>'+link(x)+' <span class="meta">'+esc(x.kind)+'</span></div>'}).join('')+'</td></tr>';
   }
-  function packTable(rows,scene){return '<div class="gt"><table><thead><tr><th scope="col">'+(scene?'场景':'模型')+'</th><th scope="col">竞品包装成什么</th><th scope="col">自家</th></tr></thead><tbody>'+rows.map(function(m){return packRow(m,scene)}).join('')+'</tbody></table></div>'}
+  function packTable(rows,scene){return '<div class="gt"><table><thead><tr><th scope="col">'+(scene?'场景':'模型')+'</th><th scope="col">竞品包装成什么</th><th scope="col">Renoise</th></tr></thead><tbody>'+rows.map(function(m){return packRow(m,scene)}).join('')+'</tbody></table></div>'}
   function pack(d){
     var has=function(m){return m.renoise.model==='version'},done=function(m){return m.renoise.packaging==='packaged'},ms=d.models||[];
     var a=ms.filter(function(m){return has(m)&&!done(m)}),b=ms.filter(function(m){return !has(m)}),c=ms.filter(function(m){return has(m)&&done(m)});
     if(!ms.length&&!(d.scenes||[]).length)return;
     document.getElementById('pack').innerHTML='<h2 class="sec">模型包装对照 <span class="meta">同一个模型，竞品怎么讲给用户听，近 30 天</span></h2>'+
-      '<p class="meta">自家一栏看的是官网 '+d.pagesRead+' 个页面（工作室、功能页、指南、博客）的标题、简介和小标题。没看到不代表产品里没有。</p>'+
+      '<p class="meta">Renoise 一栏看的是官网 '+d.pagesRead+' 个页面（工作室、功能页、指南、博客）的标题、简介和小标题。没看到不代表产品里没有。</p>'+
       (a.length?'<h3 class="sec">模型已有，还没看到专门的包装 <span class="meta">'+a.length+' 个，不用再接模型</span></h3>'+packTable(a):'')+
       (b.length?'<h3 class="sec">模型也没看到</h3>'+packTable(b):'')+
       (c.length?'<h3 class="sec">已经在主推</h3>'+packTable(c):'')+
@@ -102,12 +101,12 @@
   function gap(g){
     var no=function(m){return m.renoise.level==='none'||m.renoise.level==='family'},ms=g.models||[],fs=g.features||[];
     var a=ms.filter(function(m){return no(m)&&m.competitors.length}),b=ms.filter(function(m){return no(m)&&!m.competitors.length}),c=ms.filter(function(m){return !no(m)});
-    document.getElementById('gap').innerHTML='<h2 class="sec">差距表 <span class="meta">近 30 天发布的视频、图片、音频和 3D 模型</span></h2>'+
-      '<p class="meta">「没看到」指自家官网模型页和公开插件里没有，不代表产品里一定没有。「发现」是本站首次看到的日期，不是上线日期。</p>'+
-      (a.length?gapTable(a):'<div class="empty">竞品有的新模型，自家都有了。</div>')+
+    document.getElementById('gap').innerHTML='<h2 class="sec">Renoise 差距表 <span class="meta">近 30 天发布的视频、图片、音频和 3D 模型</span></h2>'+
+      '<p class="meta">「没看到」指 Renoise 官网模型页和公开插件里没有，不代表产品里一定没有。「发现」是本站首次看到的日期，不是上线日期。</p>'+
+      (a.length?gapTable(a):'<div class="empty">竞品有的新模型，Renoise 都有了。</div>')+
       (fs.length?'<h2 class="sec">多家在做的功能</h2>'+gapTable(fs,1):'')+
-      (c.length?'<details><summary>自家已有的新模型 '+c.length+' 个</summary>'+gapTable(c)+'</details>':'')+
-      (b.length?'<details><summary>竞品和自家都还没看到的新模型 '+b.length+' 个</summary>'+gapTable(b)+'</details>':'');
+      (c.length?'<details><summary>Renoise 已有的新模型 '+c.length+' 个</summary>'+gapTable(c)+'</details>':'')+
+      (b.length?'<details><summary>竞品和 Renoise 都还没看到的新模型 '+b.length+' 个</summary>'+gapTable(b)+'</details>':'');
   }
   fetch('./data/model-packaging.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){if(d.schema==='model-packaging/v1')pack(d)}).catch(function(){});
   fetch('./data/renoise-gap.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(g){if(g.schema==='renoise-gap/v1')gap(g)}).catch(function(){});
