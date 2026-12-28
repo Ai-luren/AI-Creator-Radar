@@ -1,6 +1,8 @@
 function rankSourceOptions(view){
- var a=[['higgsfield','Higgsfield'],['main','Artificial Analysis'],['libtv','LibTV'],['oiioii','OiiOii']];
- return view==='video'?a.concat([['tapnow','TapNow']]):view==='image'?a:[];// TapNow has no image board yet
+ var a=[['higgsfield','Higgsfield'],['main','Artificial Analysis']];
+ if(view==='video')return a.concat([['libtv','LibTV'],['oiioii','OiiOii'],['tapnow','TapNow']]);
+ if(view==='image')return a;// the other platforms only rank video models
+ return view==='coding'&&((state.arenaBoards||{}).higgsfield_llm||[]).length?[['higgsfield','Higgsfield 代码生视频'],['main','Arena 编程']]:[];
 }
 function rankingSourceNav(view, selected){
  var options=rankSourceOptions(view);
@@ -28,7 +30,9 @@ function selectRankSource(b){
 }
 // Which models lead each scene, read straight from the arena category boards.
 function sceneRankBlock(){var L=typeof sceneLeaders==='function'?sceneLeaders():[];if(!L.length)return '';
- return '<section class="rank-board-nav creator-arena-references" id="rank-scenes"><h2>按场景看谁最强</h2><p>各平台分类榜前三，名次以原榜为准，不跨平台合并。</p>'+L.map(function(x){return '<h3 class="bk">'+esc(x.scene)+'</h3><ul class="bl">'+x.boards.map(function(b){return '<li><b>'+esc(b.brand+' '+b.board)+'</b><span>'+esc(b.top.map(function(m,i){return (i+1)+'. '+m}).join('  '))+'</span></li>'}).join('')+'</ul>'}).join('')+'</section>'}
+ return '<section class="rank-board-nav creator-arena-references" id="rank-scenes"><h2>按场景看谁最强</h2><p>各平台分类榜前三，名次以原榜为准，不跨平台合并。</p><table class="scene-rank"><thead><tr><th scope="col">榜单</th><th scope="col">第 1</th><th scope="col">第 2</th><th scope="col">第 3</th></tr></thead>'+L.map(function(x){var w={};x.boards.forEach(function(b){w[b.top[0]]=(w[b.top[0]]||0)+1});
+  var lead=x.boards.length>1?Object.keys(w).sort(function(a,b){return w[b]-w[a]}).map(function(m){return m+'（'+w[m]+' 个榜）'}).join('、'):'';
+  return '<tbody><tr><th colspan="4" scope="rowgroup">'+esc(x.scene)+(lead?' <small>第 1 名：'+esc(lead)+'</small>':'')+'</th></tr>'+x.boards.map(function(b){return '<tr><td>'+esc(b.brand+' '+b.board)+'</td>'+[0,1,2].map(function(i){return '<td>'+esc(b.top[i]||'—')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>'}).join('')+'</table></section>'}
 // Who leads each overall board; names differ only by spacing between platforms.
 function rankLeadersLine(){var A=state.arenaBoards||{},by={};
  [['higgsfield','Higgsfield'],['libtv','LibTV'],['oiioii','OiiOii'],['tapnow','TapNow']].forEach(function(p){var b=(A[p[0]]||[])[0],r=b&&b.rows.find(function(r){return r[0]==='1'});if(r){var n=arenaName(r[1]),k=rankKey(n);(by[k]=by[k]||{n:n,p:[]}).p.push(p[1])}});
@@ -47,18 +51,14 @@ function rankLead(b,w){var R=b.rows.filter(function(r){return +r[0]}),s=R.slice(
 // Verified public snapshot; ranks and score scales belong to the original Arena.
 function creatorArenaReferences(view,selected){
  selected=selected||'higgsfield';
- if(view==='image'&&selected!=='higgsfield'){
-  var imageProvider=selected==='libtv'?'LibTV':'OiiOii',imageUrl=selected==='libtv'?'https://www.libtv.com/arena':'https://www.oiioii.tv/arena';
-  return '<section id="rank-'+selected+'" class="rank-board-nav creator-arena-references"><h2>'+imageProvider+' Arena · 图片</h2><p>截至 2026-12-18，未找到可核实的官方图片榜快照。本站不展示未经核实的分数或排名。</p><p><a href="'+imageUrl+'" target="_blank" rel="noopener noreferrer">看实时官方原榜 ↗</a></p></section>';
- }
- var brand={higgsfield:'Higgsfield',libtv:'LibTV',oiioii:'OiiOii',tapnow:'TapNow'}[selected],image=view==='image';
- if(!brand||!image&&view!=='video')return '';
- var boards=(state.arenaBoards||{})[selected+(image?'_image':'')]||[],index=image?0:(state.arenaChoice||{})[selected]||0;
- var current=boards[index]||boards[0],rootUrl={higgsfield:'https://higgsfield.ai/arena'+(image?'?board=image':''),oiioii:'https://www.oiioii.tv/arena',libtv:'https://www.libtv.com/arena',tapnow:'https://app.tapnow.ai/home/challenge?section=models'}[selected];
- var start='<section id="rank-'+selected+'" class="rank-board-nav creator-arena-references"><h2>'+brand+' Arena · '+(image?'图片':'视频')+'</h2>';
+ var brand={higgsfield:'Higgsfield',libtv:'LibTV',oiioii:'OiiOii',tapnow:'TapNow'}[selected],image=view==='image',llm=view==='coding',key=selected+(image?'_image':llm?'_llm':'');
+ if(!brand||!image&&!llm&&view!=='video')return '';
+ var boards=(state.arenaBoards||{})[key]||[],index=(state.arenaChoice||{})[key]||0;
+ var current=boards[index]||boards[0],rootUrl={higgsfield:'https://higgsfield.ai/arena'+(image?'?board=image':llm?'?board=llm':''),oiioii:'https://www.oiioii.tv/arena',libtv:'https://www.libtv.com/arena',tapnow:'https://app.tapnow.ai/home/challenge?section=models'}[selected];
+ var start='<section id="rank-'+selected+'" class="rank-board-nav creator-arena-references"><h2>'+brand+' Arena · '+(image?'图片':llm?'代码生视频':'视频')+'</h2>'+(llm?'<p>让各家大模型写代码、渲染成视频，再由用户盲投。想做代码成片，看这张榜选模型。</p>':'');
  if(!current||!current.rows.length)return start+'<p>暂无可读取的榜单快照。<a href="'+rootUrl+'">查看原榜 ↗</a></p></section>';
  var nav=boards.map(function(board,i){
-  return '<button type="button" class="tab '+(current===board?'active':'')+'" data-arena-provider="'+selected+'" data-arena-index="'+i+'" aria-pressed="'+(current===board)+'">'+esc(board.name)+'</button>';
+  return '<button type="button" class="tab '+(current===board?'active':'')+'" data-arena-provider="'+key+'" data-arena-index="'+i+'" aria-pressed="'+(current===board)+'">'+esc(board.name)+'</button>';
  }).join('');
  var metrics='',dims=current.dimensions;
  if(selected==='libtv'&&dims){
@@ -74,27 +74,26 @@ function creatorArenaReferences(view,selected){
  var link=creatorOriginalUrl(current.url)||rootUrl,was=current.dimension?null:rankBefore(current);
  var meta='<p>'+esc(current.date)+' · '+esc(current.name)+' · '+current.rows.length+' 条 · <a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">查看官方原榜 ↗</a></p>';
  var table='<div class="rank-table-wrap" role="region" tabindex="0" aria-label="'+esc(current.name)+'" style="overflow-x:auto">'+(image?'<table class="rank-table rank-table-curated">':'<table class="rank-table" style="width:max-content;min-width:100%;white-space:nowrap">')+'<thead><tr>'+current.cols.map(function(v){return '<th scope="col">'+esc(v)+'</th>'}).join('')+'</tr></thead><tbody>'+current.rows.map(function(row){
-  var m=rankMove(row,was);return '<tr>'+row.map(function(v,i){return '<td>'+esc(String(v))+(i===1&&m?' <small class="rank-move'+(m<0?'">↓'+-m:' up">'+(m>0?'↑'+m:m))+'</small>':'')+'</td>'}).join('')+'</tr>';
+  var m=rankMove(row,was);return '<tr>'+row.map(function(v,i){return '<td>'+esc(i===1?arenaSpelling(v):String(v))+(i===1&&m?' <small class="rank-move'+(m<0?'">↓'+-m:' up">'+(m>0?'↑'+m:m))+'</small>':'')+'</td>'}).join('')+'</tr>';
  }).join('')+'</tbody></table></div>';
- var note=selected==='higgsfield'&&!image?'<p id="rank-blind">— 表示原榜未列名次；校准中表示票数还不够，官方暂未给分。<a href="?view=models&amp;category=video&amp;model=muse-video&amp;version=muse-video-2">Black Swan 已揭晓 · Muse Video 2 ↗</a></p>':'';
+ var note=selected==='higgsfield'&&view==='video'?'<p id="rank-blind">— 表示原榜未列名次；校准中表示票数还不够，官方暂未给分。<a href="?view=models&amp;category=video&amp;model=muse-video&amp;version=muse-video-2">Black Swan 已揭晓 · Muse Video 2 ↗</a></p>':'';
  if(selected==='oiioii')note='<a href="'+rootUrl+'">竞技场首页 ↗</a>';
  return start+(boards.length>1?'<div class="tabs" style="flex-wrap:wrap" role="group" aria-label="分项榜">'+nav+'</div>':'')+metrics+rankLead(current,was)+meta+table+note+'</section>';
 }
 function unifiedRankingsPage(){
  var view=RANKING_VIEWS.some(function(x){return x[0]===state.rankTab})?state.rankTab:'image';state.rankTab=view;
- var rankParent=['music','tts','audio-other'].includes(view)?'music':view,views=[['image','图片'],['video','视频'],['coding','大语言模型'],['music','音频']].map(function(x){return '<button class="tab '+(rankParent===x[0]?'active':'')+'" aria-pressed="'+(rankParent===x[0])+'" data-rank-view="'+x[0]+'">'+x[1]+'</button>'}).join(''),rankSub=rankParent==='music'?'<div class="tabs audio-sub-tabs" role="group" aria-label="音频评测任务">'+[['music','音乐生成'],['tts','语音合成']].map(function(x){return '<button class="tab '+(view===x[0]?'active':'')+'" aria-pressed="'+(view===x[0])+'" data-rank-view="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>':view==='coding'?'<p class="page-desc">当前收录：编程能力原榜，不代表通用语言模型综合能力。</p>':'';
+ var rankParent=['music','tts','audio-other'].includes(view)?'music':view,views=[['image','图片'],['video','视频'],['coding','大语言模型'],['music','音频']].map(function(x){return '<button class="tab '+(rankParent===x[0]?'active':'')+'" aria-pressed="'+(rankParent===x[0])+'" data-rank-view="'+x[0]+'">'+x[1]+'</button>'}).join(''),rankSub=rankParent==='music'?'<div class="tabs audio-sub-tabs" role="group" aria-label="音频评测任务">'+[['music','音乐生成'],['tts','语音合成']].map(function(x){return '<button class="tab '+(view===x[0]?'active':'')+'" aria-pressed="'+(view===x[0])+'" data-rank-view="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>':'',codingNote=view==='coding'?'<p class="page-desc">当前收录：编程能力原榜，不代表通用语言模型综合能力。</p>':'';
  // Keep old deep links readable while all new navigation uses the three provider tabs.
  var fragment=typeof window==='undefined'?'':String(window.location.hash||'');
  var requested=state.rankSource||({'#rank-blind':'higgsfield','#rank-higgsfield':'higgsfield','#rank-libtv':'libtv','#rank-oiioii':'oiioii','#rank-tapnow':'tapnow','#rank-main-source':'main'})[fragment];
- var arenaView=view==='video'||view==='image';
- var selected=arenaView?(requested==='main'?'main':rankSourceOptions(view).some(function(x){return x[0]===requested})?requested:'higgsfield'):'main';
+  var sources=rankSourceOptions(view),arenaView=sources.length>0,selected=!arenaView||requested==='main'?'main':sources.some(function(x){return x[0]===requested})?requested:'higgsfield';
  var category=(state.unifiedRankings.categories||[]).find(function(x){return x.id===view}),videoTasks=[['text-to-video-audio','有声文生视频'],['image-to-video-audio','有声图生视频']],primaryBoards=category&&category.primaryLeaderboards;
  if(view==='video'&&videoTasks.some(function(x){return x[0]===state.rankVideoTask})===false)state.rankVideoTask='text-to-video-audio';
  var taskTabs=view==='video'?'<div class="tabs ranking-task-tabs" aria-label="有声视频任务">'+videoTasks.map(function(x){return '<button class="tab '+(state.rankVideoTask===x[0]?'active':'')+'" aria-pressed="'+(state.rankVideoTask===x[0])+'" data-rank-video-task="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>':'';
  var nav=rankingSourceNav(view,selected),subtitle=arenaView&&selected!=='main'?'各平台自己的榜单':'其他能力评测参考';
- var principle=selected==='main'?'<strong>Artificial Analysis 独立评测</strong><p>保留第三方评测原始口径，不与各平台竞技场分数合并。</p>':'<strong>每个平台单独一张榜，分数不能互相比</strong><p>各家打分方法和投票人数都不同；榜单上写的是读取日期。分数后的 ± 是误差，两个模型的范围重叠时，名次先后不能当真。</p>';
+ var principle=selected==='main'&&view!=='coding'?'<strong>Artificial Analysis 独立评测</strong><p>保留第三方评测原始口径，不与各平台竞技场分数合并。</p>':'<strong>每个平台单独一张榜，分数不能互相比</strong><p>各家打分方法和投票人数都不同；榜单上写的是读取日期。分数后的 ± 是误差，两个模型的范围重叠时，名次先后不能当真。</p>';
  var head=pageHead('模型榜单',subtitle,'实时分数看平台原榜')+
-  '<div class="tabs ranking-view-tabs">'+views+'</div>'+nav+rankSub;
+  '<div class="tabs ranking-view-tabs">'+views+'</div>'+nav+rankSub+(selected==='main'?codingNote:'');
  principle='<div class="rank-board-nav rank-principles">'+principle+'</div>';
  // The chosen platform's board comes first; what every platform shares follows, or switching looks like nothing changed.
  if(arenaView&&selected!=='main')return head+creatorArenaReferences(view,selected)+principle+(view==='video'?rankLeadersLine()+sceneRankBlock():'');

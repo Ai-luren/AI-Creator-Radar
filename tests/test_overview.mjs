@@ -2451,7 +2451,7 @@ test('scene radar: arena category leaders, competitor packaging and the scene vi
   {sourceId:'n',featureName:'数字人工作台',publisherCalendarDay:'2026-12-18',updateType:'product-release'}]};state.modelReleaseData={}`);
  const leaders=JSON.parse(run('JSON.stringify(sceneLeaders())'));
  assert.deepEqual(leaders.map(x=>x.scene),['广告营销'],'a board with only calibrating models has no leaders');
- assert.deepEqual(leaders[0].boards.map(b=>b.top),[['Happy Wan','Seedance 2.5','Muse Video 2'],['Muse Video 2','Happy Wan']]);
+ assert.deepEqual(leaders[0].boards.map(b=>b.top),[['HappyWan','Seedance 2.5','Muse Video 2'],['Muse Video 2','HappyWan']]);
  assert.deepEqual(JSON.parse(run("JSON.stringify(modelScenePlaces('Muse Video 2','广告营销'))")),['Higgsfield 商业广告 #3','Higgsfield 爆款 / 社交内容 #1']);
  run('render()');let out=node('content').innerHTML;
  assert.match(out,/竞品把模型用在哪/);

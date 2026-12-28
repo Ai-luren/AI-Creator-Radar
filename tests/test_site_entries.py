@@ -118,6 +118,17 @@ class AbsorbTest(unittest.TestCase):
         later = [x for x in m.together(once + [new("Santa Video"), new("Audio Remover")]) if x.get("tools")]
         self.assertEqual([x["title"] for x in later], ["官网新增 5 个小工具：Fight Generator 等"])
 
+    def test_new_arena_categories_of_one_day_become_one_item(self):
+        def new(label, day="2026-12-28"):
+            return {"brand": "A", "title": m.ARENA + label, "observedOn": day, "kind": "产品 / 功能", "sourceUrl": "https://a.example/arena"}
+        once = m.together([new("总榜"), new("电影"), new("动画"), new("某个新榜", "2026-12-20")])
+        self.assertEqual([(x["title"], x.get("note")) for x in once],
+                         [("模型竞技场新增 2 个分类：电影 等", "电影、动画"), (m.ARENA + "某个新榜", None)])
+        self.assertEqual(m.together(once), once)
+        later = [x for x in m.together(once + [new("短剧"), new("电影")]) if x.get("categories")]
+        self.assertEqual([x["note"] for x in later], ["电影、动画、短剧"])
+        self.assertFalse(m.published({"brand": "A", "title": m.NEW + "Valentine Photo Prompt"}))
+
     def test_desktop_downloads_are_read_and_existing_ones_are_a_baseline(self):
         menu = [(["下载桌面端"], "/download"), (["Get desktop app"], "/desktop"), (["下载"], "/download/app"), (["桌面端优惠"], "/x")]
         entries = m.clean(menu, "https://a.example/")
