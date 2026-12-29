@@ -379,7 +379,7 @@ function briefNews(t,D){
 }
 // Several brands doing the same thing within a month (the latest this week) read as one line: the same model, or the same kind of feature.
 var briefFeat=[['模型竞技场',/arena|竞技场/i],['动漫 / 漫画工作室',/(anime|animation) studio|(动漫|动画|漫画)工作室/i],['MCP',/\bmcp\b/i],['桌面端',/桌面(端|版|客户端|应用)|PC 客户端|\bdesktop\b/i],['数字人',/数字人|avatar|lip ?sync|对口型/i],['音乐',/音乐|music|歌曲/i],['3D',/\b3D\b|建模|白模/i],['剧本 / 分镜',/剧本|分镜|storyboard/i]],
- briefModelRe=/\b(seedance|kling|muse|happy ?wan|veo|sora|nano ?banana|gpt|mirelo|pixverse|krea|fish audio|seedream|hailuo|vidu|flux|midjourney|suno|magi)(?:[\s-]*(sfx|image|video|prime))?[\s-]*v?([a-z]?\d+(?:\.\d+)?(?![\dk]))?/gi;
+ briefModelRe=/\b(seedance|kling|muse|happy ?wan|veo|sora|nano ?banana|gpt|mirelo|pixverse|krea|fish audio|seedream|hailuo|vidu|flux|midjourney|suno|magi)(?:[\s-]*(sfx|image|video|prime))?[\s-]*v?([a-z]?\d+(?:\.\d+)?(?![\dks]))?/gi;
 function briefModels(s){var m,r=[];briefModelRe.lastIndex=0;while((m=briefModelRe.exec(s)))r.push([(m[1]+(m[3]||'')).toLowerCase().replace(/ /g,''),m[1]+(m[3]?' '+m[3]:''),m[2]||'']);return r}
 function briefTogether(rows,t,past){
  var g={},hm=function(x){return x.at?new Date(Date.parse(x.at)+288e5).toISOString().slice(11,16):''},key=function(x){return x.day+hm(x)},add=function(k,name,x,feat,v){var e=g[k]||(g[k]={name:name,feat:feat,by:{},v:{}}),o=e.by[x.brand];if(v)e.v[v[0].toUpperCase()+v.slice(1).toLowerCase()]=1;if(!o||key(x)<key(o))e.by[x.brand]=x};
@@ -393,5 +393,7 @@ function briefTogether(rows,t,past){
   var l=z.l,a=l[0],b=l[l.length-1],v=Object.keys(z.e.v),m=(Date.parse(b.at)-Date.parse(a.at))/6e4,span=l.some(function(x){return x.observed})?'最近 '+b.day.slice(5):a.day!==b.day?(Date.parse(b.day)-Date.parse(a.day))/864e5+1+' 天内':m>=0&&m<60?Math.max(1,Math.round(m))+' 分钟内':'同一天';
   // Brands that had the feature before this month are named too, so nobody looks missing.
   var had={};if(z.e.feat)(past||[]).forEach(function(x){if(x.brand!=='Renoise'&&!z.e.by[x.brand]&&z.e.feat.test(x.name+' '+(x.t||'')+' '+x.area)&&!(had[x.brand]&&had[x.brand].day<=x.day))had[x.brand]=x});had=Object.keys(had).map(function(b){return briefLink(had[b].url,b+' '+had[b].day)}).join('、');
-  return briefLi(0,l.length+' 家',(z.e.feat?'都在做':'都上了 ')+z.e.name+(v.length?' 系列（含 '+v.join('、')+'）':'')+'：'+l.map(function(x){return x.brand}).join('、')+(z.r?'；Renoise 也有':''),a.url,span,'<ul>'+l.map(function(x){return '<li>'+briefLink(x.url,x.brand+' '+x.day.slice(5)+(x.observed?' 发现':hm(x)?' '+hm(x):'')+' · '+briefTitle(x))+'</li>'}).join('')+(z.r?'<li>'+briefLink(z.r.url,'Renoise '+(z.r.observed?'':z.r.day.slice(5)+' ')+'· '+briefTitle(z.r))+'</li>':'')+'</ul>'+(had?'<p>更早就有：'+had+'</p>':''))});
+  // A release that bundles many things may lead with something else; under a model, name the model.
+  var named=function(x){var s=briefTitle(x);return z.e.feat||briefModels(s).some(function(m){return m[1].split(' ')[0].toLowerCase()===z.e.name.split(' ')[0].toLowerCase()})?s:'接入 '+z.e.name};
+  return briefLi(0,l.length+' 家',(z.e.feat?'都在做':'都上了 ')+z.e.name+(v.length?' 系列（含 '+v.join('、')+'）':'')+'：'+l.map(function(x){return x.brand}).join('、')+(z.r?'；Renoise 也有':''),a.url,span,'<ul>'+l.map(function(x){return '<li>'+briefLink(x.url,x.brand+' '+x.day.slice(5)+(x.observed?' 发现':hm(x)?' '+hm(x):'')+' · '+named(x))+'</li>'}).join('')+(z.r?'<li>'+briefLink(z.r.url,'Renoise '+(z.r.observed?'':z.r.day.slice(5)+' ')+'· '+briefTitle(z.r))+'</li>':'')+'</ul>'+(had?'<p>更早就有：'+had+'</p>':''))});
 }

@@ -205,6 +205,35 @@ class JimengOfficialChangelogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not readable"):
             parsers.parse_product_surface("<p>登录</p>", source)
 
+    def test_editor_changelogs_give_one_dated_linked_row_per_release(self):
+        chatcut = (
+            '<ol><li><a class="x" href="/docs/changelog/2030-01-03-masks"><time datetime="2030-01-03">January 3, 2030</time>'
+            '<div><span>Moving masks, billing fixes, plus Desktop 9.1 (rolling out): warp &amp; bend</span><span>Masks can now move with a face.</span></div></a></li>'
+            '<li><a href="/docs/changelog/2030-01-02-fixes"><time datetime="2030-01-02">January 2, 2030</time><span>Reliability fixes</span></a></li>'
+            '<li><a href="/docs/changelog/latest">Latest</a></li></ol>')
+        descript = (
+            '<div><time dateTime="2030-02-02T17:56:25.492Z">February 2</time><span>New</span>'
+            '<a href="/announcements/voice-swap"><h2>Swap a voice</h2></a><p>Pick another voice for a line.</p><p>How to find it</p><p>Open the menu.</p></div>'
+            '<div><time dateTime="2030-02-01T10:00:00.000Z">February 1</time><span>Fixed</span><a href="/announcements/crash"><h2>Crash on open</h2></a></div>')
+        invideo = (
+            '<a href="/news/scene-split/"><img><div><span>Mar 4, 2030</span><span></span><span>Product Updates</span></div><h2>Introducing Scene Split</h2></a>'
+            '<a href="/news/audit/"><span>Mar 3, 2030</span><span></span><span>Trust &amp; Safety</span><h3>Annual audit</h3></a>')
+        read = lambda page, sid: [(r["publisherCalendarDay"], r["featureName"], r["featureUrl"], r.get("_summaryBody", ""))
+                                  for r in parsers.parse_dated_changelog(page, {"id": sid}).values()]
+        self.assertEqual(read(chatcut, "chatcut-changelog"),
+                         [("2030-01-03", "Moving masks, warp & bend", "https://chatcut.io/docs/changelog/2030-01-03-masks", "Masks can now move with a face.")])
+        self.assertEqual(read(descript, "descript-changelog"),
+                         [("2030-02-02", "Swap a voice", "https://feedback.descript.com/announcements/voice-swap", "Pick another voice for a line.")])
+        self.assertEqual(read(invideo, "invideo-news"), [("2030-03-04", "Introducing Scene Split", "https://invideo.io/news/scene-split/", "")])
+        for sid in parsers.EDITOR_CHANGELOGS:
+            with self.subTest(sid), self.assertRaises(ValueError):
+                parsers.parse_dated_changelog("<h1>Changelog</h1><p>Please sign in</p>", {"id": sid})
+
+    def test_editor_release_keeps_its_identity_when_the_title_is_reworded(self):
+        page = '<a href="/docs/changelog/2030-01-03-masks"><time datetime="2030-01-03">January 3, 2030</time><span>%s</span></a>'
+        key = lambda title: list(parsers.parse_dated_changelog(page % title, {"id": "chatcut-changelog"}))
+        self.assertEqual(key("Moving masks"), key("Moving masks and shapes"))
+
     def test_jimeng_source_is_configured_as_dated_changelog(self):
         import json
         cfg = json.loads((ROOT / "config/app-update-sources.json").read_text())

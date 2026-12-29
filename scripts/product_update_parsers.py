@@ -28,7 +28,11 @@ DATED_CHANGELOGS={"runway-dev-official-log":RUNWAY_DEV_FEED,
                   "jimeng-web-changelog":"https://jimeng.jianying.com/tutorials/changelog",
                   "flova-changelog":"https://www.flova.ai/en/docs/changelog/",
                   "tapnow-changelog":"https://docs.tapnow.ai/en/docs/changelog",
-                  "oiioii-changelog-entry":"https://www.oiioii.ai/zh/changelog"}
+                  "oiioii-changelog-entry":"https://www.oiioii.ai/zh/changelog",
+                  "chatcut-changelog":"https://chatcut.io/docs/changelog",
+                  "descript-changelog":"https://feedback.descript.com/announcements",
+                  "invideo-news":"https://invideo.io/news/"}
+EDITOR_CHANGELOGS={"chatcut-changelog","descript-changelog","invideo-news"}
 PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https://www.libtv.com/",
                   "oiioii-model-directory":"https://www.oiioii.ai/zh/explore/models",
                   "tapnow-agent-docs":"https://docs.tapnow.ai/en/docs/mcp/use-tapnow-in-other-agents",
@@ -929,10 +933,86 @@ def parse_jimeng_changelog(page):
     return dict(sorted(output.items(),key=lambda item:item[1]["publisherCalendarDay"],reverse=True)[:MAX_CHANGELOG_ROWS])
 
 
+def _texts(html):
+    return [t for t in (" ".join(unescape(x).split()) for x in re.split(r"<[^>]+>",html)) if t]
+
+
+# Housekeeping inside a bundled release title; the reader wants what they can now do.
+_CHORES=re.compile(r"\b(?:fix(?:es)?|billing|checkout|reliability|stability|credits? (?:protection|breakdown|ledger)|(?:plan|period) upgrades?|annual plans?)\b",re.I)
+
+
+def bundle_title(title):
+    """A release title that lists many things, without its fixes and version prefix."""
+    parts=[re.sub(r"^(?:and|plus)\s+|^&\s*","",x.strip()) for x in re.split(r",\s+",title)]
+    kept=[x for x in parts if x and not _CHORES.search(x)]
+    text=", ".join(kept)
+    text=re.sub(r"\bDesktop \d+(?:\.\d+)+(?:\s*\([^)]*\))?(?:\s*& Web updates)?:\s*","",text)
+    return text.strip(" ,")
+
+
+def _chatcut_rows(page):
+    for path,day,inner in re.findall(r'<a\b[^>]*href="(/docs/changelog/(\d{4}-\d{2}-\d{2})-[^"?#]+)"[^>]*>(.*?)</a>',page,re.S):
+        texts=_texts(inner)[1:]  # the first text is the printed date
+        if texts:
+            yield day,bundle_title(texts[0]),path,texts[1] if len(texts)>1 else ""
+
+
+def _descript_rows(page):
+    for block in re.split(r"(?=<time\b)",page)[1:]:
+        stamp=re.search(r'<time\b[^>]*datetime="(\d{4}-\d{2}-\d{2})T',block,re.I)
+        head=re.search(r'<a\b[^>]*href="(/announcements/[^"?#]+)"[^>]*>\s*<h2[^>]*>(.*?)</h2>',block,re.S)
+        if not stamp or not head:
+            continue
+        title=" ".join(_texts(head[2]))
+        body=[x for x in _texts(block[head.end():]) if x not in {"New","Improved","Fixed",title}]
+        if "Fixed" in _texts(block[:head.start()]):
+            continue
+        stop=next((i for i,x in enumerate(body) if x.casefold()=="how to find it"),len(body))
+        # A roundup covers dozens of items; only its opening paragraph describes the whole.
+        yield stamp[1],title,head[1]," ".join(body[:1 if re.match(r"release round",title,re.I) else stop])
+
+
+def _invideo_rows(page):
+    for path,inner in re.findall(r'<a\b[^>]*href="(/news/[^"?#]+)"[^>]*>(.*?)</a>',page,re.S):
+        texts=_texts(inner)
+        if len(texts)<3 or texts[1]!="Product Updates":
+            continue
+        try:
+            day=datetime.strptime(texts[0],"%b %d, %Y").date().isoformat()
+        except ValueError:
+            continue
+        yield day,texts[2],path,""
+
+
+def parse_editor_changelog(page,source):
+    """Dated release lists of agent-first video editors: one row per release, linked to its own page."""
+    rows={"chatcut-changelog":_chatcut_rows,"descript-changelog":_descript_rows,"invideo-news":_invideo_rows}[source["id"]]
+    page=re.sub(r"<(script|style|svg|template)\b.*?</\1>","",page,flags=re.S|re.I)
+    output,read={},0
+    for day,title,path,body in rows(page):
+        read+=1
+        try:
+            datetime.strptime(day,"%Y-%m-%d")
+        except ValueError:
+            continue
+        if not 3<=len(title)<=180:
+            continue  # nothing but fixes in this release
+        # The page address outlives wording changes while a release rolls out.
+        output[hashlib.sha256((day+"|"+path).encode()).hexdigest()]={
+            "featureName":title,"updateType":"product-update","productArea":"","publisherLabel":"Changelog","category":"app",
+            "publisherCalendarDay":day,"claimType":"first-party-product-changelog",
+            "featureUrl":urljoin(DATED_CHANGELOGS[source["id"]],path),**summary_body_fields([body])}
+    if not read:
+        raise ValueError("Expected official changelog entries absent")
+    return dict(sorted(output.items(),key=lambda kv:kv[1]["publisherCalendarDay"],reverse=True)[:MAX_CHANGELOG_ROWS])
+
+
 def parse_dated_changelog(page,source):
     """Dated first-party feature headings; keep source dates, not release guesses."""
     if source["id"]=="jimeng-web-changelog":
         return parse_jimeng_changelog(page)
+    if source["id"] in EDITOR_CHANGELOGS:
+        return parse_editor_changelog(page,source)
     parser=ChangelogText()
     parser.feed(page)
     parser.close()
