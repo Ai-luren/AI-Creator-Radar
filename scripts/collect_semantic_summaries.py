@@ -349,7 +349,7 @@ def analysis_candidates(doc,now,reviewed):
     for e in doc.get("events",[]):
         day=str(e.get("publisherCalendarDay") or "")
         brand=brands.get(e.get("sourceId"))
-        if not start<=day<=today.isoformat() or e.get("claimType") not in CLAIMS or brand not in {"Higgsfield","LibTV","TapNow","OiiOii","Flova","ShotLab","Updream"}:
+        if not start<=day<=today.isoformat() or e.get("claimType") not in CLAIMS or brand not in {"Higgsfield","LibTV","TapNow","OiiOii","Flova","ChatCut","Descript","invideo","ShotLab","Updream"}:
             continue
         if e.get("updateType") not in {"product-feature","product-improvement","product-update","product-release","model-integration"}:
             continue

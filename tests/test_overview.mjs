@@ -1431,6 +1431,15 @@ test('a model maker posting about itself is not counted as adopting its own mode
  assert.match(html,/都上了 PixVerse 7：Runway、Flova、LibTV</);assert.match(html,/都上了 Seedance 2\.6：[^<]*PixVerse/);
 });
 
+test('a release bundling several things is listed under a model by that model, and clip length is not a version',()=>{
+ const {run}=setup({query:'',now:'2026-12-22T05:00:00Z'});
+ const row=(brand,name,note='')=>({brand,name,day:'2026-12-20',t:'',area:'',note,url:'https://example.com/'+brand});
+ const html=run('briefTogether('+JSON.stringify([row('Runway','PixVerse V7'),row('LibTV','PixVerse V7'),row('ChatCut','Moving masks, PixVerse V7','新增会跟随的蒙版；接入 PixVerse V7。'),
+  row('Runway','HappyWan'),row('LibTV','HappyWan'),row('ChatCut','HappyWan 45s video generation')])+',Date.now()).join("")');
+ assert.match(html,/ChatCut 12-20 · 接入 PixVerse 7/);assert.doesNotMatch(html,/蒙版/);
+ assert.match(html,/3 家[\s\S]*都上了 HappyWan：/);assert.doesNotMatch(html,/HappyWan 45：/);
+});
+
 test('shared moves keep real dates, name model variants, and leave out look-alikes',()=>{
  const {run}=setup({query:'',now:'2026-12-22T05:00:00Z'});
  const row=(brand,name,day='2026-12-18')=>({brand,name,day,t:'',area:'',note:'',url:'https://example.com/'+brand});

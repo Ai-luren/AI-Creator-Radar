@@ -1,7 +1,7 @@
 // Read-only model and product history projections and pages.
 var chronicleVendorAliases={"anthropic":"anthropic","deepseek":"deepseek","elevenlabs":"elevenlabs","google":"google","google deepmind":"google","meta":"meta","meta superintelligence labs":"meta","midjourney":"midjourney","minimax":"minimax","openai":"openai","pixverse / 爱诗科技":"pixverse","suno":"suno","xai":"xai","字节跳动 seed":"bytedance","字节跳动 seed / 即梦":"bytedance","快手":"kuaishou","kling ai":"kuaishou","昆仑万维":"mureka","智谱 / z.ai":"zhipu","月之暗面 / moonshot ai":"kimi","生数科技":"shengshu","腾讯混元":"tencent","阿里巴巴":"qwen","阿里巴巴通义千问":"qwen","阿里巴巴通义万相":"qwen","alibaba cloud model studio":"qwen","sand.ai":"sandai","cursor":"cursor","anysphere":"cursor"};
 
-var productChronicleIds={Higgsfield:'product-higgsfield',LibTV:'product-libtv',TapNow:'product-tapnow',OiiOii:'product-oiioii',Flova:'product-flova',Renoise:'product-renoise','即梦':'product-jimeng',Gemini:'product-gemini'};
+var productChronicleIds={Higgsfield:'product-higgsfield',LibTV:'product-libtv',TapNow:'product-tapnow',OiiOii:'product-oiioii',Flova:'product-flova',Renoise:'product-renoise',ChatCut:'product-chatcut',Descript:'product-descript',invideo:'product-invideo','即梦':'product-jimeng',Gemini:'product-gemini'};
 var productChronicleCategories=[['all','全部'],['integration','模型接入'],['workflow','Agent / 工作流'],['tools','创作工具'],['delivery','协作 / 交付'],['other','其他重大功能']];
 function chronicleModelTopic(family){
  return chronicleVendorAliases[String(family&&family.vendor||'').trim().toLowerCase()]||null;
@@ -151,7 +151,7 @@ function productChronicleTopics(app,models){
  productChronicleSeen(app,sources,models||[]).forEach(function(x){
   var rows=nodes.get(x.brand)||[];chronicleKeepMove(rows,x);nodes.set(x.brand,rows);
  });
- return trackingBrands.filter(function(brand){return brand!=='Gemini'}).map(function(brand){
+ return Object.keys(productChronicleIds).filter(function(brand){return brand!=='Gemini'}).map(function(brand){
   var own=sources.filter(function(s){return (s.vendor===brand||brand==='即梦'&&s.vendor==='字节跳动'&&/^jimeng/.test(s.id))&&creatorOriginalUrl(s.url)}),url=(own.find(function(s){return /changelog/.test(s.type||'')})||own[0]||{}).url||competitorSites[brand]||'';
   return {id:productChronicleIds[brand],name:brand,group:'创作平台',topicUrl:url,milestones:nodes.get(brand)||[],productBrand:brand};
  });

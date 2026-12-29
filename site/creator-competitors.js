@@ -1,6 +1,6 @@
 // Competitor evidence, product descriptions, adoption tracing and feature matrix.
 // Vendor-first reading projection; no new store or inferred publication.
-var competitorSites={Higgsfield:'https://higgsfield.ai/',LibTV:'https://www.libtv.com/',TapNow:'https://tapnow.ai/',OiiOii:'https://www.oiioii.ai/zh/',Flova:'https://www.flova.ai/',Renoise:'https://renoise.tv/'};
+var competitorSites={Higgsfield:'https://higgsfield.ai/',LibTV:'https://www.libtv.com/',TapNow:'https://tapnow.ai/',OiiOii:'https://www.oiioii.ai/zh/',Flova:'https://www.flova.ai/',ChatCut:'https://chatcut.io/',Descript:'https://www.descript.com/',invideo:'https://invideo.io/',Renoise:'https://renoise.tv/'};
 function productDatedEvent(e){return !!e&&['first-party-product-changelog','first-party-plugin-release','first-party-developer-change'].includes(e.claimType)}
 function productEventProof(e){return e.claimType==='first-party-developer-change'?'官方开发生态合并':e.claimType==='first-party-plugin-release'?(e.publisherLabel==='官方 GitHub Release'?'官方 GitHub Release':'官方插件发布提交'):'官方日志'}
 function arenaLaunchHeadline(title){
