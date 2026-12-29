@@ -1,10 +1,10 @@
 {
  "schema": "opportunities/v2",
- "windowEnd": "2026-12-28",
+ "windowEnd": "2026-12-29",
  "picks": [
   "feature:code-to-video",
   "package:musevideo2",
-  "model:midjourneyv9"
+  "model:flux31image"
  ],
  "history": {
   "model:museimage2": {
@@ -18,6 +18,10 @@
   "model:midjourneyv9": {
    "since": "2026-12-28",
    "sig": "family|OiiOii"
+  },
+  "model:flux31image": {
+   "since": "2026-12-29",
+   "sig": "none|Higgsfield"
   },
   "package:kling45preview": {
    "since": "2026-12-22",
@@ -185,6 +189,58 @@
    "score": 7
   },
   {
+   "id": "package:seedance26",
+   "title": "把 Seedance 2.6 做成场景方案",
+   "category": "video",
+   "why": "",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "如何用 Seedance 2.6 制作影片 Arena Zero",
+     "url": "https://higgsfield.ai/zh/guides/arena-zero",
+     "day": "2026-12-18",
+     "observed": false
+    }
+   ],
+   "sourceUrl": "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh",
+   "kind": "package",
+   "fact": "Higgsfield 已用它做了电影短片方案",
+   "ours": {
+    "level": "version",
+    "text": "模型已有；相关页面：Cinematic Studio",
+    "url": "https://renoise.ai/cinematic-studio"
+   },
+   "suggestion": "可考虑：在 Cinematic Studio 里加一个用 Seedance 2.6 做电影短片的一键方案",
+   "day": "2026-12-18",
+   "score": 6
+  },
+  {
+   "id": "model:flux31image",
+   "title": "FLUX 3.1 Image",
+   "category": "image",
+   "why": "适合电商与媒体行业进行高频次、多参考图的精细化编辑。",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "FLUX 3.1 Image",
+     "url": "https://higgsfield.ai/creator-hub/changelog",
+     "day": "2026-12-03",
+     "observed": false
+    }
+   ],
+   "sourceUrl": "https://bfl.ai/blog/flux-3-1/",
+   "kind": "gap",
+   "ours": {
+    "level": "none",
+    "url": null,
+    "text": "官网和公开插件里没看到"
+   },
+   "day": "2026-12-03",
+   "fact": "Higgsfield 已上线，最早 12-03",
+   "suggestion": "可考虑：接入 FLUX 3.1 Image",
+   "score": 6
+  },
+  {
    "id": "feature:anime-studio",
    "kind": "feature",
    "title": "动漫 / 漫画工作室",
@@ -221,33 +277,7 @@
     }
    ],
    "day": "2026-12-21",
-   "score": 6
-  },
-  {
-   "id": "package:seedance26",
-   "title": "把 Seedance 2.6 做成场景方案",
-   "category": "video",
-   "why": "",
-   "evidence": [
-    {
-     "brand": "Higgsfield",
-     "title": "如何用 Seedance 2.6 制作影片 Arena Zero",
-     "url": "https://higgsfield.ai/zh/guides/arena-zero",
-     "day": "2026-12-18",
-     "observed": false
-    }
-   ],
-   "sourceUrl": "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh",
-   "kind": "package",
-   "fact": "Higgsfield 已用它做了电影短片方案",
-   "ours": {
-    "level": "version",
-    "text": "模型已有；相关页面：Cinematic Studio",
-    "url": "https://renoise.ai/cinematic-studio"
-   },
-   "suggestion": "可考虑：在 Cinematic Studio 里加一个用 Seedance 2.6 做电影短片的一键方案",
-   "day": "2026-12-18",
-   "score": 6
+   "score": 5
   },
   {
    "id": "model:midjourneyv9",
@@ -273,33 +303,33 @@
    "day": "2026-12-14",
    "fact": "OiiOii 已上线，最早 12-14 发现",
    "suggestion": "可考虑：同系列升级到 Midjourney V9",
-   "score": 6
+   "score": 5
   },
   {
-   "id": "model:flux31image",
-   "title": "FLUX 3.1 Image",
-   "category": "image",
-   "why": "适合电商与媒体行业进行高频次、多参考图的精细化编辑。",
+   "id": "model:flux31video",
+   "title": "FLUX 3.1 Video",
+   "category": "video",
+   "why": "适合融合图像与音频参考，进行视频编辑及角色一致性创作。",
    "evidence": [
     {
      "brand": "Higgsfield",
-     "title": "FLUX 3.1 Image",
+     "title": "FLUX 3.1 Video",
      "url": "https://higgsfield.ai/creator-hub/changelog",
-     "day": "2026-12-03",
+     "day": "2026-12-09",
      "observed": false
     }
    ],
-   "sourceUrl": "https://bfl.ai/blog/flux-3-1/",
+   "sourceUrl": "https://bfl.ai/blog/flux-3-1-video",
    "kind": "gap",
    "ours": {
-    "level": "none",
-    "url": null,
-    "text": "官网和公开插件里没看到"
+    "level": "family",
+    "url": "https://github.com/renoise-ai/renoise-plugins-official/blob/main/skills/model-routing/references/video-specialists.md",
+    "text": "有同系列（Flux 3 Video），没看到这一版"
    },
-   "day": "2026-12-03",
-   "fact": "Higgsfield 已上线，最早 12-03",
-   "suggestion": "可考虑：接入 FLUX 3.1 Image",
-   "score": 6
+   "day": "2026-12-09",
+   "fact": "Higgsfield 已上线，最早 12-09",
+   "suggestion": "可考虑：同系列升级到 FLUX 3.1 Video",
+   "score": 5
   },
   {
    "id": "feature:short-drama",
@@ -331,50 +361,6 @@
     }
    ],
    "day": "2026-12-21",
-   "score": 5
-  },
-  {
-   "id": "model:flux31video",
-   "title": "FLUX 3.1 Video",
-   "category": "video",
-   "why": "适合融合图像与音频参考，进行视频编辑及角色一致性创作。",
-   "evidence": [
-    {
-     "brand": "Higgsfield",
-     "title": "FLUX 3.1 Video",
-     "url": "https://higgsfield.ai/creator-hub/changelog",
-     "day": "2026-12-09",
-     "observed": false
-    }
-   ],
-   "sourceUrl": "https://bfl.ai/blog/flux-3-1-video",
-   "kind": "gap",
-   "ours": {
-    "level": "family",
-    "url": "https://github.com/renoise-ai/renoise-plugins-official/blob/main/skills/model-routing/references/video-specialists.md",
-    "text": "有同系列（Flux 3 Video），没看到这一版"
-   },
-   "day": "2026-12-09",
-   "fact": "Higgsfield 已上线，最早 12-09",
-   "suggestion": "可考虑：同系列升级到 FLUX 3.1 Video",
-   "score": 5
-  },
-  {
-   "id": "model:zonos3small",
-   "title": "ZONOS3-Small",
-   "category": "audio",
-   "why": "适合视频配音工作，能通过文字指令精准控制语气、情感和背景音效，并支持多角色声音克隆。",
-   "evidence": [],
-   "sourceUrl": "https://www.zyphra.com/our-work/zonos3-small",
-   "kind": "early",
-   "ours": {
-    "level": "none",
-    "url": null,
-    "text": "官网和公开插件里没看到"
-   },
-   "day": "2026-12-22",
-   "fact": "12-22 发布，跟踪的竞品里还没看到",
-   "suggestion": "可考虑：先试效果，合适就抢先上 ZONOS3-Small",
    "score": 4
   },
   {
@@ -563,5 +549,5 @@
    "score": 7
   }
  ],
- "updatedAt": "2026-12-28T20:33:58Z"
+ "updatedAt": "2026-12-29T00:18:58Z"
 }
