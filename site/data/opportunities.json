@@ -27,13 +27,13 @@
    "since": "2026-12-22",
    "sig": "version|Higgsfield,TapNow"
   },
-  "package:musevideo2": {
-   "since": "2026-12-28",
-   "sig": "version|Higgsfield"
-  },
   "package:nanobanana3": {
    "since": "2026-12-29",
    "sig": "version|Higgsfield,TapNow"
+  },
+  "package:musevideo2": {
+   "since": "2026-12-28",
+   "sig": "version|Higgsfield"
   },
   "feature:model-arena": {
    "since": "2026-12-24",
@@ -42,10 +42,6 @@
   "feature:code-to-video": {
    "since": "2026-12-28",
    "sig": "page|Higgsfield,LibTV,OiiOii,TapNow,即梦"
-  },
-  "feature:desktop-app": {
-   "since": "2026-12-28",
-   "sig": "page|Flova,LibTV,OiiOii,即梦"
   }
  },
  "cards": [
@@ -221,7 +217,7 @@
    "title": "桌面端",
    "category": "feature",
    "why": "",
-   "fact": "即梦、LibTV、OiiOii、Flova 都在做，最近一家 12-28",
+   "fact": "ChatCut、即梦、LibTV、OiiOii、Flova 都在做，最近一家 12-28",
    "ours": {
     "level": "page",
     "url": "https://renoise.ai/desktop",
@@ -229,6 +225,13 @@
    },
    "suggestion": "可考虑：对照这几家，看桌面端还差哪些系统和本地能力",
    "evidence": [
+    {
+     "brand": "ChatCut",
+     "title": "Desktop Analytics, China platform Assisted Publish, Premiere Pro import, more curated effects",
+     "url": "https://chatcut.io/docs/changelog",
+     "day": "2026-12-01",
+     "observed": false
+    },
     {
      "brand": "即梦",
      "title": "即梦全新推出 PC 客户端：面向专业创作者提供电脑端创作工具，新增以下特性",
@@ -286,6 +289,38 @@
    "fact": "Higgsfield 已上线，最早 12-03",
    "suggestion": "可考虑：接入 FLUX 3.1 Image",
    "score": 6
+  },
+  {
+   "id": "feature:agent-mcp",
+   "kind": "feature",
+   "title": "Agent / MCP 接入",
+   "category": "feature",
+   "why": "",
+   "fact": "ChatCut、Higgsfield 都在做，最近一家 12-26",
+   "ours": {
+    "level": "page",
+    "url": "https://renoise.ai/mcp",
+    "text": "有相关页面：Renoise MCP"
+   },
+   "suggestion": "可考虑：把 Renoise 的 MCP 接入放到更显眼的位置",
+   "evidence": [
+    {
+     "brand": "ChatCut",
+     "title": "Seed Audio 1.5, Custom MCP connectors, Pinterest & TikTok Drafts, 13 audio effects, 24 Chinese fonts",
+     "url": "https://chatcut.io/docs/changelog",
+     "day": "2026-12-04",
+     "observed": false
+    },
+    {
+     "brand": "Higgsfield",
+     "title": "Higgsfield MCP 3.0",
+     "url": "https://higgsfield.ai/creator-hub/changelog",
+     "day": "2026-12-26",
+     "observed": false
+    }
+   ],
+   "day": "2026-12-26",
+   "score": 5
   },
   {
    "id": "feature:anime-studio",
@@ -570,5 +605,5 @@
    "score": 7
   }
  ],
- "updatedAt": "2026-12-29T03:04:41Z"
+ "updatedAt": "2026-12-29T07:20:50Z"
 }
