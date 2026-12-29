@@ -1,15 +1,15 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2026-12-29T07:19:53+00:00",
+  "checkedAt": "2026-12-29T07:32:57+00:00",
   "sources": [
     {
       "entries": {},
-      "checkedAt": "2026-12-29T06:33:00+00:00",
-      "lastSuccessAt": "2026-12-29T06:33:00+00:00",
+      "checkedAt": "2026-12-29T07:32:57+00:00",
+      "lastSuccessAt": "2026-12-29T07:32:57+00:00",
       "status": "observed",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-29T07:23:00.630730+00:00",
+      "nextAttemptAt": "2026-12-29T08:22:57.560374+00:00",
       "id": "aiguanchao-featured",
       "name": "AI观潮 · 精选 RSS",
       "vendor": "AI观潮",
@@ -23,8 +23,7 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "skipReason": "interval-cooldown",
-      "deferred": true
+      "deferred": false
     },
     {
       "entries": {
@@ -73,19 +72,6 @@
       ]
     },
     {
-      "id": "chatcut-changelog",
-      "name": "ChatCut · 官方更新日志",
-      "vendor": "ChatCut",
-      "url": "https://chatcut.io/docs/changelog",
-      "links": [
-        {
-          "kind": "官网",
-          "url": "https://chatcut.io/",
-          "access": "Agent 剪辑工具，有网页版、桌面版和 Agent 插件"
-        }
-      ],
-      "type": "dated-changelog",
-      "role": "competitor",
       "entries": {
         "a4e8f10559e7714735c2960f99475d7312fdef45eac95f35e07801baacc754b5": {
           "featureName": "10 new official connectors, Korean UI, Cursor auto-MCP, AI chat & editor upgrades",
@@ -924,24 +910,25 @@
       "lastSuccessAt": "2026-12-29T07:19:53+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-29T07:39:53.382632+00:00"
-    },
-    {
-      "id": "descript-changelog",
-      "name": "Descript · 官方更新公告",
-      "vendor": "Descript",
-      "url": "https://feedback.descript.com/announcements",
+      "nextAttemptAt": "2026-12-29T07:39:53.382632+00:00",
+      "id": "chatcut-changelog",
+      "name": "ChatCut · 官方更新日志",
+      "vendor": "ChatCut",
+      "url": "https://chatcut.io/docs/changelog",
       "links": [
         {
           "kind": "官网",
-          "url": "https://www.descript.com/",
-          "access": "改文字稿就能剪视频"
+          "url": "https://chatcut.io/",
+          "access": "Agent 剪辑工具，有网页版、桌面版和 Agent 插件"
         }
       ],
       "type": "dated-changelog",
       "role": "competitor",
+      "skipReason": "interval-cooldown",
+      "deferred": true
+    },
+    {
       "entries": {
         "28f0b7abc0eba0b2477a7cc467fd67df3c78eace043dfb0a66f9bec8ba6ac71b": {
           "featureName": "Edit Descript projects inside ChatGPT",
@@ -1078,24 +1065,25 @@
       "lastSuccessAt": "2026-12-29T07:19:53+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-29T07:39:53.382632+00:00"
-    },
-    {
-      "id": "invideo-news",
-      "name": "invideo · 官方产品更新",
-      "vendor": "invideo",
-      "url": "https://invideo.io/news/",
+      "nextAttemptAt": "2026-12-29T07:39:53.382632+00:00",
+      "id": "descript-changelog",
+      "name": "Descript · 官方更新公告",
+      "vendor": "Descript",
+      "url": "https://feedback.descript.com/announcements",
       "links": [
         {
           "kind": "官网",
-          "url": "https://invideo.io/",
-          "access": "只收「Product Updates」栏目；更新不勤"
+          "url": "https://www.descript.com/",
+          "access": "改文字稿就能剪视频"
         }
       ],
       "type": "dated-changelog",
       "role": "competitor",
+      "skipReason": "interval-cooldown",
+      "deferred": true
+    },
+    {
       "entries": {
         "a2f407f95dbe6c2c2e7d979f23954ebba87638a116339af68510719e33a72d39": {
           "featureName": "Introducing Agentic Extend in invideo Editor",
@@ -1258,9 +1246,23 @@
       "lastSuccessAt": "2026-12-29T07:19:53+00:00",
       "status": "observed",
       "error": null,
-      "deferred": false,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2026-12-29T07:39:53.382632+00:00"
+      "nextAttemptAt": "2026-12-29T07:39:53.382632+00:00",
+      "id": "invideo-news",
+      "name": "invideo · 官方产品更新",
+      "vendor": "invideo",
+      "url": "https://invideo.io/news/",
+      "links": [
+        {
+          "kind": "官网",
+          "url": "https://invideo.io/",
+          "access": "只收「Product Updates」栏目；更新不勤"
+        }
+      ],
+      "type": "dated-changelog",
+      "role": "competitor",
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -3074,7 +3076,8 @@
       ],
       "type": "dated-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -3954,7 +3957,8 @@
       ],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -3984,7 +3988,8 @@
       "links": [],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -4071,7 +4076,8 @@
       "links": [],
       "type": "apple-store-version",
       "role": "first-party",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -6330,7 +6336,8 @@
       ],
       "type": "higgs-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -6468,7 +6475,8 @@
       "links": [],
       "type": "config-list",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -6892,7 +6900,8 @@
       ],
       "type": "github-feature-merge",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -7595,7 +7604,8 @@
       ],
       "type": "dated-changelog",
       "role": "first-party",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8049,7 +8059,8 @@
       ],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8121,7 +8132,8 @@
       "url": "https://apps.apple.com/cn/app/id6503676563",
       "links": [],
       "type": "apple-store-version",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8386,7 +8398,8 @@
       ],
       "type": "product-surface",
       "role": "first-party",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8485,7 +8498,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -8508,7 +8522,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -8531,7 +8546,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -8554,7 +8570,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8656,7 +8673,8 @@
       ],
       "type": "config-list",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8693,7 +8711,8 @@
       ],
       "type": "config-list",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -8716,7 +8735,8 @@
       ],
       "type": "config-list",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -8739,7 +8759,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -8762,7 +8783,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8816,7 +8838,8 @@
       ],
       "type": "github-plugin-release",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -9239,7 +9262,8 @@
       ],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -9375,7 +9399,8 @@
       "links": [],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -9474,7 +9499,8 @@
       ],
       "type": "dated-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -9871,7 +9897,8 @@
       ],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -9921,7 +9948,8 @@
       ],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -10036,7 +10064,8 @@
       "links": [],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -10628,7 +10657,8 @@
       "links": [],
       "type": "github-tag-release",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -11881,7 +11911,8 @@
       "links": [],
       "type": "dated-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -11933,7 +11964,8 @@
       "links": [],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -11974,7 +12006,8 @@
       "links": [],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -12010,7 +12043,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -12033,7 +12067,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -12974,7 +13009,8 @@
       ],
       "type": "dated-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -13093,7 +13129,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2026-12-29T07:19:53+00:00",
+    "checkedAt": "2026-12-29T07:32:57+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -14081,7 +14117,7 @@
         "nextAttemptAt": "2026-12-29T07:44:53.382632+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -29762,7 +29798,7 @@
   ],
   "summary": {
     "configuredSources": 58,
-    "successfulThisRun": 34,
+    "successfulThisRun": 1,
     "baselineSources": 48,
     "listedModels": 0,
     "reviewedObservations": 61
@@ -29771,28 +29807,27 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 9,
+      "interval-cooldown": 45,
       "navigation-only": 5,
-      "read-failed": 3,
-      "read-success": 34
+      "read-success": 1
     },
-    "attemptedDirectSources": 37,
-    "newObservedRecords": 86,
+    "attemptedDirectSources": 1,
+    "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
-    "newBaselineOrHistoricalRecords": 86,
+    "newBaselineOrHistoricalRecords": 0,
     "policy": "Run-local records, not independent event recall. No baseline, backfill, external report or undated surface counts as a recent dated product change."
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2026-12-29T07:20:44+00:00",
+    "checkedAt": "2026-12-29T07:33:07+00:00",
     "window": "7d",
     "sources": [
       {
         "provider": "AIHOT",
-        "fetchedAt": "2026-12-29T06:32:32+00:00",
-        "itemsValidatedAt": "2026-12-29T06:32:32+00:00",
-        "selectedItems": 60,
+        "fetchedAt": "2026-12-29T07:32:46+00:00",
+        "itemsValidatedAt": "2026-12-29T07:32:46+00:00",
+        "selectedItems": 59,
         "hotTopics": 0,
         "errors": [],
         "stale": false
@@ -29929,7 +29964,7 @@
         "id": "x",
         "label": "X",
         "role": "social",
-        "originalCount": 23,
+        "originalCount": 22,
         "providers": [
           "AIHOT"
         ],
