@@ -1,12 +1,12 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-29T03:36:35+00:00",
+  "checkedAt": "2026-12-29T04:18:03+00:00",
   "aihotService": {
-    "lastAttemptAt": "2026-12-29T03:36:35+00:00",
-    "lastSuccessAt": "2026-12-29T01:47:57+00:00",
-    "error": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
-    "consecutiveFailures": 1,
-    "nextAttemptAt": "2026-12-29T04:06:35.675885+00:00"
+    "lastAttemptAt": "2026-12-29T04:18:03+00:00",
+    "lastSuccessAt": "2026-12-29T04:18:03+00:00",
+    "error": null,
+    "consecutiveFailures": 0,
+    "nextAttemptAt": "2026-12-29T04:48:03.179651+00:00"
   },
   "aipickService": {
     "lastAttemptAt": "2026-12-29T02:18:05+00:00",
@@ -836,7 +836,6 @@
         "modelVersionId": "gpt-6-2-astra"
       },
       "originIds": [
-        "05bd6bf9cb7100643ea5",
         "7a8aa58a56fbf73b88ab",
         "fb5c5c5669c954f00dda"
       ],
@@ -1072,6 +1071,7 @@
         "modelVersionId": "kimi-k3-2-flash"
       },
       "originIds": [
+        "11ea533b9e90dbb23294",
         "16d34c9773911a458d40",
         "26c3b7b13589245ad4e3",
         "9102404ad47dac2720a1",
@@ -2251,12 +2251,12 @@
       "priorityDay": "2026-12-26",
       "repositoryBacked": true,
       "active": true,
-      "aihotLastAttemptAt": "2026-12-29T03:36:35+00:00",
+      "aihotLastAttemptAt": "2026-12-29T04:18:03+00:00",
       "results": [],
       "aihotETag": "W/\"v1-items-a09a4107e4c895c9\"",
-      "aihotLastSuccessAt": "2026-12-28T03:07:34+00:00",
-      "aihotStatus": "index-unavailable",
-      "aihotNextAttemptAt": "2026-12-29T04:06:35.675885+00:00",
+      "aihotLastSuccessAt": "2026-12-29T04:18:03+00:00",
+      "aihotStatus": "unchanged",
+      "aihotNextAttemptAt": "2026-12-30T04:18:03.179651+00:00",
       "aipickLastAttemptAt": "2026-12-28T04:18:37+00:00",
       "aipickETag": "W/\"v1-items-12f0bd7b7f318a06\"",
       "aipickLastSuccessAt": "2026-12-28T04:18:37+00:00",
@@ -2387,9 +2387,9 @@
     "targetStates": {
       "awaiting-search": 13,
       "index-candidates": 4,
-      "index-unavailable": 4,
+      "index-unavailable": 3,
       "no-matching-index-results": 22,
-      "unchanged": 24
+      "unchanged": 25
     },
     "priorityTargetCounts": {
       "latestThreeDays": 3,
@@ -2403,8 +2403,8 @@
     "aipickError": null,
     "aipickPointers": 2,
     "aihotAttemptedThisRun": 1,
-    "aihotLastSuccessAt": "2026-12-29T01:47:57+00:00",
-    "aihotError": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
+    "aihotLastSuccessAt": "2026-12-29T04:18:03+00:00",
+    "aihotError": null,
     "aihotPointers": 3
   },
   "policy": "Search only unresolved observed names. Search hits and index observation times are not release facts, and mirrors are not independent official sources."
