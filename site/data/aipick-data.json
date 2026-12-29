@@ -6,13 +6,36 @@
     "url": "https://aipick.news"
   },
   "window": "7d",
-  "fetchedAt": "2026-12-29T09:32:53+00:00",
-  "checkedAt": "2026-12-29T09:32:53+00:00",
+  "fetchedAt": "2026-12-29T10:17:46+00:00",
+  "checkedAt": "2026-12-29T10:17:46+00:00",
   "etags": {
-    "items": "W/\"v1-items-8ea73463f6065516\"",
-    "hotTopics": "W/\"v1-hot-613a16137f1f412c\""
+    "items": "W/\"v1-items-26157b68fff5c80a\"",
+    "hotTopics": "W/\"v1-hot-12543d04cc9fd9ab\""
   },
   "items": [
+    {
+      "id": "twvevog3m6k7avjh45c8y7chl",
+      "title": "ElevenAgents 如何实现 AI 智能体转接人工",
+      "originalTitle": "How AI agent handoff to human works in ElevenAgents",
+      "summary": "ElevenLabs 介绍 ElevenAgents 的转人工机制，通过 Transfer to number 工具中预设的转接规则决定何时把通话交给人工坐席。暖转接会在接通前向人工坐席提供来电者信息，通话也可连同来电者信息转回 Genesys Cloud、Five9 或 Amazon Connect。文中还给出上线前测试转接和跟踪升级率等指标的做法。",
+      "source": {
+        "name": "ElevenLabs Blog"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/twvevog3m6k7avjh45c8y7chl",
+        "original": "https://elevenlabs.io/blog/ai-human-handoff"
+      },
+      "publishedAt": "2026-12-28T12:00:00.000Z",
+      "discoveredAt": "2026-12-29T09:54:15.979Z",
+      "category": "tip",
+      "score": 68,
+      "selected": true,
+      "reason": "客服主管可用模拟来电演示 ElevenAgents 的转人工规则，再核对转接后客户是否还要重复说明问题。",
+      "attribution": {
+        "name": "AIPick",
+        "url": "https://aipick.news/items/twvevog3m6k7avjh45c8y7chl"
+      }
+    },
     {
       "id": "ipd1nhkjzcb2adcmi2o84fyhu",
       "title": "实测 WPS 灵犀免费体验版把 1,647 字年终草稿做成 10 页 PPT，4 步共扣 76 智点",
@@ -2036,80 +2059,34 @@
         "name": "AIPick",
         "url": "https://aipick.news/items/oalpvodttjlv7ujai48710gt5"
       }
-    },
-    {
-      "id": "wh7411ow6ucvlnzu0eb16oqbj",
-      "title": "Anthropic 说明 Claude Opus 5.6 默认要求数据保留",
-      "originalTitle": "Claude Opus 5.6 and data retention",
-      "summary": "Claude Opus 5.6 默认要求开启数据保留，无论直接通过 Anthropic 还是经云服务商使用。在 Claude API 上，若账号有零数据保留（ZDR）且不符合与 Opus 5.6 配合使用的资格，请求会返回错误，直到开启数据保留。切换前需先确认自己是否具备保留 ZDR 的资格。",
-      "source": {
-        "name": "Claude · 发布说明"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/wh7411ow6ucvlnzu0eb16oqbj",
-        "original": "https://claude.com/changelog/claude-opus-5-6-data-retention"
-      },
-      "publishedAt": "2026-12-21T20:20:30.000Z",
-      "discoveredAt": "2026-12-22T09:50:24.104Z",
-      "category": "ai-products",
-      "score": 65,
-      "selected": true,
-      "reason": "技术负责人可在切换模型前，用测试账号核对 ZDR 资格与请求报错，再决定是否开启数据保留。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/wh7411ow6ucvlnzu0eb16oqbj"
-      }
-    },
-    {
-      "id": "y5gvilbyl1fk307op0fczlyao",
-      "title": "Claude Sonnet 5.6 强制开启思考，thinking.type 设为 between_tools 的请求将报错",
-      "originalTitle": "Thinking is always on in Claude Sonnet 5.6",
-      "summary": "Claude Sonnet 5.6 的思考功能无法关闭，这是相对 Claude Sonnet 5.5 的破坏性变更。将 thinking.type 设为 between_tools 的请求在 Sonnet 5.6 上会返回 400 错误，需在切换前改为 adaptive，由 Claude 自行决定推理量。",
-      "source": {
-        "name": "Claude · 发布说明"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/y5gvilbyl1fk307op0fczlyao",
-        "original": "https://claude.com/changelog/claude-sonnet-5-6-thinking-always-on"
-      },
-      "publishedAt": "2026-12-21T20:20:38.000Z",
-      "discoveredAt": "2026-12-22T09:50:24.034Z",
-      "category": "ai-products",
-      "score": 60,
-      "selected": true,
-      "reason": "工程负责人可对照现有 API 请求，演示把 thinking.type 从 between_tools 改为 adaptive 的迁移步骤，并核对输出 token 计费变化。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/y5gvilbyl1fk307op0fczlyao"
-      }
-    },
-    {
-      "id": "is2dmfe1ctchhcp1m8c1v7ter",
-      "title": "Claude Opus 5.6 与 Claude Sonnet 5.6 的 Structured Outputs 改为 v2，不再保证匹配 schema",
-      "originalTitle": "Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6",
-      "summary": "Claude Opus 5.6 和 Claude Sonnet 5.6 改用 Structured Outputs v2，这是一项破坏性变更，API 不再保证响应匹配你提供的 schema，适用于 JSON 输出和严格工具调用。",
-      "source": {
-        "name": "Claude · 发布说明"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/is2dmfe1ctchhcp1m8c1v7ter",
-        "original": "https://claude.com/changelog/structured-outputs-v2"
-      },
-      "publishedAt": "2026-12-21T20:25:48.000Z",
-      "discoveredAt": "2026-12-22T09:50:23.398Z",
-      "category": "ai-products",
-      "score": 65,
-      "selected": true,
-      "reason": "工程负责人可对照现有 API 调用，演示 Structured Outputs v2 下 JSON 输出与严格工具调用不再保证匹配 schema 时，如何捕获 schema_enforcement_failed 与 Bedrock 的 400 错误。",
-      "attribution": {
-        "name": "AIPick",
-        "url": "https://aipick.news/items/is2dmfe1ctchhcp1m8c1v7ter"
-      }
     }
   ],
   "hotTopics": [
     {
       "rank": 1,
+      "id": "nftf8329b0mcqlrqb4j4u5v1e",
+      "storyPublicId": "fdb4e72c-b932-4f74-b34b-e7b985476e61",
+      "title": "OpenAI为Codex Cloud推出iOS实时预览",
+      "source": {
+        "name": "公众号 · 新智元"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/nftf8329b0mcqlrqb4j4u5v1e",
+        "original": "http://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652753087&idx=2&sn=a9debc510428333bf343bd754e07d556&chksm=f057c9fc2afcd5478f8075e41d0849feb8309d70ddb56652ce712ccd6b3b2f0ddd9b24f3bfc4&scene=126&sessionid=0",
+        "story": "https://aipick.news/story/fdb4e72c-b932-4f74-b34b-e7b985476e61"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "The Decoder",
+        "量子位",
+        "公众号 · 新智元"
+      ],
+      "latestAt": "2026-12-29T09:35:14.000Z"
+    },
+    {
+      "rank": 2,
       "id": "iqj90zhfmwr75ddxihslvk2i8",
       "storyPublicId": "eacff868-7e28-4cb1-9c75-993f3812e6e1",
       "title": "Google DeepMind 为 Gemini 加密码分析护栏并更新禁用政策",
@@ -2134,7 +2111,29 @@
       "latestAt": "2026-12-28T07:05:09.000Z"
     },
     {
-      "rank": 2,
+      "rank": 3,
+      "id": "wdw6uq9pycoda8mkrq2os1wg6",
+      "storyPublicId": "c5100362-706e-4dfc-8b52-9f063944e89d",
+      "title": "Sand.ai 开源 MAGI-2，vLLM-Omni 首日适配",
+      "source": {
+        "name": "vLLM 官方博客"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/wdw6uq9pycoda8mkrq2os1wg6",
+        "original": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+        "story": "https://aipick.news/story/c5100362-706e-4dfc-8b52-9f063944e89d"
+      },
+      "sourceCount": 2,
+      "signalCount": 0,
+      "participantCount": 2,
+      "sourceNames": [
+        "量子位",
+        "vLLM 官方博客"
+      ],
+      "latestAt": "2026-12-29T06:47:36.000Z"
+    },
+    {
+      "rank": 4,
       "id": "bduriz72t70gxebe60mluacv9",
       "storyPublicId": "6f658c71-b339-40fa-8000-fb1c82d2a3a0",
       "title": "Kimi 完成华为昇腾 950DT 适配，算力差距仍受关注",
@@ -2155,7 +2154,28 @@
       "latestAt": "2026-12-28T14:58:23.000Z"
     },
     {
-      "rank": 3,
+      "rank": 5,
+      "id": "k16056ccksk0we5vqtbzpmee5",
+      "storyPublicId": "2640391c-9cde-4d54-aaae-83ec08b8589c",
+      "title": "抖音教程演示豆包接入Excel自动制表",
+      "source": {
+        "name": "抖音 · 办公搜「钉钉AI表格」"
+      },
+      "links": {
+        "aihot": "https://aipick.news/items/k16056ccksk0we5vqtbzpmee5",
+        "original": "https://www.douyin.com/video/7719692925559006074",
+        "story": "https://aipick.news/story/2640391c-9cde-4d54-aaae-83ec08b8589c"
+      },
+      "sourceCount": 3,
+      "signalCount": 0,
+      "participantCount": 3,
+      "sourceNames": [
+        "抖音 · 办公搜「钉钉AI表格」"
+      ],
+      "latestAt": "2026-12-28T13:23:14.000Z"
+    },
+    {
+      "rank": 6,
       "id": "nxmjd7oei8rghhgbnvueavgif",
       "storyPublicId": "f7c27570-897a-4e9f-8213-ea3913cda349",
       "title": "字节发布 Seedance 2.6：即梦首发，实测表现存疑",
@@ -2176,7 +2196,7 @@
       "latestAt": "2026-12-28T10:00:00.000Z"
     },
     {
-      "rank": 4,
+      "rank": 7,
       "id": "cxx66xcsff1vdskg6h8k69jgp",
       "storyPublicId": "fc236f92-c866-4bfa-9ba3-dc227429b28a",
       "title": "Antigravity 再次为所有用户重置 Gemini 额度",
@@ -2197,7 +2217,7 @@
       "latestAt": "2026-12-28T23:48:24.000Z"
     },
     {
-      "rank": 5,
+      "rank": 8,
       "id": "c2weswfmcwiz9soresccdgvpi",
       "storyPublicId": "722f81a1-197f-4928-bbb8-0ba90b7b9128",
       "title": "Anthropic 停用 Claude 设备检测功能并承认移动端含类似代码",
@@ -2219,7 +2239,7 @@
       "latestAt": "2026-12-29T04:32:22.000Z"
     },
     {
-      "rank": 6,
+      "rank": 9,
       "id": "w5n3wf7pa24c4gvestnrbwzqn",
       "storyPublicId": "adfef643-70a6-4596-b93d-4c30d99f92d0",
       "title": "特朗普拒签芯片出口管制法案但任其生效",
@@ -2242,101 +2262,31 @@
       "latestAt": "2026-12-28T15:13:10.000Z"
     },
     {
-      "rank": 7,
-      "id": "g99lkl2toldakirocehvxp17c",
-      "storyPublicId": "16df87e0-9dd2-4b4f-9e10-dd9f17a533d3",
-      "title": "月之暗面发布首款轻量模型 Kimi K3.2 Flash",
-      "source": {
-        "name": "抖音 · 办公搜「Kimi采购比价」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/g99lkl2toldakirocehvxp17c",
-        "original": "https://www.douyin.com/video/7722161077328399659",
-        "story": "https://aipick.news/story/16df87e0-9dd2-4b4f-9e10-dd9f17a533d3"
-      },
-      "sourceCount": 2,
-      "signalCount": 0,
-      "participantCount": 2,
-      "sourceNames": [
-        "抖音 · 办公搜「Kimi采购比价」"
-      ],
-      "latestAt": "2026-12-29T00:42:58.000Z"
-    },
-    {
-      "rank": 8,
-      "id": "yfq23vhg8qpz23v4bbrqipnso",
-      "storyPublicId": "7e09fa99-5aa9-4626-baa9-8b3fb520a839",
-      "title": "OpenAI称AI证明BSD猜想，尚待独立验证",
-      "source": {
-        "name": "公众号 · 新智元"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/yfq23vhg8qpz23v4bbrqipnso",
-        "original": "http://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652750233&idx=1&sn=f52f2550c8bde244cde8519a108e43a3&chksm=f0a51d7378c49d2a00747f5144227b8b513f1dd2c8e15b76a0ab06175fc3ccf747ed8aa931d3&scene=126&sessionid=0",
-        "story": "https://aipick.news/story/7e09fa99-5aa9-4626-baa9-8b3fb520a839"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "公众号 · APPSO",
-        "公众号 · 新智元",
-        "The Decoder"
-      ],
-      "latestAt": "2026-12-28T08:32:44.000Z"
-    },
-    {
-      "rank": 9,
-      "id": "yonx5p27ffkkoz47skps0xa22",
-      "storyPublicId": "d2591809-3dd5-4d13-aa8d-a676e3e6ffcf",
-      "title": "抖音教程称豆包电脑版可连接WPS生成论文初稿",
-      "source": {
-        "name": "抖音 · 办公搜「豆包工作台对账」"
-      },
-      "links": {
-        "aihot": "https://aipick.news/items/yonx5p27ffkkoz47skps0xa22",
-        "original": "https://www.douyin.com/video/7723847758227330024",
-        "story": "https://aipick.news/story/d2591809-3dd5-4d13-aa8d-a676e3e6ffcf"
-      },
-      "sourceCount": 3,
-      "signalCount": 0,
-      "participantCount": 3,
-      "sourceNames": [
-        "抖音 · 办公搜「豆包会议纪要」",
-        "抖音 · 办公搜「豆包工作台对账」"
-      ],
-      "latestAt": "2026-12-27T12:04:49.000Z"
-    },
-    {
       "rank": 10,
-      "id": "bhmhpzk8yh18sgwy51ju8foij",
-      "storyPublicId": "2128613a-6bd5-4618-8ef1-0d382c891ada",
-      "title": "筷子科技发布ViCoBench商业视频模型评测标准",
+      "id": "flrthrg1ujougoocsu2iattot",
+      "storyPublicId": "9fc27cd9-c2e5-4e25-8dab-87601dd073b9",
+      "title": "即梦上线风格实验室，支持训练个人LoRA",
       "source": {
-        "name": "公众号 · 新智元"
+        "name": "抖音 · 话题 #即梦AI"
       },
       "links": {
-        "aihot": "https://aipick.news/items/bhmhpzk8yh18sgwy51ju8foij",
-        "original": "http://mp.weixin.qq.com/s?__biz=MzI3MTA0MTk1MA==&mid=2652752887&idx=1&sn=1c0f23dbca5368b23a56ae24b3212897&chksm=f057ca3a01d4b14a59f7746b56a3a880601f3d7b074f002bb2b64cd5f03a0d5e9e978db71ae9&scene=126&sessionid=0",
-        "story": "https://aipick.news/story/2128613a-6bd5-4618-8ef1-0d382c891ada"
+        "aihot": "https://aipick.news/items/flrthrg1ujougoocsu2iattot",
+        "original": "https://www.douyin.com/video/7724563566333889818",
+        "story": "https://aipick.news/story/9fc27cd9-c2e5-4e25-8dab-87601dd073b9"
       },
       "sourceCount": 2,
       "signalCount": 0,
       "participantCount": 2,
       "sourceNames": [
-        "公众号 · 新智元",
-        "公众号 · APPSO"
+        "抖音 · 话题 #即梦AI"
       ],
-      "latestAt": "2026-12-28T02:30:27.000Z"
+      "latestAt": "2026-12-29T04:59:11.000Z"
     }
   ],
   "requestUrl": "https://aipick.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "lastFullSweepAt": "2026-12-29T08:48:05+00:00",
-  "itemsValidatedAt": "2026-12-29T09:32:53+00:00",
-  "hotTopicsValidatedAt": "2026-12-29T09:32:53+00:00",
-  "unchanged": [
-    "items",
-    "hotTopics"
-  ],
+  "lastFullSweepAt": "2026-12-29T10:17:47+00:00",
+  "itemsValidatedAt": "2026-12-29T10:17:46+00:00",
+  "hotTopicsValidatedAt": "2026-12-29T10:17:46+00:00",
+  "unchanged": [],
   "errors": []
 }
