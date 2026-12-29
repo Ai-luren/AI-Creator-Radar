@@ -2,8 +2,8 @@
  "schema": "opportunities/v2",
  "windowEnd": "2026-12-29",
  "picks": [
+  "package:nanobanana3",
   "feature:code-to-video",
-  "package:musevideo2",
   "model:flux31image"
  ],
  "history": {
@@ -32,8 +32,8 @@
    "sig": "version|Higgsfield"
   },
   "package:nanobanana3": {
-   "since": "2026-12-25",
-   "sig": "version|TapNow"
+   "since": "2026-12-29",
+   "sig": "version|Higgsfield,TapNow"
   },
   "feature:model-arena": {
    "since": "2026-12-24",
@@ -49,6 +49,119 @@
   }
  },
  "cards": [
+  {
+   "id": "package:nanobanana3",
+   "title": "把 Nano Banana 3 做成场景方案",
+   "category": "image",
+   "why": "适合进行精细的对象级图像编辑与自定义风格的视觉创作。",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "如何用 Claude 创建网页游戏",
+     "url": "https://higgsfield.ai/zh/guides/make-games-with-claude-and-higgsfield",
+     "day": "2026-12-29",
+     "observed": false
+    },
+    {
+     "brand": "TapNow",
+     "title": "Banana 3 图片编辑器",
+     "url": "https://app.tapnow.media/home/app-store",
+     "day": "2026-12-22",
+     "observed": true
+    }
+   ],
+   "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
+   "kind": "package",
+   "fact": "Higgsfield、TapNow 已用它做了游戏 3D、图片编辑方案",
+   "ours": {
+    "level": "version",
+    "text": "模型已有；相关页面：AI Photo Editor；没看到游戏 3D页面",
+    "url": "https://renoise.ai/features/ai-photo-editor"
+   },
+   "suggestion": "可考虑：加一个用 Nano Banana 3 做游戏 3D或图片编辑的一键方案",
+   "day": "2026-12-29",
+   "score": 10
+  },
+  {
+   "id": "package:musevideo2",
+   "title": "把 Muse Video 2 做成场景方案",
+   "category": "video",
+   "why": "适合生成和编辑带原生音频的短片，支持延长已有镜头。",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "如何用 Claude 创建网页游戏",
+     "url": "https://higgsfield.ai/zh/guides/make-games-with-claude-and-higgsfield",
+     "day": "2026-12-29",
+     "observed": false
+    },
+    {
+     "brand": "Higgsfield",
+     "title": "用 Muse Video 2 做动漫：官方拆解",
+     "url": "https://higgsfield.ai/@higgsfield.studio/blogs/meta-s-new-ai-video-model-8-animation-tests",
+     "day": "2026-12-17",
+     "observed": false
+    },
+    {
+     "brand": "Higgsfield",
+     "title": "在 Higgsfield 上用 Muse Video 2.0，7 步教你用 AI 智能体制作短片",
+     "url": "https://higgsfield.ai/zh/guides/muse-video-film",
+     "day": "2026-12-16",
+     "observed": false
+    },
+    {
+     "brand": "Higgsfield",
+     "title": "用 Meta Muse Video 2 和 Higgsfield 打造更多爆款广告",
+     "url": "https://higgsfield.ai/zh/guides/meta-video-ads",
+     "day": "2026-12-16",
+     "observed": false
+    }
+   ],
+   "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
+   "kind": "package",
+   "fact": "Higgsfield 已用它做了游戏 3D、动漫、电影短片、广告营销方案",
+   "ours": {
+    "level": "version",
+    "text": "模型已有；相关页面：Anime AI Video Generator、Cinematic Studio、Marketing Studio；没看到游戏 3D页面",
+    "url": "https://renoise.ai/features/ai-anime-video-generator"
+   },
+   "suggestion": "可考虑：加一个用 Muse Video 2 做游戏 3D或动漫的一键方案",
+   "day": "2026-12-29",
+   "score": 9
+  },
+  {
+   "id": "package:seedance26",
+   "title": "把 Seedance 2.6 做成场景方案",
+   "category": "video",
+   "why": "",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "如何用 Claude 创建网页游戏",
+     "url": "https://higgsfield.ai/zh/guides/make-games-with-claude-and-higgsfield",
+     "day": "2026-12-29",
+     "observed": false
+    },
+    {
+     "brand": "Higgsfield",
+     "title": "如何用 Seedance 2.6 制作影片 Arena Zero",
+     "url": "https://higgsfield.ai/zh/guides/arena-zero",
+     "day": "2026-12-18",
+     "observed": false
+    }
+   ],
+   "sourceUrl": "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh",
+   "kind": "package",
+   "fact": "Higgsfield 已用它做了游戏 3D、电影短片方案",
+   "ours": {
+    "level": "version",
+    "text": "模型已有；相关页面：Cinematic Studio；没看到游戏 3D页面",
+    "url": "https://renoise.ai/cinematic-studio"
+   },
+   "suggestion": "可考虑：加一个用 Seedance 2.6 做游戏 3D或电影短片的一键方案",
+   "day": "2026-12-29",
+   "score": 9
+  },
   {
    "id": "feature:code-to-video",
    "kind": "feature",
@@ -147,72 +260,6 @@
    ],
    "day": "2026-12-28",
    "score": 8
-  },
-  {
-   "id": "package:musevideo2",
-   "title": "把 Muse Video 2 做成场景方案",
-   "category": "video",
-   "why": "适合生成和编辑带原生音频的短片，支持延长已有镜头。",
-   "evidence": [
-    {
-     "brand": "Higgsfield",
-     "title": "用 Muse Video 2 做动漫：官方拆解",
-     "url": "https://higgsfield.ai/@higgsfield.studio/blogs/meta-s-new-ai-video-model-8-animation-tests",
-     "day": "2026-12-17",
-     "observed": false
-    },
-    {
-     "brand": "Higgsfield",
-     "title": "在 Higgsfield 上用 Muse Video 2.0，7 步教你用 AI 智能体制作短片",
-     "url": "https://higgsfield.ai/zh/guides/muse-video-film",
-     "day": "2026-12-16",
-     "observed": false
-    },
-    {
-     "brand": "Higgsfield",
-     "title": "用 Meta Muse Video 2 和 Higgsfield 打造更多爆款广告",
-     "url": "https://higgsfield.ai/zh/guides/meta-video-ads",
-     "day": "2026-12-16",
-     "observed": false
-    }
-   ],
-   "sourceUrl": "https://research.meta.ai/blog/muse-video2-and-image2",
-   "kind": "package",
-   "fact": "Higgsfield 已用它做了动漫、电影短片、广告营销方案",
-   "ours": {
-    "level": "version",
-    "text": "模型已有；相关页面：Anime AI Video Generator、Cinematic Studio、Marketing Studio",
-    "url": "https://renoise.ai/features/ai-anime-video-generator"
-   },
-   "suggestion": "可考虑：加一个用 Muse Video 2 做动漫或电影短片的一键方案",
-   "day": "2026-12-17",
-   "score": 7
-  },
-  {
-   "id": "package:seedance26",
-   "title": "把 Seedance 2.6 做成场景方案",
-   "category": "video",
-   "why": "",
-   "evidence": [
-    {
-     "brand": "Higgsfield",
-     "title": "如何用 Seedance 2.6 制作影片 Arena Zero",
-     "url": "https://higgsfield.ai/zh/guides/arena-zero",
-     "day": "2026-12-18",
-     "observed": false
-    }
-   ],
-   "sourceUrl": "https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh",
-   "kind": "package",
-   "fact": "Higgsfield 已用它做了电影短片方案",
-   "ours": {
-    "level": "version",
-    "text": "模型已有；相关页面：Cinematic Studio",
-    "url": "https://renoise.ai/cinematic-studio"
-   },
-   "suggestion": "可考虑：在 Cinematic Studio 里加一个用 Seedance 2.6 做电影短片的一键方案",
-   "day": "2026-12-18",
-   "score": 6
   },
   {
    "id": "model:flux31image",
@@ -497,32 +544,6 @@
    "score": 8
   },
   {
-   "id": "package:nanobanana3",
-   "title": "把 Nano Banana 3 做成场景方案",
-   "category": "image",
-   "why": "适合进行精细的对象级图像编辑与自定义风格的视觉创作。",
-   "evidence": [
-    {
-     "brand": "TapNow",
-     "title": "Banana 3 图片编辑器",
-     "url": "https://app.tapnow.media/home/app-store",
-     "day": "2026-12-22",
-     "observed": true
-    }
-   ],
-   "sourceUrl": "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/",
-   "kind": "package",
-   "fact": "TapNow 已用它做了图片编辑方案",
-   "ours": {
-    "level": "version",
-    "text": "模型已有；相关页面：AI Photo Editor",
-    "url": "https://renoise.ai/features/ai-photo-editor"
-   },
-   "suggestion": "可考虑：在 AI Photo Editor 里加一个用 Nano Banana 3 做图片编辑的一键方案",
-   "day": "2026-12-22",
-   "score": 7
-  },
-  {
    "id": "model:mirelosfx21",
    "title": "Mirelo SFX 2.1",
    "category": "audio",
@@ -549,5 +570,5 @@
    "score": 7
   }
  ],
- "updatedAt": "2026-12-29T00:18:58Z"
+ "updatedAt": "2026-12-29T03:04:41Z"
 }
