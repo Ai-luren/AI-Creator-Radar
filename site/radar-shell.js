@@ -66,7 +66,7 @@ content.addEventListener('click',function(e){
  var b=e.target.closest('[data-view]');if(b){var options={};if(b.dataset.briefingTarget){options.briefingTab=b.dataset.briefingTarget;options.briefingCategory='all'}if(b.dataset.rankTarget){options.rankTab=b.dataset.rankTarget;options.query=''}if(b.dataset.releaseTarget)options.releaseCategory=b.dataset.releaseTarget;if(b.dataset.releaseModeTarget)options.releaseMode=b.dataset.releaseModeTarget;if(b.dataset.releaseWindowTarget)options.releaseWindow=b.dataset.releaseWindowTarget;setView(b.dataset.view,options);return}
  b=e.target.closest('[data-opportunity-tab],[data-opportunity-region],[data-opportunity-category],[data-opportunity-status],[data-program-kind]');if(b){[['opportunityTab','opportunityTab'],['opportunityRegion','opportunityRegion'],['opportunityCategory','opportunityCategory'],['opportunityStatus','opportunityStatus'],['programKind','programKind']].forEach(function(pair){if(b.dataset[pair[0]])state[pair[1]]=b.dataset[pair[0]]});render();return}
  if(copyResearchOrTemplate(e.target))return;
- b=e.target.closest('[data-practice-category]');if(b){state.practiceCategory=b.dataset.practiceCategory;render();return}
+ b=e.target.closest('[data-practice-category]');if(b){state.practiceCategory=b.dataset.practiceCategory;if(state.modelPracticeType==='creators')state.modelPracticeType='all';render();return}
  b=e.target.closest('[data-practice-type]');if(b){state.modelPracticeType=b.dataset.practiceType;render();return}
 
  b=e.target.closest('[data-brief-day]');if(b){state.briefDay=b.dataset.briefDay;render();return}

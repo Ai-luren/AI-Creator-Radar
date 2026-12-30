@@ -2685,3 +2685,18 @@ test('news reported by more outlets and more recently comes first, inside creati
  assert.equal(merged.length,1);assert.equal(merged[0][1],2);
  run('state.view="brief"');assert.match(run('briefPage(Date.now())'),/<small>2 个来源<\/small><\/summary><ul><li>[\s\S]*AIHOT \/ AIPick/);
 });
+
+test('video learning resources have shareable creator follow list and evidence links',async()=>{
+ const {run,node}=setup({query:'?view=practice&type=creators'});await run('loadAllForTests()');
+ const out=node('content').innerHTML;
+ assert.match(out,/data-practice-type="creators"[^>]*>创作者与实战/);
+ assert.match(out,/https:\/\/www\.instagram\.com\/shakhnazar_borboev\//);
+ assert.match(out,/https:\/\/www\.instagram\.com\/paultrillo\//);
+ assert.match(out,/https:\/\/x\.com\/madmadhere\/status\/2098480068423192664/);
+ assert.match(out,/https:\/\/x\.com\/dkundel\/status\/2131522632688291959/);
+ assert.match(out,/https:\/\/x\.com\/OpenAIDevs\/status\/2131537032006762719/);
+ assert.match(out,/近期帖子未直接读取/);
+ assert.doesNotMatch(out,/instagram\.com\/madmadhere/);
+ assert.doesNotMatch(out,/官方教程与工作流 <span>/);
+ run("state.query='paultrillo';render()");assert.match(node('content').innerHTML,/paultrillo/);assert.doesNotMatch(node('content').innerHTML,/shakhnazar_borboev/);
+});
