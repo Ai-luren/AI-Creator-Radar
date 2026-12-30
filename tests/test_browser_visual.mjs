@@ -371,6 +371,10 @@ try{
    assert.equal(await page.getByRole('link',{name:'OpenAI Devs 官方转发 ↗',exact:true}).getAttribute('href'),'https://x.com/OpenAIDevs/status/2131537032006762719');
    assert.equal(await page.getByRole('link',{name:'Instagram 关注 @kaye.creatives ↗',exact:true}).getAttribute('href'),'https://www.instagram.com/kaye.creatives/');
    assert.equal(await page.getByRole('link',{name:'Instagram 关注 @tim.aubakir ↗',exact:true}).getAttribute('href'),'https://www.instagram.com/tim.aubakir/');
+   assert.equal(await page.getByRole('link',{name:'LinkedIn 关注 ↗',exact:true}).getAttribute('href'),'https://www.linkedin.com/in/danielmzhang');
+   assert.equal(await page.getByRole('link',{name:'Instagram 关注 @x_cdrc ↗',exact:true}).getAttribute('href'),'https://www.instagram.com/x_cdrc/');
+   assert.equal(await page.getByRole('link',{name:'Instagram 关注 @allan_raffel ↗',exact:true}).getAttribute('href'),'https://www.instagram.com/allan_raffel/');
+   assert.equal(await page.getByRole('link',{name:'X 关注 @umiga_odayaka ↗',exact:true}).getAttribute('href'),'https://x.com/umiga_odayaka');
    assert.equal(await page.getByRole('link',{name:'相关案例 · 第三方逐镜拆解 ↗',exact:true}).getAttribute('href'),'https://cutsheet.studio/launch-videos/higgsfield-anime-studio-launch-video-2026');
    assert.equal(await page.getByRole('link',{name:'相关案例 · Higgsfield 官方发布片 ↗',exact:true}).getAttribute('href'),'https://www.youtube.com/watch?v=ogegl6S9Kc4');
    assert.equal(await page.getByRole('link',{name:'打开成片拆解案例库 ↗',exact:true}).getAttribute('href'),'https://ai-video-tutorials.vercel.app/');
