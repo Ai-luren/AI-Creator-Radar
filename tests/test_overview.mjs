@@ -2698,6 +2698,12 @@ test('video learning resources have shareable creator follow list and evidence l
  assert.match(out,/higgsfield\.ai\/%40kaye_creatives\/blogs\/claude-opus-5-6-video-editing/);
  assert.match(out,/https:\/\/x\.com\/madmadhere\/status\/2098480068423192664/);
  assert.match(out,/https:\/\/x\.com\/dkundel\/status\/2131522632688291959/);
+ assert.match(out,/https:\/\/ai-video-tutorials\.vercel\.app\/tutorials\/iqrasaifi-minimax-h3-2d-intro/);
+ assert.match(out,/https:\/\/ai-video-tutorials\.vercel\.app\/"[^>]*>打开成片拆解案例库/);
+ assert.match(out,/https:\/\/cutsheet\.studio\/launch-videos\/higgsfield-anime-studio-launch-video-2026/);
+ assert.match(out,/https:\/\/cutsheet\.studio\/launch-videos"[^>]*>打开 Cutsheet 发布片库/);
+ assert.match(out,/https:\/\/cutsheet\.studio\/kinetic-typography-examples/);
+ assert.match(out,/第三方逐镜拆解/);assert.match(out,/不证明标题动画作者/);
  assert.match(out,/https:\/\/x\.com\/OpenAIDevs\/status\/2131537032006762719/);
  assert.match(out,/近期帖子未直接读取/);
  assert.doesNotMatch(out,/instagram\.com\/madmadhere/);
