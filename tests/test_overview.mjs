@@ -15,7 +15,7 @@ function test(...args){if(seen++%parts===part-1)nodeTest(...args)}
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const html=fs.readFileSync(path.join(root,'site/index.html'),'utf8');
-const scriptFiles=Array.from(html.matchAll(/<script src="([a-z0-9-]+\.js)"><\/script>/g),m=>m[1]);
+const scriptFiles=Array.from(html.matchAll(/<script src="([a-z0-9-]+\.js)(?:\?rev=[a-z0-9-]+)?"><\/script>/g),m=>m[1]);
 const activeScripts=scriptFiles.map(name=>fs.readFileSync(path.join(root,'site',name),'utf8'));
 const canonicalFixture=JSON.parse(execFileSync(process.execPath,[path.join(root,'site/radar-canonical-events.js')],{encoding:'utf8'}));
 const runtimeSource=html+'\n'+activeScripts.join('\n');
@@ -1711,7 +1711,7 @@ test('rankings renderer is loaded only when visiting rankings',async()=>{
 test('model research pages use separate loaded scripts and retain shared entry points',()=>{
  const {run}=setup();
  for(const [name,entry] of [['radar-releases.js','recentReleasesPage'],['radar-models.js','modelPage']]){
-  assert.ok(html.includes('<script src="'+name+'"></script>'),name);
+  assert.ok(scriptFiles.includes(name),name);
   assert.equal(run('typeof '+entry),'function',entry);
  }
  assert.equal(run('typeof releaseDetailTarget'),'function');
@@ -1721,7 +1721,7 @@ test('model research pages use separate loaded scripts and retain shared entry p
 test('remaining business modules load their existing public entry points',()=>{
  const {run}=setup();
  for(const [file,entry] of [["radar-overview.js","overviewPage"],["radar-overview.js","feedsPage"],["radar-resources.js","opportunitiesPage"],["radar-resources.js","platformsPage"],["radar-resources.js","modelPracticePage"],["radar-social.js","socialPage"],["creator-competitors.js","competitorBriefPage"],["creator-competitors.js","competitorMatrixPage"],["creator-creative.js","creativeDemandRows"],["creator-innovation.js","innovationPage"],["creator-history.js","topicsPage"],["creator-reading.js","overviewResearchEntry"]]){
-  assert.ok(html.includes('<script src="'+file+'"></script>'),file);
+  assert.ok(scriptFiles.includes(file),file);
   assert.equal(run('typeof '+entry),'function',entry);
  }
 });
@@ -2693,6 +2693,7 @@ test('video learning resources have shareable creator follow list and evidence l
  assert.match(out,/https:\/\/www\.instagram\.com\/shakhnazar_borboev\//);
  assert.match(out,/https:\/\/www\.instagram\.com\/paultrillo\//);
  assert.match(out,/https:\/\/www\.instagram\.com\/kaye\.creatives\//);
+ assert.match(out,/https:\/\/x\.com\/KayeCreatives/);assert.match(out,/https:\/\/x\.com\/PJaccetturo/);assert.match(out,/https:\/\/x\.com\/adilinthewild/);assert.doesNotMatch(out,/instagram\.com\/adilinthewild/);
  assert.match(out,/https:\/\/x\.com\/madmadhere"/);
  assert.match(out,/higgsfield\.ai\/%40kaye_creatives\/blogs\/claude-opus-5-6-video-editing/);
  assert.match(out,/https:\/\/x\.com\/madmadhere\/status\/2098480068423192664/);

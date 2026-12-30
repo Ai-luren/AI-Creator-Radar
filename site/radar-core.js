@@ -95,7 +95,7 @@ function requestData(key,refresh){
  var spec=dataFiles[key],name=spec[0],options={cache:'no-cache'},watched=liveKeys.has(key);
  if(watched)liveAttempts[key]=Date.now();
  if(typeof AbortSignal!=='undefined'&&typeof AbortSignal.timeout==='function')options.signal=AbortSignal.timeout(15000);
- dataRequests[key]=Promise.resolve().then(function(){return fetch(DATA+name+'?schema=1',options)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(x){
+ dataRequests[key]=Promise.resolve().then(function(){return fetch(DATA+name+'?schema=1'+(key==='practice'?'&rev=creator-20261230':''),options)}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(x){
   if(x==null||typeof x!=='object')throw new Error('数据格式无效');
   var body=watched?JSON.stringify(x):null,changed=!watched||body!==liveBodies[key];
   if(changed){spec[1](x);if(watched)liveBodies[key]=body}
