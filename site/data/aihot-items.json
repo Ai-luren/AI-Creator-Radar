@@ -7,16 +7,39 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "fetchedAt": "2026-12-30T14:02:43+00:00",
-  "etag": "W/\"v1-items-70931258b9a183dc\"",
+  "fetchedAt": "2026-12-30T14:49:08+00:00",
+  "etag": "W/\"v1-items-b9658650bb6e1220\"",
   "schemaVersion": 1,
   "page": {
-    "count": 45,
+    "count": 44,
     "hasMore": false,
     "nextCursor": null
   },
-  "lastFullSweepAt": "2026-12-30T14:02:43+00:00",
+  "lastFullSweepAt": "2026-12-30T14:49:08+00:00",
   "items": [
+    {
+      "id": "mzti8kcgslisw4ahi68natth8",
+      "title": "蚂蚁 inclusionAI 发布 LLaDA3.0-Air-Preview 千亿参数视觉语言模型",
+      "originalTitle": "inclusionAI/LLaDA3.0-Air-Preview",
+      "summary": "蚂蚁 inclusionAI 在 HuggingFace 发布 LLaDA3.0-Air-Preview，一个超过 1000 亿参数的视觉语言模型，采用 Self-Spec 自投机解码：用块扩散并行起草 token，再用单次自回归验证，无需独立草稿模型。",
+      "source": {
+        "name": "蚂蚁 inclusionAI：HuggingFace 新模型"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/mzti8kcgslisw4ahi68natth8",
+        "original": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview"
+      },
+      "publishedAt": "2026-12-30T08:16:34.000Z",
+      "discoveredAt": "2026-12-30T14:19:09.123Z",
+      "category": "ai-models",
+      "score": 65,
+      "selected": true,
+      "reason": "官方模型卡给出完整的架构说明、19 项基准分数和 Self-Spec 加速数据，便于评估该扩散加自回归混合解码的实际收益。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/mzti8kcgslisw4ahi68natth8"
+      }
+    },
     {
       "id": "dmub2pe8xi0jtxy9uv42oj3ko",
       "title": "Qwen-Image-3.5 在 Artificial Analysis 图像编辑榜单升至第 5",
@@ -1116,66 +1139,7 @@
           "matchedName": "GLM-5.4"
         }
       ]
-    },
-    {
-      "id": "dzwow1qz8ndym8spncyee3lek",
-      "title": "SemiAnalysis 分析美国国会通过 S. 6088 出口管制法案及其对半导体供应链的影响",
-      "originalTitle": null,
-      "summary": "SemiAnalysis 分析美国国会 12 月通过的出口管制一揽子法案 S. 6088：参议院 12 月 20 日以一致同意方式通过，众议院 12 月 21 日以 331-0 通过，内容包括 MATCH、BLADE、Super RASA、AI OVERWATCH、Chip Security Act，以及将 ECRA 民事罚款上限提高至交易额的 4 倍（约 1600 万美元）。文章拆解了 MATCH 对浸没式 DUV 光刻机出口与售后服务的许可要求、中国现有 343 台 DUVi 设备的存量与备件囤积情况、上海爱晟纳等本土光刻机进展，以及 BLADE 针对模型蒸馏与 token 转售的审查机制、Super RASA 对远程访问算力集群的追溯性合规要求、12 月 18 日 BIS 新增 47 家实体清单企业等动态，并评估其对晶圆制造设备厂商、东南亚 GPU 云集群与 AI 模型生态的影响。",
-      "source": {
-        "name": "SemiAnalysis"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/dzwow1qz8ndym8spncyee3lek",
-        "original": "https://newsletter.semianalysis.com/p/congress-is-sleepwalking-into-war"
-      },
-      "publishedAt": "2026-12-23T14:03:11.000Z",
-      "discoveredAt": "2026-12-23T14:22:19.778Z",
-      "category": "opinion",
-      "score": 87,
-      "selected": true,
-      "reason": "原文含“对华战争”“情报战”等政治对抗与冲突假设及涉华政治旁支表述，降级为仅展示合规中文标题与摘要，隐藏外文原文与全文。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/dzwow1qz8ndym8spncyee3lek"
-      }
-    },
-    {
-      "id": "ikgrgqfmkn76d9l8eig8io1cj",
-      "title": "vLLM 实现对 GLM-5.4 的 Day-0 支持，覆盖 754B MoE 与 1M 上下文",
-      "originalTitle": "GLM-5.4 on vLLM: Day-0 Support for Large Looped Model",
-      "summary": "vLLM 官方宣布 Day-0 支持 Z.ai 的多模态 MoE 模型 GLM-5.4，该模型总参数 754B、每 token 激活约 32B、上下文 1M，解码器中段 28 层循环执行两次，每 token 实际经过 106 层计算。",
-      "source": {
-        "name": "vLLM 官方博客（RSS）"
-      },
-      "links": {
-        "aihot": "https://aihot.news/items/ikgrgqfmkn76d9l8eig8io1cj",
-        "original": "https://vllm.ai/blog/2026-12-23-glm54-day0"
-      },
-      "publishedAt": "2026-12-23T00:00:00.000Z",
-      "discoveredAt": "2026-12-23T14:04:11.091Z",
-      "category": "ai-products",
-      "score": 74,
-      "selected": true,
-      "reason": "vLLM 官方详解对 GLM-5.4 循环解码器的 Day-0 支持方案与 GB300 实测吞吐，部署者可据此评估长上下文智能体场景的可用性。",
-      "attribution": {
-        "name": "AIHOT",
-        "url": "https://aihot.news/items/ikgrgqfmkn76d9l8eig8io1cj"
-      },
-      "modelMentions": [
-        {
-          "modelFamilyId": "glm",
-          "modelVersionId": "5-4",
-          "matchedName": "GLM-5.4"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "glm",
-          "matchedName": "GLM-5.4"
-        }
-      ]
     }
   ],
-  "itemsValidatedAt": "2026-12-30T14:02:43+00:00"
+  "itemsValidatedAt": "2026-12-30T14:49:08+00:00"
 }
