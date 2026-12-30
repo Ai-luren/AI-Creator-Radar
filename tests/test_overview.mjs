@@ -2692,6 +2692,9 @@ test('video learning resources have shareable creator follow list and evidence l
  assert.match(out,/data-practice-type="creators"[^>]*>创作者与实战/);
  assert.match(out,/https:\/\/www\.instagram\.com\/shakhnazar_borboev\//);
  assert.match(out,/https:\/\/www\.instagram\.com\/paultrillo\//);
+ assert.match(out,/https:\/\/www\.instagram\.com\/kaye\.creatives\//);
+ assert.match(out,/https:\/\/x\.com\/madmadhere"/);
+ assert.match(out,/higgsfield\.ai\/%40kaye_creatives\/blogs\/claude-opus-5-6-video-editing/);
  assert.match(out,/https:\/\/x\.com\/madmadhere\/status\/2098480068423192664/);
  assert.match(out,/https:\/\/x\.com\/dkundel\/status\/2131522632688291959/);
  assert.match(out,/https:\/\/x\.com\/OpenAIDevs\/status\/2131537032006762719/);
