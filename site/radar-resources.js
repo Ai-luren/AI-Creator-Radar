@@ -65,20 +65,24 @@ function creatorLearningMarkup(){
 }
 
 // Maintainer-written filmmaking method; links resolve only to tutorials already listed on this site.
+function reviewDeskMarkup(x){
+ if(!x||!matches([x.name,x.summary,x.tip,x.prompt].concat(x.steps,x.parts.map(function(p){return p.name+' '+p.detail})).join(' ')))return '';
+ return '<section class="review-desk"><div class="practice-category">'+esc(x.name)+'</div><p>'+esc(x.summary)+'</p><div class="desk-map" role="list" aria-label="审片台页面布局">'+x.parts.map(function(p){return '<div role="listitem"><strong>'+esc(p.name)+'</strong><span>'+esc(p.detail)+'</span></div>'}).join('')+'</div><h3>怎么用</h3><ol>'+x.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol><p class="desk-tip">'+esc(x.tip)+'</p><details><summary>让 AI 帮你做一个：看提示词</summary><div class="prompt-row"><pre data-research-brief>'+esc(x.prompt)+'</pre><button type="button" class="filter-chip" data-copy-research-brief>复制提示词</button></div></details></section>';
+}
 function filmMethodMarkup(){
  var m=state.modelPractice.filmMethod||{},listed=state.tutorials.concat((state.modelPractice.creatorLearning||{}).articles||[]);
  var steps=(m.steps||[]).map(function(x,i){return Object.assign({no:i+1,links:(x.refs||[]).map(function(url){return listed.find(function(t){return t.url===url})}).filter(Boolean)},x)}).filter(function(x){return matches([x.name,x.do,x.good,x.avoid].concat(x.links.map(function(t){return t.title})).join(' '))});
- var principles=(m.principles||[]).filter(function(x){return matches(x.name+' '+x.detail)}),checks=(m.checklist||[]).filter(function(x){return matches(x.name+' '+x.detail)});
- if(!steps.length&&!principles.length&&!checks.length)return empty('没有匹配的做片方法。');
+ var principles=(m.principles||[]).filter(function(x){return matches(x.name+' '+x.detail)}),checks=(m.checklist||[]).filter(function(x){return matches(x.name+' '+x.detail)}),desk=reviewDeskMarkup(m.reviewDesk);
+ if(!steps.length&&!principles.length&&!checks.length&&!desk)return empty('没有匹配的做片方法。');
  return '<div class="method-lead"><h2>'+esc(m.title)+'</h2><p>'+esc(m.summary)+'</p></div>'+
- (steps.length?'<ol class="practice-grid method-steps">'+steps.map(function(x){return '<li class="practice-card"><h3><span class="method-no">'+x.no+'</span>'+esc(x.name)+'</h3><p>'+esc(x.do)+'</p><dl><dt>做到这样算好</dt><dd>'+esc(x.good)+'</dd><dt>别这样做</dt><dd>'+esc(x.avoid)+'</dd></dl>'+(x.links.length?'<div class="practice-links method-links">'+x.links.map(function(t){return '<a href="'+safeUrl(t.url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.title)+' ↗</a>'}).join('')+'</div>':'')+'</li>'}).join('')+'</ol>':'')+
+ (steps.length?'<ol class="practice-grid method-steps">'+steps.map(function(x){return '<li class="practice-card"><h3><span class="method-no">'+x.no+'</span>'+esc(x.name)+'</h3><p>'+esc(x.do)+'</p><dl><dt>做到这样算好</dt><dd>'+esc(x.good)+'</dd><dt>别这样做</dt><dd>'+esc(x.avoid)+'</dd></dl>'+(x.links.length?'<div class="practice-links method-links">'+x.links.map(function(t){return '<a href="'+safeUrl(t.url)+'" target="_blank" rel="noopener noreferrer">'+esc(t.title)+' ↗</a>'}).join('')+'</div>':'')+'</li>'}).join('')+'</ol>':'')+desk+
  (principles.length?'<div class="practice-category">三条原则</div><div class="practice-grid">'+principles.map(function(x){return '<article class="practice-card"><h3>'+esc(x.name)+'</h3><p>'+esc(x.detail)+'</p></article>'}).join('')+'</div>':'')+
  (checks.length?'<div class="practice-category">出片前检查</div><dl class="method-checks">'+checks.map(function(x){return '<div><dt>'+esc(x.name)+'</dt><dd>'+esc(x.detail)+'</dd></div>'}).join('')+'</dl>':'')+
  '<div class="footer"><span>本站整理的通用做法，不是厂商官方教程；每步链接是可参考的公开案例。</span><span>整理日期 '+esc(m.updatedOn||'')+'</span></div>';
 }
 function filmMethodEntry(){
  var m=state.modelPractice.filmMethod;if(!m||!matches([m.title,m.summary].concat(m.steps.map(function(x){return x.name})).join(' ')))return '';
- return '<button type="button" class="method-entry" data-practice-type="method"><span><strong>'+esc(m.title)+'</strong><small>'+esc(m.steps.map(function(x){return x.name}).join(' → '))+'</small></span><span class="text-link">看六步做法 →</span></button>';
+ return '<button type="button" class="method-entry" data-practice-type="method"><span><strong>'+esc(m.title)+'</strong><small>'+esc(m.steps.map(function(x){return x.name}).join(' → ')+(m.reviewDesk?'；另附'+m.reviewDesk.name+'的提示词':''))+'</small></span><span class="text-link">看六步做法 →</span></button>';
 }
 
 function launchFilmMarkup(rows){
