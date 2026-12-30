@@ -2734,3 +2734,15 @@ test('video learning resources have shareable creator follow list and evidence l
  assert.doesNotMatch(out,/官方教程与工作流 <span>/);
  run("state.query='paultrillo';render()");assert.match(node('content').innerHTML,/paultrillo/);assert.doesNotMatch(node('content').innerHTML,/shakhnazar_borboev/);
 });
+
+test('official launch films have a dedicated shareable filter, grouped by model and linked to the catalog',async()=>{
+ const {run,node}=setup({query:'?view=practice&type=launch'});await run('loadAllForTests()');
+ const html=node('content').innerHTML;
+ assert.match(html,/data-practice-type="launch"[^>]*>新品宣传片/);
+ assert.match(html,/MAGI-2\.5/);assert.match(html,/Seedance 2\.6/);
+ assert.match(html,/https:\/\/www\.youtube\.com\/watch\?v=KwTIzaOVReI/);
+ assert.match(html,/https:\/\/www\.youtube\.com\/watch\?v=RADyvWzXqQI/);
+ assert.match(html,/data-model-open="magi-2" data-model-version="magi-2-5"/);
+ assert.doesNotMatch(html,/官方教程与工作流|class="method-entry"/);
+ run("state.query='Dreamina';render()");assert.match(node('content').innerHTML,/Dreamina/);assert.doesNotMatch(node('content').innerHTML,/Higgsfield.*Seedance 2.6 和 Flash/);
+});

@@ -366,6 +366,13 @@ try{
    await page.screenshot({path:path.join(out,label+'-programs.png')});
    await page.goto(base+'?view=platforms',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);const fav=page.locator('[data-platform-favorite]').first(),favoriteId=await fav.getAttribute('data-platform-favorite');await fav.click();await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.locator('[data-platform-favorite="'+favoriteId+'"]').getAttribute('aria-pressed'),'true');
    await page.goto(base+'?view=practice',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);assert.equal(await page.locator('[data-practice-type="prompt"]').count(),0);await page.screenshot({path:path.join(out,label+'-prompts.png')});
+   await page.locator('[data-practice-type="launch"]').first().click();
+   assert.equal(await page.locator('[data-practice-type="launch"]').first().getAttribute('aria-pressed'),'true');
+   assert.ok(await page.locator('.launch-film-card').count()>=12);
+   assert.equal(await page.locator('.launch-film-card').filter({hasText:'Seedance 2.6 和 Flash 上线 Higgsfield'}).getByRole('link',{name:'观看官方原片 ↗'}).getAttribute('href'),'https://www.youtube.com/watch?v=KwTIzaOVReI');
+   assert.ok(await page.locator('.launch-film-card').filter({hasText:'MAGI-2.5 正式发布！'}).getByRole('link',{name:'打开官方账号 ↗'}).isVisible());
+   await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.locator('[data-practice-type="launch"]').first().getAttribute('aria-pressed'),'true');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
    await page.locator('[data-practice-type="creators"]').click();
    assert.equal(await page.getByRole('link',{name:'Instagram 关注 @shakhnazar_borboev ↗',exact:true}).getAttribute('href'),'https://www.instagram.com/shakhnazar_borboev/');
    assert.equal(await page.getByRole('link',{name:'OpenAI Devs 官方转发 ↗',exact:true}).getAttribute('href'),'https://x.com/OpenAIDevs/status/2131537032006762719');
