@@ -370,6 +370,8 @@ try{
    assert.equal(await page.getByRole('link',{name:'Instagram 关注 @shakhnazar_borboev ↗',exact:true}).getAttribute('href'),'https://www.instagram.com/shakhnazar_borboev/');
    assert.equal(await page.getByRole('link',{name:'OpenAI Devs 官方转发 ↗',exact:true}).getAttribute('href'),'https://x.com/OpenAIDevs/status/2131537032006762719');
    assert.equal(await page.getByRole('link',{name:'Instagram 关注 @kaye.creatives ↗',exact:true}).getAttribute('href'),'https://www.instagram.com/kaye.creatives/');
+   assert.equal(await page.getByRole('link',{name:'X 关注 @KayeCreatives ↗',exact:true}).getAttribute('href'),'https://x.com/KayeCreatives');
+   assert.equal(await page.getByRole('link',{name:'X 关注 @adilinthewild ↗',exact:true}).getAttribute('href'),'https://x.com/adilinthewild');
    assert.equal(await page.getByRole('link',{name:'X 关注主页 ↗',exact:true}).getAttribute('href'),'https://x.com/madmadhere');
    await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.locator('[data-practice-type="creators"]').getAttribute('aria-pressed'),'true');
    assert.ok(await page.getByRole('link',{name:'Instagram 关注 @paultrillo ↗',exact:true}).isVisible());

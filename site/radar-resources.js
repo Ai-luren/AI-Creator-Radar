@@ -51,14 +51,14 @@ function practiceMatches(x,c){if(x.alsoAudio&&['综合音频','全部音频'].in
 
 // Curated follow list: identity/reference links, not a live Instagram feed.
 function creatorLearningMarkup(){
- var data=state.modelPractice.creatorLearning||{},accounts=(data.accounts||[]).filter(function(x){return matches([x.name,x.handle,x.kind,x.focus].join(' '))}),articles=(data.articles||[]).filter(function(x){return matches([x.title,x.type,x.summary].join(' '))});
+ var data=state.modelPractice.creatorLearning||{},accounts=(data.accounts||[]).filter(function(x){return matches([x.name,x.handle,x.kind,x.focus,x.x].join(' '))}),articles=(data.articles||[]).filter(function(x){return matches([x.title,x.type,x.summary].join(' '))});
  var link=function(url,label){return url&&safeUrl(url)!=='#'?'<a href="'+safeUrl(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':''};
  var card=function(kind,title,summary,links){return '<article class="practice-card"><div class="timeline-meta"><span class="pill blue">'+esc(kind)+'</span></div><h3>'+esc(title)+'</h3><p>'+esc(summary)+'</p><div class="practice-links">'+links+'</div></article>'};
- var accountCards=accounts.map(function(x){return card(x.kind,x.name+' · @'+x.handle,x.focus,link(x.url,'Instagram 关注 @'+x.handle)+link(x.evidence,'作品与身份来源'))}).join('');
+ var accountCards=accounts.map(function(x){return card(x.kind,x.name+' · @'+x.handle,x.focus,link(x.url,'Instagram 关注 @'+x.handle)+link(x.x,'X 关注 @'+String(x.x||'').split('/').pop())+link(x.evidence,'作品与身份来源'))}).join('');
  var articleCards=articles.map(function(x){return card(x.type,x.title,x.summary,link(x.url,'阅读原文')+link(x.profile,'X 关注主页')+link(x.related,x.relatedLabel||'相关来源'))}).join('');
  return '<p class="page-desc">整理日期 '+esc(data.updatedOn||'')+' · 账号入口有公开职业资料或作品来源支持；Instagram 近期帖子未直接读取，不是实时动态，也不表示已关注。</p>'+
  (articleCards?'<div class="practice-category">实战教程与标题动画 <span>'+articles.length+'</span></div><div class="practice-grid">'+articleCards+'</div>':'')+
- (accountCards?'<div class="practice-category">Instagram 创作者 <span>'+accounts.length+'</span></div><div class="practice-grid">'+accountCards+'</div>':'')+
+ (accountCards?'<div class="practice-category">创作者关注入口 · Instagram / X <span>'+accounts.length+'</span></div><div class="practice-grid">'+accountCards+'</div>':'')+
  (!accountCards&&!articleCards?empty('没有匹配的创作者或实战资料。'):'');
 }
 

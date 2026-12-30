@@ -2693,6 +2693,7 @@ test('video learning resources have shareable creator follow list and evidence l
  assert.match(out,/https:\/\/www\.instagram\.com\/shakhnazar_borboev\//);
  assert.match(out,/https:\/\/www\.instagram\.com\/paultrillo\//);
  assert.match(out,/https:\/\/www\.instagram\.com\/kaye\.creatives\//);
+ assert.match(out,/https:\/\/x\.com\/KayeCreatives/);assert.match(out,/https:\/\/x\.com\/PJaccetturo/);assert.match(out,/https:\/\/x\.com\/adilinthewild/);assert.doesNotMatch(out,/instagram\.com\/adilinthewild/);
  assert.match(out,/https:\/\/x\.com\/madmadhere"/);
  assert.match(out,/higgsfield\.ai\/%40kaye_creatives\/blogs\/claude-opus-5-6-video-editing/);
  assert.match(out,/https:\/\/x\.com\/madmadhere\/status\/2098480068423192664/);
