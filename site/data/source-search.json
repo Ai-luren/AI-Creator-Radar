@@ -1,12 +1,12 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2026-12-30T14:48:55+00:00",
+  "checkedAt": "2026-12-30T14:58:28+00:00",
   "aihotService": {
-    "lastAttemptAt": "2026-12-30T12:03:43+00:00",
-    "lastSuccessAt": "2026-12-30T12:03:43+00:00",
+    "lastAttemptAt": "2026-12-30T14:58:28+00:00",
+    "lastSuccessAt": "2026-12-30T14:58:28+00:00",
     "error": null,
     "consecutiveFailures": 0,
-    "nextAttemptAt": "2026-12-30T12:33:43.432792+00:00"
+    "nextAttemptAt": "2026-12-30T15:28:28.699611+00:00"
   },
   "aipickService": {
     "lastAttemptAt": "2026-12-30T12:48:31+00:00",
@@ -16,6 +16,30 @@
     "nextAttemptAt": "2026-12-30T13:18:31.289113+00:00"
   },
   "targets": [
+    {
+      "id": "033e9be2e0bd28d9e67f22e86032f2ae6479a25a9479a69076a3f77656b6c56e",
+      "query": "Qwen-Image-3.5",
+      "identity": {
+        "modelFamilyId": "qwen-image",
+        "modelVersionId": "qwen-image-3-5"
+      },
+      "originIds": [
+        "074bfc418442a8fda8ce",
+        "0c04c528c2a61ced8eeb",
+        "35fac552ffceb44be149",
+        "cabfbe4a042fbee059e1"
+      ],
+      "firstDetectedAt": "2026-12-30T08:02:37Z",
+      "priorityDay": "2026-12-30",
+      "repositoryBacked": false,
+      "active": true,
+      "aihotLastAttemptAt": "2026-12-30T14:58:28+00:00",
+      "results": [],
+      "aihotETag": "W/\"v1-items-ac7a3123318f15d7\"",
+      "aihotLastSuccessAt": "2026-12-30T14:58:28+00:00",
+      "aihotStatus": "no-matching-index-results",
+      "aihotNextAttemptAt": "2026-12-31T14:58:28.699611+00:00"
+    },
     {
       "id": "049acc526093c99fae5d0a3f5af3412e17c2d49bf4e8ddcf175bbef2d0323446",
       "query": "GPT-6.3 Astra",
@@ -244,7 +268,7 @@
       "priorityDay": "2026-12-30",
       "repositoryBacked": false,
       "discoveryBacked": true,
-      "active": true,
+      "active": false,
       "aihotLastAttemptAt": "2026-12-30T08:03:11+00:00",
       "results": [],
       "aihotETag": "W/\"v1-items-d5212e7cc6bd0dad\"",
@@ -1822,6 +1846,24 @@
       "aihotNextAttemptAt": "2026-12-24T10:32:56.662185+00:00"
     },
     {
+      "id": "b76fee6d8375b06b62b3d5f818855539d46273f118618163b15b80a05de53c77",
+      "query": "LLaDA3.0-Air-Preview",
+      "identity": null,
+      "originIds": [
+        "b3e04464cb63754241d1"
+      ],
+      "firstDetectedAt": "2026-12-30T14:49:08Z",
+      "priorityDay": "2026-12-30",
+      "repositoryBacked": true,
+      "active": true,
+      "aihotLastAttemptAt": "2026-12-30T14:58:28+00:00",
+      "results": [],
+      "aihotETag": "W/\"v1-items-8748190152e6a57b\"",
+      "aihotLastSuccessAt": "2026-12-30T14:58:28+00:00",
+      "aihotStatus": "no-matching-index-results",
+      "aihotNextAttemptAt": "2026-12-31T14:58:28.699611+00:00"
+    },
+    {
       "id": "b88cc353cf5959e98d00d36ca5a42ea798a8946cb60c79769808d709f4e1cdd9",
       "query": "Qwen4 Max",
       "identity": {
@@ -2427,17 +2469,17 @@
     }
   ],
   "summary": {
-    "activeTargets": 66,
-    "attemptedThisRun": 0,
+    "activeTargets": 67,
+    "attemptedThisRun": 2,
     "targetStates": {
       "awaiting-search": 13,
       "index-candidates": 4,
       "index-unavailable": 3,
-      "no-matching-index-results": 21,
+      "no-matching-index-results": 22,
       "unchanged": 25
     },
     "priorityTargetCounts": {
-      "latestThreeDays": 5,
+      "latestThreeDays": 6,
       "remainingSevenDays": 5,
       "outsideHotWindowOrUnknown": 56
     },
@@ -2447,8 +2489,8 @@
     "aipickLastSuccessAt": "2026-12-30T12:48:31+00:00",
     "aipickError": null,
     "aipickPointers": 2,
-    "aihotAttemptedThisRun": 0,
-    "aihotLastSuccessAt": "2026-12-30T12:03:43+00:00",
+    "aihotAttemptedThisRun": 2,
+    "aihotLastSuccessAt": "2026-12-30T14:58:28+00:00",
     "aihotError": null,
     "aihotPointers": 3
   },

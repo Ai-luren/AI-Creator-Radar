@@ -4,7 +4,7 @@
  "picks": [
   "package:nanobanana3",
   "feature:code-to-video",
-  "model:flux31image"
+  "model:qwenimage35"
  ],
  "history": {
   "model:museimage2": {
@@ -22,6 +22,10 @@
   "model:flux31image": {
    "since": "2026-12-29",
    "sig": "none|Higgsfield"
+  },
+  "model:qwenimage35": {
+   "since": "2026-12-30",
+   "sig": "family|"
   },
   "package:kling45preview": {
    "since": "2026-12-22",
@@ -256,6 +260,24 @@
    ],
    "day": "2026-12-28",
    "score": 8
+  },
+  {
+   "id": "model:qwenimage35",
+   "title": "Qwen-Image-3.5",
+   "category": "image",
+   "why": "适合需要多轮精准编辑、多图参考生成以及高分辨率透明素材的视频视觉设计工作。",
+   "evidence": [],
+   "sourceUrl": "https://qwen.ai/blog?id=qwen-image-3.5",
+   "kind": "early",
+   "ours": {
+    "level": "family",
+    "url": "https://renoise.ai/models/qwen-image-3",
+    "text": "有同系列（Qwen-Image 3.0），没看到这一版"
+   },
+   "day": "2026-12-30",
+   "fact": "12-30 发布，跟踪的竞品里还没看到",
+   "suggestion": "可考虑：先试效果，合适就抢先上 Qwen-Image-3.5",
+   "score": 6
   },
   {
    "id": "model:flux31image",
@@ -573,5 +595,5 @@
    "score": 6
   }
  ],
- "updatedAt": "2026-12-30T00:19:07Z"
+ "updatedAt": "2026-12-30T14:59:25Z"
 }
