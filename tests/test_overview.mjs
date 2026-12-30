@@ -2694,6 +2694,7 @@ test('filmmaking method lists every step, links only to resources on this site, 
  assert.ok(method.steps.length>0);
  for(const step of method.steps){assert.ok(out.includes(step.name)&&out.includes(step.good)&&out.includes(step.avoid));for(const ref of step.refs)assert.ok(listed.includes(ref),ref)}
  for(const row of [...method.principles,...method.checklist])assert.ok(out.includes(row.detail));
+ const desk=method.reviewDesk;for(const part of desk.parts)assert.ok(out.includes(part.name)&&out.includes(part.detail));assert.match(out,/data-copy-research-brief/);run('buildGlobalIndex()');assert.ok(run("searchGlobal("+JSON.stringify(desk.name)+",'resource').some(x=>x.action.view==='practice')"));
  run("setView('practice',{practiceCategory:'视频',modelPracticeType:'all'})");assert.match(node('content').innerHTML,/class="method-entry"/);
  run("setView('practice',{practiceCategory:'图片',modelPracticeType:'all'})");assert.doesNotMatch(node('content').innerHTML,/data-practice-type="method"/);
  run('buildGlobalIndex()');assert.ok(run("searchGlobal("+JSON.stringify(method.steps[0].name)+",'resource').some(x=>x.action.view==='practice'&&x.action.options.modelPracticeType==='method')"));
