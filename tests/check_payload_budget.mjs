@@ -19,7 +19,8 @@ export function checkPayloadBudget(directory=root){
  const cssBytes=fs.statSync(path.join(directory,'site/radar.css')).size;
  const html=fs.readFileSync(path.join(directory,'site/index.html'),'utf8');
  assert.ok(html.includes('<link rel="stylesheet" href="./radar.css">'),'workbench stylesheet link missing');
- const scripts=Array.from(html.matchAll(/<script src="(radar-[a-z0-9-]+\.js)(?:\?rev=[a-z0-9-]+)?"><\/script>/g),m=>m[1]);
+ assert.ok(html.includes('<script src="radar-core.js"></script>'),'workbench core script missing');
+ const scripts=Array.from(html.matchAll(/<script src="(radar-[a-z0-9-]+\.js)"><\/script>/g),m=>m[1]);
  assert.ok(scripts.includes('radar-core.js')&&scripts.includes('radar-ui.js'),'workbench shared scripts missing');
  assert.equal(new Set(scripts).size,scripts.length,'duplicate workbench script');
  const jsBytes=scripts.reduce((n,name)=>{const size=fs.statSync(path.join(directory,'site',name)).size;assert.ok(size>0,'workbench script empty: '+name);return n+size},0);
