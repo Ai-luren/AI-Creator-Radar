@@ -366,6 +366,13 @@ try{
    await page.screenshot({path:path.join(out,label+'-programs.png')});
    await page.goto(base+'?view=platforms',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);const fav=page.locator('[data-platform-favorite]').first(),favoriteId=await fav.getAttribute('data-platform-favorite');await fav.click();await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.locator('[data-platform-favorite="'+favoriteId+'"]').getAttribute('aria-pressed'),'true');
    await page.goto(base+'?view=practice',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>state.dataReady);assert.equal(await page.locator('[data-practice-type="prompt"]').count(),0);await page.screenshot({path:path.join(out,label+'-prompts.png')});
+   await page.locator('[data-practice-type="creators"]').click();
+   assert.equal(await page.getByRole('link',{name:'Instagram 关注 @shakhnazar_borboev ↗',exact:true}).getAttribute('href'),'https://www.instagram.com/shakhnazar_borboev/');
+   assert.equal(await page.getByRole('link',{name:'OpenAI Devs 官方转发 ↗',exact:true}).getAttribute('href'),'https://x.com/OpenAIDevs/status/2131537032006762719');
+   await page.reload();await page.waitForFunction(()=>state.dataReady);assert.equal(await page.locator('[data-practice-type="creators"]').getAttribute('aria-pressed'),'true');
+   assert.ok(await page.getByRole('link',{name:'Instagram 关注 @paultrillo ↗',exact:true}).isVisible());
+   await page.screenshot({path:path.join(out,label+'-creator-learning.png')});
+   await page.locator('[data-practice-category="图片"]').click();assert.equal(await page.locator('[data-practice-type="creators"]').count(),0);assert.equal(await page.locator('[data-practice-type="all"]').getAttribute('aria-pressed'),'true');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+2));
   });
   if(viewport.width!==360)await check('public history and cold model navigation',async()=>{
