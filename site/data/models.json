@@ -20138,7 +20138,7 @@
     "name": "Qwen Image",
     "vendor": "阿里巴巴通义千问",
     "category": "image",
-    "version": "Qwen-Image / Qwen Image Plus 2601 / Qwen-Image (2512) / Qwen-Image (Prompt Extend) / Qwen-Image 2.0 / Qwen-Image 2.0 Pro / Qwen-Image 2.1 / Qwen-Image 2.1 Pro / Qwen-Image 2.1 Turbo / Qwen-Image 3.0 / Qwen-Image 3.0 Pro / Qwen Image 2.0 Pro · 榜单标注 2026-04-22 / Qwen Image 2.0 Pro · 榜单标注 2026-06-22",
+    "version": "Qwen-Image / Qwen Image Plus 2601 / Qwen-Image (2512) / Qwen-Image (Prompt Extend) / Qwen-Image 2.0 / Qwen-Image 2.0 Pro / Qwen-Image 2.1 / Qwen-Image 2.1 Pro / Qwen-Image 2.1 Turbo / Qwen-Image 3.0 / Qwen-Image 3.0 Pro / Qwen Image 2.0 Pro · 榜单标注 2026-04-22 / Qwen Image 2.0 Pro · 榜单标注 2026-06-22 / Qwen-Image-3.5",
     "watched": false,
     "logo": "qwen",
     "region": "中国",
@@ -20699,6 +20699,59 @@
           "reviewedAt": "2026-11-26",
           "note": "榜单快照日期不等于首发日期"
         }
+      },
+      {
+        "id": "qwen-image-3-5",
+        "name": "Qwen-Image-3.5",
+        "region": "中国 / 海外",
+        "access": "官方百炼及 QwenCloud API 已列出；未证实开放权重，未实际调用。",
+        "homepage": "https://qwen.ai/",
+        "releaseUrl": "https://qwen.ai/blog?id=qwen-image-3.5",
+        "modelCardUrl": "https://help.aliyun.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+        "availabilityUrl": "https://docs.qwencloud.com/changelog/models",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "已发布",
+        "releaseDate": "2026-12-30",
+        "note": "文生图/图生图及多轮编辑统一模型，最多10张参考图，支持原生 RGBA 透明图像和多语言文字；官方演示百轮编辑稳定，非实测保证。1K/2K输出。 透明输出 force_rgba 与连续一致性编辑 consistent_edit 互斥；后者需 RGB 输入。输出为单张栅格图，不是可编辑文字或分层文件。",
+        "releaseEvidence": {
+          "eventId": "qwen-image-3-5-20261230",
+          "publishedAt": "2026-12-30",
+          "sourceUrl": "https://qwen.ai/blog?id=qwen-image-3.5",
+          "sourceName": "Qwen 官方发布公告",
+          "evidenceType": "official-release",
+          "verifiedAt": "2026-12-30",
+          "summary": "文生图/图生图及多轮编辑统一模型，最多10张参考图，支持原生 RGBA 透明图像和多语言文字；官方演示百轮编辑稳定，非实测保证。1K/2K输出。",
+          "access": "官方百炼及 QwenCloud API 已列出；未证实开放权重，未实际调用。",
+          "category": "image",
+          "modelName": "Qwen-Image-3.5",
+          "sourceUpdateIds": [
+            "e1fee149e1027d7d1e"
+          ],
+          "provenance": "07:17:56 UTC 目录首次发现；官方公告、QwenCloud 12/30目录及原厂 API 独立复核。目录日不是精确发表时间。"
+        },
+        "historicalMilestones": [
+          {
+            "date": "2026-12-30",
+            "datePrecision": "day",
+            "stage": "api-availability",
+            "sourceUrl": "https://help.aliyun.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "sourceName": "阿里云百炼官方 API 文档",
+            "verifiedAt": "2026-12-30",
+            "chronicleAuditId": "model-stage-qwen-image-3-5-api-20261230",
+            "summary": "模型 ID qwen-image-3.5；国内北京及国际部署，有 OpenAI 兼容与 DashScope 接口。最多10图；透明输出与一致性编辑互斥。",
+            "access": "API 文档已公开，未实际调用。"
+          }
+        ],
+        "accessTimeline": [
+          {
+            "kind": "api",
+            "date": "2026-12-30",
+            "surface": "阿里云百炼 · 北京",
+            "sourceUrl": "https://help.aliyun.com/en/model-studio/qwen-image-generation-and-editing-api-reference",
+            "detail": "具体模型 ID qwen-image-3.5；原价输入0.05元/张，1K输出0.08元/张、2K输出0.16元/张（官方价目表）。"
+          }
+        ]
       }
     ],
     "legacyIds": [
