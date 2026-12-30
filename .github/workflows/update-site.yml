@@ -247,6 +247,12 @@ jobs:
           RADAR_SUMMARY_API_KEY: ${{ secrets.RADAR_SUMMARY_API_KEY }}
         run: python scripts/collect_essays.py
 
+      - name: Optional new model versions seen at official places, and the films published for them
+        if: steps.plan.outputs.collect == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/collect_launch_films.py
+
       - name: Optional YouTube subscriber counts of official channels (once a day)
         if: steps.plan.outputs.collect == 'true'
         continue-on-error: true
