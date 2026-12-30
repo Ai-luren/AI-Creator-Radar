@@ -24100,13 +24100,83 @@
     "category": "video",
     "watched": true,
     "homepage": "https://sand.ai/",
-    "releaseUrl": "https://sand.ai/blog/magi-2/",
-    "modelCardUrl": "https://github.com/SandAI-org/MAGI-2-preview",
-    "version": "MAGI-2 / Preview",
+    "releaseUrl": "https://x.com/magiai_hq/status/2137963548823478397",
+    "modelCardUrl": "https://higgsfield.ai/blog/magi-2-5-on-higgsfield",
+    "version": "MAGI-2.5 / MAGI-2 / Preview",
     "region": "海外",
     "access": "开源权重",
-    "note": "MAGI-2 正式版与 114B 研究预览分别记录。正式版已提供在线体验；官方称完整权重将后续公布，不将 Preview 的开放权重混同为正式版。",
+    "note": "MAGI-2.5 正式版、MAGI-2 正式版与早期114B研究预览分别记录，平台接入、API 与权重不混用。",
     "versions": [
+      {
+        "id": "magi-2-5",
+        "name": "MAGI-2.5",
+        "region": "中国 / 海外",
+        "access": "Higgsfield、LibTV、VidMuse 已可用；Sand AI 国内 API 需组织开通，2.5 权重未证实开放。",
+        "homepage": "https://sandai.cn/",
+        "releaseUrl": "https://x.com/magiai_hq/status/2137963548823478397",
+        "modelCardUrl": "https://higgsfield.ai/blog/magi-2-5-on-higgsfield",
+        "legacyIds": [],
+        "leaderboardAliases": [],
+        "status": "已发布",
+        "releaseDate": "2026-12-29",
+        "note": "相较 MAGI-2，原厂称提升运动稳定、皮肤细节、多层次音画与复杂指令控制；4–30 秒原生 1080p，普通混合参考可达 70 份（50 图、10 视频、10 音频，参考视频和音频各合计≤30秒）。原厂 X UTC 12月29日17:26，北京时间12月30日01:26。",
+        "releaseEvidence": {
+          "eventId": "sandai-magi-2-5-20261229",
+          "publishedAt": "2026-12-29",
+          "sourceUrl": "https://x.com/magiai_hq/status/2137963548823478397",
+          "sourceName": "MAGI 官方 X（UTC）",
+          "evidenceType": "official-release",
+          "verifiedAt": "2026-12-30",
+          "summary": "相较 MAGI-2，原厂称提升运动稳定、皮肤细节、多层次音画与复杂指令控制；4–30 秒原生 1080p，普通混合参考可达 70 份（50 图、10 视频、10 音频，参考视频和音频各合计≤30秒）。原厂 X UTC 12月29日17:26，北京时间12月30日01:26。",
+          "access": "Higgsfield、LibTV、VidMuse 已可用；Sand AI 国内 API 需组织开通，2.5 权重未证实开放。",
+          "category": "video",
+          "modelName": "MAGI-2.5"
+        },
+        "availabilityUrl": "https://higgsfield.ai/magi/2-5",
+        "historicalMilestones": [
+          {
+            "date": "2026-12-30",
+            "datePrecision": "day",
+            "stage": "api-availability",
+            "sourceUrl": "https://platform.sandai.cn/docs/ark-generations/",
+            "sourceName": "Sand AI 国内官方 API 文档",
+            "verifiedAt": "2026-12-30",
+            "chronicleAuditId": "model-stage-magi-2-5-cn-api-20261230",
+            "summary": "原生 21:9、1080p、4–30 秒；国内原厂模型 ID magi-2-5，方舟 SDK 兼容接口实际走 Sand AI。输出 0.5 元/秒、Batch 0.3 元/秒，参考视频另计费。未实际调用。",
+            "access": "具体 API 文档已开放，使用须所属组织开通。日期为本次核实日。"
+          }
+        ],
+        "accessTimeline": [
+          {
+            "kind": "platform",
+            "date": "2026-12-29",
+            "surface": "Higgsfield",
+            "sourceUrl": "https://higgsfield.ai/blog/magi-2-5-on-higgsfield",
+            "detail": "12月29日（北京时间）平台已宣布可用；原厂官宣日期独立记录。支持生成、编辑、前后延伸。"
+          },
+          {
+            "kind": "platform",
+            "date": "2026-12-30",
+            "surface": "LibTV",
+            "sourceUrl": "https://www.libtv.com/",
+            "detail": "12月30日首次核对官网横幅已明确上线，并有平台宣传片；不倒推确切上线时分。"
+          },
+          {
+            "kind": "platform",
+            "date": "2026-12-30",
+            "surface": "VidMuse",
+            "sourceUrl": "https://vidmuse.ai/en/magi-2.5",
+            "detail": "海外平台官号北京时间12月30日02:20 宣布已上线，原厂12:13再次确认。"
+          },
+          {
+            "kind": "api",
+            "date": "2026-12-30",
+            "surface": "Sand AI 国内 API",
+            "sourceUrl": "https://platform.sandai.cn/docs/ark-generations/",
+            "detail": "12月30日核对官方模型 ID magi-2-5 的具体生成接口；组织授权后可调用。"
+          }
+        ]
+      },
       {
         "id": "magi-2",
         "name": "MAGI-2",
@@ -24189,7 +24259,8 @@
     ],
     "aliases": [
       "MAGI-2 Preview",
-      "MAGI-2"
+      "MAGI-2",
+      "MAGI-2.5"
     ],
     "leaderboardAliases": [
       {
