@@ -2686,6 +2686,19 @@ test('news reported by more outlets and more recently comes first, inside creati
  run('state.view="brief"');assert.match(run('briefPage(Date.now())'),/<small>2 个来源<\/small><\/summary><ul><li>[\s\S]*AIHOT \/ AIPick/);
 });
 
+test('filmmaking method lists every step, links only to resources on this site, and is searchable',async()=>{
+ const {run,node}=setup({query:'?view=practice&type=method'});await run('loadAllForTests()');
+ const method=JSON.parse(run('JSON.stringify(state.modelPractice.filmMethod)')),listed=JSON.parse(run('JSON.stringify(state.tutorials.concat(state.modelPractice.creatorLearning.articles).map(x=>x.url))'));
+ const out=node('content').innerHTML;
+ assert.match(out,/data-practice-type="method"[^>]*>做片方法/);
+ assert.ok(method.steps.length>0);
+ for(const step of method.steps){assert.ok(out.includes(step.name)&&out.includes(step.good)&&out.includes(step.avoid));for(const ref of step.refs)assert.ok(listed.includes(ref),ref)}
+ for(const row of [...method.principles,...method.checklist])assert.ok(out.includes(row.detail));
+ run("setView('practice',{practiceCategory:'视频',modelPracticeType:'all'})");assert.match(node('content').innerHTML,/class="method-entry"/);
+ run("setView('practice',{practiceCategory:'图片',modelPracticeType:'all'})");assert.doesNotMatch(node('content').innerHTML,/data-practice-type="method"/);
+ run('buildGlobalIndex()');assert.ok(run("searchGlobal("+JSON.stringify(method.steps[0].name)+",'resource').some(x=>x.action.view==='practice'&&x.action.options.modelPracticeType==='method')"));
+});
+
 test('video learning resources have shareable creator follow list and evidence links',async()=>{
  const {run,node}=setup({query:'?view=practice&type=creators'});await run('loadAllForTests()');
  const out=node('content').innerHTML;

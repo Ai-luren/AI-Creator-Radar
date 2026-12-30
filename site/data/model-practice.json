@@ -968,5 +968,104 @@
         ]
       }
     ]
+  },
+  "filmMethod": {
+    "updatedOn": "2026-12-30",
+    "title": "怎么把片子做好",
+    "summary": "先定死，再试粗版，最后细改。越早定错，后面返工越贵。",
+    "steps": [
+      {
+        "name": "定想法",
+        "do": "先用一句话说清片子讲什么，再写每一段讲什么、从几秒到几秒。核心创意由人来定，让 AI 补细节。",
+        "good": "人物有想要的、有阻碍、有转折；开头几秒就有事发生。",
+        "avoid": "让 AI 从零想创意，点子又多又散。",
+        "refs": [
+          "https://higgsfield.ai/guides/muse-video-film"
+        ]
+      },
+      {
+        "name": "定样子",
+        "do": "先选风格参考，再定人物和场景。脸单独出一张特写，同一个场景多备几个角度。",
+        "good": "换了衣服和光线，还认得出是同一个人；换了机位，还是同一个地方。",
+        "avoid": "风格没定就批量生成，最后整条重做。",
+        "refs": [
+          "https://higgsfield.ai/guides/itokiri-anime"
+        ]
+      },
+      {
+        "name": "定镜头",
+        "do": "逐个镜头写清画面、运镜、表演和声音。运镜复杂的，先用简单的 3D 方块走一遍。",
+        "good": "每个镜头都知道为什么要有，也知道怎么接下一个。",
+        "avoid": "预演做得太细；直接拿分镜图当首帧，动作容易僵。",
+        "refs": [
+          "https://docs.tapnow.ai/en/docs/canvas/create-text-and-3d",
+          "https://jimeng.jianying.com/tutorials/changelog#release-2026-12-16"
+        ]
+      },
+      {
+        "name": "试粗版",
+        "do": "用低清生成，每个镜头先只出一次，配上临时音乐，直接剪成一版。",
+        "good": "先不看画质，故事也看得懂、看得下去。",
+        "avoid": "太早抠细节；明知故事不成立，还硬着头皮改。",
+        "refs": [
+          "https://x.com/dkundel/status/2131522632688291959"
+        ]
+      },
+      {
+        "name": "细改",
+        "do": "边生成边剪，把镜头放在前后画面里判断。一次只改一处，改完回看前后几秒。",
+        "good": "动作、方向、光线和颜色都接得上。",
+        "avoid": "只看单个镜头好不好看；改好一处，带坏旁边。",
+        "refs": [
+          "https://higgsfield.ai/blog/higgsfield-editing-room",
+          "https://higgsfield.ai/guides/arena-zero"
+        ]
+      },
+      {
+        "name": "收尾",
+        "do": "画面定了，再配正式音乐、加音效、叠字幕，最后统一整条片子的颜色。",
+        "good": "剪辑和音乐合拍，人声清楚，字不糊。",
+        "avoid": "音效加太多；让视频模型直接画字。",
+        "refs": [
+          "https://higgsfield.ai/%40kaye_creatives/blogs/claude-opus-5-6-video-editing-my-full-workflow-for-reels-and-youtube"
+        ]
+      }
+    ],
+    "principles": [
+      {
+        "name": "一份参考只管一件事",
+        "detail": "人物图管长相，场景图管地方，预演管镜头。混在一起，模型不知道听谁的。"
+      },
+      {
+        "name": "意见说到哪一处、哪里不对",
+        "detail": "写清第几秒、要改什么、什么不能动。颜色、节奏、音量这类说不清的，直接自己调。"
+      },
+      {
+        "name": "同样的错不犯第二次",
+        "detail": "每次返工都记成一条规则，下次出片前照着查。"
+      }
+    ],
+    "checklist": [
+      {
+        "name": "人和景",
+        "detail": "长相、服装、道具、场景前后一致"
+      },
+      {
+        "name": "动作",
+        "detail": "方向连贯，没有变形和穿帮"
+      },
+      {
+        "name": "剪辑",
+        "detail": "台词和表演结束了再切，改过的地方前后没出新问题"
+      },
+      {
+        "name": "声音",
+        "detail": "人声没被盖住，看得见的声源听得到，音乐够长"
+      },
+      {
+        "name": "文字",
+        "detail": "没有错字，没有超出画面，手机上看得清"
+      }
+    ]
   }
 }
