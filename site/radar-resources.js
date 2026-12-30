@@ -54,12 +54,14 @@ function creatorLearningMarkup(){
  var data=state.modelPractice.creatorLearning||{},accounts=(data.accounts||[]).filter(function(x){return matches([x.name,x.handle,x.kind,x.focus,x.x].join(' '))}),articles=(data.articles||[]).filter(function(x){return matches([x.title,x.type,x.summary].join(' '))});
  var link=function(url,label){return url&&safeUrl(url)!=='#'?'<a href="'+safeUrl(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>':''};
  var card=function(kind,title,summary,links){return '<article class="practice-card"><div class="timeline-meta"><span class="pill blue">'+esc(kind)+'</span></div><h3>'+esc(title)+'</h3><p>'+esc(summary)+'</p><div class="practice-links">'+links+'</div></article>'};
- var accountCards=accounts.map(function(x){return card(x.kind,x.name+' · @'+x.handle,x.focus,link(x.url,'Instagram 关注 @'+x.handle)+link(x.x,'X 关注 @'+String(x.x||'').split('/').pop())+link(x.evidence,x.evidenceLabel||'作品与身份来源')+(x.extraLinks||[]).map(function(item){return link(item.url,item.label)}).join(''))}).join('');
+ var renderAccountCards=function(items){return items.map(function(x){return card(x.kind,x.name+(x.handle?' · @'+x.handle:''),x.focus,link(x.url,'Instagram 关注 @'+x.handle)+link(x.x,'X 关注 @'+String(x.x||'').split('/').pop())+link(x.evidence,x.evidenceLabel||'作品与身份来源')+(x.extraLinks||[]).map(function(item){return link(item.url,item.label)}).join(''))}).join('')};
+ var motionAccounts=accounts.filter(function(x){return x.group==='motion'}),otherAccounts=accounts.filter(function(x){return x.group!=='motion'});
  var articleCards=articles.map(function(x){return card(x.type,x.title,x.summary,link(x.url,'阅读原文')+link(x.profile,'X 关注主页')+link(x.related,x.relatedLabel||'相关来源')+(x.extraLinks||[]).map(function(item){return link(item.url,item.label)}).join(''))}).join('');
  return '<p class="page-desc">整理日期 '+esc(data.updatedOn||'')+' · 账号入口来自公开职业资料、作品来源或用户提供；Instagram 近期帖子未直接读取，不是实时动态，也不表示已关注。</p>'+
+ (motionAccounts.length?'<div class="practice-category">标题 / 品牌动效设计师 <span>'+motionAccounts.length+'</span></div><div class="practice-grid">'+renderAccountCards(motionAccounts)+'</div>':'')+
  (articleCards?'<div class="practice-category">实战教程与标题动画 <span>'+articles.length+'</span></div><div class="practice-grid">'+articleCards+'</div>':'')+
- (accountCards?'<div class="practice-category">创作者关注入口 · Instagram / X <span>'+accounts.length+'</span></div><div class="practice-grid">'+accountCards+'</div>':'')+
- (!accountCards&&!articleCards?empty('没有匹配的创作者或实战资料。'):'');
+ (otherAccounts.length?'<div class="practice-category">AI 影像创作者 · Instagram / X <span>'+otherAccounts.length+'</span></div><div class="practice-grid">'+renderAccountCards(otherAccounts)+'</div>':'')+
+ (!accounts.length&&!articleCards?empty('没有匹配的创作者或实战资料。'):'');
 }
 
 function modelPracticePage(){

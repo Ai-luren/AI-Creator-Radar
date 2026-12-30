@@ -2694,6 +2694,14 @@ test('video learning resources have shareable creator follow list and evidence l
  assert.match(out,/https:\/\/www\.instagram\.com\/paultrillo\//);
  assert.match(out,/https:\/\/www\.instagram\.com\/kaye\.creatives\//);
  assert.match(out,/https:\/\/www\.instagram\.com\/tim\.aubakir\//);
+ assert.match(out,/标题 \/ 品牌动效设计师 <span>9<\/span>/);
+ assert.match(out,/https:\/\/www\.danielmzhang\.tv\/openai-launch\//);assert.match(out,/https:\/\/www\.linkedin\.com\/in\/danielmzhang/);
+ assert.match(out,/https:\/\/www\.instagram\.com\/x_cdrc\//);assert.match(out,/https:\/\/www\.instagram\.com\/holke79\//);
+ assert.match(out,/https:\/\/www\.instagram\.com\/valerie_baudrier\//);assert.match(out,/https:\/\/www\.instagram\.com\/jake\.richardson__\//);
+ assert.match(out,/https:\/\/www\.instagram\.com\/motion\.eddie\//);assert.match(out,/https:\/\/www\.instagram\.com\/allan_raffel\//);assert.match(out,/https:\/\/www\.instagram\.com\/onaminagi\//);
+ assert.match(out,/https:\/\/x\.com\/umiga_odayaka/);assert.match(out,/歌词动画为合作设计师 Suguru Asakura/);
+ assert.doesNotMatch(out,/Daniel M\. Zhang · @undefined|instagram\.com\/danielmzhang|x\.com\/danielmzhang/);
+ assert.ok(out.indexOf('标题 / 品牌动效设计师')<out.indexOf('实战教程与标题动画'));
  assert.match(out,/作品官方署名未独立确认/);assert.doesNotMatch(out,/https:\/\/x\.com\/tim[._]?aubakir/);
  assert.ok(out.indexOf('Tim Aubakir · @tim.aubakir')<out.indexOf('Kaye Creatives · @kaye.creatives'));
  assert.match(out,/https:\/\/x\.com\/KayeCreatives/);assert.match(out,/https:\/\/x\.com\/PJaccetturo/);assert.match(out,/https:\/\/x\.com\/adilinthewild/);assert.doesNotMatch(out,/instagram\.com\/adilinthewild/);
