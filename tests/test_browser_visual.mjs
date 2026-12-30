@@ -370,6 +370,9 @@ try{
    assert.equal(await page.getByRole('link',{name:'Instagram 关注 @shakhnazar_borboev ↗',exact:true}).getAttribute('href'),'https://www.instagram.com/shakhnazar_borboev/');
    assert.equal(await page.getByRole('link',{name:'OpenAI Devs 官方转发 ↗',exact:true}).getAttribute('href'),'https://x.com/OpenAIDevs/status/2131537032006762719');
    assert.equal(await page.getByRole('link',{name:'Instagram 关注 @kaye.creatives ↗',exact:true}).getAttribute('href'),'https://www.instagram.com/kaye.creatives/');
+   assert.equal(await page.getByRole('link',{name:'Instagram 关注 @tim.aubakir ↗',exact:true}).getAttribute('href'),'https://www.instagram.com/tim.aubakir/');
+   assert.equal(await page.getByRole('link',{name:'相关案例 · 第三方逐镜拆解 ↗',exact:true}).getAttribute('href'),'https://cutsheet.studio/launch-videos/higgsfield-anime-studio-launch-video-2026');
+   assert.equal(await page.getByRole('link',{name:'相关案例 · Higgsfield 官方发布片 ↗',exact:true}).getAttribute('href'),'https://www.youtube.com/watch?v=ogegl6S9Kc4');
    assert.equal(await page.getByRole('link',{name:'打开成片拆解案例库 ↗',exact:true}).getAttribute('href'),'https://ai-video-tutorials.vercel.app/');
    assert.equal(await page.getByRole('link',{name:'打开 Cutsheet 发布片库 ↗',exact:true}).getAttribute('href'),'https://cutsheet.studio/launch-videos');
    assert.equal(await page.getByRole('link',{name:'动态字体案例 ↗',exact:true}).getAttribute('href'),'https://cutsheet.studio/kinetic-typography-examples');
