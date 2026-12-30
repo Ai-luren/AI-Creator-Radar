@@ -62,6 +62,7 @@ var dataFiles={
  siteEntries:['site-entries.json',function(x){if(x&&x.schema==='site-entries/v1')state.siteEntries=x.items||[]}],
  packaging:['scene-packaging.json',function(x){if(x&&x.schema==='scene-packaging/v1')state.scenePackaging=x}],
  followed:['followed-posts.json',function(x){if(x&&x.schema==='followed-posts/v1')state.followed=x.items||[]}],
+ films:['launch-films.json',function(x){if(x&&x.schema==='launch-films/v1')state.launchFilms=x}],
  essays:['essays.json',function(x){if(x&&x.schema==='essays/v1')state.essays=x.items||[]}],
  chances:['opportunities.json',function(x){if(x&&x.schema==='opportunities/v2')state.chances=x}],
  gap:['renoise-gap.json',function(x){if(x&&x.schema==='renoise-gap/v1')state.gap=x}],
@@ -74,12 +75,12 @@ var dataFiles={
  creatorDiscovery:['creator-opportunity-discovery.json',function(x){if(x)state.opportunityDiscovery=x}]
 };
 var viewData={
- brief:['appUpdates','release','selected','aipick','juya','juyaWeek','arenaBoards','packaging','gap','chances','essays','followed','siteEntries'],follow:['appUpdates','release','arenaBoards','packaging','siteEntries'],
- fresh:['release','selected','aipick'],
+ brief:['appUpdates','release','selected','aipick','juya','juyaWeek','arenaBoards','packaging','gap','chances','essays','followed','siteEntries','films'],follow:['appUpdates','release','arenaBoards','packaging','siteEntries'],
+ fresh:['release','selected','aipick','films'],
  overview:['release','monitor','selected','aihot','juya','canonicalEvents'],
  today:['release','monitor','social','recall'],
  models:['models','reference','maomu','capabilities'],
- practice:['practice','tutorials','resourceStatus','prompts','cases','resources','models'],
+ practice:['practice','films','tutorials','resourceStatus','prompts','cases','resources','models'],
  rankings:['ranking','arenaBoards'],
  feeds:['selected','aihot','juya'],
  topics:['topics','chronicle','models','appUpdates','release'],

@@ -2176,7 +2176,7 @@ test('competitor follow page groups dated official features by brand and window'
 });
 test('model follow page lists verified releases by category with strengths',async()=>{
  const {run,node,requested}=setup({query:'?view=fresh',now:'2026-12-18T05:00:00Z'});await run('loadData()');
- assert.deepEqual([...new Set(requested)].sort(),['aihot-items.json','aipick-data.json','model-releases-30d.json']);
+ assert.deepEqual([...new Set(requested)].sort(),['aihot-items.json','aipick-data.json','launch-films.json','model-releases-30d.json']);run('state.launchFilms=null');
  const rows=[{modelName:'PixVerse V7 Turbo',vendor:'PixVerse',category:'video',publishedAt:'2026-12-15',summary:'快',url:'https://example.com/t'},
   {modelName:'PixVerse V7',vendor:'PixVerse',category:'video',publishedAt:'2026-12-15',summary:'长镜头可原生生成音频',url:'https://pixverse.ai/en/blog/v7',access:'网页与 API'},
   {modelName:'Midjourney V9',vendor:'Midjourney',category:'image',publishedAt:'2026-12-17',summary:'设定',url:'https://example.com/mj'},
@@ -2745,4 +2745,17 @@ test('official launch films have a dedicated shareable filter, grouped by model 
  assert.match(html,/data-model-open="magi-2" data-model-version="magi-2-5"/);
  assert.doesNotMatch(html,/官方教程与工作流|class="method-entry"/);
  run("state.query='Dreamina';render()");assert.match(node('content').innerHTML,/Dreamina/);assert.doesNotMatch(node('content').innerHTML,/Higgsfield.*Seedance 2.6 和 Flash/);
+});
+
+test('a version sighted at an official place reaches the new-model page and brief, with its films, until its release is recorded',async()=>{
+ const {run,node}=setup({query:'?view=fresh'});await run('loadAllForTests()');
+ const day=run('chinaDay(Date.now())'),model={modelFamilyId:'kling',modelVersionId:'testmodel-9',modelName:'Testmodel 9',category:'video'};
+ const film=(brand,n)=>({...model,brand,platform:'YouTube',title:'Film '+n,url:'https://www.youtube.com/watch?v=testfilm00'+n,day});
+ const doc={schema:'launch-films/v1',sightings:[{...model,vendor:'Maker',day,sources:[{brand:'Higgsfield',url:'https://higgsfield.ai/test',day}]}],items:[film('Maker',1),film('LibTV',2)]};
+ run('state.launchFilms='+JSON.stringify(doc)+';render()');
+ assert.match(node('content').innerHTML,/抢先发现[\s\S]*Testmodel 9[\s\S]*Higgsfield 官方已出现这个新型号/);assert.match(node('content').innerHTML,/宣传片 2 条/);
+ run("setView('brief')");assert.match(node('content').innerHTML,/新品宣传片[\s\S]*Testmodel 9[\s\S]*2 家发了/);
+ run("setView('practice',{modelPracticeType:'launch',practiceCategory:'视频'})");assert.match(node('content').innerHTML,/Testmodel 9[\s\S]*testfilm001/);
+ run('state.modelReleases.push('+JSON.stringify({...model,vendor:'Maker',publishedAt:day,summary:'s',url:'https://e.com'})+");setView('fresh')");
+ assert.doesNotMatch(node('content').innerHTML,/抢先发现/);
 });

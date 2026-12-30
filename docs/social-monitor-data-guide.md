@@ -74,3 +74,11 @@ Cloudflare 独立看门狗只触发 GitHub Actions 的到期采集，不访问�
 ## 重点账号（帖子追踪）
 
 用户点名固定追踪的官方账号写在 `config/followed-accounts.json`（`name` 用 AIHOT 的来源名称，`handle` 不带 @）。`scripts/collect_followed_accounts.py` 随 AIHOT 精选一起运行，从 AIHOT 公开接口读该账号近 7 天的全部帖子，不直接读取 X；5 分钟内连发的帖子合成一行，低于 `minScore` 的不显示。结果在 `site/data/followed-posts.json`，显示在今日速览和官方账号监控的「重点账号」。读取失败时保留上次内容。
+
+## 新型号抢先发现与新品宣传片
+
+`scripts/collect_launch_films.py` 每轮采集运行一次，写 `site/data/launch-films.json`，配置在 `config/launch-films.json`。
+
+- **抢先发现（`sightings`）**：模型库已有的系列出现更高的版本号时登记，不需要预先写型号。竞品官网入口、竞品竞技场、原厂自己的账号，出现一次就算；其他平台的账号可能是猜测，要两家都提到才算。模型库收录该版本后自动消失。在「模型上新」和今日速览标「抢先发现」。全新系列（名字从没见过）不在此列，仍靠厂商信源和资讯补漏。
+- **宣传片（`items`）**：近 30 天新模型和抢先发现的型号，从官方 YouTube 频道、官方 X 账号（经 AIHOT）和带视频的官网发布页收集。只收标题点名该型号的；原厂自己的视频可以只在简介里点名。教程、对比、促销、比赛和创作者转发不收。
+- **读不到的平台**：Instagram、小红书、B站空间不允许程序读取，视频号没有找到公开网页，抖音和 TikTok 认不出官方账号。这些片子手工录在 `model-practice.json` 的 `launchFilm` 条目，脚本会一起带上，同一地址以手工条目为准。
