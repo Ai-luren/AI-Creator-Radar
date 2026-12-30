@@ -1585,5 +1585,24 @@
     ]
    ]
   }
- }
+ },
+  {
+    "id": "sandai-cn-model-home",
+    "name": "Sand.ai 中国官方模型发布主页",
+    "type": "html",
+    "url": "https://sandai.cn/",
+    "fallbackUrls": [
+      "https://sand.ai/"
+    ],
+    "fallbackOnZeroMatch": true,
+    "vendor": "Sand.ai",
+    "official": true,
+    "active": true,
+    "updateType": "model-card",
+    "modelMatches": {
+      "magi-2": [
+        "re:\\bMAGI[- ]2(?:\\.5)?\\b"
+      ]
+    }
+  }
 ]
