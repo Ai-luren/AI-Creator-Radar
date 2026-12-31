@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
+const src=fs.readFileSync(path.join(__dirname,'../site/creator-competitors.js'),'utf8');
+const block=src.slice(src.indexOf('var competitorMatrixDimensions='),src.indexOf('var competitorMatrixReviewed='));
+const dims=vm.runInNewContext(block+';competitorMatrixDimensions');
+const matches=(id,text)=>dims.find(d=>d.id===id)?.pattern?.test(text)===true;
+assert.ok(matches('desktop','即梦 PC 客户端新增本地 Agent'));
+assert.ok(matches('desktop','即梦桌面 · Computer Use（操作电脑）'));
+assert.ok(matches('agent','Computer Use（操作电脑）'));
+assert.ok(matches('desktop','Flova Koda for macOS'));
+assert.ok(!matches('desktop','普通图片生成'));
