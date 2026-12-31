@@ -2521,6 +2521,13 @@ test('entries found on competitor menus join the feed without repeating a review
  assert.match(html,/官网新入口：模型测评/);assert.match(html,/接入 Kling 5\.0/);
 });
 
+test('a maker with a platform of its own is not counted as adopting its own model',()=>{
+ const {run}=setup({query:'',now:'2026-12-24T08:00:00Z'});
+ const rows=['TapNow','LibTV','Flova','可灵'].map(brand=>({brand,name:'动画实验室 × Kling 9.9',area:'',type:'功能更新',day:'2026-12-23',observed:true,url:'https://example.com/a'}));
+ const html=run('briefTogether('+JSON.stringify(rows)+',Date.now(),[]).join("")');
+ assert.match(html,/3 家/);assert.doesNotMatch(html,/可灵/);
+});
+
 test('a menu entry joins the reviewed record of the same studio, and only that brand and day',()=>{
  const {run}=setup({query:'',now:'2026-12-24T08:00:00Z'});
  const day=run('chinaDay(new Date().toISOString())'),row=(title,brand='即梦')=>({brand,title,kind:'产品 / 功能',observedOn:day,sourceUrl:'https://example.com/'+encodeURIComponent(brand+title)});
