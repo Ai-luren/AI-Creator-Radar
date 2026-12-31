@@ -49,6 +49,8 @@ jobs:
           cp -r . /tmp/radar-aged
           python3 tests/age_data.py /tmp/radar-aged/site/data
           cd /tmp/radar-aged
+          # test_audio_release_stages compares the release digest with its sources; the copy empties only the digest.
+          python3 -m unittest $(ls tests/test_*.py | grep -v test_audio_release_stages)
           node --test tests/test_scheduler_worker.mjs tests/test_deploy_verified_pages.cjs tests/canonical-events.test.cjs tests/model-library-taxonomy.test.cjs tests/test_arena_boards.mjs tests/test_overview.mjs
           python3 -m http.server 8765 --bind 127.0.0.1 --directory site >/tmp/radar-aged-server.log 2>&1 &
           trap 'kill $! 2>/dev/null || true' EXIT
