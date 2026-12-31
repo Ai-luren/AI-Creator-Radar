@@ -310,7 +310,7 @@ function hotTopics(t){
  return Object.keys(g).map(function(k){var e=g[k],all={};['contest','feature','guide'].forEach(function(n){e[n]=Object.keys(e[n]).map(function(b){all[b]=1;return e[n][b]}).sort(function(a,b){return b.day.localeCompare(a.day)})});
   // The model most of these contests are built on, and everyone who offers it.
   var m=Object.keys(e.models).map(function(id){return Object.assign({id:id},e.models[id])}).sort(function(a,b){return Object.keys(b.by).length-Object.keys(a.by).length})[0];
-  if(m&&Object.keys(m.by).length>2){var has=function(x){return briefModels(x.name+' '+(x.t||'')).some(function(y){return y[0]===m.id})};rows.forEach(function(x){if(has(x))m.by[x.brand]=1});e.model={name:m.name,brands:Object.keys(m.by),own:own.some(has)}}
+  if(m&&Object.keys(m.by).length>2){var has=function(x){return briefModels(x.name+' '+(x.t||'')).some(function(y){return y[0]===m.id})};rows.forEach(function(x){if(has(x)&&!ownModel(x.brand,m.id))m.by[x.brand]=1});e.model={name:m.name,brands:Object.keys(m.by),own:own.some(has)}}
   e.brands=Object.keys(all);e.latest=[].concat(e.contest,e.feature,e.guide).map(function(x){return x.day}).sort().pop()||'';return e
  }).filter(function(e){return e.brands.length>3&&[e.contest,e.feature,e.guide].filter(function(l){return l.length}).length>1&&Math.max(e.contest.length,e.feature.length)>2&&withinDays(e.latest,7,t)}).sort(function(a,b){return b.brands.length-a.brands.length});
 }
@@ -412,11 +412,12 @@ function briefNews(t,D){
 var briefFeat=[['模型竞技场',/arena|竞技场/i],['动漫 / 漫画工作室',/(anime|animation) studio|(动漫|动画|漫画)工作室/i],['MCP',/\bmcp\b/i],['桌面端',/桌面(端|版|客户端|应用)|PC 客户端|\bdesktop\b/i],['数字人',/数字人|avatar|lip ?sync|对口型/i],['音乐',/音乐|music|歌曲/i],['3D',/\b3D\b|建模|白模/i],['剧本 / 分镜',/剧本|分镜|storyboard/i]],
  briefModelRe=/\b(seedance|kling|muse|happy ?wan|veo|sora|nano ?banana|gpt|mirelo|pixverse|krea|fish audio|seedream|hailuo|vidu|flux|midjourney|suno|magi)(?:[\s-]*(sfx|image|video|prime))?[\s-]*v?([a-z]?\d+(?:\.\d+)?(?![\dks]))?/gi;
 function briefModels(s){var m,r=[];briefModelRe.lastIndex=0;while((m=briefModelRe.exec(s)))r.push([(m[1]+(m[3]||'')).toLowerCase().replace(/ /g,''),m[1]+(m[3]?' '+m[3]:''),m[2]||'']);return r}
+function ownModel(brand,id){return id.indexOf(brand==='可灵'?'kling':brand.toLowerCase())===0}
 function briefTogether(rows,t,past){
  var g={},hm=function(x){return x.at?new Date(Date.parse(x.at)+288e5).toISOString().slice(11,16):''},key=function(x){return x.day+hm(x)},add=function(k,name,x,feat,v){var e=g[k]||(g[k]={name:name,feat:feat,by:{},v:{}}),o=e.by[x.brand];if(v)e.v[v[0].toUpperCase()+v.slice(1).toLowerCase()]=1;if(!o||key(x)<key(o))e.by[x.brand]=x};
  rows.forEach(function(x){var s=x.name+' '+(x.t||'')+' '+x.area;
   // A maker's own channel ("Seedance 2.6 on PixVerse") does not adopt its own model.
-  briefModels(s).forEach(function(m){if(m[0].indexOf(x.brand.toLowerCase()))add(m[0],m[1],x,0,m[2])});
+  briefModels(s).forEach(function(m){if(!ownModel(x.brand,m[0]))add(m[0],m[1],x,0,m[2])});
   briefFeat.forEach(function(f){if(f[1].test(s))add(f[0],f[0],x,f[1])})});
  // A model named without a version joins the one versioned entry of its family.
  Object.keys(g).forEach(function(k){if(g[k].feat||/\d$/.test(k))return;var v=Object.keys(g).filter(function(o){return o!==k&&o.indexOf(k)===0&&/\d$/.test(o)});if(v.length!==1)return;for(var b in g[k].by)if(!g[v[0]].by[b])g[v[0]].by[b]=g[k].by[b];delete g[k]});

@@ -25,6 +25,8 @@ PAGES = {
     "CapCut": [("", "https://www.capcut.com/"), ("AI 工具", "https://www.capcut.com/magic-tools")],
     "剪映": [("", "https://www.jianying.com/")],
     "即梦": [("", "https://jimeng.jianying.com/ai-tool/home")],
+    # A model maker with a creation platform of its own; new pages appear here before its blog names them.
+    "可灵": [("", "https://kling.ai/app/")],
 }
 # Flova sends its whole menu in the page itself; its scripts then take the closed menus out again.
 WITHOUT_SCRIPTS = {"Flova"}
@@ -70,8 +72,9 @@ READ = """() => {
     while ((n = w.nextNode())) { const p = n.parentElement;
       if (p && p.closest('script,style,noscript')) continue;
       const t = n.textContent.replace(/\\s+/g, ' ').trim(); if (t) r.push(t); } return r; };
-  const area = 'nav,header,aside,[role=navigation],[role=tablist],[role=menu]', out = [];
-  document.querySelectorAll('a,button,[role=tab],[role=menuitem],[role=link]').forEach(e => {
+  // Kling draws its home tabs as plain blocks inside .secondary-tabs.
+  const area = 'nav,header,aside,[role=navigation],[role=tablist],[role=menu],.secondary-tabs', out = [];
+  document.querySelectorAll('a,button,[role=tab],[role=menuitem],[role=link],.secondary-tabs>div').forEach(e => {
     if (e.closest('footer') || !(e.closest(area) || e.matches('[role=tab],[role=menuitem]'))) return;
     const a = e.closest('a'); out.push([texts(e).slice(0, 6), a ? a.getAttribute('href') || '' : '']); });
   // A tab that is not open yet is often plain text next to a "coming soon" mark.
