@@ -504,6 +504,8 @@ var competitorMatrixDimensions=[
  {id:'other',name:'其他产品功能',pattern:null}
 ];
 var competitorMatrixReviewed=[
+ {brand:'即梦',name:'即梦桌面 · Computer Use（操作电脑）',dimensions:['desktop','agent'],url:'https://jimeng.jianying.com/tutorials/desktop-manual',reviewedOn:'2026-12-31',note:'官方手册 2.9：支持的客户端版本在本地会话中选择操作电脑，经授权操作应用；示例用剪映剪辑。核对日不是上线日。'},
+ {brand:'即梦',name:'即梦桌面 · Browser Use 与应用连接器',dimensions:['desktop','agent','plugin'],url:'https://jimeng.jianying.com/tutorials/desktop-manual',reviewedOn:'2026-12-31',note:'官方桌面手册列出浏览器操作、Blender、After Effects、ComfyUI 等连接器；不推定每个客户端版本均支持。'},
  {brand:'OiiOii',name:'画布式镜头编辑器',dimensions:['canvas','editing'],url:'https://www.oiioii.ai/zh/changelog',reviewedOn:'2026-11-28',note:'官方 v4.0 日志明确说明自由画布与单镜头重生成；日志仅标2026年2月，不当作近期上新。'},
  {brand:'TapNow',name:'Agentic Creative Canvas',dimensions:['canvas','agent'],url:'https://docs.tapnow.ai/en/docs/new-canvas/meet-the-new-canvas',reviewedOn:'2026-11-28',note:'官方画布指南；Agent 对话及画布创作。非本周上新。'},
  {brand:'TapNow',name:'画布项目管理',dimensions:['project'],url:'https://docs.tapnow.ai/zh/docs/projects/manage-canvases',reviewedOn:'2026-11-28',note:'官方项目管理指南。'},
