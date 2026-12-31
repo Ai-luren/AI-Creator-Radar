@@ -84,7 +84,7 @@ python3 scripts/serve_local.py --port 8080 --no-open
 | `ranking-sources.json` | 保留资料 | 榜单来源说明 |
 | `creator-contests.json` | 创作资料 | 维护者核验比赛和计划 |
 | `creator-link-status.json` | 运行 | check_creator_links |
-| `creator-opportunity-discovery.json` | 观察 | collect_creator_opportunities |
+| `creator-opportunity-discovery.json` | 观察；`live` 为主办方官网上正在进行的比赛，页面直接列出；汇总站线索不显示 | collect_creator_opportunities |
 | `social-accounts.json` | 官方账号快照 | 本机/授权维护者；link_model_records 补引用 |
 | `social-platforms.json` | 工具目录 | 维护者；link_model_records 补引用（名称是历史遗留） |
 | `collection-health.json` | 运行 | collection_health |
