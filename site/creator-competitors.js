@@ -504,6 +504,8 @@ var competitorMatrixDimensions=[
  {id:'other',name:'其他产品功能',pattern:null}
 ];
 var competitorMatrixReviewed=[
+ {brand:'即梦',name:'即梦桌面 · AE 可编辑片头',dimensions:['desktop','agent','plugin','editing'],url:'https://jimeng.jianying.com/tutorials/desktop-manual',reviewedOn:'2026-12-31',note:'手册 2.6.2：连接本地 After Effects，制作 5 秒竖屏片头；画布预览，AE 工程保留图层和关键帧。属于专用连接器，不等同 Computer Use；手册未给上线日。'},
+ {brand:'ChatCut',name:'桌面端 · 外部 Agent 直连时间线',dimensions:['desktop','agent','plugin','editing'],url:'https://chatcut.io/zh/docs/changelog/2026-12-30-kling-4-5-multi-ref-local-agent-plugins-web-hdr-fixes',reviewedOn:'2026-12-31',note:'12/30 日志：Cursor、Codex 本地等七款通过本地 MCP 访问素材、编辑时间线并导出。与云端网页插件分开；以 Desktop 版本和插件文档为准。'},
  {brand:'即梦',name:'即梦桌面 · Computer Use（操作电脑）',dimensions:['desktop','agent'],url:'https://jimeng.jianying.com/tutorials/desktop-manual',reviewedOn:'2026-12-31',note:'官方手册 2.9：支持的客户端版本在本地会话中选择操作电脑，经授权操作应用；示例用剪映剪辑。核对日不是上线日。'},
  {brand:'即梦',name:'即梦桌面 · Browser Use 与应用连接器',dimensions:['desktop','agent','plugin'],url:'https://jimeng.jianying.com/tutorials/desktop-manual',reviewedOn:'2026-12-31',note:'官方桌面手册列出浏览器操作、Blender、After Effects、ComfyUI 等连接器；不推定每个客户端版本均支持。'},
  {brand:'OiiOii',name:'画布式镜头编辑器',dimensions:['canvas','editing'],url:'https://www.oiioii.ai/zh/changelog',reviewedOn:'2026-11-28',note:'官方 v4.0 日志明确说明自由画布与单镜头重生成；日志仅标2026年2月，不当作近期上新。'},
