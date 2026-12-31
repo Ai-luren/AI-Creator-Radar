@@ -1581,8 +1581,106 @@
         ]
       },
       {
-        "name": "打击感",
+        "name": "打斗和打击感",
         "terms": [
+          {
+            "name": "三点透视压缩",
+            "en": "Three-point Perspective + Foreshortening",
+            "looks": "从很低或很高的地方斜着拍，左右和上下的线都往远处收。近处的拳头、鞋底特别大，后面的手臂和身体叠短，像要冲出画面。",
+            "write": "贴地低机位仰拍，三点透视：两侧楼房的竖线向天空一点收拢。主角从空中一脚踹向镜头，鞋底占满半个画面，小腿和身体沿纵深叠短，头部缩小在楼顶之间；踹中后马上切回正常比例，对手贴地滑出去。",
+            "avoid": "只写「三点透视」，模型多半只换个仰角。要写清哪里最大、哪里叠短、线往哪收。它和长焦压缩相反，长焦是把远近压平。",
+            "refs": [
+              {
+                "title": "维基百科：透视缩短（英文）",
+                "url": "https://en.wikipedia.org/wiki/Foreshortening"
+              },
+              {
+                "title": "维基百科：三点透视（英文）",
+                "url": "https://en.wikipedia.org/wiki/Perspective_(graphical)"
+              }
+            ]
+          },
+          {
+            "name": "一拍二拖影",
+            "en": "Smear on Twos",
+            "looks": "一张画停两格，每秒约 12 张，最快的那一下用一张手绘拖影带过去。看着一顿一顿，但很有劲，是手绘动画的味道。",
+            "write": "人物动作用一拍二，每张画停两格。挥拳时起手姿势清楚停住，中间只用一张手绘拖影：手臂拉成一道弧形色块；下一张直接到打中的姿势，轮廓立刻变清楚。背景和镜头保持顺滑。",
+            "avoid": "写「丝滑流畅」或整段都拖影，顿挫感就没了。模型不一定严格按格数来，先用短片试。",
+            "refs": [
+              {
+                "title": "动作导演 Skill：动画时间",
+                "url": "https://github.com/turtlefb1222/kling-action-impact/blob/main/references/grammars/22-animation-timing.md"
+              },
+              {
+                "title": "可灵分镜导演 Skill：速度",
+                "url": "https://github.com/CDCSNkl/keling4.5_skill/blob/main/skills/kling-fight-prompts/references/speed.md"
+              },
+              {
+                "title": "维基百科：拖影帧（英文）",
+                "url": "https://en.wikipedia.org/wiki/Smear_frame"
+              }
+            ]
+          },
+          {
+            "name": "受力代价",
+            "en": "Weight & Consequence",
+            "looks": "每一下都要留下后果：先看到哪里变形，再看人往哪退、脚下和周围坏了什么、伤一直带着。观众靠这些判断这一下有多重。",
+            "write": "重拳打中格挡的前臂：前臂先被压弯，肩膀跟着下沉，后脚在石板上犁出两道沟，退三步才停住，身后墙面裂开。此后左臂一直垂着，只能用右手接招。",
+            "avoid": "只写「威力巨大」加爆炸。打完人马上站直、衣服完好、地面没事，再大的特效也显得轻。",
+            "refs": [
+              {
+                "title": "可灵分镜导演 Skill：打斗写法",
+                "url": "https://github.com/CDCSNkl/keling4.5_skill/blob/main/skills/kling-fight-prompts/SKILL.md"
+              },
+              {
+                "title": "动作导演 Skill：身体和环境",
+                "url": "https://github.com/turtlefb1222/kling-action-impact/blob/main/references/grammars/16-body-environment.md"
+              }
+            ]
+          },
+          {
+            "name": "换画法冲击帧",
+            "en": "Style-switch Impact Frame",
+            "looks": "打中的一瞬间，整张画换成另一种画法，比如粗墨线、铅笔草稿或水墨，下一刻再变回来。比单纯闪黑白更有手绘味。",
+            "write": "刀刃相撞的瞬间，画面换成 2 帧粗墨线手绘：白底黑线，两人只剩倾斜的剪影，笔触从刀口向外炸开，刀的位置和人物姿势不变。随后马上恢复赛璐璐上色，两人被震退半步。",
+            "avoid": "写成全片画风，后面就变不回来了。要写清在哪一下换、保留什么、什么时候恢复。确切帧数模型不一定照做，可以剪辑时补。",
+            "refs": [
+              {
+                "title": "动作导演 Skill：手绘冲击帧",
+                "url": "https://github.com/turtlefb1222/kling-action-impact/blob/main/references/grammars/18-hand-drawn-impact-frames.md"
+              },
+              {
+                "title": "Sakugabooru 名词表",
+                "url": "https://blog.sakugabooru.com/glossary/"
+              }
+            ]
+          },
+          {
+            "name": "余势跟随",
+            "en": "Follow-through / Overlapping Action",
+            "looks": "身体停了，头发、衣摆、武器还往前甩一下再落回来。动作因此有惯性，不会像木偶。",
+            "write": "重拳挥空后急停：拳头先停住，肩膀晚半拍才收，长发、衣摆和腰带继续往前甩过手臂，再落回身后；对手趁这一下从侧面切入。",
+            "avoid": "头发和衣服一直乱飘，和动作对不上，就成了风在吹。",
+            "refs": [
+              {
+                "title": "维基百科：动画十二法则（英文）",
+                "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+              }
+            ]
+          },
+          {
+            "name": "残影",
+            "en": "Afterimage",
+            "looks": "人已经到了新位置，旧位置还留着几个变淡的轮廓。拖影是把身体拉长，残影是留下好几个影子。",
+            "write": "主角侧移闪开，原地留下三个依次变淡的半透明轮廓，真身颜色最实、线条最清楚；对手一拳打穿最近的残影，残影随即散掉。",
+            "avoid": "残影和真身一样清楚，看着像分身，分不清哪个是本人。",
+            "refs": [
+              {
+                "title": "可灵分镜导演 Skill：速度",
+                "url": "https://github.com/CDCSNkl/keling4.5_skill/blob/main/skills/kling-fight-prompts/references/speed.md"
+              }
+            ]
+          },
           {
             "name": "冲击帧",
             "en": "Impact Frame",
