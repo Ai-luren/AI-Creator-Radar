@@ -2521,6 +2521,13 @@ test('entries found on competitor menus join the feed without repeating a review
  assert.match(html,/官网新入口：模型测评/);assert.match(html,/接入 Kling 5\.0/);
 });
 
+test('a menu entry joins the reviewed record of the same studio, and only that brand and day',()=>{
+ const {run}=setup({query:'',now:'2026-12-24T08:00:00Z'});
+ const day=run('chinaDay(new Date().toISOString())'),row=(title,brand='即梦')=>({brand,title,kind:'产品 / 功能',observedOn:day,sourceUrl:'https://example.com/'+encodeURIComponent(brand+title)});
+ run('state.appUpdates='+JSON.stringify({reviewedObservations:[row('动漫工作室 × Kling 9.9')]})+';state.siteEntries='+JSON.stringify([row('官网新入口：动漫工作室'),row('官网新入口：动漫工作室','OiiOii'),row('官网新入口：画布')]));
+ assert.deepEqual(JSON.parse(run('JSON.stringify(followEvents(state.appUpdates,{},14,Date.now()).map(function(x){return x.brand+x.name}).sort())')),['OiiOii官网新入口：动漫工作室','即梦动漫工作室 × Kling 9.9','即梦官网新入口：画布']);
+});
+
 test('a news item whose headline is only a link is left out of the brief',()=>{
  const {run}=setup({now:'2026-12-25T04:00:00Z'});
  const item=(title,n)=>({title,category:'ai-models',publishedAt:'2026-12-24T12:00:00Z',links:{original:'https://example.com/'+n}});

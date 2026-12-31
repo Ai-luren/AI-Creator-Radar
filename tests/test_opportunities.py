@@ -108,6 +108,15 @@ class OpportunityCards(unittest.TestCase):
         self.assertEqual([len(r["offers"]) for r in table["models"]], [1, 1, 1, 1])
         self.assertEqual([(s["name"], [o["title"] for o in s["offers"]]) for s in table["scenes"]], [("电影短片", ["How we made a film"])])
 
+    def test_new_menu_entries_join_the_group_and_checked_ones_replace_tutorials(self):
+        entries = [{"brand": "OiiOii", "title": "官网新入口：模型竞技场", "kind": "产品 / 功能", "sourceUrl": "https://www.oiioii.ai/zh/", "observedOn": "2026-12-20"},
+                   {"brand": "Flova", "title": "Arena 1.0", "kind": "模型接入", "sourceUrl": "https://www.flova.ai/", "observedOn": "2026-12-20"}]
+        checked = {"brand": "Higgsfield", "title": "Arena × Muse Video 2", "sourceUrl": "https://higgsfield.ai/arena", "observedOn": "2026-12-21",
+                   "packaging": {"models": ["Muse Video 2"], "scenes": ["动漫"]}}
+        gap, _ = b.build({}, {"events": [event("h", "Arena tutorial")], "reviewedObservations": [checked]}, CATALOG, STUDIOS, BRANDS, {}, {}, {}, TODAY, entries=entries)
+        self.assertEqual([(c["brand"], c["title"]) for c in gap["features"][0]["competitors"]],
+                         [("OiiOii", "官网新入口：模型竞技场"), ("Higgsfield", "Arena × Muse Video 2")])
+
     def test_shipped_trends_config(self):
         for t in b.load_studios()["trends"]:
             re.compile(t["pattern"])
