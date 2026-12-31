@@ -2,8 +2,8 @@
  "schema": "opportunities/v2",
  "windowEnd": "2026-12-31",
  "picks": [
-  "package:nanobanana3",
-  "feature:code-to-video",
+  "package:kling45preview",
+  "feature:anime-studio",
   "model:qwenimage35"
  ],
  "history": {
@@ -28,8 +28,8 @@
    "sig": "family|"
   },
   "package:kling45preview": {
-   "since": "2026-12-22",
-   "sig": "version|Higgsfield,TapNow"
+   "since": "2026-12-31",
+   "sig": "version|Higgsfield,OiiOii,TapNow,即梦"
   },
   "package:nanobanana3": {
    "since": "2026-12-29",
@@ -46,9 +46,74 @@
   "feature:code-to-video": {
    "since": "2026-12-30",
    "sig": "page|Higgsfield,LibTV,TapNow,即梦"
+  },
+  "feature:anime-studio": {
+   "since": "2026-12-31",
+   "sig": "page|Higgsfield,OiiOii,TapNow,即梦"
   }
  },
  "cards": [
+  {
+   "id": "package:kling45preview",
+   "title": "把 Kling 4.5 Preview 做成场景方案",
+   "category": "video",
+   "why": "单次可生成最长 45 秒，提供 480p 草稿预览",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "用 Kling 4.5 做动漫：官方拆解",
+     "url": "https://higgsfield.ai/@higgsfield.studio/blogs/how-to-make-a-6-minute-animated-ai-thriller-in-one-chat",
+     "day": "2026-12-29",
+     "observed": false
+    },
+    {
+     "brand": "Higgsfield",
+     "title": "用 Kling 4.5 做电影短片：官方拆解",
+     "url": "https://higgsfield.ai/@higgsfield.studio/blogs/kling-4-5-film",
+     "day": "2026-12-28",
+     "observed": false
+    },
+    {
+     "brand": "Higgsfield",
+     "title": "用 Kling 4.5 做动漫：官方拆解",
+     "url": "https://higgsfield.ai/@higgsfield.studio/blogs/kling-4-5-for-anime-3-scenes-breakdown-with-full-prompts",
+     "day": "2026-12-23",
+     "observed": false
+    },
+    {
+     "brand": "即梦",
+     "title": "动漫工作室 × Kling 4.5 Preview",
+     "url": "https://jimeng.jianying.com/ai-tool/comic-studio",
+     "day": "2026-12-30",
+     "observed": true
+    },
+    {
+     "brand": "OiiOii",
+     "title": "动画梦工厂 × Kling 4.5",
+     "url": "https://www.oiioii.tv/animation",
+     "day": "2026-12-25",
+     "observed": true
+    },
+    {
+     "brand": "TapNow",
+     "title": "Animation Studio × Kling 4.5 Preview",
+     "url": "https://app.tapnow.media/home/app-store?detail=skill&name=animation-studio",
+     "day": "2026-12-22",
+     "observed": true
+    }
+   ],
+   "sourceUrl": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access?tab=all",
+   "kind": "package",
+   "fact": "Higgsfield、即梦、OiiOii、TapNow 已用它做了动漫、电影短片方案",
+   "ours": {
+    "level": "version",
+    "text": "模型已有；相关页面：Anime AI Video Generator、Cinematic Studio",
+    "url": "https://renoise.ai/features/ai-anime-video-generator"
+   },
+   "suggestion": "可考虑：加一个用 Kling 4.5 Preview 做动漫或电影短片的一键方案",
+   "day": "2026-12-30",
+   "score": 12
+  },
   {
    "id": "package:nanobanana3",
    "title": "把 Nano Banana 3 做成场景方案",
@@ -116,6 +181,52 @@
    "score": 9
   },
   {
+   "id": "feature:anime-studio",
+   "kind": "feature",
+   "title": "动漫 / 漫画工作室",
+   "category": "feature",
+   "why": "",
+   "fact": "Higgsfield、TapNow、OiiOii、即梦 都在做，最近一家 12-30 发现",
+   "ours": {
+    "level": "page",
+    "url": "https://renoise.ai/features/ai-anime-video-generator",
+    "text": "有相关页面：Anime AI Video Generator"
+   },
+   "suggestion": "可考虑：对照这几家，把现有动漫页扩成短故事出成片的工作室",
+   "evidence": [
+    {
+     "brand": "Higgsfield",
+     "title": "Meet Higgsfield Anime Studio: Short Story to Anime Video",
+     "url": "https://higgsfield.ai/blog/meet-higgsfield-anime-studio",
+     "day": "2026-12-19",
+     "observed": false
+    },
+    {
+     "brand": "TapNow",
+     "title": "Animation Studio × Kling 4.5 Preview",
+     "url": "https://app.tapnow.media/home/app-store?detail=skill&name=animation-studio",
+     "day": "2026-12-22",
+     "observed": true
+    },
+    {
+     "brand": "OiiOii",
+     "title": "动画梦工厂 × Kling 4.5",
+     "url": "https://www.oiioii.tv/animation",
+     "day": "2026-12-25",
+     "observed": true
+    },
+    {
+     "brand": "即梦",
+     "title": "动漫工作室 × Kling 4.5 Preview",
+     "url": "https://jimeng.jianying.com/ai-tool/comic-studio",
+     "day": "2026-12-30",
+     "observed": true
+    }
+   ],
+   "day": "2026-12-30",
+   "score": 8
+  },
+  {
    "id": "feature:code-to-video",
    "kind": "feature",
    "title": "代码成片 / 动效（MG）",
@@ -131,7 +242,7 @@
    "evidence": [
     {
      "brand": "LibTV",
-     "title": "代码成片",
+     "title": "代码成片：说一句创意，Agent 用代码做视频",
      "url": "https://www.libtv.com/",
      "day": "2026-12-18",
      "observed": true
@@ -291,45 +402,6 @@
    "score": 5
   },
   {
-   "id": "feature:anime-studio",
-   "kind": "feature",
-   "title": "动漫 / 漫画工作室",
-   "category": "feature",
-   "why": "",
-   "fact": "TapNow、Higgsfield、即梦 都在做，最近一家 12-21 发现",
-   "ours": {
-    "level": "page",
-    "url": "https://renoise.ai/features/ai-anime-video-generator",
-    "text": "有相关页面：Anime AI Video Generator"
-   },
-   "suggestion": "可考虑：对照这几家，把现有动漫页扩成短故事出成片的工作室",
-   "evidence": [
-    {
-     "brand": "TapNow",
-     "title": "Animation Studio",
-     "url": "https://app.tapnow.media/home/app-store",
-     "day": "2026-12-18",
-     "observed": true
-    },
-    {
-     "brand": "Higgsfield",
-     "title": "Meet Higgsfield Anime Studio: Short Story to Anime Video",
-     "url": "https://higgsfield.ai/blog/meet-higgsfield-anime-studio",
-     "day": "2026-12-19",
-     "observed": false
-    },
-    {
-     "brand": "即梦",
-     "title": "即梦｜漫画工作室产品介绍",
-     "url": "https://jimeng.jianying.com/tutorials",
-     "day": "2026-12-21",
-     "observed": true
-    }
-   ],
-   "day": "2026-12-21",
-   "score": 5
-  },
-  {
    "id": "model:flux31video",
    "title": "FLUX 3.1 Video",
    "category": "video",
@@ -354,53 +426,6 @@
    "fact": "Higgsfield 已上线，最早 12-09",
    "suggestion": "可考虑：同系列升级到 FLUX 3.1 Video",
    "score": 5
-  },
-  {
-   "id": "package:kling45preview",
-   "title": "把 Kling 4.5 Preview 做成场景方案",
-   "category": "video",
-   "why": "单次可生成最长 45 秒，提供 480p 草稿预览",
-   "evidence": [
-    {
-     "brand": "Higgsfield",
-     "title": "用 Kling 4.5 做动漫：官方拆解",
-     "url": "https://higgsfield.ai/@higgsfield.studio/blogs/how-to-make-a-6-minute-animated-ai-thriller-in-one-chat",
-     "day": "2026-12-29",
-     "observed": false
-    },
-    {
-     "brand": "Higgsfield",
-     "title": "用 Kling 4.5 做电影短片：官方拆解",
-     "url": "https://higgsfield.ai/@higgsfield.studio/blogs/kling-4-5-film",
-     "day": "2026-12-28",
-     "observed": false
-    },
-    {
-     "brand": "Higgsfield",
-     "title": "用 Kling 4.5 做动漫：官方拆解",
-     "url": "https://higgsfield.ai/@higgsfield.studio/blogs/kling-4-5-for-anime-3-scenes-breakdown-with-full-prompts",
-     "day": "2026-12-23",
-     "observed": false
-    },
-    {
-     "brand": "TapNow",
-     "title": "Animation Studio × Kling 4.5 Preview",
-     "url": "https://app.tapnow.media/home/app-store?detail=skill&name=animation-studio",
-     "day": "2026-12-22",
-     "observed": true
-    }
-   ],
-   "sourceUrl": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access?tab=all",
-   "kind": "package",
-   "fact": "Higgsfield、TapNow 已用它做了动漫、电影短片方案",
-   "ours": {
-    "level": "version",
-    "text": "模型已有；相关页面：Anime AI Video Generator、Cinematic Studio",
-    "url": "https://renoise.ai/features/ai-anime-video-generator"
-   },
-   "suggestion": "可考虑：加一个用 Kling 4.5 Preview 做动漫或电影短片的一键方案",
-   "day": "2026-12-29",
-   "score": 10
   },
   {
    "id": "feature:model-arena",
@@ -567,5 +592,5 @@
    "score": 5
   }
  ],
- "updatedAt": "2026-12-31T06:51:32Z"
+ "updatedAt": "2026-12-31T13:44:58Z"
 }
