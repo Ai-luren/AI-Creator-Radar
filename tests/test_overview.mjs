@@ -2773,3 +2773,12 @@ test('a version sighted at an official place reaches the new-model page and brie
  run('state.modelReleases.push('+JSON.stringify({...model,vendor:'Maker',publishedAt:day,summary:'s',url:'https://e.com'})+");setView('fresh')");
  assert.doesNotMatch(node('content').innerHTML,/抢先发现/);
 });
+
+test('contests run as one series are introduced together and each stays listed',async()=>{
+ const {node,run}=setup({query:'?view=opportunities'});await run('loadAllForTests()');
+ run(`state.opportunityTab='contests';state.opportunityData={series:[{id:'s',title:'同系列比赛',summary:'说明',sourceUrl:'https://example.com/s'}],items:['甲','乙'].map(function(n,i){return {id:n,title:n+'赛场',organizer:n+' × 主办',category:'video',region:'global',deadlineDate:'2099-01-01',sourceUrl:'https://example.com/'+i,entryUrl:'https://example.com/'+i,requirements:'要求',review:'official-post',series:'s',checkedAt:'2026-01-01'}})};render()`);
+ const out=node('content').innerHTML;
+ assert.match(out,/同系列比赛/);assert.match(out,/甲、乙/);assert.match(out,/甲赛场/);assert.match(out,/乙赛场/);
+ run("state.opportunityData.items.forEach(function(x){x.deadlineDate='2000-01-01'});render()");
+ assert.doesNotMatch(node('content').innerHTML,/同系列比赛/);
+});

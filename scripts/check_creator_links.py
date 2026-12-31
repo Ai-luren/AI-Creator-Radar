@@ -36,7 +36,7 @@ def gather_links(contests, platforms):
         if x["id"] in seen:
             raise ValueError(f"Duplicate contest ID: {x['id']}")
         seen.add(x["id"])
-        if x["review"] not in {"official-page", "official-indexed", "partner-announcement"}:
+        if x["review"] not in {"official-page", "official-post", "official-indexed", "partner-announcement"}:
             raise ValueError("Unsupported source provenance")
         if x["category"] not in {"video", "image", "music"} or x["region"] not in {"domestic", "overseas", "global"}:
             raise ValueError("Unsupported contest classification")
