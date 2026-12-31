@@ -25,6 +25,11 @@ MAX_BYTES = 2_000_000
 KEYWORDS = re.compile(r"contest|competition|challenge|festival|open.call|call.for.entries|award|征集|大赛|竞赛|挑战赛|电影节", re.I)
 OPEN = re.compile(r"\bapply now\b|\bapplications are open\b|\bsubmit application\b|立即申请|开放申请|正在招募", re.I)
 CLOSED = re.compile(r"\bapplications (?:are )?closed\b|\bno longer accepting applications\b|\bnot accepting (?:new )?applications\b|暂停招募|申请已截止|报名已结束", re.I)
+# What a contest card says around its name: state, countdown and button.
+CARD_STATE = re.compile(r"^(?:ongoing|live|open|upcoming|进行中|报名中|征集中|即将开始)\b[\s·:：-]*", re.I)
+CARD_COUNTDOWN = re.compile(r"^(?:(?:ends?|starts?) in \d+ \w+|(?:\d+\s*[dhm]\s*)+left|(?:还剩|剩余|距结束)\s*\d+\s*\S+)[\s·:：-]*", re.I)
+CARD_BUTTON = re.compile(r"\s*(?:(?:view|join|see|watch|enter)(?: the)? (?:details|challenge|contest|submissions|shortlist|winning films)|\w+ details|learn more|查看详情|立即参加|去报名)$", re.I)
+ENDED = re.compile(r"^(?:finished|ended|closed|已结束|已截止|评审中)", re.I)
 INVITE = re.compile(r"\binvitation.only\b|\binvite.only\b|仅限邀请|仅受邀", re.I)
 
 
@@ -37,6 +42,14 @@ def canonical(url):
     if p.scheme != "https" or not p.hostname or p.username or p.password:
         return ""
     return urlunsplit(("https", p.netloc.lower(), p.path.rstrip("/") or "/", p.query, ""))
+
+
+def contest_name(label):
+    """The contest's own name on a card, or '' when the card is over or only a button."""
+    if ENDED.match(label):
+        return ""
+    name = CARD_COUNTDOWN.sub("", CARD_STATE.sub("", label))
+    return CARD_BUTTON.sub("", name).strip(" ·:：-")
 
 
 class Page(HTMLParser):
@@ -97,15 +110,19 @@ def candidates(source, page, final_url, known):
         if not url or url in known or urlsplit(url).hostname != urlsplit(final_url).hostname:
             continue
         path = urlsplit(url).path
-        if not re.fullmatch(source["pathPattern"], path) or not KEYWORDS.search(label + " " + path.rsplit("/", 1)[-1]):
+        if not re.fullmatch(source["pathPattern"], path) or not (
+                source.get("contestsOnly") or KEYWORDS.search(label + " " + path.rsplit("/", 1)[-1])):
             continue
         title = label if len(label) >= 8 else path.rsplit("/", 1)[-1].replace("-", " ")
         if not 8 <= len(title) <= 240:
             continue
         ident = hashlib.sha256(url.encode()).hexdigest()[:20]
+        name = contest_name(label)
         results[ident] = {"id": ident, "title": title, "url": url, "sourceUrl": source["url"],
                           "sourceName": source["name"], "provenance": source["provenance"],
-                          "review": "pending", "deadlineDate": None}
+                          "review": "pending", "deadlineDate": None,
+                          # Running on the organiser's own contest page: the site may list it by name.
+                          "live": source["provenance"] == "official" and len(name) >= 6, "name": name}
         if len(results) >= 40:
             break
     return list(results.values())

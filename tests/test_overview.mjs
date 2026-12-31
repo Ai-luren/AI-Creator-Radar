@@ -2782,3 +2782,12 @@ test('contests run as one series are introduced together and each stays listed',
  run("state.opportunityData.items.forEach(function(x){x.deadlineDate='2000-01-01'});render()");
  assert.doesNotMatch(node('content').innerHTML,/同系列比赛/);
 });
+
+test('running contests from official pages are listed until they are written up',async()=>{
+ const {node,run}=setup({query:'?view=opportunities'});await run('loadAllForTests()');
+ run(`var seen=new Date().toISOString(),row=(id,extra)=>Object.assign({id,name:'Contest '+id,url:'https://example.com/'+id,sourceName:'Demo',firstSeenAt:seen,lastSeenAt:seen,live:true},extra);
+  state.opportunityData={items:[{sourceUrl:'https://example.com/known'}]};
+  state.opportunityDiscovery={candidates:[row('new'),row('known'),row('lead',{live:false}),row('gone',{lastSeenAt:'2020-01-01T00:00:00Z'})]}`);
+ const html=run('liveContestMarkup(new Date())');
+ assert.match(html,/Contest new/);assert.doesNotMatch(html,/Contest (known|lead|gone)/);
+});

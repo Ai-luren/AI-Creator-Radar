@@ -35,6 +35,19 @@ class CreatorOpportunityTests(unittest.TestCase):
         self.assertEqual(rows[0]["review"], "pending")
         self.assertIsNone(rows[0]["deadlineDate"])
 
+    def test_only_running_contests_on_an_organisers_own_page_are_live(self):
+        html = """<a href="/contests/1">Ongoing · Ends in 15 days Spring Film Prize</a>
+        <a href="/contests/2">进行中 · 还剩 3 天 春季动画短片赛</a>
+        <a href="/contests/3">Finished Dec 13 Autumn Film Prize</a>
+        <a href="/contests/4">View challenge</a>
+        <a href="/contests/5">Live 27d 12h left Winter Contest View details</a>"""
+        official = {**self.source, "provenance": "official", "contestsOnly": True}
+        names = [x["name"] for x in candidates(official, page(html), official["url"], set()) if x["live"]]
+        self.assertEqual(names, ["Spring Film Prize", "春季动画短片赛", "Winter Contest"])
+        listed = candidates({**self.source, "contestsOnly": True}, page(html), self.source["url"], set())
+        self.assertTrue(listed)
+        self.assertFalse(any(x["live"] for x in listed))
+
     def test_conflicting_signals_are_ambiguous(self):
         self.assertEqual(program_signal(page("<p>Apply now. Applications closed.</p>"))["signal"], "ambiguous")
         self.assertEqual(program_signal(page("<script>Apply now</script><p>Welcome</p>"))["signal"], "unconfirmed")
