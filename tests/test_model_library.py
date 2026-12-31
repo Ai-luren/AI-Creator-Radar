@@ -141,7 +141,7 @@ class ModelLibrarySchemaTests(unittest.TestCase):
         self.assertNotIn("function modelCompositeFor", html)
         self.assertNotIn("综合参考第", html)
 
-    def test_music_and_tts_categories_use_existing_reference_snapshots(self):
+    def test_music_and_tts_versions_link_to_their_reference_boards(self):
         html = frontend_source()
         reference_boards = {board["id"]: board for board in self.reference["boards"]}
         self.assertIn("music-aa-instrumental-aurion-20261112", reference_boards)
@@ -158,40 +158,6 @@ class ModelLibrarySchemaTests(unittest.TestCase):
         self.assertIn("data-version-id=", html)
         self.assertIn("model-detail-version-selected", html)
         self.assertNotIn("function modelCard(", html)
-
-        def ordered_top_ten(category_id, model_category):
-            category = next(c for c in self.maomu["categories"] if c["id"] == category_id)
-            boards = category["boards"]
-            scored = []
-            for family in self.models:
-                if family["category"] != model_category:
-                    continue
-                percentiles = []
-                for board in boards:
-                    matches = [a for a in family.get("leaderboardAliases", [])
-                               if a.get("source") == "maomu" and a.get("boardId") == board["id"]
-                               and int(a.get("rank", 0)) > 0]
-                    if matches:
-                        rank = min(int(a["rank"]) for a in matches)
-                        n = len(board.get("rows", []))
-                        percentiles.append(100 * (1 - (rank - 1) / max(n - 1, 1)))
-                if not percentiles:
-                    continue
-                percentiles.sort()
-                mid = len(percentiles) // 2
-                median = percentiles[mid] if len(percentiles) % 2 else (percentiles[mid - 1] + percentiles[mid]) / 2
-                coverage = len(percentiles) / len(boards)
-                score = median * coverage + 50 * (1 - coverage)
-                scored.append((score, family["name"]))
-            return [name for _, name in sorted(scored, reverse=True)[:10]]
-
-        images = ordered_top_ten("image", "image")
-        videos = ordered_top_ten("video", "video")
-        self.assertEqual(images[:5], ["GPT Image", "MAI-Image", "Nano Banana", "Grok Imagine Image", "Seedream"])
-        self.assertIn("Kling Image", images)
-        self.assertEqual(videos[:4], ["Seedance", "Gemini Omni Flash", "MiniMax H3", "Wan"])
-        self.assertEqual(len(images), 10)
-        self.assertEqual(len(videos), 10)
 
     def test_requested_model_exclusions_are_archived_and_not_in_active_catalog(self):
         excluded_ids = {model["id"] for model in self.archive.get("models", [])}

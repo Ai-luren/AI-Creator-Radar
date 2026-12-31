@@ -1,6 +1,6 @@
 """Rewrite a COPY of site/data as if every rolling window had moved on.
 
-News, releases of the last 30 days, posts and board leaders change by themselves. Running the tests
+News, releases of the last 30 days, posts, board leaders and ranks change by themselves. Running the tests
 on the result shows which of them expect a particular item to be on the site today; those would
 start to fail on some later day without any change to the code.
 
@@ -40,6 +40,23 @@ def main(data):
             for number, row in enumerate(board["rows"], 1):
                 row[column] = f"测试模型 {number}"
     edit("arena-boards.json", boards)
+
+    # Every ranking turned upside down: a model may gain or lose any place at any refresh.
+    def upside_down(boards):
+        for board in boards:
+            ranks = [row["rank"] for row in board["rows"]]
+            for row, rank in zip(board["rows"], reversed(ranks)):
+                row["rank"] = rank
+            board["rows"].reverse()
+    edit("maomu-rankings.json", lambda d: [upside_down(c["boards"]) for c in d["categories"]])
+    edit("reference-rankings.json", lambda d: upside_down(d["boards"]))
+
+    def aliases(models):
+        for model in models:
+            for alias in model.get("leaderboardAliases", []):
+                if int(alias.get("rank") or 0) > 0:
+                    alias["rank"] = 101 - min(int(alias["rank"]), 100)
+    edit("models.json", aliases)
 
 
 if __name__ == "__main__":
