@@ -1,306 +1,265 @@
 {
   "source": "橘鸦 AI 早报",
-  "sourceUrl": "https://daily.juya.uk/issues/2026-12-30/",
-  "title": "AI 早报 2026-12-30",
-  "fetchedAt": "2026-12-30T02:17:31Z",
+  "sourceUrl": "https://daily.juya.uk/issues/2026-12-31/",
+  "title": "AI 早报 2026-12-31",
+  "fetchedAt": "2026-12-31T06:47:45Z",
   "items": [
     {
-      "category": "要闻",
-      "title": "Google 披露测试环境遭入侵致两款 Gemini 4 代码被窃",
-      "summary": "12 月 29 日，Google 安全工程副总裁 Heather Adkins 与 Google Cloud 首席信息安全官 Chris Betz 联署发文，母公司 Alphabet 同步向美国证监会（SEC）提交 Form 8-K 第 1.05 项重大网络安全事件报告，这也是 Alphabet 首次依据该条款提交监管披露。官方通报称，2026 年 12 月 24 日至 25 日，攻击者利用涉及员工凭证的安全漏洞，入侵一处托管 Gemini 模型的独立云测试环境，获取了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 两款已广泛提供模型部分版本的代码副本。\n\nGoogle 表示安全团队已阻断访问，目前没有迹象显示模型遭篡改、存在内部人员参与，或客户、用户及训练数据遭到未授权访问，也未发现攻击者接触包括未发布下一代产品在内的其他模型；公司产品与运营保持正常，正配合执法部门调查并追查攻击者身份。文章同时指出，针对 Google 及其他 AI 公司模型代码的访问、蒸馏与窃取尝试正持续出现，Google 结合自动检测、防蒸馏采样、快速账号处置与 Secure AI Framework（SAIF）多层防护机制应对，并呼吁行业共享威胁情报联防。\n\n官方披露公布后，多方媒体与安全业界迅速聚焦声明中的关键空白。多家外媒指出，Google 虽明确否认客户与训练数据受损，却既未说明被窃“代码”究竟是模型架构代码、推理服务代码还是训练相关代码，也未正面确认或否认模型权重是否同时被窃，亦未公布测试环境配置与具体损失范围。据《金融时报》援引知情人士称，仅凭被窃代码很难复现模型，且 FBI 已介入调查（FBI 拒绝置评）。\n\n不过外界普遍指出，Alphabet 罕见首次触发 SEC 重大网络安全事件披露令担忧升级；若权重同步失守并配合足够算力，攻击者即可脱离 Google 管控独立运行模型，但目前并无证据确认权重已经外泄。",
-      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "category": "模型发布",
+      "title": "Elon Musk 称新款 Grok 定名 Grok 5 并向少数用户开放 beta",
+      "summary": "Elon Musk 发文表示，新款 Grok 模型目前在 Tesla 和 SpaceX 的部分实际工程基准测试中，已超过所有公开发布的前沿模型，且仍在持续提升，因此认为将其命名为 Grok 5 很合理。他同时表示， 目前已向少数选定用户开放 Grok 5 beta 的使用 ，以收集反馈，了解还有哪些有待打磨的细节问题。\n\n此前，Elon Musk 曾以 Grok 4.8 预告新一代模型进展，并于 12 月 29 日称下一款 Grok 模型仅在 SpaceX、Tesla 及可信合作伙伴内部进行 beta 测试；如今随着模型表现持续提升，他转而将其命名为 Grok 5，并公布已向少数选定用户开放 beta 使用。",
+      "url": "https://x.com/elonmusk/status/2138440381725319215",
       "links": [
         {
-          "label": "Google 披露测试环境遭入侵致两款 Gemini 4 代码被窃",
-          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+          "label": "Elon Musk 称新款 Grok 定名 Grok 5 并向少数用户开放 beta",
+          "url": "https://x.com/elonmusk/status/2138440381725319215"
         },
         {
           "label": "#1",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-1"
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-1"
         },
         {
-          "label": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
-          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+          "label": "https://x.com/elonmusk/status/2138440381725319215",
+          "url": "https://x.com/elonmusk/status/2138440381725319215"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "grok-llm",
+          "matchedName": "Grok"
+        }
+      ]
+    },
+    {
+      "category": "模型发布",
+      "title": "阿里巴巴发布图像生成与编辑模型 Qwen-Image-3.5",
+      "summary": "阿里巴巴发布图像生成与编辑一体化模型 Qwen-Image-3.5，支持文生图、图生图和多轮连续编辑，相比上一代在生成速度和指令遵循方面均有提升。阿里巴巴称，模型能将改动限定在指定区域，在超过 100 轮连续编辑后，其余区域仍能保持像素级一致，保留人物面貌、字迹与背景细节；千问官方公众号另称，该模型在 Arena 单图编辑盲测榜以 1481 分居国产模型第一、全球第二。\n\n在多图控制与设计落地方面，Qwen-Image-3.5 单次请求最多可融合 10 张参考图，在保留主体特征的同时统一比例、透视与光影；支持原生输出带 Alpha 通道的 RGBA 透明图像，可直接生成透明素材、编辑既有透明图或从照片中提取主体。此外，模型原生支持中、英、日、韩、阿拉伯语等数十种语言文字渲染，可根据目标语言调整多市场版式与阅读方向，其 Agent 模式还可结合联网搜索补充场景相关的世界知识。\n\n目前该模型已上线阿里云百炼与千问 AI 平台。",
+      "url": "https://qwen.ai/blog?id=qwen-image-3.5",
+      "links": [
+        {
+          "label": "阿里巴巴发布图像生成与编辑模型 Qwen-Image-3.5",
+          "url": "https://qwen.ai/blog?id=qwen-image-3.5"
         },
         {
-          "label": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
-          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+          "label": "#2",
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-2"
         },
         {
-          "label": "https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach",
-          "url": "https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach"
+          "label": "https://qwen.ai/blog?id=qwen-image-3.5",
+          "url": "https://qwen.ai/blog?id=qwen-image-3.5"
         }
       ],
       "modelMentions": [
         {
-          "modelFamilyId": "gemini",
-          "modelVersionId": "gemini-4-carbon",
-          "matchedName": "Gemini 4 Carbon"
-        },
-        {
-          "modelFamilyId": "gemini",
-          "modelVersionId": "gemini-4-hydrogen",
-          "matchedName": "Gemini 4 Hydrogen"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "gemini",
-          "matchedName": "Gemini 4 Carbon"
+          "modelFamilyId": "qwen-image",
+          "modelVersionId": "qwen-image-3-5",
+          "matchedName": "Qwen-Image-3.5"
         }
       ]
     },
     {
       "category": "模型发布",
-      "title": "字节跳动发布世界模型 SeedWorld 1.0 Preview",
-      "summary": "字节跳动发布可编程世界模型 SeedWorld 1.0 Preview，目前面向受邀企业合作伙伴开放。模型可基于图像、视频、草图、三维几何体等素材，构建随时间变化的 4D 世界；用户能够独立控制视角、物体运动和事件，并通过键鼠、自然语言、拖拽轨迹等方式交互。\n\n字节跳动称，借助该模型对决定机器人动作的 VLA 策略进行强化学习，可提高真机任务成功率。火山方舟的 Doubao-Seed-World-1.0 API 处于邀测阶段，单次交互最长 60 秒。",
-      "url": "https://seed.bytedance.com/zh/seedworld",
+      "title": "阿里巴巴发布 Qwen-Audio-4 系列语音模型",
+      "summary": "阿里巴巴发布 Qwen-Audio-4 系列语音模型，包括用于实时交互的 Qwen-Audio-4-Live、语音合成的 Qwen-Audio-4-TTS 和语音识别的 Qwen-Audio-4-ASR。Live 支持全双工交互并能在连续对话中执行任务，TTS 支持 138 种语言和 24 种方言，ASR 可识别 153 种语言并实时区分说话人。\n\nArtificial Analysis 评测显示，Qwen-Audio-4-TTS 在两项英语语音榜单均排名第 1，在普通话榜单排名第 3。该系列部分后训练使用阿里巴巴自研平头哥真武 810 芯片，目前通过阿里云及千问 AI 平台提供 API， TTS 暂未面向全球开放 。",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-live",
       "links": [
         {
-          "label": "字节跳动发布世界模型 SeedWorld 1.0 Preview",
-          "url": "https://seed.bytedance.com/zh/seedworld"
-        },
-        {
-          "label": "#2",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-2"
-        },
-        {
-          "label": "https://seed.bytedance.com/zh/seedworld",
-          "url": "https://seed.bytedance.com/zh/seedworld"
-        },
-        {
-          "label": "https://seed.bytedance.com/zh/blog/seedworld-%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83",
-          "url": "https://seed.bytedance.com/zh/blog/seedworld-%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B%E5%8F%91%E5%B8%83"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "面壁智能正式开源 MiniCPM-o 5.5 权重",
-      "summary": "继此前开放 API 与线上体验后，OpenBMB 与面壁智能正式按 Apache-2.0 协议开源原生全双工全模态智能体模型 MiniCPM-o 5.5 的权重与代码，并同步上架 Hugging Face、GitHub 与 ModelScope。该模型采用 35B-A3B MoE 架构，依托 OmniAgent-Flow 机制在持续接收音视频流时同步完成语音对话、思考推理与工具调用，并支持通过 DuFlex 定制交互策略与通过 CPM-o Desktop 派发后台长程任务。\n\n模型现已兼容 vLLM、vLLM-Omni、SGLang-Omni 及 llama.cpp 等框架，并完成 Intel、华为昇腾等多款芯片的 Day-0 适配。",
-      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-      "links": [
-        {
-          "label": "面壁智能正式开源 MiniCPM-o 5.5 权重",
-          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+          "label": "阿里巴巴发布 Qwen-Audio-4 系列语音模型",
+          "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-live"
         },
         {
           "label": "#3",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-3"
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-3"
         },
         {
-          "label": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
-          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+          "label": "https://help.aliyun.com/zh/model-studio/qwen-audio-live",
+          "url": "https://help.aliyun.com/zh/model-studio/qwen-audio-live"
         },
         {
-          "label": "https://x.com/OpenBMB/status/2137930266375340216",
-          "url": "https://x.com/OpenBMB/status/2137930266375340216"
+          "label": "https://help.aliyun.com/zh/isi/qwen-audio-speech-synthesis",
+          "url": "https://help.aliyun.com/zh/isi/qwen-audio-speech-synthesis"
+        },
+        {
+          "label": "https://x.com/ArtificialAnlys/status/2138152559835791717",
+          "url": "https://x.com/ArtificialAnlys/status/2138152559835791717"
+        }
+      ]
+    },
+    {
+      "category": "模型发布",
+      "title": "三呆科技发布视频生成模型 MAGI-2.5",
+      "summary": "三呆科技发布视频生成模型 MAGI-2.5 并全面开放使用。新模型支持混合输入图片、视频和音频，单次参考素材上限从 20 个增至 70 个。在全能参考模式下，单次最多可使用 50 张图片、10 段视频和 10 段音频。\n\n三呆科技称，相比 MAGI-2，新模型改善了高速运动画面的稳定性、声音层次和人物表演，价格保持一致。1080p 即时生成 API 的输出价格为 0.5 元/秒，个人创作者可通过 Vidmuse 体验，三呆科技国内 API 平台同步上线该模型。",
+      "url": "https://x.com/magiai_hq/status/2137963548823478397",
+      "links": [
+        {
+          "label": "三呆科技发布视频生成模型 MAGI-2.5",
+          "url": "https://x.com/magiai_hq/status/2137963548823478397"
+        },
+        {
+          "label": "#4",
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-4"
+        },
+        {
+          "label": "https://x.com/magiai_hq/status/2137963548823478397",
+          "url": "https://x.com/magiai_hq/status/2137963548823478397"
+        },
+        {
+          "label": "https://sand.ai/",
+          "url": "https://sand.ai/"
+        }
+      ],
+      "modelMentions": [
+        {
+          "modelFamilyId": "magi-2",
+          "modelVersionId": "magi-2-5",
+          "matchedName": "MAGI-2.5"
         }
       ],
       "modelFamilyMentions": [
         {
-          "modelFamilyId": "llama",
-          "matchedName": "Llama"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "蚂蚁集团发布并开源语音模型 LLaDA3.0-Live",
-      "summary": "蚂蚁集团发布并开源中英双语全双工语音模型 LLaDA3.0-Live，支持在说话时持续听取用户输入，并根据打断调整回应。接入外部工具后，模型可将搜索等任务交给后台处理，用户能在任务执行时通过语音补充或修改要求。\n\n负责判断对话状态的 Thinker 总参数为 7.9B，激活参数为 1.3B。蚂蚁集团公布的评测中，模型在 Artificial Analysis 对话动态评测中获得 94.3 分，在 Full-Duplex-Bench v3 任务委派评测中的首次尝试成功率为 53.0%。",
-      "url": "https://github.com/inclusionAI/LLaDA3.0-Live",
-      "links": [
-        {
-          "label": "蚂蚁集团发布并开源语音模型 LLaDA3.0-Live",
-          "url": "https://github.com/inclusionAI/LLaDA3.0-Live"
-        },
-        {
-          "label": "#4",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-4"
-        },
-        {
-          "label": "https://github.com/inclusionAI/LLaDA3.0-Live",
-          "url": "https://github.com/inclusionAI/LLaDA3.0-Live"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "kevinzhow 发布并开源中文语音合成系统 mili-tts",
-      "summary": "开发者 kevinzhow 发布并开源中文语音合成系统 mili-tts，可在浏览器中运行。系统提供苏晴、林溪两个女声和陆川男声，每个声音的模型有 450 万个参数，Q8_0 文件为 5.1 MB；可选模型 mili-yomi-zh 用于判断多音字读音和预测停顿。\n\n项目测试显示，在 Ryzen 7 8845HS 上，支持 relaxed SIMD 的浏览器单线程合成速度约为实时的 30 倍。代码、模型和声音以 Apache-2.0 许可开放，可商用，项目也提供训练新声音的底模和代码。\n\nkevinzhow 表示，中英混合尚未处理，计划在下个版本加入支持。",
-      "url": "https://kevinzhow.github.io/mili-tts/",
-      "links": [
-        {
-          "label": "kevinzhow 发布并开源中文语音合成系统 mili-tts",
-          "url": "https://kevinzhow.github.io/mili-tts/"
-        },
-        {
-          "label": "#5",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-5"
-        },
-        {
-          "label": "https://kevinzhow.github.io/mili-tts/",
-          "url": "https://kevinzhow.github.io/mili-tts/"
-        },
-        {
-          "label": "https://github.com/kevinzhow/mili-tts",
-          "url": "https://github.com/kevinzhow/mili-tts"
+          "modelFamilyId": "magi-2",
+          "matchedName": "MAGI-2.5"
         }
       ]
     },
     {
       "category": "开发生态",
-      "title": "MiniMax 的 RonnyHe 称所有订阅用户重置正在进行",
-      "summary": "MiniMax 的 RonnyHe 于 12 月 29 日下午发帖称，面向所有订阅用户的重置正在进行，整个过程约需 5 分钟。当天早些时候，他曾发帖预告将在当天执行重置。",
-      "url": "https://x.com/Ronny_MiniMax/status/2137814031243358580",
+      "title": "OpenAI 昨日推送新一轮 Codex 用量额度重置",
+      "summary": "OpenAI 于北京时间 12 月 30 日上午推送新一轮 Codex 用量额度重置，按计划在太平洋时间 18 点（即北京时间 12 月 30 日 10 点）前完成分发。\n\nOpenAI Codex 团队成员 Tibo 此前曾在上轮重置后预告会再次重置，并在本轮发布时称， 这是短期内最后一次重置 ，同时向用户送上节日祝福。",
+      "url": "https://x.com/thsottiaux/status/2138086935554113935",
       "links": [
         {
-          "label": "MiniMax 的 RonnyHe 称所有订阅用户重置正在进行",
-          "url": "https://x.com/Ronny_MiniMax/status/2137814031243358580"
+          "label": "OpenAI 昨日推送新一轮 Codex 用量额度重置",
+          "url": "https://x.com/thsottiaux/status/2138086935554113935"
+        },
+        {
+          "label": "#5",
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-5"
+        },
+        {
+          "label": "https://x.com/thsottiaux/status/2138086935554113935",
+          "url": "https://x.com/thsottiaux/status/2138086935554113935"
+        },
+        {
+          "label": "https://x.com/thsottiaux/status/2137714741552595054",
+          "url": "https://x.com/thsottiaux/status/2137714741552595054"
+        }
+      ]
+    },
+    {
+      "category": "开发生态",
+      "title": "Kimi 推出 Kimi 生命科学套件早期版",
+      "summary": "Kimi 宣布推出 Kimi 生命科学套件，在 Kimi Work 和 Kimi.com 同步上线，科研人员安装后即可使用。套件集成约 20 个专业科研 Skills，连接 10+ 个生物医学数据库，由 Kimi 根据研究任务自动调用相关工具。\n\n套件支持靶点评估、组学分析、蛋白质从头设计、科研绘图、论文撰写等任务，组学分析可连接研究人员自有服务器和 Slurm 集群。\n\nKimi 表示， 套件目前处于早期版本 ，将根据研究者反馈改进工具调用与使用体验，并陆续接入更多数据库、开放更多科研插件。",
+      "url": "https://mp.weixin.qq.com/s/M2SNJ20hgfKIr2fEH6VJLA",
+      "links": [
+        {
+          "label": "Kimi 推出 Kimi 生命科学套件早期版",
+          "url": "https://mp.weixin.qq.com/s/M2SNJ20hgfKIr2fEH6VJLA"
         },
         {
           "label": "#6",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-6"
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-6"
         },
         {
-          "label": "https://x.com/Ronny_MiniMax/status/2137814031243358580",
-          "url": "https://x.com/Ronny_MiniMax/status/2137814031243358580"
+          "label": "https://mp.weixin.qq.com/s/M2SNJ20hgfKIr2fEH6VJLA",
+          "url": "https://mp.weixin.qq.com/s/M2SNJ20hgfKIr2fEH6VJLA"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "kimi",
+          "matchedName": "Kimi"
         }
       ]
     },
     {
-      "category": "产品应用",
-      "title": "摩尔线程发布 MTT S180、T1000 等多款全功能 GPU",
-      "summary": "摩尔线程在 MUSA 开发者大会（MDC 2026）集中发布覆盖个人端、专业工作站与数据中心的多款全功能 GPU 产品，目前相关新品均尚未公布售价。其中，面向个人智算、创作和娱乐的全功能显卡 MTT S180 配备 96 GB 显存，显存带宽最高达 920 GB/s，渲染算力最高达 57.6 TFLOPS，FP4 稠密 AI 算力最高达 920 TFLOPS，支持 FP4 至 FP64 全精度计算、主流图形 API 以及 SGLang、vLLM 等推理框架，可用于本地运行大模型、专业设计仿真和 3A 游戏。\n\n专业端方面，摩尔线程推出配备 192 GB 显存的高性能专业显卡 MTT X500，面向 CAD/CAE、BIM 渲染仿真和端侧推理。数据中心方面，公司发布新一代云端旗舰训推一体 GPU MTT S6000（配备 144 GB 显存，配套 256 卡超节点及十万卡级智算集群方案），以及面向大模型推理、视频生成与数据合成的数据中心级推理 GPU MTT T1000 及 32 卡超节点方案。",
-      "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225752532.PDF",
+      "category": "技术与洞察",
+      "title": "OpenAI 介绍 GPT-6.3 Astra 制作空间音频的流程",
+      "summary": "OpenAI 发布技术博客，介绍如何用 GPT-6.3 Astra 为 3D 场景制作空间音频。Astra 可以为各个声源编写提示词，调用音频模型生成声音，再借助音频理解能力试听、调整提示词并重新生成。\n\n博客展示了 3 个浏览器演示：Weightless 通过 WebAssembly 和 HRTF 模拟声音传到双耳的效果，Afterlight 用 Web Audio API 和卷积混响模拟室内回声，Razorline 则让呼吸声配合翼装飞行动作。\n\n此前，声音生成功能面向全球 ChatGPT 付费订阅用户的网页端和桌面端开放， 暂不支持 API 。",
+      "url": "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better",
       "links": [
         {
-          "label": "摩尔线程发布 MTT S180、T1000 等多款全功能 GPU",
-          "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225752532.PDF"
+          "label": "OpenAI 介绍 GPT-6.3 Astra 制作空间音频的流程",
+          "url": "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better"
         },
         {
           "label": "#7",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-7"
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-7"
         },
         {
-          "label": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225752532.PDF",
-          "url": "https://static.cninfo.com.cn/finalpage/2026-12-29/1225752532.PDF"
+          "label": "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better",
+          "url": "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better"
+        }
+      ],
+      "modelMentions": [
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-3-astra",
+          "matchedName": "GPT-6.3 Astra"
         }
       ]
     },
     {
       "category": "行业动态",
-      "title": "Anthropic 就 Claude 设备检查测试发布说明并致歉",
-      "summary": "继 Claude Desktop 设备检查模块引发隐私争议并更新移除后，Anthropic 发布官方支持说明，披露测试详情并表示正在删除已收集的数据。说明称，该防欺诈测试于 12 月 15 日至 27 日运行，覆盖使用 Claude Desktop 的不到 10% 的 Free、Pro、Max 和 Ultra 账户，未涉及 Team、Enterprise、API 账户及终端版 Claude Code，但使用工作设备登录个人方案的账户可能被纳入。\n\nAnthropic 表示，测试收集了部分设备标识、硬件、系统和网络配置信息，未读取聊天、文档或用户输入，但承认 代码范围超出测试所需 ，可能允许访问实际未收集的数据；用户更新桌面端即可移除已停用代码。\n\n此外，iOS 和 Android 应用中的类似测试也已关闭，相关数据正在删除，代码将在后续更新中移除。Claude Code 团队成员 Addy Osmani 另发文就透明度不足和代码范围过宽致歉，称正加强发布前审查。",
-      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "title": "Anthropic 确认发现并抵御了近期的网络攻击",
+      "summary": "据路透社援引知情人士报道，Anthropic 在 Google 遭遇入侵同期发现并挫败了针对自身系统的入侵尝试，目前没有迹象表明有内容被窃，源代码、客户和员工数据、模型及模型权重均未受影响；不过路透社未能确定两起事件是否由同一攻击者实施。\n\n随后，Anthropic CEO Dario Amodei 在 X 平台发帖确认，公司避免了在本周的网络攻击中被攻破，但坦言防住攻击包含运气成分，安全防护仍需大幅加强。\n\nAmodei 宣布，Anthropic 将把安全列为新一年的首要任务，此前数月已将部分核心模型能力研发人员调往安全岗位，并计划在 1 月进一步提高优先级。他还呼吁整个 AI 行业同步加大安全投入，即便会放慢模型研发进度，并表示 Anthropic 总体支持通过立法将企业可用的 AI 研发算力与明确的安全里程碑或标准挂钩。",
+      "url": "https://x.com/DarioAmodei/status/2138418069097906601",
       "links": [
         {
-          "label": "Anthropic 就 Claude 设备检查测试发布说明并致歉",
-          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+          "label": "Anthropic 确认发现并抵御了近期的网络攻击",
+          "url": "https://x.com/DarioAmodei/status/2138418069097906601"
         },
         {
           "label": "#8",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-8"
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-8"
         },
         {
-          "label": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
-          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+          "label": "https://x.com/DarioAmodei/status/2138418069097906601",
+          "url": "https://x.com/DarioAmodei/status/2138418069097906601"
         },
         {
-          "label": "https://x.com/addyosmani/status/2137782466043654191",
-          "url": "https://x.com/addyosmani/status/2137782466043654191"
+          "label": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-br",
+          "url": "https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/"
         }
       ]
     },
     {
       "category": "行业动态",
-      "title": "Anthropic 招聘地缘政治政策分析师",
-      "summary": "Anthropic 招聘地缘政治政策分析师的职位近期引起关注。招聘信息自 2026 年 12 月 16 日起已在 Anthropic 的 Greenhouse 官方职板公开（岗位编号 5477723008），工作地点位于美国华盛顿特区，列出的年薪为 29.5 万美元。\n\n该岗位最低资格的第一条要求应聘者具备较强的中文能力，尤其是阅读能力，并熟悉中国企业和科技研究资料。岗位职责包括跟踪战略重点地区的算力、模型发布、企业融资和政策动态，分析外文技术出版物与政策文件，并面向公司内部领导，以及政府官员、国会工作人员和国家安全界人士提供国际 AI 竞争态势简报。优先资格还列出拥有美国国家安全或外交政策界现有人脉。",
-      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5477723008",
+      "title": "美国政府明确后量子密码迁移重点",
+      "summary": "美国政府发布联合声明，明确后量子密码迁移重点，呼吁加快转向可抵御量子计算威胁的密码算法。\n\n美国政府称，美国前沿 AI 实验室的数学发现给部分传统公钥密码带来风险，此次评估与此前一致。声明建议立即缓解 DSA、已弃用的 Diffie-Hellman 群组、基于椭圆曲线配对的密码技术的风险。\n\n美国标准机构 NIST 同时调整时间表：P-256、Ed25519 等小于 384 位的椭圆曲线目前列为弃用，2027 年底后禁用，但验证已有签名、为已受保护信息重新计算密钥除外。",
+      "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
       "links": [
         {
-          "label": "Anthropic 招聘地缘政治政策分析师",
-          "url": "https://job-boards.greenhouse.io/anthropic/jobs/5477723008"
+          "label": "美国政府明确后量子密码迁移重点",
+          "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
         },
         {
           "label": "#9",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-9"
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-9"
         },
         {
-          "label": "https://job-boards.greenhouse.io/anthropic/jobs/5477723008",
-          "url": "https://job-boards.greenhouse.io/anthropic/jobs/5477723008"
-        },
-        {
-          "label": "https://x.com/discoplomacy/status/2137764423653826956",
-          "url": "https://x.com/discoplomacy/status/2137764423653826956"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "五大科技公司 CEO 同意出席美众议院 AI 听证会",
-      "summary": "美国众议院能源和商业委员会将于 2027 年 2 月 9 日举行 AI 安全听证会，传召五家前沿 AI 及科技企业负责人出席作证。据《纽约时报》报道，Anthropic CEO Dario Amodei、Google 和 Alphabet CEO Sundar Pichai、Meta CEO Mark Zuckerberg、OpenAI CEO Sam Altman 以及 SpaceX CEO Elon Musk 均已同意出席，预计议员将就 AI 安全、企业主导地位及监管护栏等议题向其提问。\n\n该委员会候任主席 Frank Pallone Jr. 表示，国会有责任为 AI 制定强有力且可执行的规则，希望这些企业建设性地参与相关进程。",
-      "url": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos",
-      "links": [
-        {
-          "label": "五大科技公司 CEO 同意出席美众议院 AI 听证会",
-          "url": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
-        },
-        {
-          "label": "#10",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-10"
-        },
-        {
-          "label": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos",
-          "url": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
-        },
-        {
-          "label": "https://www.reuters.com/world/us-house-panel-sets-february-hearing-with-leading-ai-executives-2026-12-29/",
-          "url": "https://www.reuters.com/world/us-house-panel-sets-february-hearing-with-leading-ai-executives-2026-12-29/"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "Meta 首席 AI 官 Wang 回应 AI 取代工作言论",
-      "summary": "Meta 首席 AI 官 Alexandr Wang 针对其在私人活动上的用语发文道歉。此前，《纽约时报》援引录音报道，Wang 称 AI 将取代人类劳动者，并用侮辱性词语形容人类。\n\nWang 表示，他当时受邀探讨 AI 未来具有挑衅性的假设情景，报道摘录脱离了上下文；他重视 AI 风险，相信这些风险可以缓解。活动组织方 Greenoaks 的公关人员 Lindsay McKinley 转述，该机构创始人、采访者 Neil Mehta 称，他曾刻意要求 Wang 探讨此类假设。",
-      "url": "https://x.com/alexandr_wang/status/2138041488231879045",
-      "links": [
-        {
-          "label": "Meta 首席 AI 官 Wang 回应 AI 取代工作言论",
-          "url": "https://x.com/alexandr_wang/status/2138041488231879045"
-        },
-        {
-          "label": "#11",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-11"
-        },
-        {
-          "label": "https://x.com/alexandr_wang/status/2138041488231879045",
-          "url": "https://x.com/alexandr_wang/status/2138041488231879045"
+          "label": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition",
+          "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
         }
       ]
     },
     {
       "category": "前瞻与传闻",
-      "title": "Elon Musk 称下一款 Grok 模型仅在内部进行 beta 测试",
-      "summary": "继 SpaceXSI 团队预热并传出新款 Grok 即将发布的消息后，外界出现关于该模型将于 12 月 29 日发布的预测。Elon Musk 于 12 月 29 日发文回复澄清，称 SpaceXSI 的下一款 Grok 模型目前仅在 SpaceX、Tesla 和可信合作伙伴内部进行 beta 测试，未提及公开发布时间。此前爆料新模型即将发布的博主 PM（@icedritual）随后引用 Musk 的回复，发帖写下“oops!”。",
-      "url": "https://x.com/elonmusk/status/2137710054447194571",
+      "title": "报道称 SpaceX 秘密蒸馏 Claude 超一年遭马斯克反驳",
+      "summary": "据《纽约时报》援引内部备忘录和多名知情人士报道，过去一年多来，SpaceX 工程师持续对比 Grok 与 Anthropic 模型的回答，有时直接将 Claude 的输出上传给 Grok，还专门启动项目收集 Claude 逐步完成编程任务的示例来蒸馏训练 Grok，原计划收集 100 万个示例（约合 5000 亿 token），最终在收集约 10 万个后叫停。\n\n报道称，Anthropic 曾在今年 1 月切断 SpaceX 权限，部分员工一度转用个人账号及 Blackbox AI 等第三方服务；11 月 Anthropic 高层再次提出异议后，SpaceX 与 Tesla 一度停用相关模型，SpaceX 随后叫停该项目并永久取消了参与 Grok 训练人员的访问权限，Tesla 和部分 SpaceX 工程师则在几天后恢复了使用。\n\n对此，马斯克在 X 发文痛斥《纽约时报》失实，称 Grok 训练数据约 130 万亿 token，那点编程示例根本不值一提。他还否认是被对方封禁，表示是自己因“数据污染”及数据归属争议主动暂停使用，双方很快解决分歧并在几天后恢复了访问，Tesla 上周也与 Anthropic 签署了长期使用协议。",
+      "url": "https://x.com/elonmusk/status/2138338069463912780",
       "links": [
         {
-          "label": "Elon Musk 称下一款 Grok 模型仅在内部进行 beta 测试",
-          "url": "https://x.com/elonmusk/status/2137710054447194571"
+          "label": "报道称 SpaceX 秘密蒸馏 Claude 超一年遭马斯克反驳",
+          "url": "https://x.com/elonmusk/status/2138338069463912780"
         },
         {
-          "label": "#12",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-12"
+          "label": "#10",
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-10"
         },
         {
-          "label": "https://x.com/elonmusk/status/2137710054447194571",
-          "url": "https://x.com/elonmusk/status/2137710054447194571"
-        },
-        {
-          "label": "https://x.com/icedritual/status/2137727691461742880",
-          "url": "https://x.com/icedritual/status/2137727691461742880"
+          "label": "https://x.com/elonmusk/status/2138338069463912780",
+          "url": "https://x.com/elonmusk/status/2138338069463912780"
         }
       ],
       "modelFamilyMentions": [
@@ -312,19 +271,167 @@
     },
     {
       "category": "前瞻与传闻",
-      "title": "流传问卷显示小米正邀部分用户内测 MiMo 新模型",
-      "summary": "据流传的调查问卷及内测通知显示，小米正在定向邀请部分开发者优先体验并保密测试一款尚未公开的 MiMo 全新模型。\n\n问卷重点收集开发者在任务完成效果、响应速度、工具调用以及输出稳定性等方面的实际表现。",
-      "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-13",
+      "title": "Fireworks 疑似泄露 Kimi K3.2 Flash 参数量",
+      "summary": "Fireworks 上线了月之暗面的多模态推理模型 Kimi K3.2 Flash，支持文本和图像输入，提供 100 万 token 上下文。用户可通过 Fireworks 的 serverless API 和 Nexus 调用。有用户称，Fireworks 页面此前显示该模型总参数量为 335B，但随后遭到移除。",
+      "url": "https://fireworks.ai/models/fireworks/kimi-k3p2-flash",
       "links": [
         {
-          "label": "#13",
-          "url": "https://daily.juya.uk/issues/2026-12-30/#overview-item-13"
+          "label": "Fireworks 疑似泄露 Kimi K3.2 Flash 参数量",
+          "url": "https://fireworks.ai/models/fireworks/kimi-k3p2-flash"
+        },
+        {
+          "label": "#11",
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-11"
+        },
+        {
+          "label": "https://fireworks.ai/models/fireworks/kimi-k3p2-flash",
+          "url": "https://fireworks.ai/models/fireworks/kimi-k3p2-flash"
+        },
+        {
+          "label": "https://x.com/MiaAI_lab/status/2138371617936015642",
+          "url": "https://x.com/MiaAI_lab/status/2138371617936015642"
+        }
+      ],
+      "modelMentions": [
+        {
+          "modelFamilyId": "kimi",
+          "modelVersionId": "kimi-k3-2-flash",
+          "matchedName": "Kimi K3.2 Flash"
         }
       ],
       "modelFamilyMentions": [
         {
-          "modelFamilyId": "mimo",
-          "matchedName": "MiMo"
+          "modelFamilyId": "kimi",
+          "matchedName": "Kimi K3"
+        }
+      ]
+    },
+    {
+      "category": "前瞻与传闻",
+      "title": "报道称字节 Seedance 收入增长放缓并披露 3.0 研发方向",
+      "summary": "《晚点 LatePost》独家报道称，受国内 AI 漫剧公司减产、广告主削减营销预算等影响，字节跳动视频生成模型 Seedance 近期收入增长放缓， 目前已有一半以上收入来自海外 。\n\n报道还称，字节计划在 2027 年春节前后推出参数规模更大的 Seedance 3.0，最初规划将视频生成与编辑整合进同一模型，让模型直接理解简短提示词、支持对话逐处修改，并强化面向专业导演的 Agent 能力。",
+      "url": "https://mp.weixin.qq.com/s/RUAZOS9RDUhlirSf-TL_8w",
+      "links": [
+        {
+          "label": "报道称字节 Seedance 收入增长放缓并披露 3.0 研发方向",
+          "url": "https://mp.weixin.qq.com/s/RUAZOS9RDUhlirSf-TL_8w"
+        },
+        {
+          "label": "#12",
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-12"
+        },
+        {
+          "label": "https://mp.weixin.qq.com/s/RUAZOS9RDUhlirSf-TL_8w",
+          "url": "https://mp.weixin.qq.com/s/RUAZOS9RDUhlirSf-TL_8w"
+        }
+      ],
+      "modelFamilyMentions": [
+        {
+          "modelFamilyId": "seedance",
+          "matchedName": "Seedance"
+        }
+      ]
+    },
+    {
+      "category": "前瞻与传闻",
+      "title": "报道称 Oracle 向 Broadcom 借款购买 OpenAI 芯片",
+      "summary": "据 The Information 援引知情人士报道，Broadcom 已同意向 Oracle 提供最高 157 亿美元贷款，用于采购 OpenAI 与 Broadcom 联合设计的定制推理芯片 Jalapeño；Oracle 可能直接持有这批芯片并回租给 OpenAI，芯片采购总额可能超过贷款规模。",
+      "url": "https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips",
+      "links": [
+        {
+          "label": "报道称 Oracle 向 Broadcom 借款购买 OpenAI 芯片",
+          "url": "https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips"
+        },
+        {
+          "label": "#13",
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-13"
+        },
+        {
+          "label": "https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips",
+          "url": "https://www.theinformation.com/articles/oracle-borrowing-16-billion-buy-openais-jalapeno-chips"
+        },
+        {
+          "label": "https://www.reuters.com/technology/oracle-borrowing-up-16-billion-buy-openais-jalapeo-chips-information-reports-2026-12-",
+          "url": "https://www.reuters.com/technology/oracle-borrowing-up-16-billion-buy-openais-jalapeo-chips-information-reports-2026-12-30/"
+        }
+      ]
+    },
+    {
+      "category": "前瞻与传闻",
+      "title": "韩国拟设民间主导企业研发前沿 AI",
+      "summary": "韩国政府宣布联合民间开发自主前沿 AI，目标在 2027 年 7 月组建由民间主导的合资企业。韩国政府拟于 2027 年出资 4 万 6450 亿韩元，要求民间总体出资不少于政府规模、持股比例在 70% 以上；按联合体类型划分，一般企业须在首年即投入政府出资规模、到 2030 年出资 6 万 9680 亿韩元以上，中小及初创企业首年投入一半、到 2030 年出资 4 万 6450 亿韩元以上。\n\n韩国副总理兼科学技术信息通信部长官裴庆勋表示，初期模型目标预计设在 2 万亿至 4 万亿参数之间，长期挑战 10 万亿参数；首阶段成果最快可能在 2027 年底出现。原有自主基础模型项目将转向产业与公共领域落地应用，并另行支持轻量化及行业专用模型研发。",
+      "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796078",
+      "links": [
+        {
+          "label": "韩国拟设民间主导企业研发前沿 AI",
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796078"
+        },
+        {
+          "label": "#14",
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-14"
+        },
+        {
+          "label": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796078",
+          "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156796078"
+        },
+        {
+          "label": "https://www.yna.co.kr/view/AKR20261230120400017",
+          "url": "https://www.yna.co.kr/view/AKR20261230120400017"
+        },
+        {
+          "label": "https://yna.co.kr/view/AKR20261230140500017",
+          "url": "https://yna.co.kr/view/AKR20261230140500017"
+        }
+      ]
+    },
+    {
+      "category": "其他",
+      "title": "OpenAI 团队成员回应 GPT-6.3 Astra 表现反馈",
+      "summary": "OpenAI 团队成员 Tibo 在 X 平台公开回应了近期关于 GPT-6.3 Astra 表现下滑的讨论。Epic Games CEO Tim Sweeney 针对部分用户反映模型变差的情况发帖称，自己关闭历史记录并在深夜使用时，GPT-6.3 Astra 重新恢复了较高水准，并推测深夜使用量较低也是原因之一。\n\n对此，Tibo 明确表示， 使用时段不应影响模型表现 ；历史记录确实会根据过往反馈和交互轨迹影响模型行为，但 Sweeney 描述的变化幅度听起来过于剧烈，若能私信提供开关历史记录的更多细节，他愿与团队共同排查。\n\nTibo 同时建议，如需充分释放模型能力，可申请将 max subagents 上限提升至 16 或 32，并切换至 Ultra 档位。",
+      "url": "https://x.com/thsottiaux/status/2138187410047631381",
+      "links": [
+        {
+          "label": "OpenAI 团队成员回应 GPT-6.3 Astra 表现反馈",
+          "url": "https://x.com/thsottiaux/status/2138187410047631381"
+        },
+        {
+          "label": "#15",
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-15"
+        },
+        {
+          "label": "https://x.com/thsottiaux/status/2138187410047631381",
+          "url": "https://x.com/thsottiaux/status/2138187410047631381"
+        }
+      ],
+      "modelMentions": [
+        {
+          "modelFamilyId": "gpt",
+          "modelVersionId": "gpt-6-3-astra",
+          "matchedName": "GPT-6.3 Astra"
+        }
+      ]
+    },
+    {
+      "category": "其他",
+      "title": "用户称 Claude Desktop 仍有两套设备指纹识别机制",
+      "summary": "近日多位用户发帖称，Claude Desktop 移除此前曝光的设备检查模块 Umber Finch 后，仍通过第三方反欺诈服务 Sift 发送设备信息，并留有 Glistening Summit 的设备指纹识别代码。据用户实测 Mac 版客户端，Sift 请求包含音频指纹、GPU 指纹、屏幕分辨率等 70 多项参数；客户端内也发现了 Glistening Summit 相关代码，但其目前是否仍在发送数据尚不明确。",
+      "url": "https://x.com/gocacheme/status/2138095993614954539",
+      "links": [
+        {
+          "label": "用户称 Claude Desktop 仍有两套设备指纹识别机制",
+          "url": "https://x.com/gocacheme/status/2138095993614954539"
+        },
+        {
+          "label": "#16",
+          "url": "https://daily.juya.uk/issues/2026-12-31/#overview-item-16"
+        },
+        {
+          "label": "https://x.com/gocacheme/status/2138095993614954539",
+          "url": "https://x.com/gocacheme/status/2138095993614954539"
+        },
+        {
+          "label": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/evidence/umber-finch/20.3155.2/verification.json",
+          "url": "https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/evidence/umber-finch/20.3155.2/verification.json"
         }
       ]
     }

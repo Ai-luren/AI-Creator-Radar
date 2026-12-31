@@ -1,49 +1,49 @@
 {
   "schema": "scheduler-health/v1",
-  "generatedAt": "2026-12-30T19:06:18.606549+00:00",
-  "nextDueAt": "2026-12-30T19:06:18.606549+00:00",
+  "generatedAt": "2026-12-31T06:51:52.670866+00:00",
+  "nextDueAt": "2026-12-31T07:12:52.670866+00:00",
   "trigger": {
     "event": "workflow_dispatch",
-    "runId": "52819075229",
+    "runId": "52918392714",
     "attempt": "1",
     "schedule": "",
     "scope": "due"
   },
   "groups": {
     "models": {
-      "oldestSnapshotAt": "2026-12-30T19:03:42+00:00",
+      "oldestSnapshotAt": "2026-12-31T06:48:15+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "selected": {
-      "oldestSnapshotAt": "2026-12-30T19:05:23+00:00",
+      "oldestSnapshotAt": "2026-12-31T06:47:51+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "aipick": {
-      "oldestSnapshotAt": "2026-12-30T19:03:41+00:00",
+      "oldestSnapshotAt": "2026-12-31T06:48:15+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "aihot_daily": {
-      "oldestSnapshotAt": "2026-12-30T00:17:30+00:00",
+      "oldestSnapshotAt": "2026-12-31T06:47:39+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "juya_daily": {
-      "oldestSnapshotAt": "2026-12-30T02:17:31+00:00",
+      "oldestSnapshotAt": "2026-12-31T06:47:45+00:00",
       "due": false,
       "eligible": false,
       "retryAfter": null
     },
     "resources": {
-      "oldestSnapshotAt": "2026-12-30T13:02:30+00:00",
-      "due": true,
-      "eligible": true,
+      "oldestSnapshotAt": "2026-12-31T06:49:17+00:00",
+      "due": false,
+      "eligible": false,
       "retryAfter": null
     },
     "maintenance": {
@@ -53,8 +53,6 @@
       "retryAfter": null
     }
   },
-  "deferredSlowGroups": [
-    "resources"
-  ],
+  "deferredSlowGroups": [],
   "policy": "Validated snapshot freshness; due is raw staleness, eligible applies bounded retry backoff. Heartbeat is not proof every source succeeded."
 }
