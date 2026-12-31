@@ -46,12 +46,12 @@ def is_renoise(value) -> bool:
 GAP_CATEGORIES = ("video", "image", "music", "tts", "audio", "3d")
 # Live conversation and transcription models are not something a video/image studio "lacks".
 GAP_SKIP_FAMILIES = {"gpt-live", "gemini-live", "gemini-transcribe", "qwen-audio-realtime", "fish-audio-realtime"}
-GAP_BRANDS = {"Higgsfield", "LibTV", "TapNow", "OiiOii", "Flova", "ChatCut", "Descript", "invideo", "Runway", "即梦", "Pika", "OpenArt", "PixVerse", "Vidu"}
+GAP_BRANDS = {"Higgsfield", "LibTV", "TapNow", "OiiOii", "Flova", "ChatCut", "Descript", "invideo", "Runway", "即梦", "Pika", "OpenArt", "PixVerse", "Vidu", "可灵"}
 
 
 # Reviewed observations may cite the press; only a page on the brand's own site counts as an official record.
 BRAND_HOSTS = {"Higgsfield": "higgsfield.ai", "LibTV": "libtv.com|liblib.tv", "TapNow": "tapnow.ai|tapnow.media", "OiiOii": "oiioii.ai|oiioii.tv",
-               "Flova": "flova.ai", "ChatCut": "chatcut.io", "Descript": "descript.com", "invideo": "invideo.io", "Runway": "runwayml.com", "即梦": "jimeng.jianying.com", "Renoise": "renoise.ai|renoise.tv"}
+               "Flova": "flova.ai", "ChatCut": "chatcut.io", "Descript": "descript.com", "invideo": "invideo.io", "Runway": "runwayml.com", "即梦": "jimeng.jianying.com", "可灵": "kling.ai|klingai.com", "Renoise": "renoise.ai|renoise.tv"}
 
 
 def on_brand_site(brand, url) -> bool:

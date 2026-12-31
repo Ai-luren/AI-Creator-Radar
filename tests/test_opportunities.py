@@ -122,6 +122,13 @@ class OpportunityCards(unittest.TestCase):
             re.compile(t["pattern"])
             self.assertTrue(t["suggestion"].startswith("可考虑："))
 
+    def test_studio_names_used_by_different_brands_are_one_kind(self):
+        anime = re.compile(next(t["pattern"] for t in b.load_studios()["trends"] if t["id"] == "anime-studio"), re.I)
+        for name in ("Anime Studio", "动画梦工厂", "官网新入口：动漫工作室", "动画实验室", "Animation Lab"):
+            self.assertRegex(name, anime)
+        for name in ("官网新入口：AI Animation", "3D 动画", "风格实验室"):
+            self.assertNotRegex(name, anime)
+
 
 if __name__ == "__main__":
     unittest.main()
