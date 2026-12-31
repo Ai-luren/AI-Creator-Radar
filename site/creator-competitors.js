@@ -487,6 +487,7 @@ function competitorReadItems(base,privateItems){
 // collector logs remain the only live input.
 var competitorMatrixBrands=creatorBrands.competitors.slice();
 var competitorMatrixDimensions=[
+ {id:'desktop',name:'桌面端与客户端',pattern:/桌面|客户端|desktop|macOS|Windows|Computer Use|操作电脑/i},
  {id:'canvas',name:'画布与工作流',pattern:/画布|canvas|workflow|工作流|node|节点/i},
  {id:'project',name:'项目与协作',pattern:/项目|协作|团队|共享|权限|project|collaborat|team workspace|sharing/i},
  {id:'asset',name:'资产与素材',pattern:/资产|素材|角色库|资源库|asset|media library|reference library/i},
@@ -496,7 +497,7 @@ var competitorMatrixDimensions=[
  {id:'video',name:'视频生成与预演',pattern:/白模|预演|3D.BOX|视频生成|video generat|camera control|运镜|镜头控制/i},
  {id:'editing',name:'剪辑与后期',pattern:/Editing Room|video edit|智能剪辑|剪辑|时间线|字幕|调色|修复|去水印|timeline|subtitle|upscal|relight/i},
  {id:'sound',name:'音频与对白',pattern:/audio|音频|音轨|对白|lip.sync|Intone|配音/i},
- {id:'agent',name:'Agent / Skills',pattern:/agent|Supercomputer|导演分身|TV Director|skills/i},
+ {id:'agent',name:'Agent / Skills',pattern:/agent|Supercomputer|导演分身|TV Director|skills|Computer Use|Browser Use|操作电脑|操作浏览器/i},
  {id:'plugin',name:'插件与开放生态',pattern:/插件|plugin|extension|MCP|SDK|\bAPI\b|开发者/i},
  {id:'delivery',name:'导出与交付',pattern:/导出|下载|交付|export|render output|download/i},
  {id:'integration',name:'模型接入',pattern:null},
