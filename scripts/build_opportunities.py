@@ -59,16 +59,16 @@ def on_brand_site(brand, url) -> bool:
     return any(host == h or host.endswith("." + h) for h in BRAND_HOSTS.get(re.sub(r"（.*）$", "", str(brand or "")), "").split("|") if h)
 
 
-def official_records(app_updates: dict, releases: dict, brand_of: dict) -> list:
+def official_records(app_updates: dict, releases: dict, brand_of: dict, entries: list = ()) -> list:
     """Every official competitor / Renoise record as brand, title, url, day, observed (day = first seen, not launch)."""
     out = []
 
-    def add(brand, title, url, dated, seen, integration=False):
+    def add(brand, title, url, dated, seen, integration=False, packaged=False):
         day = day_of(dated) or day_of(seen)
         brand = re.sub(r"（.*）$", "", str(brand or ""))
         if brand and title and day and str(url or "").startswith("https://"):
             out.append({"brand": brand, "title": str(title)[:120], "url": url, "day": day.isoformat(), "observed": not day_of(dated),
-                        **({"integration": True} if integration else {})})
+                        **({"integration": True} if integration else {}), **({"packaged": True} if packaged else {})})
 
     for e in app_updates.get("events", []):
         if str(e.get("claimType", "")).startswith("first-party"):
@@ -78,7 +78,12 @@ def official_records(app_updates: dict, releases: dict, brand_of: dict) -> list:
         if not on_brand_site(e.get("brand") or brand_of.get(e.get("sourceId")), e.get("sourceUrl")):
             continue
         add(e.get("brand") or brand_of.get(e.get("sourceId")), e.get("title") or e.get("featureName"), e.get("sourceUrl"),
-            e.get("releaseDate") or e.get("historicalEvidenceDate") or china_day(e.get("publisherPublishedAt")), e.get("observedOn"))
+            e.get("releaseDate") or e.get("historicalEvidenceDate") or china_day(e.get("publisherPublishedAt")), e.get("observedOn"),
+            packaged=bool(e.get("packaging")))
+    # New menu entries on a brand's own site; a studio often shows up there before any announcement.
+    for e in entries:
+        if e.get("kind") != "模型接入":
+            add(e.get("brand"), e.get("title"), e.get("sourceUrl"), None, e.get("observedOn"))
     for e in releases.get("platformIntegrations", []):
         add(e.get("brand"), e.get("modelName"), e.get("sourceUrl"), None, e.get("date"), True)
     return out
@@ -95,7 +100,7 @@ def china_day(value):
 def earliest_by_brand(hits: list) -> list:
     best = {}
     for hit in sorted(hits, key=lambda h: (h["day"], h["observed"])):
-        best.setdefault(hit["brand"], {k: v for k, v in hit.items() if k != "integration"})
+        best.setdefault(hit["brand"], {k: v for k, v in hit.items() if k not in ("integration", "packaged")})
     return sorted(best.values(), key=lambda h: h["day"])
 
 
@@ -162,7 +167,10 @@ def feature_gaps(records: list, catalog: dict, studios_doc: dict, today: date) -
     """Same kind of feature at two or more competitors in 30 days, next to the Renoise page that covers it."""
     out = []
     for trend in studios_doc.get("trends", []):
-        hits = earliest_by_brand([r for r in trend_records(records, trend, today) if r["brand"] in GAP_BRANDS])
+        found = [r for r in trend_records(records, trend, today) if r["brand"] in GAP_BRANDS]
+        # Once a person has checked what the studio does, that says more than the first tutorial or menu entry.
+        checked = {r["brand"] for r in found if r.get("packaged")}
+        hits = earliest_by_brand([r for r in found if r.get("packaged") or r["brand"] not in checked])
         if len(hits) < TREND_MIN_BRANDS:
             continue
         out.append({"id": trend["id"], "name": trend["name"], "competitors": hits, "renoise": feature_status(catalog, trend)})
@@ -428,8 +436,8 @@ def write_json(path: Path, doc) -> None:
     os.replace(tmp, path)
 
 
-def build(releases, app_updates, catalog, studios_doc, brand_of, packaging, strengths, previous, today, arena={}) -> tuple:
-    records = official_records(app_updates, releases, brand_of)
+def build(releases, app_updates, catalog, studios_doc, brand_of, packaging, strengths, previous, today, arena={}, entries=()) -> tuple:
+    records = official_records(app_updates, releases, brand_of, entries)
     models, features = model_gaps(releases, catalog, records, today), feature_gaps(records, catalog, studios_doc, today)
     gap = {"schema": "renoise-gap/v1", "windowEnd": today.isoformat(), "catalogCheckedAt": catalog.get("checkedAt"),
            "catalogErrors": len(catalog.get("errors", [])), "models": models, "features": features}
@@ -452,7 +460,8 @@ def main() -> int:
     brand_of = {s["id"]: s.get("brand") or s.get("vendor") for s in sources if s.get("id")}
     previous = read_json(OUT, {})
     gap, doc = build(releases, read_json(data / "app-updates.json", {}), catalog, load_studios(), brand_of,
-                     read_json(data / "scene-packaging.json", {}), read_json(data / "model-strengths.json", {}), previous, today, read_json(data / "arena-boards.json", {}))
+                     read_json(data / "scene-packaging.json", {}), read_json(data / "model-strengths.json", {}), previous, today, read_json(data / "arena-boards.json", {}),
+                     read_json(data / "site-entries.json", {}).get("items", []))
     write_json(GAP_OUT, gap)
     # Without our own pages every row would claim we do not present the model; keep the last table instead.
     if any(p.get("text") for p in catalog.get("pages", [])):
