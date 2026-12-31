@@ -2700,6 +2700,19 @@ test('filmmaking method lists every step, links only to resources on this site, 
  run('buildGlobalIndex()');assert.ok(run("searchGlobal("+JSON.stringify(method.steps[0].name)+",'resource').some(x=>x.action.view==='practice'&&x.action.options.modelPracticeType==='method')"));
 });
 
+test('animation techniques each show wording to copy and a source, and are searchable',async()=>{
+ const {run,node}=setup({query:'?view=practice&type=terms'});await run('loadAllForTests()');
+ const m=JSON.parse(run('JSON.stringify(state.modelPractice.animationTerms)')),out=node('content').innerHTML,terms=m.groups.flatMap(g=>g.terms);
+ assert.ok(terms.length>0);assert.equal(new Set(terms.map(x=>x.name)).size,terms.length);
+ for(const x of terms){assert.ok(x.looks&&x.write&&x.avoid&&x.refs.length,x.name);assert.ok(out.includes(run('esc('+JSON.stringify(x.name)+')')),x.name);for(const ref of x.refs)assert.equal(new URL(ref.url).protocol,'https:')}
+ assert.equal((out.match(/data-copy-research-brief/g)||[]).length,terms.length);
+ for(const x of m.skills)assert.ok(x.does&&x.license&&['可商用','不可商用','没写许可'].includes(x.use)&&out.includes(x.url),x.name);
+ for(const x of m.hits)assert.ok(x.count&&x.platform&&out.includes(x.url),x.title);
+ run('buildGlobalIndex()');assert.ok(run("searchGlobal("+JSON.stringify(terms[0].name)+",'resource').some(x=>x.action.view==='practice'&&x.action.options.modelPracticeType==='terms')"));
+ run("setView('practice',{practiceCategory:'视频',modelPracticeType:'all',query:''})");assert.match(node('content').innerHTML,/class="method-entry" data-practice-type="terms"/);
+ run("setView('practice',{practiceCategory:'图片',modelPracticeType:'all'})");assert.doesNotMatch(node('content').innerHTML,/data-practice-type="terms"/);
+});
+
 test('video learning resources have shareable creator follow list and evidence links',async()=>{
  const {run,node}=setup({query:'?view=practice&type=creators'});await run('loadAllForTests()');
  const out=node('content').innerHTML;
