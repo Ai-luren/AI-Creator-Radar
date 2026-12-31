@@ -2146,7 +2146,7 @@ test('tool badges reflect local stars and Astra appears in audio understanding a
 });
 test('competitor follow page groups dated official features by brand and window',async()=>{
  const {run,node,requested}=setup({query:'?view=follow',now:'2026-12-18T05:00:00Z'});await run('loadData()');
- assert.deepEqual([...new Set(requested)].sort(),['app-updates.json','arena-boards.json','model-releases-30d.json','scene-packaging.json','site-entries.json']);
+ assert.deepEqual([...new Set(requested)].sort(),['app-updates.json','arena-boards.json','creator-contests.json','creator-opportunity-discovery.json','model-releases-30d.json','scene-packaging.json','site-entries.json']);
  run('state.scenePackaging=null');// live packaging data has its own test; keep this one about official features
  const app={sources:[{id:'hf',vendor:'Higgsfield'},{id:'lib',vendor:'LibTV'},{id:'rn',vendor:'Renoise'}],events:[
   {sourceId:'hf',featureName:'Kling 4.5 Preview',publisherCalendarDay:'2026-12-14',updateType:'model-integration',productArea:'视频',sourceUrl:'https://higgsfield.ai/creator-hub/changelog',semanticSummaryZh:'按故事大纲自动分镜'},
@@ -2790,4 +2790,20 @@ test('running contests from official pages are listed until they are written up'
   state.opportunityDiscovery={candidates:[row('new'),row('known'),row('lead',{live:false}),row('gone',{lastSeenAt:'2020-01-01T00:00:00Z'})]}`);
  const html=run('liveContestMarkup(new Date())');
  assert.match(html,/Contest new/);assert.doesNotMatch(html,/Contest (known|lead|gone)/);
+});
+
+test('a subject several brands push in different ways reads as one trend',async()=>{
+ const {run}=setup({query:'?view=brief'});await run('loadAllForTests()');
+ const day=run('chinaDay(Date.now())'),later=run('chinaDay(Date.now()+20*864e5)');
+ const contest=(b,extra)=>({organizer:b+' × 可灵',title:'Animation Prize',requirements:'用 Kling 9.9 制作',startDate:day,deadlineDate:later,review:'official-page',sourceUrl:'https://example.com/'+b,...extra});
+ const feature=(brand,title)=>({brand,title,releaseDate:day,sourceUrl:'https://example.com/f/'+brand});
+ const hot=(contests,features)=>{run('state.opportunityData='+JSON.stringify({items:contests,series:[{id:'s',title:'动画大赛',summary:'用 Kling 9.9'}]})+';state.opportunityDiscovery={candidates:[]};state.siteEntries=[];state.modelReleaseData={};state.appUpdates='+JSON.stringify({sources:[],events:[],reviewedObservations:features}));return JSON.parse(run('JSON.stringify(hotTopics(Date.now()))'))};
+ const three=[contest('A'),contest('B'),contest('C',{title:'平行宇宙',requirements:'',series:'s'})];
+ const [t]=hot(three,[feature('D','Anime Studio'),feature('E','Kling 9.9')]);
+ assert.equal(t.topic,'动漫');assert.deepEqual([...t.brands].sort(),['A','B','C','D']);
+ assert.deepEqual([...t.model.brands].sort(),['A','B','C','E'],'everyone who offers the model behind the contests');
+ assert.match(run('hotTopicsBlock(Date.now())'),/3 家在办比赛，1 家上了相关功能，4 家能用 Kling 9\.9/);
+ assert.equal(hot(three,[]).length,0,'contests alone are not a trend');
+ assert.equal(hot(three,[feature('D','Caption animations')]).length,0,'text effects are not animation films');
+ assert.equal(hot(three.map(x=>({...x,deadlineDate:'2020-01-01',startDate:'2019-12-01'})),[feature('D','Anime Studio')]).length,0,'closed contests no longer count');
 });

@@ -294,6 +294,33 @@ function sceneLeaders(){var A=state.arenaBoards||{},B={higgsfield:'Higgsfield',o
 function sceneKey(n){return String(n).toLowerCase().replace(/\s+/g,'')}
 // Where a model places top 3 on a scene board, e.g. 'Higgsfield 商业广告 #3'.
 function modelScenePlaces(name,scene){var k=sceneKey(name),out=[];sceneLeaders().forEach(function(s){if(scene&&s.scene!==scene)return;s.boards.forEach(function(b){var i=b.top.map(sceneKey).indexOf(k);if(i>=0)out.push(b.brand+' '+b.board+' #'+(i+1))})});return out}
+// A subject is hot when several brands push it at once in different ways: running contests, new features, official guides.
+var topicNoise=/(?:caption|text|title|motion|code|logo)s?[ -]?animations?|代码(?:成片|动画)[^；，。]*|(?:3D|字幕|文字)\s?动画/gi;
+function topicsOf(s){return sceneOf(String(s||'').replace(topicNoise,' '))}
+function hotTopics(t){
+ var g={},add=function(topic,kind,x){var k=(g[topic]||(g[topic]={topic:topic,contest:{},feature:{},guide:{},models:{}}))[kind],o=k[x.brand];if(!o||x.day>o.day)k[x.brand]=x};
+ var brandOf=function(o){return String(o||'').split(/[×\/（(]/)[0].replace(/[\u4e00-\u9fff]+\s+(?=[A-Za-z])/,'').replace(/官方比赛/,'').trim()};
+ var contest=function(brand,name,url,day,text){if(!brand||brand==='Renoise')return;topicsOf(name+' '+text).forEach(function(k){add(k,'contest',{brand:brand,name:name,url:url,day:day});
+  briefModels(text).forEach(function(m){if(/\d$/.test(m[0]))(g[k].models[m[0]]||(g[k].models[m[0]]={name:m[1],by:{}})).by[brand]=1})})};
+ var items=(state.opportunityData||{}).items||[],known=items.map(function(x){return x.sourceUrl}),series={};((state.opportunityData||{}).series||[]).forEach(function(x){series[x.id]=x.title+' '+x.summary});
+ items.filter(function(x){return publishedContest(x)&&contestStatus(x,new Date(t)).key!=='closed'&&(x.startDate?withinDays(x.startDate,30,t):!!x.series)}).forEach(function(x){contest(brandOf(x.organizer),x.title,x.sourceUrl,x.startDate||'',series[x.series]||x.title+' '+x.requirements)});
+ ((state.opportunityDiscovery||{}).candidates||[]).filter(function(x){return x.live&&known.indexOf(x.url)<0&&calendarAge(x.lastSeenAt,t)<=3&&withinDays(x.firstSeenAt,30,t)}).forEach(function(x){contest(brandOf(x.sourceName),x.name,x.url,chinaDay(x.firstSeenAt),x.name)});
+ var rows=followEvents(state.appUpdates,state.modelReleaseData,30,t).filter(function(x){return x.recent}),own=rows.filter(function(x){return x.brand==='Renoise'});rows=rows.filter(function(x){return x.brand!=='Renoise'});
+ rows.forEach(function(x){if(x.type==='模型接入'||x.type==='官方视频')return;topicsOf(x.name+' '+(x.t||'')).forEach(function(k){add(k,/教程|拆解|guide|how to/i.test(x.name+' '+x.type+' '+(x.t||''))&&!/工作室|studio/i.test(x.name)?'guide':'feature',x)})});
+ return Object.keys(g).map(function(k){var e=g[k],all={};['contest','feature','guide'].forEach(function(n){e[n]=Object.keys(e[n]).map(function(b){all[b]=1;return e[n][b]}).sort(function(a,b){return b.day.localeCompare(a.day)})});
+  // The model most of these contests are built on, and everyone who offers it.
+  var m=Object.keys(e.models).map(function(id){return Object.assign({id:id},e.models[id])}).sort(function(a,b){return Object.keys(b.by).length-Object.keys(a.by).length})[0];
+  if(m&&Object.keys(m.by).length>2){var has=function(x){return briefModels(x.name+' '+(x.t||'')).some(function(y){return y[0]===m.id})};rows.forEach(function(x){if(has(x))m.by[x.brand]=1});e.model={name:m.name,brands:Object.keys(m.by),own:own.some(has)}}
+  e.brands=Object.keys(all);e.latest=[].concat(e.contest,e.feature,e.guide).map(function(x){return x.day}).sort().pop()||'';return e
+ }).filter(function(e){return e.brands.length>3&&[e.contest,e.feature,e.guide].filter(function(l){return l.length}).length>1&&Math.max(e.contest.length,e.feature.length)>2&&withinDays(e.latest,7,t)}).sort(function(a,b){return b.brands.length-a.brands.length});
+}
+function hotTopicsBlock(t){
+ var list=function(h,l){return l.length?'<p>'+h+'</p><ul>'+l.map(function(x){return '<li>'+briefLink(x.url,x.brand+(x.day?' '+x.day.slice(5):'')+' · '+(x.type?briefTitle(x):x.name))+'</li>'}).join('')+'</ul>':''};
+ var r=hotTopics(t).filter(function(e){return matches(e.topic+' '+e.brands.join(' '))}).map(function(e){
+  var say=[e.contest.length?e.contest.length+' 家在办比赛':'',e.feature.length?e.feature.length+' 家上了相关功能':'',e.guide.length?e.guide.length+' 家出了官方教程':'',e.model?e.model.brands.length+' 家能用 '+e.model.name:''].filter(Boolean).join('，');
+  return briefLi(0,e.topic,say,'',e.brands.length+' 家 · 最近 '+e.latest.slice(5),list('在办比赛',e.contest)+list('相关功能',e.feature)+list('官方教程',e.guide)+(e.model?'<p>能用 '+esc(e.model.name)+' 的：'+esc(e.model.brands.join('、'))+(e.model.own?'；Renoise 也有':'')+'</p>':''))});
+ return r.length?'<section class="topic-section brief-block hot-topics"><h2>最近在火 <small>近 30 天，至少 4 家用不同方式在推同一个题材</small></h2>'+briefList(r,4)+'</section>':'';
+}
 function briefTogetherBlock(t){var a=followEvents(state.appUpdates,state.modelReleaseData,30,t).filter(function(x){return matches(x.brand+' '+x.name+' '+x.note)}),r=briefTogether(a.filter(function(x){return x.recent}),t,a.filter(function(x){return !x.recent}));return r.length?'<section class="topic-section brief-block"><h2>几家同时在做 <small>近 30 天至少 3 家做了同一件事，右边是先后间隔，日期不全的写最近一次</small></h2>'+briefList(r,5)+'</section>':''}
 // What competitors already offer and Renoise's public pages do not; the full table lives on opportunities.html.
 function chancePicks(){var d=state.chances||{},by={};(d.cards||[]).forEach(function(c){by[c.id]=c});return (d.picks||[]).map(function(id){return by[id]}).filter(Boolean)}
@@ -318,7 +345,7 @@ function briefPage(now){
  var news=briefNews(t,D);
  var days='<div class="tabs" role="group" aria-label="看哪天">'+[0,1,2,3,4,5,6].map(function(n){var d=n?chinaDay(t-n*864e5):'';return '<button type="button" class="tab '+(d===D?'active':'')+'" aria-pressed="'+(d===D)+'" data-brief-day="'+d+'">'+(n?['','昨天 ','前天 '][n]||'':'今天和昨天')+d.slice(5)+'</button>'}).join('')+'</div>';
  return pageHead('今日速览',chinaDay(t)+' · 竞品、模型、资讯','<span>'+(on||'近两天')+'：竞品 '+(cd>2?0:items.length+(D?briefSeenRows(seen).length:0))+' · 模型 '+(md>2?0:f.rows.length)+' · 资讯 '+news.length+'</span>')+days
-  +(D?'':sourceAlertLine()+briefChanceBlock()+briefTogetherBlock(t)+briefGapBlock()+sceneChanceBlock(t))
+  +(D?'':sourceAlertLine()+hotTopicsBlock(t)+briefChanceBlock()+briefTogetherBlock(t)+briefGapBlock()+sceneChanceBlock(t))
   +block('竞品动态',win(cd)+' · 点开看详情',groups,'follow','这几天没有读到竞品官方记录')
   +(D?briefSeenBlock(seen,1):'')
   +(mine.length?block('Renoise 自己',on||'近 7 天',briefList(mine.map(function(y){return briefRow(y,prev,briefGroup(y))}),4)):'')
@@ -348,7 +375,7 @@ function competitorFollowPage(now){
   return '<section class="topic-section brief-block"><h2>'+esc(b)+' <small>'+n(b)+' 条 · '+esc(briefGroups.concat('场景方案','新发现').filter(function(g){return k[g]}).map(function(g){return g+' '+k[g]}).join('、'))+'</small></h2>'+briefList(items.map(function(y){return briefRow(y,prev,briefGroup(y))}).concat(pack[b],seen[b]),5)+'</section>'}).join('');
  if(state.followBy==='scene')body=followSceneBody(all.filter(function(x){return x.recent&&!x.observed&&shown.includes(x.brand)}),pk.filter(function(x){return shown.includes(x.brand)}),prev,days),quiet=[];
  var by2='<div class="tabs" role="group" aria-label="查看方式">'+[['brand','按厂商'],['scene','按场景']].map(function(x){var on=(state.followBy==='scene'?'scene':'brand')===x[0];return '<button type="button" class="tab '+(on?'active':'')+'" aria-pressed="'+on+'" data-follow-by="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>';
- return pageHead('竞品功能','各家最近在做什么','<span>近 '+days+' 天 · '+total+' 条</span>')+followWindowSelect()+briefTogetherBlock(t)+by2+nav+(pick==='all'?'':studioBlock(pick))+body+(pick==='all'?studioBlock(pick):'')+(quiet.length?'<p class="page-desc">近 '+days+' 天没有官方记录：'+esc(quiet.join('、'))+'</p>':'')+'<p class="page-desc">每家完整历史见 <button type="button" class="text-link" data-view="topics">厂商发展史</button>。</p>';
+ return pageHead('竞品功能','各家最近在做什么','<span>近 '+days+' 天 · '+total+' 条</span>')+followWindowSelect()+hotTopicsBlock(t)+briefTogetherBlock(t)+by2+nav+(pick==='all'?'':studioBlock(pick))+body+(pick==='all'?studioBlock(pick):'')+(quiet.length?'<p class="page-desc">近 '+days+' 天没有官方记录：'+esc(quiet.join('、'))+'</p>':'')+'<p class="page-desc">每家完整历史见 <button type="button" class="text-link" data-view="topics">厂商发展史</button>。</p>';
 }
 function briefList(rows,n){if(rows.length<n+2)n=rows.length;return rows.length?'<ul class="bl">'+rows.slice(0,n).join('')+'</ul>'+(rows.length>n?'<details class="more"><summary>其余 '+(rows.length-n)+' 条</summary><ul class="bl">'+rows.slice(n).join('')+'</ul></details>':''):''}
 // Who first reported an item: the site or account behind the link, whichever digest passed it on. WeChat links hide the account, so its name counts.
