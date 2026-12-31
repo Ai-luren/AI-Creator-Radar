@@ -24164,7 +24164,7 @@
         "id": "magi-2-5",
         "name": "MAGI-2.5",
         "region": "中国 / 海外",
-        "access": "Higgsfield、LibTV、VidMuse 已可用；Sand AI 国内 API 需组织开通，2.5 权重未证实开放。",
+        "access": "Higgsfield、LibTV、VidMuse、Renoise 已有产品入口；Sand AI 国内 API 需组织开通，2.5 权重未证实开放。",
         "homepage": "https://sandai.cn/",
         "releaseUrl": "https://x.com/magiai_hq/status/2137963548823478397",
         "modelCardUrl": "https://higgsfield.ai/blog/magi-2-5-on-higgsfield",
@@ -24227,6 +24227,15 @@
             "surface": "Sand AI 国内 API",
             "sourceUrl": "https://platform.sandai.cn/docs/ark-generations/",
             "detail": "12月30日核对官方模型 ID magi-2-5 的具体生成接口；组织授权后可调用。"
+          },
+          {
+            "kind": "platform",
+            "date": "2026-12-29",
+            "surface": "Renoise",
+            "sourceUrl": "https://x.com/renoiseai/status/2137912774298935633",
+            "detail": "Renoise 官号 12/29 北京时间 22:05 宣布 MAGI-2.5 上线；官方模型目录列出 4–30 秒、1080p、21:9 等比例，最多 50 图、10 视频、10 音频。未实测付费生成；不推定 Renoise REST API 或编辑/续写能力。",
+            "verifiedAt": "2026-12-31",
+            "supportingUrl": "https://renoise.ai/docs/models"
           }
         ]
       },
@@ -25571,6 +25580,15 @@
             "surface": "Renoise",
             "sourceUrl": "https://renoise.ai/models/kling-4-5",
             "detail": "Renoise 官方称北京时间 12 月 15 日 05:00 起，画布、视频生成页和 Agent 可选 Preview，提供 480p/1080p；不代表可灵直连 API 或正式版。"
+          },
+          {
+            "kind": "capability",
+            "date": "2026-12-29",
+            "surface": "Renoise 多图参考",
+            "sourceUrl": "https://x.com/renoiseai/status/2137891109649154435",
+            "detail": "官号宣布 Preview Multi-Reference 上线，最多 9 张参考图；与首尾帧不可同时使用。官方说明参考模式会裁去开头，最多损失原时长一半且不超过 8 秒，按请求时长计费。不是 Kling 4.5 正式版发布。",
+            "verifiedAt": "2026-12-31",
+            "supportingUrl": "https://renoise.ai/models/kling-4-5"
           }
         ]
       },
