@@ -75,7 +75,7 @@ var dataFiles={
  creatorDiscovery:['creator-opportunity-discovery.json',function(x){if(x)state.opportunityDiscovery=x}]
 };
 var viewData={
- brief:['appUpdates','release','selected','aipick','juya','juyaWeek','arenaBoards','packaging','gap','chances','essays','followed','siteEntries','films'],follow:['appUpdates','release','arenaBoards','packaging','siteEntries'],
+ brief:['appUpdates','release','selected','aipick','juya','juyaWeek','arenaBoards','packaging','gap','chances','essays','followed','siteEntries','films','contests','creatorDiscovery'],follow:['appUpdates','release','arenaBoards','packaging','siteEntries','contests','creatorDiscovery'],
  fresh:['release','selected','aipick','films'],
  overview:['release','monitor','selected','aihot','juya','canonicalEvents'],
  today:['release','monitor','social','recall'],
