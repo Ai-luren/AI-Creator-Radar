@@ -47,6 +47,7 @@ PRODUCT_SURFACES={"higgsfield-home":"https://higgsfield.ai/","libtv-home":"https
                   "tapnow-seed-audio-1-5-studio":"https://app.tapnow.media/home/app-store?detail=skill&name=seed-audio-1-5-lab",
                   "flova-public-home":"https://www.flova.ai/en/",
                   "jimeng-tutorial-nav":"https://jimeng.jianying.com/tutorials",
+                  "jimeng-desktop-capabilities":"https://jimeng.jianying.com/tutorials/desktop-manual",
                   "capcut-studio-nav":"https://www.capcut.com/blog",
                   "jianying-model-hub":"https://www.jianying.com/"}
 LIBTV_PLUGIN_REPO="https://github.com/liblib-ai/marketplace"
@@ -243,6 +244,48 @@ def flova_platform_specs(value):
     return result
 
 
+class DesktopManualHeadings(HTMLParser):
+    """Read section headings, not navigation links or individual setup steps."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.heading=None
+        self.headings=[]
+        self.hidden=0
+
+    def handle_starttag(self,tag,attrs):
+        if tag in {"script","style","nav"}:
+            self.hidden+=1
+        if not self.hidden and tag in {"h2","h3","h4","h5"}:
+            self.heading=[]
+
+    def handle_endtag(self,tag):
+        if tag in {"script","style","nav"}:
+            self.hidden=max(0,self.hidden-1)
+        if tag in {"h2","h3","h4","h5"} and self.heading is not None:
+            self.headings.append(" ".join(" ".join(self.heading).split()))
+            self.heading=None
+
+    def handle_data(self,data):
+        if self.heading is not None and not self.hidden:
+            self.heading.append(data)
+
+
+def jimeng_desktop_capabilities(page,add,source):
+    parser=DesktopManualHeadings()
+    parser.feed(page)
+    parser.close()
+    # Only numbered feature sections. Nested permission/setup examples are not releases.
+    for heading in parser.headings:
+        match=re.fullmatch(r"2\.\d+\s+(.{2,70})",heading)
+        if not match:
+            continue
+        label=match[1].strip()
+        if not re.search(r"Computer Use|Browser Use|应用连接器|\bCLI\b|MCP|技能|本地 Agent|操作电脑|操作浏览器",label,re.I):
+            continue
+        add("即梦桌面 · "+label,"桌面端 · 创作能力",source["url"],
+            identity="jimeng-desktop-capability|"+label.casefold())
+
+
 def parse_product_surface(page,source):
     """Observe named public product surfaces, not the authenticated editor or changelog."""
     if PRODUCT_SURFACES.get(source["id"])!=source["url"]:
@@ -267,7 +310,9 @@ def parse_product_surface(page,source):
                    "claimType":"first-party-product-surface","updateType":"surface-observation"}
         if stage:
             rows[key]["surfaceStage"]=stage
-    if source["id"]=="libtv-home":
+    if source["id"]=="jimeng-desktop-capabilities":
+        jimeng_desktop_capabilities(page,add,source)
+    elif source["id"]=="libtv-home":
         # The Dec 2026 home redesign dropped the brand word from visible body
         # text; the approved fixed URL identifies the publisher instead.
         if not all(x in text for x in ("版本更新记录","新建画布创作")):
