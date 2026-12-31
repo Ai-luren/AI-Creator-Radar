@@ -1493,5 +1493,557 @@
       "tip": "按钮越少越好：选素材只留一个「留用」，多一步就没人点。",
       "prompt": "帮我做一个本地网页版的审片台，用来审这条片子。\n\n先看一遍项目文件夹，列出成片、镜头和素材，跟我确认后再做。\n\n页面要有：\n1. 左边：素材按角色、造型、场景、镜头分类。\n2. 中间：播放成片，可以切换版本。\n3. 下面：按镜头切开的时间轴，点一下跳到那个镜头。\n4. 右边：当前镜头用了哪些参考图、生成过哪几条、选中的是哪条。\n5. 意见框：我写的意见自动保存，记下版本、镜头编号和时间点。\n\n选素材只要一个「留用」按钮。不要移动、改名或删除我的原文件。\n\n以后我说「看意见」，你就读还没处理的意见，只改提到的地方，出一个新版本，再把每条意见标成已改，或写明为什么没改。"
     }
+  },
+  "animationTerms": {
+    "updatedOn": "2026-12-31",
+    "title": "动画手法词表",
+    "summary": "给可灵 4.5 这类模型用。说得出名字，再写清画面怎么动，模型才知道你要什么。",
+    "groups": [
+      {
+        "name": "速度和镜头",
+        "terms": [
+          {
+            "name": "板野马戏",
+            "en": "Itano Circus",
+            "looks": "一大群导弹拖着弯弯绕绕的尾迹追一个目标，镜头也跟着高速飞。名字来自动画师板野一郎。",
+            "write": "板野马戏式空战：几十枚导弹从不同方向齐射，有的直追，有的提前拦截，有的乱飞绕圈，速度和弯度各不相同，拖出交织的烟迹。镜头贴着主角高速飞行，在烟迹之间急转、俯冲、翻滚；近处用广角夸张，远处压缩。手绘赛璐璐，无对白。",
+            "avoid": "只写「很多导弹」。导弹飞得一样快、一样直，或者飞机一直待在画面正中，都不像板野马戏。",
+            "refs": [
+              {
+                "title": "抖音教程：板野马戏画面提示词",
+                "url": "https://www.douyin.com/video/7723044575895358729"
+              },
+              {
+                "title": "抖音教程：板野马戏运镜",
+                "url": "https://www.douyin.com/video/7723558037847411977"
+              },
+              {
+                "title": "B站实测：可灵 4.5 空战",
+                "url": "https://www.bilibili.com/video/BV197UAzMEGS/"
+              },
+              {
+                "title": "X 上的实测和日本网友的批评",
+                "url": "https://x.com/SSSS_CRYPTOMAN/status/2132823712877650233"
+              },
+              {
+                "title": "CGWORLD 名词解释（日文）",
+                "url": "https://cgworld.jp/terms/板野サーカス.html"
+              }
+            ]
+          },
+          {
+            "name": "极速甩镜",
+            "en": "Whip Pan",
+            "looks": "镜头猛地一甩，背景糊成一条条线，到目标身上突然停住。适合接招式、换场。",
+            "write": "镜头顺着出拳方向极速横甩，背景拉成横向拖影，到达对手时急停，画面立刻变清楚。",
+            "avoid": "每个镜头都甩。没有停顿就看不清谁打了谁。",
+            "refs": [
+              {
+                "title": "抖音教程：极速甩镜",
+                "url": "https://www.douyin.com/video/7722073668230204722"
+              },
+              {
+                "title": "维基百科",
+                "url": "https://en.wikipedia.org/wiki/Whip_pan"
+              }
+            ]
+          },
+          {
+            "name": "夸张透视",
+            "en": "Forced Perspective",
+            "looks": "拳头、脚或武器冲到镜头前变得很大，身体缩在后面。",
+            "write": "超广角低机位，拳头朝镜头冲来，瞬间占满大半个画面，身体在远处缩小，画面边缘有鱼眼弯曲。",
+            "avoid": "从头到尾都用鱼眼，看久了会晕，脸也容易变形。",
+            "refs": [
+              {
+                "title": "可灵 4.5 动画打斗写法",
+                "url": "https://kling45.video/kling-4-5-anime-fight-prompts"
+              },
+              {
+                "title": "同一段提示词试 6 种画风",
+                "url": "https://higgsfield.ai/@khaledelrefay/blogs/one-prompt-6-anime-styles-in-kling-4-5-what-really-changes-a-style"
+              }
+            ]
+          },
+          {
+            "name": "背景动画",
+            "en": "背景動画 / Background Animation",
+            "looks": "镜头往前冲时，街道和楼房也一帧帧重画，不是一张背景图在平移。",
+            "write": "镜头贴地向前冲刺，两侧街道和楼房随透视逐帧重画，墙面从身边掠过。",
+            "avoid": "只写「背景移动」，容易变成一张图左右平移。",
+            "refs": [
+              {
+                "title": "可灵 4.5 动画打斗写法",
+                "url": "https://kling45.video/kling-4-5-anime-fight-prompts"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "打击感",
+        "terms": [
+          {
+            "name": "冲击帧",
+            "en": "Impact Frame",
+            "looks": "打中的一瞬间，画面闪一下黑白或反色，人物只剩剪影。",
+            "write": "击中瞬间插入 2 帧黑白反色的冲击帧，人物变成剪影，放射线从打击点炸开，然后马上回到正常颜色。",
+            "avoid": "每一拳都闪。只留给最重的那几下。",
+            "refs": [
+              {
+                "title": "抖音教程：冲击帧",
+                "url": "https://www.douyin.com/video/7723185277115682048"
+              },
+              {
+                "title": "Sakugabooru 名词表",
+                "url": "https://blog.sakugabooru.com/glossary/"
+              }
+            ]
+          },
+          {
+            "name": "卡肉 / 顿帧",
+            "en": "Hit-stop",
+            "looks": "打中后画面停几帧再继续，显得很重。",
+            "write": "拳头碰到脸的瞬间，两人定住 3 帧，头发和衣服还在往前冲，接着对手猛地飞出去。",
+            "avoid": "停太久。超过半秒就像卡住了。",
+            "refs": [
+              {
+                "title": "56 秒动画打斗的完整做法",
+                "url": "https://higgsfield.ai/@frdkkors1/blogs/how-i-made-a-56-second-anime-fight-with-2-generations-kling-4-5-happy-wan-full-prompts"
+              },
+              {
+                "title": "可灵 4.5 动画打斗写法",
+                "url": "https://kling45.video/kling-4-5-anime-fight-prompts"
+              }
+            ]
+          },
+          {
+            "name": "静音定格",
+            "en": "Negative Freeze",
+            "looks": "大招炸开前，画面突然反色停住，声音也全没了，下一帧再爆炸。",
+            "write": "爆发前 0.3 秒画面变成反色负片并定住，所有声音消失；下一帧恢复颜色，爆炸声和冲击波同时到。",
+            "avoid": "一条片子用好几次。只留给最大的那一招。",
+            "refs": [
+              {
+                "title": "南鸢：可灵 4.5 动漫导演 Skill",
+                "url": "https://x.com/nanyuan0412/status/2136693407183487265"
+              },
+              {
+                "title": "可灵 4.5 动画打斗写法",
+                "url": "https://kling45.video/kling-4-5-anime-fight-prompts"
+              }
+            ]
+          },
+          {
+            "name": "先蓄力再爆发",
+            "en": "タメツメ / Anticipation",
+            "looks": "出手前先收住，出手时突然变快。快慢差越大越有力。",
+            "write": "出拳前身体后收，停 0.4 秒，然后 2 帧内打到对手面前，打完身体前倾，慢慢稳住。",
+            "avoid": "全程一样快，或者写「超流畅 60 帧」，动作会发飘。",
+            "refs": [
+              {
+                "title": "可灵 4.5 动画提示词合集",
+                "url": "https://github.com/apimodels/kling-4-5-anime-prompts"
+              },
+              {
+                "title": "56 秒动画打斗的完整做法",
+                "url": "https://higgsfield.ai/@frdkkors1/blogs/how-i-made-a-56-second-anime-fight-with-2-generations-kling-4-5-happy-wan-full-prompts"
+              }
+            ]
+          },
+          {
+            "name": "拖影帧",
+            "en": "Smear Frame",
+            "looks": "动作最快的一两帧，把手脚或武器画成长长的一条，代替模糊。",
+            "write": "挥刀最快的 1 到 3 帧，手臂和刀沿挥动方向拉成一道手绘拖影；起手和收手的姿势保持清楚。",
+            "avoid": "只写「运动模糊」，出来的是相机模糊，不是手绘感。",
+            "refs": [
+              {
+                "title": "抖音教程：拖影帧",
+                "url": "https://www.douyin.com/video/7724672107518381347"
+              },
+              {
+                "title": "维基百科",
+                "url": "https://en.wikipedia.org/wiki/Smear_frame"
+              }
+            ]
+          },
+          {
+            "name": "速度线",
+            "en": "Speed Lines",
+            "looks": "背景变成一束束线条，指向动作方向。",
+            "write": "冲刺时背景换成放射状手绘速度线，全部指向拳头，人物保持清楚。",
+            "avoid": "和爆炸、粒子、闪光一起堆，画面会糊成一团。",
+            "refs": [
+              {
+                "title": "Pika：可灵 4.5 动画场景教程",
+                "url": "https://pika.art/learn/anime-scene-kling-4-5-preview"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "橡胶变形",
+        "terms": [
+          {
+            "name": "橡皮管动画",
+            "en": "Rubber Hose",
+            "looks": "手脚没有关节，像软管一样弯、甩、拉长。最早是上世纪二三十年代的美国动画；现在很火的「橡胶人」是把它用在写实画面上。",
+            "write": "橡皮管物理：手臂像软管一样甩长三米去按电梯，没有手肘，弯成一条弧线，按完弹回原样。脸、衣服和光线保持写实，镜头固定。",
+            "avoid": "只写「表情夸张」。人物要么不动，要么整个变成塑料卡通脸。要分开写：哪里保持写实，哪一刻、哪个部位变形。",
+            "refs": [
+              {
+                "title": "抖音教程：橡皮管物理",
+                "url": "https://www.douyin.com/video/7724649172917439759"
+              },
+              {
+                "title": "抖音教程：写实和变形分开写",
+                "url": "https://www.douyin.com/video/7723855600324447551"
+              },
+              {
+                "title": "抖音教程：橡胶人怎么做",
+                "url": "https://www.douyin.com/video/7720230326869527842"
+              },
+              {
+                "title": "维基百科",
+                "url": "https://en.wikipedia.org/wiki/Rubber_hose_animation"
+              }
+            ]
+          },
+          {
+            "name": "挤压和拉伸",
+            "en": "Squash & Stretch",
+            "looks": "落地压扁，跳起拉长，但总体大小不变。有弹性，也有重量。",
+            "write": "角色撞上玻璃，整个人压扁变宽，贴住半秒，再弹开、拉长变细，最后恢复原来的比例。",
+            "avoid": "不写「恢复原样」，后面的镜头可能一直歪着。",
+            "refs": [
+              {
+                "title": "维基百科",
+                "url": "https://en.wikipedia.org/wiki/Squash_and_stretch"
+              },
+              {
+                "title": "同一段提示词试 6 种画风",
+                "url": "https://higgsfield.ai/@khaledelrefay/blogs/one-prompt-6-anime-styles-in-kling-4-5-what-really-changes-a-style"
+              }
+            ]
+          },
+          {
+            "name": "急刹弹回",
+            "en": "Snap Back",
+            "looks": "夸张到最大时突然停住，一下变回正经样子。笑点多半在这里。",
+            "write": "脸涨到最大时急停 0.2 秒，瞬间弹回面无表情，眨一下眼。10mm 鱼眼贴脸拍。",
+            "avoid": "慢慢变回去，笑点就没了。",
+            "refs": [
+              {
+                "title": "抖音教程：橡皮管物理",
+                "url": "https://www.douyin.com/video/7724649172917439759"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "手绘质感",
+        "terms": [
+          {
+            "name": "一拍一 / 一拍二 / 一拍三",
+            "en": "On Ones / Twos / Threes",
+            "looks": "一张画停几格。一拍二约每秒 12 张，一拍三约 8 张，有日本动画的顿挫感；一拍一每秒 24 张，最顺。",
+            "write": "人物表演用一拍二，最激烈的爆发换成一拍一，镜头运动保持 24 帧。",
+            "avoid": "全程写一拍一或「丝滑」，容易像 3D。板野马戏这种高速镜头例外，适合一拍一。",
+            "refs": [
+              {
+                "title": "同一段提示词试 6 种画风",
+                "url": "https://higgsfield.ai/@khaledelrefay/blogs/one-prompt-6-anime-styles-in-kling-4-5-what-really-changes-a-style"
+              },
+              {
+                "title": "金田伊功作画的轻重（中文）",
+                "url": "https://www.dcard.tw/@ffyak/post/258848651"
+              }
+            ]
+          },
+          {
+            "name": "赛璐璐平涂",
+            "en": "Cel Shading",
+            "looks": "墨线清楚，颜色一块一块，只有一层阴影。",
+            "write": "纯 2D 手绘赛璐璐：清楚的墨线，平涂色块，只有一层硬边阴影，手绘背景。不要 3D 渲染、塑料高光和渐变光。",
+            "avoid": "只写「动漫风」，容易出 3D 塑料感。",
+            "refs": [
+              {
+                "title": "Pika：可灵 4.5 动画场景教程",
+                "url": "https://pika.art/learn/anime-scene-kling-4-5-preview"
+              },
+              {
+                "title": "X：33 种动画画风的提示词",
+                "url": "https://x.com/dogukanbuilds/status/2135044439319965724"
+              }
+            ]
+          },
+          {
+            "name": "线条抖动",
+            "en": "Boil",
+            "looks": "人不动时，轮廓线也轻轻抖，像真的一张张画出来的。",
+            "write": "静止时轮廓线逐帧轻微抖动，像铅笔手绘，人物的形状不变。",
+            "avoid": "写太重，会变成画面闪烁。",
+            "refs": [
+              {
+                "title": "同一段提示词试 6 种画风",
+                "url": "https://higgsfield.ai/@khaledelrefay/blogs/one-prompt-6-anime-styles-in-kling-4-5-what-really-changes-a-style"
+              }
+            ]
+          },
+          {
+            "name": "金田流",
+            "en": "Kanada Style",
+            "looks": "动画师金田伊功的画法：姿势和透视很夸张，动作忽停忽快，光和火画成有棱角的形状。",
+            "write": "姿势夸张、透视变形，动作在定格和猛冲之间跳，爆炸和闪电画成带棱角的平面色块。",
+            "avoid": "只写名字。模型不一定认得，要把画面特点写出来。",
+            "refs": [
+              {
+                "title": "维基百科",
+                "url": "https://en.wikipedia.org/wiki/Yoshinori_Kanada"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "tips": [
+      {
+        "name": "名字后面要写画面",
+        "detail": "光写「板野马戏」不够，要写清谁在动、往哪动、多快、什么时候停。"
+      },
+      {
+        "name": "写重点，别写满",
+        "detail": "普通的跑、打、换位交给模型，字数留给最出彩的两三个瞬间。有人只用 196 个字就跑出了 45 秒打戏。",
+        "refs": [
+          {
+            "title": "南鸢的说明",
+            "url": "https://x.com/nanyuan0412/status/2136693407183487265"
+          }
+        ]
+      },
+      {
+        "name": "一段只用一两个手法",
+        "detail": "一个负责动作，一个负责打击。全堆在一起，画面会糊。"
+      },
+      {
+        "name": "先跑 480p，再出 1080p",
+        "detail": "先看动作对不对，选中一条再出高清，省积分。"
+      },
+      {
+        "name": "只能传首尾帧时，用分镜图当首帧",
+        "detail": "把人物、场景和关键动作拼成一张分镜图，再写清第几秒对应第几格。Higgsfield 和 ChatCut 已经能直接传参考图。",
+        "refs": [
+          {
+            "title": "抖音教程：16 格分镜当首帧",
+            "url": "https://www.douyin.com/video/7723065539681160463"
+          }
+        ]
+      },
+      {
+        "name": "细线条多的角色容易「融化」",
+        "detail": "主要靠线条画出来的角色，动起来容易糊。先用 15 秒试一下，再做长片。",
+        "refs": [
+          {
+            "title": "X：NOBU 的对比测试",
+            "url": "https://x.com/nbykos/status/2133852341086699979"
+          }
+        ]
+      }
+    ],
+    "hitsNote": "2026-12-31 在 X、抖音和 B站 搜可灵 4.5 看到的数字，不是全网排名。X 和 B站 是播放数，抖音只显示点赞。多数是知名动画的同人作品，学手法就好，商用不要照搬角色。",
+    "hits": [
+      {
+        "title": "会融化吗？可灵 4.5 对比测试",
+        "by": "NOBU",
+        "platform": "X",
+        "count": "1020.7万浏览",
+        "url": "https://x.com/nbykos/status/2133852341086699979",
+        "note": "同样 15 秒，比哪种角色动起来会糊。结论是线条为主的容易糊。"
+      },
+      {
+        "title": "Invincible vs. Thragg",
+        "by": "Yapayzekaserisi",
+        "platform": "X",
+        "count": "613.8万浏览",
+        "url": "https://x.com/YapayZekaSerisi/status/2132961164480942412",
+        "note": "将近 2 分钟的打戏，作者说总共花了 10 美元。"
+      },
+      {
+        "title": "欧拉 vs 爱因斯坦",
+        "by": "钟康康",
+        "platform": "X",
+        "count": "509.2万浏览",
+        "url": "https://x.com/yczr1j/status/2133917963657089142",
+        "note": "把公式做成招式，两位科学家对打，45 秒。"
+      },
+      {
+        "title": "漫画分镜变动画",
+        "by": "Adil Alimzhanov",
+        "platform": "X",
+        "count": "388.3万浏览",
+        "url": "https://x.com/adilinthewild/status/2132317680632009024",
+        "note": "先让 AI 画漫画分镜，再变成动画，作者说 6 分钟做完。"
+      },
+      {
+        "title": "火影忍者：三代人同场对战",
+        "by": "nachos2d",
+        "platform": "X",
+        "count": "360.5万浏览",
+        "url": "https://x.com/NACHOS2D_/status/2135432308815524302",
+        "note": ""
+      },
+      {
+        "title": "八仙过海，各显神通",
+        "by": "Arvin Lab",
+        "platform": "抖音",
+        "count": "88.0万赞",
+        "url": "https://www.douyin.com/video/7721169081240215461",
+        "note": "每位神仙一段：亮相、出招、换下一位。国风厚涂配放射线爆发。"
+      },
+      {
+        "title": "做题王你的解法越来越基础了",
+        "by": "Xin8a",
+        "platform": "抖音",
+        "count": "61.4万赞",
+        "url": "https://www.douyin.com/video/7720762890135507803",
+        "note": "日常小事拍出反差：鱼眼、大特写和夜景烟花，45 秒。"
+      },
+      {
+        "title": "可灵 4.5 Preview 测试第二弹",
+        "by": "一方禁行X",
+        "platform": "抖音",
+        "count": "41.0万赞",
+        "url": "https://www.douyin.com/video/7719430738085334649",
+        "note": "平涂色块、彩色飞溅的打击感，远景和大特写来回切。"
+      },
+      {
+        "title": "火影忍者 AI 高燃打斗",
+        "by": "土豆",
+        "platform": "抖音",
+        "count": "35.6万赞",
+        "url": "https://www.douyin.com/video/7720969036095393050",
+        "note": ""
+      },
+      {
+        "title": "未来？一道计算题而已",
+        "by": "无我",
+        "platform": "抖音",
+        "count": "21.4万赞",
+        "url": "https://www.douyin.com/video/7723065537760722873",
+        "note": ""
+      },
+      {
+        "title": "《天师且慢》第一回",
+        "by": "爱神北海",
+        "platform": "B站",
+        "count": "251.1万播放",
+        "url": "https://www.bilibili.com/video/BV1RiSMzWE3a/",
+        "note": "12 分钟中式志怪故事，作者说 3 小时独立完成。"
+      },
+      {
+        "title": "《郭海皇 vs 皮克》",
+        "by": "永远の蓬莱neet",
+        "platform": "B站",
+        "count": "155.6万播放",
+        "url": "https://www.bilibili.com/video/BV1fyU2zBEQC/",
+        "note": ""
+      },
+      {
+        "title": "电锯人打雪仗",
+        "by": "NAMIsk",
+        "platform": "B站",
+        "count": "149.3万播放",
+        "url": "https://www.bilibili.com/video/BV1TsUHzjE4g/",
+        "note": ""
+      },
+      {
+        "title": "悟吉塔 VS 贝吉特 超长版",
+        "by": "暴怒的兔宝宝",
+        "platform": "B站",
+        "count": "144万播放",
+        "url": "https://www.bilibili.com/video/BV1WeUyzBEMo/",
+        "note": "将近 8 分钟的打戏，作者说花了 8000 元。"
+      },
+      {
+        "title": "新奥特曼",
+        "by": "四季忧仙",
+        "platform": "B站",
+        "count": "140.3万播放",
+        "url": "https://www.bilibili.com/video/BV1woUpzVERG/",
+        "note": ""
+      }
+    ],
+    "skillsNote": "Skill 是装进 Codex、Claude Code 这类 AI 助手的写提示词工具，本身不出视频。下面按公开说明整理，本站还没有逐个试用。许可以作者页面为准。",
+    "skills": [
+      {
+        "name": "可灵 4.5 动漫导演",
+        "by": "南鸢",
+        "does": "说一句想法，它先指出这场戏难在哪，再给 7 种写法让你选，写出完整分镜提示词。带 44 份导演笔记。",
+        "license": "只限个人非商用。公司、工作室内部使用也要先拿到作者书面授权。",
+        "use": "不可商用",
+        "url": "https://github.com/nuyoah-ai-works/kling45-anime-director",
+        "videoUrl": "https://x.com/nanyuan0412/status/2136693407183487265"
+      },
+      {
+        "name": "动作导演",
+        "by": "turtlefb1222",
+        "does": "专管打斗：23 种动作、镜头和冲击帧写法。翻车了先找原因，再改最小的一处。",
+        "license": "MIT",
+        "use": "可商用",
+        "url": "https://github.com/turtlefb1222/kling-action-impact"
+      },
+      {
+        "name": "画风导演",
+        "by": "yudu233",
+        "does": "50 种动画画风，和运镜分开选，可以自由搭配。",
+        "license": "MIT",
+        "use": "可商用",
+        "url": "https://github.com/yudu233/kling45-style-director"
+      },
+      {
+        "name": "Anime Anything",
+        "by": "achammah",
+        "does": "先问你故事讲什么，再出参考图和分镜，最后才写可灵提示词。英文。",
+        "license": "MIT",
+        "use": "可商用",
+        "url": "https://github.com/achammah/anime-anything"
+      },
+      {
+        "name": "可灵分镜导演",
+        "by": "CDCSNkl",
+        "does": "把故事写成可拍的分镜，也能对着成片找问题。剧情、动作、产品短片都能用。",
+        "license": "Apache-2.0",
+        "use": "可商用",
+        "url": "https://github.com/CDCSNkl/keling4.5_skill"
+      },
+      {
+        "name": "动画张力",
+        "by": "灰渡丨Simon",
+        "does": "快速追逐、打击感和冲击帧。有 11 分钟视频教程。",
+        "license": "仓库里没写许可，商用前先问作者。",
+        "use": "没写许可",
+        "url": "https://github.com/simon66077-gif/Simon-AI-Video-Skills",
+        "videoUrl": "https://www.bilibili.com/video/BV14rUTzMEyD/"
+      },
+      {
+        "name": "动画导演大师",
+        "by": "行者",
+        "does": "一张图或一句话写成故事提示词，也能按时间点复盘成片。擅长安静的小故事。",
+        "license": "仓库里没写许可，商用前先问作者。",
+        "use": "没写许可",
+        "url": "https://github.com/joshesye/xingzhe-kling-45-animation-master"
+      },
+      {
+        "name": "打戏 Skill",
+        "by": "鱼酥",
+        "does": "300 种打斗预设，可以先出分镜图再写提示词。分基础版和充电版。",
+        "license": "作者说基础版可以研究和二次开发，没写能不能商用。",
+        "use": "没写许可",
+        "url": "https://www.bilibili.com/video/BV1i9SazFERc/"
+      }
+    ]
   }
 }
