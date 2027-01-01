@@ -1,7 +1,25 @@
 {
   "schema": "model-intake/v1",
-  "checkedAt": "2026-12-31T23:51:58.340246+00:00",
+  "checkedAt": "2027-01-01T00:18:20.409787+00:00",
   "items": [
+    {
+      "id": "intake-eb7846dbe509c5dd",
+      "modelName": "LLaDA3.0-Live",
+      "modelFamilyId": null,
+      "status": "needs-official-source",
+      "articleDates": [],
+      "officialArticleUrls": [],
+      "proofIds": [],
+      "reportedDates": [
+        "2027-01-01"
+      ],
+      "leadUrls": [
+        "https://huggingface.co/inclusionAI/LLaDA3.0-Live-GUFF"
+      ],
+      "discoveryIds": [
+        "a1d60b19322a1e5c63d1"
+      ]
+    },
     {
       "id": "intake-390a1b361e9fd39b",
       "modelName": "Qwen-Audio-4",
@@ -11,6 +29,7 @@
       "officialArticleUrls": [],
       "proofIds": [],
       "reportedDates": [
+        "2027-01-01",
         "2026-12-31"
       ],
       "leadUrls": [
@@ -19,31 +38,17 @@
       ],
       "discoveryIds": [
         "018cb7832a7f7fc94cda",
+        "421e5fb2e27cb50c123e",
         "9b1aaeee6e06691afb90"
-      ]
-    },
-    {
-      "id": "intake-420c887ead9040bb",
-      "modelName": "Gemini 4 Live and Gemini 4 Live Translate",
-      "modelFamilyId": "gemini",
-      "status": "needs-version-verification",
-      "articleDates": [
-        "2026-12-02"
-      ],
-      "officialArticleUrls": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/"
-      ],
-      "proofIds": [
-        "recovery-8914fd3ef0b5b92c8744"
       ]
     }
   ],
   "summary": {
     "candidateIdentities": 2,
-    "unclassifiedFamilies": 1,
-    "knownFamilyNewVersions": 1,
-    "needsOfficialSource": 1,
-    "externalUnverifiedLeads": 404
+    "unclassifiedFamilies": 2,
+    "knownFamilyNewVersions": 0,
+    "needsOfficialSource": 2,
+    "externalUnverifiedLeads": 406
   },
   "policy": "Automatic staging only. No inferred release date, model category, license, availability, or new canonical family."
 }
