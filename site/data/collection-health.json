@@ -26,14 +26,15 @@
       "consecutiveFailures": 0
     },
     "resources-batch": {
-      "lastAttemptAt": "2027-01-01T21:18:06+00:00",
+      "lastAttemptAt": "2027-01-01T21:51:57+00:00",
       "lastSuccessAt": "2027-01-01T13:48:29+00:00",
       "status": "degraded",
-      "consecutiveFailures": 3,
+      "consecutiveFailures": 4,
       "failureRunIds": [
         "53190207974",
         "53195625479",
-        "53201011332"
+        "53201011332",
+        "53204645937"
       ]
     },
     "recovery-batch": {
@@ -2536,7 +2537,8 @@
       "failedRunIds": [
         "53190207974",
         "53195625479",
-        "53201011332"
+        "53201011332",
+        "53204645937"
       ],
       "failedAttempts": [
         {
@@ -2553,10 +2555,15 @@
           "runId": "53201011332",
           "runAttempt": "1",
           "trigger": "workflow_dispatch"
+        },
+        {
+          "runId": "53204645937",
+          "runAttempt": "1",
+          "trigger": "schedule"
         }
       ],
       "closedAt": null,
-      "lastFailedAt": "2027-01-01T21:18:06+00:00"
+      "lastFailedAt": "2027-01-01T21:51:57+00:00"
     }
   ],
   "incidentMeasurementStartedAt": "2026-11-27T07:27:49+00:00",
