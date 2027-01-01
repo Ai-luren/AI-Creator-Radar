@@ -1,12 +1,12 @@
 {
   "schema": "source-search/v1",
-  "checkedAt": "2027-01-01T01:48:17+00:00",
+  "checkedAt": "2027-01-01T02:18:17+00:00",
   "aihotService": {
-    "lastAttemptAt": "2026-12-31T21:48:15+00:00",
+    "lastAttemptAt": "2027-01-01T02:18:17+00:00",
     "lastSuccessAt": "2026-12-31T21:48:15+00:00",
-    "error": null,
-    "consecutiveFailures": 0,
-    "nextAttemptAt": "2026-12-31T22:18:15.922126+00:00"
+    "error": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
+    "consecutiveFailures": 1,
+    "nextAttemptAt": "2027-01-01T02:48:17.011710+00:00"
   },
   "aipickService": {
     "lastAttemptAt": "2026-12-31T22:33:22+00:00",
@@ -817,6 +817,21 @@
       "aipickLastSuccessAt": "2026-12-16T04:56:14+00:00",
       "aipickStatus": "index-candidates",
       "aipickNextAttemptAt": "2026-12-17T04:56:14.983789+00:00"
+    },
+    {
+      "id": "4c9c1ad1e4561e2a2a554a17929cbddd29c6f1df8b8e455c4dac4a8482240d11",
+      "query": "Xing4.1-Flash",
+      "identity": null,
+      "originIds": [
+        "cacdca820577ca5cdf07"
+      ],
+      "firstDetectedAt": "2027-01-01T02:17:31Z",
+      "priorityDay": "2027-01-01",
+      "repositoryBacked": true,
+      "active": true,
+      "aihotLastAttemptAt": "2027-01-01T02:18:17+00:00",
+      "aihotStatus": "index-unavailable",
+      "aihotNextAttemptAt": "2027-01-01T02:48:17.011710+00:00"
     },
     {
       "id": "564b65e6a01636e12d5db172def093c789a88208aab25d3d30fc036614a6d328",
@@ -2097,6 +2112,19 @@
       "priorityDay": "2026-07-21"
     },
     {
+      "id": "cae7ff67637850f8efcba39f918f3ab9c1bf66d4af13922d263c48bc3d5f9369",
+      "query": "Agnes 3.1",
+      "identity": null,
+      "originIds": [
+        "bbcaecfaa62135ffe902"
+      ],
+      "firstDetectedAt": "2027-01-01T02:17:31Z",
+      "priorityDay": "2027-01-01",
+      "repositoryBacked": false,
+      "discoveryBacked": true,
+      "active": true
+    },
+    {
       "id": "d171936a59a651a4a0cef10e742d57c64ed929cdc295ca718f9c8a58e6a5e9e9",
       "query": "GPT-6.2 Sol",
       "identity": {
@@ -2536,17 +2564,17 @@
     }
   ],
   "summary": {
-    "activeTargets": 69,
-    "attemptedThisRun": 0,
+    "activeTargets": 71,
+    "attemptedThisRun": 1,
     "targetStates": {
-      "awaiting-search": 13,
+      "awaiting-search": 14,
       "index-candidates": 4,
-      "index-unavailable": 3,
+      "index-unavailable": 4,
       "no-matching-index-results": 24,
       "unchanged": 25
     },
     "priorityTargetCounts": {
-      "latestThreeDays": 7,
+      "latestThreeDays": 9,
       "remainingSevenDays": 3,
       "outsideHotWindowOrUnknown": 59
     },
@@ -2556,9 +2584,9 @@
     "aipickLastSuccessAt": "2026-12-31T22:33:22+00:00",
     "aipickError": null,
     "aipickPointers": 2,
-    "aihotAttemptedThisRun": 0,
+    "aihotAttemptedThisRun": 1,
     "aihotLastSuccessAt": "2026-12-31T21:48:15+00:00",
-    "aihotError": null,
+    "aihotError": "HTTPError: HTTP Error 522: Connection Timeout with Origin Server",
     "aihotPointers": 3
   },
   "policy": "Search only unresolved observed names. Search hits and index observation times are not release facts, and mirrors are not independent official sources."
