@@ -1,10 +1,10 @@
 {
   "schema": "scheduler-health/v1",
-  "generatedAt": "2027-01-01T01:04:23.208887+00:00",
-  "nextDueAt": "2027-01-01T01:04:23.208887+00:00",
+  "generatedAt": "2027-01-01T01:19:15.739008+00:00",
+  "nextDueAt": "2027-01-01T01:28:15.739008+00:00",
   "trigger": {
     "event": "workflow_dispatch",
-    "runId": "53066272244",
+    "runId": "53068002887",
     "attempt": "1",
     "schedule": "",
     "scope": "due"
@@ -41,9 +41,9 @@
       "retryAfter": null
     },
     "resources": {
-      "oldestSnapshotAt": "2026-12-31T19:02:38+00:00",
-      "due": true,
-      "eligible": true,
+      "oldestSnapshotAt": "2027-01-01T01:17:30+00:00",
+      "due": false,
+      "eligible": false,
       "retryAfter": null
     },
     "maintenance": {
@@ -53,8 +53,6 @@
       "retryAfter": null
     }
   },
-  "deferredSlowGroups": [
-    "resources"
-  ],
+  "deferredSlowGroups": [],
   "policy": "Validated snapshot freshness; due is raw staleness, eligible applies bounded retry backoff. Heartbeat is not proof every source succeeded."
 }
