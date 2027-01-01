@@ -485,7 +485,7 @@ function competitorReadItems(base,privateItems){
 }
 // Observed official capabilities are context, not releases or access;
 // collector logs remain the only live input.
-var competitorMatrixBrands=creatorBrands.competitors.slice();
+var competitorMatrixBrands=creatorBrands.competitors.concat(['Unsloth']);
 var competitorMatrixDimensions=[
  {id:'desktop',name:'桌面端与客户端',pattern:/桌面|客户端|desktop|macOS|Windows|Computer Use|操作电脑/i},
  {id:'canvas',name:'画布与工作流',pattern:/画布|canvas|workflow|工作流|node|节点/i},
@@ -504,6 +504,8 @@ var competitorMatrixDimensions=[
  {id:'other',name:'其他产品功能',pattern:null}
 ];
 var competitorMatrixReviewed=[
+ {brand:'Unsloth',name:'Creative Studio · 桌面图像视频音频工作区',dimensions:['desktop','image','video','sound'],url:'https://github.com/unslothai/unsloth/releases/tag/v0.1.944-beta',reviewedOn:'2027-01-01',note:'桌面 Beta 将图像、视频和音频创作合并；Mac Apple Silicon、Windows、Linux。12/30 版本发布，不代表各模型在所有机器上可运行。'},
+ {brand:'Unsloth',name:'Creative Studio · 拼接与切换模型保留输入',dimensions:['desktop','editing','canvas'],url:'https://github.com/unslothai/unsloth/releases/tag/v0.1.945-beta',reviewedOn:'2027-01-01',note:'12/31 版本支持选择多个视频拼接；切换视频模型不再丢弃输入或中止正在生成的片段。版本日志说明，未实测。'},
  {brand:'即梦',name:'即梦桌面 · AE 可编辑片头',dimensions:['desktop','agent','plugin','editing'],url:'https://jimeng.jianying.com/tutorials/desktop-manual',reviewedOn:'2026-12-31',note:'手册 2.6.2：连接本地 After Effects，制作 5 秒竖屏片头；画布预览，AE 工程保留图层和关键帧。属于专用连接器，不等同 Computer Use；手册未给上线日。'},
  {brand:'ChatCut',name:'桌面端 · 外部 Agent 直连时间线',dimensions:['desktop','agent','plugin','editing'],url:'https://chatcut.io/zh/docs/changelog/2026-12-30-kling-4-5-multi-ref-local-agent-plugins-web-hdr-fixes',reviewedOn:'2026-12-31',note:'12/30 日志：Cursor、Codex 本地等七款通过本地 MCP 访问素材、编辑时间线并导出。与云端网页插件分开；以 Desktop 版本和插件文档为准。'},
  {brand:'即梦',name:'即梦桌面 · Computer Use（操作电脑）',dimensions:['desktop','agent'],url:'https://jimeng.jianying.com/tutorials/desktop-manual',reviewedOn:'2026-12-31',note:'官方手册 2.9：支持的客户端版本在本地会话中选择操作电脑，经授权操作应用；示例用剪映剪辑。核对日不是上线日。'},
