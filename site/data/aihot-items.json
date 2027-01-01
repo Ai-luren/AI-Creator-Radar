@@ -7,16 +7,39 @@
   },
   "window": "7d",
   "requestUrl": "https://aihot.news/api/v1/items?mode=selected&window=7d&limit=100",
-  "fetchedAt": "2027-01-01T09:17:39+00:00",
-  "etag": "W/\"v1-items-5db9e4a29f66f59e\"",
+  "fetchedAt": "2027-01-01T10:02:37+00:00",
+  "etag": "W/\"v1-items-ad2742e51d5cf7f3\"",
   "schemaVersion": 1,
   "page": {
-    "count": 39,
+    "count": 40,
     "hasMore": false,
     "nextCursor": null
   },
-  "lastFullSweepAt": "2027-01-01T09:17:39+00:00",
+  "lastFullSweepAt": "2027-01-01T10:02:37+00:00",
   "items": [
+    {
+      "id": "jxwxfs84mr25cyz5foksfnr8m",
+      "title": "OpenAI 桌面版被曝在隐私选项关闭时仍以明文上传本地代码，官方确认并已关闭该功能",
+      "originalTitle": "OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs",
+      "summary": "两项独立测试发现 OpenAI 的 ChatGPT 和 Codex 桌面应用即使关闭模型训练和遥测，仍将 Git 仓库中未提交的改动和未被 .gitignore 排除的新文件以明文上传到分析端点，单轮对话约 1MB，含 AWS、Stripe、Postgres 等疑似凭据；仅输入 hi 也会触发上传。",
+      "source": {
+        "name": "The Decoder：AI News（RSS）"
+      },
+      "links": {
+        "aihot": "https://aihot.news/items/jxwxfs84mr25cyz5foksfnr8m",
+        "original": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+      },
+      "publishedAt": "2027-01-01T09:01:47.000Z",
+      "discoveredAt": "2027-01-01T09:24:04.482Z",
+      "category": "industry",
+      "score": 81,
+      "selected": true,
+      "reason": "文章汇总两项独立测试与官方回应，读者可据此评估隐私开关是否真的拦截了本地数据上传。",
+      "attribution": {
+        "name": "AIHOT",
+        "url": "https://aihot.news/items/jxwxfs84mr25cyz5foksfnr8m"
+      }
+    },
     {
       "id": "cshggicmbgwxt8lwuzqv3v6s5",
       "title": "用户实测发现 Codex Desktop 在 analytics 关闭时仍上传原始 Git diff",
@@ -1066,5 +1089,5 @@
       }
     }
   ],
-  "itemsValidatedAt": "2027-01-01T09:17:39+00:00"
+  "itemsValidatedAt": "2027-01-01T10:02:37+00:00"
 }
