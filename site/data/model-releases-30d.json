@@ -2,9 +2,9 @@
   "schema": "model-release-digest/v2",
   "sourceOfTruth": "site/data/models.json",
   "windowDays": 30,
-  "windowStart": "2026-12-03",
-  "windowEnd": "2027-01-01",
-  "updatedAt": "2027-01-01T23:18:25Z",
+  "windowStart": "2026-12-04",
+  "windowEnd": "2027-01-02",
+  "updatedAt": "2027-01-02T00:03:21Z",
   "categories": [
     "video",
     "image",
@@ -851,29 +851,6 @@
         ],
         "bestFor": "适合进行长达45秒的多参考视频生成与首尾帧控制创作。"
       }
-    },
-    {
-      "id": "review-20261216-flux-3-1-image",
-      "publishedAt": "2026-12-03",
-      "category": "image",
-      "vendor": "Black Forest Labs",
-      "modelName": "FLUX 3.1 Image",
-      "summary": "支持多参考图生成和精细编辑，官方工具可试用并提供 API。",
-      "access": "BFL 工具与 API",
-      "url": "https://bfl.ai/blog/flux-3-1/",
-      "sourceName": "Black Forest Labs 官方博客",
-      "modelFamilyId": "flux",
-      "modelVersionId": "flux-3-1-image",
-      "evidenceType": "official-release",
-      "verifiedAt": "2026-12-16",
-      "strength": {
-        "tags": [
-          "文字渲染",
-          "图像编辑",
-          "多图参考"
-        ],
-        "bestFor": "适合电商与媒体行业进行高频次、多参考图的精细化编辑。"
-      }
     }
   ],
   "verifiedStages": [
@@ -1125,7 +1102,7 @@
     }
   ],
   "researchFocus": {
-    "asOf": "2027-01-01",
+    "asOf": "2027-01-02",
     "competitorUpdates": [
       {
         "id": "f8794292a5736ab5a4fd35ee3f8d817d11bd786f126e0f45decd7d077aaf4fcc",
@@ -1136,28 +1113,12 @@
         "basis": "桌面版新接 10 个外部工具，包括 Blender、Canva、Notion、Vimeo；界面支持韩语；自动接入 Cursor；对话里可以引用选中的文字稿，并选择插话或排队。桌面版 0.12.31 正在分批推送。"
       },
       {
-        "id": "096154f17f8f1e47376ca26b15eca5027c7e7c64b33f0569a9fd8124ad297936",
-        "day": "2026-12-26",
-        "brand": "Higgsfield",
-        "title": "Higgsfield Genkai",
-        "sourceUrl": "https://higgsfield.ai/creator-hub/changelog",
-        "basis": "Higgsfield Genkai 是一款可以将普通视频转换为多种风格动画的工具，支持长达 44 秒的 480p 或 1080p 输出。"
-      },
-      {
         "id": "025adae0ee7ad103f52b5b218f3c842e307515c0e2f7debcd50e590b1e939144",
         "day": "2026-12-27",
         "brand": "ChatCut",
         "title": "Korean interface on ChatCut Web, multiple Google Drive accounts on Web, 10-bit HDR export fidelity",
         "sourceUrl": "https://chatcut.io/docs/changelog",
         "basis": "10-bit HDR 导出更接近原片；网页版支持韩语界面，可以连接多个 Google Drive 账号。"
-      },
-      {
-        "id": "85310765e8e935d18e5a1180161d76031a9b05ae9ef69db98cc3c051ac6b96bd",
-        "day": "2026-12-26",
-        "brand": "ChatCut",
-        "title": "Upgraded AI music generation with reference & melody inputs, Web color & export fidelity",
-        "sourceUrl": "https://chatcut.io/docs/changelog",
-        "basis": "音乐生成升级，可以给参考音乐或一段旋律来作曲；网页版的颜色和导出更准。"
       }
     ]
   },
@@ -1385,34 +1346,6 @@
       "discoveredAt": "2026-12-04T11:17:46Z",
       "modelFamilyId": "minimax-llm",
       "updateType": "release",
-      "verificationStatus": "pending"
-    },
-    {
-      "id": "4cc6b2f7a8a4c8882d",
-      "category": "llm",
-      "vendor": "智谱 / Z.ai",
-      "title": "GLM-5.4 Is Live in AutoClaw: Z.ai's Flagship That Sees, Reads More and Thinks Deeper",
-      "summary": "GLM-5.4 is live in AutoClaw: the first Z.ai flagship that reads images, takes in a whole project at once and checks its own work. AutoClaw Team Dec 3 2026",
-      "url": "https://autoclaw.z.ai/en/blog/model/GLM-5.4/",
-      "sourceName": "智谱 Z.ai 官方博客",
-      "publishedAt": "2026-12-03T03:14:02Z",
-      "discoveredAt": "2026-12-03T03:47:36Z",
-      "modelFamilyId": "glm",
-      "updateType": "model-card",
-      "verificationStatus": "pending"
-    },
-    {
-      "id": "b88188622f1dc1cc88",
-      "category": "llm",
-      "vendor": "MiniMax",
-      "title": "MiniMax M4",
-      "summary": "官方模型更新记录的日期条目；发布阶段待核验。",
-      "url": "https://www.minimax.io/blog/m4",
-      "sourceName": "MiniMax 开放平台模型更新记录",
-      "publishedAt": "2026-12-03T00:00:00Z",
-      "discoveredAt": "2026-12-20T13:07:02Z",
-      "modelFamilyId": "minimax-llm",
-      "updateType": "model-card",
       "verificationStatus": "pending"
     }
   ]
