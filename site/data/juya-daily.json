@@ -1,315 +1,143 @@
 {
   "source": "橘鸦 AI 早报",
-  "sourceUrl": "https://daily.juya.uk/issues/2027-01-01/",
-  "title": "AI 早报 2027-01-01",
-  "fetchedAt": "2027-01-01T02:17:31Z",
+  "sourceUrl": "https://daily.juya.uk/issues/2027-01-02/",
+  "title": "AI 早报 2027-01-02",
+  "fetchedAt": "2027-01-02T02:17:31Z",
   "items": [
     {
       "category": "要闻",
-      "title": "SpaceXSI 开放 Grok 5 Beta 测试申请",
-      "summary": "SpaceXSI 正式推出前沿模型 Grok 5 Beta 并开放测试申请，同时向 ultra 用户逐步开放。这款模型主打编程、工程和知识工作，采用 1.8T 参数的 looped transformer 架构，基于 100 万亿 token，依托自研 C++ 训练栈在 22 万块 NVIDIA GPU 上耗时 11 天完成训练；配合纯 CUDA 自研推理引擎，单卡 token 吞吐量达到 Grok 4.7 的 5 倍，在 Grok Bot 早期测试中每轮响应快约 25% 至 40%，首次响应快约 60%。\n\n评测方面，官方称其在 SpaceX 和 Tesla 真实工程基准上领先所有公开模型。模型支持 low、medium、high、max 四档推理强度（默认 medium）。API 定价按单次输入是否达到 256k token 分为两档，测试期间全线打五折。",
-      "url": "https://grok.com/grok-5-beta",
+      "title": "Anthropic 工程负责人就 Claude 隐私事件致歉",
+      "summary": "Anthropic 工程负责人 Rahul Patil 通过官方账号发帖，就 Claude 近期的两起隐私事件以及沟通迟缓向用户公开致歉，并重点说明了未来几天到几周内的整改安排。\n\n此前两起事件分别涉及在不到 10% 的 Claude Desktop 个人套餐账号中运行、但代码覆盖范围过宽的设备反欺诈测试，以及误向反欺诈供应商 Sift 共享聊天、项目和 artifact 标题、部分页面地址及少量移动端位置数据；官方称均未涉及完整对话和 API 请求，测试已关闭，正移除相关代码并由双方配合删除数据。\n\n围绕后续整改，Patil 表示公司将采取四项措施：公布一套供用户监督的隐私运作原则，起初范围可能不大但会逐步扩充；全面审计与所有供应商的合作关系，并如实报告排查发现；审计自身数据收集做法，移除一切不必要的数据收集，并向用户公开说明所需数据及收集方式；加大隐私合规领域的人员配置与基础设施投入，避免今后重演同类问题。",
+      "url": "https://x.com/AnthropicAI/status/2138823724597948788",
       "links": [
         {
-          "label": "SpaceXSI 开放 Grok 5 Beta 测试申请",
-          "url": "https://grok.com/grok-5-beta"
+          "label": "Anthropic 工程负责人就 Claude 隐私事件致歉",
+          "url": "https://x.com/AnthropicAI/status/2138823724597948788"
         },
         {
           "label": "#1",
-          "url": "https://daily.juya.uk/issues/2027-01-01/#overview-item-1"
+          "url": "https://daily.juya.uk/issues/2027-01-02/#overview-item-1"
         },
         {
-          "label": "https://grok.com/grok-5-beta",
-          "url": "https://grok.com/grok-5-beta"
+          "label": "https://x.com/AnthropicAI/status/2138823724597948788",
+          "url": "https://x.com/AnthropicAI/status/2138823724597948788"
         },
         {
-          "label": "https://spacexsi.com/news/grok-5",
-          "url": "https://spacexsi.com/news/grok-5"
+          "label": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-preventi",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
         },
         {
-          "label": "https://docs.grok.com/developers/models/grok-5-beta",
-          "url": "https://docs.grok.com/developers/models/grok-5-beta"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "grok-llm",
-          "matchedName": "Grok 4.7"
+          "label": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
         }
       ]
     },
     {
-      "category": "要闻",
-      "title": "OpenAI 确认 Codex Desktop 曾误传本地代码",
-      "summary": "有研究人员发现，即使关闭账号的模型训练选项和本地 analytics，在 Codex Desktop 的 Git 仓库中对话仍可能触发代码上传。测试中，即便只发一句问候、未调用工具或改文件，应用也会发送最高 1 MiB 的明文 Git diff，涵盖未提交修改、两轮对话间的外部改动及未被忽略的未跟踪文件，且不做脱敏。\n\n原因在于底层 Rust 运行时遵守了退出设置，上层 Electron 桌面壳却走了独立上报路径；官方账号的 Free、Plus、Pro 及非 ZDR Team 工作区可能受影响，Enterprise ZDR、独立 Codex CLI 与 API key 模式不受影响。\n\nOpenAI 团队成员 Tibo 确认问题源于 6 月引入的 bug，现已禁用此功能并在服务器端丢弃此类事件；误收数据曾被存储但未用于训练或其他处理，正于当日永久删除，公司还将审计其他功能并公开 analytics 收集清单。",
-      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "category": "开发生态",
+      "title": "Google Antigravity 重置所有 Gemini 额度",
+      "summary": "北京时间 1 月 2 日早上，Google Antigravity 负责人 Varun Mohan 在 X 上发帖宣布，Antigravity 上的所有 Gemini 额度都已重置。他随后在回复用户时补充， 这次重置不会改变原有的每周刷新时间 。\n\nVarun Mohan 还提到，Antigravity 去年已经推出了多次更新。他预计，今年的产品更新会更加频繁。",
+      "url": "https://x.com/_mohansolo/status/2139131737057951781",
       "links": [
         {
-          "label": "OpenAI 确认 Codex Desktop 曾误传本地代码",
-          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+          "label": "Google Antigravity 重置所有 Gemini 额度",
+          "url": "https://x.com/_mohansolo/status/2139131737057951781"
         },
         {
           "label": "#2",
-          "url": "https://daily.juya.uk/issues/2027-01-01/#overview-item-2"
+          "url": "https://daily.juya.uk/issues/2027-01-02/#overview-item-2"
         },
         {
-          "label": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-          "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+          "label": "https://x.com/_mohansolo/status/2139131737057951781",
+          "url": "https://x.com/_mohansolo/status/2139131737057951781"
         },
         {
-          "label": "https://x.com/thsottiaux/status/2138708920264990785",
-          "url": "https://x.com/thsottiaux/status/2138708920264990785"
+          "label": "https://x.com/_mohansolo/status/2139133279643320395",
+          "url": "https://x.com/_mohansolo/status/2139133279643320395"
         }
       ]
     },
     {
       "category": "开发生态",
-      "title": "OpenAI Codex 团队成员 Tibo 宣布完成全量用量重置",
-      "summary": "OpenAI Codex 团队成员 Tibo 于北京时间 1 月 1 日上午在 X 平台发帖，向欧洲、亚洲及全球用户送上 2027 年新年祝福，并宣布 已再次全量重置用户的用量限额 。他引用的前一条帖子注明生效时间为太平洋标准时间 12 月 31 日 17 时（北京时间 1 月 1 日 9 时）。\n\n此前一天，他在回顾 12 月密集发布多款产品和多次重置额度的帖文中，已预告次日将再次进行重置。",
-      "url": "https://x.com/thsottiaux/status/2138805081932001443",
+      "title": "DeepSeek Harness 发布 v0.4.1-alpha.2 更新",
+      "summary": "DeepSeek Harness 发布 v0.4.1-alpha.2，网页搜索新增以文搜图和以图搜图，搜索结果会显示缩略图。新版本支持删除会话，同时清理关联的 subagent、侧边对话和定时任务；用户也能在侧栏编辑并保存 UTF-8 文件。\n\n长草稿输入框支持展开和收起，并适配移动端键盘。新增的 session/before-append 事件允许插件在会话日志写入前拒绝追加。\n\n更新还修复了 MCP 服务器说明超长导致连接失败、Windows 中文输入法替换选区时误删后续文字等问题。",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.2",
       "links": [
         {
-          "label": "OpenAI Codex 团队成员 Tibo 宣布完成全量用量重置",
-          "url": "https://x.com/thsottiaux/status/2138805081932001443"
+          "label": "DeepSeek Harness 发布 v0.4.1-alpha.2 更新",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.2"
         },
         {
           "label": "#3",
-          "url": "https://daily.juya.uk/issues/2027-01-01/#overview-item-3"
+          "url": "https://daily.juya.uk/issues/2027-01-02/#overview-item-3"
         },
         {
-          "label": "https://x.com/thsottiaux/status/2138805081932001443",
-          "url": "https://x.com/thsottiaux/status/2138805081932001443"
-        },
-        {
-          "label": "https://x.com/i/status/2138488687654748540",
-          "url": "https://x.com/i/status/2138488687654748540"
+          "label": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.1-alpha.2"
         }
       ]
     },
     {
-      "category": "开发生态",
-      "title": "WorkBuddy 为 DeepSeek-V4.1-Flash 和 GLM-5.3-Flash 开启限免",
-      "summary": "腾讯 WorkBuddy 为 DeepSeek-V4.1-Flash 和 GLM-5.3-Flash 开启限时免费，两款模型免费至 2027 年 1 月 14 日。此前参与限免的 Hy4.1 flash 免费至 2027 年 1 月 31 日。\n\n三款模型的限免已向 WorkBuddy 个人版和企业旗舰版全量开放， 企业专享版将稍后开放限免 。\n\nDeepSeek-V4.1-Flash 更新至 V4.1-Flash-1214，支持 1M 上下文窗口和原生多模态；WorkBuddy 称，GLM-5.3-Flash 也是原生多模态模型，擅长视觉理解和专业任务。",
-      "url": "https://mp.weixin.qq.com/s/lucrf1kiRwhiLpZ7tI2JFw?poc_token=HIn7NWujXHq-ACZDU5XXCoNs2I3XHf8E8fxOVOLs",
+      "category": "模型发布",
+      "title": "Arcee AI 发布 Neo-Flash-Base 和 Neo-Lite-Base",
+      "summary": "Arcee AI 发布第二代预训练语言模型 Neo-Flash-Base 和 Neo-Lite-Base，并以 OpenMDW 1.1 许可证开放权重。Neo-Flash-Base 总参数 426B，单次运行全部模型层时激活参数 7.04B，通过循环运行中间层将有效深度从 48 层提高到 96 层；Neo-Lite-Base 总参数 206B、激活参数 4.07B，此前用于内部研究。\n\n两款模型均支持 512K token 上下文，分别使用 18 万亿和 65 万亿 token 训练。它们适用于文本补全和微调， 尚未经过指令微调 ；Arcee AI 计划推出后训练版本。",
+      "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
       "links": [
         {
-          "label": "WorkBuddy 为 DeepSeek-V4.1-Flash 和 GLM-5.3-Flash 开启限免",
-          "url": "https://mp.weixin.qq.com/s/lucrf1kiRwhiLpZ7tI2JFw?poc_token=HIn7NWujXHq-ACZDU5XXCoNs2I3XHf8E8fxOVOLs"
+          "label": "Arcee AI 发布 Neo-Flash-Base 和 Neo-Lite-Base",
+          "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base"
         },
         {
           "label": "#4",
-          "url": "https://daily.juya.uk/issues/2027-01-01/#overview-item-4"
+          "url": "https://daily.juya.uk/issues/2027-01-02/#overview-item-4"
         },
         {
-          "label": "https://mp.weixin.qq.com/s/lucrf1kiRwhiLpZ7tI2JFw?poc_token=HIn7NWujXHq-ACZDU5XXCoNs2I3XHf8E8fxOVOLs",
-          "url": "https://mp.weixin.qq.com/s/lucrf1kiRwhiLpZ7tI2JFw?poc_token=HIn7NWujXHq-ACZDU5XXCoNs2I3XHf8E8fxOVOLs"
+          "label": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+          "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base"
+        },
+        {
+          "label": "https://x.com/latkins/status/2139049497670168687",
+          "url": "https://x.com/latkins/status/2139049497670168687"
+        }
+      ]
+    },
+    {
+      "category": "前瞻与传闻",
+      "title": "用户称调用 Gemini 4 Neon 疑似被静默切换至轻量模型",
+      "summary": "针对近期用户反映 Gemini 4 Neon 表现变弱的质疑，两位开发者分别排查 Google Antigravity 日志和 Gemini API 抓包后称， 调用 Neon 时后台疑似在无提示的情况下切换到了更轻量的模型 。\n\n用户 Mans 发帖称，12 月 28 日起在 Google Antigravity 中调用 Neon 时，客户端发出的 model 参数为 pro，后台将其重定向至 helium xhigh；他认为这是客户端模型路由故障而非模型本身变弱，建议在 CreateConversation 中显式传入完整模型 ID，不要传入 pro 或省略该参数。\n\n另一位开发者 Suhail 称，在并发请求 Gemini API 的 Neon 时，上游端点有时会间歇性地静默回退至 3.1-flash-lite-05-2026；他公开的抓包截图显示，发往 gemini-4-neon 的请求返回了 HTTP 200，但响应模型字段却标注为该 Flash Lite 版本。\n\n目前两项用户排查均未获 Google 官方证实，Google 技术人员 Logan Kilpatrick 已公开回复 Suhail，表示将调查 API 端的反馈。",
+      "url": "https://x.com/Enigmatograph/status/2138716699830755676",
+      "links": [
+        {
+          "label": "用户称调用 Gemini 4 Neon 疑似被静默切换至轻量模型",
+          "url": "https://x.com/Enigmatograph/status/2138716699830755676"
+        },
+        {
+          "label": "#5",
+          "url": "https://daily.juya.uk/issues/2027-01-02/#overview-item-5"
+        },
+        {
+          "label": "https://x.com/Enigmatograph/status/2138716699830755676",
+          "url": "https://x.com/Enigmatograph/status/2138716699830755676"
+        },
+        {
+          "label": "https://x.com/Suhail/status/2138604859645374620",
+          "url": "https://x.com/Suhail/status/2138604859645374620"
+        },
+        {
+          "label": "https://x.com/OfficialLoganK/status/2138661272585752746",
+          "url": "https://x.com/OfficialLoganK/status/2138661272585752746"
         }
       ],
       "modelMentions": [
         {
-          "modelFamilyId": "glm",
-          "modelVersionId": "5-3",
-          "matchedName": "GLM-5.3"
+          "modelFamilyId": "gemini",
+          "modelVersionId": "gemini-4-neon",
+          "matchedName": "Gemini 4 Neon"
         }
       ],
       "modelFamilyMentions": [
         {
-          "modelFamilyId": "deepseek",
-          "matchedName": "DeepSeek-V4.1-Flash"
-        },
-        {
-          "modelFamilyId": "glm",
-          "matchedName": "GLM-5.3"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "中电信人工智能科技发布并开源 Xing4.1-Flash 模型",
-      "summary": "中电信人工智能科技（北京）有限公司发布并开源了星辰语义大模型 Xing4.1-Flash，面向 Agent 编程和长程复杂任务。该模型采用 MoE 架构，总参数 285B、激活参数 17B，原生支持 1M token 上下文。\n\n中电信人工智能科技称，模型使用 8192 张昇腾 910C 芯片和 MindSpore 框架训练，并针对芯片特点设计模型架构和并行策略。权重以 Apache 2.0 许可开放，可用 Transformers、SGLang、vLLM 等框架加载；模型通过 OpenAI 兼容接口支持结构化输出和函数调用。",
-      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-      "links": [
-        {
-          "label": "中电信人工智能科技发布并开源 Xing4.1-Flash 模型",
-          "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash"
-        },
-        {
-          "label": "#5",
-          "url": "https://daily.juya.uk/issues/2027-01-01/#overview-item-5"
-        },
-        {
-          "label": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
-          "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "Agnes AI 发布 Agnes 3.1 系列多模态模型",
-      "summary": "Agnes AI 发布了 Agnes 3.1 Pro 和 Agnes 3.1 Flash 两款多模态模型，并开放模型权重。Pro 面向复杂 3D 建模和长程编程，Agnes AI 称它能根据文字描述生成可在浏览器运行的交互式 3D 场景；Flash 面向日常使用和快速开发，可免费试用。两款模型均支持图像、视频输入及原生工具调用，配置的上下文上限约为 100 万 token。Pro 的语言模型总参数约 147B、激活参数约 8.3B，Flash 分别约为 42B 和 4.4B。\n\nPro 通过 API 平台提供，Agent Plan 订阅用户可使用整个系列，其他用户正分阶段获得访问权限。",
-      "url": "https://agnes-ai.com/en/docs/agnes-31-flash",
-      "links": [
-        {
-          "label": "Agnes AI 发布 Agnes 3.1 系列多模态模型",
-          "url": "https://agnes-ai.com/en/docs/agnes-31-flash"
-        },
-        {
-          "label": "#6",
-          "url": "https://daily.juya.uk/issues/2027-01-01/#overview-item-6"
-        },
-        {
-          "label": "https://agnes-ai.com/en/docs/agnes-31-flash",
-          "url": "https://agnes-ai.com/en/docs/agnes-31-flash"
-        },
-        {
-          "label": "https://agnes-ai.com/en/docs/agnes-31-pro",
-          "url": "https://agnes-ai.com/en/docs/agnes-31-pro"
-        }
-      ]
-    },
-    {
-      "category": "模型发布",
-      "title": "River AI 发布基础模型 River-1-Base 并开放权重",
-      "summary": "River AI 发布了基础模型 River-1-Base，并开放权重。该模型总参数为 2.66T，激活参数为 52.8B，支持 1M token 上下文，尚未训练成聊天模型。\n\nRiver AI 称，4 人团队用约 60 天完成项目，训练使用 2,304 张 NVIDIA GB300，按示例租价估算的训练运行费用约为 750 万美元。River AI 自测显示，该模型在多项代码和数学测试中超过 DeepSeek-V4-Pro-Base。\n\n许可证允许商业用途，但要求以该模型或其输出训练、改进的 AI 模型以 River-1 开头命名， 内部模型也适用 。",
-      "url": "https://river.ai/river-1-base",
-      "links": [
-        {
-          "label": "River AI 发布基础模型 River-1-Base 并开放权重",
-          "url": "https://river.ai/river-1-base"
-        },
-        {
-          "label": "#7",
-          "url": "https://daily.juya.uk/issues/2027-01-01/#overview-item-7"
-        },
-        {
-          "label": "https://river.ai/river-1-base",
-          "url": "https://river.ai/river-1-base"
-        },
-        {
-          "label": "https://x.com/ibab/status/2138700042487873969",
-          "url": "https://x.com/ibab/status/2138700042487873969"
-        }
-      ]
-    },
-    {
-      "category": "技术与洞察",
-      "title": "OpenAI 更新 openai/math 数学仓库",
-      "summary": "OpenAI 更新了公开数学仓库 openai/math，新增编号 388 至 391 四组共 55 篇由未公开内部模型生成的手稿及部分 Lean 形式化材料。四组内容涵盖流体力学、广义相对论、多体引力与数论四个方向，包括在先前有外力版本基础上进一步提出的无外力三维 Navier-Stokes 方程爆破解、真空宇宙监督猜想失效、牛顿多体引力问题，以及以“算术张量曲线”推进大黎曼猜想等数论结论；官方同时注明部分结论此前已有其他证明、不主张相应优先权。\n\n该仓库自 10 月公开以来累计收录 821 篇手稿，约 42% 的主要结果附有形式化材料， 相关主张均未经学界同行评议确认 。",
-      "url": "https://github.com/openai/math/blob/main/history.md",
-      "links": [
-        {
-          "label": "OpenAI 更新 openai/math 数学仓库",
-          "url": "https://github.com/openai/math/blob/main/history.md"
-        },
-        {
-          "label": "#8",
-          "url": "https://daily.juya.uk/issues/2027-01-01/#overview-item-8"
-        },
-        {
-          "label": "https://github.com/openai/math/blob/main/history.md",
-          "url": "https://github.com/openai/math/blob/main/history.md"
-        },
-        {
-          "label": "https://x.com/danintheory/status/2138766014485864878",
-          "url": "https://x.com/danintheory/status/2138766014485864878"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "OpenAI 向欧盟机构研究人员开放 Researcher API",
-      "summary": "OpenAI 向符合条件的研究人员开放 Researcher API，提供 ChatGPT 搜索返回的公开网页 URL，供独立研究使用。该项目依据欧盟《数字服务法》第 40 条第 12 款，目前仅面向隶属于欧盟境内非营利研究机构的研究人员；申请人须独立于商业利益，研究项目获批后才能使用。\n\nAPI 分别返回回答引用的网址和搜索所得来源的网址，后者包含回答未引用的网址。两份列表可能有重合，但都不包含模型生成的回答或摘要。研究人员可用这些结果研究不同查询下出现了哪些来源，访问须遵守项目使用限额及相关条款。",
-      "url": "https://openai.com/researcher-program/",
-      "links": [
-        {
-          "label": "OpenAI 向欧盟机构研究人员开放 Researcher API",
-          "url": "https://openai.com/researcher-program/"
-        },
-        {
-          "label": "#9",
-          "url": "https://daily.juya.uk/issues/2027-01-01/#overview-item-9"
-        },
-        {
-          "label": "https://openai.com/researcher-program/",
-          "url": "https://openai.com/researcher-program/"
-        },
-        {
-          "label": "https://www.openai.com/researcher-program/terms-of-use/",
-          "url": "https://www.openai.com/researcher-program/terms-of-use/"
-        }
-      ]
-    },
-    {
-      "category": "行业动态",
-      "title": "阿里巴巴向北京大学捐赠 Qoder 万亿级 Token 资源",
-      "summary": "阿里巴巴向北京大学捐赠 Qoder 万亿级 Token 资源，支持师生使用这款编程 agent 开展教学和科研，阿里巴巴的 AI 高校公益支持计划在北大正式落地。此前试运营期间，近 8000 名师生开通 Qoder，使用活跃率超过 90%；北大“计算概论”课程在秋季学期引入 Qoder，超过 4000 名学生借此实操 AI 编程。\n\n北京大学此前与阿里云合作，自 2026 年 10 月 22 日起向全校师生免费提供一年期 Qoder 服务。",
-      "url": "https://mp.weixin.qq.com/s/V-mq3iz-G4viBEdIt52wdA",
-      "links": [
-        {
-          "label": "阿里巴巴向北京大学捐赠 Qoder 万亿级 Token 资源",
-          "url": "https://mp.weixin.qq.com/s/V-mq3iz-G4viBEdIt52wdA"
-        },
-        {
-          "label": "#10",
-          "url": "https://daily.juya.uk/issues/2027-01-01/#overview-item-10"
-        },
-        {
-          "label": "https://mp.weixin.qq.com/s/V-mq3iz-G4viBEdIt52wdA",
-          "url": "https://mp.weixin.qq.com/s/V-mq3iz-G4viBEdIt52wdA"
-        }
-      ]
-    },
-    {
-      "category": "前瞻与传闻",
-      "title": "MiniMax 上线 MiniMax M4 权重开放倒计时页面",
-      "summary": "MiniMax 计划开放原生多模态模型 MiniMax M4 的权重，目前已在 Hugging Face 上线倒计时页面，预计于 UTC 时间 1 月 4 日 16:00（北京时间 1 月 5 日 0:00）发布。\n\nMiniMax 此前介绍了该模型并公布技术报告：模型总参数量为 2.74T，激活参数为 66B，支持 100 万 token 上下文。为减轻 HBM 容量限制，MiniMax 引入 MiniMax Sparse Attention 2 和 MFlashKV，称两项技术可将运行时 KV Cache 直接转存至 SSD，且不会影响延迟。",
-      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M4",
-      "links": [
-        {
-          "label": "MiniMax 上线 MiniMax M4 权重开放倒计时页面",
-          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M4"
-        },
-        {
-          "label": "#11",
-          "url": "https://daily.juya.uk/issues/2027-01-01/#overview-item-11"
-        },
-        {
-          "label": "https://huggingface.co/MiniMaxAI/MiniMax-M4",
-          "url": "https://huggingface.co/MiniMaxAI/MiniMax-M4"
-        },
-        {
-          "label": "https://x.com/RyanLeeMiniMax/status/2138649205132628437",
-          "url": "https://x.com/RyanLeeMiniMax/status/2138649205132628437"
-        }
-      ]
-    },
-    {
-      "category": "前瞻与传闻",
-      "title": "Elon Musk 补充说明 Grok 5 的基础模型与能力",
-      "summary": "Elon Musk 在 Grok 5 发布后补充称，Grok 5 基于 1.8T looped 基础模型，持续补充训练和 RL 将显著改善这一模型。Musk 表示，另一款 3.6T looped 模型的训练完成 35%，各方面均优于 1.8T，预计总预训练时间仅需 18 天。\n\n他还称，Grok 5 协助用户开展 AI/SI 工作的能力没有被削弱，在这方面的得分位居世界第一。Musk 以 Tesla 开源专利和 SpaceX 发射直接竞争对手的卫星星座为例，表示团队相信应在所在领域帮助他人。",
-      "url": "https://x.com/elonmusk/status/2138747821062861268",
-      "links": [
-        {
-          "label": "Elon Musk 补充说明 Grok 5 的基础模型与能力",
-          "url": "https://x.com/elonmusk/status/2138747821062861268"
-        },
-        {
-          "label": "#12",
-          "url": "https://daily.juya.uk/issues/2027-01-01/#overview-item-12"
-        },
-        {
-          "label": "https://x.com/elonmusk/status/2138747821062861268",
-          "url": "https://x.com/elonmusk/status/2138747821062861268"
-        },
-        {
-          "label": "https://x.com/elonmusk/status/2138751939575746665",
-          "url": "https://x.com/elonmusk/status/2138751939575746665"
-        }
-      ],
-      "modelFamilyMentions": [
-        {
-          "modelFamilyId": "grok-llm",
-          "matchedName": "Grok"
+          "modelFamilyId": "gemini",
+          "matchedName": "Gemini 4 Neon"
         }
       ]
     }
