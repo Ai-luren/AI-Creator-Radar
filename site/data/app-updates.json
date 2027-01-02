@@ -1,6 +1,6 @@
 {
   "schema": "app-updates/v1",
-  "checkedAt": "2027-01-02T00:03:21+00:00",
+  "checkedAt": "2027-01-02T00:17:37+00:00",
   "sources": [
     {
       "entries": {},
@@ -23,7 +23,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -951,7 +952,8 @@
       ],
       "type": "dated-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -1105,7 +1107,8 @@
       ],
       "type": "dated-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -1285,7 +1288,8 @@
       ],
       "type": "dated-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -3099,7 +3103,8 @@
       ],
       "type": "dated-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -3979,7 +3984,8 @@
       ],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -4009,7 +4015,8 @@
       "links": [],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -4096,7 +4103,8 @@
       "links": [],
       "type": "apple-store-version",
       "role": "first-party",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -6355,7 +6363,8 @@
       ],
       "type": "higgs-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -6493,7 +6502,8 @@
       "links": [],
       "type": "config-list",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -6917,7 +6927,8 @@
       ],
       "type": "github-feature-merge",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -7620,7 +7631,8 @@
       ],
       "type": "dated-changelog",
       "role": "first-party",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8074,7 +8086,8 @@
       ],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8198,7 +8211,8 @@
       ],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8270,7 +8284,8 @@
       "url": "https://apps.apple.com/cn/app/id6503676563",
       "links": [],
       "type": "apple-store-version",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8535,7 +8550,8 @@
       ],
       "type": "product-surface",
       "role": "first-party",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8610,7 +8626,8 @@
       ],
       "type": "product-surface",
       "role": "first-party",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -8633,7 +8650,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -8656,7 +8674,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -8679,16 +8698,17 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
-      "checkedAt": "2027-01-01T23:18:26+00:00",
-      "lastSuccessAt": "2027-01-01T23:18:26+00:00",
+      "checkedAt": "2027-01-02T00:17:37+00:00",
+      "lastSuccessAt": "2027-01-02T00:17:37+00:00",
       "status": "observed",
       "error": null,
       "consecutiveFailures": 0,
-      "nextAttemptAt": "2027-01-02T00:08:26.165529+00:00",
+      "nextAttemptAt": "2027-01-02T01:07:37.192621+00:00",
       "id": "qbitai-news",
       "name": "量子位 · AI 资讯",
       "vendor": "量子位",
@@ -8702,8 +8722,7 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "skipReason": "interval-cooldown",
-      "deferred": true
+      "deferred": false
     },
     {
       "entries": {
@@ -8831,7 +8850,8 @@
       ],
       "type": "config-list",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -8854,7 +8874,8 @@
       ],
       "type": "config-list",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8891,7 +8912,8 @@
       ],
       "type": "config-list",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -8914,7 +8936,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -8937,7 +8960,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "discovery",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -8991,7 +9015,8 @@
       ],
       "type": "github-plugin-release",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -9425,7 +9450,8 @@
       ],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -9561,7 +9587,8 @@
       "links": [],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -9660,7 +9687,8 @@
       ],
       "type": "dated-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -10057,7 +10085,8 @@
       ],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -10107,7 +10136,8 @@
       ],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -10222,7 +10252,8 @@
       "links": [],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -10814,7 +10845,8 @@
       "links": [],
       "type": "github-tag-release",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -12067,7 +12099,8 @@
       "links": [],
       "type": "dated-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -12119,7 +12152,8 @@
       "links": [],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -12160,7 +12194,8 @@
       "links": [],
       "type": "product-surface",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -12208,7 +12243,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -12231,7 +12267,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {
@@ -12279,7 +12316,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -12302,7 +12340,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -12325,7 +12364,8 @@
       ],
       "type": "product-discovery-feed",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -12347,7 +12387,8 @@
         }
       ],
       "type": "product-discovery-feed",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -12369,7 +12410,8 @@
         }
       ],
       "type": "product-discovery-feed",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -12391,7 +12433,8 @@
         }
       ],
       "type": "product-discovery-feed",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -12413,7 +12456,8 @@
         }
       ],
       "type": "product-discovery-feed",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -13164,7 +13208,8 @@
       ],
       "type": "dated-changelog",
       "role": "competitor",
-      "deferred": false
+      "skipReason": "interval-cooldown",
+      "deferred": true
     },
     {
       "entries": {},
@@ -13283,7 +13328,7 @@
   ],
   "targetedDiscovery": {
     "source": "AIHOT + AIPick",
-    "checkedAt": "2027-01-02T00:03:21+00:00",
+    "checkedAt": "2027-01-02T00:17:37+00:00",
     "queries": [
       {
         "id": "jimeng-products",
@@ -14359,7 +14404,7 @@
         "nextAttemptAt": "2027-01-02T00:28:21.819982+00:00"
       }
     },
-    "attemptedThisRun": 2,
+    "attemptedThisRun": 0,
     "sharedSamplesReusedThisRun": 0,
     "recentPolicy": {
       "calendarTimezone": "Asia/Shanghai",
@@ -30352,7 +30397,7 @@
   ],
   "summary": {
     "configuredSources": 59,
-    "successfulThisRun": 46,
+    "successfulThisRun": 1,
     "baselineSources": 49,
     "listedModels": 0,
     "reviewedObservations": 65
@@ -30361,11 +30406,11 @@
   "runDiagnostics": {
     "sourceDispositions": {
       "alternative-sources": 7,
-      "interval-cooldown": 1,
+      "interval-cooldown": 46,
       "navigation-only": 5,
-      "read-success": 46
+      "read-success": 1
     },
-    "attemptedDirectSources": 46,
+    "attemptedDirectSources": 1,
     "newObservedRecords": 0,
     "newRecentDatedProductRecords": 0,
     "newRecentDatedProductRecordIds": [],
@@ -30374,7 +30419,7 @@
   },
   "modelWatchSharedLeads": [],
   "platformCoverage": {
-    "checkedAt": "2027-01-02T00:03:38+00:00",
+    "checkedAt": "2027-01-02T00:17:41+00:00",
     "window": "7d",
     "sources": [
       {
