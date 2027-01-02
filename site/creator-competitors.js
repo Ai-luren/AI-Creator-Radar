@@ -504,6 +504,7 @@ var competitorMatrixDimensions=[
  {id:'other',name:'其他产品功能',pattern:null}
 ];
 var competitorMatrixReviewed=[
+ {brand:'即梦',name:'画布 CLI 1.6.0 · 导演工具箱与工作流',dimensions:['plugin','agent','canvas','video','sound'],url:'https://jimeng.jianying.com/tutorials/canvas-cli',reviewedOn:'2027-01-02',note:'官方日志 12/18：相机、风格、色卡与运镜预设；工作流模板查询、创建、实例化及保存前检查；上传素材可建节点。视频接入 Seedance 2.6/Flash、HappyWan Prime、Kling 4.5 Preview、PixVerse V7，音频 Labs V3/V4。仅为 CLI 版本记录，不等同所有端首次上线。超时先查原任务，避免重复提交。'},
  {brand:'Unsloth',name:'Creative Studio · 桌面图像视频音频工作区',dimensions:['desktop','image','video','sound'],url:'https://github.com/unslothai/unsloth/releases/tag/v0.1.944-beta',reviewedOn:'2027-01-01',note:'桌面 Beta 将图像、视频和音频创作合并；Mac Apple Silicon、Windows、Linux。12/30 版本发布，不代表各模型在所有机器上可运行。'},
  {brand:'Unsloth',name:'Creative Studio · 拼接与切换模型保留输入',dimensions:['desktop','editing','canvas'],url:'https://github.com/unslothai/unsloth/releases/tag/v0.1.945-beta',reviewedOn:'2027-01-01',note:'12/31 版本支持选择多个视频拼接；切换视频模型不再丢弃输入或中止正在生成的片段。版本日志说明，未实测。'},
  {brand:'即梦',name:'即梦桌面 · AE 可编辑片头',dimensions:['desktop','agent','plugin','editing'],url:'https://jimeng.jianying.com/tutorials/desktop-manual',reviewedOn:'2026-12-31',note:'手册 2.6.2：连接本地 After Effects，制作 5 秒竖屏片头；画布预览，AE 工程保留图层和关键帧。属于专用连接器，不等同 Computer Use；手册未给上线日。'},
